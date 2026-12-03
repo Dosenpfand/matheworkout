@@ -167,7 +167,7 @@ wheels = [
 
 [[package]]
 name = "flask-appbuilder"
-version = "5.3.0"
+version = "5.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apispec", extra = ["yaml"] },
@@ -192,9 +192,9 @@ dependencies = [
     { name = "werkzeug" },
     { name = "wtforms" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/d7/c457bfcddec97b9e1cbed8b650d518419af26a0d6385182f15b408e3a32f/flask_appbuilder-5.3.0.tar.gz", hash = "sha256:baf645c3c150471c6660049cdb61a1e79f318b63524531f890d42f406f5d5596", size = 7085259, upload-time = "2026-10-22T13:08:25.57Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0b/ad/2881aa48256ae2737489d982dc9d95487ce601438fdd3d0718f560c01d76/flask_appbuilder-5.3.1.tar.gz", hash = "sha256:cf3939c65a688321ebe171f55cc317e1c5820c50a2cab1c731c6eb3f246aada2", size = 7085811, upload-time = "2026-11-26T14:01:05.083Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/eb/04/46d2f3175ad7091ec2c3fec49b34ce5e6e40e9fcee040df210c1a2c3da17/flask_appbuilder-5.3.0-py3-none-any.whl", hash = "sha256:85d7c9520402848d864ac91672e19c921ca518ddc9b840d631ed6c04306b89ed", size = 2218928, upload-time = "2026-10-22T13:08:22.675Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/63/b97107b29bc2d11438cca1204f157d5137c45fb16ff34ffa4b8a44621a6c/flask_appbuilder-5.3.1-py3-none-any.whl", hash = "sha256:89d395cd6f1f8af633dd76ca2c081e58a71dbe10fe882fdb4f7463d0c08f7778", size = 2219045, upload-time = "2026-11-26T14:01:02.751Z" },
 ]
 
 [[package]]
