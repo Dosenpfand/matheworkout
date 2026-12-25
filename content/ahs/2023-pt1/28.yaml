@@ -1,0 +1,73 @@
+title: Flugreisen
+text: |
+  An den österreichischen Flughäfen werden die Anzahl der Flüge, die Anzahl der Fluggäste sowie die Flugstrecken der Reisenden erfasst.
+
+  *Datenquelle: https://www.statistik.at/web_de/statistiken/energie_umwelt_innovation_mobilitaet/verkehr/luftfahrt/personenverkehr/index.html [19.12.2020].*
+figures:
+  sitzplaetze: {page: 35, box: [85, 108, 560, 355]}
+items:
+  - id: a1
+    text: |
+      Die jährliche Anzahl aller Fluggäste in Österreich ist von 0,14 Millionen im Jahr 1955 auf 28,95 Millionen im Jahr 2017 gestiegen.
+
+      Diese zeitliche Entwicklung der Anzahl der Fluggäste in Österreich kann näherungsweise durch die Exponentialfunktion $N\colon \mathbb{R}_0^+ \to \mathbb{R}^+$ mit $N(t) = a \cdot b^t$ mit $a, b \in \mathbb{R}^+$ beschrieben werden ($t$ in Jahren mit $t = 0$ für das Jahr 1955, $N(t)$ in Millionen Fluggästen).
+    prompt: Berechnen Sie $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [0.14, 1.089..1.09]
+    solution: |
+      $a = 0,14$
+      $b = \sqrt[62]{\dfrac{28,95}{0,14}} = 1,089...$
+    topic: FA 5.1
+    suggested: [topic, range]
+  - id: a2
+    text: Im Jahr 2018 gab es in Österreich 31,73 Millionen Fluggäste.
+    prompt: Weisen Sie rechnerisch nach, dass die mit $N$ ermittelte Anzahl der Fluggäste für das Jahr 2018 um weniger als 1 % von der tatsächlichen Anzahl der Fluggäste abweicht.
+    type: self_assessed
+    solution: |
+      $\dfrac{31,73 - N(63)}{31,73} = 0,0056... = 0,56...\ \%$
+
+      Die mit $N$ ermittelte Anzahl der Fluggäste für das Jahr 2018 weicht um weniger als 1 % von der tatsächlichen Anzahl der Fluggäste ab.
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Anzahl der Flüge bzw. Fluggäste in Österreich ist für die Jahre 2018 und 2019 in der nachstehenden Tabelle angegeben.
+
+      | | Anzahl der Flüge | Anzahl der Fluggäste |
+      |:---|:---:|:---:|
+      | 2018 | $296\,852$ | $31\,725\,019$ |
+      | 2019 | $319\,945$ | $36\,206\,642$ |
+
+      Die durchschnittliche Anzahl der Fluggäste pro Flug ist von 2018 auf 2019 um $n$ gestiegen.
+    prompt: Berechnen Sie $n$.
+    type: number
+    sentence: $n =$ __1__
+    correct: [6.29..6.3]
+    solution: $n = \dfrac{36\,206\,642}{319\,945} - \dfrac{31\,725\,019}{296\,852} = 6,29...$
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die unten stehende Abbildung zeigt für das Jahr 2019 die Anzahl der angebotenen Sitzplätze sowie die Anzahl der Fluggäste für Flüge von bzw. nach Wien. Die Prozentsätze geben jeweils den relativen Anteil der durch die Fluggäste besetzten Sitzplätze an.
+
+      ![Säulendiagramm, senkrecht die Anzahl in 1 000 von 0 bis 1 800. Für jede Flugstrecke gibt es eine Säule für das Angebot an Sitzplätzen und eine für die beförderten Fluggäste, dazu einen Prozentsatz. Ungefähre Werte in 1 000: Wien–London 1 700 und 1 410, 82,8 %; Wien–Berlin 1 370 und 1 020, 74,8 %; Wien–Moskau 750 und 590, 79,0 %; Wien–Rom 720 und 560, 78,0 %; Wien–Brüssel 690 und 440, 63,5 %; Wien–Madrid 650 und 560, 87,3 %; Wien–Kopenhagen 590 und 450, 77,1 %; Wien–Dubai 580 und 410, 71,4 %.](fig:sitzplaetze)
+    prompt: Ordnen Sie den vier Aussagen für das Jahr 2019 jeweils die passende Flugstrecke aus A bis F zu.
+    type: match
+    rows:
+      - Auf dieser Flugstrecke wurden mehr als doppelt so viele Fluggäste befördert wie auf der Flugstrecke *Wien–Moskau*.
+      - Auf dieser Flugstrecke war die Anzahl der unbesetzten Sitzplätze am kleinsten.
+      - Auf dieser Flugstrecke war die Anzahl der beförderten Fluggäste größer als $650\,000$ und kleiner als 1,1 Millionen.
+      - Auf dieser Flugstrecke war mehr als ein Drittel der angebotenen Sitzplätze unbesetzt.
+    options:
+      - "*Wien–Berlin*"
+      - "*Wien–Madrid*"
+      - "*Wien–Brüssel*"
+      - "*Wien–Kopenhagen*"
+      - "*Wien–London*"
+      - "*Wien–Rom*"
+    correct: [E, B, A, C]
+    topic: WS 1.1
+    suggested: [topic]

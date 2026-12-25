@@ -1,0 +1,21 @@
+title: Graph einer Polynomfunktion
+text: |
+  Eine Polynomfunktion 4. Grades $f$ hat folgende Eigenschaften:
+
+  - $f$ hat an der Stelle $x = -3$ ein lokales Maximum.
+  - Der Graph von $f$ ist symmetrisch bezüglich der senkrechten Achse.
+figures:
+  koordinatensystem: {page: 9, box: [185, 268, 435, 505]}
+  loesung: {from: LO, page: 10, box: [185, 135, 435, 370]}
+items:
+  - prompt: |
+      Skizzieren Sie im nachstehenden Koordinatensystem im Intervall $[-4;\ 4]$ den Graphen einer solchen Polynomfunktion $f$.
+
+      ![Leeres Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht f(x) von −4 bis 4.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f beginnt bei ungefähr (−4|0,5), hat einen Hochpunkt bei ungefähr (−3|3,5), schneidet die x-Achse knapp links von −1, hat einen Tiefpunkt bei (0|−1,5), steigt symmetrisch dazu bis zum zweiten Hochpunkt bei ungefähr (3|3,5) und endet bei ungefähr (4|0,5).](fig:loesung)
+
+      *Der Graph (Polynomfunktion 4. Grades) muss klar erkennbar an den Stellen $-3$ und $3$ jeweils ein Maximum haben und symmetrisch bezüglich der senkrechten Achse verlaufen.*
+    topic: FA 4.4
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Bit-Kombinationen
+text: Ein Computer rechnet mit sogenannten *Bits*. Ein Bit kann entweder den Wert 0 oder den Wert 1 annehmen. Eine beliebige Abfolge aus acht Bits wird *Byte* genannt.
+items:
+  - prompt: Kreuzen Sie diejenige Interpretation an, die im gegebenen Sachzusammenhang für $\dbinom{8}{3}$ zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - $\dbinom{8}{3}$ gibt die Wahrscheinlichkeit an, dass in einem Byte die ersten drei Bit 1er sind.
+      - $\dbinom{8}{3}$ gibt die Wahrscheinlichkeit an, dass in einem Byte genau drei 1er hintereinander auftreten.
+      - $\dbinom{8}{3}$ gibt die Wahrscheinlichkeit an, dass in einem Byte genau drei 1er enthalten sind.
+      - $\dbinom{8}{3}$ gibt die Anzahl der Möglichkeiten an, dass in einem Byte genau drei 1er enthalten sind.
+      - $\dbinom{8}{3}$ gibt die Anzahl der Möglichkeiten an, dass in einem Byte genau drei 1er hintereinander auftreten.
+      - $\dbinom{8}{3}$ gibt die Anzahl der Möglichkeiten an, dass in einem Byte die ersten drei Bit 1er sind.
+    correct: [4]
+    topic: WS 2.4
+    suggested: [topic]

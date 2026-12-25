@@ -1,0 +1,16 @@
+title: Geradengleichungen
+text: |
+  Gegeben sind die Geraden $g$ und $h$ mit den Gleichungen $g\colon X = \begin{pmatrix} 1 \\ 0 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ mit $t \in \mathbb{R}$ und $h\colon X = \begin{pmatrix} 2 \\ b \end{pmatrix} + s \cdot \begin{pmatrix} a \\ 2 \end{pmatrix}$ mit $s \in \mathbb{R}$.
+  Die Geraden $g$ und $h$ sind identisch.
+items:
+  - prompt: Ermitteln Sie die reellen Zahlen $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [2, 1]
+    solution: |
+      $a = 2$
+      $b = 1$
+    topic: AG 3.4
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Tangentensteigung
+text: Die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ ist eine Polynomfunktion vom Grad $n$ mit $n \geq 2$.
+items:
+  - prompt: Kreuzen Sie die beiden Grenzwerte an, die jedenfalls gleich der Steigung der Tangente an den Graphen der Funktion $f$ an der Stelle $x = 5$ sind.
+    type: choice
+    pick: 2
+    options:
+      - $\displaystyle\lim_{x_1 \to 5} \dfrac{f(x_1) - f(5)}{5 - x_1}$
+      - $\displaystyle\lim_{h \to 0} \dfrac{f(5 + h) - f(5)}{5 + h}$
+      - $\displaystyle\lim_{h \to 5} \dfrac{f(5 + h) - f(5)}{h}$
+      - $\displaystyle\lim_{x_1 \to 5} \dfrac{f(x_1) - f(5)}{x_1 - 5}$
+      - $\displaystyle\lim_{h \to 0} \dfrac{f(5 + h) - f(5)}{h}$
+    correct: [4, 5]
+    topic: AN 1.2
+    suggested: [topic]

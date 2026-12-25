@@ -1,0 +1,74 @@
+title: Sauerstoffverbrauch von Säugetieren
+text: Bei Säugetieren gibt es einen Zusammenhang zwischen der Körpermasse und dem Sauerstoffverbrauch.
+figures:
+  intensitaet: {page: 32, box: [178, 125, 462, 364]}
+  loesung: {from: LO, page: 31, box: [180, 228, 465, 468]}
+  aenderungsrate: {page: 33, box: [100, 170, 540, 306]}
+items:
+  - id: a1
+    text: |
+      Für ein Säugetier, das sich im Beobachtungszeitraum nicht bewegt, kann der Sauerstoffverbrauch in Abhängigkeit von der Körpermasse $m$ näherungsweise durch eine Funktion $S\colon \mathbb{R}^+ \to \mathbb{R}^+, m \mapsto S(m)$ beschrieben werden ($m$ in kg, $S(m)$ in L/h).
+
+      Für Katzen und Hunde mit einer Körpermasse $m$ in kg gilt annähernd:
+
+      $S(m) = a \cdot m^{0,75}$
+
+      $a$ … positive Konstante
+
+      Die Körpermasse eines bestimmten Hundes ist doppelt so groß wie die einer bestimmten Katze.
+    prompt: Berechnen Sie, um wie viel Prozent der Sauerstoffverbrauch dieses Hundes höher als der dieser Katze ist.
+    type: number
+    sentence: __1__ %
+    correct: [68..68.2]
+    solution: |
+      $2^{0,75} = 1,6817...$
+
+      Der Sauerstoffverbrauch dieses Hundes ist um rund 68,2 % höher als der dieser Katze.
+    topic: FA 3.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Funktion $I\colon \mathbb{R}^+ \to \mathbb{R}^+$ beschreibt die Stoffwechselintensität von Säugetieren in Abhängigkeit von ihrer Körpermasse $m$ $\left(m \text{ in kg}, I(m) \text{ in } \dfrac{\text{L}}{\text{h} \cdot \text{kg}}\right)$.
+
+      In der nachstehenden Abbildung ist der Graph von $I$ dargestellt.
+
+      ![Koordinatensystem mit Gitter, waagrecht m in kg von 0 bis 7, senkrecht I(m) in L/(h·kg) von 0 bis 1,8. Der Graph von I fällt nahe der senkrechten Achse von ungefähr 1,6 sehr steil ab und verläuft dann immer flacher, ungefähr durch die Punkte (0,2|1), (0,5|0,77), (1|0,65), (2|0,55), (3,4|0,48), (5|0,44) und (7|0,4). Der Punkt „Ratte“ liegt auf dem Graphen bei m_R ≈ 0,2 in der Höhe 1, der Punkt „Katze“ bei m_K ≈ 3,4 in der Höhe 0,48.](fig:intensitaet)
+
+      *Quelle: Sadava, David E., David M. Hillis et al.: Purves Biologie. Herausgegeben von Jürgen Markl. 10. Auflage. Berlin u. a.: Springer 2019, S. 1201 (adaptiert).*
+
+      Die Körpermasse einer Ratte wird mit $m_\text{R}$ und die einer Katze mit $m_\text{K}$ bezeichnet.
+      Für eine bestimmte Körpermasse $m_1$ ist $I'(m_1)$ gleich der mittleren Änderungsrate von $I$ im Intervall $[m_\text{R};\ m_\text{K}]$.
+    prompt: Ermitteln Sie $m_1$ mithilfe der obigen Abbildung.
+    type: number
+    sentence: $m_1 =$ __1__ kg
+    correct: [0.8..1.2]
+    solution: |
+      ![Eingezeichnet sind strichliert die Sekante durch die Punkte „Ratte“ und „Katze“ und die dazu parallele Tangente an den Graphen von I. Ihr Berührpunkt liegt an der Stelle m = 1.](fig:loesung)
+
+      $m_1 = 1$ kg
+      Toleranzbereich in kg: $[0,8;\ 1,2]$
+    topic: AN 1.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für ein Säugetier, das sich bewegt, wird die momentane Änderungsrate des Sauerstoffverbrauchs in Abhängigkeit von der Zeit $t$ näherungsweise durch die lineare Funktion $u\colon [0;\ t_1] \to \mathbb{R}$ mit $t_1 \in \mathbb{R}^+$ beschrieben ($t$ in min, $u(t)$ in L/min).
+
+      Es gilt: $u(0) = d$ mit $d \in \mathbb{R}^+$
+
+      Der Graph von $u$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem ohne Gitter, waagrecht t in min, senkrecht u(t) in L/min. Der Graph von u ist eine steigende Strecke. Sie beginnt auf der senkrechten Achse in der Höhe d oberhalb von 0 und endet an der Stelle t₁. Von ihrem Endpunkt führt eine senkrechte Linie zur waagrechten Achse.](fig:aenderungsrate)
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung von $\displaystyle\int_0^{t_1} u(t)\,\mathrm{d}t$ auf. Verwenden Sie dabei $t_1$, $u(t_1)$ und $d$.
+
+      $\displaystyle\int_0^{t_1} u(t)\,\mathrm{d}t =$ ?
+    type: self_assessed
+    solution: $\displaystyle\int_0^{t_1} u(t)\,\mathrm{d}t = \dfrac{(u(t_1) + d) \cdot t_1}{2}$
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c2
+    prompt: Interpretieren Sie $\displaystyle\int_0^{t_1} u(t)\,\mathrm{d}t$ im gegebenen Sachzusammenhang unter Angabe der zugehörigen Einheit.
+    type: self_assessed
+    solution: Der Ausdruck gibt den Sauerstoffverbrauch in L im Intervall $[0;\ t_1]$ an.
+    topic: AN 4.3
+    suggested: [topic]

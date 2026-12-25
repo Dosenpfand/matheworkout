@@ -1,0 +1,9 @@
+title: Länge einer Kerze
+text: |
+  Eine zylinderförmige Kerze hat zum Zeitpunkt $t = 0$ eine Länge von 10 cm. Nach einer Brenndauer von 120 min hat die Kerze eine Länge von 4 cm.
+  Die lineare Funktion $L$ beschreibt modellhaft die Länge der Kerze in Abhängigkeit von der Brenndauer $t$ mit $0 \leq t \leq 200$ ($t$ in min, $L(t)$ in cm).
+items:
+  - prompt: Stellen Sie eine Funktionsgleichung von $L$ auf.
+    type: self_assessed
+    solution: $L(t) = 10 - \dfrac{1}{20} \cdot t$
+    topic: FA 2.1

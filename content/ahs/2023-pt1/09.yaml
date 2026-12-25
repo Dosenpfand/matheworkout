@@ -1,0 +1,14 @@
+title: Parameter einer quadratischen Funktion
+text: Der Graph der quadratischen Funktion $f$ mit der Funktionsgleichung $f(x) = a \cdot x^2 + b$ hat im Punkt $S = (0 \mid -2)$ ein lokales Minimum und verläuft durch den Punkt $P = (1 \mid 0)$.
+items:
+  - prompt: Ermitteln Sie die reellen Parameter $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [2, -2]
+    solution: |
+      $a = 2$
+      $b = -2$
+    topic: FA 3.2
+    suggested: [topic]

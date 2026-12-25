@@ -1,0 +1,25 @@
+title: Glücksrad
+text: |
+  In der Mitte des unten abgebildeten Glücksrads ist ein Zeiger montiert. Für jede Drehung des Zeigers gilt:
+  Der Zeiger bleibt in jedem Sektor mit der Wahrscheinlichkeit $\dfrac{1}{8}$ stehen.
+
+  Die Gewinne, die ausbezahlt werden, wenn der Zeiger im entsprechenden Sektor stehen bleibt, sind auf dem nachstehend abgebildeten Glücksrad angeschrieben ($a \in \mathbb{R}^+$).
+
+  ![Glücksrad mit acht gleich großen Sektoren und einem Zeiger in der Mitte. Die Sektoren sind von oben im Uhrzeigersinn beschriftet mit € 0, € a, € 0, € 2 · a, € 0, € a, € 4 · a, € a.](fig:gluecksrad)
+
+  Der Zeiger wird 1-mal gedreht.
+
+  Die Zufallsvariable $X$ gibt dabei die Höhe des ausbezahlten Gewinns an.
+  Für den Erwartungswert in Euro gilt: $E(X) = 4,5$
+figures:
+  gluecksrad: {page: 25, box: [238, 226, 383, 368]}
+items:
+  - prompt: Ermitteln Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [4]
+    solution: |
+      $4,5 = a \cdot \dfrac{3}{8} + 2 \cdot a \cdot \dfrac{1}{8} + 4 \cdot a \cdot \dfrac{1}{8}$
+
+      $a = 4$
+    topic: WS 3.1

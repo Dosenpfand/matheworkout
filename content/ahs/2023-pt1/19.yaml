@@ -1,0 +1,18 @@
+title: Monatsgehälter
+text: |
+  Ein bestimmtes Unternehmen hat zwei Abteilungen.
+
+  In der ersten Abteilung gibt es 14 Angestellte und in der zweiten Abteilung gibt es 26 Angestellte.
+
+  Über die Monatsgehälter der Angestellten ist Folgendes bekannt:
+
+  - Das arithmetische Mittel der Monatsgehälter aller 40 Angestellten beträgt € 2.280,50.
+  - Das arithmetische Mittel der Monatsgehälter der Angestellten der zweiten Abteilung beträgt € 2.200,00.
+items:
+  - prompt: Berechnen Sie das arithmetische Mittel $\overline{x}$ der Monatsgehälter der Angestellten der ersten Abteilung.
+    type: number
+    sentence: $\overline{x} =$ __1__ €
+    correct: [2430]
+    solution: $\overline{x} =$ 2.430,00 €
+    topic: WS 1.3
+    suggested: [topic]

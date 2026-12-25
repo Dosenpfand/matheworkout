@@ -1,0 +1,18 @@
+title: Jahreszinssatz
+text: |
+  Das Kapital $K_0$ wächst exponentiell mit dem gleichbleibenden Jahreszinssatz $i$.
+  Nach $n$ Jahren erreicht das Kapital den Wert $K_n$, der mit der nachstehenden Formel berechnet werden kann.
+
+  $K_n = K_0 \cdot (1 + i)^n$ mit $n \in \mathbb{N}$
+
+  Nach 6 Jahren hat das Kapital $K_0$ um insgesamt 8,62 % zugenommen.
+items:
+  - prompt: Ermitteln Sie den Jahreszinssatz $i$.
+    type: number
+    sentence: $i =$ __1__
+    correct: [0.0138..0.014]
+    solution: |
+      $1,0862 = (1 + i)^6$
+      $i = 0,0138...$
+    topic: FA 5.1
+    suggested: [range]

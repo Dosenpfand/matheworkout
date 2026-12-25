@@ -1,0 +1,15 @@
+title: Grafische Darstellung von Vektoren
+text: In der unten stehenden Abbildung sind die zwei Vektoren $\vec{a}$ und $\vec{c}$ als Pfeile ausgehend vom Punkt $P$ dargestellt.
+figures:
+  vektoren: {page: 6, box: [180, 250, 440, 425]}
+  loesung: {from: LO, page: 7, box: [180, 135, 440, 308]}
+items:
+  - prompt: |
+      Zeichnen Sie ausgehend vom Punkt $P$ den Vektor $\vec{b}$ als Pfeil so ein, dass gilt:
+      $\vec{a} + \vec{b} = \vec{c}$
+
+      ![Quadratisches Gitter ohne Achsen. Vom Punkt P aus zeigt der Vektor a zwei Kästchen nach rechts und der Vektor c drei Kästchen nach unten.](fig:vektoren)
+    type: self_assessed
+    solution: "![Der Vektor b zeigt vom Punkt P aus zwei Kästchen nach links und drei Kästchen nach unten.](fig:loesung)"
+    topic: AG 3.3
+    suggested: [topic]

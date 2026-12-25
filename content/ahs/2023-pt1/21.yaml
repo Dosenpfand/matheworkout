@@ -1,0 +1,17 @@
+title: Kartenspiel
+text: |
+  Für die 8 Karten eines Kartenspiels gilt:
+
+  - 3 Karten sind mit „1“ beschriftet.
+  - 3 Karten sind mit „2“ beschriftet.
+  - 2 Karten sind mit „3“ beschriftet.
+
+  Diese 8 Karten werden gemischt. Anschließend werden 2 Karten aufgedeckt.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit dafür, dass mindestens 1 der 2 aufgedeckten Karten mit einer ungeraden Zahl beschriftet ist.
+    type: number
+    sentence: __1__
+    correct: [0.89..0.9]
+    solution: $1 - \dfrac{3}{8} \cdot \dfrac{2}{7} = \dfrac{25}{28} = 0,8928...$
+    topic: WS 2.3
+    suggested: [range]

@@ -1,0 +1,16 @@
+title: Flugtickets
+text: |
+  Ein Fünftel der Tickets für einen bestimmten Flug wird an Privatpersonen vergeben, der Rest an Reiseunternehmen.
+
+  Jedes Ticket für ein Reiseunternehmen ist um 5 % billiger als ein Ticket für eine Privatperson.
+
+  Die Variable $x$ gibt den Preis pro Ticket für eine Privatperson an.
+items:
+  - prompt: |
+      Geben Sie einen Term zur Berechnung des durchschnittlichen Preises pro Ticket in Abhängigkeit von $x$ an.
+
+      durchschnittlicher Preis pro Ticket: ?
+    type: self_assessed
+    solution: "durchschnittlicher Preis pro Ticket: $\\dfrac{1}{5} \\cdot x + \\dfrac{4}{5} \\cdot x \\cdot 0,95 \\quad (= 0,96 \\cdot x)$"
+    topic: AG 2.1
+    suggested: [topic]

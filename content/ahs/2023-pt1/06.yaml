@@ -1,0 +1,20 @@
+title: Dreieck
+text: |
+  In der nachstehenden nicht maßstabgetreuen Abbildung ist ein rechtwinkeliges Dreieck dargestellt. Die Winkel werden in Grad gemessen, die Seitenlängen in cm.
+
+  ![Rechtwinkeliges Dreieck mit der waagrechten Kathete a = 15 unten, der senkrechten Kathete b = 36 rechts und der Hypotenuse c = 39 links. Der rechte Winkel liegt rechts unten zwischen a und b, der Winkel α oben zwischen b und c, der Winkel β links unten zwischen a und c.](fig:dreieck)
+figures:
+  dreieck: {page: 8, box: [245, 167, 375, 340]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $\sin(\alpha) = \dfrac{5}{13}$
+      - $\cos(\beta) = \dfrac{5}{12}$
+      - $\tan(\alpha) = \dfrac{12}{5}$
+      - $\sin(90° - \beta) = \dfrac{15}{36}$
+      - $\cos(90° - \alpha) = \dfrac{15}{39}$
+    correct: [1, 5]
+    topic: AG 4.1
+    suggested: [topic]

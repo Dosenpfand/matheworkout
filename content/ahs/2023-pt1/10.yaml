@@ -1,0 +1,15 @@
+title: Nullstellen, Extremstellen und Wendestellen
+text: Die Anzahl der reellen Nullstellen, der lokalen Extremstellen und der Wendestellen einer Polynomfunktion hängt unter anderem von ihrem Grad ab.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Jede Polynomfunktion vom Grad 1 hat genau 1 lokale Extremstelle.
+      - Jede Polynomfunktion vom Grad 2 hat mindestens 1 reelle Nullstelle.
+      - Jede Polynomfunktion vom Grad 3 hat mindestens 1 reelle Nullstelle.
+      - Jede Polynomfunktion vom Grad 4 hat genau 3 lokale Extremstellen.
+      - Jede Polynomfunktion vom Grad 5 hat mindestens 1 Wendestelle.
+    correct: [3, 5]
+    topic: FA 4.4
+    suggested: [topic]

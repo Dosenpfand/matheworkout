@@ -1,0 +1,15 @@
+title: Radfahrerin
+text: |
+  Die differenzierbare Funktion $v\colon \mathbb{R}_0^+ \to \mathbb{R}_0^+, t \mapsto v(t)$ beschreibt modellhaft die Geschwindigkeit einer Radfahrerin auf ihrer Fahrt zur Schule in Abhängigkeit von der Zeit ($t$ in s, $v(t)$ in m/s).
+
+  Für alle $t \in [0;\ 6]$ gilt: $v'(t) > 0$
+items:
+  - prompt: Beschreiben Sie die Bedeutung der angegebenen Ungleichung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Die Geschwindigkeit der Radfahrerin nimmt (zu jedem Zeitpunkt) im Zeitintervall $[0;\ 6]$ zu.
+
+      *oder:*
+
+      Die Beschleunigung/momentane Änderungsrate der Geschwindigkeit der Radfahrerin ist (zu jedem Zeitpunkt) im Zeitintervall $[0;\ 6]$ positiv.
+    topic: AN 1.3

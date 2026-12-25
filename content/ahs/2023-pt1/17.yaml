@@ -1,0 +1,25 @@
+title: Punkte auf einem Graphen
+text: |
+  Nachstehend ist der Graph der Polynomfunktion 3. Grades $f$ dargestellt. Zusätzlich sind vier Punkte mit den $x$-Koordinaten $0$, $x_1$, $x_2$ und $x_3$ eingezeichnet. Diese vier Punkte sind charakteristische Punkte des Graphen (Schnittpunkte mit den Achsen, Extrempunkte, Wendepunkt).
+
+  ![Der Graph von f kommt von links oben, berührt die x-Achse im Ursprung O und verläuft dann oberhalb der x-Achse nach rechts oben durch den Punkt an der Stelle x₁ bis zum Punkt an der Stelle x₂, der doppelt so hoch liegt wie jener bei x₁. Danach verläuft er nach rechts unten und schneidet an der Stelle x₃ die x-Achse. Die Stellen 0, x₁, x₂ und x₃ haben gleiche Abstände.](fig:graph)
+figures:
+  graph: {page: 19, box: [185, 180, 435, 338]}
+items:
+  - prompt: Ordnen Sie den vier Stellen $0$, $x_1$, $x_2$ und $x_3$ jeweils die zutreffende Aussage aus A bis F zu.
+    type: match
+    rows:
+      - $0$
+      - $x_1$
+      - $x_2$
+      - $x_3$
+    options:
+      - An dieser Stelle ist die erste Ableitung gleich null und die zweite Ableitung negativ.
+      - An dieser Stelle sind die erste und die zweite Ableitung negativ.
+      - An dieser Stelle ist die erste Ableitung gleich null und die zweite Ableitung positiv.
+      - An dieser Stelle sind die erste und die zweite Ableitung positiv.
+      - An dieser Stelle sind die erste und die zweite Ableitung gleich null.
+      - An dieser Stelle ist die erste Ableitung positiv und die zweite Ableitung gleich null.
+    correct: [C, F, A, B]
+    topic: AN 3.3
+    suggested: [topic]

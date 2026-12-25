@@ -1,0 +1,23 @@
+title: Windrad
+text: |
+  Die Spitzen der Rotorblätter von Windrädern bewegen sich auf einer Kreisbahn, deren Durchmesser als *Rotordurchmesser* bezeichnet wird.
+
+  Die Funktion $h\colon \mathbb{R} \to \mathbb{R}, t \mapsto h(t)$ beschreibt modellhaft die Höhe der Spitze eines der Rotorblätter eines bestimmten Windrads über dem Boden in Abhängigkeit von der Zeit $t$ ($t$ in s, $h(t)$ in m).
+
+  Der Funktionsgraph von $h$ ist in der nachstehenden Abbildung dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 12, senkrecht h(t) in m von 0 bis 180. Der wellenförmige Graph von h verläuft durch die Punkte (0|100), (3|160), (6|100), (9|40) und (12|100) und steigt danach weiter.](fig:hoehe)
+figures:
+  hoehe: {page: 14, box: [165, 240, 460, 450]}
+items:
+  - prompt: Geben Sie mithilfe der obigen Abbildung den Rotordurchmesser sowie die Zeit, die ein Rotorblatt für eine volle Umdrehung benötigt, an.
+    type: number
+    sentence: |
+      Rotordurchmesser: __1__ m
+      Zeit für eine volle Umdrehung: __2__ s
+    correct: [120, 12]
+    solution: |
+      Rotordurchmesser: 120 m
+      Zeit für eine volle Umdrehung: 12 s
+    topic: FA 6.3
+    suggested: [topic]

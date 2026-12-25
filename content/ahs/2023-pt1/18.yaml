@@ -1,0 +1,22 @@
+title: Flächeninhalt
+text: |
+  Nachstehend ist der Graph der Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit ganzzahligen Nullstellen dargestellt.
+
+  ![Koordinatensystem mit Gitter, x von −6 bis 6, senkrecht f(x) von −6 bis 6. Der Graph von f kommt von links oben, schneidet die x-Achse bei −4, verläuft durch die Punkte (−3|−2,6), (−2|−3) und (−1|−1,9), durch den Ursprung und durch die Punkte (1|1,9), (2|3) und (3|2,6), schneidet die x-Achse bei 4 und fällt weiter. Grau markiert sind die beiden Bereiche zwischen dem Graphen und der x-Achse: von −4 bis 0 unterhalb und von 0 bis 4 oberhalb der x-Achse.](fig:graph)
+
+  Die Flächeninhalte der beiden grau markierten Bereiche sind gleich groß.
+figures:
+  graph: {page: 20, box: [140, 150, 480, 482]}
+items:
+  - prompt: Kreuzen Sie die beiden Ausdrücke an, mit denen der Flächeninhalt des gesamten grau markierten Bereichs berechnet werden kann.
+    type: choice
+    pick: 2
+    options:
+      - $2 \cdot \displaystyle\int_0^4 f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_0^4 f(x)\,\mathrm{d}x - \int_{-4}^0 f(x)\,\mathrm{d}x$
+      - $2 \cdot \displaystyle\int_{-4}^0 f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_{-4}^0 f(x)\,\mathrm{d}x - \int_0^4 f(x)\,\mathrm{d}x$
+      - $\left|\displaystyle\int_{-4}^4 f(x)\,\mathrm{d}x\right|$
+    correct: [1, 2]
+    topic: AN 4.3
+    suggested: [topic]

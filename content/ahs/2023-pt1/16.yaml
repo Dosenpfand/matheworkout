@@ -1,0 +1,15 @@
+title: Ableitungsfunktion
+text: |
+  In der unten stehenden Abbildung ist der Graph der konstanten Ableitungsfunktion $f'$ einer Funktion $f$ dargestellt. Für die Funktion $f$ gilt: $f(0) = 2$
+figures:
+  ableitung: {page: 18, box: [178, 226, 445, 445]}
+  loesung: {from: LO, page: 19, box: [178, 135, 445, 352]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den Graphen der Funktion $f$ ein.
+
+      ![Koordinatensystem mit Gitter, x von −3 bis 4, senkrecht f(x) und f′(x) von −3 bis 3. Der Graph von f′ ist eine waagrechte Gerade in der Höhe −2.](fig:ableitung)
+    type: self_assessed
+    solution: "![Der Graph von f ist eine fallende Gerade durch die Punkte (0|2), (1|0) und (2|−2).](fig:loesung)"
+    topic: AN 3.2
+    suggested: [topic]

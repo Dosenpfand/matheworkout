@@ -1,0 +1,22 @@
+title: Zufallsversuch
+text: |
+  Bei einem bestimmten Zufallsversuch tritt als Ergebnis entweder „Erfolg“ oder „Misserfolg“ ein.
+  Die Zufallsvariable $X$ gibt an, wie oft „Erfolg“ eintritt, wenn dieser Zufallsversuch 7-mal durchgeführt wird.
+items:
+  - prompt: Ordnen Sie den vier Wahrscheinlichkeiten jeweils die jedenfalls gleich große Wahrscheinlichkeit aus A bis F zu.
+    type: match
+    rows:
+      - $P(X < 3)$
+      - $P(X \leq 3)$
+      - $P(X \geq 3)$
+      - $P(X > 3)$
+    options:
+      - $P(X > 2)$
+      - $1 - P(X \leq 4)$
+      - $P(X \leq 2)$
+      - $P(X = 3) + P(X > 4)$
+      - $P(X = 4) + P(X \geq 5)$
+      - $1 - P(X > 3)$
+    correct: [C, F, A, E]
+    topic: WS 3.1
+    suggested: [topic]

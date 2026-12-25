@@ -1,0 +1,69 @@
+title: Fitnessuhren
+text: Fitnessuhren sind Armbanduhren, die bei sportlichen Aktivitäten verwendet werden können.
+figures:
+  bergtour: {page: 29, box: [215, 247, 425, 325]}
+  histogramm: {page: 30, box: [155, 285, 485, 552]}
+  loesung: {from: LO, page: 30, box: [160, 50, 480, 320]}
+items:
+  - id: a1
+    text: |
+      Eine 3,1 km lange Bergtour führt vom Start auf 680 m Seehöhe zu einem Gipfelhaus auf $1\,820$ m Seehöhe. Der dabei zurückgelegte Weg wird modellhaft als geradlinig mit konstanter Steigung angenommen und ist in der nachstehenden Skizze (nicht maßstabgetreu) dargestellt.
+
+      ![Rechtwinkeliges Dreieck mit waagrechter Kathete unten und senkrechter Kathete rechts, der rechte Winkel liegt rechts unten. Die Hypotenuse führt vom Punkt „Start“ links unten zum Punkt „Gipfelhaus“ rechts oben und ist mit 3,1 km beschriftet.](fig:bergtour)
+
+      Der Weg der Bergtour weist eine Steigung von $a$ % auf.
+    prompt: Ermitteln Sie $a$.
+    type: number
+    sentence: $a =$ __1__ %
+    correct: [39.5..40]
+    solution: |
+      $\sqrt{3\,100^2 - 1\,140^2} = 2\,882,7...$
+      $a = \dfrac{1\,140}{2\,882,7...} = 0,395...$
+      $a = 39,5...$ %
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Fitnessuhr *Sporty* ist besonders beliebt.
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person in Österreich eine Fitnessuhr *Sporty* besitzt, beträgt $p$.
+
+      Im Rahmen einer Studie werden 160 zufällig ausgewählte Personen in Österreich befragt.
+
+      Die binomialverteilte Zufallsvariable $X$ gibt die Anzahl derjenigen Personen unter den 160 Befragten an, die eine Fitnessuhr *Sporty* besitzen.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass jedenfalls eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Wahrscheinlichkeit, dass von den 160 Befragten niemand eine Fitnessuhr *Sporty* besitzt, beträgt __1__; mit __2__ wird die Wahrscheinlichkeit berechnet, dass von den 160 Befragten mindestens 2 eine Fitnessuhr *Sporty* besitzen.
+    options:
+      - - $1 - p$
+        - $p^{160}$
+        - $(1 - p)^{160}$
+      - - $1 - \left[\dbinom{160}{0} \cdot p^0 \cdot (1 - p)^{160} + \dbinom{160}{1} \cdot p \cdot (1 - p)^{159}\right]$
+        - $\dbinom{160}{0} \cdot p^0 \cdot (1 - p)^{160} + \dbinom{160}{1} \cdot p \cdot (1 - p)^{159}$
+        - $\dbinom{160}{2} \cdot p^2 \cdot (1 - p)^{158}$
+    correct: [3, 1]
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Fitnessuhren zeigen unter anderem den Kalorienverbrauch bei einer sportlichen Aktivität an. Im Rahmen einer Studie wird bei 60 Personen die prozentuelle Abweichung des tatsächlichen Kalorienverbrauchs bei einer sportlichen Aktivität vom jeweiligen Messergebnis ihrer Fitnessuhren untersucht.
+      Diese Abweichungen mit den jeweils zugehörigen absoluten Häufigkeiten sind in der nachstehenden Tabelle nach Klassen zusammengefasst.
+
+      | Abweichung in % | absolute Häufigkeit |
+      |:---:|:---:|
+      | $[0;\ 20)$ | 24 |
+      | $[20;\ 30)$ | 30 |
+      | $[30;\ 50]$ | 6 |
+    prompt: |
+      Erstellen Sie ein Histogramm, in dem für die drei oben angegebenen Klassen die relativen Häufigkeiten als Flächeninhalte von Rechtecken dargestellt sind.
+
+      ![Leeres Koordinatensystem mit Gitter: waagrecht die Abweichung in % von 0 bis 50 mit Gitterlinien alle 5, senkrecht 0 bis 0,055 mit Gitterlinien alle 0,005 und Beschriftungen alle 0,01.](fig:histogramm)
+    type: self_assessed
+    solution: "![Histogramm mit drei Rechtecken: von 0 bis 20 mit der Höhe 0,02, von 20 bis 30 mit der Höhe 0,05 und von 30 bis 50 mit der Höhe 0,005.](fig:loesung)"
+    topic: WS 1.2
+    suggested: [topic]
+  - id: c2
+    prompt: Begründen Sie, warum der Median der Datenliste (die der obigen Tabelle zugrunde liegt) im Intervall $[20;\ 30)$ liegen muss.
+    type: self_assessed
+    solution: Sortiert man die zugrunde liegende Datenliste aufsteigend, dann ist der Median das arithmetische Mittel des 30. und 31. Wertes. Da beide im Intervall $[20;\ 30)$ liegen, liegt auch das arithmetische Mittel dieser beiden Werte in diesem Intervall.
+    topic: WS 1.4
+    suggested: [topic]

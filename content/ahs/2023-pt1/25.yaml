@@ -1,0 +1,66 @@
+title: Schwimmbecken
+text: In einem Freibad gibt es verschiedene Schwimmbecken.
+figures:
+  wasserrutsche: {page: 28, box: [182, 92, 455, 320]}
+items:
+  - id: a1
+    text: |
+      Das Volumen eines bestimmten quaderförmigen Schwimmbeckens kann mithilfe der Gleichung $V = a^2 \cdot h$ berechnet werden.
+
+      $a$ … Seitenlänge der quadratischen Grundfläche
+      $h$ … Tiefe des Schwimmbeckens
+
+      Betrachtet werden die Funktion $V\colon \mathbb{R}^+ \to \mathbb{R}^+, a \mapsto V(a)$ bei konstantem $h$ und die Funktion $h\colon \mathbb{R}^+ \to \mathbb{R}^+, V \mapsto h(V)$ bei konstantem $a$.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Funktion $V$ ist eine __1__, die Funktion $h$ ist eine __2__.
+    options:
+      - - lineare Funktion
+        - quadratische Funktion
+        - Quadratwurzelfunktion
+      - - lineare Funktion
+        - quadratische Funktion
+        - Quadratwurzelfunktion
+    correct: [2, 1]
+    topic: FA 1.2
+    suggested: [topic]
+  - id: b1
+    text: Zum Füllen eines anderen Schwimmbeckens werden $p$ Pumpen verwendet, die pro Stunde jeweils die gleiche Wassermenge in das Schwimmbecken pumpen. Für $p = 2$ beträgt die Fülldauer 19 h.
+    prompt: |
+      Stellen Sie unter Verwendung der Anzahl $p$ der Pumpen eine Formel zur Berechnung der Fülldauer $T$ (in h) auf.
+
+      $T =$ ?
+    type: self_assessed
+    solution: $T = \dfrac{38}{p}$
+    topic: FA 3.4
+    suggested: [topic]
+  - id: b2
+    text: Die Wassermenge in diesem Schwimmbecken nimmt durch Verdunstung und durch betriebsbedingte Ursachen ab. Dabei beschreibt die Funktion $W\colon [0;\ 10] \to \mathbb{R}$ mit $W(t) = -\dfrac{1}{96} \cdot t^3 + \dfrac{1}{4} \cdot t^2 - \dfrac{35}{24} \cdot t$ modellhaft die momentane Änderungsrate der Wassermenge zum Zeitpunkt $t$ an einem bestimmten Tag ($t$ in h, $W(t)$ in m³/h).
+    prompt: Ermitteln Sie die Abnahme der Wassermenge (in m³) im Zeitintervall $[0;\ 6]$.
+    type: number
+    sentence: __1__ m³
+    correct: [11.6..11.63 or -11.63..-11.6]
+    solution: |
+      $\left|\displaystyle\int_0^6 W(t)\,\mathrm{d}t\right| = 11,625$
+
+      Die Abnahme der Wassermenge im Zeitintervall $[0;\ 6]$ beträgt 11,625 m³.
+
+      *$-11,625$ m³ ist ebenso als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In der nachstehenden Abbildung ist das seitliche Profil einer bestimmten Wasserrutsche modellhaft dargestellt.
+
+      ![Koordinatensystem ohne Zahlen, waagrecht x in m, senkrecht f(x) in m. Der Graph von f, beschriftet mit „Wasserrutsche“, beginnt auf der senkrechten Achse an seiner höchsten Stelle, verläuft dort waagrecht, fällt nach rechts und läuft waagrecht auf der x-Achse aus.](fig:wasserrutsche)
+
+      Das seitliche Profil der Wasserrutsche ist durch den Graphen der Funktion $f\colon [0;\ 5] \to \mathbb{R}$ mit $f(x) = \dfrac{8}{125} \cdot x^3 - \dfrac{12}{25} \cdot x^2 + 4$ gegeben ($x$ in m, $f(x)$ in m).
+    prompt: Ermitteln Sie die Stelle $x_1$, an der die Wasserrutsche am steilsten bergab verläuft.
+    type: number
+    sentence: $x_1 =$ __1__
+    correct: [2.5]
+    solution: |
+      $f''(x) = 0$
+      $x_1 = 2,5$
+    topic: AN 3.3
+    suggested: [topic]

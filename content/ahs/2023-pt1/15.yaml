@@ -1,0 +1,19 @@
+title: Produktionskosten
+text: |
+  Die monatlichen Fixkosten eines Betriebs für die Produktion von Erfrischungsgetränken betragen € 200.000.
+  Die Funktion $K$ beschreibt modellhaft die monatlichen Gesamtkosten für diese Produktion (in Euro) in Abhängigkeit von der Produktionsmenge $x$.
+  Die Grenzkosten für diese Produktion werden durch die Funktion $K'$ beschrieben.
+
+  $K'(x) = 0,003 \cdot x^2 - 6 \cdot x + 3\,500$
+
+  $x$ … Produktionsmenge in Mengeneinheiten
+  $K'(x)$ … Grenzkosten bei der Produktionsmenge $x$ in Euro pro Mengeneinheit
+items:
+  - prompt: |
+      Stellen Sie eine Funktionsgleichung von $K$ auf.
+
+      $K(x) =$ ?
+    type: self_assessed
+    solution: $K(x) = 0,001 \cdot x^3 - 3 \cdot x^2 + 3\,500 \cdot x + 200\,000$
+    topic: AN 3.1
+    suggested: [topic]

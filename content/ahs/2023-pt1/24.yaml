@@ -1,0 +1,21 @@
+title: Binomialverteilung
+text: Gegeben sind die fünf Zufallsvariablen $X_1$, $X_2$, $X_3$, $X_4$ und $X_5$, die nur ganzzahlige Werte von 0 bis 8 annehmen. Deren Wahrscheinlichkeitsverteilungen sind in den unten stehenden Abbildungen dargestellt.
+figures:
+  verteilung-1: {page: 26, box: [188, 268, 379, 350]}
+  verteilung-2: {page: 26, box: [188, 354, 379, 436]}
+  verteilung-3: {page: 26, box: [188, 440, 379, 521]}
+  verteilung-4: {page: 26, box: [188, 525, 379, 607]}
+  verteilung-5: {page: 26, box: [188, 611, 379, 692]}
+items:
+  - prompt: Kreuzen Sie die beiden Abbildungen an, die einer Binomialverteilung entsprechen können.
+    type: choice
+    pick: 2
+    options:
+      - "![Stabdiagramm von P(X₁ = k) für k von 0 bis 8: Alle neun Stäbe sind gleich hoch.](fig:verteilung-1)"
+      - "![Stabdiagramm von P(X₂ = k) für k von 0 bis 8: Die Stäbe bei 0 und 8 sind am höchsten und gleich hoch. Zur Mitte hin werden die Stäbe von beiden Seiten her gleichmäßig niedriger, der Stab bei 4 ist am niedrigsten.](fig:verteilung-2)"
+      - "![Stabdiagramm von P(X₃ = k) für k von 0 bis 8: Der Stab bei 4 ist am höchsten. Die Stäbe bei 3 und 5, bei 2 und 6 sowie bei 1 und 7 sind jeweils gleich hoch und werden nach außen niedriger, bei 0 und 8 ist die Höhe fast 0.](fig:verteilung-3)"
+      - "![Stabdiagramm von P(X₄ = k) für k von 0 bis 8: Die Stäbe bei 1 und 2 sind am höchsten, jene bei 0 und 3 etwas niedriger. Danach werden die Stäbe bis 6 niedriger, bei 6 und 7 sind sie sehr niedrig, bei 8 ist der Stab wieder höher, etwa so hoch wie bei 5.](fig:verteilung-4)"
+      - "![Stabdiagramm von P(X₅ = k) für k von 0 bis 8: Bei 0 ist die Höhe fast 0, dann werden die Stäbe bis 5 immer höher. Der Stab bei 5 ist am höchsten, danach werden die Stäbe bei 6, 7 und 8 immer niedriger, bei 8 ist der Stab sehr niedrig.](fig:verteilung-5)"
+    correct: [3, 5]
+    topic: WS 3.2
+    suggested: [topic]
