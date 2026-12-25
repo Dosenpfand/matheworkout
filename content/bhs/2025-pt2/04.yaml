@@ -1,0 +1,96 @@
+title: Minigolf
+figures:
+  flugbahn: {page: 8, box: [88, 168, 554, 283]}
+  welle: {page: 8, box: [203, 612, 437, 746]}
+  loesung-achsen-1: {from: LO, page: 7, box: [206, 409, 438, 540]}
+  loesung-achsen-2: {from: LO, page: 7, box: [206, 570, 438, 699]}
+  bahn: {page: 9, box: [118, 114, 520, 226]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden nicht maßstabgetreuen Abbildung ist eine bestimmte Minigolfbahn modellhaft in der Ansicht von der Seite dargestellt.
+
+      ![Koordinatensystem, x und y in m. Die Rampe ist ein graues rechtwinkeliges Dreieck: Sie beginnt bei x = −1,4 auf der x-Achse und steigt geradlinig bis zum Punkt P auf der y-Achse an. Von P aus verläuft der strichlierte Graph von f als nach oben gewölbter Bogen, auf dem der Ball eingezeichnet ist, bis zum Punkt R bei x = 3,2. Dort ist ein Netz befestigt.](fig:flugbahn)
+
+      Nach dem Abschlag rollt der Ball zuerst über die Rampe und fliegt danach in Richtung des Netzes.
+
+      Die Steigung der Rampe ist konstant.
+
+      Für einen bestimmten Schlag kann die Flugbahn des Balles näherungsweise durch die Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x + c$ beschrieben werden.
+
+      Dabei gilt:
+
+      - Die Flugbahn beginnt im Punkt $P = (0 \mid 0,6)$ und hat dort die gleiche Steigung wie die Rampe.
+      - Die Flugbahn verläuft durch den Punkt $R = (3,2 \mid 1,05)$.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      I: $f(0) = 0,6$
+      II: $f(3,2) = 1,05$
+
+      $f'(x) = 2 \cdot a \cdot x + b$
+      Steigung der Rampe: $\dfrac{0,6}{1,4} = \dfrac{3}{7}$
+
+      III: $f'(0) = \dfrac{3}{7}$
+
+      *oder:*
+
+      I: $c = 0,6$
+      II: $a \cdot 3,2^2 + b \cdot 3,2 + c = 1,05$
+      III: $b = \dfrac{3}{7}$
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: Für die Modellierung eines wellenförmigen Hindernisses wird eine Cosinusfunktion verwendet.
+    prompt: |
+      Ergänzen Sie in der nachstehenden Abbildung die zwei Koordinatenachsen so, dass der Graph eine Funktion $f$ mit $f(x) = \cos(x)$ darstellt.
+
+      ![Wellenförmiger Graph von f in einem Gitter ohne Koordinatenachsen. Ein Kästchen ist π/2 breit und 1 hoch. Der Graph beginnt links in einem Tiefpunkt. 2 Kästchen weiter rechts liegt ein Hochpunkt, nach 4 Kästchen ein Tiefpunkt, nach 6 Kästchen ein Hochpunkt und nach 8 Kästchen endet der Graph in einem Tiefpunkt. Die Hochpunkte liegen 2 Kästchen über den Tiefpunkten.](fig:welle)
+    type: self_assessed
+    solution: |
+      ![Die waagrechte Achse verläuft in halber Höhe zwischen Hoch- und Tiefpunkten, die senkrechte Achse durch den linken Hochpunkt.](fig:loesung-achsen-1)
+
+      *oder:*
+
+      ![Die waagrechte Achse verläuft in halber Höhe zwischen Hoch- und Tiefpunkten, die senkrechte Achse durch den rechten Hochpunkt.](fig:loesung-achsen-2)
+
+      *Im Hinblick auf die Punktevergabe ist es nicht erforderlich, die Koordinatenachsen zu beschriften.*
+    topic: "3.10"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Eine bestimmte Minigolfbahn hat die Form eines Rechtecks, an das ein Teil eines Kreises mit dem Kreismittelpunkt $M$ angeschlossen ist (siehe nachstehende nicht maßstabgetreue Abbildung in der Ansicht von oben, Abmessungen in cm).
+
+      ![Rechteck mit der Länge ℓ und der Breite 60. An die rechte Seite schließt ein Kreisbogen um M an, der durch die beiden rechten Eckpunkte verläuft; M liegt rechts vom Rechteck. Die Strecken von diesen beiden Eckpunkten nach M sind jeweils 50 lang. Der Winkel zwischen der rechten Rechteckseite und jeder dieser Strecken ist α, der Winkel zwischen den beiden Strecken in M ist β. L ist die Länge der gesamten Bahn von der linken Rechteckseite bis zum äußersten Punkt des Kreisbogens rechts.](fig:bahn)
+    prompt: Kreuzen Sie die zutreffende Gleichung an.
+    type: choice
+    pick: 1
+    options:
+      - $2 \cdot \alpha + \beta = 90°$
+      - $\sin(\alpha) = \cos(\beta)$
+      - $\alpha = \arccos\left(\dfrac{3}{5}\right)$
+      - $L = \ell + 100$
+      - $\tan(\alpha) = \dfrac{30}{\sqrt{50^2 - 30^2}}$
+    correct: [3]
+    topic: "2.12"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Bei manchen Minigolfbahnen wird der Ball von einer Stahlplatte aus abgeschlagen.
+
+      Eine quaderförmige Stahlplatte mit den Abmessungen 500 mm × 400 mm × 3 mm hat eine Masse von 4,8 kg.
+    prompt: Berechnen Sie die Dichte des verwendeten Stahles in kg/m³.
+    type: number
+    sentence: __1__ kg/m³
+    correct: [8000]
+    solution: |
+      Berechnung des Volumens in mm³: $V = 500 \cdot 400 \cdot 3 = 600\,000$
+      $600\,000\ \text{mm}^3 = 0,0006\ \text{m}^3$
+
+      $\varrho = \dfrac{m}{V}$
+
+      $\varrho = \dfrac{4,8}{0,0006} = 8\,000$
+
+      Die Dichte beträgt 8 000 kg/m³.
+    topic: "1.3"
+    suggested: [topic]

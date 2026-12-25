@@ -1,0 +1,83 @@
+title: Seepocken
+text: Seepocken sind Krebstiere, die im Meer leben. Sobald die Seepocken aus dem Ei geschlüpft sind, durchlaufen sie mehrere sogenannte *Larvenstadien*, bis sie das Erwachsenenstadium erreichen.
+figures:
+  volumen: {page: 7, box: [170, 148, 468, 347]}
+items:
+  - id: a1
+    text: |
+      Die Dauer des letzten Larvenstadiums hängt unter anderem von der Wassertemperatur ab. Für eine bestimmte Art von Seepocken kann dieser Zusammenhang modellhaft durch die lineare Funktion $L$ beschrieben werden.
+
+      $T$ … Wassertemperatur in °C
+      $L(T)$ … Dauer des letzten Larvenstadiums bei der Wassertemperatur $T$ in Tagen
+
+      Für $L$ gelten folgende zwei Bedingungen:
+
+      - $L(10) = 16$
+      - $L'(10) = -1$
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Ausgehend von den beiden oben genannten Bedingungen kann man ermitteln, dass bei einer Wassertemperatur von __1__ das letzte Larvenstadium etwa __2__ dauert.
+    options:
+      - - 10 °C
+        - 11 °C
+        - 16 °C
+      - - 15 Tage
+        - 17 Tage
+        - 26 Tage
+    correct: [2, 1]
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für andere Arten von Seepocken kann der Zusammenhang zwischen der Dauer des letzten Larvenstadiums $L$ und der Wassertemperatur $T$ modellhaft durch die nachstehende Formel beschrieben werden.
+
+      $L = \dfrac{a}{T^b}$
+
+      $L$ … Dauer des letzten Larvenstadiums
+      $T$ … Wassertemperatur ($T > 0$)
+      $a, b$ … positive Parameter
+    prompt: |
+      Vervollständigen Sie die nachstehende Formel so, dass sie äquivalent zur obigen Formel ist.
+
+      $L = a \cdot \boxed{\phantom{mm}}^{\,\boxed{\phantom{mm}}}$
+    type: self_assessed
+    solution: |
+      $L = a \cdot T^{-b}$
+
+      *Äquivalente Darstellungen sind ebenfalls als richtig zu werten.*
+    topic: "2.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die zeitliche Entwicklung des Volumens einer bestimmten Art von Seepocken im Erwachsenenstadium kann modellhaft durch die Funktion $V$ beschrieben werden (siehe nachstehende Abbildung).
+
+      $t$ … Zeit in Monaten mit $0 \leq t \leq 12$
+      $V(t)$ … Volumen einer Seepocke zur Zeit $t$ in mm³
+
+      ![Graph von V, V(t) in mm³ über t in Monaten von 0 bis 12. Der Graph verläuft ungefähr durch die Punkte (0 | 0), (1 | 0,5), (2 | 2,8), (2,5 | 10), (3 | 11,6), (4 | 12), (8 | 12,4), (10 | 13,1) und (12 | 14,7).](fig:volumen)
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung die mittlere Änderungsrate von $V$ im Zeitintervall $[1;\ 4]$. Geben Sie das Ergebnis mit der zugehörigen Einheit an.
+    type: self_assessed
+    solution: |
+      $\dfrac{V(4) - V(1)}{4 - 1} = \dfrac{12 - 0,5}{3} = 3,83...$
+
+      Die mittlere Änderungsrate beträgt rund 3,8 mm³/Monat.
+
+      *Toleranzbereich:* $[3,6;\ 3,9]$
+    topic: "4.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Tragen Sie die richtigen Zeichen („>“, „<“ oder „=“) in die dafür vorgesehenen Kästchen ein.
+    type: gaps
+    sentence: |
+      $V'(3)$ __1__ $0$
+      $V''(3)$ __2__ $0$
+    options:
+      - - $>$
+        - $<$
+        - $=$
+      - - $>$
+        - $<$
+        - $=$
+    correct: [1, 2]
+    topic: "4.4"
+    suggested: [topic]

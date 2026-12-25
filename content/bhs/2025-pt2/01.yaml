@@ -1,0 +1,68 @@
+title: Kartenspiele
+figures:
+  baum: {page: 3, box: [115, 235, 525, 388]}
+  loesung-baum: {from: LO, page: 4, box: [118, 130, 528, 282]}
+items:
+  - id: a1
+    text: |
+      Ein bestimmtes Kartenspiel mit 52 Karten enthält genau 4 Asse.
+
+      Elisa zieht nach dem Zufallsprinzip und ohne Zurücklegen 2 Karten aus diesem Kartenspiel.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm mit den Ausgängen Ass (jeweils links) und kein Ass (jeweils rechts). Erste Stufe: Ass leeres Kästchen, kein Ass 48/52. Zweite Stufe nach Ass: Ass leeres Kästchen, kein Ass leeres Kästchen. Zweite Stufe nach kein Ass: Ass leeres Kästchen, kein Ass 47/51.](fig:baum)
+    type: number
+    sentence: |
+      Erste Karte Ass: __1__
+      Erste Karte Ass, zweite Karte Ass: __2__
+      Erste Karte Ass, zweite Karte kein Ass: __3__
+      Erste Karte kein Ass, zweite Karte Ass: __4__
+    correct: [0.0769..0.077, 0.0588..0.059, 0.94..0.942, 0.078..0.0785]
+    solution: "![Erste Stufe: Ass 4/52, kein Ass 48/52. Nach Ass: Ass 3/51, kein Ass 48/51. Nach kein Ass: Ass 4/51, kein Ass 47/51.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: a2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Elisa mindestens 1 Ass zieht.
+    type: number
+    sentence: __1__
+    correct: [0.149..0.15]
+    solution: |
+      $1 - \dfrac{48}{52} \cdot \dfrac{47}{51} = 0,1493...$
+
+      Die Wahrscheinlichkeit, dass Elisa mindestens 1 Ass zieht, beträgt rund 14,9 %.
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Bei einem anderen Kartenspiel ist jede Karte mit genau 1 der 4 Symbole *Herz*, *Karo*, *Pik* und *Kreuz* beschriftet. Zu jedem dieser 4 Symbole gibt es gleich viele Karten.
+
+      Marija führt mit den Karten aus diesem Kartenspiel folgenden Versuch 5-mal durch:
+      Sie zieht nach dem Zufallsprinzip eine Karte und notiert, ob diese Karte eine *Herz*-Karte ist. Dann legt sie diese Karte zurück und mischt die Karten.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Marija dabei genau 1-mal eine *Herz*-Karte zieht.
+    type: number
+    sentence: __1__
+    correct: [0.395..0.4]
+    solution: |
+      Binomialverteilung mit $n = 5$, $p = 0,25$
+      $X$ … Anzahl der gezogenen *Herz*-Karten
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X = 1) = 0,3955...$
+      Die Wahrscheinlichkeit, dass Marija bei diesen 5 Versuchen genau 1 *Herz*-Karte zieht, beträgt rund 39,6 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Mit dem Ausdruck __1__ berechnet man __2__.
+    options:
+      - - $4 \cdot \dfrac{1}{5}$
+        - $5 \cdot \dfrac{1}{4}$
+        - $1 - \left(\dfrac{1}{4}\right)^5$
+      - - die Wahrscheinlichkeit für das Ziehen von genau 5 *Herz*-Karten
+        - die Wahrscheinlichkeit für das Ziehen von mindestens 1 *Herz*-Karte
+        - den Erwartungswert für die Anzahl der gezogenen *Herz*-Karten
+    correct: [2, 3]
+    topic: "5.5"
+    suggested: [topic]

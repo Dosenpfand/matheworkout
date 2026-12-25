@@ -1,0 +1,62 @@
+title: Orchideen
+text: Orchideen sind beliebte Zimmerpflanzen.
+figures:
+  blatt: {page: 4, box: [160, 198, 480, 376]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden nicht maßstabgetreuen Abbildung ist ein Blatt einer bestimmten Orchideenart modellhaft in der Ansicht von oben dargestellt.
+
+      ![Blatt in einem Koordinatensystem (x und y in cm) mit dem Ursprung O in der Blattmitte. Der obere Rand ist der Graph von f, der untere Rand der Graph von g. Beide Ränder sind Bögen, die einander links und rechts auf der x-Achse treffen; der Abstand dieser beiden Endpunkte beträgt 22 cm.](fig:blatt)
+
+      Die obere Begrenzungslinie dieses Blattes kann durch den Graphen der Funktion $f$ beschrieben werden.
+
+      $f(x) = -\dfrac{9}{242} \cdot x^2 + \dfrac{9}{2}$
+      $x, f(x)$ … Koordinaten in cm
+
+      Das Blatt ist symmetrisch zur $x$-Achse. Die untere Begrenzungslinie kann durch den Graphen der Funktion $g$ beschrieben werden.
+    prompt: |
+      Geben Sie eine Gleichung der Funktion $g$ an.
+
+      $g(x) =$ ?
+    type: self_assessed
+    solution: |
+      $g(x) = \dfrac{9}{242} \cdot x^2 - \dfrac{9}{2}$
+
+      *oder:*
+
+      $g(x) = -f(x)$
+    topic: "3.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie den Inhalt der dargestellten Fläche des Blattes.
+    type: number
+    sentence: __1__ cm²
+    correct: [132]
+    solution: |
+      $2 \cdot \displaystyle\int_{-11}^{11} f(x)\,\mathrm{d}x = 132$
+
+      Der Inhalt der Fläche des Blattes beträgt 132 cm².
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Eine Blumenhandlung bietet die Orchideenarten A und B an. Der Preis für eine Pflanze der Orchideenart A beträgt € 20. Der Preis für eine Pflanze der Orchideenart B beträgt € 40.
+
+      Am Valentinstag hat die Blumenhandlung folgendes Angebot:
+      Auf Orchideen gibt es einen Preisnachlass von 30 %. Bei einem Kauf von mehr als 5 Orchideen gibt es auf den reduzierten Preis einen weiteren Preisnachlass von 5 %.
+
+      Gerlinde kauft am Valentinstag $n_\text{A}$ Pflanzen der Orchideenart A und $n_\text{B}$ Pflanzen der Orchideenart B. Sie kauft mehr als 5 Orchideen und bezahlt dafür insgesamt $K$ Euro.
+    prompt: |
+      Stellen Sie mithilfe von $n_\text{A}$ und $n_\text{B}$ eine Formel zur Berechnung von $K$ auf.
+
+      $K =$ ?
+    type: self_assessed
+    solution: |
+      $K = (20 \cdot n_\text{A} + 40 \cdot n_\text{B}) \cdot 0,7 \cdot 0,95$
+
+      *oder:*
+
+      $K = 13,3 \cdot n_\text{A} + 26,6 \cdot n_\text{B}$
+    topic: "2.6"
+    suggested: [topic]

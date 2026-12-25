@@ -1,0 +1,126 @@
+title: Wölfe
+text: Galt der Wolf in Österreich und in Deutschland bis zum Ende des 20. Jahrhunderts als praktisch ausgerottet, so konnten dort seit Beginn des 21. Jahrhunderts wieder Wölfe nachgewiesen werden.
+figures:
+  mengen: {page: 17, box: [96, 410, 350, 624]}
+  loesung-mengen: {from: LO, page: 12, box: [194, 278, 450, 494]}
+  kreisdiagramm: {page: 18, box: [200, 146, 440, 280]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind die Anzahlen der nachgewiesenen Wolfsrudel in Deutschland für einige Jahre angegeben.
+
+      | Jahr | Anzahl der nachgewiesenen Wolfsrudel |
+      |:---:|:---:|
+      | 2010 | 7 |
+      | 2011 | 14 |
+      | 2012 | 18 |
+      | 2013 | 25 |
+      | 2014 | 31 |
+      | 2015 | 47 |
+      | 2016 | 60 |
+      | 2017 | 77 |
+      | 2018 | 105 |
+
+      Die zeitliche Entwicklung der Anzahl an nachgewiesenen Wolfsrudeln soll näherungsweise durch die Exponentialfunktion $f$ beschrieben werden.
+
+      $f(t) = a \cdot b^t$
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2010
+      $f(t)$ … Anzahl der nachgewiesenen Wolfsrudel zur Zeit $t$
+      $a, b$ … positive Parameter
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der Funktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: $f(t) = 8,90 \cdot 1,372^t$ *(Parameter gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    text: Im Jahr 2019 konnten 128 Wolfsrudel tatsächlich nachgewiesen werden. Jemand ermittelt die Anzahl der Wolfsrudel im Jahr 2019 mithilfe der Funktion $f$.
+    prompt: Ermitteln Sie, um wie viel der so ermittelte Wert größer als der tatsächlich nachgewiesene Wert für das Jahr 2019 ist.
+    type: number
+    sentence: __1__
+    correct: [25.3..26]
+    solution: |
+      $f(9) - 128 = 25,60...$
+
+      Der ermittelte Wert ist um rund 25,6 größer als der tatsächliche Wert.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der Verein *Österreichzentrum Bär, Wolf, Luchs* untersucht unter anderem das Vorkommen von Wölfen in Österreich.
+
+      Bei den Nachweisen unterscheidet man zwischen Fotonachweis und DNA-Nachweis. Zusätzlich wird erhoben, ob sich Wölfe langfristig in einem Bundesland angesiedelt haben (siehe nachstehende Tabelle für das Jahr 2020).
+
+      | Bundesland | Fotonachweis | DNA-Nachweis | langfristige Ansiedelung |
+      |:---|:---|:---|:---|
+      | Burgenland | nein | nein | nein |
+      | Kärnten | ja | ja | nein |
+      | Niederösterreich | ja | ja | nein |
+      | Oberösterreich | ja | ja | nein |
+      | Salzburg | nein | ja | ja |
+      | Steiermark | ja | ja | nein |
+      | Tirol | ja | ja | ja |
+      | Vorarlberg | ja | ja | ja |
+      | Wien | nein | nein | nein |
+    prompt: |
+      Tragen Sie im nachstehenden Venn-Diagramm die fehlenden Anzahlen in die fünf dafür vorgesehenen Kästchen ein.
+
+      ![Venn-Diagramm: Im Rechteck G liegen drei einander überlappende Ellipsen D (oben), F (links unten) und L (rechts unten). In den drei äußeren Bereichen der Ellipsen steht jeweils 0. Fünf leere Kästchen: links oben im Rechteck neben den Ellipsen, in der Überlappung links (F und D), in der Überlappung rechts (D und L), in der Mitte (alle drei Ellipsen) und in der Überlappung unten (F und L). Grau sind die drei Bereiche mit der Zahl 0 und der Bereich mit dem unteren Kästchen; alles andere ist weiß.](fig:mengen)
+
+      $G$ … Menge aller Bundesländer
+      $F$ … Menge der Bundesländer mit Fotonachweis
+      $D$ … Menge der Bundesländer mit DNA-Nachweis
+      $L$ … Menge der Bundesländer mit langfristiger Ansiedelung
+    type: number
+    sentence: |
+      Kästchen links oben im Rechteck: __1__
+      linkes Kästchen in den Ellipsen: __2__
+      rechtes Kästchen in den Ellipsen: __3__
+      mittleres Kästchen in den Ellipsen: __4__
+      unteres Kästchen in den Ellipsen: __5__
+    correct: [2, 4, 1, 2, 0]
+    solution: "![Im Kästchen außerhalb der Ellipsen steht 2, im linken Kästchen (F und D ohne L) 4, im rechten (D und L ohne F) 1, im mittleren (F, D und L) 2 und im unteren (F und L ohne D) 0.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie die im obigen Venn-Diagramm grau markierte Menge in Mengensymbolik an.
+    type: self_assessed
+    solution: $\bigl((F \cup L) \backslash D\bigr) \cup \bigl(D \backslash (F \cup L)\bigr)$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b3
+    prompt: Geben Sie alle Bundesländer an, die in der Menge $G \backslash (F \cup L \cup D)$ liegen.
+    type: self_assessed
+    solution: Burgenland, Wien
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c1
+    text: Einer Umfrage aus dem Jahr 2019 zufolge stehen 69 % der befragten Personen der Rückkehr des Wolfes positiv gegenüber. 9 % der befragten Personen haben dazu keine Meinung. Alle anderen befragten Personen stehen der Rückkehr des Wolfes ablehnend gegenüber.
+    prompt: |
+      Berechnen Sie den im nachstehenden Kreisdiagramm eingezeichneten Winkel $\alpha$.
+
+      ![Kreisdiagramm, in dem nur ein Sektor eingezeichnet ist. Er ist mit „Ablehnung der Rückkehr des Wolfes“ beschriftet und hat den Mittelpunktswinkel α.](fig:kreisdiagramm)
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [79.2]
+    solution: $\alpha = 360° \cdot 0,22 = 79,2°$
+    topic: "5.1"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Die Ablehnung gegenüber Wölfen wird häufig mit Schäden, die Wölfe verursachen, begründet.
+
+      Im Jahr 2020 sind 262 der rund 400 000 in Österreich gehaltenen Schafe von Wölfen gerissen worden.
+    prompt: Berechnen Sie, wie viel Promille der im Jahr 2020 in Österreich gehaltenen Schafe von Wölfen gerissen worden sind.
+    type: number
+    sentence: __1__ ‰
+    correct: [0.65..0.7]
+    solution: |
+      $\dfrac{262}{400\,000} = 0,000655 = 0,655$ ‰
+
+      Im Jahr 2020 sind rund 0,7 ‰ der in Österreich gehaltenen Schafe von Wölfen gerissen worden.
+    topic: "1.5"
+    suggested: [topic, range]

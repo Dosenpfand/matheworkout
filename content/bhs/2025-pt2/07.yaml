@@ -1,0 +1,83 @@
+title: Spiele
+text: Bei unterschiedlichen Spielen werden verschiedene Spielmaterialien (z. B. Spielfiguren, Würfel, Karten …) verwendet.
+figures:
+  spielfiguren: {page: 14, box: [182, 232, 456, 347]}
+items:
+  - id: a1
+    text: |
+      Beim Spiel *Fang den Hut* werden drehkegelförmige Spielfiguren verwendet. Im Laufe des Spieles werden Spielfiguren gefangen und aufeinandergestapelt (siehe nachstehende Abbildungen).
+
+      ![Zwei Fotos: links mehrere einzeln stehende kegelförmige Spielfiguren, rechts ein Stapel aus mehreren übereinandergesteckten Spielfiguren.](fig:spielfiguren)
+
+      *Bildquelle: BMB*
+
+      Die Höhe eines solchen Stapels kann durch die arithmetische Folge $(a_n)$ beschrieben werden.
+
+      | Anzahl $n$ der Spielfiguren | Höhe $a_n$ des Stapels mit $n$ Spielfiguren in cm |
+      |:---:|:---:|
+      | 1 | 3,5 |
+      | 6 | 4,75 |
+    prompt: Erstellen Sie ein explizites Bildungsgesetz für diese Folge $(a_n)$.
+    type: self_assessed
+    solution: |
+      $\dfrac{4,75 - 3,5}{5} = 0,25$
+
+      $a_n = 3,5 + (n - 1) \cdot 0,25$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    text: Lydia stapelt am Ende des Spieles 17 Spielfiguren aufeinander.
+    prompt: Berechnen Sie die Höhe dieses Stapels.
+    type: number
+    sentence: __1__ cm
+    correct: [7.5]
+    solution: $a_{17} = 3,5 + (17 - 1) \cdot 0,25 = 7,5$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a3
+    text: Franzi hat mithilfe der Daten aus der obigen Tabelle ein Bildungsgesetz für eine geometrische Folge $(b_n)$ erstellt und behauptet fälschlich, damit die Höhe des Stapels der 17 Spielfiguren berechnen zu können.
+    prompt: Zeigen Sie, dass die Höhe des Stapels der 17 Spielfiguren bei einer Berechnung mithilfe der geometrischen Folge $(b_n)$ größer ist als bei einer Berechnung mithilfe der arithmetischen Folge $(a_n)$.
+    type: self_assessed
+    solution: |
+      $\sqrt[5]{\dfrac{4,75}{3,5}} = 1,06298...$
+
+      $3,5 \cdot 1,06298...^{17-1} = 9,299... > 7,5$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einer bestimmten Bibliothek können verschiedene Spiele ausgeliehen werden. Im Zuge der Ausleihe gehen immer wieder Teile verloren.
+
+      In der nachstehenden Tabelle sind die Anzahl der pro Ausleihe verloren gegangenen Teile und die zugehörige Wahrscheinlichkeit angegeben.
+
+      $X$ … Anzahl der pro Ausleihe verloren gegangenen Teile
+
+      | $k$ | $P(X = k)$ |
+      |:---:|:---:|
+      | 0 | 0,84 |
+      | 1 | 0,09 |
+      | 2 | 0,06 |
+      | 3 | 0,01 |
+      | $> 3$ | ? |
+    prompt: Tragen Sie in der obigen Tabelle die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [0]
+    solution: |
+      | $k$ | $P(X = k)$ |
+      |:---:|:---:|
+      | 0 | 0,84 |
+      | 1 | 0,09 |
+      | 2 | 0,06 |
+      | 3 | 0,01 |
+      | $> 3$ | 0 |
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [0.24]
+    solution: $E(X) = 0 \cdot 0,84 + 1 \cdot 0,09 + 2 \cdot 0,06 + 3 \cdot 0,01 = 0,24$
+    topic: B_P_5.2
+    suggested: [topic]

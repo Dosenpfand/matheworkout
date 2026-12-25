@@ -1,0 +1,74 @@
+title: Forellen
+figures:
+  diagramme: {page: 12, box: [155, 186, 488, 410]}
+  loesung-boxplot: {from: LO, page: 10, box: [168, 128, 476, 206]}
+  koerpermasse: {page: 13, box: [168, 94, 472, 316]}
+items:
+  - id: a1
+    text: |
+      Für eine wissenschaftliche Untersuchung wurden 29 Forellen gefangen und ihre Körperlängen gemessen. Die Ergebnisse der Messungen sind in den nachstehenden Diagrammen veranschaulicht.
+
+      ![Oben ein Stabdiagramm mit der Anzahl der Forellen je Körperlänge in cm: 25 cm 1, 26 cm 1, 27 cm 2, 28 cm 4, 29 cm 0, 30 cm 2, 31 cm 3, 32 cm 3, 33 cm 4, 34 cm 5, 35 cm 1, 36 cm 2, 37 cm 0, 38 cm 0, 39 cm 1. Darunter ein unvollständiger Boxplot über derselben Skala: Die Antennen enden bei 25 cm und 39 cm, das Rechteck reicht von 28 cm bis 34 cm, der Strich im Rechteck fehlt.](fig:diagramme)
+    prompt: Vervollständigen Sie den obigen Boxplot durch Einzeichnen des Medians.
+    type: self_assessed
+    solution: "![Boxplot mit dem Median als senkrechtem Strich im Rechteck bei 32 cm.](fig:loesung-boxplot)"
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für eine bestimmte Forellenart kann die Körperlänge in Abhängigkeit vom Alter modellhaft durch die Funktion $L$ beschrieben werden.
+
+      $L(t) = 81 \cdot \left(1 - e^{-0,28 \cdot (t - 1,5)}\right)$ mit $2,5 \leq t \leq 8$
+
+      $t$ … Alter in Jahren
+      $L(t)$ … Körperlänge im Alter $t$ in cm
+    prompt: Berechnen Sie die Körperlänge einer solchen Forelle im Alter von 7 Jahren.
+    type: number
+    sentence: __1__ cm
+    correct: [63.6..64]
+    solution: |
+      $L(7) = 63,63...$
+
+      Die Körperlänge im Alter von 7 Jahren beträgt rund 63,6 cm.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Für eine bestimmte Forellenart kann der Zusammenhang zwischen der Körperlänge und der Körpermasse modellhaft durch die Polynomfunktion 3. Grades $m$ beschrieben werden.
+
+      ![Graph von m, m(x) in kg über x in cm, senkrechte Achse ohne Zahlen. Auf dem Graphen liegen die Punkte P bei x = 50 und Q bei x = 110 und dazwischen ein Punkt an der Stelle x₁. Die Gerade g₁ verläuft durch P und Q, die Gerade g₂ durch den Punkt bei x₁. Beide Geraden sind mit dem Zeichen für Parallelität markiert.](fig:koerpermasse)
+
+      $m(x) = 0,00001 \cdot x^3 + 0,0002 \cdot x^2 - 0,013 \cdot x + 0,2$
+
+      $x$ … Körperlänge in cm
+      $m(x)$ … Körpermasse bei der Körperlänge $x$ in kg
+
+      Die Gerade $g_1$ verläuft durch die Punkte $P = (50 \mid m(50))$ und $Q = (110 \mid m(110))$.
+      Die Gerade $g_2$ ist die Tangente an den Graphen von $m$ an der Stelle $x_1$.
+      $g_2$ ist parallel zu $g_1$.
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $m(x_1) = \dfrac{m(110) - m(50)}{2}$
+      - $m'(x_1) = m'(50)$
+      - $m'(x_1) = \dfrac{m(110) - m(50)}{60}$
+      - $m'(x_1) = \dfrac{m(110) - m(50)}{m(50)}$
+      - $m''(x_1) = 0$
+    correct: [3]
+    topic: "4.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie mithilfe von $m$ diejenige Körperlänge, bei der eine Körpermasse von 9 kg zu erwarten ist.
+    type: number
+    sentence: __1__ cm
+    correct: [93.8..94]
+    solution: |
+      $m(x) = 9$ *oder* $0,00001 \cdot x^3 + 0,0002 \cdot x^2 - 0,013 \cdot x + 0,2 = 9$
+
+      Berechnung mittels Technologieeinsatz:
+      $x = 93,82...$
+
+      Bei einer Körperlänge von rund 93,8 cm ist eine Körpermasse von 9 kg zu erwarten.
+    topic: "2.11"
+    suggested: [topic, range]

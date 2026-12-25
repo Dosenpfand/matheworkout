@@ -1,0 +1,87 @@
+title: Nachhaltige Entwicklungsziele
+text: Die Vereinten Nationen haben im Jahr 2015 mehrere Ziele für eine weltweite nachhaltige Entwicklung vorgegeben.
+figures:
+  weltbevoelkerung: {page: 10, box: [150, 546, 492, 756]}
+items:
+  - id: a1
+    text: |
+      Das erste Ziel der Vereinten Nationen ist es, die sogenannte *extreme Armut* weltweit zu beenden.
+
+      Zu Beginn des Jahres 1993 lebten gemäß den Daten der Vereinten Nationen 1,9 Milliarden Menschen in extremer Armut, zu Beginn des Jahres 2017 waren es 689 Millionen Menschen.
+
+      Die zeitliche Entwicklung der Anzahl der Menschen, die in extremer Armut leben, kann näherungsweise durch die lineare Funktion $A$ beschrieben werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für den Beginn des Jahres 1993
+      $A(t)$ … Anzahl der Menschen, die in extremer Armut leben, zur Zeit $t$ in Millionen
+    prompt: Stellen Sie mithilfe der oben angegebenen Daten eine Funktionsgleichung von $A$ auf.
+    type: self_assessed
+    solution: $A(t) = 1\,900 - \dfrac{1\,211}{24} \cdot t$
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    text: Spätestens im Jahr 2030 soll es keine extreme Armut mehr geben.
+    prompt: Überprüfen Sie nachweislich mithilfe der Funktion $A$, ob dieses Ziel vor dem Beginn des Jahres 2030 erreicht wird.
+    type: self_assessed
+    solution: |
+      $A(37) = 33,04...$
+      $33,04... > 0$
+
+      *oder:*
+
+      $A(t) = 0$ *oder* $1\,900 - \dfrac{1\,211}{24} \cdot t = 0$
+      $t = 37,6...$
+
+      Das Ziel wird nicht vor dem Beginn des Jahres 2030 erreicht.
+    topic: "3.2"
+    suggested: [topic]
+  - id: a3
+    text: |
+      In der nachstehenden Abbildung ist die Entwicklung der Weltbevölkerung und der Anzahl der Menschen, die in extremer Armut leben, dargestellt.
+
+      ![Zwei Linien über den Jahren 1993 bis 2017, senkrechte Achse in Milliarden Menschen. Weltbevölkerung ungefähr: 1993 5,3; 2000 5,9; 2005 6,4; 2010 6,8; 2017 7,5. Menschen, die in extremer Armut leben, ungefähr: 1993 1,9; 2000 1,7; 2005 1,4; 2010 1,1; 2017 0,7.](fig:weltbevoelkerung)
+    prompt: Ermitteln Sie für das Jahr 2000 mithilfe der obigen Abbildung den prozentuellen Anteil der Menschen, die in extremer Armut leben, an der Weltbevölkerung.
+    type: number
+    sentence: __1__ %
+    correct: [25..32]
+    solution: |
+      $\dfrac{1,7}{5,9} = 0,288... \approx 29\ \%$
+
+      *Toleranzbereich:* $[25\ \%;\ 32\ \%]$
+    topic: "1.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Das zweite Ziel der Vereinten Nationen ist es, den Hunger weltweit zu beenden.
+
+      Während viele Menschen Hunger leiden, werden jährlich weltweit 1,3 Milliarden Tonnen Lebensmittel weggeworfen.
+
+      1,3 Milliarden Tonnen $= 1,3 \cdot 10^{\,\boxed{\phantom{mm}}}$ kg
+    prompt: Tragen Sie die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [12]
+    solution: $1,3 \cdot 10^{12}$ kg
+    topic: "1.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Das dritte Ziel der Vereinten Nationen ist es, die Gesundheit der Menschen zu fördern.
+      Unter anderem konnte die Kindersterblichkeit in einem Zeitraum von 25 Jahren auf ein Drittel der Kindersterblichkeit zu Beginn dieses Zeitraums gesenkt werden.
+
+      Die Kindersterblichkeit in diesem Zeitraum kann näherungsweise durch die Exponentialfunktion $K$ beschrieben werden.
+
+      $K(t) = a \cdot b^t$
+
+      $t$ … Zeit in Jahren
+      $K(t)$ … Kindersterblichkeit zur Zeit $t$
+      $a, b$ … positive Parameter
+    prompt: Berechnen Sie den Parameter $b$.
+    type: number
+    sentence: $b =$ __1__
+    correct: [0.957..0.96]
+    solution: |
+      $\dfrac{1}{3} = b^{25}$
+
+      $b = \sqrt[25]{\dfrac{1}{3}} = 0,957...$
+    topic: "3.5"
+    suggested: [topic, range]

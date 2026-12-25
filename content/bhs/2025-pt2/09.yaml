@@ -1,0 +1,87 @@
+title: Städtebausimulation
+text: Bei einem bestimmten Computerspiel wird der Bau von Städten samt zugehöriger Infrastruktur simuliert.
+figures:
+  bezirke: {page: 19, box: [220, 220, 418, 344]}
+  loesung-winkel: {from: LO, page: 13, box: [224, 166, 420, 290]}
+  kanal: {page: 20, box: [150, 124, 492, 350]}
+  loesung-kanal: {from: LO, page: 14, box: [154, 144, 494, 366]}
+items:
+  - id: a1
+    text: |
+      In einer bestimmten simulierten Stadt werden zwei aneinandergrenzende Bezirke angelegt (siehe nachstehende Abbildung).
+
+      ![Viereck, das durch die Diagonale e in zwei Dreiecke geteilt ist. Das rechte Dreieck hat die Seiten a (unten, waagrecht), b (rechts) und e, das linke Dreieck die Seiten d (links), c (oben) und e. Vom unteren linken Eckpunkt gehen die Seiten a, e und d aus; φ ist dort der Winkel zwischen a und e.](fig:bezirke)
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Winkels $\varphi$ auf. Verwenden Sie dabei $a$, $e$ und $b$.
+
+      $\varphi =$ ?
+    type: self_assessed
+    solution: $\varphi = \arccos\left(\dfrac{b^2 - a^2 - e^2}{-2 \cdot a \cdot e}\right)$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Markieren Sie in der obigen Abbildung die Winkel $\delta$ und $\varepsilon$, für die gilt:
+
+      $\dfrac{d}{\sin(\delta)} = \dfrac{e}{\sin(\varepsilon)}$
+    type: self_assessed
+    solution: "![δ ist der Winkel zwischen den Seiten c und e, ε der Winkel zwischen den Seiten c und d.](fig:loesung-winkel)"
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a3
+    text: "Es gilt: $a = 3,9\\ \\text{km}$, $e = 3,3\\ \\text{km}$, $\\varphi = 46,2°$"
+    prompt: Berechnen Sie den Flächeninhalt des von den Seiten $a$, $b$ und $e$ begrenzten Bezirks.
+    type: number
+    sentence: __1__ km²
+    correct: [4.6..4.65]
+    solution: |
+      $A = \dfrac{1}{2} \cdot 3,9 \cdot 3,3 \cdot \sin(46,2°)$
+      $A = 4,64...$
+
+      Der Flächeninhalt beträgt rund 4,6 km².
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der Städtebausimulation muss eine Kanalisation geplant werden.
+
+      Dabei soll das Abwasser durch einen Kanal vom Punkt $A$ zum Punkt $B$ und weiter zum Punkt $C$ fließen (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem, x und y in km, Gitterabstand 0,5. Eingezeichnet sind die Punkte A = (1 | 2), B = (7 | 3) und C = (6,8 | 4). Der Pfeil a führt von A nach B, der Pfeil b von B nach C.](fig:kanal)
+
+      Der Kanalabschnitt vom Punkt $A$ bis zum Punkt $B$ kann durch den Vektor $\vec{a}$ beschrieben werden. Der zugehörige Einheitsvektor wird mit $\vec{a}_0$ bezeichnet.
+    prompt: |
+      Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+
+      $\vec{a}_0 = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [0.98..0.99, 0.16..0.165]
+    solution: |
+      $\vec{a}_0 = \begin{pmatrix} \dfrac{6}{\sqrt{37}} \\[2ex] \dfrac{1}{\sqrt{37}} \end{pmatrix}$ *oder* $\vec{a}_0 = \begin{pmatrix} 0,98... \\ 0,16... \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Vom Punkt $D$ aus fließt ebenfalls Abwasser durch den Kanal zum Punkt $B$.
+      Der Kanalabschnitt vom Punkt $D$ bis zum Punkt $B$ kann durch den Vektor $\vec{c}$ beschrieben werden.
+
+      $\vec{c} = \begin{pmatrix} 1,5 \\ 2 \end{pmatrix}$
+    prompt: Zeichnen Sie in der obigen Abbildung den Punkt $D$ ein.
+    type: self_assessed
+    solution: "![Der Punkt D ist bei (5,5 | 1) eingezeichnet.](fig:loesung-kanal)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b3
+    text: |
+      Es gilt:
+      $\vec{b} = \begin{pmatrix} -0,2 \\ 1 \end{pmatrix}$
+    prompt: Berechnen Sie den von den Vektoren $\vec{b}$ und $\vec{c}$ eingeschlossenen Winkel.
+    type: number
+    sentence: __1__ °
+    correct: [48..48.2]
+    solution: $\arccos\left(\dfrac{\begin{pmatrix} -0,2 \\ 1 \end{pmatrix} \cdot \begin{pmatrix} 1,5 \\ 2 \end{pmatrix}}{\left|\begin{pmatrix} -0,2 \\ 1 \end{pmatrix}\right| \cdot \left|\begin{pmatrix} 1,5 \\ 2 \end{pmatrix}\right|}\right) = 48,17...°$
+    topic: B_P_2.1
+    suggested: [topic, range]
