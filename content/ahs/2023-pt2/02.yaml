@@ -1,0 +1,18 @@
+title: Taxifahrt
+text: |
+  Bei einem bestimmten Taxiunternehmen setzt sich der Tagestarif folgendermaßen zusammen:
+  Zusätzlich zu einer festgelegten Grundgebühr $G$ ist pro Kilometer zurückgelegter Strecke eine Gebühr $K$ zu bezahlen.
+
+  Für eine Fahrt, die nachts zwischen 20:00 Uhr und 6:00 Uhr beginnt, ist ein Aufschlag auf den Tagestarif von 30 % zu entrichten.
+
+  Ein Fahrgast steigt um 22:00 Uhr in ein Taxi dieses Taxiunternehmens ein und fährt damit eine Strecke von $S$ Kilometern.
+items:
+  - prompt: |
+      Stellen Sie eine Gleichung zur Berechnung der gesamten Fahrtkosten $F$ für diese Fahrt auf.
+      Verwenden Sie dabei $G$, $S$ und $K$.
+
+      $F =$ ?
+    type: self_assessed
+    solution: $F = 1,3 \cdot (G + S \cdot K)$
+    topic: AG 2.1
+    suggested: [topic]

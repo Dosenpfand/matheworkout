@@ -1,0 +1,19 @@
+title: Vektor und Gerade
+text: |
+  In der unten stehenden Abbildung sind die Punkte $A$ und $B$ sowie die Gerade $g\colon y = x$ dargestellt.
+
+  Die Punkte $A$ und $B$ haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit Gitter, x von −2 bis 6 und y von −2 bis 6. Die Gerade g verläuft durch den Ursprung und die Punkte (1|1) und (5|5). Der Punkt A liegt bei (−1|5), der Punkt B bei (5|−1).](fig:gerade)
+figures:
+  gerade: {page: 7, box: [205, 198, 415, 412]}
+items:
+  - prompt: Weisen Sie rechnerisch nach, dass der Vektor $\overrightarrow{AB}$ normal auf die Gerade $g$ steht.
+    type: self_assessed
+    solution: |
+      Richtungsvektor von $g$: $\vec{g} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+
+      $\overrightarrow{AB} = \begin{pmatrix} 5 \\ -1 \end{pmatrix} - \begin{pmatrix} -1 \\ 5 \end{pmatrix} = \begin{pmatrix} 6 \\ -6 \end{pmatrix}$
+
+      $\vec{g} \cdot \overrightarrow{AB} = \begin{pmatrix} 1 \\ 1 \end{pmatrix} \cdot \begin{pmatrix} 6 \\ -6 \end{pmatrix} = 6 - 6 = 0$
+    topic: AG 3.5

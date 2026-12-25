@@ -1,0 +1,17 @@
+title: Apfelsaft und Orangensaft
+text: |
+  Bei einer Veranstaltung werden als Getränke ausschließlich Apfelsaft und Orangensaft in Bechern zum Verkauf angeboten.
+  Insgesamt werden bei dieser Veranstaltung 375 Becher verkauft, davon $a$ Becher Apfelsaft zu je € 0,80 und $b$ Becher Orangensaft zu je € 1,00.
+  Der dabei erzielte Verkaufserlös beträgt € 339,00.
+items:
+  - prompt: |
+      Erstellen Sie ein Gleichungssystem zur Berechnung von $a$ und $b$.
+
+      $\text{I:}$ ?
+      $\text{II:}$ ?
+    type: self_assessed
+    solution: |
+      $\text{I:}\quad a + b = 375$
+      $\text{II:}\quad 0,80 \cdot a + 1 \cdot b = 339$
+    topic: AG 2.5
+    suggested: [topic]

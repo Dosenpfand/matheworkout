@@ -1,0 +1,73 @@
+title: Triathlon
+text: |
+  *Triathlon* ist ein Bewerb, bei dem die Sportlerinnen und Sportler einen Schwimmbewerb, einen Radbewerb und einen Laufbewerb in genau dieser Reihenfolge absolvieren.
+figures:
+  schwimmstrecke: {page: 27, box: [165, 274, 475, 448]}
+items:
+  - id: a1
+    text: |
+      Der Verlauf der Schwimmstrecke eines bestimmten Triathlons ist in der nachstehenden Abbildung modellhaft dargestellt. Der Schwimmbewerb startet im Punkt $S$ und endet im Punkt $Z$, dazwischen müssen die Kontrollpunkte $B_1$, $B_2$, $B_3$, $S$, $B_1$ und $B_2$ in genau dieser Reihenfolge erreicht werden.
+
+      ![Koordinatensystem ohne Zahlen mit Ursprung O, x und y in m. S liegt auf der positiven x-Achse, B₁ auf der positiven y-Achse. B₂ liegt rechts oberhalb von B₁, B₃ etwas rechts oberhalb von S, Z noch weiter rechts knapp über der x-Achse. Pfeile führen von S zu B₁, von B₁ zu B₂, von B₂ zu B₃, von B₃ zu S und von B₂ zu Z. Der Pfeil von S zu B₁ ist schwarz, die übrigen sind grau.](fig:schwimmstrecke)
+
+      Die Entfernung vom Punkt $S = (600 \mid 0)$ zum Punkt $B_1$ beträgt 700 m.
+    prompt: Berechnen Sie die $y$-Koordinate von $B_1$.
+    type: number
+    sentence: $B_1 = (0 \mid$ __1__ $)$
+    correct: [360..361]
+    solution: $B_1 = (0 \mid 360,5...)$
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Beim Radbewerb eines bestimmten Triathlons startet Stefanie 1,45 min vor Tanja.
+
+      $t$ … Zeit in min
+      $t = 0$ … Zeitpunkt, zu dem Stefanie startet
+      $v_\text{Stefanie}(t)$ … Geschwindigkeit von Stefanie zum Zeitpunkt $t$ in km/min
+      $v_\text{Tanja}(t)$ … Geschwindigkeit von Tanja zum Zeitpunkt $t$ in km/min
+
+      Stefanie erreicht das Ziel des Radbewerbs nach einer Fahrzeit von 291 min. Zu dieser Zeit ist Tanja noch auf der Radstrecke.
+    prompt: |
+      Interpretieren Sie, was mit dem nachstehenden Ausdruck im gegebenen Sachzusammenhang berechnet werden kann.
+
+      $\displaystyle\int_0^{291} v_\text{Stefanie}(t)\,\mathrm{d}t - \int_{1,45}^{291} v_\text{Tanja}(t)\,\mathrm{d}t$
+    type: self_assessed
+    solution: Es wird die verbliebene Wegstrecke von Tanja bis zum Ziel (des Radbewerbs) in km berechnet.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Michael nimmt an einem bestimmten Triathlon teil.
+
+      Michael startet in den abschließenden 42,195 km langen Laufbewerb mit einer bisherigen Gesamtzeit von 5 h 12 min 38 s.
+
+      Michael beendet den Triathlon mit einer Gesamtzeit von 7 h 36 min 56 s.
+    prompt: Berechnen Sie Michaels Durchschnittsgeschwindigkeit im Laufbewerb in km/h.
+    type: number
+    sentence: __1__ km/h
+    correct: [17.5..17.55]
+    solution: |
+      Zeitdifferenz: 2 h 24 min 18 s = 2,405 h
+
+      $\dfrac{42,195}{2,405} = 17,54...$
+
+      Michaels Durchschnittsgeschwindigkeit im Laufbewerb beträgt rund 17,5 km/h.
+    topic: AN 1.3
+    suggested: [topic, range]
+  - id: d1
+    text: |
+      Der wohl bekannteste Triathlon-Bewerb ist die *Ironman World Championship* in Hawaii.
+
+      Die Funktion $f\colon \mathbb{N} \to \mathbb{R}$ mit $f(t) = 0,1275 \cdot t^3 - 8,525 \cdot t^2 + 198,425 \cdot t + 15$ beschreibt in Abhängigkeit von der Zeit $t$ für den Zeitraum von 1978 bis 2018 modellhaft die Anzahl der Personen, die an diesem Bewerb teilnehmen ($t$ in Jahren mit $t = 0$ für das Jahr 1978).
+
+      *Quelle: https://www.tri226.de/ironman-ergebnisse.php?language=ge&table=start_finish [09.08.2022].*
+
+      Die Anzahl der Personen, die an diesem Bewerb teilnehmen, ist im Zeitraum von 1978 bis 2018 im Mittel um $n$ Personen pro Jahr gestiegen.
+    prompt: Berechnen Sie $n$.
+    type: number
+    sentence: $n =$ __1__
+    correct: [61..61.5]
+    solution: $n = \dfrac{f(40) - f(0)}{40} = 61,425$
+    topic: AN 1.3
+    suggested: [topic, range]

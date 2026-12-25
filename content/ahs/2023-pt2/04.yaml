@@ -1,0 +1,19 @@
+title: Quader
+text: |
+  In der nachstehenden Abbildung ist ein Quader $ABCDEFGH$ in einem dreidimensionalen Koordinatensystem dargestellt. Die Längen der Kanten des Quaders können aus der Abbildung entnommen werden (Angaben in Zentimetern).
+
+  ![Quader im räumlichen Koordinatensystem. Die Ecke A liegt im Ursprung, B auf der positiven x-Achse, D auf der positiven y-Achse und E auf der positiven z-Achse. Die Grundfläche ist ABCD; F liegt senkrecht über B, G über C und H über D. Beschriftet sind die Kantenlängen BC mit 3, CD mit 2 und DH mit 4. Ein Pfeil führt von D nach F.](fig:quader)
+figures:
+  quader: {page: 6, box: [205, 185, 415, 418]}
+items:
+  - prompt: Geben Sie die Koordinaten des Vektors $\overrightarrow{DF}$ an.
+    type: number
+    sentence: |
+      $\overrightarrow{DF}$:
+      oberes Kästchen: __1__
+      mittleres Kästchen: __2__
+      unteres Kästchen: __3__
+    correct: [2, -3, 4]
+    solution: $\overrightarrow{DF} = \begin{pmatrix} 2 \\ -3 \\ 4 \end{pmatrix}$
+    topic: AG 3.2
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Eigenschaften einer Polynomfunktion
+text: Eine Polynomfunktion 4. Grades $f$ hat an den Stellen $a \in \mathbb{R}$ und $b \in \mathbb{R}$ mit $a < b$ jeweils ein lokales Maximum. Unten stehend sind sechs Aussagen zu $c \in \mathbb{R}$ mit $a < c < b$ angeführt.
+items:
+  - prompt: Kreuzen Sie diejenige Aussage an, die jedenfalls zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - Es gibt genau ein $c$, für das $f'(c) = 0$ gilt.
+      - Es gibt genau ein $c$, für das $f''(c) = 0$ gilt.
+      - Es gibt kein $c$, für das $f(c) = 0$ gilt.
+      - Es gibt kein $c$, für das $f'(c) = 0$ gilt.
+      - Es gibt genau ein $c$, für das $f(c) = 0$ gilt.
+      - Es gibt kein $c$, für das $f''(c) = 0$ gilt.
+    correct: [1]
+    topic: AN 3.3
+    suggested: [topic]

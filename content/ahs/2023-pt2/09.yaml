@@ -1,0 +1,12 @@
+title: Quadratische Funktion
+text: Gegeben ist eine quadratische Funktion $f$ der Form $f(x) = a \cdot x^2 + b$ mit $a, b \in \mathbb{R} \setminus \{0\}$.
+items:
+  - prompt: Geben Sie eine Bedingung an, die die Parameter $a$ und $b$ erfüllen müssen, damit $f$ zwei reelle Nullstellen hat.
+    type: self_assessed
+    solution: |
+      Die Parameter $a$ und $b$ müssen verschiedene Vorzeichen haben.
+
+      *oder:*
+
+      $a \cdot b < 0$
+    topic: FA 3.3

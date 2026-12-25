@@ -1,0 +1,81 @@
+title: Teich
+text: In einem künstlich angelegten Teich befinden sich 129 m³ Wasser.
+figures:
+  graph: {page: 34, box: [150, 156, 490, 393]}
+items:
+  - id: a1
+    text: |
+      Der Teich kann über zwei Abflüsse vollständig entleert werden.
+
+      Wird nur der eine Abfluss geöffnet, so dauert die vollständige Entleerung 10 h.
+      Wird nur der andere Abfluss geöffnet, so dauert die vollständige Entleerung 6 h.
+      Die jeweilige Abflussgeschwindigkeit ist dabei im gesamten Zeitraum konstant.
+      Die Zeitdauer, die zur vollständigen Entleerung benötigt wird, wenn beide Abflüsse gleichzeitig geöffnet sind, wird mit $T$ bezeichnet.
+    prompt: Berechnen Sie $T$.
+    type: number
+    sentence: $T =$ __1__ h
+    correct: [3.75]
+    solution: |
+      $\left(\dfrac{129}{10} + \dfrac{129}{6}\right) \cdot T = 129$
+
+      $T = 3,75$ h
+    topic: AG 2.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der vollständig entleerte Teich wird wieder mit 129 m³ Wasser befüllt.
+
+      Die Funktion $d\colon \mathbb{R}^+ \to \mathbb{R}^+$ gibt die Fülldauer $d(z)$ in Abhängigkeit von der konstanten Zuflussgeschwindigkeit $z$ an ($z$ in m³/h, $d(z)$ in h).
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $d$ auf.
+
+      $d(z) =$ ?
+    type: self_assessed
+    solution: $d(z) = \dfrac{129}{z}$
+    topic: FA 3.4
+    suggested: [topic]
+  - id: b2
+    text: |
+      Die Funktion $h$ beschreibt in Abhängigkeit von der Zeit $t$ die Höhe der Wasseroberfläche über dem tiefsten Punkt des Teiches bei der konstanten Zuflussgeschwindigkeit $z = 6$ m³/h ($t$ in h, $h(t)$ in m).
+
+      Für die momentane Änderungsrate der Höhe der Wasseroberfläche gilt:
+
+      $h'(t) = \dfrac{15}{\sqrt{2\,738 \cdot \pi \cdot t}}$ mit $t > 0$
+    prompt: Ermitteln Sie, um wie viele Meter die Höhe der Wasseroberfläche in den letzten 10 h der Befüllung ansteigt.
+    type: number
+    sentence: __1__ m
+    correct: [0.4..0.41]
+    solution: |
+      $d(6) = 21,5$
+
+      $\displaystyle\int_{11,5}^{21,5} h'(t)\,\mathrm{d}t = 0,40...$
+
+      Die Höhe der Wasseroberfläche steigt in den letzten 10 h der Befüllung um rund 0,4 m an.
+    topic: AN 4.3
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Durch Regen und Verdunstung ändert sich die Wassermenge im Teich.
+
+      Die Funktion $w\colon [0;\ 12] \to \mathbb{R}$ beschreibt näherungsweise die momentane Änderungsrate der Wassermenge im Teich in Abhängigkeit von der Zeit $t$ ($t$ in h, $w(t)$ in L/h).
+
+      In der nachstehenden Abbildung ist der Graph von $w$ dargestellt.
+
+      ![Koordinatensystem mit Gitter, waagrecht t in h von 0 bis 12, senkrecht w(t) in L/h von −50 bis 130. Der Graph von w verläuft ungefähr durch die Punkte (0|0), (1|68), (2|107), (3|120), (4|112), (5|90), (6|60), (7|29), (8|0), (9|−21), (10|−30), (11|−15) und (12|0).](fig:graph)
+    prompt: Ordnen Sie den vier Aussagen jeweils das passende größtmögliche Zeitintervall aus A bis F zu.
+    type: match
+    rows:
+      - Die Wassermenge im Teich nimmt ab.
+      - Die Wassermenge im Teich nimmt immer schneller zu.
+      - Die momentane Änderungsrate der Wassermenge im Teich nimmt ab.
+      - Die Wassermenge im Teich nimmt zu.
+    options:
+      - $(0;\ 3)$
+      - $(3;\ 10)$
+      - $(8;\ 12)$
+      - $(3;\ 12)$
+      - $(8;\ 10)$
+      - $(0;\ 8)$
+    correct: [C, A, B, F]
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,17 @@
+title: Beschleunigung
+text: |
+  Ein Fahrzeug bewegt sich mit einer Geschwindigkeit von 20 m/s auf einer geradlinig verlaufenden Strecke vorwärts.
+  Ab dem Zeitpunkt $t = 0$ beschleunigt es 5 s lang gleichmäßig mit 3 m/s². Die Richtung der Bewegung bleibt unverändert.
+  Die Funktion $v$ beschreibt die Geschwindigkeit des Fahrzeugs (in m/s) nach $t$ Sekunden im Zeitintervall $[0;\ 5]$.
+figures:
+  koordinatensystem: {page: 10, box: [195, 292, 425, 530]}
+  loesung: {from: LO, page: 11, box: [195, 134, 425, 372]}
+items:
+  - prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen von $v$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 5, senkrecht v(t) in m/s von 0 bis 40 in Fünferschritten.](fig:koordinatensystem)
+    type: self_assessed
+    solution: "![Der Graph von v ist eine Strecke vom Punkt (0|20) zum Punkt (5|35).](fig:loesung)"
+    topic: FA 2.1
+    suggested: [topic]

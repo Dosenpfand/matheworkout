@@ -1,0 +1,22 @@
+title: Bitcoin
+text: |
+  *Bitcoin* ist eine digitale Kunstwährung. Am 17.12.2017 betrug der Wechselkurs € 16.198,60 pro Bitcoin.
+  Die nachstehende Tabelle zeigt den Wechselkurs pro Bitcoin im Laufe eines Jahres.
+
+  | Datum | Wechselkurs pro Bitcoin |
+  |:---|---:|
+  | 17.12.2017 | € 16.198,60 |
+  | 17.03.2018 | € 6.422,98 |
+  | 17.06.2018 | € 5.571,62 |
+  | 17.09.2018 | € 5.362,46 |
+  | 17.12.2018 | € 3.145,20 |
+
+  In einem der dreimonatigen Zeitintervalle ist der Betrag der absoluten Änderung des Wechselkurses am größten.
+items:
+  - prompt: Berechnen Sie die relative Änderung des Wechselkurses von Bitcoin in diesem Zeitintervall.
+    type: number
+    sentence: "relative Änderung: __1__"
+    correct: [-0.604..-0.6]
+    solution: "relative Änderung: $-0,6034...$ ($\\approx -60,3\\,\\%$)"
+    topic: AN 1.1
+    suggested: [topic, range]

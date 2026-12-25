@@ -1,0 +1,21 @@
+title: Wert eines bestimmten Integrals
+text: |
+  Die Funktion $g$ ist eine Stammfunktion der Polynomfunktion $f$. Von der Funktion $g$ sind einige Wertepaare gegeben:
+
+  | $x$ | $g(x)$ |
+  |:---:|:---:|
+  | $-2$ | $3$ |
+  | $-1$ | $0$ |
+  | $0$ | $-1$ |
+  | $1$ | $0$ |
+  | $2$ | $3$ |
+  | $3$ | $8$ |
+  | $4$ | $15$ |
+items:
+  - prompt: Geben Sie den Wert des nachstehenden Integrals an.
+    type: number
+    sentence: $\displaystyle\int_0^3 f(x)\,\mathrm{d}x =$ __1__
+    correct: [9]
+    solution: $\displaystyle\int_0^3 f(x)\,\mathrm{d}x = 9$
+    topic: AN 4.2
+    suggested: [topic]

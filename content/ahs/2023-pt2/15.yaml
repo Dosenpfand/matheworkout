@@ -1,0 +1,12 @@
+title: Stammfunktion einer Sinusfunktion
+text: Die Funktion $F\colon \mathbb{R} \to \mathbb{R}$ mit $F(x) = -1,25 \cdot \cos(b \cdot x)$ ist eine Stammfunktion der Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = 2 \cdot \sin(b \cdot x)$ mit $b \in \mathbb{R} \setminus \{0\}$.
+items:
+  - prompt: Ermitteln Sie $b$.
+    type: number
+    sentence: $b =$ __1__
+    correct: [1.6]
+    solution: |
+      $F'(x) = 1,25 \cdot b \cdot \sin(b \cdot x) = 2 \cdot \sin(b \cdot x)$
+      $1,25 \cdot b = 2$
+      $b = 1,6$
+    topic: AN 2.1

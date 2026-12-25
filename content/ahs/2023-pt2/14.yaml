@@ -1,0 +1,16 @@
+title: Mittlere Geschwindigkeit
+text: |
+  Die Bewegung eines bestimmten Körpers wird durch die Zeit-Weg-Funktion $s$ mit $s(t) = d \cdot t^2$ modelliert ($t$ in s, $s(t)$ in m).
+  Die mittlere Geschwindigkeit dieses Körpers im Zeitintervall [0 s; 2 s] beträgt 10 m/s.
+items:
+  - prompt: Ermitteln Sie $d$.
+    type: number
+    sentence: $d =$ __1__
+    correct: [5]
+    solution: |
+      $\dfrac{s(2) - s(0)}{2 - 0} = 10$
+
+      $\dfrac{d \cdot 4}{2} = 10$
+
+      $d = 5$
+    topic: AN 1.3

@@ -1,0 +1,16 @@
+title: Anzahl der Nullstellen einer Polynomfunktion
+text: Zwischen der Anzahl der möglichen reellen Nullstellen und dem Grad einer Polynomfunktion gibt es einen Zusammenhang.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Jede Polynomfunktion __1__ Grades hat __2__ eine reelle Nullstelle.
+    options:
+      - - zweiten
+        - dritten
+        - vierten
+      - - genau
+        - mindestens
+        - mehr als
+    correct: [2, 2]
+    topic: FA 4.4
+    suggested: [topic]

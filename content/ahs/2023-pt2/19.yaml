@@ -1,0 +1,16 @@
+title: Datenliste
+text: Gegeben ist eine Datenliste mit $n$ natürlichen Zahlen ($n \in \mathbb{N}$, $n \geq 2$).
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass jedenfalls eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Wenn alle Werte der Datenliste um $a$ ($a \in \mathbb{R}^+$) erhöht werden, erhöht sich auch __1__ um $a$, während __2__ unverändert bleibt.
+    options:
+      - - die Spannweite
+        - der Median
+        - die Varianz
+      - - das arithmetische Mittel
+        - der Modus
+        - die Standardabweichung
+    correct: [2, 3]
+    topic: WS 1.3
+    suggested: [topic]

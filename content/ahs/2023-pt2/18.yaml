@@ -1,0 +1,26 @@
+title: Integral und Flächeninhalt
+text: |
+  Die unten stehende Abbildung zeigt den Graphen der Funktion $f$, der die $x$-Achse an den Stellen $0$, $a$, $b$ und $c$ schneidet.
+  Der Graph von $f$ schließt mit der $x$-Achse drei Bereiche mit den Flächeninhalten $A_1 = 17$, $A_2 = 50$ sowie $A_3 = 2$ ein.
+
+  ![Der Graph von f schneidet die x-Achse der Reihe nach bei 0, a, b und c. Drei Bereiche zwischen Graph und x-Achse sind grau: A₁ zwischen 0 und a oberhalb der x-Achse, A₂ zwischen a und b unterhalb der x-Achse, A₃ zwischen b und c oberhalb der x-Achse.](fig:graph)
+figures:
+  graph: {page: 20, box: [168, 198, 452, 352]}
+items:
+  - prompt: Ordnen Sie den vier Ausdrücken jeweils den zugehörigen Wert aus A bis F zu.
+    type: match
+    rows:
+      - $\displaystyle\int_0^c f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_0^a f(x)\,\mathrm{d}x + \int_a^b f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_0^a f(x)\,\mathrm{d}x - \int_a^b f(x)\,\mathrm{d}x + \int_b^c f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_a^c f(x)\,\mathrm{d}x + 100$
+    options:
+      - $-31$
+      - $69$
+      - $-33$
+      - $52$
+      - $67$
+      - $152$
+    correct: [A, C, B, D]
+    topic: AN 4.3
+    suggested: [topic]

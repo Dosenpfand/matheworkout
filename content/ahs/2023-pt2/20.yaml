@@ -1,0 +1,17 @@
+title: Geburtenzahl
+text: |
+  In einer Regionalzeitung ist folgender Satz über einen bestimmten Bezirk zu lesen:
+  „Im Jahr 2019 lag die Anzahl der Geburten im Bezirk über dem durchschnittlichen Wert des 4-jährigen Zeitraums von 2015 bis 2018.“
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die unter Verwendung des obigen Satzes jedenfalls getroffen werden können.
+    type: choice
+    pick: 2
+    options:
+      - Die Anzahl der Geburten war im Jahr 2019 höher als in jedem Jahr des Zeitraums von 2015 bis 2018.
+      - Die Gesamtzahl der Geburten im Zeitraum von 2015 bis 2018 war niedriger als die vierfache Anzahl der Geburten im Jahr 2019.
+      - Die Anzahl der Geburten war in mindestens einem Jahr des Zeitraums von 2015 bis 2018 höher als im Jahr 2019.
+      - Die Anzahl der Geburten war in höchstens drei Jahren des Zeitraums von 2015 bis 2018 höher als im Jahr 2019.
+      - Die Anzahl der Geburten war in mindestens zwei Jahren des Zeitraums von 2015 bis 2018 niedriger als im Jahr 2019.
+    correct: [2, 4]
+    topic: WS 1.4
+    suggested: [topic]

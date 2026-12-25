@@ -1,0 +1,12 @@
+title: Eissalon
+text: In einem Eissalon werden 24 verschiedene Eissorten angeboten.
+items:
+  - prompt: Geben Sie die Anzahl der Möglichkeiten an, aus den 24 angebotenen Eissorten 3 verschiedene Eissorten auszuwählen. (Dabei spielt die Reihenfolge der Auswahl keine Rolle.)
+    type: number
+    sentence: __1__ Möglichkeiten
+    correct: [2024]
+    solution: |
+      $\dbinom{24}{3} = 2\,024$
+
+      Es gibt $2\,024$ verschiedene Möglichkeiten.
+    topic: WS 2.4

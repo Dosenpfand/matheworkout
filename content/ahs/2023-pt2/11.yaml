@@ -1,0 +1,23 @@
+title: Verdoppelungszeit
+text: |
+  Die jeweilige Anzahl der Bakterien von sechs Bakterienkulturen wächst exponentiell. Dabei ist die jeweilige Verdoppelungszeit unterschiedlich.
+
+  Die Anzahl der Bakterien der jeweiligen Bakterienkultur wird in Abhängigkeit von der Zeit $t$ durch $N_i\colon \mathbb{R}_0^+ \to \mathbb{R}^+$, $t \mapsto N_i(t)$ mit $i \in \{1, 2, \ldots, 6\}$ modelliert ($t$ in Stunden).
+items:
+  - prompt: Ordnen Sie den vier Aussagen über die Verdoppelungszeiten jeweils die zugehörige Funktionsgleichung aus A bis F zu.
+    type: match
+    rows:
+      - Die Anzahl der Bakterien verdoppelt sich 1-mal pro Stunde.
+      - Die Anzahl der Bakterien verdoppelt sich 2-mal pro Stunde.
+      - Die Anzahl der Bakterien verdoppelt sich 3-mal pro Stunde.
+      - Die Anzahl der Bakterien verdoppelt sich 4-mal pro Stunde.
+    options:
+      - $N_1(t) = N_1(0) \cdot 1,5^t$
+      - $N_2(t) = N_2(0) \cdot 4^t$
+      - $N_3(t) = N_3(0) \cdot 2^t$
+      - $N_4(t) = N_4(0) \cdot 16^t$
+      - $N_5(t) = N_5(0) \cdot 3^t$
+      - $N_6(t) = N_6(0) \cdot 8^t$
+    correct: [C, B, F, D]
+    topic: FA 5.5
+    suggested: [topic]

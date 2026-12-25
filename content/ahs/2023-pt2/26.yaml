@@ -1,0 +1,74 @@
+title: „Mensch ärgere Dich nicht“
+text: „Mensch ärgere Dich nicht“ ist ein Brettspiel für mindestens zwei Personen. Ziel des Spieles ist es, die eigenen 4 gleichfarbigen Spielfiguren möglichst schnell von den Startfeldern zu den Zielfeldern zu bewegen.
+items:
+  - id: a1
+    text: In einem Stoffsäckchen befinden sich 4 rote, 4 gelbe und 4 blaue Spielfiguren eines „Mensch ärgere Dich nicht“-Spieles. Isabella zieht zufällig und ohne Zurücklegen 4 Spielfiguren.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass alle 4 gezogenen Spielfiguren rot sind.
+    type: number
+    sentence: __1__
+    correct: [0.002..0.0021]
+    solution: |
+      $\dfrac{4}{12} \cdot \dfrac{3}{11} \cdot \dfrac{2}{10} \cdot \dfrac{1}{9} = \dfrac{1}{495} = 0,0020...$
+
+      Die Wahrscheinlichkeit, dass alle 4 gezogenen Spielfiguren rot sind, beträgt rund 0,2 %.
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Isabella hat alle roten Spielfiguren entnommen. Das Stoffsäckchen enthält also nur mehr die 4 gelben und die 4 blauen Spielfiguren.
+      Nun zieht Fatima so oft ohne Zurücklegen je 1 Spielfigur, bis sie alle 4 gelben Spielfiguren gezogen hat.
+
+      Die Zufallsvariable $X$ beschreibt die Anzahl der Züge $k$, die Fatima benötigt, bis sie alle 4 gelben Spielfiguren gezogen hat. Durch die nachstehende Tabelle ist die Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$ gegeben.
+
+      | $k$ | $4$ | $5$ | $6$ | $7$ | $8$ |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | $P(X = k)$ | $\dfrac{1}{70}$ | $u$ | $\dfrac{10}{70}$ | $\dfrac{20}{70}$ | $v$ |
+    prompt: Berechnen Sie $u$ und $v$.
+    type: number
+    sentence: |
+      $u =$ __1__
+      $v =$ __2__
+    correct: [0.057..0.06, 0.5]
+    solution: |
+      $u = \dfrac{4}{70} = \dfrac{2}{35}$
+
+      $v = \dfrac{35}{70} = \dfrac{1}{2}$
+    topic: WS 3.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Isabella gewinnt gegen ihre Freundin Fatima durchschnittlich 3 von 5 Partien „Mensch ärgere Dich nicht“. In den bevorstehenden Sommerferien werden die beiden Mädchen $n$ Partien gegeneinander spielen ($n$ gerade, $n > 2$).
+      Die binomialverteilte Zufallsvariable $Y$ gibt an, wie viele der $n$ Partien von Isabella gewonnen werden.
+
+      Gegeben sind vier Wahrscheinlichkeiten und sechs Ereignisse.
+    prompt: Ordnen Sie den vier Wahrscheinlichkeiten jeweils das mit dieser Wahrscheinlichkeit eintretende Ereignis aus A bis F zu.
+    type: match
+    rows:
+      - $\dbinom{n}{\frac{n}{2}} \cdot 0,6^{\frac{n}{2}} \cdot 0,4^{\frac{n}{2}}$
+      - $1 - 0,4^n - n \cdot 0,6 \cdot 0,4^{n-1}$
+      - $1 - 0,6^n$
+      - $n \cdot 0,6^{n-1} \cdot 0,4$
+    options:
+      - Isabella gewinnt genau die Hälfte der $n$ Partien.
+      - Isabella gewinnt mindestens 2 der $n$ Partien.
+      - Isabella verliert mehr als die Hälfte der $n$ Partien.
+      - Isabella verliert genau 1 der $n$ Partien.
+      - Isabella verliert mindestens 1 der $n$ Partien.
+      - Isabella gewinnt höchstens 1 der $n$ Partien.
+    correct: [A, B, E, D]
+    topic: WS 3.2
+    suggested: [topic]
+  - id: b2
+    text: Der Erwartungswert von $Y$ wird mit $\mu$, die Standardabweichung von $Y$ mit $\sigma$ bezeichnet.
+    prompt: Berechnen Sie die Wahrscheinlichkeit $P(\mu - \sigma < Y < \mu + \sigma)$ für $n = 14$.
+    type: number
+    sentence: __1__
+    correct: [0.72..0.73]
+    solution: |
+      $p = 0,6 \quad n = 14$
+      $\mu = 8,4$
+      $\sigma = 1,83...$
+      $[\mu - \sigma;\ \mu + \sigma] = [6,56...;\ 10,23...]$
+      $P(7 \leq Y \leq 10) = 0,7255...$
+    topic: WS 3.2
+    suggested: [topic, range]

@@ -1,0 +1,15 @@
+title: Exponentialfunktionen
+text: Gegeben ist eine Exponentialfunktion $f\colon \mathbb{R} \to \mathbb{R}$ der Form $f(x) = a \cdot b^x$ mit $a, b \in \mathbb{R}$ mit $a, b > 0$ und $b \neq 1$.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf jede Exponentialfunktion der oben angeführten Form zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $f$ hat keine Nullstellen.
+      - $f$ ist streng monoton steigend.
+      - $f$ hat mindestens eine lokale Extremstelle.
+      - Der Graph von $f$ ist positiv gekrümmt (linksgekrümmt).
+      - Der Graph von $f$ nähert sich für $x \to \infty$ der positiven $x$-Achse.
+    correct: [1, 4]
+    topic: FA 5.4
+    suggested: [topic]

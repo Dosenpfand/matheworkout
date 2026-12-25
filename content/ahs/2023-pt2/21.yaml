@@ -1,0 +1,18 @@
+title: Glücksspiel
+text: |
+  Die Wahrscheinlichkeit, 1 Runde eines bestimmten Glücksspiels zu gewinnen, hat den Wert $p$.
+  Die Wahrscheinlichkeit, 2 aufeinanderfolgende Runden dieses Glücksspiels zu gewinnen, hat den Wert $p_1$.
+  Aufeinanderfolgende Runden sind voneinander unabhängig.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf das oben beschriebene Glücksspiel jedenfalls zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $p_1 = 2 \cdot p$
+      - $p_1 = (1 - p)^2$
+      - $p_1 = p \cdot (1 - p)$
+      - $p_1 \leq p$
+      - $p_1 = p^2$
+    correct: [4, 5]
+    topic: WS 2.3
+    suggested: [topic]

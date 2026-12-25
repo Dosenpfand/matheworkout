@@ -1,0 +1,15 @@
+title: Periodenlänge
+text: |
+  Gegeben ist die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = \sin\left(\dfrac{\pi}{c} \cdot x\right)$ mit $c \in \mathbb{R}^+$.
+
+  Die (kleinste) Periodenlänge von $f$ ist $\dfrac{3}{2}$.
+items:
+  - prompt: Ermitteln Sie $c$.
+    type: number
+    sentence: $c =$ __1__
+    correct: [0.75]
+    solution: |
+      $\dfrac{3}{2} = \dfrac{2 \cdot \pi}{\frac{\pi}{c}}$
+
+      $c = \dfrac{3}{4}$
+    topic: FA 6.4

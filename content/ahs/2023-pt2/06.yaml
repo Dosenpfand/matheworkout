@@ -1,0 +1,21 @@
+title: Dreieck
+text: |
+  In der nachstehenden Abbildung ist ein rechtwinkeliges Dreieck $ABC$ dargestellt.
+
+  ![Dreieck ABC mit rechtem Winkel bei A. Die waagrechte Seite AB hat die Länge z, die senkrechte Seite AC die Länge w. Der Winkel bei B ist α. Von A aus ist die Strecke h normal auf die Seite BC eingezeichnet.](fig:dreieck)
+figures:
+  dreieck: {page: 8, box: [228, 156, 396, 350]}
+items:
+  - prompt: Kreuzen Sie die Gleichung an, die jedenfalls zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - $h = \dfrac{w}{\sin(\alpha)} \cdot \cos(\alpha)$
+      - $h = \dfrac{w}{\cos(\alpha)} \cdot \sin(\alpha)$
+      - $h = \dfrac{w}{\sin(\alpha)} \cdot \tan(\alpha)$
+      - $h = \dfrac{w}{\tan(\alpha)} \cdot \sin(\alpha)$
+      - $h = \dfrac{\sin(\alpha)}{w} \cdot \tan(\alpha)$
+      - $h = \dfrac{\sin(\alpha)}{w} \cdot \cos(\alpha)$
+    correct: [4]
+    topic: AG 4.1
+    suggested: [topic]

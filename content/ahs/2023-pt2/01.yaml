@@ -1,0 +1,20 @@
+title: Ganze Zahlen und irrationale Zahlen
+text: Gegeben sind vier Eigenschaften von Zahlen sowie sechs Zahlen.
+items:
+  - prompt: Ordnen Sie den vier Eigenschaften von Zahlen jeweils die Zahl mit dieser Eigenschaft aus A bis F zu.
+    type: match
+    rows:
+      - negative ganze Zahl
+      - negative irrationale Zahl
+      - positive ganze Zahl
+      - positive irrationale Zahl
+    options:
+      - $2 - \sqrt{10}$
+      - $10^{-2}$
+      - $-\sqrt{10^2}$
+      - '$2 : (-10)$'
+      - '$\sqrt{10} : 2$'
+      - $\left(-\sqrt{10}\right)^2$
+    correct: [C, A, F, E]
+    topic: AG 1.1
+    suggested: [topic]
