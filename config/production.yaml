@@ -128,3 +128,10 @@ auth:
     store: database
     sign_in_path: /login
     ttl: 1209600 # 14 days, sliding
+
+settings:
+  # Without the port that `server` listens on: links go through the proxy.
+  base_url: <%= get_env(name="HOST") %>
+  hcaptcha:
+    site_key: <%= get_env(name="HCAPTCHA_SITE_KEY") %>
+    secret: <%= get_env(name="HCAPTCHA_SECRET") %>

@@ -118,3 +118,6 @@ auth:
     store: database
     sign_in_path: /login
     ttl: 1209600 # 14 days, sliding
+
+settings:
+  base_url: http://localhost:<%= get_env(name="PORT", default="5150") %>

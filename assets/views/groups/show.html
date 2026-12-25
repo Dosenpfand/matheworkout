@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ group.name }} – matheworkout{% endblock title %}
+{% block content %}
+<p><a href="/groups">Klassen</a></p>
+<h1>{{ group.name }}</h1>
+<label class="form-label w-100 mb-4">Beitrittslink für Schüler:innen <input class="form-control" readonly value="{{ join_url }}" data-select></label>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between"><h2 class="h4">Hausübungen</h2><a href="/assignments/new?group={{ group.id }}">Neue Hausübung</a></div>
+  {% if assignments | length == 0 %}<p>Diese Klasse hat noch keine Hausübung.</p>{% else %}{% set rows = assignments %}{% set student = false %}{% include "assignments/list.html" %}{% endif %}
+</section>
+
+<section class="mb-5">
+  <h2 class="h4">Schüler:innen</h2>
+  {% if members | length == 0 %}<p>Noch ist niemand beigetreten.</p>{% else %}
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th scope="col">Name</th><th scope="col">Richtige Antworten</th><td></td></tr></thead>
+    <tbody>{% for member in members %}<tr><td>{{ member.name }}</td><td>{{ member.correct }}</td>
+      <td class="text-end"><form method="post" action="/groups/{{ group.id }}/members/{{ member.id }}/remove" data-confirm="{{ member.name }} aus der Klasse entfernen?"><button class="btn btn-outline-danger btn-sm">Entfernen</button></form></td></tr>{% endfor %}</tbody>
+  </table></div>{% endif %}
+</section>
+
+<section>
+  <h2 class="h4">Einstellungen</h2>
+  <form class="auth-form mb-4" method="post">
+    <label class="form-label w-100">Name <input class="form-control" name="name" value="{{ group.name }}" maxlength="150" required></label>
+    <button class="btn btn-primary">Umbenennen</button>
+  </form>
+  <form method="post" action="/groups/{{ group.id }}/delete" data-confirm="Die Klasse löschen? Die Konten der Schüler:innen und deine Hausübungen bleiben erhalten."><button class="btn btn-outline-danger">Klasse löschen</button></form>
+</section>
+{% endblock content %}

@@ -1,0 +1,375 @@
+use axum::http::StatusCode;
+use loco_rs::{app::AppContext, TestServer};
+use matheworkout::{
+    models::{
+        answers, assignment_items, assignments, group_members, items, learning_groups, users,
+    },
+    tasks::content_import::import,
+};
+use sea_orm::{ColumnTrait, ConnectionTrait, EntityTrait, PaginatorTrait, QueryFilter};
+
+use super::{post, register_user, visit, with_app};
+
+const QUESTION: &str = "ahs-2026-pt1-20";
+
+async fn group(ctx: &AppContext) -> learning_groups::Model {
+    let found = learning_groups::Entity::find().one(&ctx.db).await;
+    found.unwrap().expect("a class")
+}
+
+async fn assignment(ctx: &AppContext) -> assignments::Model {
+    let found = assignments::Entity::find().one(&ctx.db).await;
+    found.unwrap().expect("an assignment")
+}
+
+/// A teacher with a class and an assignment that has one question.
+/// The teacher is signed in.
+async fn setup(request: &TestServer, ctx: &AppContext) -> (users::Model, items::Model) {
+    import(&ctx.db, false).await.unwrap();
+    let teacher = register_user(ctx, "teacher@example.com", "teacher").await;
+    sign_in_as(request, &teacher).await;
+    post(request, "/groups", &[("name", "7A")]).await;
+    let group_id = group(ctx).await.id.to_string();
+    let form = [
+        ("name", "Übung"),
+        ("starts_on", "2020-01-01"),
+        ("due_on", "2099-01-01"),
+        ("group", group_id.as_str()),
+    ];
+    post(request, "/assignments", &form).await;
+    let item = items::Model::find_active_by_key(&ctx.db, QUESTION)
+        .await
+        .unwrap();
+    let (id, item_id) = (assignment(ctx).await.id.to_string(), item.id.to_string());
+    let form = [("assignment", id.as_str()), ("item", item_id.as_str())];
+    post(request, "/assignments/add", &form).await;
+    // Adding it again changes nothing.
+    post(request, "/assignments/add", &form).await;
+    let count = assignment_items::Entity::find().count(&ctx.db).await;
+    assert_eq!(count.unwrap(), 1);
+    (teacher, item)
+}
+
+/// Signs in through the form, so that switching users works in one test.
+async fn sign_in_as(request: &TestServer, user: &users::Model) {
+    let form = [
+        ("email", user.email.as_str()),
+        ("password", "sehr-geheim-1"),
+    ];
+    post(request, "/login", &form).await;
+}
+
+#[tokio::test]
+async fn students_join_practise_and_are_evaluated() {
+    with_app(|request, ctx| async move {
+        let (teacher, _) = setup(&request, &ctx).await;
+        let id = assignment(&ctx).await.id;
+        let set = format!("/tasks/{QUESTION}?set=assignment-{id}");
+        let student = register_user(&ctx, "student@example.com", "student").await;
+        sign_in_as(&request, &student).await;
+
+        // Before joining the assignment stays closed.
+        assert_eq!(request.get(&set).await.status_code(), StatusCode::NOT_FOUND);
+        assert!(!visit(&request, "/assignments").await.contains("Übung"));
+
+        let join = format!("/join/{}", group(&ctx).await.join_token);
+        assert!(visit(&request, &join).await.contains("7A"));
+        // Looking at the link does not join yet.
+        let members = || async { group_members::Entity::find().count(&ctx.db).await.unwrap() };
+        assert_eq!(members().await, 0);
+        post(&request, &join, &[]).await;
+        post(&request, &join, &[]).await;
+        assert_eq!(members().await, 1);
+
+        assert!(visit(&request, "/").await.contains("Übung"));
+        assert!(visit(&request, &format!("/assignments/{id}"))
+            .await
+            .contains(QUESTION));
+        assert_eq!(request.get(&set).await.status_code(), StatusCode::OK);
+        let answer = format!("/items/{QUESTION}/answer?set=assignment-{id}");
+        let res = request.post(&answer).form(&[("1", "0,2448")]).await;
+        assert_eq!(res.status_code(), StatusCode::OK);
+
+        sign_in_as(&request, &teacher).await;
+        let page = visit(&request, &format!("/assignments/{id}/edit")).await;
+        assert!(page.contains("1 von 1"));
+        let csv = visit(&request, &format!("/assignments/{id}/results.csv")).await;
+        assert!(csv.contains("Lovelace Ada;RICHTIG"), "{csv}");
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn students_cannot_open_teacher_or_admin_pages() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let id = assignment(&ctx).await.id;
+        let group_id = group(&ctx).await.id;
+        let token = assignment(&ctx).await.share_token;
+        let student = register_user(&ctx, "student@example.com", "student").await;
+        sign_in_as(&request, &student).await;
+        for path in [
+            "/groups".to_string(),
+            "/groups/import".to_string(),
+            format!("/groups/{group_id}"),
+            "/assignments/new".to_string(),
+            format!("/assignments/{id}/edit"),
+            format!("/assignments/{id}/results.csv"),
+            format!("/share/{token}"),
+            format!("/print?assignment={id}"),
+            "/print?exam=1".to_string(),
+            "/admin/users".to_string(),
+            "/admin/groups".to_string(),
+            "/admin/videos".to_string(),
+            "/admin/questions".to_string(),
+        ] {
+            let status = request.get(&path).await.status_code();
+            assert_eq!(status, StatusCode::FORBIDDEN, "{path}");
+        }
+        for path in [
+            "/groups".to_string(),
+            format!("/groups/{group_id}/delete"),
+            format!("/assignments/{id}/delete"),
+            format!("/admin/users/{}/role", student.id),
+        ] {
+            let form = [("name", "x"), ("role", "admin")];
+            let status = request.post(&path).form(&form).await.status_code();
+            assert_eq!(status, StatusCode::FORBIDDEN, "{path}");
+        }
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn teachers_cannot_touch_what_belongs_to_others() {
+    with_app(|request, ctx| async move {
+        let (_, item) = setup(&request, &ctx).await;
+        let (a, g) = (assignment(&ctx).await, group(&ctx).await);
+        let other = register_user(&ctx, "other@example.com", "teacher").await;
+        sign_in_as(&request, &other).await;
+        for path in [
+            format!("/groups/{}", g.id),
+            format!("/assignments/{}/edit", a.id),
+            format!("/assignments/{}/results.csv", a.id),
+            format!("/print?assignment={}", a.id),
+        ] {
+            let status = request.get(&path).await.status_code();
+            assert_eq!(status, StatusCode::NOT_FOUND, "{path}");
+        }
+        let (a_id, g_id, i_id) = (a.id.to_string(), g.id.to_string(), item.id.to_string());
+        let form = [
+            ("name", "geklaut"),
+            ("starts_on", "2020-01-01"),
+            ("due_on", "2099-01-01"),
+            ("group", g_id.as_str()),
+            ("assignment", a_id.as_str()),
+            ("item", i_id.as_str()),
+        ];
+        for path in [
+            format!("/groups/{g_id}"),
+            format!("/groups/{g_id}/delete"),
+            format!("/groups/{g_id}/members/1/remove"),
+            format!("/assignments/{a_id}"),
+            format!("/assignments/{a_id}/delete"),
+            format!("/assignments/{a_id}/duplicate"),
+            format!("/assignments/{a_id}/items/{i_id}/remove"),
+            "/assignments/add".to_string(),
+            // An own assignment for the class of someone else
+            "/assignments".to_string(),
+        ] {
+            let status = request.post(&path).form(&form).await.status_code();
+            assert_eq!(status, StatusCode::NOT_FOUND, "{path}");
+        }
+        assert_eq!(assignment(&ctx).await, a);
+        assert_eq!(group(&ctx).await, g);
+        let count = assignment_items::Entity::find().count(&ctx.db).await;
+        assert_eq!(count.unwrap(), 1);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn sharing_makes_an_independent_copy() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let original = assignment(&ctx).await;
+        post(
+            &request,
+            &format!("/assignments/{}/duplicate", original.id),
+            &[],
+        )
+        .await;
+        let other = register_user(&ctx, "other@example.com", "teacher").await;
+        sign_in_as(&request, &other).await;
+        let share = format!("/share/{}", original.share_token);
+        assert!(visit(&request, &share).await.contains("einer Frage"));
+        post(&request, &share, &[]).await;
+
+        let all = assignments::Entity::find().all(&ctx.db).await.unwrap();
+        assert_eq!(all.len(), 3);
+        let tokens: std::collections::HashSet<_> = all.iter().map(|a| &a.share_token).collect();
+        assert_eq!(tokens.len(), 3);
+        let copy = all.iter().find(|a| a.user_id == other.id).unwrap();
+        assert_eq!(copy.learning_group_id, None);
+        let duplicate = all.iter().find(|a| a.name == "Übung (Duplikat)").unwrap();
+        assert_eq!(duplicate.learning_group_id, original.learning_group_id);
+        for a in [copy, duplicate] {
+            let count = assignment_items::Entity::find()
+                .filter(assignment_items::Column::AssignmentId.eq(a.id))
+                .count(&ctx.db)
+                .await;
+            assert_eq!(count.unwrap(), 1);
+        }
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn wrong_dates_are_refused_and_deleting_a_class_keeps_the_assignment() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let before = assignment(&ctx).await;
+        let form = [
+            ("name", "Neu"),
+            ("starts_on", "2030-01-02"),
+            ("due_on", "2030-01-01"),
+            ("group", ""),
+        ];
+        let page = request.post("/assignments").form(&form).await.text();
+        assert!(page.contains("nicht vor dem Beginn"));
+        post(&request, &format!("/assignments/{}", before.id), &form).await;
+        assert_eq!(assignment(&ctx).await, before);
+
+        post(
+            &request,
+            &format!("/groups/{}/delete", group(&ctx).await.id),
+            &[],
+        )
+        .await;
+        assert_eq!(assignment(&ctx).await.learning_group_id, None);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn print_view_shows_solutions_only_on_request() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let id = assignment(&ctx).await.id;
+        for path in [
+            format!("/print?assignment={id}"),
+            "/print?exam=1".to_string(),
+            "/print?exam=2".to_string(),
+            "/print?exam=3".to_string(),
+        ] {
+            let plain = visit(&request, &path).await;
+            assert!(plain.contains("print-task"), "{path}");
+            assert!(!plain.contains("is-correct"), "{path}");
+            assert!(!plain.contains("class=\"solution\""), "{path}");
+            let solved = visit(&request, &format!("{path}&solutions=true")).await;
+            assert_ne!(plain.len(), solved.len(), "{path}");
+        }
+    })
+    .await;
+}
+
+async fn upload(request: &TestServer, csv: String) -> String {
+    let body = format!(
+        "--XX\r\nContent-Disposition: form-data; name=\"file\"; filename=\"klasse.csv\"\r\n\
+         Content-Type: text/csv\r\n\r\n{csv}\r\n--XX--\r\n"
+    );
+    let res = request
+        .post("/groups/import")
+        .bytes(body.into_bytes().into())
+        .content_type("multipart/form-data; boundary=XX")
+        .await;
+    if res.status_code().is_redirection() {
+        return visit(request, "/groups/import").await;
+    }
+    assert_eq!(res.status_code(), StatusCode::OK);
+    res.text()
+}
+
+#[tokio::test]
+async fn teachers_import_students_who_choose_a_password() {
+    with_app(|request, ctx| async move {
+        let (teacher, _) = setup(&request, &ctx).await;
+        let header = "Vorname;Nachname;E-Mail-Adresse;Klasse\n";
+        let file = format!(
+            "{header}Zoë;Neu;Zoe@Example.com;8B\nAda;L;teacher@example.com;8B\nOhne;Adresse;x;8B\n"
+        );
+        let page = upload(&request, file.clone()).await;
+        assert!(page.contains("bestätige zuerst"), "{page}");
+        ctx.db
+            .execute_unprepared("UPDATE users SET email_verified_at = now()")
+            .await
+            .unwrap();
+        let page = upload(&request, file).await;
+        assert!(page.contains("1 Schüler:innen importiert"), "{page}");
+        assert!(page.contains("hat schon ein Konto"));
+        assert!(page.contains("ungültige E-Mail-Adresse"));
+
+        let zoe = users::Model::find_by_email(&ctx.db, "zoe@example.com")
+            .await
+            .unwrap();
+        assert_eq!(zoe.imported_by, Some(teacher.id));
+        assert!(zoe.email_verified_at.is_none());
+        let member = group_members::Entity::find().one(&ctx.db).await.unwrap();
+        assert_eq!(member.unwrap().user_id, zoe.id);
+        assert_eq!(ctx.mailer.as_ref().unwrap().deliveries().count, 1);
+
+        // 1 + 50 are more than a day allows; none of them is created.
+        let rows: String = (0..50)
+            .map(|n| format!("A;B;s{n}@example.com;8B\n"))
+            .collect();
+        let page = upload(&request, format!("{header}{rows}")).await;
+        assert!(page.contains("Innerhalb von 24 Stunden sind 50"));
+        assert_eq!(users::Entity::find().count(&ctx.db).await.unwrap(), 2);
+
+        // The marker instead of a password opens nothing; the link works for days.
+        let login = |password: &'static str| {
+            let form = [("email", "zoe@example.com"), ("password", password)];
+            request.post("/login").form(&form)
+        };
+        assert_eq!(
+            login("!").await.status_code(),
+            StatusCode::UNPROCESSABLE_ENTITY
+        );
+        ctx.db
+            .execute_unprepared("UPDATE users SET reset_sent_at = now() - interval '6 days'")
+            .await
+            .unwrap();
+        let form = [
+            ("password", "sehr-geheim-2"),
+            ("password_confirmation", "sehr-geheim-2"),
+        ];
+        let reset = format!("/reset/{}", zoe.reset_token.unwrap());
+        post(&request, &reset, &form).await;
+        assert!(login("sehr-geheim-2").await.status_code().is_redirection());
+        let zoe = users::Model::find_by_email(&ctx.db, "zoe@example.com")
+            .await
+            .unwrap();
+        assert!(zoe.email_verified_at.is_some());
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn class_rank_awards_achievements() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let join = format!("/join/{}", group(&ctx).await.join_token);
+        let student = register_user(&ctx, "student@example.com", "student").await;
+        sign_in_as(&request, &student).await;
+        post(&request, &join, &[]).await;
+        let path = format!("/items/{QUESTION}/answer");
+        request.post(&path).form(&[("1", "0,2448")]).await;
+        assert_eq!(answers::Entity::find().count(&ctx.db).await.unwrap(), 1);
+        let names = matheworkout::models::user_achievements::Model::names(&ctx.db, student.id)
+            .await
+            .unwrap();
+        assert!(names.iter().any(|name| name == "first"), "{names:?}");
+        assert!(visit(&request, "/").await.contains("Platz 1"));
+    })
+    .await;
+}

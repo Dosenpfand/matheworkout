@@ -3,11 +3,16 @@
 pub mod prelude;
 
 pub mod answers;
+pub mod assignment_items;
+pub mod assignments;
 pub mod exams;
+pub mod group_members;
 pub mod items;
+pub mod learning_groups;
 pub mod loco_remember_tokens;
 pub mod loco_sessions;
 pub mod tasks;
 pub mod topics;
 pub mod user_achievements;
 pub mod users;
+pub mod videos;

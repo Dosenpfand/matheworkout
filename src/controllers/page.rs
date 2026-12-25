@@ -6,11 +6,12 @@ use serde_json::{json, Value};
 
 use crate::{
     models::{
-        answers,
+        answers, assignments, items, learning_groups,
         user_achievements::{self, ACHIEVEMENTS},
         users,
+        videos::{self, CATEGORIES},
     },
-    views::layout::page,
+    views::layout::{assignment_rows, page},
 };
 
 const TOPICS_SHOWN: usize = 10;
@@ -41,6 +42,12 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
         .iter()
         .filter(|a| names.iter().any(|name| name == a.name))
         .collect();
+    let memberships = learning_groups::Model::memberships(&ctx.db, user.id).await?;
+    let current: Vec<_> = assignments::Model::for_student(&ctx.db, user)
+        .await?
+        .into_iter()
+        .filter(|a| a.current)
+        .collect();
     let topic_rows = topics
         .into_iter()
         .take(TOPICS_SHOWN)
@@ -64,6 +71,12 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
         "weeks": bars(week_rows),
         "topics": bars(topic_rows),
         "achievements": earned,
+        "assignments": assignment_rows(&current),
+        "groups": memberships.iter().map(|g| json!({
+            "name": g.name,
+            "position": g.position,
+            "members": g.members,
+        })).collect::<Vec<_>>(),
     }))
 }
 
@@ -75,12 +88,75 @@ async fn index(
     State(ctx): State<AppContext>,
 ) -> Result<Response> {
     let Some(user) = user else {
-        return page(&v, session, None, "home/index.html", json!({}));
+        let counts = items::Model::count_by_school(&ctx.db).await?;
+        let count = |school: &str| {
+            let found = counts.iter().find(|c| c.school == school);
+            json!({
+                "questions": found.map_or(0, |c| c.questions),
+                "exams": found.map_or(0, |c| c.exams),
+            })
+        };
+        let data = json!({ "ahs": count("ahs"), "bhs": count("bhs") });
+        return page(&v, session, None, "home/index.html", data);
     };
     let data = dashboard(&ctx, &user).await?;
     page(&v, session, Some(&user), "home/dashboard.html", data)
 }
 
+#[debug_handler]
+async fn videos_index(
+    ViewEngine(v): ViewEngine<TeraView>,
+    MaybeCurrentUser(user): MaybeCurrentUser<users::Model>,
+    session: Session,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let videos = videos::Model::list(&ctx.db).await?;
+    let categories: Vec<_> = CATEGORIES
+        .iter()
+        .map(|(key, title)| {
+            let videos: Vec<_> = videos
+                .iter()
+                .filter(|video| video.category == *key)
+                .map(|video| {
+                    json!({
+                        "name": video.name,
+                        "embed": format!("{}?start={}", video.youtube_id, video.start),
+                    })
+                })
+                .collect();
+            json!({ "key": key, "title": title, "videos": videos })
+        })
+        .collect();
+    let data = json!({ "categories": categories });
+    page(&v, session, user.as_ref(), "pages/videos.html", data)
+}
+
+/// A page without data of its own.
+macro_rules! text_page {
+    ($name:ident, $template:literal) => {
+        #[debug_handler]
+        async fn $name(
+            ViewEngine(v): ViewEngine<TeraView>,
+            MaybeCurrentUser(user): MaybeCurrentUser<users::Model>,
+            session: Session,
+            State(_ctx): State<AppContext>,
+        ) -> Result<Response> {
+            page(&v, session, user.as_ref(), $template, json!({}))
+        }
+    };
+}
+text_page!(calculators, "pages/calculators.html");
+text_page!(support, "pages/support.html");
+text_page!(imprint, "pages/imprint.html");
+text_page!(data_protection, "pages/data_protection.html");
+
 pub fn routes() -> Routes {
-    Routes::new().add("/", get(index))
+    Routes::new()
+        .add("/", get(index))
+        .add("/videos", get(videos_index))
+        // Paths of the previous site, which others link to
+        .add("/taschenrechner", get(calculators))
+        .add("/support", get(support))
+        .add("/imprint", get(imprint))
+        .add("/data_protection", get(data_protection))
 }

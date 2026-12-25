@@ -17,7 +17,7 @@ use crate::{
     grading::{Given, Submission, Verdict},
     models::{
         answers::{self, Recorded},
-        exams,
+        assignments, exams,
         items::{self, Listed, Scope},
         tasks, topics,
         user_achievements::Achievement,
@@ -32,6 +32,7 @@ use crate::{
 enum Set {
     Exam,
     Topic(i64),
+    Assignment(i64),
     Wrong,
     Random(Option<i64>),
 }
@@ -41,6 +42,7 @@ impl Set {
         let (kind, id) = text.split_once('-').unwrap_or((text, ""));
         match (kind, id.parse().ok()) {
             ("topic", Some(id)) => Self::Topic(id),
+            ("assignment", Some(id)) => Self::Assignment(id),
             ("wrong", _) => Self::Wrong,
             ("random", id) => Self::Random(id),
             _ => Self::Exam,
@@ -51,6 +53,7 @@ impl Set {
         match self {
             Self::Exam => String::new(),
             Self::Topic(id) => format!("?set=topic-{id}"),
+            Self::Assignment(id) => format!("?set=assignment-{id}"),
             Self::Wrong => "?set=wrong".to_string(),
             Self::Random(None) => "?set=random".to_string(),
             Self::Random(Some(id)) => format!("?set=random-{id}"),
@@ -61,6 +64,7 @@ impl Set {
     const fn scope(self, exam_id: i64) -> Scope {
         match self {
             Self::Topic(id) | Self::Random(Some(id)) => Scope::Topic(id),
+            Self::Assignment(id) => Scope::Assignment(id),
             _ => Scope::Exam(exam_id),
         }
     }
@@ -114,6 +118,9 @@ impl Loaded {
         task: tasks::Model,
         set: Set,
     ) -> Result<Self> {
+        if let Set::Assignment(id) = set {
+            assignments::Model::find_visible(&ctx.db, user, id).await?;
+        }
         let exam = task.exam(&ctx.db).await?;
         let items = task
             .items(&ctx.db)
@@ -194,6 +201,12 @@ impl Loaded {
                 "Falsch beantwortete Aufgaben".to_string(),
                 Some("/answered/wrong".to_string()),
             ),
+            (Set::Assignment(id), _) => (
+                assignments::Model::find_visible(&ctx.db, user, id)
+                    .await?
+                    .name,
+                Some(format!("/assignments/{id}")),
+            ),
             (_, Some(topic)) => (
                 format!("{} {}", topic.code, topic.name),
                 Some(format!("/topics/{}", topic.id)),
@@ -248,6 +261,7 @@ impl Loaded {
                 "title": exams::title(&self.exam.name),
                 "date": date(self.exam.date),
             },
+            "key": self.task.key,
             "number": self.task.number,
             "title": self.task.title,
             "text": self.task.text.as_deref().map(|t| self.renderer().block(t)),
@@ -294,13 +308,6 @@ async fn answer(
     let model = items::Model::find_active_by_key(&ctx.db, &key).await?;
     let item = model.content()?;
     let (given, verdict) = item.answer.grade(&Submission::new(fields));
-    let recorded = match verdict {
-        Verdict::Graded(correct) => {
-            Some(answers::Model::record(&ctx.db, &user, &model, correct).await?)
-        }
-        _ => None,
-    };
-
     let task = tasks::Entity::find_by_id(model.task_id)
         .one(&ctx.db)
         .await?
@@ -310,7 +317,14 @@ async fn answer(
     let view = views
         .iter_mut()
         .find(|view| view.key == key)
+        .filter(|view| view.active)
         .ok_or(Error::NotFound)?;
+    let recorded = match verdict {
+        Verdict::Graded(correct) => {
+            Some(answers::Model::record(&ctx.db, &user, &model, correct).await?)
+        }
+        _ => None,
+    };
     view.given = Some(given);
     let mut status = StatusCode::OK;
     match verdict {
@@ -376,6 +390,7 @@ mod tests {
         for set in [
             Set::Exam,
             Set::Topic(12),
+            Set::Assignment(7),
             Set::Wrong,
             Set::Random(None),
             Set::Random(Some(3)),

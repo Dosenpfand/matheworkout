@@ -23,12 +23,19 @@ pub struct Model {
     pub email_verification_token: Option<String>,
     pub email_verification_sent_at: Option<DateTimeWithTimeZone>,
     pub email_verified_at: Option<DateTimeWithTimeZone>,
+    pub imported_by: Option<i64>,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
 pub enum Relation {
     #[sea_orm(has_many = "super::answers::Entity")]
     Answers,
+    #[sea_orm(has_many = "super::assignments::Entity")]
+    Assignments,
+    #[sea_orm(has_many = "super::group_members::Entity")]
+    GroupMembers,
+    #[sea_orm(has_many = "super::learning_groups::Entity")]
+    LearningGroups,
     #[sea_orm(has_many = "super::user_achievements::Entity")]
     UserAchievements,
 }
@@ -36,6 +43,24 @@ pub enum Relation {
 impl Related<super::answers::Entity> for Entity {
     fn to() -> RelationDef {
         Relation::Answers.def()
+    }
+}
+
+impl Related<super::assignments::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::Assignments.def()
+    }
+}
+
+impl Related<super::group_members::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::GroupMembers.def()
+    }
+}
+
+impl Related<super::learning_groups::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::LearningGroups.def()
     }
 }
 

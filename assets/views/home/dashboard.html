@@ -6,6 +6,17 @@
   <a class="btn btn-outline-primary" href="/exams">Maturaprüfungen</a>
   <a class="btn btn-outline-primary" href="/topics">Themen</a>
 </div>
+{% if user.can_teach %}
+<section class="mb-4"><h2 class="h5">Unterrichten</h2>
+<ol><li>Erstelle eine <a href="/groups">Klasse</a> und schick den Beitrittslink an deine Schüler:innen.</li><li>Erstelle eine <a href="/assignments">Hausübung</a> für die Klasse.</li><li>Füge Fragen aus <a href="/exams">Prüfungen</a> und <a href="/topics">Themen</a> hinzu.</li></ol></section>
+{% endif %}
+{% if assignments | length > 0 %}
+<section class="mb-4"><h2 class="h5">Aktuelle Hausübungen</h2>{% set rows = assignments %}{% set student = true %}{% include "assignments/list.html" %}</section>
+{% endif %}
+{% if groups | length > 0 %}
+<section class="mb-4"><h2 class="h5">Bestenliste</h2>
+<ul class="list-unstyled">{% for group in groups %}<li>{{ group.name }}: <strong>Platz {{ group.position }}</strong> von {{ group.members }}, nach richtigen Antworten</li>{% endfor %}</ul></section>
+{% endif %}
 {% if total == 0 %}
 <p>Sobald du die erste Frage beantwortet hast, siehst du hier deine Statistik.</p>
 {% else %}

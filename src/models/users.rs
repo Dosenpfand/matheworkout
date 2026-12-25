@@ -1,12 +1,18 @@
 use async_trait::async_trait;
 use chrono::{offset::Local, Duration};
 use loco_rs::{auth::session::SessionUser, hash, prelude::*};
-use serde::Deserialize;
+use sea_orm::{FromQueryResult, TransactionTrait};
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 pub use super::_entities::users::{self, ActiveModel, Entity, Model};
+use super::{answers, select, user_achievements};
 
 pub const RESET_TOKEN_EXPIRATION_MIN: i64 = 60;
+/// Imported students choose their password within this time.
+pub const ACTIVATION_EXPIRATION_MIN: i64 = 7 * 24 * 60;
+/// Not a hash, so nobody can sign in with it.
+const NO_PASSWORD: &str = "!";
 pub const MIN_PASSWORD_LENGTH: usize = 8;
 
 pub const ROLE_STUDENT: &str = "student";
@@ -117,7 +123,12 @@ impl Model {
     pub async fn find_by_reset_token(db: &DatabaseConnection, token: &str) -> ModelResult<Self> {
         let user = Self::find_one_by(db, users::Column::ResetToken, token).await?;
         let valid = user.reset_sent_at.is_some_and(|sent_at| {
-            sent_at + Duration::minutes(RESET_TOKEN_EXPIRATION_MIN) >= Local::now()
+            let minutes = if user.password == NO_PASSWORD {
+                ACTIVATION_EXPIRATION_MIN
+            } else {
+                RESET_TOKEN_EXPIRATION_MIN
+            };
+            sent_at + Duration::minutes(minutes) >= Local::now()
         });
         if valid {
             Ok(user)
@@ -165,7 +176,167 @@ impl Model {
     }
 }
 
+/// The fields users can change themselves.
+#[derive(Debug, Deserialize, Validate)]
+pub struct ProfileParams {
+    #[validate(length(min = 1, max = 100, message = "Bitte gib deinen Vornamen an."))]
+    pub first_name: String,
+    #[validate(length(min = 1, max = 100, message = "Bitte gib deinen Nachnamen an."))]
+    pub last_name: String,
+    #[validate(custom(function = "valid_school_type"))]
+    pub school_type: String,
+}
+
+/// A student from the file of a teacher.
+#[derive(Debug, Clone, Deserialize, Validate, PartialEq, Eq)]
+pub struct ImportRow {
+    #[serde(rename = "Vorname")]
+    #[validate(length(min = 1, max = 100, message = "Vorname fehlt"))]
+    pub first_name: String,
+    #[serde(rename = "Nachname")]
+    #[validate(length(min = 1, max = 100, message = "Nachname fehlt"))]
+    pub last_name: String,
+    #[serde(rename = "E-Mail-Adresse")]
+    #[validate(email(message = "ungültige E-Mail-Adresse"))]
+    pub email: String,
+    #[serde(rename = "Klasse")]
+    #[validate(length(min = 1, max = 150, message = "Klasse fehlt"))]
+    pub group: String,
+}
+
+/// A user in the list of the admin.
+#[derive(Debug, FromQueryResult, Serialize)]
+pub struct Listed {
+    pub id: i64,
+    pub first_name: String,
+    pub last_name: String,
+    pub email: String,
+    pub role: String,
+    pub school_type: String,
+    pub verified: bool,
+    pub answers: i64,
+    /// Of all pages
+    pub total: i64,
+}
+
+impl Model {
+    /// Teachers and admins; admins can do everything teachers can.
+    #[must_use]
+    pub fn can_teach(&self) -> bool {
+        self.is_teacher() || self.is_admin()
+    }
+
+    /// Creates a student without a password; the activation mail leads to one.
+    ///
+    /// # Errors
+    /// `EntityAlreadyExists` when the address is taken, or when the insert fails.
+    pub async fn import(
+        db: &impl ConnectionTrait,
+        teacher: &Self,
+        row: &ImportRow,
+    ) -> ModelResult<Self> {
+        ActiveModel {
+            email: ActiveValue::set(normalize_email(&row.email)),
+            password: ActiveValue::set(NO_PASSWORD.to_string()),
+            first_name: ActiveValue::set(row.first_name.trim().to_owned()),
+            last_name: ActiveValue::set(row.last_name.trim().to_owned()),
+            role: ActiveValue::set(ROLE_STUDENT.to_string()),
+            school_type: ActiveValue::set(teacher.school_type.clone()),
+            imported_by: ActiveValue::set(Some(teacher.id)),
+            reset_sent_at: ActiveValue::set(Some(Local::now().into())),
+            reset_token: ActiveValue::Set(Some(hash::random_string(40))),
+            ..Default::default()
+        }
+        .insert(db)
+        .await
+        .map_err(|err| match err.sql_err() {
+            Some(sea_orm::SqlErr::UniqueConstraintViolation(_)) => ModelError::EntityAlreadyExists,
+            _ => err.into(),
+        })
+    }
+
+    /// Students this teacher imported within the last 24 hours.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn count_imported_today(&self, db: &impl ConnectionTrait) -> ModelResult<u64> {
+        Ok(Entity::find()
+            .filter(users::Column::ImportedBy.eq(self.id))
+            .filter(users::Column::CreatedAt.gt(Local::now() - Duration::hours(24)))
+            .count(db)
+            .await?)
+    }
+
+    /// Users whose name or address contains `search`, newest first.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn search(
+        db: &DatabaseConnection,
+        search: &str,
+        page: u32,
+        per_page: u32,
+    ) -> ModelResult<Vec<Listed>> {
+        let sql = "
+            SELECT id, first_name, last_name, email, role, school_type,
+                email_verified_at IS NOT NULL AS verified,
+                (SELECT count(*) FROM answers WHERE user_id = users.id) AS answers,
+                count(*) OVER () AS total
+            FROM users
+            WHERE strpos(lower(first_name || ' ' || last_name || ' ' || email), lower($1)) > 0
+            ORDER BY users.id DESC LIMIT $2 OFFSET $3";
+        let offset = i64::from(page.saturating_sub(1)) * i64::from(per_page);
+        let values = [
+            search.trim().into(),
+            i64::from(per_page).into(),
+            offset.into(),
+        ];
+        select(db, sql, values).await
+    }
+
+    /// Forgets all answers and achievements.
+    ///
+    /// # Errors
+    /// When a query fails.
+    pub async fn delete_statistics(&self, db: &DatabaseConnection) -> ModelResult<()> {
+        let txn = db.begin().await?;
+        answers::Entity::delete_many()
+            .filter(answers::Column::UserId.eq(self.id))
+            .exec(&txn)
+            .await?;
+        user_achievements::Entity::delete_many()
+            .filter(user_achievements::Column::UserId.eq(self.id))
+            .exec(&txn)
+            .await?;
+        txn.commit().await?;
+        Ok(())
+    }
+}
+
 impl ActiveModel {
+    /// # Errors
+    /// When the update fails.
+    pub async fn change_profile(
+        mut self,
+        db: &DatabaseConnection,
+        params: &ProfileParams,
+    ) -> ModelResult<Model> {
+        self.first_name = ActiveValue::set(params.first_name.trim().to_string());
+        self.last_name = ActiveValue::set(params.last_name.trim().to_string());
+        self.school_type = ActiveValue::set(params.school_type.clone());
+        Ok(self.update(db).await?)
+    }
+
+    /// # Errors
+    /// `ModelError::Message` for an unknown role, or when the update fails.
+    pub async fn change_role(mut self, db: &DatabaseConnection, role: &str) -> ModelResult<Model> {
+        if ![ROLE_STUDENT, ROLE_TEACHER, ROLE_ADMIN].contains(&role) {
+            return Err(ModelError::Message(format!("unknown role {role}")));
+        }
+        self.role = ActiveValue::set(role.to_string());
+        Ok(self.update(db).await?)
+    }
+
     /// # Errors
     /// When the update fails.
     pub async fn set_email_verification_sent(
@@ -193,6 +364,19 @@ impl ActiveModel {
         Ok(self.update(db).await?)
     }
 
+    /// # Errors
+    /// When hashing or the update fails.
+    pub async fn set_password(
+        mut self,
+        db: &DatabaseConnection,
+        password: &str,
+    ) -> ModelResult<Model> {
+        let hashed = hash::hash_password(password).map_err(|e| ModelError::Any(e.into()))?;
+        self.password = ActiveValue::set(hashed);
+        self.reset_token = ActiveValue::Set(None);
+        Ok(self.update(db).await?)
+    }
+
     /// Sets a new password and uses up the reset token.
     ///
     /// # Errors
@@ -204,6 +388,11 @@ impl ActiveModel {
     ) -> ModelResult<Model> {
         let hashed = hash::hash_password(password).map_err(|e| ModelError::Any(e.into()))?;
         self.password = ActiveValue::set(hashed);
+        // The link came by e-mail, so the address works.
+        if self.email_verified_at.as_ref().is_none() {
+            self.email_verified_at = ActiveValue::set(Some(Local::now().into()));
+            self.email_verification_token = ActiveValue::Set(None);
+        }
         self.reset_token = ActiveValue::Set(None);
         self.reset_sent_at = ActiveValue::Set(None);
         Ok(self.update(db).await?)

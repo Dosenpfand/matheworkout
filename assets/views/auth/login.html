@@ -9,5 +9,5 @@
   <label class="form-label w-100">Passwort <input class="form-control" type="password" name="password" autocomplete="current-password" required></label>
   <button class="btn btn-primary">Anmelden</button>
 </form>
-<a href="/forgot">Passwort vergessen?</a>
+<p class="mt-3"><a href="/forgot">Passwort vergessen?</a><br>Noch kein Konto? <a href="/register?return_to={{ return_to_encoded }}">Registrieren</a></p>
 {% endblock content %}

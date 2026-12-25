@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Mein Konto – matheworkout{% endblock title %}
+{% block content %}
+<h1>Mein Konto</h1>
+<p>{{ user.email }}{% if not user.is_verified %} <span class="badge text-bg-warning">noch nicht bestätigt</span>{% endif %}</p>
+<section class="mb-5">
+  <form class="auth-form" method="post" action="/account">
+    <label class="form-label w-100">Vorname <input class="form-control" name="first_name" value="{{ user.first_name }}" maxlength="100" autocomplete="given-name" required></label>
+    <label class="form-label w-100">Nachname <input class="form-control" name="last_name" value="{{ user.last_name }}" maxlength="100" autocomplete="family-name" required></label>
+    <label class="form-label w-100">Schultyp <select class="form-select" name="school_type"><option value="ahs">AHS</option><option value="bhs"{% if user.school_type == "bhs" %} selected{% endif %}>BHS</option></select></label>
+    <button class="btn btn-primary">Speichern</button>
+  </form>
+</section>
+{% if groups | length > 0 %}<section class="mb-5">
+  <h2 class="h4">Klassen</h2>
+  <ul class="list-group auth-form">{% for group in groups %}<li class="list-group-item d-flex justify-content-between align-items-center">{{ group.name }}<form method="post" action="/groups/{{ group.id }}/leave" data-confirm="Die Klasse {{ group.name }} verlassen?"><button class="btn btn-outline-danger btn-sm">Verlassen</button></form></li>{% endfor %}</ul>
+</section>{% endif %}
+<section class="mb-5">
+  <h2 class="h4">Passwort ändern</h2>
+  <form class="auth-form" method="post" action="/account/password">
+    <input type="hidden" name="username" value="{{ user.email }}" autocomplete="username">
+    <label class="form-label w-100">Bisheriges Passwort <input class="form-control" type="password" name="current" autocomplete="current-password" required></label>
+    <label class="form-label w-100">Neues Passwort <input class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+    <label class="form-label w-100">Neues Passwort wiederholen <input class="form-control" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label>
+    <button class="btn btn-primary">Passwort ändern</button>
+  </form>
+</section>
+<section class="mb-5">
+  <h2 class="h4">Meine Daten</h2>
+  <p>Alles, was wir über dich gespeichert haben, als Datei:</p>
+  <a class="btn btn-outline-secondary" href="/account/export">Daten herunterladen</a>
+</section>
+<section>
+  <h2 class="h4">Löschen</h2>
+  <p>Die Statistik umfasst alle deine Antworten und Errungenschaften.</p>
+  <form class="mb-4" method="post" action="/account/statistics/delete" data-confirm="Alle Antworten und Errungenschaften endgültig löschen?"><button class="btn btn-outline-danger">Statistik löschen</button></form>
+  <p>Mit dem Konto werden alle deine Daten gelöscht{% if user.can_teach %}, auch deine Klassen und Hausübungen{% endif %}. Das lässt sich nicht rückgängig machen.</p>
+  <form class="auth-form" method="post" action="/account/delete" data-confirm="Dein Konto endgültig löschen?">
+    <label class="form-label w-100">Zur Bestätigung dein Passwort <input class="form-control" type="password" name="current" autocomplete="current-password" required></label>
+    <button class="btn btn-danger">Konto löschen</button>
+  </form>
+</section>
+{% endblock content %}

@@ -19,12 +19,15 @@ pub struct Model {
     pub active: bool,
     pub task_id: i64,
     pub topic_id: i64,
+    pub hidden: bool,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
 pub enum Relation {
     #[sea_orm(has_many = "super::answers::Entity")]
     Answers,
+    #[sea_orm(has_many = "super::assignment_items::Entity")]
+    AssignmentItems,
     #[sea_orm(
         belongs_to = "super::tasks::Entity",
         from = "Column::TaskId",
@@ -46,6 +49,12 @@ pub enum Relation {
 impl Related<super::answers::Entity> for Entity {
     fn to() -> RelationDef {
         Relation::Answers.def()
+    }
+}
+
+impl Related<super::assignment_items::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::AssignmentItems.def()
     }
 }
 

@@ -38,7 +38,25 @@ pub struct ByTopic {
     pub wrong: i64,
 }
 
+/// An answer in the data export.
+#[derive(Debug, FromQueryResult)]
+pub struct Exported {
+    pub key: String,
+    pub correct: bool,
+    pub created_at: DateTimeWithTimeZone,
+}
+
 impl Model {
+    /// All answers of a user, oldest first.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn export(db: &DatabaseConnection, user_id: i64) -> ModelResult<Vec<Exported>> {
+        let sql = "SELECT i.key, a.correct, a.created_at FROM answers a
+            JOIN items i ON i.id = a.item_id WHERE a.user_id = $1 ORDER BY a.id";
+        super::select(db, sql, [user_id.into()]).await
+    }
+
     /// Stores the answer and hands out the achievements it earns.
     ///
     /// # Errors

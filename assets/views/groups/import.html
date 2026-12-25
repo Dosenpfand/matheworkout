@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Schüler:innen importieren – matheworkout{% endblock title %}
+{% block content %}
+<p><a href="/groups">Klassen</a></p>
+<h1>Schüler:innen importieren</h1>
+{% if done %}
+<p class="alert alert-{% if problems | length == 0 %}success{% else %}warning{% endif %}" role="status">{{ imported }} Schüler:innen importiert.{% if imported > 0 %} Sie bekommen eine E-Mail, um ihr Passwort zu setzen.{% endif %}</p>
+{% if problems | length > 0 %}<ul>{% for p in problems %}<li><strong>{{ p.name }}</strong> ({{ p.email }}): {{ p.problem }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+<ol>
+  <li>Lade die <a href="/static/import_user_template.csv" download>Vorlage</a> herunter und öffne sie in Excel oder einem anderen Tabellenprogramm.</li>
+  <li>Lass die erste Zeile stehen und ersetze das Beispiel durch deine Schüler:innen. Klassen, die es noch nicht gibt, werden angelegt.</li>
+  <li>Speichere die Datei als CSV und lade sie hier hoch.</li>
+</ol>
+<p>Die Schüler:innen bekommen eine E-Mail mit einem Link, über den sie innerhalb von 7 Tagen ihr Passwort setzen. Innerhalb von 24 Stunden kannst du {{ limit }} Schüler:innen importieren.</p>
+<form class="auth-form" method="post" action="/groups/import" enctype="multipart/form-data">
+  <label class="form-label w-100">CSV-Datei <input class="form-control" type="file" name="file" accept=".csv,text/csv" required></label>
+  <button class="btn btn-primary">Importieren</button>
+</form>
+{% endblock content %}

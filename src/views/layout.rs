@@ -3,7 +3,7 @@
 use loco_rs::{auth::session::Session, prelude::*};
 use serde_json::{json, Value};
 
-use crate::models::users;
+use crate::models::{assignments, users};
 
 const FLASH_KEY: &str = "flash";
 
@@ -16,7 +16,7 @@ pub fn user_json(user: &users::Model) -> Value {
         "email": user.email,
         "role": user.role,
         "school_type": user.school_type,
-        "is_teacher": user.is_teacher(),
+        "can_teach": user.can_teach(),
         "is_admin": user.is_admin(),
         "is_verified": user.email_verified_at.is_some(),
     })
@@ -51,4 +51,39 @@ pub fn page(
 #[must_use]
 pub fn date(date: Date) -> String {
     date.format("%d.%m.%Y").to_string()
+}
+
+/// Today, as a suggestion in forms.
+#[must_use]
+pub fn today() -> Date {
+    // The server runs in UTC; around midnight an hour or two make no difference
+    // for a suggested date.
+    chrono::Utc::now().date_naive()
+}
+
+/// Rows for `assignments/list.html`.
+#[must_use]
+pub fn assignment_rows(assignments: &[assignments::Listed]) -> Value {
+    let rows: Vec<_> = assignments
+        .iter()
+        .map(|a| {
+            json!({
+                "id": a.id,
+                "name": a.name,
+                "group": a.group_name,
+                "starts_on": date(a.starts_on),
+                "due_on": date(a.due_on),
+                "current": a.current,
+                "total": a.total,
+                "solved": a.solved,
+            })
+        })
+        .collect();
+    json!(rows)
+}
+
+/// Text for the query of a link; Tera has no filter for it.
+#[must_use]
+pub fn encode(text: &str) -> String {
+    percent_encoding::utf8_percent_encode(text, percent_encoding::NON_ALPHANUMERIC).to_string()
 }

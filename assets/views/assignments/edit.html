@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ form.name }} – matheworkout{% endblock title %}
+{% block content %}
+<p><a href="/assignments">Hausübungen</a></p>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <h1 class="mb-0">{{ form.name }}</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" href="/assignments/{{ id }}">Ansicht für Schüler:innen</a>
+    <a class="btn btn-outline-secondary" href="/print?assignment={{ id }}">Druckansicht</a>
+    <form method="post" action="/assignments/{{ id }}/duplicate"><button class="btn btn-outline-secondary">Duplizieren</button></form>
+  </div>
+</div>
+
+<section class="mb-5">
+  <h2 class="h4">Auswertung</h2>
+  {% if students | length == 0 %}<p>{% if form.group == "" %}Gib die Hausübung einer Klasse, um hier die Ergebnisse zu sehen.{% else %}In der Klasse ist noch niemand.{% endif %}</p>
+  {% elif questions | length == 0 %}<p>Die Hausübung hat noch keine Fragen.</p>
+  {% else %}
+  <div class="table-responsive"><table class="table table-sm align-middle results">
+    <thead><tr><th scope="col">Schüler:in</th><th scope="col">Gelöst</th>{% for q in questions %}<th scope="col"><a href="{{ q.url }}" title="{{ q.name }}: {{ q.title }}">{{ loop.index }}</a></th>{% endfor %}</tr></thead>
+    <tbody>{% for s in students %}
+      <tr><th scope="row">{{ s.name }}</th><td>{{ s.solved }} von {{ questions | length }}</td>
+      {% for cell in s.cells %}<td>{% if cell == true %}<span class="text-success" title="richtig">✓<span class="visually-hidden">richtig</span></span>{% elif cell == false %}<span class="text-danger" title="falsch">✗<span class="visually-hidden">falsch</span></span>{% else %}<span class="text-body-secondary" title="kein Versuch">–<span class="visually-hidden">kein Versuch</span></span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <a class="btn btn-outline-secondary btn-sm" href="/assignments/{{ id }}/results.csv">Als CSV-Datei speichern (Excel)</a>
+  {% endif %}
+</section>
+
+<section class="mb-5">
+  <h2 class="h4">Fragen</h2>
+  <p>Weitere Fragen: In einer <a href="/exams">Prüfung</a> oder einem <a href="/topics">Thema</a> anhaken und hinzufügen.</p>
+  {% if questions | length > 0 %}<ol class="list-group list-group-numbered">
+    {% for q in questions %}<li class="list-group-item d-flex align-items-start gap-2">
+      <div class="flex-grow-1"><a href="{{ q.url }}">{{ q.title }}</a> <span class="text-body-secondary">{{ q.name }}</span><br><span class="small text-body-secondary">{{ q.topic_code }} {{ q.topic_name }}</span></div>
+      <form method="post" action="/assignments/{{ id }}/items/{{ q.id }}/remove"><button class="btn btn-outline-danger btn-sm">Entfernen</button></form>
+    </li>{% endfor %}
+  </ol>{% endif %}
+</section>
+
+<section class="mb-5">
+  <h2 class="h4">Teilen</h2>
+  <label class="form-label w-100">Für Schüler:innen der Klasse <input class="form-control" readonly value="{{ student_url }}" data-select></label>
+  <label class="form-label w-100">Für Kolleg:innen, die eine eigene Kopie bekommen <input class="form-control" readonly value="{{ share_url }}" data-select></label>
+</section>
+
+<section>
+  <h2 class="h4">Einstellungen</h2>
+  <form class="auth-form mb-4" method="post" action="/assignments/{{ id }}">
+    {% include "assignments/form.html" %}
+    <button class="btn btn-primary mt-2">Speichern</button>
+  </form>
+  <form method="post" action="/assignments/{{ id }}/delete" data-confirm="Diese Hausübung löschen? Die Antworten der Schüler:innen bleiben erhalten."><button class="btn btn-outline-danger">Hausübung löschen</button></form>
+</section>
+{% endblock content %}

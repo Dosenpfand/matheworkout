@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<div class="d-flex flex-wrap gap-2 mb-4 d-print-none">
+  <button class="btn btn-primary" type="button" data-print>Drucken</button>
+  {% if solutions %}<a class="btn btn-outline-secondary" href="/print?{{ link }}">Ohne Lösungen</a>{% else %}<a class="btn btn-outline-secondary" href="/print?{{ link }}&amp;solutions=true">Mit Lösungen</a>{% endif %}
+</div>
+<h1 class="mb-4">{{ heading }}</h1>
+{% for task in tasks %}
+<article class="print-task exam-text">
+  <h2 class="h4 mb-0">{{ task.title }}</h2>
+  <p class="text-body-secondary small">{{ task.exam }}, Aufgabe {{ task.number }}</p>
+  {% if task.text %}{{ task.text | safe }}{% endif %}
+  {% for item in task.items %}{% set question = item.question %}{% set solution = item.solution %}{% set name = task.key ~ "-" ~ loop.index %}
+  <form class="mt-3{% if not item.active %} is-context{% endif %}">
+    {% if question.part %}<h3 class="h5">{{ question.part }})</h3>{% endif %}
+    {% if question.text %}{{ question.text | safe }}{% endif %}
+    <div class="d-flex gap-2 mt-3">{% if question.number %}<strong>{{ question.number }})</strong>{% endif %}<div class="flex-grow-1">{{ question.prompt | safe }}</div></div>
+    {% if item.active %}{% include "items/fields.html" %}
+    {% if solution and solution.text %}<div class="solution"><strong>Lösung</strong>{{ solution.text | safe }}</div>{% endif %}{% endif %}
+  </form>
+  {% endfor %}
+</article>
+{% endfor %}
+{% endblock content %}

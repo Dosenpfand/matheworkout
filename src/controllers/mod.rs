@@ -1,5 +1,11 @@
+pub mod account;
+pub mod admin;
+pub mod assignments;
 pub mod auth;
 pub mod browse;
+pub mod groups;
 pub mod page;
 pub mod practice;
+pub mod print;
 pub mod review;
+pub mod roles;

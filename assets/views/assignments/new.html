@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Neue Hausübung – matheworkout{% endblock title %}
+{% block content %}
+<h1>Neue Hausübung</h1>
+{% if problem %}<p class="alert alert-danger" role="alert">{{ problem }}</p>{% endif %}
+<form class="auth-form" method="post" action="/assignments">
+  {% include "assignments/form.html" %}
+  <button class="btn btn-primary mt-2">Erstellen</button>
+</form>
+<p class="mt-3">Danach wählst du die Fragen aus den Prüfungen und Themen aus.</p>
+{% endblock content %}

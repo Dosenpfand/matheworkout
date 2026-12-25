@@ -48,3 +48,15 @@
 @media (min-width: 992px) {
   .review-column { height: calc(100vh - 11rem); overflow-y: auto; }
 }
+
+/* Pages */
+.video-notice { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; padding: 1rem; text-align: center; font-size: .9rem; background: var(--bs-tertiary-bg); border-radius: var(--bs-border-radius); overflow-y: auto; }
+.legal div { margin-bottom: .75rem; }
+.results th[scope=row] { white-space: nowrap; }
+
+.print-task { margin-bottom: 3rem; }
+@media print {
+  .print-task { break-inside: avoid; margin-bottom: 1.5rem; }
+  .exam-text img { max-height: 7cm; }
+  a { text-decoration: none; color: inherit; }
+}

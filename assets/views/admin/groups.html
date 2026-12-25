@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Verwaltung – matheworkout{% endblock title %}
+{% block content %}
+<h1>Verwaltung</h1>
+{% set current = "groups" %}{% include "admin/nav.html" %}
+
+<div class="table-responsive"><table class="table"><thead><tr><th scope="col">Klasse</th><th scope="col">Lehrer:in</th><th scope="col">Schüler:innen</th></tr></thead>
+<tbody>{% for g in groups %}<tr><td>{{ g.name }}</td><td>{{ g.owner }}</td><td>{{ g.members }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock content %}

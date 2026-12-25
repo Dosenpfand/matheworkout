@@ -15,7 +15,8 @@ use serde_json::{json, Value};
 use crate::{
     mailers::auth::AuthMailer,
     models::users::{self, RegisterParams, MIN_PASSWORD_LENGTH},
-    views::layout::{flash, page},
+    settings::Settings,
+    views::layout::{encode, flash, page},
 };
 
 #[derive(Debug, Deserialize)]
@@ -30,6 +31,16 @@ struct LoginParams {
 struct LoginQuery {
     #[serde(default)]
     return_to: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct RegistrationForm {
+    #[serde(flatten)]
+    user: RegisterParams,
+    #[serde(default)]
+    return_to: String,
+    #[serde(default, rename = "h-captcha-response")]
+    captcha: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -77,9 +88,10 @@ async fn login_form(
     State(_ctx): State<AppContext>,
 ) -> Result<Response> {
     if user.is_some() {
-        return format::redirect("/");
+        return format::redirect(safe_path(&query.return_to));
     }
-    let data = json!({ "return_to": safe_path(&query.return_to) });
+    let return_to = safe_path(&query.return_to);
+    let data = json!({ "return_to": return_to, "return_to_encoded": encode(return_to) });
     page(&v, session, None, "auth/login.html", data)
 }
 
@@ -98,6 +110,7 @@ async fn login(
         let data = json!({
             "email": params.email,
             "return_to": safe_path(&params.return_to),
+            "return_to_encoded": encode(safe_path(&params.return_to)),
             "error": "E-Mail-Adresse oder Passwort ist falsch.",
         });
         let body = page(&v, session, None, "auth/login.html", data)?;
@@ -115,10 +128,20 @@ async fn logout(session: Session, State(_ctx): State<AppContext>) -> Result<Resp
 #[debug_handler]
 async fn register_form(
     ViewEngine(v): ViewEngine<TeraView>,
+    MaybeCurrentUser(user): MaybeCurrentUser<users::Model>,
     session: Session,
-    State(_ctx): State<AppContext>,
+    Query(query): Query<LoginQuery>,
+    State(ctx): State<AppContext>,
 ) -> Result<Response> {
-    let data = json!({ "form": {}, "errors": {} });
+    if user.is_some() {
+        return format::redirect(safe_path(&query.return_to));
+    }
+    let data = json!({
+        "form": {},
+        "errors": {},
+        "return_to": safe_path(&query.return_to),
+        "captcha": Settings::load(&ctx)?.hcaptcha.map(|h| h.site_key),
+    });
     page(&v, session, None, "auth/register.html", data)
 }
 
@@ -127,10 +150,19 @@ async fn register(
     ViewEngine(v): ViewEngine<TeraView>,
     session: Session,
     State(ctx): State<AppContext>,
-    Form(params): Form<RegisterParams>,
+    Form(form): Form<RegistrationForm>,
 ) -> Result<Response> {
+    let params = form.user;
+    let hcaptcha = Settings::load(&ctx)?.hcaptcha;
+    let solved = match &hcaptcha {
+        Some(hcaptcha) => hcaptcha.verify(&form.captcha).await?,
+        None => true,
+    };
     let errors = match validator::Validate::validate(&params) {
         Err(errors) => field_errors(&errors),
+        Ok(()) if !solved => {
+            json!({ "captcha": "Bitte bestätige, dass du ein Mensch bist." })
+        }
         Ok(()) => match users::Model::register(&ctx.db, &params).await {
             Ok(user) => {
                 let user = user
@@ -144,7 +176,8 @@ async fn register(
                     "success",
                     "Willkommen! Bitte bestätige noch deine E-Mail-Adresse über den Link, den wir dir geschickt haben.",
                 )?;
-                return Ok((session, format::redirect("/")?).into_response());
+                let to = safe_path(&form.return_to);
+                return Ok((session, format::redirect(to)?).into_response());
             }
             Err(ModelError::EntityAlreadyExists) => {
                 json!({ "email": "Mit dieser E-Mail-Adresse gibt es bereits ein Konto." })
@@ -162,6 +195,8 @@ async fn register(
             "school_type": params.school_type,
         },
         "errors": errors,
+        "return_to": safe_path(&form.return_to),
+        "captcha": hcaptcha.map(|h| h.site_key),
     });
     let body = page(&v, session, None, "auth/register.html", data)?;
     Ok((StatusCode::UNPROCESSABLE_ENTITY, body).into_response())

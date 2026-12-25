@@ -11,15 +11,24 @@ impl ActiveModelBehavior for ActiveModel {}
 pub enum Scope {
     Exam(i64),
     Topic(i64),
+    Assignment(i64),
     /// Answered, but never correctly
     Wrong,
     /// Answered correctly at least once
     Correct,
 }
 
+#[derive(Debug, FromQueryResult)]
+pub struct SchoolCount {
+    pub school: String,
+    pub questions: i64,
+    pub exams: i64,
+}
+
 /// A question in a list, with one student's result.
 #[derive(Debug, Clone, FromQueryResult)]
 pub struct Listed {
+    pub id: i64,
     pub key: String,
     /// `a1`, or nothing when the task has a single question
     pub part: Option<String>,
@@ -48,12 +57,39 @@ impl Model {
             .ok_or_else(|| ModelError::EntityNotFound)
     }
 
+    /// Takes a question off the site, or puts it back. Unlike `active`, which
+    /// follows `content/`, this survives the next import.
+    ///
+    /// # Errors
+    /// When there is no such question or the update fails.
+    pub async fn set_hidden(db: &DatabaseConnection, id: i64, hidden: bool) -> ModelResult<Self> {
+        let item = Entity::find_by_id(id)
+            .one(db)
+            .await?
+            .ok_or_else(|| ModelError::EntityNotFound)?;
+        let mut item = item.into_active_model();
+        item.hidden = ActiveValue::set(hidden);
+        item.active = ActiveValue::set(!hidden);
+        Ok(item.update(db).await?)
+    }
+
     /// The question itself, as written in `content/`.
     ///
     /// # Errors
     /// When the stored content does not match the format any more.
     pub fn content(&self) -> Result<content::Item> {
         Ok(serde_json::from_value(self.content.clone())?)
+    }
+
+    /// How much there is to practise.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn count_by_school(db: &DatabaseConnection) -> ModelResult<Vec<SchoolCount>> {
+        let sql = "SELECT e.school, count(*) AS questions, count(DISTINCT e.date) AS exams
+            FROM items i JOIN tasks t ON t.id = i.task_id JOIN exams e ON e.id = t.exam_id
+            WHERE i.active GROUP BY e.school";
+        super::select(db, sql, []).await
     }
 
     /// Newest exam first, then in the order of the exam.
@@ -75,11 +111,15 @@ impl Model {
                 values.push(id.into());
                 "i.topic_id = $2"
             }
+            Scope::Assignment(id) => {
+                values.push(id.into());
+                "i.id IN (SELECT item_id FROM assignment_items WHERE assignment_id = $2)"
+            }
             Scope::Wrong => "NOT s.solved",
             Scope::Correct => "s.solved",
         };
         let sql = format!(
-            "SELECT i.key, i.content->>'id' AS part, i.kind, t.key AS task_key, t.number, t.title,
+            "SELECT i.id, i.key, i.content->>'id' AS part, i.kind, t.key AS task_key, t.number, t.title,
                 e.school, e.name AS exam_name, e.date,
                 p.code AS topic_code, p.name AS topic_name, s.solved
             FROM items i

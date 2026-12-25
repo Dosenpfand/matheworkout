@@ -1,10 +1,10 @@
 use chrono::{Duration, Utc};
 use loco_rs::prelude::*;
-use sea_orm::{DatabaseTransaction, DbBackend, FromQueryResult, Statement};
+use sea_orm::{DatabaseTransaction, FromQueryResult};
 use serde::Serialize;
 
 pub use super::_entities::user_achievements::{ActiveModel, Column, Entity, Model};
-use super::{items, users};
+use super::{items, learning_groups, select, users};
 
 impl ActiveModelBehavior for ActiveModel {}
 
@@ -68,10 +68,11 @@ struct Facts {
     last_correct: bool,
     returned_after_break: bool,
     member_for_a_year: bool,
+    /// Best place in the ranking of any class, 0 without a class
+    best_position: i64,
 }
 
 impl Facts {
-    // `first` and `third` depend on classes and are awarded there.
     fn earned(&self) -> Vec<&'static str> {
         [
             ("beginner", self.correct >= 1),
@@ -80,6 +81,8 @@ impl Facts {
             ("bad-luck", self.wrong_streak >= 5),
             ("board", self.last_correct && self.open_in_exam == 0),
             ("brain", self.last_correct && self.open_in_school == 0),
+            ("first", self.best_position == 1),
+            ("third", (1..=3).contains(&self.best_position)),
             ("night-owl", self.at_night >= 10),
             (
                 "nth-root",
@@ -131,20 +134,20 @@ impl Facts {
                 coalesce(bool_or(correct) FILTER (WHERE nr = 1), false) AS last_correct,
                 coalesce(max(created_at) FILTER (WHERE nr = 2) < now() - interval '90 days', false)
                     AS returned_after_break,
-                $4::boolean AS member_for_a_year
+                $4::boolean AS member_for_a_year,
+                $5::bigint AS best_position
             FROM mine";
         let member_for_a_year = user.created_at < Utc::now() - Duration::days(365);
-        let statement = Statement::from_sql_and_values(
-            DbBackend::Postgres,
-            sql,
-            [
-                user.id.into(),
-                item.id.into(),
-                item.task_id.into(),
-                member_for_a_year.into(),
-            ],
-        );
-        let facts = Self::find_by_statement(statement).one(txn).await?;
+        let memberships = learning_groups::Model::memberships(txn, user.id).await?;
+        let best_position = memberships.iter().map(|m| m.position).min().unwrap_or(0);
+        let values = [
+            user.id.into(),
+            item.id.into(),
+            item.task_id.into(),
+            member_for_a_year.into(),
+            best_position.into(),
+        ];
+        let facts = select::<Self>(txn, sql, values).await?.pop();
         facts.ok_or_else(|| ModelError::EntityNotFound)
     }
 }
@@ -221,6 +224,8 @@ mod tests {
             ("bad-luck", Facts { wrong_streak: 5, ..facts() }),
             ("board", Facts { last_correct: true, open_in_exam: 0, ..facts() }),
             ("brain", Facts { last_correct: true, open_in_school: 0, ..facts() }),
+            ("first", Facts { best_position: 1, ..facts() }),
+            ("third", Facts { best_position: 3, ..facts() }),
             ("night-owl", Facts { at_night: 10, ..facts() }),
             ("nth-root", Facts { last_correct: true, item_correct_by_all: 1, ..facts() }),
             ("infinity-rat", Facts { item_correct: 10, ..facts() }),

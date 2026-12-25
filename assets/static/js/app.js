@@ -40,3 +40,47 @@ document.addEventListener("htmx:responseError", (event) => {
   else alert("Das hat leider nicht geklappt. Bitte versuche es noch einmal.");
 });
 document.addEventListener("htmx:sendError", () => alert("Keine Verbindung. Bitte versuche es noch einmal."));
+
+// Videos load only after the visitor agreed, once for all of them.
+const YOUTUBE_CONSENT = "youtube-consent";
+
+function loadVideos() {
+  for (const box of document.querySelectorAll("[data-video]")) {
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}`;
+    frame.title = "YouTube-Video";
+    frame.loading = "lazy";
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    delete box.dataset.video;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem(YOUTUBE_CONSENT)) loadVideos();
+});
+
+document.addEventListener("click", (event) => {
+  const { target } = event;
+  if (target.closest("[data-video] button")) {
+    localStorage.setItem(YOUTUBE_CONSENT, "yes");
+    loadVideos();
+  } else if (target.closest("[data-revoke-youtube]")) {
+    localStorage.removeItem(YOUTUBE_CONSENT);
+    alert("Die Einwilligung ist widerrufen.");
+  } else if (target.closest("[data-print]")) {
+    print();
+  } else if (target.matches("[data-select]")) {
+    target.select();
+  }
+});
+
+document.addEventListener("change", ({ target }) => {
+  if (!target.matches("[data-check-all]")) return;
+  for (const box of target.form.querySelectorAll("[name=item]")) box.checked = target.checked;
+});
+
+document.addEventListener("submit", (event) => {
+  const question = event.target.dataset.confirm;
+  if (question && !confirm(question)) event.preventDefault();
+});

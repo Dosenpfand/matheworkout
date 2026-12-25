@@ -107,3 +107,6 @@ auth:
     store: database
     sign_in_path: /login
     ttl: 1209600 # 14 days, sliding
+
+settings:
+  base_url: http://localhost:5150

@@ -17,6 +17,13 @@ cargo loco start --server-and-worker   # http://localhost:5150, mail at http://l
 Load the questions with `cargo loco task content_import`; run it again after changing `content/`.
 In production it only takes tasks that were approved at `/review`.
 
+Make a registered user the first admin with `cargo loco task make_admin email:a@b.at`;
+admins give roles to others at `/admin/users`.
+
+Settings that production needs are read from the environment, see `config/production.yaml`:
+`HOST` (the public address, e.g. `https://matheworkout.at`), `HCAPTCHA_SITE_KEY`, `HCAPTCHA_SECRET`,
+the database, session secret and mail server. Without the `hcaptcha` block, registration has no captcha.
+
 ## Test
 
 ```sh

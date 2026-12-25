@@ -5,6 +5,7 @@ use loco_rs::{
 };
 use serde_json::{json, Value};
 
+use super::assignments;
 use crate::{
     models::{
         exams,
@@ -17,7 +18,7 @@ use crate::{
 };
 
 /// Questions grouped by task, as `practice/list.html` shows them.
-fn task_list(listed: &[Listed]) -> Value {
+pub(super) fn task_list(listed: &[Listed]) -> Value {
     let tasks: Vec<_> = listed
         .chunk_by(|a, b| a.task_key == b.task_key)
         .map(|items| {
@@ -28,6 +29,7 @@ fn task_list(listed: &[Listed]) -> Value {
                 "title": task.title,
                 "exam": exams::title(&task.exam_name),
                 "items": items.iter().map(|item| json!({
+                    "id": item.id,
                     "key": item.key,
                     "part": item.part,
                     "topic_code": item.topic_code,
@@ -38,6 +40,19 @@ fn task_list(listed: &[Listed]) -> Value {
         })
         .collect();
     json!(tasks)
+}
+
+/// Teachers can add questions of a list to an assignment.
+async fn assignment_choices(
+    ctx: &AppContext,
+    user: &users::Model,
+    session: &Session,
+) -> Result<Option<Value>> {
+    if user.can_teach() {
+        Ok(Some(assignments::choices(ctx, user, session).await?))
+    } else {
+        Ok(None)
+    }
 }
 
 #[debug_handler]
@@ -106,6 +121,8 @@ async fn exam(
         "tasks": task_list(&listed),
         "query": "",
         "show_topic": true,
+        "print": user.can_teach().then(|| format!("/print?exam={}", exam.id)),
+        "assignments": assignment_choices(&ctx, &user, &session).await?,
     });
     page(&v, session, Some(&user), "browse/tasks.html", data)
 }
@@ -127,6 +144,8 @@ async fn topic(
         "query": format!("?set=topic-{id}"),
         "random": format!("/random?topic={id}"),
         "show_exam": true,
+        "print": user.can_teach().then(|| format!("/print?topic={id}")),
+        "assignments": assignment_choices(&ctx, &user, &session).await?,
     });
     page(&v, session, Some(&user), "browse/tasks.html", data)
 }

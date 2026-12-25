@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Videos – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<h1>Videos</h1>
+<p>So löst du typische Aufgaben mit deinem Rechner. Einführungen findest du unter <a href="/taschenrechner">Taschenrechner</a>.</p>
+<nav class="d-flex gap-3 mb-4" aria-label="Rechner">{% for c in categories %}<a href="#{{ c.key }}">{{ c.title }}</a>{% endfor %}</nav>
+{% for c in categories %}<section class="mb-5" id="{{ c.key }}"><h2>{{ c.title }}</h2>
+{% if c.videos | length == 0 %}<p>Hier gibt es noch keine Videos.</p>{% endif %}
+{% for v in c.videos %}<details class="border-bottom py-2"><summary>{{ v.name }}</summary>{% set embed = v.embed %}<div class="mt-2">{% include "pages/video.html" %}</div></details>{% endfor %}</section>{% endfor %}
+{% endblock content %}

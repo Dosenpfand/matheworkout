@@ -1,0 +1,205 @@
+use axum::http::StatusCode;
+use loco_rs::{app::AppContext, TestServer};
+use matheworkout::{
+    models::{answers, items, learning_groups, users, videos},
+    tasks::content_import::import,
+};
+use sea_orm::{ActiveModelTrait, EntityTrait, IntoActiveModel, PaginatorTrait};
+
+use super::{post, register_user, visit, with_app};
+
+const QUESTION: &str = "ahs-2026-pt1-20";
+
+async fn sign_in(request: &TestServer, email: &str, password: &str) -> StatusCode {
+    let form = [("email", email), ("password", password)];
+    request.post("/login").form(&form).await.status_code()
+}
+
+async fn setup(request: &TestServer, ctx: &AppContext, role: &str) -> users::Model {
+    let user = register_user(ctx, "ada@example.com", role).await;
+    let status = sign_in(request, "ada@example.com", "sehr-geheim-1").await;
+    assert!(status.is_redirection());
+    user
+}
+
+async fn reload(ctx: &AppContext, user: &users::Model) -> Option<users::Model> {
+    users::Entity::find_by_id(user.id)
+        .one(&ctx.db)
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn users_change_their_data_and_password() {
+    with_app(|request, ctx| async move {
+        let user = setup(&request, &ctx, "student").await;
+        let form = [
+            ("first_name", "Grace"),
+            ("last_name", "Hopper"),
+            ("school_type", "bhs"),
+            // Not theirs to change
+            ("role", "admin"),
+        ];
+        post(&request, "/account", &form).await;
+        let user = reload(&ctx, &user).await.unwrap();
+        assert_eq!(
+            (user.first_name.as_str(), user.school_type.as_str()),
+            ("Grace", "bhs")
+        );
+        assert_eq!(user.role, "student");
+
+        let change = |current: &'static str| {
+            let form = [
+                ("current", current),
+                ("password", "sehr-geheim-2"),
+                ("password_confirmation", "sehr-geheim-2"),
+            ];
+            request.post("/account/password").form(&form)
+        };
+        change("falsch").await;
+        assert_eq!(reload(&ctx, &user).await.unwrap().password, user.password);
+        change("sehr-geheim-1").await;
+        // This device stays signed in.
+        assert!(visit(&request, "/account").await.contains("ist geändert"));
+        request.post("/logout").await;
+        let old = sign_in(&request, "ada@example.com", "sehr-geheim-1").await;
+        assert_eq!(old, StatusCode::UNPROCESSABLE_ENTITY);
+        let new = sign_in(&request, "ada@example.com", "sehr-geheim-2").await;
+        assert!(new.is_redirection());
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn users_export_and_delete_their_data() {
+    with_app(|request, ctx| async move {
+        import(&ctx.db, false).await.unwrap();
+        let user = setup(&request, &ctx, "teacher").await;
+        post(&request, "/groups", &[("name", "7A")]).await;
+        let answer = format!("/items/{QUESTION}/answer");
+        request.post(&answer).form(&[("1", "0,2448")]).await;
+
+        let export = visit(&request, "/account/export").await;
+        let data: serde_json::Value = serde_json::from_str(&export).unwrap();
+        assert_eq!(data["email"], "ada@example.com");
+        assert_eq!(data["answers"][0]["question"], QUESTION);
+        assert_eq!(data["own_classes"][0], "7A");
+        assert!(!export.contains("$argon2") && !export.contains("token"));
+
+        let answers = || async { answers::Entity::find().count(&ctx.db).await.unwrap() };
+        assert_eq!(answers().await, 1);
+        post(&request, "/account/statistics/delete", &[]).await;
+        assert_eq!(answers().await, 0);
+
+        post(&request, "/account/delete", &[("current", "falsch")]).await;
+        assert!(reload(&ctx, &user).await.is_some());
+        post(&request, "/account/delete", &[("current", "sehr-geheim-1")]).await;
+        assert!(reload(&ctx, &user).await.is_none());
+        let groups = learning_groups::Entity::find().count(&ctx.db).await;
+        assert_eq!(groups.unwrap(), 0);
+        assert!(visit(&request, "/").await.contains("Registrieren"));
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn new_users_return_to_the_invitation() {
+    with_app(|request, _ctx| async move {
+        let page = visit(&request, "/register?return_to=/join/abc").await;
+        assert!(page.contains("value=\"/join/abc\"") || page.contains("&#x2F;join&#x2F;abc"));
+        let form = [
+            ("first_name", "Ada"),
+            ("last_name", "Lovelace"),
+            ("email", "ada@example.com"),
+            ("password", "sehr-geheim-1"),
+            ("password_confirmation", "sehr-geheim-1"),
+            ("role", "student"),
+            ("school_type", "ahs"),
+            ("return_to", "/join/abc"),
+        ];
+        let res = request.post("/register").form(&form).await;
+        assert_eq!(res.header("location"), "/join/abc");
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn admins_manage_users_videos_and_questions() {
+    with_app(|request, ctx| async move {
+        import(&ctx.db, false).await.unwrap();
+        let admin = setup(&request, &ctx, "student").await;
+        let admin = admin
+            .into_active_model()
+            .change_role(&ctx.db, "admin")
+            .await
+            .unwrap();
+        let other = register_user(&ctx, "eve@example.com", "student").await;
+
+        let found = visit(&request, "/admin/users?search=EVE@").await;
+        assert!(found.contains("eve@example.com") && !found.contains("ada@example.com"));
+        for (user, expected) in [(&other, "teacher"), (&admin, "admin")] {
+            let path = format!("/admin/users/{}/role", user.id);
+            post(&request, &path, &[("role", "teacher")]).await;
+            assert_eq!(reload(&ctx, user).await.unwrap().role, expected);
+        }
+        visit(&request, "/admin/groups").await;
+
+        let video = |url: &'static str| {
+            let form = [("name", "Ableiten"), ("category", "nspire"), ("url", url)];
+            request.post("/admin/videos").form(&form)
+        };
+        video("https://example.com/abc").await;
+        video("https://youtu.be/abc?t=9").await;
+        let videos = videos::Entity::find().all(&ctx.db).await.unwrap();
+        assert_eq!(videos.len(), 1);
+        assert!(visit(&request, "/videos").await.contains("abc?start=9"));
+        post(
+            &request,
+            &format!("/admin/videos/{}/delete", videos[0].id),
+            &[],
+        )
+        .await;
+        assert!(!visit(&request, "/videos").await.contains("abc?start=9"));
+
+        // A hidden question stays hidden when the content is imported again.
+        let item = items::Model::find_active_by_key(&ctx.db, QUESTION)
+            .await
+            .unwrap();
+        let path = format!("/admin/questions/{}", item.id);
+        post(&request, &path, &[("hidden", "true")]).await;
+        let mut edited = item.clone().into_active_model();
+        edited.kind = sea_orm::ActiveValue::Set("changed".into());
+        edited.update(&ctx.db).await.unwrap();
+        import(&ctx.db, false).await.unwrap();
+        let active = || async {
+            items::Model::find_active_by_key(&ctx.db, QUESTION)
+                .await
+                .is_ok()
+        };
+        assert!(!active().await);
+        assert!(visit(&request, "/admin/questions").await.contains(QUESTION));
+        post(&request, &path, &[("hidden", "false")]).await;
+        assert!(active().await);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn public_pages_need_no_account() {
+    with_app(|request, _ctx| async move {
+        for path in [
+            "/",
+            "/videos",
+            "/taschenrechner",
+            "/support",
+            "/imprint",
+            "/data_protection",
+            "/login",
+            "/register",
+        ] {
+            let page = visit(&request, path).await;
+            assert!(!page.contains("<iframe"), "{path}");
+        }
+    })
+    .await;
+}

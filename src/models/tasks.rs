@@ -26,6 +26,28 @@ impl Model {
             .ok_or_else(|| ModelError::EntityNotFound)
     }
 
+    /// The tasks of the listed questions in the same order, each with all its
+    /// active questions.
+    ///
+    /// # Errors
+    /// When a query fails.
+    pub async fn load_listed(
+        db: &DatabaseConnection,
+        listed: &[items::Listed],
+    ) -> ModelResult<Vec<(Self, Vec<items::Model>)>> {
+        let mut keys: Vec<_> = listed.iter().map(|l| l.task_key.clone()).collect();
+        keys.dedup();
+        let mut tasks = Entity::find()
+            .filter(Column::Key.is_in(keys.clone()))
+            .find_with_related(items::Entity)
+            .filter(items::Column::Active.eq(true))
+            .order_by_asc(items::Column::Position)
+            .all(db)
+            .await?;
+        tasks.sort_by_key(|(task, _)| keys.iter().position(|key| *key == task.key));
+        Ok(tasks)
+    }
+
     /// The active questions of the task, in order.
     ///
     /// # Errors

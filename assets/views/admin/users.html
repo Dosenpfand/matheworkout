@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Verwaltung – matheworkout{% endblock title %}
+{% block content %}
+<h1>Verwaltung</h1>
+{% set current = "users" %}{% include "admin/nav.html" %}
+
+<form class="d-flex gap-2 mb-3 auth-form"><input class="form-control" type="search" name="search" value="{{ search }}" aria-label="Name oder E-Mail-Adresse" placeholder="Name oder E-Mail-Adresse"><button class="btn btn-primary">Suchen</button></form>
+<p>{{ total }} gefunden</p>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th scope="col">Name</th><th scope="col">E-Mail-Adresse</th><th scope="col">Schultyp</th><th scope="col">Antworten</th><th scope="col">Rolle</th></tr></thead>
+  <tbody>{% for u in users %}<tr>
+    <td>{{ u.last_name }} {{ u.first_name }}</td><td>{{ u.email }}{% if not u.verified %} <span class="badge text-bg-light">nicht bestätigt</span>{% endif %}</td><td>{{ u.school_type | upper }}</td><td>{{ u.answers }}</td>
+    <td>{% if u.id == own_id %}Admin (du){% else %}<form class="d-flex gap-2" method="post" action="/admin/users/{{ u.id }}/role"><select class="form-select form-select-sm w-auto" name="role" aria-label="Rolle von {{ u.email }}">{% for role in [["student", "Schüler:in"], ["teacher", "Lehrer:in"], ["admin", "Admin"]] %}<option value="{{ role[0] }}"{% if role[0] == u.role %} selected{% endif %}>{{ role[1] }}</option>{% endfor %}</select><button class="btn btn-outline-secondary btn-sm">Ändern</button></form>{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+<div class="d-flex gap-2">{% if page > 1 %}<a href="?search={{ search_encoded }}&amp;page={{ page - 1 }}">Zurück</a>{% endif %}{% if more %}<a href="?search={{ search_encoded }}&amp;page={{ page + 1 }}">Weiter</a>{% endif %}</div>
+{% endblock content %}

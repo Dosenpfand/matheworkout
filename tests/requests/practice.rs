@@ -4,32 +4,18 @@ use matheworkout::{
     models::{
         answers,
         items::{self, Scope},
-        tasks, user_achievements,
-        users::{self, RegisterParams},
+        tasks, user_achievements, users,
     },
     tasks::content_import::{import, Report},
 };
 use sea_orm::{ConnectionTrait, EntityTrait, PaginatorTrait};
 
-use super::with_app;
-
-async fn student(ctx: &AppContext, email: &str) -> users::Model {
-    let params = RegisterParams {
-        first_name: "Ada".into(),
-        last_name: "Lovelace".into(),
-        email: email.into(),
-        password: "sehr-geheim-1".into(),
-        password_confirmation: "sehr-geheim-1".into(),
-        role: "student".into(),
-        school_type: "ahs".into(),
-    };
-    users::Model::register(&ctx.db, &params).await.unwrap()
-}
+use super::{register_user, with_app};
 
 /// Imports all content and signs a student in.
 async fn setup(request: &mut TestServer, ctx: &AppContext) -> users::Model {
     import(&ctx.db, false).await.unwrap();
-    let user = student(ctx, "ada@example.com").await;
+    let user = register_user(ctx, "ada@example.com", "student").await;
     sign_in(request, ctx, user.pid.to_string()).await.unwrap();
     user
 }
@@ -65,7 +51,7 @@ async fn import_is_repeatable_and_keeps_answers() {
         let again = import(&ctx.db, false).await.unwrap();
         assert_eq!(again, Report::default());
 
-        let user = student(&ctx, "ada@example.com").await;
+        let user = register_user(&ctx, "ada@example.com", "student").await;
         sign_in(&mut request, &ctx, user.pid.to_string())
             .await
             .unwrap();

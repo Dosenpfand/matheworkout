@@ -1,0 +1,6 @@
+<label class="form-label w-100">Titel <input class="form-control" name="name" value="{{ form.name }}" maxlength="150" required></label>
+<div class="row">
+  <label class="form-label col-sm">Von <input class="form-control" type="date" name="starts_on" value="{{ form.starts_on }}" required></label>
+  <label class="form-label col-sm">Fällig am <input class="form-control" type="date" name="due_on" value="{{ form.due_on }}" required></label>
+</div>
+<label class="form-label w-100">Klasse <select class="form-select" name="group"><option value="">noch keine</option>{% for group in groups %}<option value="{{ group.id }}"{% if group.id == form.group %} selected{% endif %}>{{ group.name }}</option>{% endfor %}</select></label>

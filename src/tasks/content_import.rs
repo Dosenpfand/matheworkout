@@ -180,9 +180,9 @@ async fn import_exam(
                 WHERE t.key = $5 AND p.school = $6 AND p.code = $7
                 ON CONFLICT (key) DO UPDATE
                 SET position = excluded.position, kind = excluded.kind, content = excluded.content,
-                    active = true, topic_id = excluded.topic_id, updated_at = now()
+                    active = NOT items.hidden, topic_id = excluded.topic_id, updated_at = now()
                 WHERE (items.position, items.kind, items.content, items.active, items.topic_id)
-                    IS DISTINCT FROM (excluded.position, excluded.kind, excluded.content, true, excluded.topic_id)",
+                    IS DISTINCT FROM (excluded.position, excluded.kind, excluded.content, NOT items.hidden, excluded.topic_id)",
                 [
                     item_key(item).into(),
                     Value::from(position),

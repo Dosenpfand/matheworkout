@@ -17,6 +17,7 @@
   {% if nav.next %}<a class="btn btn-outline-primary ms-auto" href="{{ nav.next }}">{% if nav.random %}Nächste Zufallsaufgabe{% else %}Nächste Aufgabe{% endif %}</a>
   {% elif nav.up %}<a class="btn btn-outline-primary ms-auto" href="{{ nav.up }}">Zur Übersicht</a>{% endif %}
 </nav>
+{% if user.is_admin %}<p><a href="/admin/questions?key={{ key }}">Frage ausblenden</a></p>{% endif %}
 <div class="modal fade" id="input-help" tabindex="-1" aria-labelledby="input-help-title" aria-hidden="true">
   <div class="modal-dialog"><div class="modal-content">
     <div class="modal-header"><h2 class="modal-title h5" id="input-help-title">Zahlen eingeben</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button></div>

@@ -3,12 +3,22 @@
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
   <div><h1 class="mb-0">{{ heading }}</h1>{% if note %}<p class="text-body-secondary mb-0">{{ note }}</p>{% endif %}</div>
-  <div class="d-flex gap-2">
+  <div class="d-flex flex-wrap gap-2">
+    {% if manage %}<a class="btn btn-outline-secondary" href="{{ manage }}">Bearbeiten und auswerten</a>{% endif %}
+    {% if print %}<a class="btn btn-outline-secondary" href="{{ print }}">Druckansicht</a>{% endif %}
     {% if random %}<a class="btn btn-outline-primary" href="{{ random }}">Zufallsaufgabe</a>{% endif %}
     {% if tasks | length > 0 %}<a class="btn btn-primary" href="/tasks/{{ tasks[0].key }}{{ query }}">Von vorne üben</a>{% endif %}
   </div>
 </div>
 {% if tasks | length == 0 %}<p>Hier gibt es keine Aufgaben.</p>{% else %}
+{% if assignments %}<form method="post" action="/assignments/add">
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  {% if assignments | length == 0 %}<span>Um Fragen zusammenzustellen, <a href="/assignments/new">erstelle zuerst eine Hausübung</a>.</span>{% else %}
+  <label class="form-check-label"><input class="form-check-input me-1" type="checkbox" data-check-all> Alle</label>
+  <label for="assignment">Angehakte Fragen zu</label>
+  <select class="form-select w-auto" name="assignment" id="assignment">{% for a in assignments %}<option value="{{ a.id }}">{{ a.name }}{% if a.group %} ({{ a.group }}){% endif %}</option>{% endfor %}</select>
+  <button class="btn btn-outline-primary">hinzufügen</button>{% endif %}
+</div>{% endif %}
 <ul class="list-group">
   {% for task in tasks %}
   <li class="list-group-item">
@@ -17,6 +27,7 @@
     <ul class="list-unstyled mb-0 small">
       {% for item in task.items %}
       <li>
+        {% if assignments and assignments | length > 0 %}<input class="form-check-input" type="checkbox" name="item" value="{{ item.id }}" aria-label="{{ task.title }} {{ item.part }} auswählen">{% endif %}
         {% if item.solved == true %}<span class="text-success">✓ richtig</span>{% elif item.solved == false %}<span class="text-danger">✗ falsch</span>{% else %}<span class="text-body-secondary">○ offen</span>{% endif %}
         {% if item.part %}<a href="/tasks/{{ task.key }}{{ query }}#{{ item.key }}">{{ item.part }}</a>{% endif %}
         {% if show_topic %}<span class="text-body-secondary">{{ item.topic_code }} {{ item.topic_name }}</span>{% endif %}
@@ -26,5 +37,6 @@
   </li>
   {% endfor %}
 </ul>
+{% if assignments %}</form>{% endif %}
 {% endif %}
 {% endblock content %}

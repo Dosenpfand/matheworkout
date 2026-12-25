@@ -51,6 +51,11 @@ impl Hooks for App {
         let routes = AppRoutes::with_default_routes() // controller routes below
             .add_route(controllers::auth::routes())
             .add_route(controllers::browse::routes())
+            .add_route(controllers::groups::routes())
+            .add_route(controllers::assignments::routes())
+            .add_route(controllers::print::routes())
+            .add_route(controllers::account::routes())
+            .add_route(controllers::admin::routes())
             .add_route(controllers::practice::routes())
             .add_route(controllers::page::routes());
         // Shows solutions and writes to `content/`: never on the live site.
@@ -67,6 +72,7 @@ impl Hooks for App {
     fn register_tasks(tasks: &mut Tasks) {
         tasks.register(tasks::content_check::ContentCheck);
         tasks.register(tasks::content_import::ContentImport);
+        tasks.register(tasks::make_admin::MakeAdmin);
         // tasks-inject (do not remove)
     }
     async fn truncate(ctx: &AppContext) -> Result<()> {
