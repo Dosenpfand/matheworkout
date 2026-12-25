@@ -261,6 +261,12 @@ main:not(:has(.question .btn-primary, .question [name=verdict])) .go-on { backgr
 .topic-list { display: grid; gap: .4rem; padding: .75rem 0 .25rem 1.5rem; }
 .topic-list label { padding-left: 1.5rem; text-indent: -1.5rem; }
 
+.report { margin-top: 1rem; font-size: .9rem; }
+.report summary { width: fit-content; margin-left: auto; color: var(--bs-secondary-color); }
+.report form { max-width: 30rem; margin-top: .75rem; }
+.report-row + .report-row { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--bs-border-color); }
+.report-text { white-space: pre-line; overflow-wrap: anywhere; }
+
 /* Matura mode */
 .exam-bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-bottom: 1rem; padding-block: .6rem; background: var(--ground); border-bottom: 1px solid var(--bs-border-color); }
 @media (max-width: 575.98px) {

@@ -1,0 +1,9 @@
+{# A form for reporting a mistake in the question `report_key`. #}
+<details class="report d-print-none">
+  <summary>Fehler melden</summary>
+  <form method="post" action="/items/{{ report_key }}/report" hx-post="/items/{{ report_key }}/report" hx-target="closest details" hx-swap="outerHTML" hx-disabled-elt="find button">
+    <label class="form-label w-100">Was ist falsch? <select class="form-select" name="kind">{% for kind in [["solution", "Die Lösung stimmt nicht"], ["text", "Text oder Formel stimmt nicht"], ["figure", "Die Abbildung stimmt nicht"], ["other", "Etwas anderes"]] %}<option value="{{ kind[0] }}">{{ kind[1] }}</option>{% endfor %}</select></label>
+    <label class="form-label w-100">Beschreibung (freiwillig) <textarea class="form-control" name="text" rows="3" maxlength="1000"></textarea></label>
+    <button class="btn btn-outline-primary btn-sm">Absenden</button>
+  </form>
+</details>

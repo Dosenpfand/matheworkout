@@ -17,9 +17,9 @@ use crate::{
     grading::{Given, Submission, Verdict},
     models::{
         answers::{self, Recorded},
-        assignments, exams,
+        assignments, attempts, exams,
         items::{self, Listed, Scope},
-        tasks, topics,
+        reports, tasks, topics,
         user_achievements::Achievement,
         users,
     },
@@ -92,6 +92,15 @@ struct SetQuery {
 struct RandomQuery {
     topic: Option<i64>,
 }
+
+#[derive(Debug, Deserialize)]
+struct ReportParams {
+    kind: String,
+    #[serde(default)]
+    text: String,
+}
+
+const MAX_REPORTS_PER_DAY: usize = 30;
 
 /// One question as shown on the page.
 #[derive(Serialize)]
@@ -390,6 +399,46 @@ async fn answer(
     Ok((status, body).into_response())
 }
 
+/// A mistake in a question. HTMX gets a short answer in place of the form.
+#[debug_handler]
+async fn report(
+    CurrentUser(user): CurrentUser<users::Model>,
+    session: Session,
+    Path(key): Path<String>,
+    headers: HeaderMap,
+    State(ctx): State<AppContext>,
+    Form(params): Form<ReportParams>,
+) -> Result<Response> {
+    let item = items::Model::find_active_by_key(&ctx.db, &key).await?;
+    let by = user.id.to_string();
+    let today = attempts::Model::count(&ctx.db, attempts::REPORT, &by).await?;
+    let (level, text) = if today >= MAX_REPORTS_PER_DAY {
+        let text = "Du hast heute schon viele Fehler gemeldet. Probiere es bitte morgen wieder.";
+        ("warning", text)
+    } else {
+        match reports::Model::file(&ctx.db, &user, &item, &params.kind, &params.text).await {
+            Ok(_) => {}
+            Err(ModelError::Message(problem)) => return bad_request(problem),
+            Err(err) => return Err(err.into()),
+        }
+        attempts::Model::add(&ctx.db, attempts::REPORT, &by).await?;
+        (
+            "success",
+            "Danke für deine Meldung! Wir sehen uns die Frage an.",
+        )
+    };
+    if headers.contains_key("hx-request") {
+        let html = format!("<p class=\"alert alert-{level} report\" role=\"status\">{text}</p>");
+        return format::html(&html);
+    }
+    let task = tasks::Entity::find_by_id(item.task_id)
+        .one(&ctx.db)
+        .await?
+        .ok_or(Error::NotFound)?;
+    let to = format::redirect(&format!("/tasks/{}", task.key))?;
+    Ok((flash(session, level, text)?, to).into_response())
+}
+
 #[debug_handler]
 async fn random(
     CurrentUser(user): CurrentUser<users::Model>,
@@ -410,6 +459,7 @@ pub fn routes() -> Routes {
     Routes::new()
         .add("/tasks/{key}", get(show))
         .add("/items/{key}/answer", post(answer))
+        .add("/items/{key}/report", post(report))
         .add("/random", get(random))
 }
 

@@ -8,7 +8,7 @@ use crate::{
     models::{
         answers, assignments, exams,
         items::{self, Scope},
-        learning_groups, simulations, topics,
+        learning_groups, reports, simulations, topics,
         user_achievements::{self, ACHIEVEMENTS},
         users,
         videos::{self, CATEGORIES},
@@ -65,6 +65,7 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
             "tasks": u.tasks,
         })),
         "running": running.map(|s| json!({ "id": s.id, "exam": exams::title(&s.exam_name) })),
+        "reports": if user.is_admin() { reports::Model::count_open(db).await? } else { 0 },
         "goal": statistics::goal(&days, user.matura_on, user.weekly_goal),
         "matura_on": user.matura_on,
         "today": days.last().map(|d| d.date),

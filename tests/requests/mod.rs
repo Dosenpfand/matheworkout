@@ -1,6 +1,7 @@
 mod account;
 mod auth;
 mod practice;
+mod reports;
 mod review;
 mod simulations;
 mod teaching;

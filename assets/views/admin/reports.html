@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Verwaltung – matheworkout{% endblock title %}
+{% block content %}
+<h1>Verwaltung</h1>
+{% set current = "reports" %}{% include "admin/nav.html" %}
+<div class="panel">
+<h2>Offene Meldungen</h2>
+{% if open | length == 0 %}<p class="mb-0">Keine.</p>{% endif %}
+{% for r in open %}
+<article class="report-row">
+  <h3 class="h6 mb-1"><a href="/tasks/{{ r.task_key }}#{{ r.item_key }}">{{ r.title }}</a>{% if r.hidden %} <span class="badge text-bg-secondary">ausgeblendet</span>{% endif %}</h3>
+  <p class="small text-body-secondary mb-2">{{ r.exam }}, <code>{{ r.file }}</code></p>
+  <p class="mb-2"><strong>{{ r.kind }}</strong>{% if r.text %}<br><span class="report-text">{{ r.text }}</span>{% endif %}</p>
+  <p class="small text-body-secondary mb-2">{{ r.date }}{% if r.email %}, {{ r.name }}, <a class="text-break" href="mailto:{{ r.email }}">{{ r.email }}</a>{% else %}, Konto gelöscht{% endif %}</p>
+  <div class="d-flex flex-wrap gap-2"><form method="post" action="/admin/reports/{{ r.id }}/resolve"><button class="btn btn-outline-primary btn-sm">Erledigt</button></form>{% if not r.hidden %}<a class="btn btn-outline-secondary btn-sm" href="/admin/questions?key={{ r.item_key }}">Frage ausblenden</a>{% endif %}</div>
+</article>
+{% endfor %}
+</div>
+{% if resolved | length > 0 %}
+<div class="panel"><h2>Zuletzt erledigt</h2>
+<ul class="mb-0">{% for r in resolved %}<li><a href="/tasks/{{ r.task_key }}#{{ r.item_key }}">{{ r.title }}</a>, {{ r.exam }}: {{ r.kind }}{% if r.text %}, „{{ r.text }}“{% endif %}</li>{% endfor %}</ul></div>
+{% endif %}
+{% endblock content %}

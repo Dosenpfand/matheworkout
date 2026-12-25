@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="mb-4">Hallo {{ user.first_name }}</h1>
+{% if reports > 0 %}<p class="alert alert-info"><a href="/admin/reports">{% if reports == 1 %}Eine offene Fehlermeldung{% else %}{{ reports }} offene Fehlermeldungen{% endif %}</a> zu Fragen</p>{% endif %}
 <div class="actions mb-4">
   {% if running %}<a class="panel action is-main" href="/simulations/{{ running.id }}"><strong>Matura fortsetzen</strong>{{ running.exam }}, noch nicht abgegeben</a>{% endif %}
   {% if resume %}<a class="panel action{% if not running %} is-main{% endif %}" href="{{ resume.url }}"><strong>Weiterüben</strong>{{ resume.exam }}, Aufgabe {{ resume.number }} von {{ resume.tasks }}</a>{% endif %}

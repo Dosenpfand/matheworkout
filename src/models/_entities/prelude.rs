@@ -11,6 +11,7 @@ pub use super::items::Entity as Items;
 pub use super::learning_groups::Entity as LearningGroups;
 pub use super::loco_remember_tokens::Entity as LocoRememberTokens;
 pub use super::loco_sessions::Entity as LocoSessions;
+pub use super::reports::Entity as Reports;
 pub use super::simulation_items::Entity as SimulationItems;
 pub use super::simulations::Entity as Simulations;
 pub use super::tasks::Entity as Tasks;

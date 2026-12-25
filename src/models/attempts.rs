@@ -38,6 +38,11 @@ pub const IMPORT: Kind = Kind {
     name: "import",
     minutes: 24 * 60,
 };
+/// Reported mistakes, by user
+pub const REPORT: Kind = Kind {
+    name: "report",
+    minutes: 24 * 60,
+};
 
 /// No address is longer; anything else is not worth storing.
 const MAX_KEY_LENGTH: usize = 254;

@@ -8,10 +8,10 @@ use serde_json::json;
 use super::roles::Admin;
 use crate::{
     models::{
-        avatars, items, learning_groups, users,
+        avatars, exams, items, learning_groups, reports, users,
         videos::{self, CATEGORIES},
     },
-    views::layout::{encode, flash, page},
+    views::layout::{date, encode, flash, page},
 };
 
 const PER_PAGE: u32 = 50;
@@ -244,6 +244,54 @@ async fn hide_question(
     Ok((session, format::redirect("/admin/questions")?).into_response())
 }
 
+/// Mistakes that users reported.
+#[debug_handler]
+async fn reports_index(
+    ViewEngine(v): ViewEngine<TeraView>,
+    Admin(user): Admin,
+    session: Session,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let row = |r: &reports::Listed| {
+        json!({
+            "id": r.id,
+            "kind": reports::label(&r.kind),
+            "text": r.text,
+            "date": date(r.created_on),
+            "name": r.name,
+            "email": r.email,
+            "item_key": r.item_key,
+            "task_key": r.task_key,
+            "title": r.title,
+            "exam": format!(
+                "{} {}, Aufgabe {}", r.school.to_uppercase(), exams::title(&r.exam_name), r.number
+            ),
+            // Where to correct it
+            "file": format!("content/{}/{}/{:02}.yaml", r.school, r.exam_name, r.number),
+            "hidden": r.hidden,
+        })
+    };
+    let open = reports::Model::list(&ctx.db, true).await?;
+    let resolved = reports::Model::list(&ctx.db, false).await?;
+    let data = json!({
+        "open": open.iter().map(row).collect::<Vec<_>>(),
+        "resolved": resolved.iter().map(row).collect::<Vec<_>>(),
+    });
+    page(&v, session, Some(&user), "admin/reports.html", data)
+}
+
+#[debug_handler]
+async fn resolve_report(
+    Admin(_user): Admin,
+    session: Session,
+    Path(id): Path<i64>,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    reports::Model::resolve(&ctx.db, id).await?;
+    let session = flash(session, "success", "Erledigt.")?;
+    Ok((session, format::redirect("/admin/reports")?).into_response())
+}
+
 pub fn routes() -> Routes {
     Routes::new()
         .prefix("admin")
@@ -256,4 +304,6 @@ pub fn routes() -> Routes {
         .add("/videos/{id}/delete", post(delete_video))
         .add("/questions", get(questions))
         .add("/questions/{id}", post(hide_question))
+        .add("/reports", get(reports_index))
+        .add("/reports/{id}/resolve", post(resolve_report))
 }

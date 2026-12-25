@@ -182,6 +182,7 @@ fn task_json(
         previous = Some(&entry.item);
         items.push(json!({
             "row": entry.row.id,
+            "key": entry.model.key,
             "question": question,
             "active": shown(entry),
             "max": entry.item.points,

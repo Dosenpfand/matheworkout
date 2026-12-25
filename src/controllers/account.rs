@@ -13,7 +13,7 @@ use serde_json::json;
 
 use crate::{
     models::{
-        answers, avatars, learning_groups, simulations,
+        answers, avatars, learning_groups, reports, simulations,
         user_achievements::{self, ACHIEVEMENTS},
         users::{self, ProfileParams, MIN_PASSWORD_LENGTH},
     },
@@ -212,6 +212,13 @@ async fn export(
         .iter()
         .map(|a| json!({ "question": a.key, "correct": a.correct, "answered_at": a.created_at }))
         .collect();
+    let reports: Vec<_> = reports::Model::export(&ctx.db, user.id)
+        .await?
+        .iter()
+        .map(|r| {
+            json!({ "question": r.key, "kind": r.kind, "text": r.text, "reported_at": r.created_at })
+        })
+        .collect();
     let mut simulations = Vec::new();
     for listed in simulations::Model::list(&ctx.db, user.id).await? {
         let simulation = simulations::Model::find_owned(&ctx.db, &user, listed.id).await?;
@@ -252,6 +259,7 @@ async fn export(
             .collect::<Vec<_>>(),
         "answers": answers,
         "simulations": simulations,
+        "reports": reports,
     });
     let headers = [
         (header::CONTENT_TYPE, "application/json"),

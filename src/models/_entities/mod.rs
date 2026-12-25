@@ -13,6 +13,7 @@ pub mod items;
 pub mod learning_groups;
 pub mod loco_remember_tokens;
 pub mod loco_sessions;
+pub mod reports;
 pub mod simulation_items;
 pub mod simulations;
 pub mod tasks;
