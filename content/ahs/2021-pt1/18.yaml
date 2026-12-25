@@ -1,0 +1,18 @@
+title: Wasserzufluss
+text: |
+  Ein Behälter wird innerhalb von 6 Minuten mit Wasser befüllt.
+  Die Zuflussrate gibt an, wie viel Liter Wasser pro Minute in den Behälter zufließen. Dabei nimmt die Zuflussrate $Z(t)$ in Abhängigkeit von der Zeit $t$ linear ab.
+
+  In der nachstehenden Abbildung ist der Graph der Funktion $Z$ dargestellt ($t$ in Minuten, $Z(t)$ in Litern pro Minute). Die gekennzeichneten Punkte haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit Gitter, waagrecht t in Minuten von 0 bis 7, senkrecht Z(t) in Litern pro Minute von 0 bis 25. Der Graph von Z ist eine Strecke zwischen den gekennzeichneten Punkten (0|25) und (6|15).](fig:zufluss)
+figures:
+  zufluss: {page: 20, box: [195, 226, 420, 395]}
+items:
+  - prompt: Berechnen Sie, wie viele Liter Wasser in diesen 6 Minuten in den Behälter zufließen.
+    type: number
+    sentence: __1__ Liter
+    correct: [120]
+    solution: 120 Liter
+    topic: AN 4.3
+    suggested: [topic]

@@ -1,0 +1,55 @@
+title: Würfelspiel
+text: |
+  Bei einem Würfelspiel werden verschiedene Würfel mit jeweils 6 Seitenflächen verwendet. Bei allen verwendeten Würfeln tritt bei jedem Wurf jede Seitenfläche mit der gleichen Wahrscheinlichkeit wie jede der anderen Seitenflächen auf. Die Ergebnisse verschiedener Würfe sind voneinander unabhängig.
+
+  Es werden die 3 Würfeltypen $A$, $B$ und $C$ verwendet. In der nachstehenden Abbildung sind deren Seitenflächen dargestellt.
+
+  ![Augenzahlen der sechs Seitenflächen. Typ A: 0, 0, 1, 1, 2, 3. Typ B: 1, 2, 3, 3, 4, 4. Typ C: 4, 4, 5, 5, 6, 6.](fig:wuerfel)
+figures:
+  wuerfel: {page: 34, box: [140, 240, 485, 345]}
+items:
+  - id: a1
+    text: Ein Spieler würfelt 1-mal gleichzeitig mit einem Würfel vom Typ $B$ und einem Würfel vom Typ $C$.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Summe der gewürfelten Augenzahlen 8 beträgt.
+    type: number
+    sentence: __1__
+    correct: [0.27..0.28]
+    solution: |
+      Kombinationen der Augenzahlen: „2 und 6“ oder „3 und 5“ oder „4 und 4“
+
+      $\dfrac{1}{6} \cdot \dfrac{1}{3} + \dfrac{1}{3} \cdot \dfrac{1}{3} + \dfrac{1}{3} \cdot \dfrac{1}{3} = \dfrac{5}{18} = 0,2\dot{7}$
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b1
+    text: Die Zufallsvariable $X_A$ bzw. $X_B$ bzw. $X_C$ gibt die Augenzahl beim Wurf eines Würfels vom Typ $A$ bzw. $B$ bzw. $C$ an. Eine dieser drei Zufallsvariablen hat einen ganzzahligen Erwartungswert.
+    prompt: Geben Sie diesen ganzzahligen Erwartungswert an.
+    type: number
+    sentence: __1__
+    correct: [5]
+    solution: $E(X_C) = 5$
+    topic: WS 3.1
+    suggested: [topic]
+  - id: b2
+    text: Die beiden anderen Zufallsvariablen haben die gleiche Standardabweichung.
+    prompt: Berechnen Sie diese Standardabweichung.
+    type: number
+    sentence: __1__
+    correct: [1.06..1.07]
+    solution: $\sigma(X_A) = \sigma(X_B) = 1,067...$
+    topic: WS 3.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Mit einem Würfel vom Typ $C$ wird $n$-mal gewürfelt. Die Zufallsvariable $Y_n$ gibt an, bei wie vielen von diesen $n$ Würfen mit einem Würfel vom Typ $C$ eine ungerade Augenzahl auftritt ($n \in \mathbb{N}$).
+      Mit $\mu_n$ wird der Erwartungswert und mit $\sigma_n$ die Standardabweichung von $Y_n$ bezeichnet.
+    prompt: |
+      Geben Sie $\mu_n$ und $\sigma_n$ in Abhängigkeit von $n$ an.
+
+      $\mu_n =$ ?
+      $\sigma_n =$ ?
+    type: self_assessed
+    solution: |
+      $\mu_n = n \cdot \dfrac{1}{3}$
+      $\sigma_n = \sqrt{n \cdot \dfrac{1}{3} \cdot \dfrac{2}{3}}$
+    topic: WS 3.2
+    suggested: [topic]

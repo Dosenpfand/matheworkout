@@ -1,0 +1,67 @@
+title: CO₂ und Klimaschutz
+text: In den letzten Jahrzehnten hat der CO₂-Gehalt in der Erdatmosphäre unter anderem durch den Straßenverkehr zugenommen.
+items:
+  - id: a1
+    text: |
+      Für jeden PKW mit Benzinantrieb wird angenommen, dass pro Liter verbrauchten Benzins 2,32 kg CO₂ ausgestoßen werden.
+
+      PKW $A$ fährt eine Strecke von $s$ km mit einem durchschnittlichen Benzinverbrauch von 7,9 Litern pro 100 km.
+
+      Um dessen CO₂-Ausstoß auszugleichen, sollen $b$ Bäume gepflanzt werden. Dabei nimmt man an, dass jeder dieser Bäume in seiner gesamten Lebenszeit 500 kg CO₂ aufnimmt.
+    prompt: |
+      Stellen Sie unter Verwendung von $s$ eine Formel zur Berechnung der Anzahl $b$ der zu pflanzenden Bäume auf.
+
+      $b =$ ?
+    type: self_assessed
+    solution: $b = \dfrac{7,9 \cdot 2,32 \cdot s}{100 \cdot 500}$
+    topic: AG 2.1
+    suggested: [topic]
+  - id: a2
+    text: PKW $B$ legt eine Strecke von $15\,000$ km zurück. Um dessen CO₂-Ausstoß auszugleichen, werden 5 Bäume gepflanzt.
+    prompt: Berechnen Sie den durchschnittlichen Benzinverbrauch (in Litern pro 100 km) von PKW $B$ auf dieser Strecke.
+    type: number
+    sentence: __1__ Liter pro 100 km
+    correct: [7.18..7.2]
+    solution: |
+      $5 = \dfrac{x \cdot 2,32 \cdot 15\,000}{100 \cdot 500}$
+      $\Rightarrow x = 7,18...$
+
+      durchschnittlicher Benzinverbrauch: rund 7,18 Liter pro 100 km
+    topic: AG 2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Neben CO₂ verstärken auch andere Gase die Klimaerwärmung. Die Emission von diesen Gasen wird in sogenannte *CO₂-Äquivalente* umgerechnet.
+
+      Die nachstehende Tabelle gibt für einige Staaten der EU Auskunft über die jeweilige Einwohnerzahl (in Millionen) im Jahr 2015 und die zugehörigen CO₂-Äquivalente (in Tonnen pro Person).
+
+      | | Einwohnerzahl in Millionen | CO₂-Äquivalente in Tonnen pro Person |
+      |:---|:---:|:---:|
+      | Belgien | 11,2 | 11,9 |
+      | Frankreich | 66,4 | 6,8 |
+      | Italien | 60,8 | 7,0 |
+      | Luxemburg | 0,6 | 18,5 |
+      | Niederlande | 16,9 | 12,3 |
+
+      *Datenquellen: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Population_and_population_change_statistics/de&oldid=320539 [24.07.2020], https://de.wikipedia.org/wiki/Liste_der_Länder_nach_Treibhausgas-Emissionen [24.07.2020].*
+    prompt: Berechnen Sie die durchschnittlichen CO₂-Äquivalente $\overline{e}$ (in Tonnen pro Person) für den gesamten in der obigen Tabelle angeführten Teil der EU.
+    type: number
+    sentence: $\overline{e} =$ __1__ Tonnen pro Person
+    correct: [7.8..7.9]
+    solution: $\overline{e} = 7,8...$ Tonnen pro Person
+    topic: WS 1.3
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Lukas sind nur die in der obigen Tabelle angeführten Werte der CO₂-Äquivalente der einzelnen Staaten bekannt, **nicht** aber die jeweils zugehörige Einwohnerzahl.
+      Er berechnet das arithmetische Mittel $\overline{x}$ der CO₂-Äquivalente: $\overline{x} = 11,3$.
+    prompt: Erklären Sie ohne Verwendung des berechneten Wertes von $\overline{e}$, warum $\overline{x}$ größer als $\overline{e}$ sein muss.
+    type: self_assessed
+    solution: |
+      Das arithmetische Mittel $\overline{x}$ ist größer, weil die für die einzelnen Staaten angegebenen Werte der CO₂-Äquivalente für Staaten mit einer geringeren Einwohnerzahl größer sind als für jene mit einer höheren Einwohnerzahl.
+
+      *oder:*
+
+      Wenn man die jeweilige Einwohnerzahl der einzelnen Staaten beim Übergang vom ungewichteten zum gewichteten arithmetischen Mittel berücksichtigt, erhöht sich das Gewicht jedes Staates mit einem Wert der CO₂-Äquivalente kleiner als $\overline{x}$ und verringert sich das Gewicht jedes Staates mit einem Wert der CO₂-Äquivalente größer als $\overline{x}$.
+    topic: WS 1.4
+    suggested: [topic]

@@ -1,0 +1,24 @@
+title: Aufnahmetest
+text: |
+  Bei einem bestimmten Aufnahmetest konnten maximal 10 Punkte erreicht werden. Das nachstehende Säulendiagramm zeigt die relativen Häufigkeiten der erreichten Punkte in Prozent.
+
+  ![Säulendiagramm mit den erreichten Punkten von 0 bis 10 und der relativen Häufigkeit in %. Für 0, 1 und 2 Punkte gibt es keine Säule. Die Säulen zeigen ungefähr 2 % bei 3 Punkten, 10 % bei 4, 15 % bei 5, 17 % bei 6, 20 % bei 7, 16 % bei 8, 12 % bei 9 und 8 % bei 10 Punkten.](fig:saeulen)
+
+  Die bei diesem Aufnahmetest erreichten Punkte sind im nachstehenden Boxplot dargestellt.
+
+  ![Boxplot über einer Achse für die erreichten Punkte ohne Zahlen. Der linke Rand der Box ist mit a beschriftet, der rechte Rand der Box mit b. Der Strich in der Box liegt bei zwei Dritteln ihrer Breite. Die Antennen links und rechts sind gleich lang, jeweils ungefähr zwei Drittel der Breite der Box.](fig:boxplot)
+figures:
+  saeulen: {page: 21, box: [150, 168, 475, 350]}
+  boxplot: {page: 21, box: [150, 392, 475, 485]}
+items:
+  - prompt: Bestimmen Sie $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [5, 8]
+    solution: |
+      $a = 5$
+      $b = 8$
+    topic: WS 1.1
+    suggested: [topic]

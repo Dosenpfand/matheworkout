@@ -1,0 +1,15 @@
+title: Rampe
+text: Eine Rampe mit einer (schrägen) Länge von $d$ Metern überwindet einen Höhenunterschied von $h$ Metern ($d > 0$, $h > 0$). Der Steigungswinkel der Rampe wird mit $\alpha$ bezeichnet.
+items:
+  - prompt: Kreuzen Sie die beiden Gleichungen an, die den gegebenen Sachverhalt richtig beschreiben.
+    type: choice
+    pick: 2
+    options:
+      - $d = \dfrac{h}{\sin(\alpha)}$
+      - $d = h \cdot \cos(\alpha)$
+      - $d = \dfrac{h}{\cos(90° - \alpha)}$
+      - $d = h \cdot \sin(90° - \alpha)$
+      - $d = h \cdot \tan(\alpha)$
+    correct: [1, 3]
+    topic: AG 4.1
+    suggested: [topic]

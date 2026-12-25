@@ -1,0 +1,16 @@
+title: Bestimmtes Integral
+text: Die Funktion $F$ ist eine Stammfunktion der Polynomfunktion $f$.
+items:
+  - prompt: Kreuzen Sie denjenigen Ausdruck an, der in jedem Fall mit $\displaystyle\int_2^5 f(x)\,\mathrm{d}x$ übereinstimmt.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{F(5) - F(2)}{5 - 2}$
+      - $\dfrac{F(5) - F(2)}{F(2)}$
+      - $F(5) - F(2)$
+      - $F(5) + F(2)$
+      - $\dfrac{F(2) + F(5)}{2}$
+      - $\dfrac{F(5)}{F(2)}$
+    correct: [3]
+    topic: AN 4.2
+    suggested: [topic]

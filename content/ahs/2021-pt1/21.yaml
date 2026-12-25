@@ -1,0 +1,18 @@
+title: Münzwurf
+text: |
+  Eine Münze zeigt nach einem Wurf entweder „Kopf“ oder „Zahl“. Die Wahrscheinlichkeit, dass die Münze „Kopf“ zeigt, ist bei jedem Wurf genauso hoch wie die Wahrscheinlichkeit, dass sie „Zahl“ zeigt. Die Ergebnisse der Würfe sind voneinander unabhängig.
+
+  Bei einem Zufallsversuch wird die Münze 4-mal geworfen.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei diesem Zufallsversuch „Kopf“ häufiger als „Zahl“ auftritt.
+    type: number
+    sentence: __1__
+    correct: [0.31..0.313]
+    solution: |
+      $\dfrac{1}{2} \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} + \dfrac{1}{2} \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} \cdot 4 = \dfrac{5}{16} = 0,3125$
+
+      *oder:*
+
+      $\dbinom{4}{0} \cdot \left(\dfrac{1}{2}\right)^0 \cdot \left(\dfrac{1}{2}\right)^4 + \dbinom{4}{1} \cdot \left(\dfrac{1}{2}\right)^1 \cdot \left(\dfrac{1}{2}\right)^3 = 0,3125$
+    topic: WS 2.3
+    suggested: [range]

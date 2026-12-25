@@ -1,0 +1,20 @@
+title: Schulsportwoche
+text: |
+  Für eine Schulsportwoche bucht eine Schule in einem Jugendgästehaus $x$ Vierbettzimmer und $y$ Sechsbettzimmer. Alle gebuchten Zimmer werden vollständig belegt.
+  Die Buchung kann durch das nachstehende Gleichungssystem beschrieben werden.
+
+  I: $4 \cdot x + 6 \cdot y = 56$
+  II: $x + y = 12$
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Es werden genau 4 Vierbettzimmer und genau 6 Sechsbettzimmer gebucht.
+      - Es werden weniger Vierbettzimmer als Sechsbettzimmer gebucht.
+      - Es werden genau 12 Zimmer gebucht.
+      - Es werden Betten für genau 56 Personen gebucht.
+      - Es werden genau 10 Zimmer gebucht.
+    correct: [3, 4]
+    topic: AG 2.5
+    suggested: [topic]

@@ -1,0 +1,25 @@
+title: Quadratische Funktionen
+text: |
+  In der nachstehenden Abbildung sind die Graphen der beiden reellen Funktionen $f$ und $g$ dargestellt. Es gilt:
+
+  $f(x) = a \cdot x^2 + b$ mit $a, b \in \mathbb{R}$
+  $g(x) = c \cdot x^2 + d$ mit $c, d \in \mathbb{R}$
+
+  ![Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht von −4 bis 4. Der Graph von f ist eine nach unten geöffnete Parabel mit den gekennzeichneten Punkten (−4|2), (0|3) und (4|2). Der Graph von g ist eine nach oben geöffnete Parabel mit den gekennzeichneten Punkten (−4|−2), (0|−3) und (4|−2).](fig:graphen)
+
+  Die Koordinaten der gekennzeichneten Punkte sind ganzzahlig.
+figures:
+  graphen: {page: 12, box: [185, 215, 440, 455]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $d = f(0)$
+      - $b = d$
+      - $a = -c$
+      - $-f(x) = g(x)$ für alle $x \in \mathbb{R}$
+      - $f(2) = g(2)$
+    correct: [3, 4]
+    topic: FA 3.3
+    suggested: [topic]

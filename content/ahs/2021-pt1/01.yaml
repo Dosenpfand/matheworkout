@@ -1,0 +1,15 @@
+title: Rationale Zahlen
+text: Nachstehend sind Aussagen über rationale Zahlen gegeben.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - "Für alle rationalen Zahlen $a$ und $b$ gilt: $a + b \\geq 0$."
+      - "Zu jeder rationalen Zahl $a$ gibt es eine rationale Zahl $b$ so, dass gilt: $a + b = 0$."
+      - Es gibt rationale Zahlen $a$ und $b$ mit $a \cdot b < b$.
+      - Wenn von den beiden rationalen Zahlen $a$ und $b$, $b \neq 0$, genau eine positiv ist, dann ist der Quotient $\dfrac{a}{b}$ auf jeden Fall positiv.
+      - Wenn von den beiden rationalen Zahlen $a$ und $b$ mindestens eine negativ ist, dann ist das Produkt $a \cdot b$ auf jeden Fall negativ.
+    correct: [2, 3]
+    topic: AG 1.1
+    suggested: [topic]

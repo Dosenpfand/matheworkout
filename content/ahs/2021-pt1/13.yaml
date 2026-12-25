@@ -1,0 +1,23 @@
+title: Diät
+text: |
+  Hannes machte eine zehnwöchige Diät und notierte dabei am Beginn jeder Woche und am Ende der Diät seine Körpermasse (in kg). Diese Werte sind im nachstehenden Diagramm dargestellt.
+
+  ![Punktdiagramm mit der Zeit in Wochen von 0 bis 10 und der Körpermasse in kg. Die Punkte liegen ungefähr bei (0|88), (1|87), (2|87,4), (3|85,2), (4|86,4), (5|83,8), (6|83,6), (7|84,9), (8|82,7), (9|83,7) und (10|81).](fig:diagramm)
+figures:
+  diagramm: {page: 15, box: [135, 167, 490, 420]}
+items:
+  - prompt: Geben Sie die absolute Änderung (in kg) und die relative Änderung (in %) der Körpermasse von Hannes vom Beginn bis zum Ende der zehnwöchigen Diät an.
+    type: number
+    sentence: |
+      absolute Änderung: __1__ kg
+      relative Änderung: __2__ %
+    correct: [-7.25..-6.75 or 6.75..7.25, -8.3..-7.6 or 7.6..8.3]
+    solution: |
+      absolute Änderung: $-7$ kg
+      relative Änderung: rund $-8$ %
+
+      *Das Vorzeichen „$-$“ muss nicht angegeben sein.*
+      *Toleranzintervall für die absolute Änderung: [$-7,25$ kg; $-6,75$ kg]*
+      *Toleranzintervall für die relative Änderung: [$-8,3$ %; $-7,6$ %]*
+    topic: AN 1.1
+    suggested: [topic]

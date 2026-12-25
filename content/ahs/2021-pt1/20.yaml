@@ -1,0 +1,12 @@
+title: Gehälter
+text: |
+  In einem kleinen Betrieb arbeiten sieben Personen. Nachstehend sind deren monatliche Gehälter angegeben: € 1.500, € 2.300, € 1.500, € 1.400, € 4.500, € 2.200, € 1.300.
+
+  Es wird eine weitere Person eingestellt, wodurch sich der Median der Gehälter nicht verändert.
+items:
+  - prompt: Geben Sie unter dieser Voraussetzung das höchstmögliche Gehalt dieser weiteren Person an.
+    type: number
+    sentence: € __1__
+    correct: [1500]
+    solution: "höchstmögliches Gehalt: € 1.500"
+    topic: WS 1.4

@@ -1,0 +1,14 @@
+title: Quadrat
+text: Von einem Quadrat mit den Eckpunkten $A$, $B$, $C$ und $D$ sind der Eckpunkt $C = (5 \mid -3)$ und der Schnittpunkt der Diagonalen $M = (3 \mid 1)$ gegeben. Die Eckpunkte $A$, $B$, $C$ und $D$ des Quadrats sind dabei gegen den Uhrzeigersinn angeordnet.
+items:
+  - prompt: Ermitteln Sie die Koordinaten der Eckpunkte $A$ und $B$.
+    type: number
+    sentence: |
+      $A = ($ __1__ $\mid$ __2__ $)$
+      $B = ($ __3__ $\mid$ __4__ $)$
+    correct: [1, 5, -1, -1]
+    solution: |
+      $A = (1 \mid 5)$
+      $B = (-1 \mid -1)$
+    topic: AG 3.5
+    suggested: [topic]

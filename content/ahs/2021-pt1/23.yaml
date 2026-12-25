@@ -1,0 +1,10 @@
+title: Rauchverhalten
+text: Laut einer Studie wollen 34 % aller Raucher/innen mit dem Rauchen aufhören.
+items:
+  - prompt: |
+      Interpretieren Sie den nachstehenden Ausdruck im gegebenen Sachzusammenhang.
+
+      $\dbinom{200}{57} \cdot 0,34^{57} \cdot 0,66^{143}$
+    type: self_assessed
+    solution: Der Ausdruck gibt die Wahrscheinlichkeit dafür an, dass unter 200 zufällig ausgewählten Personen, die rauchen, 57 Personen mit dem Rauchen aufhören wollen.
+    topic: WS 3.2

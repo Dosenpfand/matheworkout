@@ -1,0 +1,18 @@
+title: Korkender Wein
+text: |
+  Der Geschmack von Wein kann durch einen bestimmten Stoff, der aus dem Korken einer Weinflasche in den Wein gelangen kann, beeinträchtigt werden. Man spricht dann davon, dass der Wein „korkt“.
+
+  In einem Weinbaubetrieb werden alle Weinflaschen eines bestimmten Jahrgangs mit Korken aus derselben Produktion verschlossen. Bei einer späteren Überprüfung von 200 Weinflaschen dieses Jahrgangs stellt sich heraus, dass der Wein von 12 Flaschen korkt.
+
+  Der relative Anteil der Weinflaschen aus einer Stichprobe, bei denen der Wein korkt, wird mit $h$ bezeichnet.
+items:
+  - prompt: Geben Sie für diesen Weinbaubetrieb und diesen Jahrgang ein um $h$ symmetrisches 95-%-Konfidenzintervall für den unbekannten Anteil derjenigen Weinflaschen an, bei denen der Wein korkt.
+    type: number
+    sentence: "[ __1__ ; __2__ ]"
+    correct: [0.027..0.03, 0.09..0.093]
+    solution: |
+      $0,06 \pm 1,96 \cdot \sqrt{\dfrac{0,06 \cdot 0,94}{200}}$
+
+      95-%-Konfidenzintervall: $[0,027;\ 0,093]$
+    topic: WS 4.1
+    suggested: [range]

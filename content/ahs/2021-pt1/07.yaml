@@ -1,0 +1,16 @@
+title: Ideales Gas
+text: |
+  Die Gleichung $p \cdot V = n \cdot R \cdot T$ beschreibt modellhaft den Zusammenhang zwischen dem Druck $p$, dem Volumen $V$, der Stoffmenge $n$ und der absoluten Temperatur $T$ eines idealen Gases, wobei $R$ eine Konstante ist ($V, n, R \in \mathbb{R}^+$ und $p, T \in \mathbb{R}_0^+$).
+
+  Die Funktion $p$ modelliert in Abhängigkeit von der Temperatur $T$ den Druck $p(T)$, wenn die anderen in der Gleichung vorkommenden Größen konstant bleiben.
+figures:
+  achsen: {page: 9, box: [180, 290, 440, 512]}
+  loesung: {from: LO, page: 10, box: [180, 125, 440, 345]}
+items:
+  - prompt: |
+      Skizzieren Sie im nachstehenden Koordinatensystem den Graphen einer solchen Funktion $p$.
+
+      ![Leeres Koordinatensystem ohne Skalierung, waagrecht T, senkrecht p(T). Beide Achsen beginnen im Ursprung bei 0.](fig:achsen)
+    type: self_assessed
+    solution: "![Der Graph von p ist eine steigende Gerade, die im Ursprung beginnt.](fig:loesung)"
+    topic: FA 1.2

@@ -1,0 +1,13 @@
+title: Kleidungsstück
+text: Am Ende des Jahres 2017 lag der Preis eines bestimmten Kleidungsstücks bei € 49,90. Damit war es um 17,8 % teurer als zu Beginn des Jahres 2017.
+items:
+  - prompt: Berechnen Sie, um welchen Geldbetrag das Kleidungsstück im Laufe des Jahres 2017 teurer geworden ist.
+    type: number
+    sentence: € __1__
+    correct: [7.5..7.55]
+    solution: |
+      $49,9 - \dfrac{49,9}{1,178} = 7,540...$
+
+      Geldbetrag: rund € 7,54
+    topic: AG 2.1
+    suggested: [range]

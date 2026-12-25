@@ -1,0 +1,69 @@
+title: Koffein
+figures:
+  konzentration: {page: 28, box: [160, 212, 485, 405]}
+items:
+  - id: a1
+    text: |
+      Lea trinkt eine Tasse Kaffee. In der nachstehenden Abbildung ist der Graph der Funktion $K$ dargestellt, die modellhaft die Konzentration $K(t)$ von Koffein in Leas Blut in Abhängigkeit von der Zeit $t$ nach dem Trinken des Kaffees beschreibt ($t$ in h, $K(t)$ in mg/L).
+
+      ![Koordinatensystem mit Gitter, waagrecht t in h von 0 bis 3 in Schritten von 0,2, senkrecht K(t) in mg/L von 0 bis 5. Der Graph von K verläuft ungefähr durch die Punkte (0|0), (0,2|3,1), (0,4|4,3), (0,6|4,5), (0,8|4,3), (1|3,8), (1,4|2,8), (1,8|2), (2,2|1,4), (2,6|0,9) und (3|0,6).](fig:konzentration)
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung, wie viele Minuten nach dem Trinken des Kaffees die maximale Konzentration von Koffein im Blut auftritt.
+    type: number
+    sentence: __1__ min
+    correct: [33..39]
+    solution: |
+      36 min
+
+      *Toleranzintervall: [33 min; 39 min]*
+    topic: FA 1.5
+    suggested: [topic]
+  - id: a2
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Funktion $K$ hat im Intervall $(0;\ 0,8)$ __1__ und in diesem Intervall ändert sich das Vorzeichen der __2__.
+    options:
+      - - eine Wendestelle
+        - eine Extremstelle
+        - eine Nullstelle
+      - - Krümmung
+        - Steigung
+        - Funktionswerte
+    correct: [2, 2]
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Löslichkeit von Koffein in Wasser gibt an, wie viel Gramm Koffein pro Liter (g/L) maximal gelöst werden können. Die Löslichkeit ist temperaturabhängig. Sie lässt sich näherungsweise durch die Funktion $f$ beschreiben.
+
+      $f(T) = 6,42 \cdot e^{0,05 \cdot T}$ mit $0 \leq T \leq 90$
+
+      $T$ … Temperatur in °C
+      $f(T)$ … Löslichkeit von Koffein in Wasser bei der Temperatur $T$ in g/L
+
+      Jemand behauptet:
+      „Bei einem Anstieg der Temperatur um 10 °C nimmt die Löslichkeit von Koffein in Wasser etwa auf das 1,65-Fache zu.“
+    prompt: Überprüfen Sie rechnerisch, ob diese Behauptung richtig ist.
+    type: self_assessed
+    solution: |
+      $f(T + 10) = 6,42 \cdot e^{0,05 \cdot (T + 10)} = 6,42 \cdot e^{0,05 \cdot T} \cdot e^{0,05 \cdot 10} = 6,42 \cdot e^{0,05 \cdot T} \cdot 1,648... = f(T) \cdot 1,648...$
+
+      $\Rightarrow$ Die Behauptung ist richtig.
+
+      *Auch ein Nachweis mit konkreten Zahlen ist als richtig zu werten.*
+    topic: FA 5.4
+    suggested: [topic]
+  - id: b2
+    text: |
+      Folgende Gleichung wird aufgestellt:
+
+      $2 \cdot 6,42 = 6,42 \cdot e^{0,05 \cdot T}$
+    prompt: Interpretieren Sie die Lösung dieser Gleichung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Die Lösung der Gleichung ist die Temperaturerhöhung, bei der sich die Löslichkeit von Koffein in Wasser jeweils verdoppelt („Verdoppelungstemperatur“).
+
+      *oder:*
+
+      Die Lösung der Gleichung ist diejenige Temperatur, bei der die Löslichkeit von Koffein in Wasser doppelt so hoch ist wie bei einer Temperatur von 0 °C.
+    topic: FA 5.5
+    suggested: [topic]

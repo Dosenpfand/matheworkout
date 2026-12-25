@@ -1,0 +1,10 @@
+title: Direkte Proportionalität
+text: Der Funktionsgraph einer linearen Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = k \cdot x + d$ mit $k, d \in \mathbb{R}$ verläuft durch die Punkte $A = (x_A \mid 6)$ und $B = (12 \mid 16)$.
+items:
+  - prompt: Bestimmen Sie die Koordinate $x_A$ des Punktes $A$ so, dass die Funktion $f$ einen direkt proportionalen Zusammenhang beschreibt.
+    type: number
+    sentence: $x_A =$ __1__
+    correct: [4.5]
+    solution: $x_A = 4,5$
+    topic: FA 2.6
+    suggested: [topic]

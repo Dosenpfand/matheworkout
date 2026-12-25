@@ -1,0 +1,25 @@
+title: Wahrscheinlichkeiten einer Zufallsvariablen
+text: |
+  Eine bestimmte Zufallsvariable $X$ kann nur den Wert $-4$, den Wert $0$ oder den Wert $2$ annehmen.
+
+  Für die Wahrscheinlichkeiten gilt:
+
+  $P(X = -4) = 0,3$
+  $P(X = 0) = a$
+  $P(X = 2) = b$
+
+  Dabei sind $a$ und $b$ positive reelle Zahlen.
+
+  Der Erwartungswert von $X$ ist null, also $E(X) = 0$.
+items:
+  - prompt: Geben Sie $a$ und $b$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [0.1, 0.6]
+    solution: |
+      $a = 0,1$
+      $b = 0,6$
+    topic: WS 3.1
+    suggested: [topic]

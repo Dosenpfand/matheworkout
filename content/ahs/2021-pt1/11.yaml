@@ -1,0 +1,29 @@
+title: Halbwertszeiten von Zerfallsprozessen
+text: |
+  Die drei Exponentialfunktionen $N_1$, $N_2$ und $N_3$ beschreiben jeweils einen Zerfallsprozess mit den zugehörigen Halbwertszeiten $\tau_1$, $\tau_2$ und $\tau_3$.
+  Nachstehend sind Ausschnitte der Graphen dieser drei Funktionen abgebildet.
+
+  ![Koordinatensystem ohne Skalierung, waagrecht t, senkrecht die Funktionswerte. In Einheiten der Zeichnung beginnt der Graph von N₁ bei t = 0 in der Höhe 17 und endet am rechten Rand in der Höhe 5. Der Graph von N₂ beginnt in der Höhe 6 und endet in der Höhe 3,5. Der Graph von N₃ beginnt in der Höhe 11,5 und endet in der Höhe 0,6; er schneidet den Graphen von N₂ nach ungefähr einem Drittel der Breite.](fig:graphen)
+figures:
+  graphen: {page: 13, box: [170, 182, 460, 402]}
+items:
+  - prompt: Ordnen Sie die Halbwertszeiten $\tau_1$, $\tau_2$ und $\tau_3$ der Größe nach. Beginnen Sie mit der kürzesten Halbwertszeit.
+    type: gaps
+    sentence: __1__ $<$ __2__ $<$ __3__
+    options:
+      - - $\tau_1$
+        - $\tau_2$
+        - $\tau_3$
+      - - $\tau_1$
+        - $\tau_2$
+        - $\tau_3$
+      - - $\tau_1$
+        - $\tau_2$
+        - $\tau_3$
+    correct: [3, 1, 2]
+    solution: |
+      $\tau_3 < \tau_1 < \tau_2$
+
+      *Werden statt der Bezeichnungen der Halbwertszeiten die Bezeichnungen der zugehörigen Exponentialfunktionen verwendet, ist dies ebenso als richtig zu werten.*
+    topic: FA 5.5
+    suggested: [topic]

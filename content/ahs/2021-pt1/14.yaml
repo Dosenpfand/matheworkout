@@ -1,0 +1,21 @@
+title: Änderungsraten einer Polynomfunktion
+text: |
+  In der nachstehenden Abbildung sind der Graph der Polynomfunktion $f$ und der Punkt $A = (x_1 \mid f(x_1))$ des Graphen von $f$ dargestellt.
+
+  ![Koordinatensystem mit Gitter ohne Zahlen; Angaben in Kästchen vom Ursprung aus. Der Graph von f fällt von links oben steil, schneidet die x-Achse knapp 4 links, verläuft durch den Punkt A ungefähr 3,6 links und 2 unten, erreicht einen Tiefpunkt ungefähr 2,7 links und 6,4 unten, steigt, schneidet die x-Achse 1 links und erreicht auf der senkrechten Achse 3 oben einen Hochpunkt. Danach fällt er steil, schneidet die x-Achse knapp 1 rechts und endet am unteren Rand ungefähr 1,3 rechts und 6,4 unten.](fig:graph)
+
+  Für eine Stelle $x_2$ in der obigen Abbildung mit $x_2 > x_1$ gelten folgende Bedingungen:
+
+  - Der Differenzialquotient von $f$ an der Stelle $x_2$ ist negativ.
+  - Der Differenzenquotient von $f$ im Intervall $[x_1;\ x_2]$ ist null.
+figures:
+  graph: {page: 16, box: [175, 168, 445, 435]}
+  loesung: {from: LO, page: 17, box: [175, 120, 445, 385]}
+items:
+  - prompt: Kennzeichnen Sie in der obigen Abbildung denjenigen Punkt $P = (x_2 \mid f(x_2))$, bei dem beide oben genannten Bedingungen erfüllt sind.
+    type: self_assessed
+    solution: |
+      ![Der Punkt P liegt auf der waagrechten Geraden durch A, dort wo der Graph rechts vom Hochpunkt fällt: ein Kästchen rechts und zwei Kästchen unterhalb des Ursprungs.](fig:loesung)
+
+      *Das Kennzeichnen der Stelle $x_2$ ist ebenso als richtig zu werten.*
+    topic: AN 1.3
