@@ -1,0 +1,20 @@
+title: Gammastrahlung
+text: |
+  Bei einem Experiment mit einem radioaktiven Präparat wurde die Intensität der Gammastrahlung nach der Durchdringung durch drei Bleiplatten unterschiedlicher Dicke (2 cm, 5 cm bzw. 7 cm) gemessen. Die Ergebnisse sind in der nachstehenden Tabelle ersichtlich.
+
+  | Plattendicke (in cm) | 2 | 5 | 7 |
+  |:---|:---:|:---:|:---:|
+  | Intensität (in %) | 38,94 | 9,46 | 3,69 |
+
+  Julian behauptet: „Die Daten lassen darauf schließen, dass die Intensität in Abhängigkeit von der Plattendicke annähernd exponentiell abnimmt.“
+items:
+  - prompt: Weisen Sie rechnerisch nach, dass Julians Behauptung richtig ist.
+    type: self_assessed
+    solution: |
+      Im Intervall $[2;\ 5]$ wird pro cm mit dem Faktor $\sqrt[3]{\dfrac{9,46}{38,94}} = 0,62397...$ multipliziert.
+      Im Intervall $[5;\ 7]$ wird pro cm mit dem Faktor $\sqrt[2]{\dfrac{3,69}{9,46}} = 0,62455...$ multipliziert.
+
+      Damit nimmt in beiden Intervallen die Intensität um rund 38 % pro cm ab.
+
+      *Andere richtige Berechnungen (z. B. mithilfe der entsprechenden Exponentialfunktion) sind ebenfalls als richtig zu werten.*
+    topic: FA 5.6

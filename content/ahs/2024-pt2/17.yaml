@@ -1,0 +1,13 @@
+title: Bestimmtes Integral
+text: |
+  Gegeben ist die lineare Funktion $f$ mit $f(x) = -0,5 \cdot x + a$ mit $a > 0$.
+
+  Es gilt: $\displaystyle\int_0^{x_1} f(x)\,\mathrm{d}x = 0$ mit $x_1 > 0$
+items:
+  - prompt: Tragen Sie in der nachstehenden Gleichung die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: $x_1 =$ __1__ $\cdot\, a$
+    correct: [4]
+    solution: $x_1 = 4 \cdot a$
+    topic: AN 4.2
+    suggested: [topic]

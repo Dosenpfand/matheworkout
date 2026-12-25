@@ -1,0 +1,10 @@
+title: Sinus und Cosinus
+text: Für bestimmte Winkel $\alpha \in [0°;\ 360°)$ gilt die Beziehung $\sin(\alpha) \geq \cos(\alpha)$.
+items:
+  - prompt: Geben Sie das größtmögliche Intervall für $\alpha$ an, in dem diese Beziehung gilt.
+    type: number
+    sentence: $\alpha \in [$ __1__°; __2__° $]$
+    correct: [45, 225]
+    solution: $\alpha \in [45°;\ 225°]$
+    topic: AG 4.2
+    suggested: [topic]

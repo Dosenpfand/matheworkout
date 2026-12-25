@@ -1,0 +1,76 @@
+title: Tauchen im Grundlsee
+text: Mia und Laurin machen Urlaub am Grundlsee, um im See zu tauchen.
+figures:
+  geschwindigkeit: {page: 34, box: [168, 206, 476, 332]}
+items:
+  - id: a1
+    text: |
+      Der auf eine Taucherin bzw. einen Taucher einwirkende Gesamtdruck ist die Summe des Luftdrucks an der Wasseroberfläche und des Wasserdrucks.
+
+      Mia macht einen Tauchgang. Der dabei auf Mia einwirkende Gesamtdruck in Abhängigkeit von der Tauchtiefe $d$ wird modellhaft durch die lineare Funktion $p$ beschrieben.
+
+      $d$ … Tauchtiefe in m
+      $p(d)$ … Gesamtdruck bei der Tauchtiefe $d$ in Millibar (mbar)
+
+      Es gilt:
+
+      - Der auf Mia einwirkende Gesamtdruck nimmt pro Meter Tauchtiefe um 98 mbar zu.
+      - Der Luftdruck an der Wasseroberfläche des Grundlsees beträgt 930 mbar.
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $p$ auf.
+
+      $p(d) =$ ?
+    type: self_assessed
+    solution: $p(d) = 98 \cdot d + 930$
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Laurin macht einen Tauchgang und taucht dabei schräg nach unten. Seine Geschwindigkeit in vertikaler Richtung beim Abtauchen wird dabei modellhaft durch die quadratische Funktion $v\colon [0;\ 2] \to \mathbb{R}$ beschrieben.
+
+      Dabei gilt: $v(t) = c \cdot t \cdot (t - 2)$ mit $c \in \mathbb{R} \setminus \{0\}$
+
+      $t$ … Zeit ab Beginn des Abtauchens in min
+      $v(t)$ … Geschwindigkeit in vertikaler Richtung zum Zeitpunkt $t$ in m/min
+
+      Der Graph von $v$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem, waagrecht t in min mit den Marken 0, 1,5 und 2, senkrecht v(t) in m/min ohne Skala. Der Graph von v ist eine nach unten offene Parabel, die im Ursprung beginnt, ihren höchsten Punkt in der Mitte zwischen 0 und 2 hat und bei t = 2 wieder auf der waagrechten Achse endet. Der Bereich zwischen dem Graphen und der waagrechten Achse von t = 0 bis t = 1,5 ist grau markiert.](fig:geschwindigkeit)
+    prompt: Interpretieren Sie den Flächeninhalt des in der obigen Abbildung grau markierten Bereichs im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Der Flächeninhalt des grau markierten Bereichs entspricht der Tauchtiefe, die 1,5 Minuten ab Beginn des Abtauchens erreicht wurde.
+
+      *oder:*
+
+      Der Flächeninhalt des grau markierten Bereichs entspricht dem 1,5 Minuten ab Beginn des Abtauchens in vertikaler Richtung zurückgelegten Weg.
+
+      *Eine Interpretation als „Länge des zurückgelegten Weges“ ist nicht als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    text: Laurin erreicht 2 min nach Beginn des Abtauchens eine Tauchtiefe von 16 m.
+    prompt: Ermitteln Sie $c$.
+    type: number
+    sentence: $c =$ __1__
+    correct: [-12]
+    solution: |
+      $16 = \displaystyle\int_0^2 v(t)\,\mathrm{d}t = \displaystyle\int_0^2 c \cdot t \cdot (t - 2)\,\mathrm{d}t = c \cdot \displaystyle\int_0^2 t \cdot (t - 2)\,\mathrm{d}t = c \cdot \left(-\dfrac{4}{3}\right)$
+      $c = -12$
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b3
+    prompt: Ermitteln Sie dasjenige Zeitintervall, in dem Laurins Geschwindigkeit in vertikaler Richtung mindestens 9 m/min beträgt.
+    type: number
+    sentence: von $t =$ __1__ min bis $t =$ __2__ min
+    correct: [0.5, 1.5]
+    solution: |
+      $v(t) = 9$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 0,5$
+      $t_2 = 1,5$
+
+      Im Zeitintervall $[0,5;\ 1,5]$ beträgt Laurins Geschwindigkeit in vertikaler Richtung mindestens 9 m/min.
+    topic: FA 4.3
+    suggested: [topic]

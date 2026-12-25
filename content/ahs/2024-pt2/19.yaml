@@ -1,0 +1,24 @@
+title: Mailadressen
+text: |
+  Bei einer Umfrage wurden Jugendliche und Erwachsene dazu befragt, wie viele Mailadressen sie verwenden. Die Antworten sind in der nachstehenden Tabelle zusammengefasst.
+
+  | | höchstens 2 Mailadressen | mehr als 2 Mailadressen |
+  |:---|:---:|:---:|
+  | Jugendliche | 205 | 295 |
+  | Erwachsene | 935 | 565 |
+
+  Der relative Anteil aller befragten Personen (Jugendliche und Erwachsene), die mehr als 2 Mailadressen verwenden, wird mit $p$ bezeichnet.
+
+  Der relative Anteil der befragten Jugendlichen, die mehr als 2 Mailadressen verwenden, wird mit $q$ bezeichnet.
+items:
+  - prompt: Ermitteln Sie $p$ und $q$.
+    type: number
+    sentence: |
+      $p =$ __1__
+      $q =$ __2__
+    correct: [0.43, 0.59]
+    solution: |
+      $p = 0,43$ ($= 43\ \%$)
+      $q = 0,59$ ($= 59\ \%$)
+    topic: WS 1.1
+    suggested: [topic]

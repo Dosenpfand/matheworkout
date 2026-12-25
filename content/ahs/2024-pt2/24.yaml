@@ -1,0 +1,14 @@
+title: Experiment
+text: |
+  Ein Experiment besteht aus $n$ unabhängigen Durchführungen eines bestimmten Versuchs ($n \in \mathbb{N}$, $n \geq 2$). Jede Durchführung dieses Versuchs läuft unter den gleichen Bedingungen ab und hat ausschließlich die zwei möglichen Versuchsausgänge $A$ und $B$ mit den Wahrscheinlichkeiten $P(A) = a$ und $P(B) = b$.
+
+  Die Wahrscheinlichkeit $P_1$ gibt an, dass der Versuchsausgang $A$ dabei höchstens 2-mal eintritt.
+items:
+  - prompt: |
+      Geben Sie einen Term zur Berechnung von $P_1$ an.
+
+      $P_1 =$ ?
+    type: self_assessed
+    solution: $P_1 = b^n + \dbinom{n}{1} \cdot a \cdot b^{n-1} + \dbinom{n}{2} \cdot a^2 \cdot b^{n-2}$
+    topic: WS 3.2
+    suggested: [topic]

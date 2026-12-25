@@ -1,0 +1,26 @@
+title: Funktionswerte einer Stammfunktion
+text: |
+  In der nachstehenden Abbildung ist der Graph der Polynomfunktion $f$ dargestellt.
+
+  ![Koordinatensystem, x von 0 bis 6, senkrecht von −6 bis 6. Der Graph von f ist eine nach unten offene Parabel durch die Punkte (0|0), (2|2), (4|0) und (6|−6). Die Fläche A₁ liegt zwischen x = 0 und x = 4 oberhalb der x-Achse und unterhalb des Graphen, die Fläche A₂ liegt zwischen x = 4 und x = 6 unterhalb der x-Achse und oberhalb des Graphen. Beide Flächen sind grau.](fig:graph)
+
+  $A_1$ … Inhalt der Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[0;\ 4]$
+  $A_2$ … Inhalt der Fläche zwischen dem Graphen von $f$ und der $x$-Achse im Intervall $[4;\ 6]$
+
+  Es gilt: $A_1 = A_2 = \dfrac{16}{3}$
+
+  Für eine Stammfunktion $F$ von $f$ gilt: $F(0) = 0$
+figures:
+  graph: {page: 17, box: [228, 150, 395, 384]}
+items:
+  - prompt: Geben Sie die Werte von $F(4)$ und $F(6)$ an.
+    type: number
+    sentence: |
+      $F(4) =$ __1__
+      $F(6) =$ __2__
+    correct: [5.3..5.34, 0]
+    solution: |
+      $F(4) = \dfrac{16}{3}$
+      $F(6) = 0$
+    topic: AN 3.1
+    suggested: [topic, range]

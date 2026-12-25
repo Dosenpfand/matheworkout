@@ -1,0 +1,29 @@
+title: Erwartungswerte und Standardabweichungen
+text: |
+  Die nachstehenden Tabellen geben die jeweilige Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$ und $Y$ mit $a \in \mathbb{R}$ an.
+
+  Zufallsvariable $X$:
+
+  | $k$ | $a - 2$ | $a$ | $a + 2$ |
+  |:---|:---:|:---:|:---:|
+  | $P(X = k)$ | 0,1 | 0,8 | 0,1 |
+
+  Zufallsvariable $Y$:
+
+  | $k$ | $a$ | $a + 2$ | $a + 4$ |
+  |:---|:---:|:---:|:---:|
+  | $P(Y = k)$ | 0,4 | 0,2 | 0,4 |
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für die Erwartungswerte gilt __1__ und für die Standardabweichungen gilt __2__.
+    options:
+      - - $E(X) < E(Y)$
+        - $E(X) = E(Y)$
+        - $E(X) > E(Y)$
+      - - $\sigma(X) < \sigma(Y)$
+        - $\sigma(X) = \sigma(Y)$
+        - $\sigma(X) > \sigma(Y)$
+    correct: [1, 1]
+    topic: WS 3.1
+    suggested: [topic]

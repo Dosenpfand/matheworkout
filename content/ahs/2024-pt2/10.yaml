@@ -1,0 +1,26 @@
+title: Sauerstoff
+text: |
+  Die Funktion $S$ ordnet der Temperatur $T$ von Wasser die maximale Aufnahmefähigkeit $S(T)$ von reinem Sauerstoff zu ($T$ in °C, $S(T)$ in mg/L). Nachstehend ist eine Wertetabelle von $S$ gegeben.
+
+  | Temperatur $T$ (in °C) | maximale Aufnahmefähigkeit $S(T)$ (in mg/L) |
+  |:---:|:---:|
+  | 0 | 14,6 |
+  | 20 | 9,1 |
+
+  Es wird angenommen, dass $S$ eine Exponentialfunktion ist.
+items:
+  - prompt: Berechnen Sie die Temperatur $T_1$, bei der $S(T_1)$ nur mehr halb so groß wie $S(0)$ ist.
+    type: number
+    sentence: $T_1 =$ __1__ °C
+    correct: [29..29.4]
+    solution: |
+      $S(0) = 14,6$
+      $S(20) = 9,1$
+
+      Berechnung mittels Technologieeinsatz:
+      $S(T) = 14,6 \cdot 0,9766...^T$
+      $S(T_1) = \dfrac{S(0)}{2}$
+
+      $T_1 = 29,3...$ °C
+    topic: FA 5.5
+    suggested: [range]

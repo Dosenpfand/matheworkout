@@ -1,0 +1,16 @@
+title: Wissen über Zahlenmengen
+text: Gegeben sind zwei natürliche Zahlen, $a$ und $b$, mit $b > a$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: In jedem Fall ist $a - b$ eine __1__ und $b - a$ eine __2__.
+    options:
+      - - natürliche Zahl
+        - rationale, aber keine natürliche Zahl
+        - rationale, aber keine ganze Zahl
+      - - natürliche Zahl
+        - ganze, aber keine natürliche Zahl
+        - rationale, aber keine natürliche Zahl
+    correct: [2, 1]
+    topic: AG 1.1
+    suggested: [topic]

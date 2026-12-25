@@ -1,0 +1,16 @@
+title: Kugeln in einem Gefäß
+text: In einem Gefäß befinden sich 12 rote und 15 weiße Kugeln. Aus diesem Gefäß werden 3 Kugeln ohne Zurücklegen nach dem Zufallsprinzip gezogen.
+items:
+  - prompt: Kreuzen Sie das Ereignis $E$ an, dessen Wahrscheinlichkeit durch $P(E) = 1 - \dfrac{15}{27} \cdot \dfrac{14}{26} \cdot \dfrac{13}{25}$ gegeben ist.
+    type: choice
+    pick: 1
+    options:
+      - Es wird höchstens 1 weiße Kugel gezogen.
+      - Es wird mindestens 1 rote Kugel gezogen.
+      - Es wird mindestens 1 weiße Kugel gezogen.
+      - Es wird keine weiße Kugel gezogen.
+      - Es wird höchstens 1 rote Kugel gezogen.
+      - Es werden mindestens 2 weiße Kugeln gezogen.
+    correct: [2]
+    topic: WS 2.3
+    suggested: [topic]

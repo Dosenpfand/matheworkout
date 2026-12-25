@@ -1,0 +1,7 @@
+title: Sprachreise
+text: An einer Sprachreise nehmen $U$ Schüler/innen der Unterstufe, $O$ Schüler/innen der Oberstufe und $B$ Begleitpersonen teil. Die Gesamtanzahl der Schüler/innen (Unterstufe und Oberstufe) ist mindestens so groß wie das 5-Fache der Anzahl der Begleitpersonen.
+items:
+  - prompt: Stellen Sie eine Ungleichung auf, die den oben angegebenen Zusammenhang zwischen $U$, $O$ und $B$ beschreibt.
+    type: self_assessed
+    solution: $U + O \geq 5 \cdot B$
+    topic: AG 2.4

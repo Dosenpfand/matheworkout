@@ -1,0 +1,15 @@
+title: Preisunterschied
+text: |
+  Ein bestimmtes Produkt kostet im örtlichen Geschäft $x$ Euro, im Onlinehandel kostet es $y$ Euro.
+  Es gilt: $x > y > 0$
+
+  Der relative Anteil, um den das Produkt im örtlichen Geschäft teurer als im Onlinehandel ist, wird mit $h$ bezeichnet.
+items:
+  - prompt: |
+      Stellen Sie mithilfe von $x$ und $y$ eine Formel zur Berechnung von $h$ auf.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = \dfrac{x - y}{y}$
+    topic: AN 1.1
+    suggested: [topic]

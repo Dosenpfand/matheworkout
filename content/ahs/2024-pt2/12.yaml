@@ -1,0 +1,19 @@
+title: Periodenlängen
+text: |
+  Gegeben sind die Funktionen $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = \sin(a \cdot x)$ und $g\colon \mathbb{R} \to \mathbb{R}$ mit $g(x) = \sin\left(\dfrac{1}{a} \cdot x\right)$.
+  Dabei gilt: $a \in \mathbb{R}$ und $a > 1$
+  Die (kleinste) Periodenlänge von $f$ wird mit $p_f$ bezeichnet, die (kleinste) Periodenlänge von $g$ wird mit $p_g$ bezeichnet.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Für $p_g$ gilt: __1__; für $\\dfrac{p_f}{p_g}$ gilt: __2__."
+    options:
+      - - $p_g = 2 \cdot \pi$
+        - $p_g = \dfrac{2 \cdot \pi}{a}$
+        - $p_g = 2 \cdot \pi \cdot a$
+      - - $\dfrac{p_f}{p_g} = a^2$
+        - $\dfrac{p_f}{p_g} = \dfrac{1}{a^2}$
+        - $\dfrac{p_f}{p_g} = 2 \cdot \pi \cdot a^2$
+    correct: [3, 2]
+    topic: FA 6.4
+    suggested: [topic]

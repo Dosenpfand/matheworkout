@@ -1,0 +1,26 @@
+title: Geometrische Deutung der Summenregel
+text: |
+  Gegeben sind die Polynomfunktionen $f$ und $g$ mit $g(x) = f(x) + 2$ mit $x \in [a;\ b]$.
+
+  Die Fläche zwischen dem Graphen von $g$ und der $x$-Achse im Intervall $[a;\ b]$ teilt sich in eine Teilfläche mit dem Flächeninhalt $A$ und eine Teilfläche mit dem Flächeninhalt $B$.
+  Es gilt:
+
+  $A = \displaystyle\int_a^b f(x)\,\mathrm{d}x$ und $B = \displaystyle\int_a^b 2\,\mathrm{d}x$
+figures:
+  graph: {page: 20, box: [180, 304, 440, 540]}
+  loesung1: {from: LO, page: 21, box: [185, 136, 442, 366]}
+  loesung2: {from: LO, page: 21, box: [185, 396, 442, 628]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung die Teilfläche mit dem Flächeninhalt $A$ ein.
+
+      ![Koordinatensystem, senkrecht g(x) von 0 bis 5. Bei x = a und x = b stehen senkrechte Geraden, dazwischen verläuft der Graph von g: Er beginnt bei a in der Höhe 5,3, steigt kurz ganz leicht an, fällt dann bis zu einem Tiefpunkt in der Höhe 3,3 und steigt bis b steil auf die Höhe 5,2.](fig:graph)
+    type: self_assessed
+    solution: |
+      ![In der Höhe 2 ist eine waagrechte Gerade eingezeichnet. Die Fläche zwischen dieser Geraden und dem Graphen von g im Intervall von a bis b ist grau markiert.](fig:loesung1)
+
+      *oder:*
+
+      ![Eingezeichnet ist zusätzlich der Graph von f, der überall um 2 tiefer als der Graph von g verläuft. Die Fläche zwischen dem Graphen von f und der x-Achse im Intervall von a bis b ist grau markiert.](fig:loesung2)
+    topic: AN 4.2
+    suggested: [topic]

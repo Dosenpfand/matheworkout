@@ -1,0 +1,20 @@
+title: Differenzen- und Differenzialquotient
+text: |
+  In der nachstehenden Abbildung ist der Graph einer Polynomfunktion 3. Grades $f$ dargestellt.
+
+  ![Koordinatensystem ohne Skala. Auf der x-Achse sind von links nach rechts die Stellen a, b, der Ursprung O, c und d markiert. Der Graph von f kommt von links oben, schneidet die x-Achse links von a und hat zwischen a und b, näher bei a, einen Tiefpunkt. Bei a und b liegt er unterhalb der x-Achse, bei b ist sein Abstand von der x-Achse rund zwei Drittel so groß wie bei a. Zwischen b und O schneidet er die x-Achse wieder, bei c liegt er weit oberhalb der x-Achse, kurz rechts davon hat er einen Hochpunkt. Danach fällt er, liegt bei d noch etwas oberhalb der x-Achse und schneidet sie knapp rechts von d.](fig:graph)
+figures:
+  graph: {page: 16, box: [168, 150, 455, 362]}
+items:
+  - prompt: Kreuzen Sie die beiden auf die Funktion $f$ zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $\dfrac{f(b) - f(a)}{b - a} > 0$
+      - $\dfrac{f(d) - f(c)}{d - c} > f'(c)$
+      - $f'(b) < 0$
+      - $\dfrac{f(c) - f(b)}{c - b} < 0$
+      - $f'(d) < f'(c)$
+    correct: [1, 5]
+    topic: AN 1.2
+    suggested: [topic]

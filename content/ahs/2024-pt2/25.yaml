@@ -1,0 +1,92 @@
+title: Containerschiffe
+text: |
+  Containerschiffe ermöglichen den kostengünstigen Transport großer Mengen verschiedenster Güter auf dem Seeweg.
+
+  In der Schifffahrt werden Entfernungen in Seemeilen (sm) und Geschwindigkeiten in Knoten (kn) angegeben.
+figures:
+  kurs: {page: 27, box: [178, 350, 460, 608]}
+  loesung: {from: LO, page: 28, box: [178, 126, 460, 380]}
+  schiff: {page: 28, box: [160, 112, 462, 236]}
+items:
+  - id: a1
+    text: |
+      Der Kurs eines Containerschiffs wird modellhaft durch die Geschwindigkeitsvektoren $\vec{k}$, $\vec{a}$ und $\vec{s}$ beschrieben.
+      Der Zielkurs $\vec{k}$ ergibt sich aus dem angesteuerten Kurs $\vec{s}$ und der sogenannten Abdrift $\vec{a}$.
+      Es gilt: $\vec{k} = \vec{s} + \vec{a}$
+      Für einen bestimmten Zeitpunkt sind die Geschwindigkeitsvektoren $\vec{k}$ und $\vec{a}$ in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit Gitter im Abstand von 1 kn, x in kn von −5 bis 15 und y in kn bis über 20. Der Vektor k zeigt vom Ursprung zum Punkt (5|16), der Vektor a vom Ursprung zum Punkt (−5|−2).](fig:kurs)
+    prompt: Zeichnen Sie in der obigen Abbildung den Vektor $\vec{s}$ als Pfeil ausgehend vom Koordinatenursprung ein.
+    type: self_assessed
+    solution: "![Der Vektor s zeigt vom Ursprung zum Punkt (10|18).](fig:loesung)"
+    topic: AG 3.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist ein bestimmtes Containerschiff modellhaft in der Ansicht von der Seite dargestellt. Die Sicht vom Punkt $S$ auf die Wasseroberfläche ist durch Container eingeschränkt.
+
+      ![Eine Gerade verläuft von W links unten über C zu S rechts oben. B liegt senkrecht unter C auf gleicher Höhe wie W; die Strecke BC ist 39 m lang, bei B ist ein rechter Winkel. Von C führt eine waagrechte Strecke der Länge 133 m nach rechts bis senkrecht unter S; S liegt 11 m über dieser Strecke, auch dort ist ein rechter Winkel. Der Winkel α ist bei W zwischen WB und WC und bei C zwischen der waagrechten Strecke und CS eingezeichnet.](fig:schiff)
+    prompt: Berechnen Sie die Länge der Strecke $BW$.
+    type: number
+    sentence: $\overline{BW} =$ __1__ m
+    correct: [471.5..472]
+    solution: |
+      $\tan(\alpha) = \dfrac{11}{133}$
+      $\tan(\alpha) = \dfrac{39}{\overline{BW}}$
+      $\overline{BW} = 471,54...$ m
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Für Geschwindigkeiten von 10 kn bis 30 kn kann der Treibstoffverbrauch eines bestimmten Containerschiffs in Abhängigkeit von der Geschwindigkeit durch die Funktion $f$ modelliert werden.
+
+      $f(v) = a \cdot v^3 + b$
+
+      $v$ … Geschwindigkeit in kn
+      $f(v)$ … Treibstoffverbrauch bei der Geschwindigkeit $v$ in kg/sm
+      $a, b$ … reelle Parameter
+
+      Es gilt:
+
+      - Bei einer Geschwindigkeit von 10 kn beträgt der Treibstoffverbrauch 90 kg/sm.
+      - Bei einer Geschwindigkeit von 25 kn beträgt der Treibstoffverbrauch 260 kg/sm.
+    prompt: Berechnen Sie die Koeffizienten $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [0.0116..0.012, 78..78.4]
+    solution: |
+      $f(10) = 90$
+      $f(25) = 260$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 0,0116...$
+      $b = 78,3760...$
+    topic: FA 3.2
+    suggested: [topic, range]
+  - id: d1
+    text: |
+      Bei jeder Fahrt eines bestimmten Containerschiffs werden sowohl befüllte als auch leere Container transportiert.
+
+      Die jeweilige Anzahl an befüllten sowie leeren Containern ist für 10 bestimmte Fahrten in der nachstehenden Tabelle angegeben.
+
+      | Fahrt | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+      |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+      | befüllte Container | $6\,800$ | $7\,100$ | $7\,600$ | $6\,900$ | $7\,000$ | $6\,800$ | $6\,600$ | $7\,800$ | $8\,000$ | $c$ |
+      | leere Container | $1\,200$ | $1\,000$ | $500$ | $1\,200$ | $1\,500$ | $1\,300$ | $1\,100$ | $300$ | $200$ | $d$ |
+
+      Das arithmetische Mittel der Anzahl an befüllten Containern dieser 10 Fahrten zusammen beträgt $7\,200$.
+
+      Der Median der Anzahl an leeren Containern dieser 10 Fahrten ist gleich dem Median der Anzahl an leeren Containern der ersten 9 dieser 10 Fahrten.
+    prompt: Ermitteln Sie $c$ und $d$.
+    type: number
+    sentence: |
+      $c =$ __1__
+      $d =$ __2__
+    correct: [7400, 1100]
+    solution: |
+      $c = 7\,400$
+      $d = 1\,100$
+    topic: WS 1.3
+    suggested: [topic]

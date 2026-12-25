@@ -1,0 +1,90 @@
+title: Slackline
+text: |
+  *Slacklinen* ist eine Sportart, bei der man auf einem Band balanciert.
+
+  Zwei für diese Sportart geeignete vertikale Masten stehen 12 m voneinander entfernt. Das Band wird an zwei Aufhängungspunkten dieser Masten, $A$ und $B$, befestigt, die sich auf gleicher Höhe befinden (siehe unten stehende Abbildungen).
+figures:
+  durchhang: {page: 30, box: [100, 342, 562, 468]}
+  rodeoline: {page: 32, box: [128, 138, 514, 282]}
+items:
+  - id: a1
+    text: |
+      Beim Slacklinen wird ein elastisches Band horizontal über dem Boden befestigt.
+
+      Theo steht exakt in der Mitte des Bandes, wodurch ein bestimmter Durchhang $d$ entsteht.
+
+      Die Situation ist in der nachstehenden Abbildung dargestellt.
+
+      ![Links steht der senkrechte Mast 1 mit dem Punkt A am oberen Ende, rechts der Mast 2 mit dem Punkt B auf gleicher Höhe. A und B sind durch eine waagrechte strichlierte Linie verbunden. Das Band führt von A schräg nach unten zu einem Punkt in der Mitte und von dort wieder hinauf zu B. Der senkrechte Abstand dieses Punktes von der strichlierten Linie ist d, bei der Linie ist ein rechter Winkel eingezeichnet. Beide Bandstücke sind über den Punkt hinaus geradlinig nach unten verlängert; β ist der nach unten offene Winkel zwischen diesen Verlängerungen.](fig:durchhang)
+
+      Für die Größe der auftretenden Kraft $F$ (in N) in einem Aufhängungspunkt gilt:
+
+      $F = \dfrac{10 \cdot e \cdot m}{4 \cdot d}$
+
+      $e$ … horizontale Entfernung der Aufhängungspunkte $A$ und $B$ (in m)
+      $m$ … Körpermasse (in kg)
+      $d$ … Durchhang (in m)
+
+      Die Funktion $d\colon \mathbb{R}^+ \to \mathbb{R}^+, m \mapsto d(m)$ bei konstantem $F$ und $e$ sowie die Funktion $F\colon \mathbb{R}^+ \to \mathbb{R}^+, d \mapsto F(d)$ bei konstantem $m$ und konstantem $e$ beschreiben jeweils einen bestimmten Zusammenhang.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Funktion $d$ beschreibt einen __1__ Zusammenhang, die Funktion $F$ beschreibt einen __2__ Zusammenhang.
+    options:
+      - - direkt proportionalen
+        - indirekt proportionalen
+        - nicht proportionalen
+      - - direkt proportionalen
+        - indirekt proportionalen
+        - nicht proportionalen
+    correct: [1, 2]
+    topic: FA 3.4
+    suggested: [topic]
+  - id: a2
+    text: Theo hat eine Körpermasse $m$ von $m = 80$ kg.
+    prompt: Ermitteln Sie für $\beta = 160°$ die Größe der auftretenden Kraft $F$ (in N) in einem Aufhängungspunkt.
+    type: number
+    sentence: $F =$ __1__ N
+    correct: [2264..2270]
+    solution: |
+      $d = \dfrac{6}{\tan(80°)} = 1,057...$
+      $F = \dfrac{10 \cdot 12 \cdot 80}{4 \cdot 1,057...}$
+      $F = 2\,268,5...$ N
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: a3
+    text: |
+      Theo versucht mehrfach, das Band zu überqueren. Er schafft die Überquerung jeweils mit der Wahrscheinlichkeit $p$.
+      Es wird modellhaft angenommen, dass die Versuche voneinander unabhängig sind und die Erfolgswahrscheinlichkeit $p$ bei jedem Versuch gleich hoch ist.
+
+      Die Wahrscheinlichkeit, dass Theo bei 10 Versuchen mindestens 2-mal das Band erfolgreich überquert, beträgt 99 %.
+    prompt: Ermitteln Sie $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.5..0.505]
+    solution: |
+      $1 - (1 - p)^{10} - 10 \cdot p \cdot (1 - p)^9 = 0,99$
+
+      Berechnung mittels Technologieeinsatz:
+      $p = 0,504...$
+    topic: WS 3.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Eine Variante des Slacklinens ist das *Rodeolinen*, bei dem das Band nicht gespannt ist.
+      Die Funktion $f\colon [-6;\ 6] \to \mathbb{R}^+, x \mapsto f(x)$ gibt modellhaft die Höhe des Bandes über dem Boden an der Stelle $x$ an ($x$ in m, $f(x)$ in m).
+
+      Der Graph von $f$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem, x in m von −7 bis 7, senkrecht f(x) in m ohne Skala. Bei x = −6 steht der senkrechte Mast 1 mit dem oberen Ende A = (−6|f(−6)), bei x = 6 der Mast 2 mit dem oberen Ende B = (6|f(6)) auf gleicher Höhe. Der Graph von f hängt zwischen A und B nach unten durch, sein tiefster Punkt liegt bei x = 0 oberhalb der x-Achse. Die Gerade t berührt den Graphen in B und steigt von links unten nach rechts oben. Der Winkel φ liegt bei B zwischen dem nach unten führenden Mast 2 und dem nach links unten führenden Teil von t.](fig:rodeoline)
+
+      Der Mast 2 schließt mit der Tangente $t$ an den Graphen von $f$ im Aufhängungspunkt $B$ den Winkel $\varphi$ ein.
+    prompt: Stellen Sie eine Gleichung auf, die den Zusammenhang zwischen $f'(6)$ und $\varphi$ beschreibt.
+    type: self_assessed
+    solution: |
+      $\tan(90° - \varphi) = f'(6)$
+
+      *oder:*
+
+      $\tan(\varphi) = \dfrac{1}{f'(6)}$
+    topic: AN 1.2
+    suggested: [topic]

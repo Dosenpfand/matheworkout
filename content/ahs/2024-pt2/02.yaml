@@ -1,0 +1,12 @@
+title: Kugelvolumen
+text: |
+  Eine bestimmte Kugel hat den Radius $r$ und das Volumen $V$, wobei $r, V \in \mathbb{R}^+$.
+  Eine andere Kugel hat den Radius $2 \cdot r$ und das Volumen $k \cdot V$.
+items:
+  - prompt: Ermitteln Sie $k$.
+    type: number
+    sentence: $k =$ __1__
+    correct: [8]
+    solution: $k = 8$
+    topic: AG 2.1
+    suggested: [topic]

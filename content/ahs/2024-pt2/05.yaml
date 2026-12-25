@@ -1,0 +1,21 @@
+title: Wegbeschreibung
+text: |
+  Ein Weg geht von einem Punkt $A$ über einen Punkt $B$ zu einem Punkt $C$. Im Punkt $B$ zweigt der Weg im rechten Winkel nach rechts ab. Zwischen den Punkten $B$ und $C$ verläuft der Weg geradlinig.
+
+  Der Weg $AB$ ist im nachstehenden Koordinatensystem modellhaft dargestellt.
+
+  ![Koordinatensystem mit Gitter, x von −5 bis 9 und y von −2 bis 6. Ein Pfeil führt vom Punkt A = (1|1) zum Punkt B = (4|3).](fig:weg)
+figures:
+  weg: {page: 7, box: [128, 216, 492, 444]}
+items:
+  - prompt: |
+      Geben Sie einen Vektor $\vec{a}$ an, der die Richtung des Weges $BC$ beschreibt.
+
+      $\vec{a} = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: self_assessed
+    solution: |
+      $\vec{a} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$
+
+      *Alle positiven Vielfachen des Vektors $\vec{a}$ sind als richtig zu werten.*
+    topic: AG 3.5
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Parameter einer linearen Funktion
+text: Gegeben ist eine lineare Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = k \cdot x + d$ mit $k, d \in \mathbb{R}$. Der Graph dieser linearen Funktion verläuft durch die Punkte $A = (a \mid a)$ und $B = (3 \cdot a \mid 2 \cdot a)$, wobei $a \in \mathbb{R} \setminus \{0\}$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass in jedem Fall eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für den Parameter $k$ gilt __1__ und für den Parameter $d$ gilt __2__.
+    options:
+      - - $k = \dfrac{a}{2}$
+        - $k = \dfrac{1}{2}$
+        - $k = 2 \cdot a$
+      - - $d = \dfrac{a}{2}$
+        - $d = \dfrac{1}{2}$
+        - $d = 2 \cdot a$
+    correct: [2, 1]
+    topic: FA 2.2
+    suggested: [topic]

@@ -1,0 +1,28 @@
+title: Gewinn
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Kostenfunktion $K\colon x \mapsto K(x)$ und den Graphen der Erlösfunktion $E\colon x \mapsto E(x)$ für ein bestimmtes Produkt ($x$ in Mengeneinheiten, $E(x), K(x)$ in Geldeinheiten).
+
+  ![Koordinatensystem mit Gitter, waagrecht x in Mengeneinheiten von 0 bis 350 in Schritten von 25, senkrecht E(x) und K(x) in Geldeinheiten von 0 bis 150 in Schritten von 10. Der Graph von E verläuft ungefähr durch die Punkte (0|0), (50|32), (100|60), (150|84), (200|104), (250|120), (300|132) und (350|140). Der Graph von K verläuft ungefähr durch die Punkte (0|20), (50|42), (100|60), (150|72), (200|80), (250|90), (300|112), (325|132) und (350|160).](fig:gewinn)
+
+  Im Folgenden wird angenommen, dass alle produzierten Mengeneinheiten dieses Produkts auch verkauft werden.
+
+  Ein positiver Gewinn wird erstmals bei mehr als $x_1$ produzierten und verkauften Mengeneinheiten dieses Produkts erzielt.
+
+  Der Gewinn ist bei $x_2$ produzierten und verkauften Mengeneinheiten dieses Produkts maximal.
+figures:
+  gewinn: {page: 9, box: [145, 181, 478, 424]}
+items:
+  - prompt: Ermitteln Sie mithilfe der obigen Abbildung $x_1$ und $x_2$.
+    type: number
+    sentence: |
+      $x_1 =$ __1__ Mengeneinheiten
+      $x_2 =$ __2__ Mengeneinheiten
+    correct: [90..110, 225..275]
+    solution: |
+      $x_1 = 100$ Mengeneinheiten
+      $x_2 = 250$ Mengeneinheiten
+
+      Toleranzbereich für $x_1$: $[90;\ 110]$
+      Toleranzbereich für $x_2$: $[225;\ 275]$
+    topic: FA 1.6
+    suggested: [topic]
