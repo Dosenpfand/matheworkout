@@ -1,0 +1,84 @@
+title: Windkraftanlagen
+text: Windkraftanlagen werden dazu genutzt, um Windenergie in elektrische Energie umzuwandeln.
+figures:
+  leistung: {page: 8, box: [134, 212, 508, 436]}
+  windrad: {page: 9, box: [232, 94, 408, 288]}
+items:
+  - id: a1
+    text: |
+      Die Leistung einer Windkraftanlage hängt unter anderem von der Windgeschwindigkeit ab. Für eine bestimmte Windkraftanlage kann dieser Zusammenhang durch die Funktion $P$ beschrieben werden. In der nachstehenden Abbildung ist der Graph der Funktion $P$ dargestellt.
+
+      ![Graph von P mit v in m/s von 0 bis 25 und P(v) in kW von 0 bis 3 500. Bis etwa 2 m/s ist die Leistung 0, dann steigt sie S-förmig an: etwa 650 kW bei 6 m/s, etwa 1 500 kW bei 8 m/s, etwa 2 600 kW bei 10 m/s. Ab 12 m/s ist sie konstant 3 000 kW.](fig:leistung)
+
+      $v$ … Windgeschwindigkeit in m/s
+      $P(v)$ … Leistung der Windkraftanlage bei $v$ in Kilowatt (kW)
+
+      Die lokale Änderungsrate der Leistung ist bei einer Windgeschwindigkeit von 8 m/s am größten.
+    prompt: Kreuzen Sie den besten Näherungswert für die lokale Änderungsrate der Leistung bei dieser Windgeschwindigkeit an.
+    type: choice
+    pick: 1
+    options:
+      - $\approx 250\ \dfrac{\text{kW}}{\text{m/s}}$
+      - $\approx 500\ \dfrac{\text{kW}}{\text{m/s}}$
+      - $\approx 1\,200\ \dfrac{\text{kW}}{\text{m/s}}$
+      - $\approx 1\,500\ \dfrac{\text{kW}}{\text{m/s}}$
+      - $\approx 3\,000\ \dfrac{\text{kW}}{\text{m/s}}$
+    correct: [2]
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Vervollständigen Sie die nachstehende Umrechnung von Kilowatt (kW) in Gigawatt (GW).
+    type: number
+    sentence: 3 000 kW = __1__ GW
+    correct: [0.003]
+    topic: "1.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Rotoren eines Windrads überstreichen bei ihrer Drehung eine Kreisfläche (siehe nachstehende Abbildung).
+
+      ![Foto eines Windrads mit drei Rotorblättern. Ein strichlierter Kreis um die Nabe zeigt die überstrichene Fläche; sein Durchmesser ist mit „Rotordurchmesser“ beschriftet.](fig:windrad)
+      *Bildquelle: Reginal / Pixabay*
+
+      Der Rotordurchmesser vom Windrad B ist um 35 % größer als der Rotordurchmesser vom Windrad A.
+    prompt: Berechnen Sie, um wie viel Prozent der Flächeninhalt der überstrichenen Kreisfläche beim Windrad B größer als beim Windrad A ist.
+    type: number
+    sentence: um __1__ %
+    correct: [82..82.3]
+    solution: |
+      $A_\text{A} = \dfrac{\pi \cdot d^2}{4}$
+      $A_\text{B} = \dfrac{\pi \cdot (1,35 \cdot d)^2}{4} = 1,35^2 \cdot \dfrac{\pi \cdot d^2}{4} = 1,8225 \cdot A_\text{A}$
+      Der Flächeninhalt der überstrichenen Kreisfläche ist beim Windrad B um 82,25 % größer als beim Windrad A.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In den vergangenen Jahren wurden Windräder mit immer größeren Rotordurchmessern errichtet.
+      In der nachstehenden Tabelle sind die durchschnittlichen Rotordurchmesser der in einem bestimmten Land neu errichteten Windräder in den Jahren 2000 und 2018 angegeben.
+
+      | Jahr | 2000 | 2018 |
+      |:---|:---:|:---:|
+      | durchschnittlicher Rotordurchmesser in m | 50 | 110 |
+
+      Für den Zeitraum von 2000 bis 2018 soll die zeitliche Entwicklung des durchschnittlichen Rotordurchmessers näherungsweise durch die lineare Funktion $f$ beschrieben werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2000
+      $f(t)$ … durchschnittlicher Rotordurchmesser zur Zeit $t$ in m
+    prompt: |
+      Stellen Sie eine Gleichung der linearen Funktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: $f(t) = \dfrac{60}{18} \cdot t + 50$
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie mithilfe der Funktion $f$ den durchschnittlichen Rotordurchmesser im Jahr 2012.
+    type: number
+    sentence: __1__ m
+    correct: [90]
+    solution: |
+      $f(12) = 90$
+      Der durchschnittliche Rotordurchmesser im Jahr 2012 betrug 90 m.
+    topic: "3.2"
+    suggested: [topic]

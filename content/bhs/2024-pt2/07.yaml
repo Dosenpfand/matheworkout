@@ -1,0 +1,107 @@
+title: Strickpullover und -westen
+text: Die Großeltern Annika und Johannes stricken für ihre Enkelkinder Pullover und Westen.
+figures:
+  pullover: {page: 15, box: [92, 235, 292, 402]}
+  loesung-pullover: {from: LO, page: 11, box: [228, 128, 428, 295]}
+  westen: {page: 16, box: [100, 103, 300, 269]}
+  loesung-westen: {from: LO, page: 11, box: [220, 452, 420, 618]}
+items:
+  - id: a1
+    text: |
+      Im Laufe der Jahre haben die Großeltern 34 Pullover gestrickt.
+
+      4 Pullover hatten sowohl ein Zopfmuster als auch eine Kapuze, aber kein farbiges Muster.
+      16 Pullover hatten eine Kapuze.
+
+      ![Venn-Diagramm: Im Rechteck P liegen drei einander überlappende Ellipsen Z (oben), F (links unten) und K (rechts unten). Außerhalb der Ellipsen steht 1, nur in Z 6, nur in K 6, in Z und F ohne K 2, in allen drei Ellipsen 3. Leere Kästchen stehen nur in F (links), in Z und K ohne F (rechts oben) und in F und K ohne Z (unten in der Mitte).](fig:pullover)
+
+      $P$ … Menge aller Pullover, die die Großeltern gestrickt haben
+      $F$ … Menge der Pullover mit farbigem Muster
+      $Z$ … Menge der Pullover mit Zopfmuster
+      $K$ … Menge der Pullover mit Kapuze
+    prompt: Tragen Sie im obigen Venn-Diagramm die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      Kästchen rechts oben: __1__
+      Kästchen links: __2__
+      Kästchen unten in der Mitte: __3__
+    correct: [4, 9, 3]
+    solution: "![Venn-Diagramm mit den ergänzten Zahlen: in Z und K ohne F steht 4, nur in F steht 9, in F und K ohne Z steht 3.](fig:loesung-pullover)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, wie viel Prozent der gestrickten Pullover mindestens 2 der oben genannten 3 Eigenschaften (farbiges Muster, Zopfmuster, Kapuze) haben.
+    type: number
+    sentence: __1__ %
+    correct: [35..35.3]
+    solution: |
+      $\dfrac{2 + 3 + 3 + 4}{34} = 0,3529...$
+
+      Rund 35,3 % der gestrickten Pullover haben mindestens 2 der 3 genannten Eigenschaften.
+    topic: B_P_1.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Großeltern stricken seit einigen Jahren auch Westen. Die im ersten Jahr gestrickten Westen haben jeweils nur 1 von 3 Eigenschaften. Jede Eigenschaft tritt dabei mindestens 1-mal auf.
+
+      ![Venn-Diagramm: Im Rechteck W liegen drei einander überlappende Ellipsen Z (oben), F (links unten) und K (rechts unten). Es ist nichts eingetragen oder markiert.](fig:westen)
+
+      $W$ … Menge aller Westen, die die Großeltern gestrickt haben
+      $F$ … Menge der Westen mit farbigem Muster
+      $Z$ … Menge der Westen mit Zopfmuster
+      $K$ … Menge der Westen mit Kapuze
+    prompt: Markieren Sie im obigen Venn-Diagramm diejenigen Bereiche, die den im ersten Jahr gestrickten Westen entsprechen.
+    type: self_assessed
+    solution: "![Markiert sind die drei äußeren Bereiche der Ellipsen: nur Z, nur F und nur K. Alle Überschneidungen und der Bereich außerhalb der Ellipsen sind nicht markiert.](fig:loesung-westen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    text: |
+      Im darauffolgenden Jahr stricken die Großeltern auch Westen, die mehr als eine der oben genannten 3 Eigenschaften haben.
+
+      Enkelkind Monika wünscht sich eine Weste mit farbigem Muster und mit Kapuze, aber ohne Zopfmuster.
+      Enkelkind Leon wünscht sich eine Weste mit Kapuze, aber ohne Zopfmuster und ohne farbiges Muster.
+    prompt: Ordnen Sie den beiden Westen jeweils den zutreffenden Ausdruck in Mengensymbolik aus A bis D zu.
+    type: match
+    rows:
+      - Weste, die sich Monika wünscht
+      - Weste, die sich Leon wünscht
+    options:
+      - $K \backslash (F \cup Z)$
+      - $(F \cap K) \backslash Z$
+      - $Z \backslash (F \cup K)$
+      - $(K \cap Z) \backslash F$
+    correct: [B, A]
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Großeltern ermitteln die Arbeitszeit, die sie für das Stricken der Pullover für ihre Enkelkinder benötigen.
+
+      Für 1 Pullover mit 1 Eigenschaft benötigen sie 3 Wochen.
+      Für 1 Pullover mit 2 Eigenschaften benötigen sie 4 Wochen.
+      Für 1 Pullover mit 3 Eigenschaften benötigen sie 5 Wochen.
+
+      Jeder von den Großeltern gestrickte Pullover hat mindestens 1 Eigenschaft, aber höchstens 3 Eigenschaften.
+
+      Die benötigte Arbeitszeit in Wochen für einen nach dem Zufallsprinzip ausgewählten Pullover kann durch die Zufallsvariable $X$ beschrieben werden (siehe nachstehende Tabelle).
+
+      | $x_i$ | 3 | 4 | 5 |
+      |:---|:---:|:---:|:---:|
+      | $P(X = x_i)$ | 0,15 | 0,45 | $\boxed{\phantom{mm}}$ |
+    prompt: Tragen Sie die fehlende Wahrscheinlichkeit in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: $P(X = 5) =$ __1__
+    correct: [0.4]
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__ Wochen
+    correct: [4.25]
+    solution: |
+      $E(X) = 3 \cdot 0,15 + 4 \cdot 0,45 + 5 \cdot 0,4 = 4,25$
+      Der Erwartungswert beträgt 4,25 Wochen.
+    topic: B_P_5.2
+    suggested: [topic]

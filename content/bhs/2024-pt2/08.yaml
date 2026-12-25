@@ -1,0 +1,113 @@
+title: Lenkdrachen
+text: Lenkdrachen sind Flugdrachen, die über Schnüre gesteuert werden können.
+figures:
+  stangen: {page: 18, box: [192, 220, 448, 354]}
+  loesung-strecke: {from: LO, page: 13, box: [194, 129, 450, 265]}
+  bespannung: {page: 18, box: [192, 493, 442, 628]}
+  gitter: {page: 19, box: [172, 255, 468, 520]}
+  loesung-vektoren: {from: LO, page: 14, box: [174, 54, 470, 322]}
+  acht: {page: 20, box: [134, 126, 505, 310]}
+  square-eight: {page: 20, box: [154, 423, 486, 593]}
+items:
+  - id: a1
+    text: |
+      Ein Lenkdrachen soll aus 3 Stangen und einer Bespannung aus Nylon gebaut werden. Die 3 Stangen sind in den nachstehenden Abbildungen durch die durchgezogenen Strecken dargestellt.
+
+      Abbildung 1:
+
+      ![Symmetrischer Lenkdrachen mit senkrechter Symmetrieachse. Von der Spitze führen zwei je 800 mm lange Stangen schräg nach links unten und nach rechts unten; sie schließen einen Winkel von 110° ein. Eine waagrechte, 850 mm lange Stange verbindet je einen markierten Punkt auf den beiden schrägen Stangen und steht normal auf die Symmetrieachse. Die strichlierte Unterkante verbindet die unteren Enden der schrägen Stangen.](fig:stangen)
+    prompt: |
+      Kennzeichnen Sie in der obigen Abbildung 1 die Strecke $x$, deren Länge mit der nachstehenden Formel berechnet werden kann.
+
+      $x = \dfrac{425}{\sin(55°)}$
+    type: self_assessed
+    solution: "![x ist die Strecke auf einer der schrägen Stangen von der Spitze bis zum markierten Punkt, an dem die waagrechte Stange befestigt ist.](fig:loesung-strecke)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die grau markierte Fläche in der nachstehenden Abbildung 2 entspricht der Bespannung aus Nylon.
+
+      Abbildung 2:
+
+      ![Derselbe Lenkdrachen; die ganze Fläche zwischen den schrägen Stangen und der strichlierten Unterkante ist grau. Die schräge Stange links ist 800 mm lang, die linke Hälfte der Unterkante bis zur Symmetrieachse 658 mm. Am linken unteren Ende schließen diese beiden Strecken einen Winkel von 30° ein.](fig:bespannung)
+
+      Die 3 Stangen und die verwendeten Nähte und Schlaufen haben insgesamt eine Masse von 220 g.
+      1 m² des verwendeten Nylons hat eine Masse von 48 g.
+    prompt: Berechnen Sie die gesamte Masse des Lenkdrachens.
+    type: number
+    sentence: __1__ g
+    correct: [232.6..233]
+    solution: |
+      Berechnung des Flächeninhalts der grau markierten Fläche in m²:
+      $\dfrac{0,8 \cdot 0,658}{2} \cdot \sin(30°) \cdot 2 = 0,2632$
+
+      Berechnung der Masse des verwendeten Nylons in g:
+      $0,2632 \cdot 48 = 12,63...$
+
+      Berechnung der gesamten Masse in g:
+      $220 + 12,63... = 232,63...$
+
+      Die gesamte Masse des Lenkdrachens beträgt rund 232,6 g.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Lisa lässt ihren Lenkdrachen steigen und beobachtet ihn vom Punkt $L$ aus.
+
+      Der Lenkdrachen wird dabei modellhaft als punktförmig angenommen.
+
+      Der Lenkdrachen steigt ausgehend vom Punkt $D_1$ und befindet sich nach dem Aufstieg im Punkt $D_2$.
+
+      Es gilt:
+      $L = (0|1,5), \quad \overrightarrow{LD_1} = \begin{pmatrix} 21 \\ 2,5 \end{pmatrix}, \quad \overrightarrow{LD_2} = \begin{pmatrix} 12 \\ 26,5 \end{pmatrix} \quad$ (Maße in m)
+    prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung die Vektoren $\overrightarrow{LD_1}$ und $\overrightarrow{LD_2}$ jeweils als Pfeil ausgehend vom Punkt $L$ ein.
+
+      ![Koordinatensystem mit Gitter; waagrechte Achse: horizontale Entfernung in m von 0 bis 36 in Schritten von 3, senkrechte Achse: Höhe in m von 0 bis 32 in Schritten von 4. Der Punkt L ist bei (0|1,5) eingezeichnet.](fig:gitter)
+    type: self_assessed
+    solution: "![Zwei Pfeile gehen von L = (0|1,5) aus: einer zum Punkt D₁ = (21|4), der andere zum Punkt D₂ = (12|28).](fig:loesung-vektoren)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b2
+    text: Die Entfernung vom Punkt $L$ zum Punkt $D_2$ ist größer als die Entfernung vom Punkt $L$ zum Punkt $D_1$.
+    prompt: Berechnen Sie die Differenz dieser beiden Entfernungen.
+    type: number
+    sentence: __1__ m
+    correct: [7.9..8]
+    solution: |
+      $\left|\begin{pmatrix} 21 \\ 2,5 \end{pmatrix}\right| = \sqrt{21^2 + 2,5^2} = 21,14...$
+      $\left|\begin{pmatrix} 12 \\ 26,5 \end{pmatrix}\right| = \sqrt{12^2 + 26,5^2} = 29,09...$
+      $29,09... - 21,14... = 7,9...$
+      Die Differenz der beiden Entfernungen beträgt rund 8 m.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In einem Buch über Lenkdrachen sind Flugfiguren abgebildet.
+
+      Eine dieser Flugfiguren hat annähernd die Form eines liegenden Achters (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x und y in cm. Die geschlossene Linie bildet einen liegenden Achter, der sich im Ursprung kreuzt. Die linke Schleife reicht bis x = −9, die rechte bis x = 9; beide reichen von etwa y = −4 bis y = 4.](fig:acht)
+    prompt: Begründen Sie, warum diese Flugfigur nicht durch den Graphen einer einzigen Funktion beschrieben werden kann.
+    type: self_assessed
+    solution: Die Flugfigur kann nicht durch den Graphen einer einzigen Funktion beschrieben werden, weil nicht jedem $x$ genau ein $y$ zugeordnet werden kann.
+    topic: "3.1"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Die Flugfigur *Square Eight* ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit Gitter, x und y in cm. Zwei gleich große Rechtecke liegen nebeneinander und haben die Seite AD auf der y-Achse gemeinsam. Obere Reihe von links: E, A, B; untere Reihe von links: F, D, C. A liegt 4 Kästchen über und D 1 Kästchen unter der x-Achse, E und F liegen 6 Kästchen links und B und C 6 Kästchen rechts der y-Achse.](fig:square-eight)
+    prompt: Kreuzen Sie diejenige Aussage an, die auf die obige Abbildung **nicht** zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - Der Vektor $\overrightarrow{AB}$ ist der Gegenvektor von $\overrightarrow{AE}$.
+      - Der Vektor $\overrightarrow{CD}$ ist ein Normalvektor von $\overrightarrow{EF}$.
+      - $\overrightarrow{FD} \cdot \overrightarrow{CD} = 0$
+      - $|\overrightarrow{AB}| = |\overrightarrow{CD}|$
+      - $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD} + \overrightarrow{DA} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+    correct: [3]
+    topic: B_P_2.1
+    suggested: [topic]

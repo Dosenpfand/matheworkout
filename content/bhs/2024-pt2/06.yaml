@@ -1,0 +1,50 @@
+title: Kunststoffmüll
+figures:
+  verteilung: {page: 14, box: [132, 109, 508, 345]}
+items:
+  - id: a1
+    text: |
+      Die zeitliche Entwicklung der jährlich weltweit produzierten Masse an Kunststoff kann näherungsweise durch die Exponentialfunktion $f$ beschrieben werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1950
+      $f(t)$ … jährlich weltweit produzierte Masse an Kunststoff zur Zeit $t$ in Millionen Tonnen
+
+      Im Jahr 1950 betrug die jährlich weltweit produzierte Masse an Kunststoff 2 Millionen Tonnen.
+
+      Seitdem stieg die jährlich weltweit produzierte Masse an Kunststoff um jeweils 8,5 % pro Jahr im Vergleich zum jeweiligen Vorjahr an.
+    prompt: |
+      Stellen Sie eine Gleichung der Exponentialfunktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: $f(t) = 2 \cdot 1,085^t$
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, nach wie vielen Jahren sich die jährlich weltweit produzierte Masse an Kunststoff jeweils vervierfacht.
+    type: number
+    sentence: nach jeweils __1__ Jahren
+    correct: [16.9..17]
+    solution: |
+      $1,085^t = 4$
+      $t = \dfrac{\ln(4)}{\ln(1,085)} = 16,9...$
+      Nach jeweils etwa 17 Jahren vervierfacht sich die jährlich weltweit produzierte Masse an Kunststoff.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Verwendungsdauer für bestimmte Kunststoffverpackungen kann als annähernd normalverteilt angenommen werden. In der nachstehenden Abbildung ist der Graph der zugehörigen Verteilungsfunktion dargestellt.
+
+      ![S-förmiger Graph; waagrechte Achse: Verwendungsdauer in Jahren von 0 bis 1, senkrechte Achse: Wahrscheinlichkeit von 0 bis 1. Der Graph ist bis etwa 0,2 Jahre nahe 0, verläuft durch den markierten Punkt (0,4|0,16) und durch (0,5|0,5) und ist ab etwa 0,8 Jahren nahe 1.](fig:verteilung)
+    prompt: Kreuzen Sie diejenige Aussage an, die beide Parameter dieser Normalverteilung richtig angibt ($\mu$, $\sigma$ in Jahren).
+    type: choice
+    pick: 1
+    options:
+      - $\mu \approx 1$ und $\sigma \approx 0,5$
+      - $\mu \approx 0,4$ und $\sigma \approx 0,16$
+      - $\mu \approx 0,4$ und $\sigma \approx 0,04$
+      - $\mu \approx 0,5$ und $\sigma \approx 0,1$
+      - $\mu \approx 0,5$ und $\sigma \approx 1$
+    correct: [4]
+    topic: "5.6"
+    suggested: [topic]

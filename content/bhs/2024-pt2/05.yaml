@@ -1,0 +1,69 @@
+title: Blutzuckerwerte
+text: Viele Menschen müssen ihre Blutzuckerwerte regelmäßig messen. Der Blutzuckerwert wird üblicherweise in der Einheit Milligramm pro Deziliter (mg/dl) angegeben.
+figures:
+  lisa: {page: 10, box: [232, 314, 408, 447]}
+  nino: {page: 11, box: [210, 94, 430, 282]}
+  fiona: {page: 12, box: [204, 111, 436, 373]}
+items:
+  - id: a1
+    text: |
+      Lisa und Nino messen ihre Blutzuckerwerte durchgehend mittels eines Sensors am Oberarm.
+
+      Der Verlauf des Blutzuckerwerts von Lisa in einem Zeitraum von 2 Stunden kann näherungsweise durch die Polynomfunktion $f$ beschrieben werden.
+
+      $f(t) = -29,9 \cdot t^3 + 80,7 \cdot t^2 - 15,3 \cdot t + 82 \quad$ mit $\quad 0 \leq t \leq 2$
+
+      $t$ … Zeit in h
+      $f(t)$ … Blutzuckerwert von Lisa zur Zeit $t$ in mg/dl
+
+      ![Graph von f mit t in h von 0 bis 2 und f(t) in mg/dl. Der Graph beginnt bei 82, fällt kurz leicht ab, steigt dann bis zu einem Hochpunkt bei etwa 1,7 h mit etwa 142 mg/dl und fällt bis 2 h auf etwa 135 mg/dl.](fig:lisa)
+    prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem der Blutzuckerwert von Lisa am stärksten steigt. Geben Sie das Ergebnis in Minuten an.
+    type: number
+    sentence: nach __1__ Minuten
+    correct: [53.9..54]
+    solution: |
+      $f''(t) = 0$ *oder* $-179,4 \cdot t + 161,4 = 0$
+      $t = 0,899...$ h $= 53,9...$ min
+
+      Nach etwa 54 Minuten steigt der Blutzuckerwert von Lisa am stärksten.
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Der Verlauf des Blutzuckerwerts von Nino kann näherungsweise durch die Polynomfunktion $g$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Graph von g mit t in h und g(t) in mg/dl. Der Graph beginnt bei (0|150), fällt über etwa (0,5|131) und (1|110) bis zu einem Tiefpunkt bei etwa (1,5|104), steigt über etwa (2|107) bis zu einem Hochpunkt bei (2,5|110), fällt über etwa (3,5|99) bis zu einem Tiefpunkt bei (4|95) und steigt danach wieder.](fig:nino)
+
+      $t$ … Zeit in h
+      $g(t)$ … Blutzuckerwert von Nino zur Zeit $t$ in mg/dl
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $g'(0,5) < \dfrac{g(2,5) - g(0)}{2,5}$
+      - $\dfrac{g(2,5) - g(2)}{0,5} > 0$
+      - $\dfrac{g(4) - g(2,5)}{1,5} > g'(2)$
+      - $g'(1,5) > g'(3,5)$
+      - $\dfrac{g(4) - g(1)}{3} < 0$
+    correct: [3]
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der Verlauf des Blutzuckerwerts von Fiona in einem Zeitraum von 3 Stunden kann näherungsweise durch die abschnittsweise definierte Funktion $h$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Graph von h mit t in h von 0 bis 3 und h(t) in mg/dl. Er besteht aus zwei geraden Strecken: von (0|160) nach (0,5|170) und von dort nach (3|70).](fig:fiona)
+
+      $t$ … Zeit in h
+      $h(t)$ … Blutzuckerwert von Fiona zur Zeit $t$ in mg/dl
+    prompt: |
+      Vervollständigen Sie die nachstehende Funktionsgleichung der 1. Ableitungsfunktion $h'$ durch Eintragen der fehlenden Zahlen.
+
+      $h'(t) = \begin{cases} \boxed{\phantom{mm}} & \text{für} \quad 0 < t < 0,5 \\ \boxed{\phantom{mm}} & \text{für} \quad 0,5 < t < 3 \end{cases}$
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [20, -40]
+    topic: "4.2"
+    suggested: [topic]

@@ -1,0 +1,103 @@
+title: Fotoausarbeitung
+text: Ein Unternehmen bietet die Ausarbeitung von Fotos in Form von Fotobüchern und Wandbildern an.
+items:
+  - id: a1
+    text: |
+      Fotobücher werden mit verschiedener Seitenzahl angeboten.
+
+      In der nachstehenden Tabelle sind die Preise für einige solcher Fotobücher angegeben.
+
+      | Seitenzahl | Preis für ein Fotobuch in Euro |
+      |:---:|:---:|
+      | 26 | 25,90 |
+      | 28 | 26,90 |
+      | 34 | 29,90 |
+      | 40 | 33,90 |
+      | 42 | 34,90 |
+      | 46 | 36,90 |
+
+      Der Preis für ein Fotobuch in Abhängigkeit von der Seitenzahl $x$ soll durch die lineare Funktion $D$ modelliert werden.
+
+      $x$ … Seitenzahl
+      $D(x)$ … Preis für ein Fotobuch mit der Seitenzahl $x$ in Euro
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $D$ auf.
+
+      $D(x) =$ ?
+    type: self_assessed
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $D(x) = 0,5625 \cdot x + 11,15$
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie mithilfe der Funktion $D$ den Preis für ein Fotobuch mit 60 Seiten.
+    type: number
+    sentence: € __1__
+    correct: [44.9]
+    solution: |
+      $D(60) = 44,9$
+      Gemäß diesem Modell beträgt der Preis für ein Fotobuch mit 60 Seiten € 44,90.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Wandbilder werden in verschiedenen Größen angeboten.
+
+      | | Breite | Länge |
+      |:---|:---:|:---:|
+      | Größe 1 | $b_1 = \boxed{\phantom{mm}}$ | $\ell_1$ |
+      | Größe 2 | $b_2 = \boxed{50}$ | $\ell_2$ |
+      | Größe 3 | $b_3 = \boxed{\phantom{mm}}$ | $\ell_3$ |
+      | Größe 4 | $b_4 = \boxed{\phantom{mm}}$ | $\ell_4$ |
+      | Größe 5 | $b_5 = \boxed{74}$ | $\ell_5$ |
+
+      $b_n$ … Breite bei der Größe $n$ in cm
+      $\ell_n$ … Länge bei der Größe $n$ in cm
+
+      Die Breiten dieser 5 Größen sind Glieder der arithmetischen Folge $(b_n)$.
+    prompt: Tragen Sie in der obigen Tabelle die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      $b_1 =$ __1__
+      $b_3 =$ __2__
+      $b_4 =$ __3__
+    correct: [42, 58, 66]
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Erstellen Sie ein explizites Bildungsgesetz für die Folge $(b_n)$.
+
+      $b_n =$ ?
+    type: self_assessed
+    solution: $b_n = 42 + (n - 1) \cdot 8$ *oder* $b_n = 34 + 8 \cdot n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b3
+    text: |
+      Für alle Größen gilt:
+
+      $\ell_n = \dfrac{3}{2} \cdot b_n$
+    prompt: Vervollständigen Sie das nachstehende rekursive Bildungsgesetz für die Folge $(\ell_n)$.
+    type: number
+    sentence: |
+      $\ell_{n+1} = \ell_n +$ __1__
+      $\ell_1 =$ __2__
+    correct: [12, 63]
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b4
+    text: Die Flächeninhalte dieser 5 Größen können durch die Folge $(A_n)$ beschrieben werden.
+    prompt: Kreuzen Sie die zutreffende Formel für die Folge $(A_n)$ an.
+    type: choice
+    pick: 1
+    options:
+      - $A_n = \dfrac{2}{3} \cdot b_n \cdot \ell_n$
+      - $A_n = \dfrac{2}{3} \cdot b_n^2$
+      - $A_n = \dfrac{3}{2} \cdot b_n^2$
+      - $A_n = \dfrac{3}{2} \cdot \ell_n^2$
+      - $A_n = \dfrac{3}{2} \cdot b_n \cdot \ell_n$
+    correct: [3]
+    topic: B_P_3.2
+    suggested: [topic]

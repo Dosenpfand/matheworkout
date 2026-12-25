@@ -1,0 +1,97 @@
+title: Pendlersituation in Österreich
+text: Ein Marktforschungsinstitut untersuchte die Pendlersituation in Österreich.
+figures:
+  boxplot-1: {page: 6, box: [162, 362, 424, 439]}
+  boxplot-2: {page: 6, box: [162, 442, 424, 518]}
+  boxplot-3: {page: 6, box: [162, 521, 424, 598]}
+  boxplot-4: {page: 6, box: [162, 601, 424, 678]}
+  boxplot-5: {page: 6, box: [162, 681, 424, 758]}
+  baum: {page: 7, box: [116, 546, 524, 680]}
+  loesung-baum: {from: LO, page: 7, box: [120, 52, 530, 184]}
+items:
+  - id: a1
+    text: |
+      540 Personen wurden nach der Entfernung des Arbeitsplatzes von ihrer Wohnung befragt.
+
+      Das Ergebnis der Befragung ist in der nachstehenden Tabelle zusammengefasst.
+
+      | Entfernung des Arbeitsplatzes von der Wohnung in km | $< 1$ | $[1;\ 5[$ | $[5;\ 10[$ | $[10;\ 20[$ | $[20;\ 50[$ | $\geq 50$ |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Personen | 65 | 146 | 108 | 81 | 97 | 43 |
+
+      Das Ergebnis der Befragung kann auch als Boxplot dargestellt werden.
+    prompt: Kreuzen Sie denjenigen Boxplot an, der zur oben angegebenen Tabelle passt.
+    type: choice
+    pick: 1
+    options:
+      - "![Boxplot der Entfernung in km: Minimum etwa 0,5, linker Rand der Box etwa 3,5, Strich in der Box etwa 7,5, rechter Rand der Box etwa 18, Maximum 65.](fig:boxplot-1)"
+      - "![Boxplot der Entfernung in km: Minimum etwa 0,5, linker Rand der Box etwa 3,5, Strich in der Box etwa 7,5, rechter Rand der Box etwa 23, Maximum 65.](fig:boxplot-2)"
+      - "![Boxplot der Entfernung in km: Minimum etwa 0,5, linker Rand der Box etwa 3,5, Strich in der Box etwa 13, rechter Rand der Box etwa 18, Maximum 65.](fig:boxplot-3)"
+      - "![Boxplot der Entfernung in km: Minimum etwa 0,5, linker Rand der Box etwa 3,5, Strich in der Box etwa 13, rechter Rand der Box etwa 23, Maximum 65.](fig:boxplot-4)"
+      - "![Boxplot der Entfernung in km: Minimum etwa 0,5, linker Rand der Box etwa 8, Strich in der Box etwa 13, rechter Rand der Box etwa 23, Maximum 65.](fig:boxplot-5)"
+    correct: [2]
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person mit dem PKW zum Arbeitsplatz fährt, beträgt 55 %. Eine Zufallsstichprobe von 7 Personen wird untersucht.
+    prompt: Ordnen Sie den beiden Wahrscheinlichkeiten jeweils das zutreffende Ereignis aus A bis D zu.
+    type: match
+    rows:
+      - $0,45^7 + 7 \cdot 0,55 \cdot 0,45^6$
+      - $1 - 0,55^7$
+    options:
+      - Mindestens 1 Person fährt mit dem PKW zum Arbeitsplatz.
+      - Höchstens 1 Person fährt mit dem PKW zum Arbeitsplatz.
+      - Höchstens 6 Personen fahren mit dem PKW zum Arbeitsplatz.
+      - Mindestens 6 Personen fahren mit dem PKW zum Arbeitsplatz.
+    correct: [B, C]
+    topic: "5.5"
+    suggested: [topic]
+  - id: b2
+    text: Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person mit öffentlichen Verkehrsmitteln zum Arbeitsplatz fährt, beträgt 18 %. Eine Zufallsstichprobe von 10 Personen wird untersucht.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass mindestens 3 Personen aus dieser Zufallsstichprobe mit öffentlichen Verkehrsmitteln zum Arbeitsplatz fahren.
+    type: number
+    sentence: __1__
+    correct: [0.26..0.263]
+    solution: |
+      Binomialverteilung mit $n = 10$ und $p = 0,18$
+      $X$ … Anzahl der Personen, die mit öffentlichen Verkehrsmitteln zum Arbeitsplatz fahren
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 3) = 0,2628...$
+      Die Wahrscheinlichkeit beträgt rund 26,3 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Im Rahmen einer Befragung werden Personen, deren Arbeitsplatz mindestens 50 km von ihrer Wohnung entfernt ist, als *Fernpendler* bezeichnet.
+      55 % der befragten Personen fahren mit dem PKW zum Arbeitsplatz.
+      12,5 % der befragten Personen, die mit dem PKW zum Arbeitsplatz fahren, sind Fernpendler.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm. Erste Stufe: PKW mit leerem Kästchen, nicht PKW mit leerem Kästchen. Zweite Stufe nach PKW: Fernpendler mit leerem Kästchen, kein Fernpendler mit leerem Kästchen. Zweite Stufe nach nicht PKW: Fernpendler mit x, kein Fernpendler mit 1 − x.](fig:baum)
+    type: number
+    sentence: |
+      Kästchen zu „PKW“: __1__
+      Kästchen zu „nicht PKW“: __2__
+      Kästchen von „PKW“ zu „Fernpendler“: __3__
+      Kästchen von „PKW“ zu „kein Fernpendler“: __4__
+    correct: [0.55, 0.45, 0.125, 0.875]
+    solution: |
+      ![Baumdiagramm mit den Wahrscheinlichkeiten PKW 0,55 und nicht PKW 0,45; nach PKW: Fernpendler 0,125 und kein Fernpendler 0,875; nach nicht PKW: Fernpendler x und kein Fernpendler 1 − x.](fig:loesung-baum)
+
+      *Auch Angaben in Prozent sind als richtig zu werten.*
+    topic: "5.4"
+    suggested: [topic]
+  - id: c2
+    text: Die Wahrscheinlichkeit, dass eine zufällig ausgewählte befragte Person ein Fernpendler ist, beträgt 8 %.
+    prompt: Berechnen Sie $x$.
+    type: number
+    sentence: $x =$ __1__
+    correct: [0.025]
+    solution: |
+      $0,55 \cdot 0,125 + 0,45 \cdot x = 0,08$
+      $x = 0,025$
+    topic: "5.4"
+    suggested: [topic]

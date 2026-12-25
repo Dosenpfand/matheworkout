@@ -1,0 +1,80 @@
+title: Gitarre
+figures:
+  reisegitarre: {page: 3, box: [100, 328, 540, 495]}
+  logo: {page: 4, box: [188, 125, 455, 258]}
+  flaeche-1: {page: 4, box: [107, 366, 322, 468]}
+  flaeche-2: {page: 4, box: [107, 473, 322, 576]}
+items:
+  - id: a1
+    text: |
+      Fritz kauft $x$ Gitarrensaiten vom Typ *Extra Light* für 11,03 Euro pro Stück und $y$ Gitarrensaiten vom Typ *Heavy* für 7,84 Euro pro Stück.
+
+      Er kauft insgesamt 30 Gitarrensaiten und bezahlt dafür 308,57 Euro.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung von $x$ und $y$.
+    type: self_assessed
+    solution: |
+      I: $x + y = 30$
+      II: $11,03 \cdot x + 7,84 \cdot y = 308,57$
+    topic: "2.7"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie $x$ und $y$.
+    type: number
+    sentence: |
+      $x =$ __1__
+      $y =$ __2__
+    correct: [23, 7]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $x = 23$
+      $y = 7$
+    topic: "2.7"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die obere Begrenzungslinie einer sogenannten *Reisegitarre* kann zwischen den Punkten $P$ und $T$ näherungsweise durch den Graphen der Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x + c$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Foto einer liegenden Reisegitarre in einem Koordinatensystem mit x und f(x) in dm. Die x-Achse verläuft längs durch die Mitte der Gitarre, der Ursprung O liegt am linken Rand. Der Graph von f beginnt im Punkt P auf der senkrechten Achse, fällt nach rechts immer flacher ab und erreicht am Ende des Gitarrenkörpers den Punkt T.](fig:reisegitarre)
+      *Bildquelle: Neitram – eigenes Werk, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Martin\_travel\_guitar.jpg [22.11.2020] (adaptiert).*
+
+      Der Graph von $f$ verläuft durch den Punkt $P = (0|1)$ und den Tiefpunkt $T = (3,7|0,3)$.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot x^2 + b \cdot x + c$
+      $f'(x) = 2 \cdot a \cdot x + b$
+
+      I: $f(0) = 1$
+      II: $f(3,7) = 0,3$
+      III: $f'(3,7) = 0$
+
+      *oder:*
+
+      I: $c = 1$
+      II: $3,7^2 \cdot a + 3,7 \cdot b + c = 0,3$
+      III: $7,4 \cdot a + b = 0$
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Michaela gestaltet ein Logo in Form einer Gitarre. Die obere Begrenzungslinie des Logos kann zwischen dem Koordinatenursprung und dem Punkt $P_1$ näherungsweise durch den Graphen der Funktion $g$ beschrieben werden.
+      Das Logo ist symmetrisch zur $x$-Achse (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit dem Ursprung O. Der Graph von g verläuft oberhalb der x-Achse wellenförmig von O bis zum Punkt P₁. Von P₁ führt eine waagrechte Strecke nach rechts zum Punkt P₂. Beide Linien sind strichliert an der x-Achse nach unten gespiegelt.](fig:logo)
+
+      Es gilt:
+      $P_1 = (x_1|y_1)$
+      $P_2 = (x_2|y_1)$
+    prompt: Ordnen Sie den beiden grau markierten Flächen jeweils den zutreffenden Ausdruck zur Berechnung des Flächeninhalts aus A bis D zu.
+    type: match
+    rows:
+      - "![Logo wie oben. Grau markiert ist die Fläche zwischen dem Graphen von g und seinem Spiegelbild, von O bis zur senkrechten Verbindung zwischen P₁ und dem gespiegelten Punkt.](fig:flaeche-1)"
+      - "![Logo wie oben. Grau markiert ist das Rechteck zwischen der Strecke von P₁ nach P₂ und ihrem Spiegelbild.](fig:flaeche-2)"
+    options:
+      - $2 \cdot \displaystyle\int_{x_1}^{x_2} y_1 \, \mathrm{d}x$
+      - $2 \cdot \displaystyle\int_{0}^{x_1} g(x) \, \mathrm{d}x$
+      - $2 \cdot \displaystyle\int_{0}^{y_1} x_1 \, \mathrm{d}x$
+      - $2 \cdot \displaystyle\int_{0}^{x_2} g(x) \, \mathrm{d}x$
+    correct: [B, A]
+    topic: "4.8"
+    suggested: [topic]
