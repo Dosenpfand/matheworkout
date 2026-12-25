@@ -1,0 +1,20 @@
+title: Graph einer Sinusfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Sinusfunktion $f$ mit $f(x) = a \cdot \sin(b \cdot x)$ mit $a, b \in \mathbb{R}^+$.
+  Der Graph von $f$ verläuft durch die Punkte $P_1 = (3\pi \mid 3)$ und $P_2 = (4\pi \mid 0)$.
+
+  ![Koordinatensystem mit Gitter, x von −π bis 4π, senkrecht von −4 bis 4. Der Graph von f verläuft steigend durch den Ursprung. Er hat Hochpunkte bei (−π|3) und (3π|3), dazwischen zwei weitere Hochpunkte, und einen Tiefpunkt bei (π|−3). Bei (2π|0) schneidet er die x-Achse fallend, bei (4π|0) steigend. Markiert sind P₁ = (3π|3) und P₂ = (4π|0).](fig:graph)
+figures:
+  graph: {page: 14, box: [85, 182, 540, 415]}
+items:
+  - prompt: Geben Sie $a$ und $b$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [3, 1.5]
+    solution: |
+      $a = 3$
+      $b = 1,5$
+    topic: FA 6.3
+    suggested: [topic]

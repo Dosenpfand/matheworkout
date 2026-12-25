@@ -1,0 +1,11 @@
+title: Reines Wasser
+text: Reines Wasser besteht ausschließlich aus Wassermolekülen. Modellhaft wird angenommen, dass ein Wassermolekül eine Masse von $3 \cdot 10^{-23}$ g hat.
+items:
+  - prompt: Berechnen Sie die Anzahl der Wassermoleküle in 3 kg reinem Wasser.
+    type: number
+    sentence: __1__ Wassermoleküle
+    correct: [1.0e+26]
+    solution: |
+      $\dfrac{3 \cdot 10^3}{3 \cdot 10^{-23}} = 10^{26}$
+      Die Anzahl der Wassermoleküle in 3 kg reinem Wasser beträgt $10^{26}$.
+    topic: AG 2.1

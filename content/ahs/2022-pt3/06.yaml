@@ -1,0 +1,16 @@
+title: Viereck
+text: |
+  In der nachstehenden Abbildung ist ein Viereck dargestellt.
+
+  ![Viereck mit der waagrechten Seite a unten, der kürzeren waagrechten Seite c oben, der senkrechten Seite d links und der schrägen Seite b rechts. Links oben zwischen c und d und links unten zwischen a und d sind rechte Winkel eingezeichnet. Der Winkel β liegt rechts unten zwischen a und b.](fig:viereck)
+figures:
+  viereck: {page: 8, box: [210, 150, 415, 300]}
+items:
+  - prompt: |
+      Stellen Sie unter Verwendung der dafür erforderlichen Seitenlängen eine Formel zur Berechnung von $\tan(\beta)$ auf.
+
+      $\tan(\beta) =$ ?
+    type: self_assessed
+    solution: $\tan(\beta) = \dfrac{d}{a - c}$
+    topic: AG 4.1
+    suggested: [topic]

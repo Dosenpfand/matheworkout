@@ -1,0 +1,48 @@
+title: Spezielle Polynomfunktionen vierten Grades
+text: Gegeben ist eine Polynomfunktion $f$ mit $f(x) = a \cdot x^4 + b \cdot x^2 + c$ mit $a, b, c \in \mathbb{R} \setminus \{0\}$.
+items:
+  - id: a1
+    prompt: Stellen Sie unter Verwendung von $a$ und $b$ eine Gleichung zur Berechnung der Wendestellen von $f$ auf.
+    type: self_assessed
+    solution: |
+      $f'(x) = 4 \cdot a \cdot x^3 + 2 \cdot b \cdot x$
+      $f''(x) = 12 \cdot a \cdot x^2 + 2 \cdot b$
+      $12 \cdot a \cdot x^2 + 2 \cdot b = 0$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    prompt: Weisen Sie rechnerisch mithilfe der 1. und 2. Ableitung von $f$ nach, dass auf der senkrechten Achse ein Extrempunkt $P$ des Graphen von $f$ liegt.
+    type: self_assessed
+    solution: |
+      $f'(x) = 4 \cdot a \cdot x^3 + 2 \cdot b \cdot x$
+      $f'(0) = 0$
+      $f''(x) = 12 \cdot a \cdot x^2 + 2 \cdot b$
+      $f''(0) = 2 \cdot b \neq 0$
+
+      $P = (0 \mid y_P)$ ist ein Extrempunkt von $f$.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b2
+    text: Genau einer der Koeffizienten $a$, $b$ und $c$ ist ausschlaggebend dafür, ob es sich beim ermittelten Extrempunkt $P$ um einen Hochpunkt handelt.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Damit dieser Extrempunkt $P$ ein Hochpunkt ist, muss für den Koeffizienten __1__ gelten, dass dieser __2__ ist.
+    options:
+      - - $a$
+        - $b$
+        - $c$
+      - - kleiner als 0
+        - gleich 1
+        - größer als 0
+    correct: [2, 1]
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Gegeben ist eine Polynomfunktion $g$ mit $g(x) = d \cdot (x + e)^2 \cdot (x - e)^2$ mit $d \neq 0$ und $e \in \mathbb{R}$.
+      Der Graph von $g$ verläuft durch den Punkt $N = (2 \mid 0)$.
+    prompt: Ermitteln Sie unter diesen Voraussetzungen alle möglichen Werte von $e$.
+    type: self_assessed
+    solution: $e = -2$ bzw. $e = 2$
+    topic: FA 4.4
+    suggested: [topic]

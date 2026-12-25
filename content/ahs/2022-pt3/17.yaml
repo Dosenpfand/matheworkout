@@ -1,0 +1,25 @@
+title: Zweite Ableitung
+text: |
+  Die unten stehende Abbildung zeigt den Graphen der 2. Ableitung $f''$ einer Polynomfunktion 3. Grades $f$. Der Graph von $f''$ ist eine Gerade, die durch den Koordinatenursprung verläuft.
+
+  ![Koordinatensystem ohne Skalierung. Der Graph von f″ ist eine steigende Gerade durch den Ursprung.](fig:ableitung)
+figures:
+  ableitung: {page: 19, box: [190, 168, 430, 255]}
+  graph-1: {page: 19, box: [171, 347, 396, 421]}
+  graph-2: {page: 19, box: [171, 426, 396, 501]}
+  graph-3: {page: 19, box: [171, 506, 396, 581]}
+  graph-4: {page: 19, box: [171, 586, 396, 660]}
+  graph-5: {page: 19, box: [171, 666, 396, 740]}
+items:
+  - prompt: Kreuzen Sie die beiden Abbildungen an, die den Graphen einer solchen Polynomfunktion $f$ darstellen können.
+    type: choice
+    pick: 2
+    options:
+      - "![Der Graph von f kommt von links unten, hat links der senkrechten Achse einen Hochpunkt oberhalb der x-Achse, verläuft fallend durch den Ursprung, hat rechts einen Tiefpunkt unterhalb der x-Achse und steigt danach nach rechts oben.](fig:graph-1)"
+      - "![Der Graph von f kommt von links oben, fällt, schneidet links vom Ursprung die x-Achse, verläuft bei der senkrechten Achse knapp unterhalb der x-Achse fast waagrecht und fällt danach nach rechts unten.](fig:graph-2)"
+      - "![Der Graph von f kommt von links oben, fällt, verläuft bei der senkrechten Achse oberhalb der x-Achse fast waagrecht, schneidet rechts vom Ursprung die x-Achse und fällt nach rechts unten.](fig:graph-3)"
+      - "![Der Graph von f kommt von links oben, hat links der senkrechten Achse einen Tiefpunkt unterhalb der x-Achse, verläuft steigend durch den Ursprung, hat rechts einen Hochpunkt oberhalb der x-Achse und fällt danach nach rechts unten.](fig:graph-4)"
+      - "![Der Graph von f kommt von links unten, steigt zuerst steil, schneidet links vom Ursprung die x-Achse, steigt bei der senkrechten Achse oberhalb der x-Achse flacher und danach wieder steiler nach rechts oben.](fig:graph-5)"
+    correct: [1, 5]
+    topic: AN 3.2
+    suggested: [topic]

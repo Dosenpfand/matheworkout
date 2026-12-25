@@ -1,0 +1,18 @@
+title: Überholvorgang
+text: |
+  Die Beschleunigung eines bestimmten Fahrzeugs während eines Überholvorgangs wird durch die Funktion $a$ beschrieben.
+
+  Es gilt:
+  $a(t) = -t^3 + 3 \cdot t^2$ mit $0 \leq t \leq 3$
+
+  $t$ … Zeit ab Beginn des Überholvorgangs in s
+  $a(t)$ … Beschleunigung des Fahrzeugs zur Zeit $t$ in m/s²
+
+  Die Funktion $v$ ordnet dabei jeder Zeit $t$ die Geschwindigkeit des Fahrzeugs $v(t)$ (in m/s) zu.
+
+  Zu Beginn des Überholvorgangs hat das Fahrzeug die Geschwindigkeit $v(0) = 20$ m/s.
+items:
+  - prompt: Stellen Sie eine Funktionsgleichung von $v$ auf.
+    type: self_assessed
+    solution: $v(t) = -\dfrac{1}{4} \cdot t^4 + t^3 + 20$
+    topic: AN 3.1

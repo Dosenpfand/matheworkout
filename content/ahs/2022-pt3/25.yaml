@@ -1,0 +1,78 @@
+title: Sonnenblumen
+figures:
+  hoehe: {page: 27, box: [140, 331, 500, 511]}
+  loesung: {from: LO, page: 28, box: [130, 131, 492, 315]}
+items:
+  - id: a1
+    text: |
+      Die Höhe einer bestimmten Sonnenblume lässt sich in Abhängigkeit von der Zeit $t$ näherungsweise durch die zwei quadratischen Funktionen $f$ und $g$ beschreiben. Die Graphen dieser beiden Funktionen gehen im Punkt $P$ mit gleicher Steigung ineinander über. (Siehe unten stehende Abbildung.)
+
+      $f(t) = \dfrac{1}{15} \cdot t^2 + 0,2 \cdot t + 5$ mit $0 \leq t \leq 21$
+      $g(t) = a \cdot t^2 + b \cdot t + c$ mit $21 \leq t \leq 42$
+
+      $t \in [0;\ 42]$ … Zeit ab dem Beobachtungsbeginn in Tagen
+      $f(t)$ … Höhe der Sonnenblume zum Zeitpunkt $t$ in cm
+      $g(t)$ … Höhe der Sonnenblume zum Zeitpunkt $t$ in cm
+
+      ![Koordinatensystem, waagrecht t in Tagen, senkrecht f(t) und g(t) in cm. Der Graph von f beginnt auf der senkrechten Achse etwas oberhalb von 0; diese Höhe ist mit einem leeren Kästchen beschriftet. Er steigt immer steiler bis zum Punkt P = (21|38,6). Dort schließt der Graph von g an, der immer flacher bis zum Punkt (42|72,2) steigt.](fig:hoehe)
+    prompt: Tragen Sie in der obigen Abbildung den fehlenden Wert der Achsenbeschriftung in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [5]
+    solution: "![Im Kästchen auf der senkrechten Achse steht der Wert 5.](fig:loesung)"
+    topic: FA 1.4
+    suggested: [topic]
+  - id: a2
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$ der Funktion $g$.
+    type: self_assessed
+    solution: |
+      $f'(t) = \dfrac{2}{15} \cdot t + 0,2$
+      $g'(t) = 2 \cdot a \cdot t + b$
+
+      I: $g(21) = 38,6$
+      II: $g(42) = 72,2$
+      III: $f'(21) = g'(21)$
+
+      *oder:*
+
+      I: $21^2 \cdot a + 21 \cdot b + c = 38,6$
+      II: $42^2 \cdot a + 42 \cdot b + c = 72,2$
+      III: $42 \cdot a + b = 3$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: a3
+    prompt: |
+      Interpretieren Sie den nachstehenden Term im gegebenen Sachzusammenhang unter Angabe der zugehörigen Einheit.
+
+      Es gilt: $t_1 = 2$ Tage, $t_2 = 42$ Tage
+
+      $\dfrac{g(t_2) - f(t_1)}{t_2 - t_1}$
+    type: self_assessed
+    solution: |
+      Der Term beschreibt die mittlere Änderungsrate der Höhe dieser Sonnenblume im Zeitintervall $[2;\ 42]$ in cm/Tag.
+
+      *oder:*
+
+      Der Term beschreibt das durchschnittliche Wachstum dieser Sonnenblume im Zeitintervall $[2;\ 42]$ in cm/Tag.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Höhe einer anderen Sonnenblume lässt sich in Abhängigkeit von der Zeit $t$ in einem bestimmten Zeitintervall näherungsweise durch die Funktion $h$ beschreiben.
+
+      $h(t) = 6,2 \cdot a^t$
+
+      $t$ … Zeit ab dem Beobachtungsbeginn in Tagen
+      $h(t)$ … Höhe der Sonnenblume zum Zeitpunkt $t$ in cm
+
+      Zum Zeitpunkt $t = 17$ beträgt die Höhe dieser Sonnenblume 38,6 cm.
+    prompt: Berechnen Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.11..1.114]
+    solution: |
+      $38,6 = 6,2 \cdot a^{17}$
+
+      $a = \sqrt[17]{\dfrac{38,6}{6,2}} = 1,1135...$
+    topic: FA 5.1
+    suggested: [topic, range]

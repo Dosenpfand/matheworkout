@@ -1,0 +1,25 @@
+title: Ableitungsregeln
+text: Gegeben sind die zwei differenzierbaren Funktionen $g\colon \mathbb{R} \to \mathbb{R}$ und $h\colon \mathbb{R} \to \mathbb{R}$ sowie $k \in \mathbb{R}$.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf jeden Fall zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - |
+        Für die reelle Funktion $f$ mit $f(x) = g(x) - h(x)$ gilt:
+        $f'(x) = g'(x) - h'(x)$
+      - |
+        Für die reelle Funktion $f$ mit $f(x) = h(k \cdot x)$ gilt:
+        $f'(x) = h'(k \cdot x)$
+      - |
+        Für die reelle Funktion $f$ mit $f(x) = k \cdot g(x)$ gilt:
+        $f'(x) = k \cdot g'(x)$
+      - |
+        Für die reelle Funktion $f$ mit $f(x) = g(x) + k$ gilt:
+        $f'(x) = g'(x) + k \cdot x$
+      - |
+        Für die reelle Funktion $f$ mit $f(x) = g(x) + h(x)$ gilt:
+        $f'(x) = g'(x) \cdot h'(x)$
+    correct: [1, 3]
+    topic: AN 2.1
+    suggested: [topic]

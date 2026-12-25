@@ -1,0 +1,25 @@
+title: Bestimmte Integrale
+text: Die vier unten stehenden Abbildungen zeigen jeweils den Graphen der quadratischen Funktion $f$. Der Graph von $f$ schneidet die $x$-Achse an den Stellen $x = -1$ und $x = 2$. Die lokale Minimumstelle von $f$ liegt bei $x = 0,5$.
+figures:
+  flaeche-1: {page: 20, box: [110, 269, 240, 394]}
+  flaeche-2: {page: 20, box: [110, 399, 240, 524]}
+  flaeche-3: {page: 20, box: [110, 529, 240, 654]}
+  flaeche-4: {page: 20, box: [110, 659, 240, 784]}
+items:
+  - prompt: Ordnen Sie den grau markierten Flächen in den vier Abbildungen jeweils den entsprechenden Ausdruck zur Berechnung ihres Flächeninhalts aus A bis F zu.
+    type: match
+    rows:
+      - "![Nach oben offene Parabel. Grau sind zwei Flächen zwischen dem Graphen von f und der x-Achse: von x = 0,5 bis x = 2 unterhalb der x-Achse und von x = 2 bis x = 3 oberhalb der x-Achse.](fig:flaeche-1)"
+      - "![Nach oben offene Parabel. Grau sind zwei Flächen zwischen dem Graphen von f und der x-Achse: von x = −2 bis x = −1 oberhalb der x-Achse und von x = −1 bis x = 2 unterhalb der x-Achse.](fig:flaeche-2)"
+      - "![Nach oben offene Parabel. Grau ist die Fläche zwischen dem Graphen von f und der x-Achse von x = −1 bis x = 2 unterhalb der x-Achse.](fig:flaeche-3)"
+      - "![Nach oben offene Parabel. Grau ist die Fläche zwischen dem Graphen von f und der x-Achse von x = 0,5 bis x = 2 unterhalb der x-Achse.](fig:flaeche-4)"
+    options:
+      - $-\displaystyle\int_{0,5}^{2} f(x)\,\mathrm{d}x$
+      - $-\displaystyle\int_{0,5}^{2} f(x)\,\mathrm{d}x + \int_{2}^{3} f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_{-2}^{-1} f(x)\,\mathrm{d}x + \int_{-1}^{2} f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_{-2}^{-1} f(x)\,\mathrm{d}x - \int_{-1}^{2} f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_{-2}^{0,5} f(x)\,\mathrm{d}x$
+      - $-2 \cdot \displaystyle\int_{0,5}^{2} f(x)\,\mathrm{d}x$
+    correct: [B, D, F, A]
+    topic: AN 4.3
+    suggested: [topic]

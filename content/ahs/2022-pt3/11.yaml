@@ -1,0 +1,20 @@
+title: Baumhöhe
+text: |
+  Die Höhe eines bestimmten Baumes kann in den ersten 15 Jahren nach dem Einpflanzen durch eine Exponentialfunktion modelliert werden.
+
+  Dieser Baum hat 10 Jahre nach dem Einpflanzen eine Höhe von 2,2 m und 15 Jahre nach dem Einpflanzen eine Höhe von 2,7 m.
+items:
+  - prompt: Berechnen Sie die Höhe dieses Baumes zum Zeitpunkt des Einpflanzens.
+    type: number
+    sentence: __1__ m
+    correct: [1.46..1.5]
+    solution: |
+      $f(t) = a \cdot b^t$
+      $f(10) = 2,2$ und $f(15) = 2,7$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 1,46...$
+
+      Der Baum war zum Zeitpunkt des Einpflanzens rund 1,5 m hoch.
+    topic: FA 5.1
+    suggested: [range]

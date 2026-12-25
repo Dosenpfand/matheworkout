@@ -1,0 +1,10 @@
+title: Treibstoffverbrauch
+text: |
+  Die Funktion $V$ beschreibt die Treibstoffmenge im Tank eines Autos in Abhängigkeit von der zurückgelegten Wegstrecke $x$. Nach $x$ Kilometern Fahrt befinden sich $V(x)$ Liter Treibstoff im Tank.
+
+  Das Auto hat eine Wegstrecke von 180 km ohne Tanken zurückgelegt.
+items:
+  - prompt: Stellen Sie unter Verwendung der Funktion $V$ einen Term zur Berechnung des mittleren Treibstoffverbrauchs (in Litern pro Kilometer) für diese Wegstrecke auf.
+    type: self_assessed
+    solution: $\dfrac{V(0) - V(180)}{180}$
+    topic: AN 1.3

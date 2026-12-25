@@ -1,0 +1,20 @@
+title: Funktionseigenschaften
+text: Gegeben sind reelle Funktionen sowie die Parameter $a \in \mathbb{R}^+$ und $b \in (0;\ 1)$.
+items:
+  - prompt: Ordnen Sie den vier angegebenen Funktionsgleichungen jeweils die zutreffende Funktionseigenschaft aus A bis F zu.
+    type: match
+    rows:
+      - $f(x) = a \cdot x + b$
+      - $f(x) = a \cdot x^2 + b$
+      - $f(x) = a \cdot b^x$
+      - $f(x) = a \cdot \sin(b \cdot x)$
+    options:
+      - Es gilt $f(x) = f(-x)$ für alle $x \in \mathbb{R}$.
+      - Es gilt $f(x) = -f(-x)$ für alle $x \in \mathbb{R}$.
+      - $f$ ist streng monoton fallend in $\mathbb{R}$.
+      - $f$ hat genau zwei Nullstellen.
+      - $f$ ist für alle $x \in \mathbb{R}$ rechtsgekrümmt (negativ gekrümmt).
+      - $f$ hat genau eine Nullstelle.
+    correct: [F, A, C, B]
+    topic: FA 1.9
+    suggested: [topic]

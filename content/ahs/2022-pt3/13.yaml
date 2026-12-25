@@ -1,0 +1,9 @@
+title: Bevölkerungsentwicklung
+text: |
+  In einem bestimmten Land hat die Bevölkerungszahl seit 1960 stark zugenommen.
+  Mit $B(t)$ wird die Bevölkerungszahl dieses Landes im Jahr $t$ bezeichnet.
+items:
+  - prompt: Interpretieren Sie $\dfrac{B(2017) - B(1960)}{B(1960)} = 3,23$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die Bevölkerungszahl dieses Landes hat im Zeitraum von 1960 bis 2017 um 323 % zugenommen.
+    topic: AN 1.1

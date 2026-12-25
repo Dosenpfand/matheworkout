@@ -1,0 +1,9 @@
+title: Summe und Produkt zweier Zahlen
+text: "Für zwei Zahlen $a$ und $b$ mit $a, b \\in \\mathbb{R}$ gilt: $a + b = a \\cdot b$"
+items:
+  - prompt: Begründen Sie allgemein, warum es unter dieser Voraussetzung **nicht** möglich ist, dass sowohl $a$ als auch $b$ negativ sind.
+    type: self_assessed
+    solution: |
+      Die Summe zweier negativer Zahlen ist negativ, das Produkt zweier negativer Zahlen ist positiv.
+      Daher können die Summe und das Produkt der beiden Zahlen nicht übereinstimmen.
+    topic: AG 1.1

@@ -1,0 +1,20 @@
+title: Zwei Geraden im Raum
+text: |
+  Gegeben sind zwei Geraden $g$ und $h$ in $\mathbb{R}^3$.
+
+  - $g\colon X = A + t \cdot \vec{a}$ mit $t \in \mathbb{R}$
+  - $h\colon X = B + s \cdot \vec{b}$ mit $s \in \mathbb{R}$
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Falls __1__ gilt, sind die Geraden $g$ und $h$ auf jeden Fall __2__.
+    options:
+      - - $A \notin h$ und $\vec{a} = \vec{b}$
+        - $B \in g$ und $\vec{a} \cdot \vec{b} = 0$
+        - $\vec{a} = r \cdot \vec{b}$ mit $r \in \mathbb{R} \setminus \{0\}$ und $B \notin g$
+      - - schneidend
+        - identisch
+        - windschief
+    correct: [2, 1]
+    topic: AG 3.4
+    suggested: [topic]

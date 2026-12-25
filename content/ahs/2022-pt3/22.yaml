@@ -1,0 +1,15 @@
+title: Binomialkoeffizient
+text: Gegeben ist der Binomialkoeffizient $\dbinom{10}{2}$.
+items:
+  - prompt: Kreuzen Sie die beiden Anzahlen an, die mit dem Binomialkoeffizienten $\dbinom{10}{2}$ übereinstimmen.
+    type: choice
+    pick: 2
+    options:
+      - die Anzahl der zweielementigen Teilmengen einer zehnelementigen Menge
+      - die Anzahl derjenigen Zahlen, die mit zwei Ziffern gebildet werden können
+      - die Anzahl der Möglichkeiten, zwei Personen aus einer Gruppe von zehn Personen auszuwählen
+      - die Anzahl der möglichen Versuchsausgänge beim zehnmaligen Werfen einer Münze
+      - die Anzahl der möglichen Versuchsausgänge beim Werfen zweier Würfel, die jeweils zehn mit den Ziffern 1 bis 10 beschriftete Seitenflächen haben
+    correct: [1, 3]
+    topic: WS 2.4
+    suggested: [topic]

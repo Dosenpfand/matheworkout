@@ -1,0 +1,76 @@
+title: Bremsvorgänge
+text: Durch das Einwirken einer Bremskraft und der damit verbundenen negativen Beschleunigung verringert sich die Geschwindigkeit eines fahrenden Fahrzeugs.
+figures:
+  bremsung: {page: 32, box: [220, 296, 400, 450]}
+  diagramm: {page: 33, box: [190, 257, 450, 466]}
+  loesung: {from: LO, page: 31, box: [180, 388, 440, 598]}
+items:
+  - id: a1
+    text: |
+      Ein bestimmtes Fahrzeug wird durch eine Vollbremsung bis zum Stillstand abgebremst. Der Weg, den ein Fahrzeug während der Vollbremsung zurücklegt, wird als *Bremsweg* bezeichnet.
+
+      In der nachstehenden Abbildung ist das Zeit-Geschwindigkeit-Diagramm für eine 5 s dauernde Vollbremsung dargestellt.
+
+      ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 5, senkrecht v(t) in m/s von 0 bis 20. Der Graph von v ist eine fallende Strecke von (0|20) bis (5|0).](fig:bremsung)
+
+      Für die Zeit-Geschwindigkeit-Funktion $v$ gilt:
+
+      $v(t) = -4 \cdot t + 20$ mit $t \in [0;\ 5]$
+
+      $t$ … Zeit in s
+      $v(t)$ … Geschwindigkeit zum Zeitpunkt $t$ in m/s
+    prompt: Interpretieren Sie die Koeffizienten $-4$ und $20$ aus der obigen Funktionsgleichung von $v$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Die Geschwindigkeit nimmt pro Sekunde um 4 m/s ab.
+
+      Die Anfangsgeschwindigkeit beträgt 20 m/s.
+    topic: FA 2.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die Länge des Bremswegs des Fahrzeugs bei dieser Vollbremsung wird mit $s_\text{B}$ bezeichnet.
+      Wird die Anfangsgeschwindigkeit halbiert, so beträgt bei gleichbleibender negativer Beschleunigung die Länge des Bremswegs $k \cdot s_\text{B}$ mit $k \in \mathbb{R}$.
+    prompt: Ermitteln Sie $k$.
+    type: number
+    sentence: $k =$ __1__
+    correct: [0.25]
+    solution: |
+      Für eine Anfangsgeschwindigkeit von 20 m/s gilt: $s_\text{B} = \dfrac{5 \cdot 20}{2} = 50$
+
+      Bei einer Anfangsgeschwindigkeit von 10 m/s beträgt die Zeit bis zum Stillstand 2,5 s.
+      Es gilt: $k \cdot s_\text{B} = \dfrac{2,5 \cdot 10}{2} = 12,5$
+
+      $k = \dfrac{1}{4}$
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein Fahrzeug fährt mit einer konstanten Geschwindigkeit von 25 m/s. Zum Zeitpunkt $t = 0$ sieht der Fahrzeuglenker ein Hindernis auf der Straße.
+
+      Es gilt:
+
+      - Der Fahrzeuglenker benötigt eine bestimmte Zeit, um zu reagieren. Während dieser Zeit fährt das Fahrzeug mit der konstanten Geschwindigkeit von 25 m/s weiter.
+      - Der Bremsvorgang beginnt zum Zeitpunkt $t_1$ mit einer konstanten Bremsverzögerung (negative Beschleunigung).
+      - Zum Zeitpunkt $t_2$ kommt das Fahrzeug zum Stillstand.
+    prompt: |
+      Zeichnen Sie im nachstehenden Zeit-Geschwindigkeit-Diagramm den Geschwindigkeitsverlauf für den beschriebenen Vorgang ein ($t$ in s, $v_1(t)$ in m/s).
+
+      ![Leeres Koordinatensystem, waagrecht t in s, senkrecht v₁(t) in m/s. Auf der waagrechten Achse sind 0, t₁ und weiter rechts t₂ markiert, auf der senkrechten Achse 0 und 25.](fig:diagramm)
+    type: self_assessed
+    solution: |
+      ![Der Graph besteht aus zwei Strecken: waagrecht von (0|25) bis (t₁|25), dann geradlinig fallend bis (t₂|0).](fig:loesung)
+
+      *Der Übergang zwischen den beiden linearen Funktionen im Punkt $(t_1 \mid 25)$ muss klar erkennbar sein.*
+    topic: FA 2.1
+    suggested: [topic]
+  - id: b2
+    text: Der Weg, den das Fahrzeug im Zeitintervall $[0;\ t_2]$ zurücklegt, wird *Anhalteweg* $s_\text{A}$ genannt ($s_\text{A}$ in m).
+    prompt: |
+      Stellen Sie unter Verwendung von $t_1$ und $t_2$ eine Formel zur Berechnung von $s_\text{A}$ auf.
+
+      $s_\text{A} =$ ?
+    type: self_assessed
+    solution: $s_\text{A} = 25 \cdot t_1 + \dfrac{25}{2} \cdot (t_2 - t_1)$
+    topic: AN 4.3
+    suggested: [topic]

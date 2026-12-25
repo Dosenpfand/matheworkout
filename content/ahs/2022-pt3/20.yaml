@@ -1,0 +1,7 @@
+title: Erfolg und Misserfolg
+text: Ein bestimmtes Zufallsexperiment besteht aus $n$ unabhängigen Durchführungen eines Versuchs ($n \in \mathbb{N} \setminus \{0\}$). Bei jedem Versuch tritt „Erfolg“ mit der Wahrscheinlichkeit $p$ ein, ansonsten „Misserfolg“.
+items:
+  - prompt: Beschreiben Sie ein mögliches Ereignis $E$ bei diesem Zufallsexperiment, das mit der Wahrscheinlichkeit $1 - (1 - p)^n$ eintritt.
+    type: self_assessed
+    solution: $E$ … „es tritt (bei $n$-maliger Durchführung des Versuchs) mindestens 1-mal ‚Erfolg‘ ein“
+    topic: WS 2.1

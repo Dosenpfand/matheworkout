@@ -1,0 +1,12 @@
+title: Münzwurf
+text: |
+  Ein Zufallsexperiment besteht aus dem mehrmaligen Werfen einer Münze. Die Münze zeigt nach einem Wurf entweder „Kopf“ oder „Zahl“. Die Wahrscheinlichkeit, dass die Münze „Kopf“ zeigt, ist bei jedem Wurf genauso hoch wie die Wahrscheinlichkeit, dass sie „Zahl“ zeigt. Die Ergebnisse der Würfe sind voneinander unabhängig. Die Münze wird so oft geworfen, bis sie zum zweiten Mal „Kopf“ oder zum zweiten Mal „Zahl“ zeigt.
+
+  Die Zufallsvariable $X$ beschreibt die Anzahl der dafür benötigten Münzwürfe.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit $P(X = 3)$.
+    type: number
+    sentence: $P(X = 3) =$ __1__
+    correct: [0.5]
+    solution: $P(X = 3) = 0,5$
+    topic: WS 2.3

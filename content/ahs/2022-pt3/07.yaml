@@ -1,0 +1,20 @@
+title: Behälter
+text: |
+  Es werden zylindrische Behälter, die alle das gleiche Volumen $V_0$ haben, produziert.
+
+  Die Funktion $h$ beschreibt die Höhe eines solchen Behälters in Abhängigkeit vom Inhalt $G$ seiner Grundfläche ($G$ in cm², $h(G)$ in cm). Der Graph der Funktion $h$ ist in der nachstehenden Abbildung dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht G in cm² von 0 bis 55, senkrecht h(G) in cm von 0 bis 25. Der Graph von h fällt immer flacher und verläuft durch die Punkte (20|25), (25|20) und (50|10).](fig:graph)
+figures:
+  graph: {page: 9, box: [175, 214, 450, 355]}
+items:
+  - prompt: Berechnen Sie $V_0$.
+    type: number
+    sentence: $V_0 =$ __1__ cm³
+    correct: [480..520]
+    solution: |
+      $V_0 = G \cdot h(G) = 25 \cdot 20 = 500$
+      $V_0 = 500$ cm³
+
+      Toleranzintervall: [480 cm³; 520 cm³]
+    topic: FA 1.4

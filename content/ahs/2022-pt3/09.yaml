@@ -1,0 +1,17 @@
+title: Fallender Ball
+text: |
+  Ein Ball fällt von einer Aussichtsplattform. Die Funktion $h$ beschreibt modellhaft die Höhe des fallenden Balles über dem Boden in Abhängigkeit von der Zeit $t$.
+
+  Dabei gilt: $h\colon \mathbb{R}_0^+ \to \mathbb{R}$, $h(t) = 30 - 4,9 \cdot t^2$ ($t$ in s, $h(t)$ in m).
+items:
+  - prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem sich der Ball 4 m über dem Boden befindet.
+    type: number
+    sentence: $t =$ __1__ s
+    correct: [2.3..2.31]
+    solution: |
+      $30 - 4,9 \cdot t^2 = 4$
+      $t = 2,30...$ s
+
+      Nach rund 2,3 s befindet sich der Ball 4 m über dem Boden.
+    topic: FA 3.2
+    suggested: [range]

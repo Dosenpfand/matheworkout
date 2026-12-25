@@ -1,0 +1,16 @@
+title: Wahrscheinlichkeitsverteilung
+text: |
+  In der nachstehenden Abbildung ist die Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$ dargestellt.
+
+  ![Stabdiagramm, waagrecht k von 1 bis 4, senkrecht P(X = k) von 0 bis 0,5. Höhen: 0,2 bei k = 1, 0,5 bei k = 2, kein Stab bei k = 3, 0,3 bei k = 4.](fig:verteilung)
+
+  Die Zufallsvariable $X$ nimmt nur die Werte 1, 2 und 4 mit einer positiven Wahrscheinlichkeit an.
+figures:
+  verteilung: {page: 25, box: [150, 168, 470, 370]}
+items:
+  - prompt: Ermitteln Sie den Erwartungswert $E(X)$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [2.4]
+    solution: $E(X) = 1 \cdot 0,2 + 2 \cdot 0,5 + 4 \cdot 0,3 = 2,4$
+    topic: WS 3.1

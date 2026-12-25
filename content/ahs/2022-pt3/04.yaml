@@ -1,0 +1,22 @@
+title: Teilungspunkt einer Rechteckseite
+text: |
+  Nachstehend ist ein Rechteck mit den Eckpunkten $A$, $B$, $C$ und $D$ dargestellt. Der Punkt $T$ teilt die Strecke $CD$ im Verhältnis $3 : 1$ (siehe nachstehende Abbildung).
+
+  ![Rechteck mit A links unten, B rechts unten, C rechts oben und D links oben. Der Punkt T liegt auf der oberen Seite CD, näher bei D als bei C.](fig:rechteck)
+
+  Für den Punkt $T$ gilt:
+  $T = A + r \cdot \overrightarrow{AB} + s \cdot \overrightarrow{DA}$ mit $r, s \in \mathbb{R}$
+figures:
+  rechteck: {page: 6, box: [205, 166, 415, 290]}
+items:
+  - prompt: Ermitteln Sie $r$ und $s$.
+    type: number
+    sentence: |
+      $r =$ __1__
+      $s =$ __2__
+    correct: [0.25, -1]
+    solution: |
+      $r = \dfrac{1}{4}$
+      $s = -1$
+    topic: AG 3.3
+    suggested: [topic]

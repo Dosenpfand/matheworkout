@@ -1,0 +1,75 @@
+title: Schwimmkurs
+figures:
+  achse: {page: 29, box: [118, 315, 525, 412]}
+  loesung: {from: LO, page: 29, box: [105, 130, 515, 232]}
+items:
+  - id: a1
+    text: |
+      Eine Schwimmlehrerin notiert bei einem ihrer Kinder-Schwimmkurse die Distanzen, die jedes Kind beim ersten freien Schwimmen zurücklegt. Sie ermittelt daraus die folgenden Werte:
+
+      Minimum: 1,5 m
+      Median: 3 m
+      3. Quartil: 4 m
+      Spannweite: 5,5 m
+      Interquartilsabstand (Differenz von 3. und 1. Quartil): 2 m
+    prompt: |
+      Erstellen Sie in der nachstehenden Abbildung den dadurch festgelegten Boxplot.
+
+      ![Leere Vorlage für einen Boxplot: waagrechte Achse „Distanz in m“ von 0 bis 10 mit senkrechten Hilfslinien alle 0,5 m.](fig:achse)
+    type: self_assessed
+    solution: "![Boxplot: linkes Ende bei 1,5, Box von 2 bis 4, Strich in der Box bei 3, rechtes Ende bei 7.](fig:loesung)"
+    topic: WS 1.2
+    suggested: [topic]
+  - id: a2
+    text: |
+      Bei einem anderen Kinder-Schwimmkurs wurden die geschwommenen Distanzen für 17 Kinder notiert.
+      Der Median dieser geschwommenen Distanzen beträgt 12 m.
+
+      Jemand behauptet, dass 10 Kinder eine Distanz von weniger als 12 m geschwommen sind.
+    prompt: Begründen Sie, warum diese Behauptung **nicht** richtig ist.
+    type: self_assessed
+    solution: Da der Median der geschwommenen Distanzen 12 m beträgt, müssen (bei 17 notierten Distanzen) mindestens 9 Kinder mindestens 12 m geschwommen sein. Daraus folgt, dass höchstens 8 Kinder weniger als 12 m geschwommen sind.
+    topic: WS 1.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      Man kann die Kinder einer bestimmten Schwimmgruppe hinsichtlich ihres Verhaltens beim ersten Versuch eines Sprunges vom Beckenrand ins Wasser in 3 Kategorien einteilen:
+
+      | | absolute Häufigkeit | relative Häufigkeit |
+      |:---|:---:|:---:|
+      | Kinder, die sofort springen | 20 | ? |
+      | Kinder, die zögerlich springen | ? | 0,4 |
+      | Kinder, die das Springen verweigern | 10 | ? |
+    prompt: Ergänzen Sie in der obigen Tabelle die 3 fehlenden Werte.
+    type: number
+    sentence: |
+      relative Häufigkeit der Kinder, die sofort springen: __1__
+      absolute Häufigkeit der Kinder, die zögerlich springen: __2__
+      relative Häufigkeit der Kinder, die das Springen verweigern: __3__
+    correct: [0.4, 20, 0.2]
+    solution: |
+      | | absolute Häufigkeit | relative Häufigkeit |
+      |:---|:---:|:---:|
+      | Kinder, die sofort springen | 20 | **0,4** |
+      | Kinder, die zögerlich springen | **20** | 0,4 |
+      | Kinder, die das Springen verweigern | 10 | **0,2** |
+    topic: WS 1.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einer Kiste befinden sich 12 rote, 10 gelbe und 8 blaue Schwimmscheiben. Ein Schwimmlehrer zieht zufällig und ohne Zurücklegen nacheinander 3 Schwimmscheiben aus dieser Kiste. (Bei jeder Ziehung hat jede Schwimmscheibe, die sich noch in der Kiste befindet, die gleiche Wahrscheinlichkeit, gezogen zu werden.)
+
+      Es soll die Wahrscheinlichkeit berechnet werden, dass der Schwimmlehrer dabei Schwimmscheiben in 3 unterschiedlichen Farben zieht.
+    prompt: Kreuzen Sie denjenigen Ausdruck an, der gleich der Wahrscheinlichkeit ist, die berechnet werden soll.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{12}{30} \cdot \dfrac{10}{30} \cdot \dfrac{8}{30}$
+      - $\dfrac{12}{30} \cdot \dfrac{10}{30} \cdot \dfrac{8}{30} \cdot 3$
+      - $\dfrac{12}{30} \cdot \dfrac{10}{29} \cdot \dfrac{8}{28}$
+      - $\dfrac{12}{30} \cdot \dfrac{10}{29} \cdot \dfrac{8}{28} \cdot 3$
+      - $\dfrac{12}{30} \cdot \dfrac{10}{29} \cdot \dfrac{8}{28} \cdot 6$
+      - $\left(\dfrac{12}{30} \cdot \dfrac{10}{29} \cdot \dfrac{8}{28}\right)^3$
+    correct: [5]
+    topic: WS 2.3
+    suggested: [topic]
