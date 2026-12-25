@@ -1,0 +1,79 @@
+title: Fahrscheine
+figures:
+  baum: {page: 3, box: [140, 260, 500, 448]}
+  loesung-baum: {from: LO, page: 4, box: [140, 170, 502, 358]}
+items:
+  - id: a1
+    text: |
+      Im Jahr 2016 wurden von den Wiener Linien insgesamt 954,2 Millionen Fahrgäste transportiert.
+      Bei 6,6 Millionen Fahrgästen wurden die Fahrscheine kontrolliert.
+      1,7 % dieser 6,6 Millionen Fahrgäste hatten keinen gültigen Fahrschein.
+
+      Das unten stehende Baumdiagramm soll den obigen Zusammenhang veranschaulichen.
+
+      ![Baumdiagramm mit zwei Stufen. In der ersten Stufe führt ein Ast nach links zu „kontrolliert“ und einer nach rechts zu „nicht kontrolliert“. Von „kontrolliert“ führt ein Ast nach links zu „gültiger Fahrschein“ und einer nach rechts zu „kein gültiger Fahrschein“. An jedem der vier Äste steht ein leeres Kästchen.](fig:baum)
+    prompt: Tragen Sie in diesem Baumdiagramm die fehlenden Wahrscheinlichkeiten ein.
+    type: number
+    sentence: |
+      Kästchen beim Ast zu „kontrolliert“: __1__
+      Kästchen beim Ast zu „nicht kontrolliert“: __2__
+      Kästchen beim Ast zu „gültiger Fahrschein“: __3__
+      Kästchen beim Ast zu „kein gültiger Fahrschein“: __4__
+    correct: [0.0069..0.007, 0.993..0.9931, 0.983, 0.017]
+    solution: "![In den Kästchen stehen: kontrolliert 0,69… %, nicht kontrolliert 99,30… %, gültiger Fahrschein 98,3 %, kein gültiger Fahrschein 1,7 %.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: a2
+    text: In einem einfachen Modell geht man davon aus, dass diese Wahrscheinlichkeiten auch in den nachfolgenden Jahren gleich bleiben.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass ein zufällig ausgewählter Fahrgast kontrolliert wird und keinen gültigen Fahrschein hat.
+    type: number
+    sentence: __1__
+    correct: [0.0001..0.00012]
+    solution: |
+      $P($„kontrolliert und kein gültiger Fahrschein“$) = 0,0069... \cdot 0,017 = 0,00011...$
+      Die Wahrscheinlichkeit, dass ein zufällig ausgewählter Fahrgast kontrolliert wird und keinen gültigen Fahrschein hat, beträgt rund 0,01 %.
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Erfahrungsgemäß wird man bei einer Fahrt mit einer bestimmten U-Bahn-Linie mit einer Wahrscheinlichkeit von 2,5 % kontrolliert.
+
+      Eine Person fährt 300-mal mit dieser U-Bahn-Linie.
+    prompt: Ordnen Sie den beiden Wahrscheinlichkeiten jeweils das entsprechende Ereignis aus A bis D zu.
+    type: match
+    rows:
+      - $\dbinom{300}{2} \cdot 0,975^{298} \cdot 0,025^2$
+      - $1 - \dbinom{300}{1} \cdot 0,975^{299} \cdot 0,025^1 - \dbinom{300}{0} \cdot 0,975^{300} \cdot 0,025^0$
+    options:
+      - Die Person wird genau 2-mal kontrolliert.
+      - Die Person wird genau 2-mal nicht kontrolliert.
+      - Die Person wird mindestens 2-mal nicht kontrolliert.
+      - Die Person wird mindestens 2-mal kontrolliert.
+    correct: [A, D]
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für ein öffentliches Verkehrsmittel wurden an einem Tag 150 000 Fahrscheine verkauft.
+      Ein Vollpreisfahrschein kostet € 2,60, ein ermäßigter Fahrschein € 1,20.
+      Durch den Verkauf von $x$ Vollpreisfahrscheinen und $y$ ermäßigten Fahrscheinen wurden an diesem Tag insgesamt € 337.500 eingenommen.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung von $x$ und $y$.
+    type: self_assessed
+    solution: |
+      I: $x + y = 150\,000$
+      II: $2,6 \cdot x + 1,2 \cdot y = 337\,500$
+    topic: "2.7"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie $x$ und $y$.
+    type: number
+    sentence: |
+      $x =$ __1__
+      $y =$ __2__
+    correct: [112500, 37500]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $x = 112\,500$
+      $y = 37\,500$
+    topic: "2.7"
+    suggested: [topic]

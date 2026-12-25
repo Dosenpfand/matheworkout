@@ -1,0 +1,62 @@
+title: Rund um die Heizung
+figures:
+  oeltank: {page: 5, box: [213, 184, 427, 362]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Abbildung zeigt einen waagrecht gelagerten, zylinderförmigen Öltank in der Ansicht von vorne. Der Punkt $M$ ist der Mittelpunkt des dargestellten Kreises mit dem Radius $r$.
+
+      ![Kreis mit Mittelpunkt M auf einem horizontalen Boden. Unten im Kreis ist ein Kreisabschnitt grau gefüllt; seine Höhe über dem Boden ist mit h beschriftet. Von M führen zwei Strecken zu den beiden Endpunkten der waagrechten oberen Begrenzung des grauen Bereichs; der Winkel zwischen ihnen bei M ist α. Der senkrechte Abstand von M zum Boden ist mit r beschriftet.](fig:oeltank)
+    prompt: |
+      Erstellen Sie mithilfe von $r$ und $\alpha$ eine Formel zur Berechnung der Füllhöhe $h$.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = r - r \cdot \cos\left(\dfrac{\alpha}{2}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Für das Volumen $V$ eines 2 m langen Öltanks gilt:
+      $V = r^2 \cdot \pi \cdot 2$
+    prompt: Berechnen Sie, um wie viel Prozent das Volumen größer wäre, wenn der Radius um 20 % größer wäre.
+    type: number
+    sentence: __1__ %
+    correct: [44]
+    solution: |
+      $V_\text{neu} = (1,2 \cdot r)^2 \cdot \pi \cdot 2 = 1,44 \cdot r^2 \cdot \pi \cdot 2 = 1,44 \cdot V$
+
+      Das Volumen wäre um 44 % größer.
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Eine Heizung beginnt um 15 Uhr, einen Wohnraum zu erwärmen. Ab diesem Zeitpunkt kann die Raumtemperatur durch die Funktion $T$ beschrieben werden.
+
+      $T(t) = 24 - 6 \cdot e^{-\lambda \cdot t}$
+
+      $t$ … Heizdauer in h mit $t = 0$ für 15 Uhr
+      $T(t)$ … Raumtemperatur nach der Heizdauer $t$ in °C
+    prompt: Bestimmen Sie die Raumtemperatur um 15 Uhr.
+    type: number
+    sentence: __1__ °C
+    correct: [18]
+    solution: |
+      $T(0) = 18$
+
+      Um 15 Uhr beträgt die Raumtemperatur 18 °C.
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    text: Um 16 Uhr beträgt die Raumtemperatur 21 °C.
+    prompt: Berechnen Sie den Parameter $\lambda$.
+    type: number
+    sentence: $\lambda =$ __1__
+    correct: [0.69..0.7]
+    solution: |
+      $T(1) = 21$ *oder* $24 - 6 \cdot e^{-\lambda \cdot 1} = 21$
+
+      Berechnung mittels Technologieeinsatz:
+      $\lambda = \ln(2) = 0,693...$
+    topic: "2.10"
+    suggested: [topic, range]

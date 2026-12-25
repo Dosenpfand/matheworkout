@@ -1,0 +1,85 @@
+title: Pflanzenwachstum
+figures:
+  hoehen: {page: 10, box: [86, 262, 558, 542]}
+  boxplot: {page: 11, box: [78, 308, 564, 520]}
+  loesung-boxplot: {from: LO, page: 11, box: [80, 344, 566, 554]}
+items:
+  - id: a1
+    text: |
+      Die Entwicklung der Höhe von vier verschiedenen Pflanzen wurde über einen Zeitraum von 20 Tagen beobachtet und lässt sich jeweils näherungsweise durch die Funktion $f$, $g$, $h$ bzw. $p$ beschreiben.
+
+      $t$ … Zeit ab Beobachtungsbeginn in Tagen
+      $f(t), g(t), h(t), p(t)$ … Höhe der entsprechenden Pflanze zur Zeit $t$ in cm
+
+      Die nachstehende Abbildung zeigt die Graphen dieser vier Funktionen.
+
+      ![Koordinatensystem mit t in Tagen von 0 bis 20 und der Höhe in cm von 0 bis 6. Alle vier Graphen verlaufen von (0|0) bis (20|6). Abgelesen etwa bei t = 5, 10 und 15: f 3,5, 4,7 und 5,5; g 1,5, 3 und 4,5; h 0,9, 3 und 5,1; p 0,6, 1,6 und 3,3. Der Graph von g ist eine Gerade.](fig:hoehen)
+
+      Zur Zeit $t = 20$ sind diese vier Pflanzen gleich hoch.
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung die mittlere Änderungsrate der Höhe in Zentimetern pro Tag im Zeitintervall $[0; 20]$.
+    type: number
+    sentence: __1__ cm pro Tag
+    correct: [0.3]
+    solution: "mittlere Änderungsrate der Höhe in Zentimetern pro Tag: $\\dfrac{6}{20} = 0,3$"
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Ordnen Sie den beiden Aussagen jeweils die entsprechende Funktion aus A bis D zu.
+    type: match
+    rows:
+      - Im Zeitintervall $[0; 20]$ ist die 1. Ableitung streng monoton steigend.
+      - Im Zeitintervall $[0; 20]$ ist die 2. Ableitung immer negativ.
+    options:
+      - $f$
+      - $g$
+      - $h$
+      - $p$
+    correct: [D, A]
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Höhe der Pflanzen einer bestimmten Pflanzenart wird untersucht, wobei einige der Pflanzen regelmäßig gedüngt werden und die anderen nicht. Nach einer bestimmten Zeit werden die Höhen aller beobachteten Pflanzen gemessen.
+
+      Der Boxplot für die Höhen der nicht gedüngten Pflanzen ist im unten stehenden Diagramm dargestellt.
+
+      Für die Höhen der gedüngten Pflanzen gilt:
+      Minimum: 19 cm
+      1\. Quartil: 21 cm
+      Median: 25 cm
+      Interquartilsabstand: 6 cm
+      Spannweite: 16 cm
+    prompt: |
+      Zeichnen Sie im nachstehenden Diagramm den Boxplot für die Höhen der gedüngten Pflanzen ein.
+
+      ![Diagramm mit der Höhe in cm von 0 bis 37 und zwei Zeilen. Die obere Zeile „gedüngte Pflanzen“ ist leer. In der unteren Zeile „nicht gedüngte Pflanzen“ ist ein Boxplot: Die linke Antenne beginnt bei 9, die Box reicht von 12 bis 24, der Strich in der Box liegt bei 18, die rechte Antenne endet bei 26.](fig:boxplot)
+    type: self_assessed
+    solution: "![In der Zeile „gedüngte Pflanzen“ beginnt die linke Antenne bei 19, die Box reicht von 21 bis 27, der Median liegt bei 25 und die rechte Antenne endet bei 35.](fig:loesung-boxplot)"
+    topic: "5.1"
+    suggested: [topic]
+  - id: b2
+    text: |
+      Aus dem Boxplot für die Höhen der **nicht** gedüngten Pflanzen kann Folgendes abgelesen werden:
+      Mindestens ein Viertel der Pflanzen hat eine Höhe kleiner als oder gleich einem Wert $a$, und zugleich haben mindestens drei Viertel der Pflanzen eine Höhe größer als oder gleich diesem Wert $a$.
+    prompt: Geben Sie diesen Wert $a$ an.
+    type: number
+    sentence: $a =$ __1__ cm
+    correct: [12]
+    solution: $a = 12$ cm
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: Die Höhe einer bestimmten Pflanze wird täglich zu Mittag gemessen. Zu Beobachtungsbeginn hat die Pflanze die Höhe $H_0$. Sie wächst um 0,5 % pro Tag bezogen auf die Höhe des jeweils vorangegangenen Tages.
+    prompt: |
+      Erstellen Sie mithilfe von $H_0$ eine Formel zur Berechnung der Höhe $H$ dieser Pflanze 10 Tage nach Beobachtungsbeginn.
+
+      $H =$ ?
+    type: self_assessed
+    solution: |
+      $H = H_0 \cdot 1,005^{10}$
+
+      *oder:*
+
+      $H = H_0 \cdot 1,0511...$
+    topic: "3.5"
+    suggested: [topic]

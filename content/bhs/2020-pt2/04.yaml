@@ -1,0 +1,78 @@
+title: Winterliche Fahrbahnverhältnisse im Straßenverkehr
+figures:
+  bremsen: {page: 9, box: [113, 224, 526, 386]}
+  loesung-bremsen: {from: LO, page: 9, box: [118, 252, 527, 414]}
+items:
+  - id: a1
+    text: |
+      Die Bremswege eines PKW auf schneebedeckter sowie auf trockener Fahrbahn werden miteinander verglichen.
+      Das nachstehende Geschwindigkeit-Zeit-Diagramm zeigt modellhaft den zeitlichen Verlauf der Geschwindigkeit $v_\text{S}$ auf schneebedeckter Fahrbahn sowie den zeitlichen Verlauf der Geschwindigkeit $v_\text{T}$ auf trockener Fahrbahn vom Reagieren der Bremse bis zum Stillstand des PKW.
+
+      ![Koordinatensystem mit t in s sowie v_S(t) und v_T(t) in m/s. Beide Graphen sind Strecken, die bei (0|10) beginnen. Der Graph von v_S endet bei (7|0), der Graph von v_T endet bei (2,5|0).](fig:bremsen)
+    prompt: Ermitteln Sie mithilfe des obigen Diagramms die (negative) Beschleunigung auf schneebedeckter Fahrbahn.
+    type: number
+    sentence: __1__ m/s²
+    correct: [-1.43..-1.4 or 1.4..1.43]
+    solution: |
+      $\dfrac{\Delta v_\text{S}(t)}{\Delta t} = \dfrac{-10}{7} = -1,428...$
+      Die Beschleunigung beträgt rund $-1,43$ m/s².
+
+      *Wird der Betrag der Beschleunigung angegeben, so ist dies ebenfalls als richtig zu werten.*
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: a2
+    text: Der Bremsweg ist diejenige Strecke, die der PKW vom Reagieren der Bremse ($t = 0$) bis zum Stillstand zurücklegt.
+    prompt: Veranschaulichen Sie im obigen Diagramm den Bremsweg auf trockener Fahrbahn.
+    type: self_assessed
+    solution: "![Grau markiert ist die Dreiecksfläche zwischen dem Graphen von v_T und den beiden Achsen, mit den Eckpunkten (0|0), (0|10) und (2,5|0).](fig:loesung-bremsen)"
+    topic: "4.8"
+    suggested: [topic]
+  - id: a3
+    prompt: Ermitteln Sie mithilfe des obigen Diagramms die Differenz zwischen dem Bremsweg auf schneebedeckter Fahrbahn und dem Bremsweg auf trockener Fahrbahn.
+    type: number
+    sentence: __1__ m
+    correct: [22.5]
+    solution: |
+      Bremsweg auf schneebedeckter Fahrbahn in m: $\dfrac{10 \cdot 7}{2} = 35$
+      Bremsweg auf trockener Fahrbahn in m: $\dfrac{10 \cdot 2,5}{2} = 12,5$
+      $35 - 12,5 = 22,5$
+
+      Die Differenz zwischen dem Bremsweg auf schneebedeckter Fahrbahn und dem Bremsweg auf trockener Fahrbahn beträgt 22,5 m.
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Auf einer geraden Teststrecke werden mit zwei PKWs Bremsversuche durchgeführt. Die beiden PKWs fahren dabei in die gleiche Richtung. Während der ersten 5 s des Bremsvorgangs werden die Abstände der beiden PKWs zu einer Markierungslinie gemessen. Diese Abstände können näherungsweise durch die nachstehenden Funktionen beschrieben werden.
+
+      $s_A(t) = -2 \cdot t^2 + 20 \cdot t + 12$
+      $s_B(t) = -2 \cdot t^2 + 24 \cdot t$
+
+      $t$ … Zeit in s
+      $s_A(t)$ … Abstand des PKW $A$ zur Markierungslinie zur Zeit $t$ in m
+      $s_B(t)$ … Abstand des PKW $B$ zur Markierungslinie zur Zeit $t$ in m
+    prompt: Berechnen Sie den Abstand des PKW $A$ zur Markierungslinie zur Zeit $t = 2$.
+    type: number
+    sentence: __1__ m
+    correct: [44]
+    solution: |
+      $s_A(2) = 44$
+
+      Der Abstand des PKW $A$ zur Markierungslinie zur Zeit $t = 2$ beträgt 44 m.
+    topic: "3.4"
+    suggested: [topic]
+  - id: b2
+    prompt: Zeigen Sie, dass PKW $A$ zur Zeit $t = 3$ langsamer als PKW $B$ fährt.
+    type: self_assessed
+    solution: |
+      $s_A'(3) = 8$
+      $s_B'(3) = 12$
+
+      *oder:*
+
+      $s_A'(t) = -4 \cdot t + 20$
+      $s_B'(t) = -4 \cdot t + 24$
+      $s_A'(t) < s_B'(t)$
+
+      PKW $A$ fährt zur Zeit $t = 3$ langsamer als PKW $B$.
+    topic: "4.2"
+    suggested: [topic]

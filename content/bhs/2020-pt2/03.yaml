@@ -1,0 +1,99 @@
+title: Kühe auf der Weide
+figures:
+  weide: {page: 6, box: [140, 200, 512, 345]}
+  zuwachs: {page: 7, box: [98, 142, 545, 316]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist eine Weide modellhaft dargestellt. Die obere Begrenzungslinie kann mithilfe einer Funktion $f$ beschrieben werden. Die anderen drei Begrenzungslinien verlaufen geradlinig.
+
+      ![Koordinatensystem mit x in m und f(x) in m. Die graue Fläche der Weide hat die Eckpunkte (0|0), P = (20|60), Q = (320|100) und (300|0). Von P bis Q wird sie oben vom Graphen von f begrenzt. Die Strecken von (0|0) nach P, von Q nach (300|0) und auf der x-Achse von 0 bis 300 bilden die anderen Begrenzungslinien. Von P und Q führen strichlierte senkrechte Linien zur x-Achse bei 20 und 320.](fig:weide)
+    prompt: |
+      Erstellen Sie mithilfe von $f$ eine Formel zur Berechnung des Flächeninhalts $A$ dieser Weide.
+
+      $A =$ ?
+    type: self_assessed
+    solution: |
+      $A = \dfrac{60 \cdot 20}{2} + \displaystyle\int_{20}^{320} f(x) \, \mathrm{d}x - \dfrac{100 \cdot 20}{2} \quad$ *oder* $\quad A = \displaystyle\int_{20}^{320} f(x) \, \mathrm{d}x - 400$
+    topic: "4.8"
+    suggested: [topic]
+  - id: a2
+    text: "Für die Funktion $f$ gilt: $f(x) = a \\cdot x^2 + b \\cdot x + 52$"
+    prompt: Erstellen Sie unter Verwendung der in der obigen Abbildung angegebenen Koordinaten ein Gleichungssystem zur Berechnung der Koeffizienten $a$ und $b$.
+    type: self_assessed
+    solution: |
+      I: $f(20) = 60$
+      II: $f(320) = 100$
+
+      *oder:*
+
+      I: $a \cdot 20^2 + b \cdot 20 + 52 = 60$
+      II: $a \cdot 320^2 + b \cdot 320 + 52 = 100$
+    topic: "3.9"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Um zu ermitteln, wie viele Kühe auf einer Weide gehalten werden können, ist der Zuwachs der Trockenmasse von Gras auf dieser Weide von Bedeutung.
+
+      Für eine bestimmte Weide wurde auf Basis mehrjähriger Messungen der nachstehend dargestellte Graph erstellt.
+
+      ![Koordinatensystem mit der Zeit in Tagen und dem Zuwachs der Trockenmasse von Gras in Kilogramm pro Hektar pro Tag. Der Graph ist ein Streckenzug, etwa durch die Punkte (0|0), (13|10), (30|41), (58|54), (83|53), (111|69), (143|56), (204 | 13) und (240|0).](fig:zuwachs)
+
+      1 Hektar (ha) = 10 000 m²
+    prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen des jeweils richtigen Satzteils so, dass eine korrekte Aussage entsteht.
+    type: gaps
+    sentence: Im Zeitintervall $[0; 240]$ liefert diese Weide rund __1__ __2__ Trockenmasse von Gras.
+    options:
+      - - "90"
+        - "900"
+        - 9 000
+      - - kg/m²
+        - kg/ha
+        - t/ha
+    correct: [3, 2]
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Körpergröße von Rindern wird durch die sogenannte *Widerristhöhe* beschrieben.
+
+      Eine Landwirtin züchtet eine Rinderrasse, für die die Widerristhöhe in Abhängigkeit vom Alter modellhaft durch die Funktion $h$ beschrieben wird.
+
+      $h(t) = 0,0024 \cdot t^3 - 0,19 \cdot t^2 + 5,73 \cdot t + 73 \quad$ mit $\quad 1 \leq t \leq 24$
+
+      $t$ … Alter in Monaten
+      $h(t)$ … Widerristhöhe eines Rindes im Alter $t$ in cm
+    prompt: Berechnen Sie das Alter, in dem gemäß diesem Modell eine Widerristhöhe von 115 cm erreicht wird.
+    type: number
+    sentence: __1__ Monate
+    correct: [10.5..10.51]
+    solution: |
+      $h(t) = 115$
+
+      *oder:*
+
+      $0,0024 \cdot t^3 - 0,19 \cdot t^2 + 5,73 \cdot t + 73 = 115$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 10,50...$
+
+      Im Alter von rund 10,5 Monaten wird gemäß diesem Modell eine Widerristhöhe von 115 cm erreicht.
+    topic: "3.4"
+    suggested: [topic, range]
+  - id: c2
+    prompt: Weisen Sie mithilfe der 2. Ableitung von $h$ nach, dass der Graph von $h$ im gesamten Definitionsbereich $[1; 24]$ negativ gekrümmt ist.
+    type: self_assessed
+    solution: |
+      $h''(t) = 0,0144 \cdot t - 0,38$
+
+      $h''$ ist eine steigende lineare Funktion mit der Nullstelle $t_0 = 26,38...$
+      Für alle $t < t_0$ ist $h''(t)$ negativ. Der Graph von $h$ ist daher für alle $t < t_0$ (und somit insbesondere für alle $t \in [1; 24]$) negativ gekrümmt.
+    topic: "4.4"
+    suggested: [topic]
+  - id: c3
+    text: "Es gilt: $h'(12) \\approx 2,2$"
+    prompt: Interpretieren Sie den Wert 2,2 im gegebenen Sachzusammenhang. Geben Sie dabei die zugehörige Einheit an.
+    type: self_assessed
+    solution: Die Widerristhöhe nimmt im Alter von 12 Monaten um rund 2,2 cm/Monat zu.
+    topic: "4.2"
+    suggested: [topic]

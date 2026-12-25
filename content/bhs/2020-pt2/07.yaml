@@ -1,0 +1,102 @@
+title: Münzen
+figures:
+  muenzen: {page: 15, box: [160, 108, 462, 270]}
+items:
+  - id: a1
+    text: |
+      Beim Werfen einer fairen Münze treten die beiden Ereignisse „Kopf“ und „Zahl“ jeweils mit der gleichen Wahrscheinlichkeit auf.
+
+      Agnes, Bettina und Celina spielen ein Spiel mit einer fairen Münze.
+      Agnes wirft die Münze. Zeigt die Münze Kopf, dann gewinnt Agnes und das Spiel ist zu Ende. Zeigt die Münze Zahl, dann ist Bettina an der Reihe.
+      Bettina wirft die Münze. Zeigt die Münze Kopf, dann gewinnt Bettina und das Spiel ist zu Ende. Zeigt die Münze Zahl, ist Celina an der Reihe.
+      Celina wirft die Münze. Zeigt die Münze Kopf, dann gewinnt Celina und das Spiel ist zu Ende. Zeigt die Münze Zahl, ist Runde 1 beendet und Agnes beginnt Runde 2.
+      Dieses Spiel wird auf die gleiche Art fortgesetzt.
+
+      In der unten stehenden Tabelle sind die Gewinnwahrscheinlichkeiten für die ersten 3 Runden teilweise eingetragen.
+    prompt: |
+      Vervollständigen Sie diese Tabelle durch Eintragen der fehlenden Gewinnwahrscheinlichkeiten.
+
+      | | Agnes gewinnt das Spiel in dieser Runde | Bettina gewinnt das Spiel in dieser Runde | Celina gewinnt das Spiel in dieser Runde |
+      |:---|:---:|:---:|:---:|
+      | Runde 1 | ? | ? | $\dfrac{1}{8}$ |
+      | Runde 2 | ? | $\dfrac{1}{32}$ | $\dfrac{1}{64}$ |
+      | Runde 3 | $\dfrac{1}{128}$ | ? | $\dfrac{1}{512}$ |
+    type: number
+    sentence: |
+      Runde 1, Agnes: __1__
+      Runde 1, Bettina: __2__
+      Runde 2, Agnes: __3__
+      Runde 3, Bettina: __4__
+    correct: [0.5, 0.25, 0.0625, 0.0039..0.00391]
+    solution: |
+      | | Agnes gewinnt das Spiel in dieser Runde | Bettina gewinnt das Spiel in dieser Runde | Celina gewinnt das Spiel in dieser Runde |
+      |:---|:---:|:---:|:---:|
+      | Runde 1 | $\dfrac{1}{2}$ | $\dfrac{1}{4}$ | $\dfrac{1}{8}$ |
+      | Runde 2 | $\dfrac{1}{16}$ | $\dfrac{1}{32}$ | $\dfrac{1}{64}$ |
+      | Runde 3 | $\dfrac{1}{128}$ | $\dfrac{1}{256}$ | $\dfrac{1}{512}$ |
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: a2
+    text: Die Wahrscheinlichkeit, dass Celina in Runde $n$ gewinnt, lässt sich durch eine geometrische Folge modellieren.
+    prompt: Stellen Sie ein explizites Bildungsgesetz dieser Folge auf.
+    type: self_assessed
+    solution: |
+      $c_n = c_1 \cdot q^{n-1}$
+      $c_n$ … Wahrscheinlichkeit, dass Celina in Runde $n$ gewinnt
+
+      $q = \dfrac{1}{64} : \dfrac{1}{8} = \dfrac{1}{8}$
+      $c_n = \dfrac{1}{8} \cdot \left(\dfrac{1}{8}\right)^{n-1} \quad$ *oder* $\quad c_n = \left(\dfrac{1}{8}\right)^n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die australische 50-Cent-Münze besteht – von oben betrachtet – aus 12 gleich großen gleichschenkeligen Dreiecken.
+      Legt man 2 solche Münzen aneinander, ergibt sich folgende geometrische Situation:
+
+      ![Zwei gleich große regelmäßige Zwölfecke liegen nebeneinander und haben eine senkrechte Seite gemeinsam. Jedes ist durch Strecken vom Mittelpunkt zu den Ecken in 12 Dreiecke geteilt. Der Winkel eines Dreiecks beim Mittelpunkt ist mit 30° beschriftet. Am unteren Endpunkt der gemeinsamen Seite ist α der Winkel im linken Zwölfeck zwischen einer Seite des Zwölfecks und der Strecke zum Mittelpunkt. β ist der Winkel außerhalb der Münzen zwischen den beiden von diesem Punkt nach unten führenden Seiten.](fig:muenzen)
+    prompt: Ermitteln Sie die Winkel $\alpha$ und $\beta$.
+    type: number
+    sentence: |
+      $\alpha =$ __1__ °
+      $\beta =$ __2__ °
+    correct: [75, 60]
+    solution: |
+      $\alpha = \dfrac{180° - 30°}{2} = 75°$
+      $\beta = 360° - 4 \cdot 75° = 60°$
+    topic: "2.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einer Geldbörse sind 5 Ein-Euro-Münzen und 7 Zwei-Euro-Münzen. Dorian zieht nacheinander und ohne Zurücklegen 2 zufällig ausgewählte Münzen.
+
+      Die Zufallsvariable $X$ gibt diejenigen Geldbeträge an, die Dorian erhalten kann.
+      $P(X = x_i)$ ist die Wahrscheinlichkeit, genau den Geldbetrag $x_i$ zu erhalten.
+    prompt: |
+      Vervollständigen Sie die nachstehende Tabelle für das oben beschriebene Zufallsexperiment.
+
+      | $x_i$ | ? | ? | ? |
+      |:---|:---:|:---:|:---:|
+      | $P(X = x_i)$ | ? | ? | ? |
+    type: number
+    sentence: |
+      kleinster Geldbetrag: $x_1 =$ __1__ mit $P(X = x_1) =$ __2__
+      mittlerer Geldbetrag: $x_2 =$ __3__ mit $P(X = x_2) =$ __4__
+      größter Geldbetrag: $x_3 =$ __5__ mit $P(X = x_3) =$ __6__
+    correct: [2, 0.15..0.152, 3, 0.53..0.5304, 4, 0.318..0.32]
+    solution: |
+      | $x_i$ | 2 | 3 | 4 |
+      |:---|:---:|:---:|:---:|
+      | $P(X = x_i)$ | $\dfrac{5}{12} \cdot \dfrac{4}{11} = \dfrac{5}{33}$ | $\dfrac{5}{12} \cdot \dfrac{7}{11} \cdot 2 = \dfrac{35}{66}$ | $\dfrac{7}{12} \cdot \dfrac{6}{11} = \dfrac{7}{22}$ |
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: c2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__ Euro
+    correct: [3.16..3.17]
+    solution: |
+      $E(X) = 2 \cdot \dfrac{5}{33} + 3 \cdot \dfrac{35}{66} + 4 \cdot \dfrac{7}{22} = \dfrac{19}{6} = 3,166...$
+
+      Der Erwartungswert beträgt rund € 3,17.
+    topic: B_P_5.2
+    suggested: [topic, range]

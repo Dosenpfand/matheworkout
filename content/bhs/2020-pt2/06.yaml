@@ -1,0 +1,102 @@
+title: Schlafdauer
+text: Es wurden verschiedene Untersuchungen zur durchschnittlichen täglichen Schlafdauer unterschiedlicher Personengruppen durchgeführt.
+figures:
+  dichte: {page: 13, box: [130, 106, 482, 326]}
+items:
+  - id: a1
+    text: |
+      Das Ergebnis einer Befragung von 50 Personen zur Schlafdauer ist in der nachstehenden Tabelle angegeben.
+
+      | Schlafdauer in Stunden | 6 | 7 | 8 | 9 | 10 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Personen | 3 | 16 | 20 | 10 | 1 |
+    prompt: Berechnen Sie das arithmetische Mittel der Schlafdauer dieser 50 Personen.
+    type: number
+    sentence: __1__ h
+    correct: [7.8]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $\overline{x} = 7,8$ h
+    topic: "5.2"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Bei 9 Personen wurden die Schlafdauer und die Fernsehzeit erhoben:
+
+      | Schlafdauer in Stunden | 6 | 7 | 7 | 8 | 8 | 9 | 9 | 10 | 10 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Fernsehzeit in Stunden | 4 | 4 | 2 | 3 | 3 | 2 | 2 | 1 | 2 |
+
+      Die Fernsehzeit soll in Abhängigkeit von der Schlafdauer beschrieben werden.
+    prompt: Ermitteln Sie eine Gleichung der zugehörigen linearen Regressionsfunktion.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $f(x) = -0,5857 \cdot x + 7,3714$ *(Koeffizienten gerundet)*
+
+      $x$ … Schlafdauer in Stunden
+      $f(x)$ … Fernsehzeit bei der Schlafdauer $x$ in Stunden
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a3
+    prompt: Interpretieren Sie das Vorzeichen der Steigung der Regressionsfunktion im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Wird die Schlafdauer erhöht, so sinkt die Fernsehzeit.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a4
+    prompt: Berechnen Sie gemäß diesem Modell die Fernsehzeit bei einer Schlafdauer von 7,5 h.
+    type: number
+    sentence: __1__ h
+    correct: [2.9..3]
+    solution: |
+      $f(7,5) = 2,9...$
+
+      Bei einer Schlafdauer von 7,5 h beträgt die Fernsehzeit gemäß diesem Modell rund 3 h.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: b1
+    text: Die durchschnittliche tägliche Schlafdauer $X$ von älteren Personen ist annähernd normalverteilt mit dem Erwartungswert $\mu = 364$ min und der Standardabweichung $\sigma = 50$ min.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte ältere Person eine durchschnittliche tägliche Schlafdauer zwischen 300 min und 480 min hat.
+    type: number
+    sentence: __1__
+    correct: [0.889..0.89]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $P(300 < X < 480) = 0,889...$
+      Die Wahrscheinlichkeit beträgt rund 89 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Tragen Sie in der nachstehenden Gleichung die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+
+      $P(X \geq 400) = P\left(X \leq \boxed{\phantom{mm}}\right)$
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [328]
+    solution: $P(X \geq 400) = P\left(X \leq \boxed{328}\right)$
+    topic: "5.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für die Altersgruppe von 19 bis 39 Jahren ist die durchschnittliche tägliche Schlafdauer annähernd normalverteilt. Die zugehörige Dichtefunktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![Glockenförmiger Graph über der durchschnittlichen täglichen Schlafdauer in Minuten. Die Achse ist von 300 bis 520 in 20er-Schritten beschriftet, mit einem Teilstrich alle 10 Minuten. Der höchste Punkt des Graphen liegt über dem Teilstrich zwischen 400 und 420.](fig:dichte)
+    prompt: Lesen Sie aus der obigen Abbildung den Erwartungswert $\mu$ ab.
+    type: number
+    sentence: $\mu =$ __1__ min
+    correct: [405..415]
+    solution: |
+      $\mu = 410$ min
+
+      *Toleranzbereich:* $[405; 415]$
+    topic: "5.6"
+    suggested: [topic]
+  - id: c2
+    text: Für eine andere Altersgruppe beträgt der Erwartungswert 399 min. Die Standardabweichung ist die gleiche wie in der Altersgruppe von 19 bis 39 Jahren.
+    prompt: Beschreiben Sie, wie sich der Graph der Dichtefunktion für diese Altersgruppe vom oben abgebildeten Graphen unterscheidet.
+    type: self_assessed
+    solution: Der Graph der zugehörigen Dichtefunktion ist im Vergleich zum abgebildeten Graphen nach links verschoben.
+    topic: "5.6"
+    suggested: [topic]

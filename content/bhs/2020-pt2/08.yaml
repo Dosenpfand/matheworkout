@@ -1,0 +1,144 @@
+title: Fitnessgymnastik
+figures:
+  mengen: {page: 16, box: [220, 340, 418, 518]}
+  loesung-mengen: {from: LO, page: 15, box: [222, 200, 422, 380]}
+  loesung-menge: {from: LO, page: 15, box: [222, 404, 422, 584]}
+  fitnessband: {page: 17, box: [165, 172, 383, 540]}
+  loesung-winkel: {from: LO, page: 16, box: [212, 50, 432, 424]}
+  koordinaten: {page: 18, box: [150, 200, 490, 568]}
+  loesung-vektor: {from: LO, page: 17, box: [155, 50, 492, 420]}
+items:
+  - id: a1
+    text: |
+      An einem Fitnessgymnastik-Kurs nehmen weibliche und männliche Personen unterschiedlichen Alters teil.
+
+      $W$ … Menge der weiblichen Personen
+      $S$ … Menge der Seniorinnen und Senioren
+      $N$ … Menge der neu eingeschriebenen Personen
+      $G$ … Menge aller teilnehmenden Personen
+
+      Insgesamt nehmen am Kurs 20 Personen teil.
+      Es gibt keine neu eingeschriebenen Seniorinnen oder Senioren.
+      Unter den insgesamt 15 weiblichen Personen sind 9 Seniorinnen. 3 weibliche Personen sind neu eingeschrieben.
+      Unter den insgesamt 5 männlichen Personen sind 2 Senioren. 2 männliche Personen sind neu eingeschrieben.
+
+      ![Venn-Diagramm: Im Rechteck G liegen drei einander überlappende Kreise W (links oben), S (rechts oben) und N (unten). Eingetragen sind: 3 im Bereich, der nur zu W gehört, 2 im Bereich, der nur zu N gehört, 0 im gemeinsamen Bereich nur von S und N und 1 außerhalb der drei Kreise. Leere Kästchen stehen im gemeinsamen Bereich nur von W und S, im Bereich, der nur zu S gehört, im gemeinsamen Bereich aller drei Kreise und im gemeinsamen Bereich nur von W und N.](fig:mengen)
+
+      Im obigen Venn-Diagramm ist bereits die Zahl 1 eingetragen.
+    prompt: Beschreiben Sie die Bedeutung dieser Zahl im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Es gibt 1 männliche Person, die weder zu den Senioren gehört noch neu eingetragen ist.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Vervollständigen Sie das obige Venn-Diagramm durch Eintragen der richtigen Anzahlen.
+    type: number
+    sentence: |
+      Kästchen im gemeinsamen Bereich nur von $W$ und $S$: __1__
+      Kästchen im Bereich, der nur zu $S$ gehört: __2__
+      Kästchen im gemeinsamen Bereich von $W$, $S$ und $N$: __3__
+      Kästchen im gemeinsamen Bereich nur von $W$ und $N$: __4__
+    correct: [9, 2, 0, 3]
+    solution: "![In den Kästchen stehen: 9 im gemeinsamen Bereich nur von W und S, 2 im Bereich, der nur zu S gehört, 0 im gemeinsamen Bereich aller drei Kreise und 3 im gemeinsamen Bereich nur von W und N.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: Kennzeichnen Sie im obigen Venn-Diagramm die Menge $(W \cup S) \setminus N$.
+    type: self_assessed
+    solution: "![Grau markiert sind alle Teile der Kreise W und S, die außerhalb des Kreises N liegen. Das sind die Bereiche mit den Zahlen 3, 9 und 2.](fig:loesung-menge)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a4
+    text: |
+      $w$ … Prozentsatz der neu eingeschriebenen Personen unter den weiblichen Personen
+      $m$ … Prozentsatz der neu eingeschriebenen Personen unter den männlichen Personen
+      $k$ … Prozentsatz der neu eingeschriebenen Personen unter allen teilnehmenden Personen
+    prompt: Kreuzen Sie den zutreffenden Zusammenhang an.
+    type: choice
+    pick: 1
+    options:
+      - $w = 1,5 \cdot k$
+      - $m = 2 \cdot k$
+      - $k = 2 \cdot w$
+      - $k = 1,5 \cdot m$
+      - $m = 2 \cdot w$
+    correct: [5]
+    topic: "1.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einem Kurs werden dehnbare Fitnessbänder benützt. Bei einer Übung wird ein Ende des Fitnessbands mit einem Fuß fixiert. Das andere Ende wird mit dem gestreckten Arm nach oben gezogen. (Siehe unten stehende vereinfachte Abbildung.)
+
+      ![Strichfigur von der Seite. Vom Boden führt eine senkrechte Strecke der Länge s bis zur Schulter. Von der Schulter führt der gestreckte Arm der Länge a schräg nach rechts oben; er schließt mit der Waagrechten durch die Schulter den Winkel α ein. Das strichlierte Fitnessband der Länge x verläuft vom Fußpunkt der senkrechten Strecke bis zum Ende des Arms und schließt mit der senkrechten Strecke den Winkel β ein.](fig:fitnessband)
+
+      $a$ … Armlänge
+      $s$ … Schulterhöhe
+      $x$ … Länge des gedehnten Fitnessbands
+    prompt: |
+      Zeichnen Sie in dieser Abbildung denjenigen Winkel $\varphi$ ein, für den gilt:
+      $\sin(\varphi) = \dfrac{x \cdot \sin(\beta)}{a}$
+    type: self_assessed
+    solution: "![φ ist der Winkel bei der Schulter zwischen der senkrechten Strecke s und dem Arm a. Er setzt sich aus dem rechten Winkel unterhalb der Waagrechten und dem Winkel α zusammen.](fig:loesung-winkel)"
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Erstellen Sie mithilfe von $a$, $s$ und $\alpha$ eine Formel zur Berechnung von $x$.
+
+      $x =$ ?
+    type: self_assessed
+    solution: |
+      $x = \sqrt{a^2 + s^2 - 2 \cdot a \cdot s \cdot \cos(90° + \alpha)} \quad$ *oder* $\quad x = \sqrt{a^2 + s^2 + 2 \cdot a \cdot s \cdot \sin(\alpha)}$
+
+      *Auch eine Verwendung des richtig eingezeichneten Winkels $\varphi$ in der Formel ist als richtig zu werten.*
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b3
+    text: "Für eine bestimmte Person gilt: $a = 0,7$ m, $s = 1,5$ m, $\\alpha = 48°$"
+    prompt: Berechnen Sie $x$ für diese Person.
+    type: number
+    sentence: $x =$ __1__ m
+    correct: [2.07..2.1]
+    solution: |
+      $x = \sqrt{0,7^2 + 1,5^2 - 2 \cdot 0,7 \cdot 1,5 \cdot \cos(90° + 48°)} = 2,07...$
+      Die Länge des gedehnten Fitnessbands beträgt rund 2,1 m.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Bei einer Übung wird ein Ende eines dehnbaren Fitnessbands mit dem Fuß fixiert (Koordinatenursprung in der unten stehenden Abbildung). Das andere Ende wird mit dem in der Abbildung nicht dargestellten Arm gehalten.
+
+      Zu Beginn der Übung ist das Fitnessband ungedehnt und kann durch den Vektor $\vec{b} = \begin{pmatrix} 0,4 \\ 1 \end{pmatrix}$ beschrieben werden (Maße in Metern).
+    prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den Vektor $\vec{b}$ als Pfeil ausgehend vom Koordinatenursprung ein.
+
+      ![Koordinatensystem mit x in m von −0,6 bis 1 und y in m von 0 bis 1,8, Gitterlinien im Abstand 0,2. Eine Strichfigur steht auf der y-Achse mit einem Fuß im Ursprung; der zweite Fuß ist bei (−0,2|0), der Kopf ist ein Kreis um etwa (0|1,65). Ein Arm führt von (0|1,5) nach links unten.](fig:koordinaten)
+    type: self_assessed
+    solution: "![Der Pfeil für den Vektor b führt vom Ursprung (0|0) zum Punkt (0,4|1).](fig:loesung-vektor)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie den Winkel, den der Vektor $\vec{b}$ mit der $y$-Achse einschließt.
+    type: number
+    sentence: __1__ °
+    correct: [21.8..22]
+    solution: |
+      $\cos(\gamma) = \dfrac{\begin{pmatrix} 0,4 \\ 1 \end{pmatrix} \cdot \begin{pmatrix} 0 \\ 1 \end{pmatrix}}{\sqrt{0,4^2 + 1^2} \cdot 1} \quad \Rightarrow \quad \gamma = 21,8...°$
+
+      *oder:*
+
+      $\tan(\gamma) = 0,4 \quad \Rightarrow \quad \gamma = 21,8...°$
+
+      Der Winkel beträgt rund 22°.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c3
+    prompt: Berechnen Sie die Länge des ungedehnten Fitnessbands. Runden Sie das Ergebnis auf ganze Zentimeter.
+    type: number
+    sentence: __1__ cm
+    correct: [108]
+    solution: |
+      $\sqrt{40^2 + 100^2} = 107,7...$
+      Die Länge des ungedehnten Fitnessbands beträgt rund 108 cm.
+    topic: B_P_2.1
+    suggested: [topic]
