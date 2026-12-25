@@ -102,19 +102,23 @@ async fn login_form(
 /// Within 15 minutes. A whole school can share an IP address.
 const MAX_LOGINS: usize = 10;
 const MAX_LOGINS_PER_IP: usize = 100;
+/// Within an hour.
+const MAX_RESETS: usize = 3;
+const MAX_RESETS_PER_IP: usize = 50;
 
-/// Counts first and checks the password afterwards, so that many requests at
-/// once do not get around the limit. Nothing when there were too many.
-async fn check_login(
+/// Counts first and compares afterwards, so that many requests at once do not
+/// get around the limit. Nothing when there were too many.
+async fn count_attempt(
     ctx: &AppContext,
     ip: RemoteIP,
-    params: &LoginParams,
-) -> Result<Option<Result<users::Model, ()>>> {
-    let email = users::normalize_email(&params.email);
-    let mut keys = vec![(attempts::LOGIN, email.clone(), MAX_LOGINS)];
+    by_email: (attempts::Kind, &str, usize),
+    by_ip: (attempts::Kind, usize),
+) -> Result<Option<Vec<attempts::Model>>> {
+    let (kind, email, max) = by_email;
+    let mut keys = vec![(kind, email.to_string(), max)];
     // Without a proxy that names the client there is only the proxy's own address.
     if let RemoteIP::Forwarded(ip) = ip {
-        keys.push((attempts::LOGIN_IP, ip.to_string(), MAX_LOGINS_PER_IP));
+        keys.push((by_ip.0, ip.to_string(), by_ip.1));
     }
     let mut added = Vec::new();
     let mut too_many = false;
@@ -122,24 +126,39 @@ async fn check_login(
         added.push(attempts::Model::add(&ctx.db, kind, &key).await?);
         too_many |= attempts::Model::count(&ctx.db, kind, &key).await? > max;
     }
-    let user = if too_many {
-        None
-    } else {
-        users::Model::find_by_email(&ctx.db, &email)
-            .await
-            .ok()
-            .filter(|user| user.verify_password(&params.password))
+    if !too_many {
+        return Ok(Some(added));
+    }
+    // What was refused must not prolong the wait.
+    for attempt in added {
+        attempt.delete(&ctx.db).await?;
+    }
+    Ok(None)
+}
+
+/// Nothing when there were too many attempts.
+async fn check_login(
+    ctx: &AppContext,
+    ip: RemoteIP,
+    params: &LoginParams,
+) -> Result<Option<Result<users::Model, ()>>> {
+    let email = users::normalize_email(&params.email);
+    let by_email = (attempts::LOGIN, email.as_str(), MAX_LOGINS);
+    let by_ip = (attempts::LOGIN_IP, MAX_LOGINS_PER_IP);
+    let Some(added) = count_attempt(ctx, ip, by_email, by_ip).await? else {
+        return Ok(None);
     };
-    // What was not even checked must not prolong the wait.
-    if too_many || user.is_some() {
+    let user = users::Model::find_by_email(&ctx.db, &email)
+        .await
+        .ok()
+        .filter(|user| user.verify_password(&params.password));
+    if user.is_some() {
         for attempt in added {
             attempt.delete(&ctx.db).await?;
         }
-    }
-    if user.is_some() {
         attempts::Model::clear(&ctx.db, attempts::LOGIN, &email).await?;
     }
-    Ok((!too_many).then(|| user.ok_or(())))
+    Ok(Some(user.ok_or(())))
 }
 
 #[debug_handler]
@@ -287,14 +306,28 @@ async fn forgot_form(
     page(&v, session, None, "auth/forgot.html", json!({}))
 }
 
-/// Answers the same way whether or not the account exists.
+/// Answers the same way whether or not the account exists, also when there
+/// were too many requests.
 #[debug_handler]
 async fn forgot(
+    ViewEngine(v): ViewEngine<TeraView>,
     session: Session,
+    ip: RemoteIP,
     State(ctx): State<AppContext>,
     Form(params): Form<ForgotParams>,
 ) -> Result<Response> {
-    match users::Model::find_by_email(&ctx.db, &params.email).await {
+    let email = users::normalize_email(&params.email);
+    let by_email = (attempts::RESET, email.as_str(), MAX_RESETS);
+    let by_ip = (attempts::RESET_IP, MAX_RESETS_PER_IP);
+    if count_attempt(&ctx, ip, by_email, by_ip).await?.is_none() {
+        let data = json!({
+            "email": params.email,
+            "error": "Das waren zu viele Anfragen. Schau bitte auch im Spam-Ordner nach, es gilt der Link aus der neuesten E-Mail. In einer Stunde kannst du wieder einen anfordern.",
+        });
+        let body = page(&v, session, None, "auth/forgot.html", data)?;
+        return Ok((StatusCode::TOO_MANY_REQUESTS, body).into_response());
+    }
+    match users::Model::find_by_email(&ctx.db, &email).await {
         Ok(user) => {
             let user = user
                 .into_active_model()

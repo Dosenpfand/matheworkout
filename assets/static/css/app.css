@@ -263,8 +263,22 @@ main:not(:has(.question .btn-primary, .question [name=verdict])) .go-on { backgr
 
 /* Matura mode */
 .exam-bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-bottom: 1rem; padding-block: .6rem; background: var(--ground); border-bottom: 1px solid var(--bs-border-color); }
-.clock { font-weight: 600; font-variant-numeric: tabular-nums; }
-.clock.is-short { color: var(--bs-danger); }
+@media (max-width: 575.98px) {
+  .exam-bar [data-save-state] { order: -2; margin-left: auto; }
+  .exam-bar strong { order: -3; }
+  .exam-bar::before { content: ""; order: -1; flex-basis: 100%; }
+  .exam-bar [data-save-state] ~ .btn { order: 1; }
+}
+.clock { display: inline-flex; align-items: baseline; gap: .6rem; padding: .3rem .85rem; border: 1px solid var(--brand); border-radius: var(--bs-border-radius); background: #fff; color: inherit; }
+.clock:hover { background: var(--brand-tint); }
+.clock-time { font-size: 1.6rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.clock-action { font-size: .85rem; text-decoration: underline; text-underline-offset: .15em; }
+.clock.is-short { border-color: var(--bs-danger); }
+.clock.is-short .clock-time { color: var(--bs-danger); }
+.clock.is-hidden { border-color: #b9c7bf; }
+.clock.is-hidden .clock-time { display: none; }
+/* Someone who hid the time must not see it flash up on every page. */
+@media (scripting: enabled) { .clock:not(.is-ready) { visibility: hidden; } }
 .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: .35rem; margin-bottom: 1rem; }
 .task-grid > * { padding: .35rem 0; border: 1px solid #b9c7bf; border-radius: var(--bs-border-radius-sm); background: #fff; color: inherit; text-align: center; text-decoration: none; font-variant-numeric: tabular-nums; }
 .task-grid > :hover { border-color: var(--brand); }
@@ -275,7 +289,7 @@ main:not(:has(.question .btn-primary, .question [name=verdict])) .go-on { backgr
 .task-grid small { display: block; font-size: .75rem; }
 .task-grid .is-right { background: var(--bs-success-bg-subtle); border-color: var(--bs-success-border-subtle); }
 .task-grid .is-wrong { background: var(--bs-danger-bg-subtle); border-color: var(--bs-danger-border-subtle); }
-.task-grid a.is-partial { background: #fdf6e0; border-color: #e4c878; }
+.task-grid.is-result .is-partial { background: #fdf6e0; border-color: #e4c878; }
 .paper-note { margin-top: .75rem; color: var(--bs-secondary-color); }
 .judgement { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
 .judgement legend { width: 100%; margin: 0; font-size: 1rem; font-weight: 600; }

@@ -1,2 +1,2 @@
-{# The time left; `app.js` counts down and hands in at the end. #}
-{% if seconds is not none %}<span class="clock" data-seconds="{{ seconds }}" data-end="/simulations/{{ id }}">noch {{ left }}</span>{% endif %}
+{# The time left; `app.js` counts down and hands in at the end. A click hides it. #}
+{% if seconds is not none %}<button class="clock" type="button" data-seconds="{{ seconds }}" data-end="/simulations/{{ id }}"><span class="clock-time">{{ left }}</span><span class="clock-action"></span></button>{% endif %}

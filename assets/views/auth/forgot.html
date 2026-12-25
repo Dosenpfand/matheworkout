@@ -4,8 +4,9 @@
 {% block content %}
 <div class="panel">
 <h1 class="mb-4">Passwort vergessen</h1>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
 <form class="auth-form" method="post" action="/forgot">
-  <label class="form-label w-100">E-Mail-Adresse <input class="form-control" type="email" name="email" autocomplete="username" required></label>
+  <label class="form-label w-100">E-Mail-Adresse <input class="form-control" type="email" name="email" value="{{ email | default(value="") }}" autocomplete="username" required></label>
   <button class="btn btn-primary">Link anfordern</button>
 </form>
 </div>

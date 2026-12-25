@@ -7,7 +7,7 @@
   <strong>{{ exam }}</strong>{% include "simulations/clock.html" %}
   <span class="small text-body-secondary" role="status" data-save-state></span>
   {# Without a value the way leads to the overview; also what the Enter key does. #}
-  <button class="btn btn-outline-primary btn-sm ms-auto">Übersicht und Abgabe</button>
+  <button class="btn btn-outline-primary btn-sm ms-auto">Übersicht</button>
 </div>
 <nav class="task-grid" aria-label="Aufgaben">{% for t in tasks %}<button class="is-{{ t.progress }}" name="go" value="{{ t.number }}" title="{{ t.title }}"{% if t.number == task.number %} aria-current="page"{% endif %}>{{ t.number }}</button>{% endfor %}</nav>
 <article class="panel">

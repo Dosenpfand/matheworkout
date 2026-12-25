@@ -14,7 +14,7 @@
 <section class="panel"><h2>Neue Matura</h2>
   <form method="post" action="/simulations">
     <label class="form-label">Prüfung <select class="form-select" name="exam" required>{% for exam in exams %}<option value="{{ exam.name }}"{% if exam.chosen %} selected{% endif %}>{{ exam.title }}{% if exam.done %} (schon gemacht){% endif %}</option>{% endfor %}</select></label>
-    <label class="d-block mb-3"><input class="form-check-input me-1" type="checkbox" name="timed" value="1" checked> Mit Zeitlimit: {{ minutes }} Minuten wie bei der Matura. Die Zeit läuft weiter, auch wenn du die Seite schließt.</label>
+    <label class="d-block mb-3"><input class="form-check-input me-1" type="checkbox" name="timed" value="1" checked> Mit Zeitlimit: {{ minutes }} Minuten wie bei der Matura. Die Zeit läuft weiter, auch wenn du die Seite schließt. Die Uhr kannst du ausblenden.</label>
     <p>Leg Papier, Formelsammlung und Taschenrechner bereit. Begründungen, Zeichnungen und Gleichungen machst du auf Papier und vergleichst sie am Ende selbst mit der Lösung.</p>
     <button class="btn btn-primary btn-lg">Matura beginnen</button>
   </form>

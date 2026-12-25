@@ -132,6 +132,7 @@ addEventListener("pageshow", () => {
 });
 
 // Matura mode: answers are kept after every change, the clock hands in at the end.
+const CLOCK_HIDDEN = "clock-hidden";
 let saving = Promise.resolve();
 document.addEventListener("change", ({ target }) => {
   const form = target.closest("form[data-autosave]");
@@ -156,10 +157,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const clock = document.querySelector("[data-seconds]");
   if (!clock) return;
   const end = Date.now() + Number(clock.dataset.seconds) * 1000;
+  const time = clock.querySelector(".clock-time");
+  const show = (hidden) => {
+    clock.classList.toggle("is-hidden", hidden);
+    clock.querySelector(".clock-action").textContent = hidden ? "Zeit einblenden" : "ausblenden";
+  };
+  show(localStorage.getItem(CLOCK_HIDDEN) !== null);
+  clock.addEventListener("click", () => {
+    const hide = !clock.classList.contains("is-hidden");
+    if (hide) localStorage.setItem(CLOCK_HIDDEN, "yes");
+    else localStorage.removeItem(CLOCK_HIDDEN);
+    show(hide);
+  });
   const tick = () => {
     const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
     const two = (n) => String(n).padStart(2, "0");
-    clock.textContent = `noch ${Math.floor(left / 3600)}:${two(Math.floor(left / 60) % 60)}:${two(left % 60)}`;
+    time.textContent = `${Math.floor(left / 3600)}:${two(Math.floor(left / 60) % 60)}:${two(left % 60)}`;
     clock.classList.toggle("is-short", left < 600);
     if (left > 0) return;
     clearInterval(timer);
@@ -169,6 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const timer = setInterval(tick, 1000);
   tick();
+  clock.classList.add("is-ready");
 });
 
 document.addEventListener("submit", (event) => {

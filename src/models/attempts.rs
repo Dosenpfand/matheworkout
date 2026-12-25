@@ -23,6 +23,16 @@ pub const LOGIN_IP: Kind = Kind {
     name: "login-ip",
     minutes: 15,
 };
+/// Mails with a reset link, by e-mail address
+pub const RESET: Kind = Kind {
+    name: "reset",
+    minutes: 60,
+};
+/// By IP address
+pub const RESET_IP: Kind = Kind {
+    name: "reset-ip",
+    minutes: 60,
+};
 /// By teacher
 pub const IMPORT: Kind = Kind {
     name: "import",

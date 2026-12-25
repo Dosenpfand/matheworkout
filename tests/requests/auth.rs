@@ -184,6 +184,54 @@ async fn passwords_cannot_be_guessed_endlessly() {
 }
 
 #[tokio::test]
+async fn reset_mails_are_limited() {
+    with_app(|request, ctx| async move {
+        register(&request).await;
+        request.post("/logout").await;
+        let ask = |email: &'static str, ip: &'static str| {
+            request
+                .post("/forgot")
+                .add_header("x-forwarded-for", ip)
+                .form(&[("email", email)])
+        };
+        // Accounts that do not exist answer the same way.
+        for email in [EMAIL, "x@y.at"] {
+            for _ in 0..3 {
+                assert_eq!(ask(email, "203.0.113.7").await.status_code(), 303);
+            }
+        }
+        let token = user(&ctx).await.reset_token;
+        for email in [EMAIL, "x@y.at"] {
+            // Neither another address nor another spelling helps.
+            let refused = ask(email, "203.0.113.8").await;
+            assert_eq!(refused.status_code(), 429);
+            assert!(refused.text().contains("zu viele Anfragen"));
+        }
+        assert_eq!(
+            ask(" ADA@Example.com ", "203.0.113.8").await.status_code(),
+            429
+        );
+        assert_eq!(
+            user(&ctx).await.reset_token,
+            token,
+            "the last link still works"
+        );
+
+        let later = "UPDATE attempts SET created_at = now() - interval '61 minutes'";
+        ctx.db.execute_unprepared(later).await.unwrap();
+        assert_eq!(ask(EMAIL, "203.0.113.7").await.status_code(), 303);
+        assert_ne!(user(&ctx).await.reset_token, token);
+
+        let sql = "INSERT INTO attempts (kind, key) SELECT 'reset-ip', '203.0.113.9'
+            FROM generate_series(1, 50)";
+        ctx.db.execute_unprepared(sql).await.unwrap();
+        assert_eq!(ask("new@y.at", "203.0.113.9").await.status_code(), 429);
+        assert_eq!(ask("new@y.at", "203.0.113.10").await.status_code(), 303);
+    })
+    .await;
+}
+
+#[tokio::test]
 async fn one_address_cannot_try_many_accounts() {
     with_app(|request, ctx| async move {
         register(&request).await;
