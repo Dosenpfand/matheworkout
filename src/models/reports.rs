@@ -1,9 +1,9 @@
 //! Mistakes in questions that users found.
 use loco_rs::prelude::*;
-use sea_orm::FromQueryResult;
+use sea_orm::{FromQueryResult, TransactionTrait};
 
 pub use super::_entities::reports::{ActiveModel, Column, Entity, Model};
-use super::{items, select, users};
+use super::{items, select, user_achievements, users};
 
 impl ActiveModelBehavior for ActiveModel {}
 
@@ -34,6 +34,7 @@ pub struct Listed {
     pub exam_name: String,
     pub number: i32,
     pub hidden: bool,
+    pub confirmed: bool,
 }
 
 /// A report in the data export.
@@ -88,7 +89,7 @@ impl Model {
     /// When the query fails.
     pub async fn list(db: &DatabaseConnection, open: bool) -> ModelResult<Vec<Listed>> {
         let sql = "
-            SELECT r.id, r.kind, r.text, (r.created_at AT TIME ZONE 'Europe/Vienna')::date AS created_on,
+            SELECT r.id, r.kind, r.text, r.confirmed, (r.created_at AT TIME ZONE 'Europe/Vienna')::date AS created_on,
                 u.first_name || ' ' || u.last_name AS name, u.email,
                 i.key AS item_key, i.hidden, t.key AS task_key, t.title, t.number,
                 e.school, e.name AS exam_name
@@ -117,20 +118,21 @@ impl Model {
         select(db, sql, [user_id.into()]).await
     }
 
-    /// Marks a report as dealt with.
+    /// Marks a report as dealt with. If there was a mistake, whoever found it
+    /// gets an achievement. Only the first verdict counts.
     ///
     /// # Errors
     /// When the query fails.
-    pub async fn resolve(db: &DatabaseConnection, id: i64) -> ModelResult<()> {
-        Entity::update_many()
-            .col_expr(
-                Column::ResolvedAt,
-                sea_orm::sea_query::Expr::current_timestamp(),
-            )
-            .filter(Column::Id.eq(id))
-            .filter(Column::ResolvedAt.is_null())
-            .exec(db)
-            .await?;
+    pub async fn resolve(db: &DatabaseConnection, id: i64, confirmed: bool) -> ModelResult<()> {
+        let txn = db.begin().await?;
+        let sql = "UPDATE reports SET resolved_at = now(), updated_at = now(), confirmed = $2
+            WHERE id = $1 AND resolved_at IS NULL RETURNING *";
+        let resolved = select::<Self>(&txn, sql, [id.into(), confirmed.into()]).await?;
+        let finder = resolved.first().and_then(|report| report.user_id);
+        if let Some(user_id) = finder.filter(|_| confirmed) {
+            user_achievements::Model::award_report(&txn, user_id).await?;
+        }
+        txn.commit().await?;
         Ok(())
     }
 }

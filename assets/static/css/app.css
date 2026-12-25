@@ -214,7 +214,7 @@ main:not(:has(.question .btn-primary, .question [name=verdict])) .go-on { backgr
 .set-progress::-webkit-progress-value { background: var(--brand); border-radius: 1rem; }
 .set-progress::-moz-progress-bar { background: var(--brand); border-radius: 1rem; }
 .achievement-new { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding: .75rem 1rem; border: 1px solid #e4c878; border-radius: var(--bs-border-radius); background: #fdf6e0; }
-.achievement, .exam-text .achievement { width: 4.5rem; height: 4.5rem; margin: 0; object-fit: contain; }
+.achievement, .exam-text .achievement { flex-shrink: 0; width: 4.5rem; height: 4.5rem; margin: 0; object-fit: contain; }
 .achievement.is-locked { filter: grayscale(1); opacity: .4; }
 .confetti { position: fixed; top: -1rem; width: .5rem; height: .8rem; z-index: 2000; pointer-events: none; }
 .auth-form { max-width: 28rem; }

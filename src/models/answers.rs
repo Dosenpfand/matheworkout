@@ -140,7 +140,7 @@ impl Model {
     ///
     /// # Errors
     /// When the query fails.
-    pub async fn weeks_in_a_row(db: &DatabaseConnection, user_id: i64) -> ModelResult<i64> {
+    pub async fn weeks_in_a_row(db: &impl ConnectionTrait, user_id: i64) -> ModelResult<i64> {
         // Consecutive weeks share the same `island`.
         let sql = "
             WITH weeks AS (

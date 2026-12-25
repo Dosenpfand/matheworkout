@@ -11,7 +11,7 @@ pub use super::_entities::simulations::{ActiveModel, Column, Entity, Model};
 use super::{
     answers::{self, Recorded},
     exams, items, select, simulation_items, tasks,
-    user_achievements::Achievement,
+    user_achievements::{self, Achievement, ExamFacts},
     users,
 };
 use crate::{
@@ -337,7 +337,7 @@ impl Model {
                 earned.extend(settle(&txn, user, entry, judgement).await?);
             }
         }
-        current.complete(&txn).await?;
+        earned.extend(current.complete(&txn).await?);
         txn.commit().await?;
         Ok(earned)
     }
@@ -366,7 +366,7 @@ impl Model {
                 }
             }
         }
-        current.complete(&txn).await?;
+        earned.extend(current.complete(&txn).await?);
         txn.commit().await?;
         Ok(earned)
     }
@@ -379,24 +379,59 @@ impl Model {
     }
 
     /// Stores the result once every question has a verdict.
-    async fn complete(self, txn: &DatabaseTransaction) -> ModelResult<()> {
+    async fn complete(self, txn: &DatabaseTransaction) -> ModelResult<Vec<&'static Achievement>> {
         let tasks = self.tasks(txn).await?;
         let open = tasks
             .iter()
             .flat_map(|(_, entries)| entries)
             .any(|e| e.row.correct.is_none());
         if open || self.points.is_some() {
-            return Ok(());
+            return Ok(vec![]);
         }
         let Some(score) = self.score(txn, &tasks).await? else {
-            return Ok(());
+            return Ok(vec![]);
         };
+        // Achievements are handed out one at a time per student.
+        users::Entity::find_by_id(self.user_id)
+            .lock_exclusive()
+            .one(txn)
+            .await?;
+        let (user_id, timed) = (self.user_id, self.ends_at.is_some());
         let mut done = self.into_active_model();
         done.points = ActiveValue::set(i32::try_from(score.points).ok());
         done.max_points = ActiveValue::set(i32::try_from(score.max).ok());
         done.grade = ActiveValue::set(score.grade.map(i32::from));
         done.update(txn).await?;
-        Ok(())
+
+        let rows: Vec<_> = tasks.iter().flat_map(|(_, entries)| entries).collect();
+        let skipped = rows.iter().filter(|e| e.row.skipped).count();
+        let facts = ExamFacts {
+            timed,
+            grade: score.grade,
+            just_enough: score.just_enough,
+            worked_on: skipped * 2 <= rows.len(),
+            rising: Self::is_rising(txn, user_id).await?,
+        };
+        user_achievements::Model::award_exam(txn, user_id, facts).await
+    }
+
+    /// Whether three exams in a row, all different, got better each time. Not
+    /// all have the same number of points, so shares are compared.
+    async fn is_rising(txn: &DatabaseTransaction, user_id: i64) -> ModelResult<bool> {
+        let sql = "
+            SELECT s.* FROM (
+                SELECT id, exam_id, points::bigint AS points, max_points::bigint AS max,
+                    lag(exam_id) OVER runs AS exam_1, lag(exam_id, 2) OVER runs AS exam_2,
+                    lag(points::bigint) OVER runs AS points_1, lag(points::bigint, 2) OVER runs AS points_2,
+                    lag(max_points::bigint) OVER runs AS max_1, lag(max_points::bigint, 2) OVER runs AS max_2
+                FROM simulations WHERE user_id = $1 AND points IS NOT NULL
+                WINDOW runs AS (ORDER BY finished_at, id)
+            ) r JOIN simulations s ON s.id = r.id
+            WHERE r.exam_id <> exam_1 AND r.exam_id <> exam_2 AND exam_1 <> exam_2
+                AND r.points * max_1 > points_1 * max AND points_1 * max_2 > points_2 * max_1
+            LIMIT 1";
+        let found: Vec<Self> = select(txn, sql, [user_id.into()]).await?;
+        Ok(!found.is_empty())
     }
 
     /// # Errors

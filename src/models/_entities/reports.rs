@@ -16,6 +16,7 @@ pub struct Model {
     pub resolved_at: Option<DateTimeWithTimeZone>,
     pub user_id: Option<i64>,
     pub item_id: i64,
+    pub confirmed: bool,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

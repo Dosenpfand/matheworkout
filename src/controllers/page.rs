@@ -25,8 +25,8 @@ const ACHIEVEMENTS_SHOWN: [&str; 6] = [
     "beginner",
     "nth-root",
     "night-owl",
-    "speed",
-    "infinity-rat",
+    "ripe",
+    "elephant",
     "board",
 ];
 

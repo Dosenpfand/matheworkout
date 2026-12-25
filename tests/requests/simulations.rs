@@ -3,9 +3,9 @@ use loco_rs::{app::AppContext, TestServer};
 use matheworkout::{
     content::Answer,
     models::{
-        answers, items,
-        simulations::{self, Entry},
-        users,
+        answers, exams, items,
+        simulations::{self, Entry, Judgement},
+        user_achievements, users,
     },
     tasks::content_import::import,
 };
@@ -36,6 +36,11 @@ async fn begin(request: &TestServer, ctx: &AppContext) -> (users::Model, simulat
 async fn running(ctx: &AppContext) -> simulations::Model {
     let all = simulations::Entity::find().all(&ctx.db).await.unwrap();
     all.into_iter().max_by_key(|s| s.id).expect("a simulation")
+}
+
+async fn names(ctx: &AppContext, user: &users::Model) -> Vec<String> {
+    let names = user_achievements::Model::names(&ctx.db, user.id).await;
+    names.unwrap()
 }
 
 /// The form fields of the right answer.
@@ -125,6 +130,10 @@ async fn a_whole_exam_is_graded_at_the_end() {
         let page = visit(&request, &base).await;
         assert!(page.contains("Sehr gut") && page.contains("Nicht beantwortet"));
         assert!(visit(&request, "/simulations").await.contains("Sehr gut"));
+        let earned = names(&ctx, &student).await;
+        for name in ["rehearsal", "ripe", "honours"] {
+            assert!(earned.iter().any(|n| n == name), "{name}: {earned:?}");
+        }
 
         // Verdicts count once.
         post(
@@ -232,7 +241,7 @@ async fn there_is_one_at_a_time_and_it_is_private() {
         let judgements = tasks
             .iter()
             .flat_map(|(_, entries)| entries)
-            .map(|e| (e.row.id, simulations::Judgement::Skipped))
+            .map(|e| (e.row.id, Judgement::Skipped))
             .collect();
         simulation
             .judge(&ctx.db, &student, &judgements)
@@ -247,6 +256,72 @@ async fn there_is_one_at_a_time_and_it_is_private() {
         assert!(page.contains("Hier fehlen Fragen"));
         // Nothing was worked on, so nothing counts as wrong.
         assert_eq!(answers::Entity::find().count(&ctx.db).await.unwrap(), 0);
+    })
+    .await;
+}
+
+/// Does a whole exam without answering anything in the form. All questions are
+/// made self-assessed, so that the verdicts alone decide.
+async fn sit(ctx: &AppContext, user: &users::Model, exam: &str, right: usize, skipped: usize) {
+    let exam = exams::Model::find_by_name(&ctx.db, "ahs", exam)
+        .await
+        .unwrap();
+    let run = simulations::Model::start(&ctx.db, user, &exam, false, None)
+        .await
+        .unwrap();
+    run.finish(&ctx.db, user).await.unwrap();
+    let tasks = run.tasks(&ctx.db).await.unwrap();
+    let judgements = tasks
+        .iter()
+        .flat_map(|(_, entries)| entries)
+        .enumerate()
+        .map(|(i, e)| {
+            let judgement = if i < right {
+                Judgement::Right
+            } else if i < 40 - skipped {
+                Judgement::Wrong
+            } else {
+                Judgement::Skipped
+            };
+            (e.row.id, judgement)
+        })
+        .collect();
+    run.judge(&ctx.db, user, &judgements).await.unwrap();
+}
+
+#[tokio::test]
+async fn exams_earn_achievements() {
+    with_app(|_, ctx| async move {
+        import(&ctx.db, false).await.unwrap();
+        ctx.db
+            .execute_unprepared(
+                "UPDATE items SET kind = 'self_assessed',
+                    content = content || '{\"answer\": {\"type\": \"self_assessed\"}, \"solution\": \"x\"}'
+                WHERE key LIKE 'ahs-202%'",
+            )
+            .await
+            .unwrap();
+        let has = async |user: &users::Model, name: &str| {
+            names(&ctx, user).await.iter().any(|n| n == name)
+        };
+        let ada = register_user(&ctx, "ada@example.com", "student").await;
+        // Hardly tried; the pass mark exactly; better, but the same exam; then two more.
+        sit(&ctx, &ada, "2026-pt1", 5, 35).await;
+        assert!(!has(&ada, "rehearsal").await);
+        sit(&ctx, &ada, "2025-pt1", 17, 0).await;
+        assert!(has(&ada, "rehearsal").await && has(&ada, "landing").await);
+        assert!(!has(&ada, "ripe").await, "without the time limit");
+        sit(&ctx, &ada, "2026-pt1", 20, 0).await;
+        assert!(!has(&ada, "increasing").await, "only two different exams");
+        sit(&ctx, &ada, "2024-pt1", 23, 0).await;
+        assert!(has(&ada, "increasing").await);
+
+        let eva = register_user(&ctx, "eva@example.com", "student").await;
+        for (exam, right) in [("2026-pt1", 5), ("2025-pt1", 6), ("2024-pt1", 6)] {
+            sit(&ctx, &eva, exam, right, 0).await;
+        }
+        assert!(!has(&eva, "increasing").await, "the same is not better");
+        assert!(!has(&eva, "landing").await && !has(&eva, "honours").await);
     })
     .await;
 }

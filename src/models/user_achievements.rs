@@ -1,10 +1,10 @@
 use chrono::{Duration, Utc};
 use loco_rs::prelude::*;
-use sea_orm::{DatabaseTransaction, FromQueryResult};
+use sea_orm::{DatabaseTransaction, FromQueryResult, QuerySelect};
 use serde::Serialize;
 
 pub use super::_entities::user_achievements::{ActiveModel, Column, Entity, Model};
-use super::{items, learning_groups, select, users};
+use super::{answers, items, learning_groups, select, users};
 
 impl ActiveModelBehavior for ActiveModel {}
 
@@ -29,7 +29,7 @@ const fn achievement(
 }
 
 #[rustfmt::skip]
-pub const ACHIEVEMENTS: [Achievement; 16] = [
+pub const ACHIEVEMENTS: [Achievement; 26] = [
     achievement("beginner", "Volksschule", "Eine Aufgabe richtig beantwortet"),
     achievement("intermediate", "Unterstufe", "10 Aufgaben richtig beantwortet"),
     achievement("pro", "Oberstufe", "100 Aufgaben richtig beantwortet"),
@@ -46,6 +46,16 @@ pub const ACHIEVEMENTS: [Achievement; 16] = [
     achievement("star", "Star", "Über 500 gelöste Aufgaben, mehr als 90 % davon richtig"),
     achievement("math", "Alter Hase", "Benutzer für über ein Jahr"),
     achievement("hibernation", "Winterschlaf", "Nach einer Pause von mehr als 90 Tagen wieder geübt"),
+    achievement("second-try", "Zweiter Anlauf", "10 Fragen gelöst, die zuerst falsch waren"),
+    achievement("elephant", "Elefantengedächtnis", "25 Fragen nach mindestens 90 Tagen noch immer richtig beantwortet"),
+    achievement("continuous", "Stetige Funktion", "10 Wochen in Folge geübt"),
+    achievement("domain", "Definitionsmenge", "In jedem Thema mindestens eine Frage gelöst"),
+    achievement("rehearsal", "Generalprobe", "Eine Prüfung im Matura-Modus abgeschlossen und mindestens die Hälfte bearbeitet"),
+    achievement("ripe", "Reifeprüfung", "Eine Prüfung im Matura-Modus mit Zeitlimit bestanden"),
+    achievement("honours", "Mit Auszeichnung", "Ein „Sehr gut“ im Matura-Modus"),
+    achievement("increasing", "Streng monoton steigend", "Drei verschiedene Prüfungen im Matura-Modus nacheinander, jede besser als die davor"),
+    achievement("landing", "Punktlandung", "Im Matura-Modus genau die Punkte erreicht, die es für die Note braucht"),
+    achievement("bug-finder", "Fehlerfinder:in", "Einen Fehler in einer Frage gemeldet, der wirklich einer war"),
 ];
 
 /// Everything the rules look at, right after an answer was stored.
@@ -70,6 +80,42 @@ struct Facts {
     member_for_a_year: bool,
     /// Best place in the ranking of any class, 0 without a class
     best_position: i64,
+    /// Questions that were wrong at first and right later
+    recovered: i64,
+    /// Questions still right 90 days after the right answer before
+    remembered: i64,
+    weeks_in_a_row: i64,
+    /// Topics of the school type without a solved question
+    open_topics: i64,
+}
+
+/// A finished exam in Matura mode.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct ExamFacts {
+    pub timed: bool,
+    /// 1 to 5; nothing when questions are missing
+    pub grade: Option<u8>,
+    /// Exactly the points the grade takes
+    pub just_enough: bool,
+    /// At least half of the questions
+    pub worked_on: bool,
+    /// Better than the exam before, and that one better than the one before it
+    pub rising: bool,
+}
+
+impl ExamFacts {
+    fn earned(self) -> Vec<&'static str> {
+        [
+            ("rehearsal", self.worked_on),
+            ("ripe", self.timed && self.grade.is_some_and(|g| g <= 4)),
+            ("honours", self.grade == Some(1)),
+            ("increasing", self.rising),
+            ("landing", self.just_enough),
+        ]
+        .into_iter()
+        .filter_map(|(name, earned)| earned.then_some(name))
+        .collect()
+    }
 }
 
 impl Facts {
@@ -97,6 +143,10 @@ impl Facts {
             ),
             ("math", self.member_for_a_year),
             ("hibernation", self.returned_after_break),
+            ("second-try", self.recovered >= 10),
+            ("elephant", self.remembered >= 25),
+            ("continuous", self.weeks_in_a_row >= 10),
+            ("domain", self.last_correct && self.open_topics == 0),
         ]
         .into_iter()
         .filter_map(|(name, earned)| earned.then_some(name))
@@ -110,10 +160,14 @@ impl Facts {
     ) -> ModelResult<Self> {
         let sql = "
             WITH mine AS (
-                SELECT a.*, i.kind, row_number() OVER (ORDER BY a.id DESC) AS nr
+                SELECT a.*, i.kind, row_number() OVER (ORDER BY a.id DESC) AS nr,
+                    first_value(a.correct) OVER before AS first_correct,
+                    lag(a.correct) OVER before
+                        AND a.created_at - lag(a.created_at) OVER before >= interval '90 days' AS after_a_gap
                 FROM answers a JOIN items i ON i.id = a.item_id WHERE a.user_id = $1
+                WINDOW before AS (PARTITION BY a.item_id ORDER BY a.id)
             ), open AS (
-                SELECT t.exam_id, e.school FROM items i
+                SELECT t.exam_id, e.school, i.topic_id FROM items i
                 JOIN tasks t ON t.id = i.task_id JOIN exams e ON e.id = t.exam_id
                 WHERE i.active
                     AND NOT EXISTS (SELECT FROM mine WHERE item_id = i.id AND mine.correct)
@@ -129,6 +183,13 @@ impl Facts {
                 (SELECT count(*) FROM answers WHERE item_id = $2 AND correct) AS item_correct_by_all,
                 (SELECT count(*) FROM open, here WHERE open.exam_id = here.id) AS open_in_exam,
                 (SELECT count(*) FROM open, here WHERE open.school = here.school) AS open_in_school,
+                (SELECT count(*) FROM topics p, here WHERE p.school = here.school
+                    AND EXISTS (SELECT FROM items i WHERE i.topic_id = p.id AND i.active)
+                    AND NOT EXISTS (SELECT FROM mine JOIN items i ON i.id = mine.item_id
+                        WHERE i.topic_id = p.id AND mine.correct)) AS open_topics,
+                count(DISTINCT item_id) FILTER (WHERE correct AND NOT first_correct) AS recovered,
+                count(DISTINCT item_id) FILTER (WHERE correct AND after_a_gap) AS remembered,
+                $6::bigint AS weeks_in_a_row,
                 count(*) FILTER (WHERE nr <= 5 AND NOT correct) AS wrong_streak,
                 count(*) FILTER (WHERE nr <= 5 AND correct AND kind = 'self_assessed') AS self_assessed_streak,
                 coalesce(bool_or(correct) FILTER (WHERE nr = 1), false) AS last_correct,
@@ -140,12 +201,14 @@ impl Facts {
         let member_for_a_year = user.created_at < Utc::now() - Duration::days(365);
         let memberships = learning_groups::Model::memberships(txn, user.id).await?;
         let best_position = memberships.iter().map(|m| m.position).min().unwrap_or(0);
+        let weeks_in_a_row = answers::Model::weeks_in_a_row(txn, user.id).await?;
         let values = [
             user.id.into(),
             item.id.into(),
             item.task_id.into(),
             member_for_a_year.into(),
             best_position.into(),
+            weeks_in_a_row.into(),
         ];
         let facts = select::<Self>(txn, sql, values).await?.pop();
         facts.ok_or_else(|| ModelError::EntityNotFound)
@@ -175,15 +238,49 @@ impl Model {
         user: &users::Model,
         item: &items::Model,
     ) -> ModelResult<Vec<&'static Achievement>> {
-        let owned = Self::names(txn, user.id).await?;
         let earned = Facts::load(txn, user, item).await?.earned();
+        Self::grant(txn, user.id, &earned).await
+    }
+
+    /// Like [`Self::award`], for a finished exam. Needs the same lock.
+    ///
+    /// # Errors
+    /// When a query fails.
+    pub async fn award_exam(
+        txn: &DatabaseTransaction,
+        user_id: i64,
+        facts: ExamFacts,
+    ) -> ModelResult<Vec<&'static Achievement>> {
+        Self::grant(txn, user_id, &facts.earned()).await
+    }
+
+    /// For a reported mistake that was one.
+    ///
+    /// # Errors
+    /// When a query fails.
+    pub async fn award_report(txn: &DatabaseTransaction, user_id: i64) -> ModelResult<()> {
+        users::Entity::find_by_id(user_id)
+            .lock_exclusive()
+            .one(txn)
+            .await?;
+        Self::grant(txn, user_id, &["bug-finder"]).await?;
+        Ok(())
+    }
+
+    /// Stores those the user does not have yet, and returns them.
+    async fn grant(
+        txn: &DatabaseTransaction,
+        user_id: i64,
+        earned: &[&str],
+    ) -> ModelResult<Vec<&'static Achievement>> {
+        let owned = Self::names(txn, user_id).await?;
         let new: Vec<_> = ACHIEVEMENTS
             .iter()
             .filter(|a| earned.contains(&a.name) && !owned.iter().any(|name| name == a.name))
             .collect();
         for achievement in &new {
             ActiveModel {
-                user_id: ActiveValue::set(user.id),
+                user_id: ActiveValue::set(user_id),
                 name: ActiveValue::set(achievement.name.to_string()),
                 ..Default::default()
             }
@@ -205,6 +302,7 @@ mod tests {
             wrong_streak: 1,
             open_in_exam: 24,
             open_in_school: 1000,
+            open_topics: 60,
             ..Facts::default()
         }
     }
@@ -234,12 +332,43 @@ mod tests {
             ("star", Facts { total: 501, correct: 480, ..facts() }),
             ("math", Facts { member_for_a_year: true, ..facts() }),
             ("hibernation", Facts { returned_after_break: true, ..facts() }),
+            ("second-try", Facts { recovered: 10, ..facts() }),
+            ("elephant", Facts { remembered: 25, ..facts() }),
+            ("continuous", Facts { weeks_in_a_row: 10, ..facts() }),
+            ("domain", Facts { last_correct: true, open_topics: 0, ..facts() }),
         ];
         for (name, facts) in cases {
             assert!(facts.earned().contains(&name), "{name}");
         }
         let just_short = Facts { total: 600, correct: 540, ..facts() };
         assert!(!just_short.earned().contains(&"star"), "90 % is not more than 90 %");
+    }
+
+    #[test]
+    fn exams() {
+        let failed = ExamFacts {
+            timed: true,
+            grade: Some(5),
+            ..ExamFacts::default()
+        };
+        assert!(failed.earned().is_empty());
+        let passed = ExamFacts {
+            grade: Some(4),
+            worked_on: true,
+            ..failed
+        };
+        assert_eq!(passed.earned(), ["rehearsal", "ripe"]);
+        let without_clock = ExamFacts {
+            timed: false,
+            grade: Some(1),
+            just_enough: true,
+            rising: true,
+            ..passed
+        };
+        assert_eq!(
+            without_clock.earned(),
+            ["rehearsal", "honours", "increasing", "landing"]
+        );
     }
 
     #[test]

@@ -41,6 +41,12 @@ struct QuestionQuery {
     key: String,
 }
 
+/// Whether there was a mistake
+#[derive(Debug, Deserialize)]
+struct ResolveParams {
+    confirmed: bool,
+}
+
 #[derive(Debug, Deserialize)]
 struct HideParams {
     hidden: bool,
@@ -269,6 +275,7 @@ async fn reports_index(
             // Where to correct it
             "file": format!("content/{}/{}/{:02}.yaml", r.school, r.exam_name, r.number),
             "hidden": r.hidden,
+            "confirmed": r.confirmed,
         })
     };
     let open = reports::Model::list(&ctx.db, true).await?;
@@ -286,8 +293,9 @@ async fn resolve_report(
     session: Session,
     Path(id): Path<i64>,
     State(ctx): State<AppContext>,
+    Form(params): Form<ResolveParams>,
 ) -> Result<Response> {
-    reports::Model::resolve(&ctx.db, id).await?;
+    reports::Model::resolve(&ctx.db, id, params.confirmed).await?;
     let session = flash(session, "success", "Erledigt.")?;
     Ok((session, format::redirect("/admin/reports")?).into_response())
 }

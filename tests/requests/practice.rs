@@ -12,6 +12,8 @@ use sea_orm::{ConnectionTrait, EntityTrait, PaginatorTrait};
 
 use super::{register_user, with_app};
 
+const QUESTION: &str = "ahs-2026-pt1-20";
+
 /// Imports all content and signs a student in.
 async fn setup(request: &mut TestServer, ctx: &AppContext) -> users::Model {
     import(&ctx.db, false).await.unwrap();
@@ -469,6 +471,74 @@ async fn the_daily_set_stays_the_same_all_day() {
         age_answers(&ctx).await;
         answer(&request, "ahs-2026-pt1-20/answer?set=repeat", &[("1", "0,2448")]).await;
         assert!(!request.get("/").await.text().contains("/answered/repeat"));
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn persistence_earns_achievements() {
+    with_app(|_, ctx| async move {
+        import(&ctx.db, false).await.unwrap();
+        let last = items::Model::find_active_by_key(&ctx.db, QUESTION).await.unwrap();
+        // `answers` lists (item, right, days ago); the last answer is given for real.
+        let earned = async |email: &str, given: &str, last_correct: bool| {
+            let user = register_user(&ctx, email, "student").await;
+            let sql = format!(
+                "INSERT INTO answers (user_id, item_id, correct, created_at)
+                SELECT {}, id, correct, now() - days * interval '1 day'
+                FROM ({given}) x (id, correct, days) ORDER BY days DESC",
+                user.id
+            );
+            ctx.db.execute_unprepared(&sql).await.unwrap();
+            answers::Model::record(&ctx.db, &user, &last, last_correct).await.unwrap();
+            user_achievements::Model::names(&ctx.db, user.id).await.unwrap()
+        };
+        let has = |names: &[String], name: &str| names.iter().any(|n| n == name);
+        // Other questions than the last one
+        let some = |n: i32| {
+            format!("(SELECT id FROM items WHERE active AND key <> '{QUESTION}' ORDER BY id LIMIT {n}) i")
+        };
+
+        let twice = |n, first: &str, second: &str, gap: i32| {
+            format!(
+                "SELECT i.id, v.* FROM {}, (VALUES ({first}, {}), ({second}, 1)) v",
+                some(n),
+                gap + 1
+            )
+        };
+        let names = earned("a@example.com", &twice(10, "false", "true", 1), false).await;
+        assert!(has(&names, "second-try"));
+        let names = earned("b@example.com", &twice(9, "false", "true", 1), false).await;
+        assert!(!has(&names, "second-try"));
+        // First right, then wrong is no recovery.
+        let names = earned("c@example.com", &twice(12, "true", "false", 1), false).await;
+        assert!(!has(&names, "second-try"));
+
+        let names = earned("d@example.com", &twice(25, "true", "true", 90), false).await;
+        assert!(has(&names, "elephant"));
+        let names = earned("e@example.com", &twice(25, "true", "true", 89), false).await;
+        assert!(!has(&names, "elephant"));
+        let names = earned("f@example.com", &twice(25, "false", "true", 95), false).await;
+        assert!(!has(&names, "elephant"), "not still, but at last");
+
+        let weeks = |n: i32| {
+            format!("SELECT i.id, false, w * 7 FROM {}, generate_series(1, {n}) w", some(1))
+        };
+        assert!(has(&earned("g@example.com", &weeks(9), false).await, "continuous"));
+        assert!(!has(&earned("h@example.com", &weeks(8), false).await, "continuous"));
+
+        // One question of every topic but that of the last answer
+        let topics = |but: &str| {
+            format!(
+                "SELECT min(i.id), true, 3 FROM items i JOIN topics p ON p.id = i.topic_id
+                WHERE i.active AND p.school = 'ahs' AND p.id <> {} {but} GROUP BY p.id",
+                last.topic_id
+            )
+        };
+        assert!(has(&earned("i@example.com", &topics(""), true).await, "domain"));
+        assert!(!has(&earned("j@example.com", &topics(""), false).await, "domain"));
+        let but = "AND p.id <> (SELECT max(topic_id) FROM items JOIN topics ON topics.id = topic_id WHERE active AND school = 'ahs')";
+        assert!(!has(&earned("k@example.com", &topics(but), true).await, "domain"));
     })
     .await;
 }

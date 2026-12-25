@@ -49,6 +49,8 @@ pub struct Score {
     pub dropped: Option<i32>,
     /// 1 to 5; nothing when questions of the exam are missing here
     pub grade: Option<u8>,
+    /// Exactly the points the grade takes
+    pub just_enough: bool,
 }
 
 /// Nothing for exams before 2021, which were graded in two parts.
@@ -98,11 +100,13 @@ impl Scheme {
             .zip(self.grades)
             .find(|(_, needed)| points >= *needed)
             .map_or(5, |(grade, _)| grade);
+        let complete = max == self.points;
         Score {
             points,
             max,
             dropped,
-            grade: (max == self.points).then_some(grade),
+            grade: complete.then_some(grade),
+            just_enough: complete && self.grades.contains(&points),
         }
     }
 }
@@ -151,6 +155,7 @@ mod tests {
                 "{part_1} {part_2:?}"
             );
         }
+        assert!(ahs(17, [0; 4]).just_enough && !ahs(18, [0; 4]).just_enough);
         let one = [TaskPoints {
             number: 1,
             points: 1,

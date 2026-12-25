@@ -3,7 +3,7 @@ use loco_rs::TestServer;
 use matheworkout::{
     models::{
         reports::{self, KINDS},
-        users,
+        user_achievements, users,
     },
     tasks::content_import::import,
 };
@@ -52,13 +52,14 @@ async fn mistakes_reach_the_admins() {
         assert!(res.text().starts_with("<p") && res.text().contains("Danke"));
         assert_eq!(count().await, 1);
 
+        let fixed = [("confirmed", "true")];
         let bad = request.post(&path).form(&[("kind", "x")]).await;
         assert_eq!(bad.status_code(), StatusCode::BAD_REQUEST);
         let unknown = request.post("/items/x/report").form(&form).await;
         assert_eq!(unknown.status_code(), StatusCode::NOT_FOUND);
         for path in ["/admin/reports", "/admin/reports/1/resolve"] {
             let status = if path.ends_with("resolve") {
-                request.post(path).await.status_code()
+                request.post(path).form(&fixed).await.status_code()
             } else {
                 request.get(path).await.status_code()
             };
@@ -86,15 +87,34 @@ async fn mistakes_reach_the_admins() {
             .unwrap()
             .unwrap()
             .id;
-        post(&request, &format!("/admin/reports/{id}/resolve"), &[]).await;
+        post(&request, &format!("/admin/reports/{id}/resolve"), &fixed).await;
+        // A second click changes nothing.
+        let wrong = [("confirmed", "false")];
+        post(&request, &format!("/admin/reports/{id}/resolve"), &wrong).await;
+        let names = user_achievements::Model::names(&ctx.db, student.id).await;
+        assert_eq!(names.unwrap(), ["bug-finder"]);
         let page = visit(&request, "/admin/reports").await;
-        assert!(page.contains("Zuletzt erledigt") && !page.contains("student@example.com"));
+        assert!(page.contains("(behoben)") && !page.contains("student@example.com"));
         assert!(!visit(&request, "/").await.contains("Fehlermeldung"));
+
+        // Not a mistake: nothing for whoever reported it.
+        let teacher = register_user(&ctx, "teacher@example.com", "teacher").await;
+        sign_in(&request, &teacher).await;
+        post(&request, &path, &[("kind", "text")]).await;
+        sign_in(&request, &admin).await;
+        let open = reports::Model::list(&ctx.db, true).await.unwrap();
+        let resolve = format!("/admin/reports/{}/resolve", open[0].id);
+        post(&request, &resolve, &wrong).await;
+        assert!(visit(&request, "/admin/reports")
+            .await
+            .contains("(kein Fehler)"));
+        let names = user_achievements::Model::names(&ctx.db, teacher.id).await;
+        assert!(names.unwrap().is_empty());
 
         // After that a new one is possible; it survives the account without the name.
         sign_in(&request, &student).await;
         post(&request, &path, &[("kind", "text")]).await;
-        assert_eq!(count().await, 2);
+        assert_eq!(count().await, 3);
         let delete = [("current", "sehr-geheim-1")];
         post(&request, "/account/delete", &delete).await;
         sign_in(&request, &admin).await;
