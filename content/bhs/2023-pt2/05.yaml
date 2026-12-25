@@ -1,0 +1,92 @@
+title: Burgernomics
+text: Das Konzept, anhand der Preise von Hamburgern wirtschaftliche Entwicklungen zu beschreiben, wird *Burgernomics* genannt.
+items:
+  - id: a1
+    text: |
+      Um die Kaufkraft verschiedener Währungen zu vergleichen, kann man den sogenannten *Big-Mac-Index* verwenden.
+
+      Dazu wandelt man den Preis für einen Big Mac in der Landeswährung mit dem aktuellen Wechselkurs in US-Dollar um. Danach ermittelt man die prozentuelle Abweichung vom Preis für einen Big Mac in den USA.
+
+      In der nachstehenden Tabelle ist der jeweilige Preis für einen Big Mac im Juli 2018 in den USA und in Chile angegeben.
+      Zu diesem Zeitpunkt galt: 1 US-Dollar = 652 Pesos
+
+      | Land | Preis für einen Big Mac in der Landeswährung |
+      |:---|:---|
+      | USA | 5,51 US-Dollar |
+      | Chile | 2.640 Pesos |
+    prompt: Berechnen Sie, um wie viel Prozent der Preis für einen Big Mac in Chile niedriger als jener in den USA war.
+    type: number
+    sentence: um __1__ %
+    correct: [26.5..27]
+    solution: |
+      Preis für einen Big Mac in Chile in US-Dollar:
+      $\dfrac{2\,640}{652} = 4,049...$
+      $\dfrac{4,049...}{5,51} - 1 = -0,2651...$
+      Im Juli 2018 war der Preis für einen Big Mac in Chile um rund 26,5 % niedriger als jener in den USA.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      In der Schweiz war der Preis für einen Big Mac im Juli 2018 um 18,8 % höher als in den USA.
+
+      Zu diesem Zeitpunkt galt: 1 US-Dollar = 0,99224 Schweizer Franken
+    prompt: Berechnen Sie den Preis für einen Big Mac in der Schweiz im Juli 2018 in Schweizer Franken.
+    type: number
+    sentence: __1__ Schweizer Franken
+    correct: [6.49..6.5]
+    solution: |
+      $5,51 \cdot 1,188 \cdot 0,99224 = 6,495...$
+      Der Preis für einen Big Mac in der Schweiz im Juli 2018 betrug 6,50 Schweizer Franken.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der Preis für einen Big Mac kann auch zur Beobachtung der Inflation im jeweiligen Land verwendet werden.
+
+      | Jahr | Preis für einen Big Mac in US-Dollar |
+      |:---|:---|
+      | 1990 | 2,20 |
+      | 2000 | 2,51 |
+      | 2010 | 3,73 |
+
+      Die zeitliche Entwicklung des Preises für einen Big Mac in den USA kann näherungsweise durch die Funktion $p$ beschrieben werden.
+
+      $p(t) = a \cdot t^2 + b \cdot t + c$
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1990
+      $p(t)$ … Preis für einen Big Mac zur Zeit $t$ in US-Dollar
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der Funktion $p$.
+    type: self_assessed
+    solution: |
+      I: $p(0) = 2,2$
+      II: $p(10) = 2,51$
+      III: $p(20) = 3,73$
+
+      *oder:*
+
+      I: $a \cdot 0^2 + b \cdot 0 + c = 2,2$
+      II: $a \cdot 10^2 + b \cdot 10 + c = 2,51$
+      III: $a \cdot 20^2 + b \cdot 20 + c = 3,73$
+    topic: "2.8"
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung im gegebenen Sachzusammenhang.
+
+      $p(30) = 5,86$
+    type: self_assessed
+    solution: Gemäß diesem Modell betrug im Jahr 2020 (also zur Zeit $t = 30$) der Preis für einen Big Mac in den USA 5,86 US-Dollar.
+    topic: "3.4"
+    suggested: [topic]
+  - id: b3
+    prompt: Kreuzen Sie denjenigen Ausdruck an, mit dem die mittlere Änderungsrate des Preises für einen Big Mac für jedes Zeitintervall $[0; n]$ berechnet werden kann.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{p(n)}{n}$
+      - $\dfrac{p(n) - p(0)}{p(0)}$
+      - $\dfrac{p(n) - p(0)}{p(n)}$
+      - $\dfrac{p(n) - p(0)}{n}$
+      - $\dfrac{p(n)}{p(0)}$
+    correct: [4]
+    topic: "4.2"
+    suggested: [topic]

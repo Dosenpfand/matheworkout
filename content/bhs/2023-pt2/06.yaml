@@ -1,0 +1,105 @@
+title: Smoothies
+text: Smoothies sind Mixgetränke mit Obst oder Gemüse.
+figures:
+  mengen: {page: 14, box: [82, 529, 268, 597]}
+  loesung-mengen: {from: LO, page: 11, box: [226, 437, 413, 504]}
+  gitter: {page: 15, box: [115, 262, 525, 510]}
+  loesung-graph: {from: LO, page: 12, box: [118, 101, 528, 350]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind der Vitamin-C-Gehalt und der Nährwert von Orangen und Mangos dargestellt.
+
+      | | Orangen | Mangos |
+      |:---|:---:|:---:|
+      | Vitamin-C-Gehalt in mg/g | 0,45 | 0,37 |
+      | Nährwert in Kilokalorien pro g (kcal/g) | 0,47 | 0,62 |
+
+      Der empfohlene Tagesbedarf eines Menschen an Vitamin C beträgt 100 mg.
+
+      Für einen Smoothie sollen die beiden Obstsorten so gemischt werden, dass man eine Mischung erhält, die 100 mg Vitamin C enthält und einen Nährwert von 125 kcal hat.
+    prompt: Erstellen Sie ein Gleichungssystem, mit dem die benötigten Mengen an Orangen und Mangos (in g) berechnet werden können.
+    type: self_assessed
+    solution: |
+      $x$ … Menge an Orangen in g
+      $y$ … Menge an Mangos in g
+
+      $0,45 \cdot x + 0,37 \cdot y = 100$
+      $0,47 \cdot x + 0,62 \cdot y = 125$
+    topic: "2.7"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die benötigten Mengen an Orangen und Mangos (in g).
+    type: number
+    sentence: |
+      Orangen: __1__ g
+      Mangos: __2__ g
+    correct: [149.8..150, 88..88.1]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $x = 149,8...$
+      $y = 88,0...$
+      Es werden rund 150 g Orangen und rund 88 g Mangos benötigt.
+    topic: "2.7"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      27 Schülerinnen bereiten Smoothies mit Orangen und/oder Mangos zu.
+
+      Jede Schülerin darf höchstens 1 Smoothie verkosten.
+      Im nachstehenden Venn-Diagramm sind die Anzahlen der Schülerinnen dargestellt, die diese Smoothies nach der Zubereitung verkosten.
+
+      ![Venn-Diagramm aus zwei einander überlappenden Ellipsen A (links) und B (rechts). Im Bereich nur von A steht 12, im gemeinsamen Bereich 6 und im Bereich nur von B 7.](fig:mengen)
+
+      $A$ … Menge der Schülerinnen, die einen Smoothie verkosten, der Orangen enthält
+      $B$ … Menge der Schülerinnen, die einen Smoothie verkosten, der Mangos enthält
+    prompt: Berechnen Sie, wie viel Prozent dieser 27 Schülerinnen keinen Smoothie verkosten.
+    type: number
+    sentence: __1__ %
+    correct: [7.4..7.41]
+    solution: |
+      $\dfrac{27 - 12 - 6 - 7}{27} = \dfrac{2}{27} = 0,0740...$
+      Rund 7,4 % der Schülerinnen verkosten keinen Smoothie.
+    topic: B_P_1.1
+    suggested: [topic, range]
+  - id: b2
+    text: Die Menge aller Schülerinnen, die einen Smoothie verkosten, der nur eine einzige der oben genannten Obstsorten enthält, wird mit $L$ bezeichnet.
+    prompt: Kennzeichnen Sie im obigen Venn-Diagramm die Menge $L$.
+    type: self_assessed
+    solution: "![Grau markiert sind der Bereich nur von A und der Bereich nur von B. Der gemeinsame Bereich ist nicht markiert.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b3
+    prompt: Geben Sie die Menge $L$ in Mengensymbolik an.
+    type: self_assessed
+    solution: |
+      $L = (A \cup B) \backslash (A \cap B)$
+
+      *oder:*
+
+      $L = (A \backslash B) \cup (B \backslash A)$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Funktion $f$ beschreibt näherungsweise die vom Körper aufgenommene Vitamin-C-Menge in Abhängigkeit von der konsumierten Vitamin-C-Menge.
+
+      $f(x) = 28,7 \cdot \ln(x) - 73,6 \quad$ mit $\quad 25 \leq x \leq 250$
+      $x$ … konsumierte Vitamin-C-Menge in mg
+      $f(x)$ … vom Körper aufgenommene Vitamin-C-Menge in mg
+
+      Für alle $x$ mit $25 \leq x \leq 250$ gilt: $f'(x) > 0$
+    prompt: Interpretieren Sie die obige Ungleichung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Wird die konsumierte Vitamin-C-Menge erhöht, so erhöht sich auch die vom Körper aufgenommene Vitamin-C-Menge.
+    topic: "4.4"
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der Funktion $f$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter: waagrecht x in mg von 0 bis 250 in Schritten von 25, senkrecht f(x) in mg von 0 bis 100 in Schritten von 20.](fig:gitter)
+    type: self_assessed
+    solution: "![Der Graph von f beginnt bei x = 25 in der Höhe von etwa 19, steigt immer flacher an, verläuft bei x = 100 in der Höhe von etwa 59 und endet bei x = 250 in der Höhe von etwa 85.](fig:loesung-graph)"
+    topic: B_P_3.3
+    suggested: [topic]

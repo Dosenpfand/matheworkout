@@ -1,0 +1,71 @@
+title: Raucherentwöhnung
+items:
+  - id: a1
+    text: 10 Raucher führen unabhängig voneinander eine Entwöhnungskur durch. Die Wahrscheinlichkeit, dass die Entwöhnungskur erfolgreich ist, beträgt jeweils 60 %.
+    prompt: |
+      Kreuzen Sie den zutreffenden Ausdruck zur Berechnung der Wahrscheinlichkeit für das Ereignis $E$ an.
+
+      $E$ … „bei genau 8 Rauchern ist die Entwöhnungskur erfolgreich“
+    type: choice
+    pick: 1
+    options:
+      - $P(E) = \dbinom{10}{8} \cdot 0,6^2 \cdot 0,4^8$
+      - $P(E) = 1 - \dbinom{10}{8} \cdot 0,6^8 \cdot 0,4^2$
+      - $P(E) = \dbinom{10}{2} \cdot 0,6^2 \cdot 0,4^8$
+      - $P(E) = 1 - \dbinom{10}{8} \cdot 0,6^2 \cdot 0,4^8$
+      - $P(E) = \dbinom{10}{8} \cdot 0,6^8 \cdot 0,4^2$
+    correct: [5]
+    topic: "5.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Durch das Rauchen von Zigaretten gelangt Nikotin in den Körper und wird dort abgebaut.
+
+      Die zeitliche Entwicklung der Nikotinmenge im Körper kann durch die Funktion $N$ beschrieben werden.
+
+      $N(t) = N_0 \cdot a^t$
+      $t$ … Zeit seit dem Konsum der letzten Zigarette in h
+      $N(t)$ … Nikotinmenge im Körper zur Zeit $t$ in mg
+      $N_0, a$ … positive Parameter
+
+      Für eine bestimmte Person gilt:
+      Unmittelbar nach dem Konsum der letzten Zigarette ($t = 0$) befinden sich 20 mg Nikotin im Körper.
+      2 h später befinden sich noch 9,5 mg Nikotin im Körper.
+    prompt: Ermitteln Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.689..0.69]
+    solution: |
+      $9,5 = 20 \cdot a^2$
+      $a = 0,689...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie die Halbwertszeit für den Abbau von Nikotin bei dieser Person.
+    type: number
+    sentence: __1__ h
+    correct: [1.86..1.9]
+    solution: |
+      $N(t) = \dfrac{N_0}{2}$ *oder* $20 \cdot 0,689...^t = 10$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 1,86...$
+      Die Halbwertszeit beträgt etwa 1,9 h.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In einer Studie wurde der Nichtraucheranteil einer Personengruppe untersucht. Zu Beginn der Beobachtung betrug der Nichtraucheranteil dieser Personengruppe 45,6 %. 10 Jahre später betrug der Nichtraucheranteil dieser Personengruppe 51,3 %.
+      Der Nichtraucheranteil kann in Abhängigkeit von der Zeit näherungsweise durch die lineare Funktion $f$ beschrieben werden.
+
+      $f(t) = k \cdot t + d$
+      $t$ … Zeit in Jahren mit $t = 0$ für den Beginn der Beobachtung
+      $f(t)$ … Nichtraucheranteil zur Zeit $t$ in %
+    prompt: Ermitteln Sie die Parameter $k$ und $d$.
+    type: number
+    sentence: |
+      $k =$ __1__ % pro Jahr
+      $d =$ __2__ %
+    correct: [0.57, 45.6]
+    topic: "3.2"
+    suggested: [topic]

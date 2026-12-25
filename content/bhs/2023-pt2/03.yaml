@@ -1,0 +1,77 @@
+title: Pflanzenschutzmittel
+text: Zum Schutz von Nutzpflanzen werden Pflanzenschutzmittel angewendet.
+figures:
+  traktor: {page: 8, box: [398, 174, 565, 232]}
+  duesen: {page: 8, box: [212, 235, 424, 350]}
+  aenderungsrate: {page: 9, box: [102, 198, 536, 377]}
+  loesung-integral: {from: LO, page: 8, box: [96, 398, 526, 572]}
+items:
+  - id: a1
+    text: |
+      Die Anwendung von Pflanzenschutzmitteln erfolgt oft mithilfe von Düsen (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Zeichnung eines Traktors von vorne. Links und rechts ragen waagrechte Stangen hinaus, aus denen nach unten gesprüht wird.](fig:traktor)
+
+      ![Zwei Düsen im Abstand von 1 m befinden sich in der Höhe h über dem Boden. Von jeder Düse gehen zwei gleich lange Strecken schräg nach unten zum Boden; sie bilden mit dem Boden ein gleichschenkeliges Dreieck mit dem Winkel α an der Düse, den zwei Winkeln β am Boden und der Grundlinie b. Zwischen den beiden Dreiecken bleibt am Boden ein Abstand c.](fig:duesen)
+    prompt: |
+      Stellen Sie mithilfe von $\alpha$ und $b$ eine Formel zur Berechnung der Höhe $h$ auf.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = \dfrac{b}{2 \cdot \tan\left(\dfrac{\alpha}{2}\right)}$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: "Es gilt: $\\alpha = 70°$, $c = 0,3$ m"
+    prompt: Berechnen Sie $h$.
+    type: number
+    sentence: $h =$ __1__ m
+    correct: [0.499..0.5]
+    solution: |
+      $b = 1 - c = 0,7$
+      $h = \dfrac{0,7}{2 \cdot \tan(35°)} = 0,499...$
+      $h \approx 0,5$ m
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Es wurden insgesamt 24 Proben von Marillen auf Rückstände von Pflanzenschutzmitteln hin untersucht (siehe nachstehende Tabelle).
+
+      | Anzahl der festgestellten Pflanzenschutzmittel pro Probe | Anzahl der Proben |
+      |:---:|:---:|
+      | 1 | 4 |
+      | 2 | 10 |
+      | 3 | 3 |
+      | 4 | 2 |
+      | 5 | 2 |
+      | 6 | 3 |
+    prompt: Berechnen Sie das arithmetische Mittel der Anzahl der festgestellten Pflanzenschutzmittel pro Probe.
+    type: number
+    sentence: "arithmetisches Mittel: __1__"
+    correct: [2.875]
+    solution: $\dfrac{1}{24} \cdot (1 \cdot 4 + 2 \cdot 10 + 3 \cdot 3 + 4 \cdot 2 + 5 \cdot 2 + 6 \cdot 3) = 2,875$
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die zeitliche Entwicklung der Konzentration eines bestimmten Pflanzenschutzmittels im Boden kann näherungsweise durch die Funktion $C$ beschrieben werden.
+
+      $t$ … Zeit nach dem Anwenden des Pflanzenschutzmittels in Tagen
+      $C(t)$ … Konzentration des Pflanzenschutzmittels im Boden zur Zeit $t$ in mg/L
+      $C'(t)$ … momentane Änderungsrate der Konzentration des Pflanzenschutzmittels im Boden zur Zeit $t$ in $\dfrac{\text{mg}}{\text{L} \cdot \text{Tag}}$
+
+      Die nachstehende Abbildung zeigt die momentane Änderungsrate der Konzentration dieses Pflanzenschutzmittels im Boden.
+
+      ![Koordinatensystem mit Gitter: waagrecht t von 0 bis 24 Tagen, senkrecht C′(t) in mg pro L und Tag von −0,3 bis 0,1. Der Graph von C′ beginnt bei t = 0 bei etwa −0,35 und steigt immer flacher an. Er verläuft unterhalb der t-Achse und nähert sich ihr an; ab etwa t = 14 ist er kaum mehr von ihr zu unterscheiden.](fig:aenderungsrate)
+    prompt: Veranschaulichen Sie $\displaystyle\int_{0}^{2} C'(t) \, \mathrm{d}t$ in der obigen Abbildung.
+    type: self_assessed
+    solution: "![Grau markiert ist die Fläche zwischen der t-Achse und dem Graphen von C′ von t = 0 bis t = 2.](fig:loesung-integral)"
+    topic: "4.8"
+    suggested: [topic]
+  - id: c2
+    text: "Es gilt: $\\displaystyle\\int_{0}^{2} C'(t) \\, \\mathrm{d}t = -0,5\\ \\text{mg/L}$"
+    prompt: Interpretieren Sie das Ergebnis $-0,5\ \text{mg/L}$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: In den ersten zwei Tagen nimmt die Konzentration des Pflanzenschutzmittels um 0,5 mg/L ab.
+    topic: "4.8"
+    suggested: [topic]

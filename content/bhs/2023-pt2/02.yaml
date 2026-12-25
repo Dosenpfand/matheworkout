@@ -1,0 +1,117 @@
+title: San Francisco
+figures:
+  strasse: {page: 5, box: [447, 175, 566, 226]}
+  geschwindigkeit: {page: 5, box: [236, 480, 406, 598]}
+  loesung-weg: {from: LO, page: 6, box: [236, 424, 406, 542]}
+  bruecke-1: {page: 6, box: [102, 163, 349, 260]}
+  bruecke-2: {page: 6, box: [102, 264, 349, 360]}
+  durchfahrt: {page: 6, box: [178, 440, 460, 570]}
+items:
+  - id: a1
+    text: |
+      In San Francisco wurden viele Straßen geradlinig und rechtwinkelig zueinander gebaut. Dabei wurde keine Rücksicht auf Steigungen genommen.
+
+      Ein 88 m langer Abschnitt der Lombard Street verlief früher geradlinig bergauf. Die Steigung dieser Straße war in diesem Abschnitt annähernd konstant (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Rechtwinkeliges Dreieck mit waagrechter unterer Seite. Die schräge Seite steigt nach rechts an und ist 88 m lang, die senkrechte rechte Seite ist 23 m lang. Links unten liegt der Winkel α, rechts unten der rechte Winkel.](fig:strasse)
+    prompt: Berechnen Sie den Steigungswinkel $\alpha$ für diesen Abschnitt.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [15..15.2]
+    solution: |
+      $\alpha = \arcsin\left(\dfrac{23}{88}\right) = 15,15...°$
+      Der Steigungswinkel $\alpha$ für diesen Abschnitt beträgt rund 15,2°.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: a2
+    text: Nach einem Umbau gibt es in diesem Abschnitt einige Kurven. Dadurch beträgt der annähernd konstante Steigungswinkel nur mehr rund 9,1°.
+    prompt: Überprüfen Sie nachweislich, ob in diesem Abschnitt die Steigung in Prozent durch den Umbau halbiert wurde.
+    type: self_assessed
+    solution: |
+      Steigung vor dem Umbau: $\tan(15,15...°) = 0,270...$
+      Steigung nach dem Umbau: $\tan(9,1°) = 0,160...$
+
+      $\dfrac{0,270...}{2} = 0,135... < 0,160...$
+
+      Durch den Umbau wurde die Steigung von rund 27 % auf rund 16 % gesenkt. Die Steigung wurde also nicht halbiert.
+
+      *Ein Vergleich der beiden Steigungswinkel ohne Umrechnung in die zugehörige Steigung ist als falsch zu werten.*
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Lombard Street verläuft in einem bestimmten Abschnitt in engen Kurven.
+
+      Aleksandar zeichnet mit einem Navigationsgerät seine Geschwindigkeit beim Fahren auf diesem Abschnitt auf. In der nachstehenden Abbildung ist das zugehörige Geschwindigkeit-Zeit-Diagramm für ein bestimmtes Zeitintervall dargestellt.
+
+      ![Koordinatensystem ohne Zahlen: waagrecht die Zeit in s, senkrecht die Geschwindigkeit in m/s. Der wellenförmige Graph beginnt auf der senkrechten Achse, fällt zu einem Tiefpunkt, steigt zu einem Hochpunkt, der höher als der Anfangspunkt liegt, fällt zu einem zweiten Tiefpunkt und steigt am Ende wieder etwas an. Er verläuft durchgehend oberhalb der Zeitachse.](fig:geschwindigkeit)
+    prompt: Kennzeichnen Sie in der obigen Abbildung die Länge desjenigen Weges, den Aleksandar bis zum Erreichen seiner maximalen Geschwindigkeit zurückgelegt hat.
+    type: self_assessed
+    solution: "![Grau markiert ist die Fläche zwischen dem Graphen und der Zeitachse von der senkrechten Achse bis zur Stelle des Hochpunkts.](fig:loesung-weg)"
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: Die Golden Gate Bridge in San Francisco ist eine Hängebrücke. Der Verlauf der Stahlseile zwischen den 230 m hohen Stützen kann näherungsweise durch den Graphen der quadratischen Funktion $f$ beschrieben werden.
+    prompt: Ordnen Sie den beiden Abbildungen jeweils die zutreffende Aussage aus A bis D zu.
+    type: match
+    rows:
+      - "![Hängebrücke mit zwei gleich hohen Stützen im Abstand von 1 280 m; die Höhe der Stützen ist mit 230 m beschriftet. Der Graph von f verläuft als nach oben offene Parabel durch die oberen Enden der beiden Stützen. Die x-Achse verläuft waagrecht in der Höhe der Fahrbahn, die y-Achse senkrecht in der Mitte zwischen den beiden Stützen.](fig:bruecke-1)"
+      - "![Hängebrücke mit zwei gleich hohen Stützen im Abstand von 1 280 m; die Höhe der Stützen ist mit 230 m beschriftet. Der Graph von f verläuft als nach oben offene Parabel durch die oberen Enden der beiden Stützen. Die x-Achse verläuft waagrecht in der Höhe der unteren Enden der Stützen, die y-Achse senkrecht entlang der linken Stütze.](fig:bruecke-2)"
+    options:
+      - $f'(640) = 0$
+      - $f'(640) = 230$
+      - $f(-640) = f(640)$
+      - $f(-640) = 0$
+    correct: [C, A]
+    topic: "4.4"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Die in der nachstehenden Abbildung mit $h$ bezeichnete Höhe ist die Durchfahrtshöhe für Schiffe.
+
+      ![Teil der Hängebrücke mit einer Stütze. Ein rechtwinkeliges Dreieck hat als waagrechte untere Seite ein 345 m langes Stück der Fahrbahn links von der Stütze und als senkrechte Seite den Teil der Stütze oberhalb der Fahrbahn; der rechte Winkel liegt an der Stütze. Am linken Ende der waagrechten Seite liegt der Winkel α zwischen der Fahrbahn und dem schräg zur Spitze der Stütze führenden Seil. Die Höhe von der Wasseroberfläche bis zur Spitze der Stütze beträgt 230 m, die Höhe von der Wasseroberfläche bis zur Fahrbahn ist h.](fig:durchfahrt)
+    prompt: |
+      Stellen Sie mithilfe von $\alpha$ eine Formel zur Berechnung von $h$ (in m) auf.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = 230 - 345 \cdot \tan(\alpha)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die Golden Gate Bridge in San Francisco wird von 2 Stahlseilen mit kreisförmigem Querschnitt getragen. Die Stahlseile werden dabei modellhaft als zylinderförmig angenommen.
+
+      Für jedes dieser beiden Stahlseile ist auf einem Schild angegeben:
+
+      Durchmesser: 92,4 cm
+      Länge: 2 331,7 m
+      Dichte des verwendeten Stahls: $\varrho = 7,86\ \text{t/m}^3$
+      Masse: 11 113 t
+
+      Die Masse $m$ ist das Produkt aus Dichte $\varrho$ und Volumen $V$, also $m = \varrho \cdot V$.
+    prompt: Zeigen Sie, dass sich aus den obigen Angaben für Durchmesser, Länge und Dichte **nicht** die angegebene Masse ergibt.
+    type: self_assessed
+    solution: |
+      $m = 7,86 \cdot \pi \cdot \left(\dfrac{0,924}{2}\right)^2 \cdot 2\,331,7 = 12\,289,3...$
+      Die Masse, die sich aus den genannten Angaben für Durchmesser, Länge und Dichte ergibt, beträgt rund 12 289 t und entspricht damit nicht der mit 11 113 t angegebenen Masse.
+    topic: "2.5"
+    suggested: [topic]
+  - id: d2
+    text: |
+      Tatsächlich besteht jedes der beiden Stahlseile aus 27 572 dünnen Drähten, die jeweils eine Länge von 2 331,7 m haben.
+
+      Die Gesamtlänge aller Drähte der 2 Stahlseile entspricht dem 11,77-fachen Umfang des Mondes. Der Mond wird dabei modellhaft als kugelförmig angenommen.
+    prompt: Berechnen Sie auf Basis dieser Angaben den Umfang des Mondes in km.
+    type: number
+    sentence: __1__ km
+    correct: [10920..10925]
+    solution: |
+      Gesamtlänge aller Drähte in km:
+      $27\,572 \cdot 2\,331,7 \cdot 2 \cdot 10^{-3} = 128\,579,2...$
+
+      Umfang $u$ des Mondes in km:
+      $u = \dfrac{128\,579,2...}{11,77} = 10\,924,3...$
+      Der auf Basis der genannten Angaben berechnete Umfang des Mondes beträgt rund 10 924 km.
+    topic: "1.3"
+    suggested: [topic, range]

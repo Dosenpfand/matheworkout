@@ -1,0 +1,87 @@
+title: Lern-App
+text: In einer bestimmten Lern-App gibt es Übungen zu verschiedenen Themen.
+figures:
+  dichten: {page: 4, box: [112, 294, 525, 495]}
+  loesung-dichten: {from: LO, page: 4, box: [112, 524, 528, 722]}
+items:
+  - id: a1
+    text: |
+      Jede Übung besteht aus mehreren Aufgaben.
+
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Übung Multiple-Choice-Aufgaben enthält, beträgt 78 %.
+
+      Für ein bestimmtes Arbeitspaket werden 25 Übungen zufällig ausgewählt.
+    prompt: Berechnen Sie den Erwartungswert für die Anzahl derjenigen Übungen dieses Arbeitspakets, die **keine** Multiple-Choice-Aufgaben enthalten.
+    type: number
+    sentence: "Erwartungswert: __1__"
+    correct: [5.5 or 6]
+    solution: |
+      $25 \cdot 0,22 = 5,5$
+      Der Erwartungswert für die Anzahl der Übungen dieses Arbeitspakets, die keine Multiple-Choice-Aufgaben enthalten, beträgt 5,5.
+
+      *Auch ein ganzzahliges Runden des Erwartungswerts* (6) *ist als richtig zu werten.*
+    topic: "5.5"
+    suggested: [topic]
+  - id: a2
+    text: Für ein anderes Arbeitspaket werden 5 Übungen zufällig ausgewählt.
+    prompt: Ordnen Sie den beiden Ereignissen jeweils die zugehörige Wahrscheinlichkeit aus A bis D zu.
+    type: match
+    rows:
+      - Mindestens 1 der 5 Übungen enthält Multiple-Choice-Aufgaben.
+      - Keine der 5 Übungen enthält Multiple-Choice-Aufgaben.
+    options:
+      - $1 - 0,78^5$
+      - $1 - 0,22^5$
+      - $(1 - 0,22)^5$
+      - $(1 - 0,78)^5$
+    correct: [B, D]
+    topic: "5.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Daniela und Esma üben mit dieser Lern-App. Ihre täglichen Lernzeiten sind jeweils annähernd normalverteilt.
+
+      Der Erwartungswert von Danielas täglicher Lernzeit beträgt 35 min.
+      Die zugehörige Standardabweichung beträgt 10 min.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Danielas tägliche Lernzeit mindestens 30 min beträgt.
+    type: number
+    sentence: __1__
+    correct: [0.69..0.692]
+    solution: |
+      $X$ … Danielas tägliche Lernzeit in min
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 30) = 0,6914...$
+      Die Wahrscheinlichkeit beträgt rund 69,1 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Die Standardabweichung von Esmas täglicher Lernzeit ist kleiner als jene von Danielas täglicher Lernzeit.
+
+      In der nachstehenden Abbildung sind die Graphen der Dichtefunktionen für Danielas und Esmas tägliche Lernzeiten dargestellt.
+
+      ![Zwei glockenförmige Graphen über der täglichen Lernzeit in min, dazu 14 senkrechte Hilfslinien in gleichen Abständen; an der Achse stehen keine Zahlen. Der kurz gestrichelte Graph ist höher und schmäler; sein Hochpunkt liegt auf der 5. Hilfslinie, ein eingezeichneter Wendepunkt in der Mitte zwischen der 3. und der 4. Hilfslinie. Der lang gestrichelte Graph ist niedriger und breiter; sein Hochpunkt liegt auf der 7. Hilfslinie, ein eingezeichneter Wendepunkt auf der 9. Hilfslinie. Unter der 5. und der 7. Hilfslinie steht an der Achse jeweils ein leeres Kästchen.](fig:dichten)
+    prompt: Tragen Sie in der obigen Abbildung die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      rechtes Kästchen: __2__
+    correct: [25, 35]
+    solution: "![Im linken Kästchen steht 25, im rechten Kästchen steht 35.](fig:loesung-dichten)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einem bestimmten Lernkapitel stehen 25 Übungen zur Verfügung. Bei genau 2 dieser Übungen kommen Lückentexte vor.
+
+      Laura wählt nacheinander 4 verschiedene Übungen aus diesem Lernkapitel zufällig aus.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass in keiner dieser 4 Übungen Lückentexte vorkommen.
+    type: number
+    sentence: __1__
+    correct: [0.7]
+    solution: |
+      $\dfrac{23}{25} \cdot \dfrac{22}{24} \cdot \dfrac{21}{23} \cdot \dfrac{20}{22} = 0,7$
+      Die Wahrscheinlichkeit beträgt 70 %.
+    topic: "5.4"
+    suggested: [topic]

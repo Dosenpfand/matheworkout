@@ -1,0 +1,89 @@
+title: Gewinnspiele
+text: |
+  Bei den in dieser Aufgabe behandelten Gewinnspielen wird ein fairer Spielwürfel geworfen, bei dem die Augenzahlen 1 bis 6 jeweils mit gleicher Wahrscheinlichkeit als Würfelergebnis auftreten. Dabei wird der Spielwürfel 2-mal hintereinander geworfen.
+figures:
+  schreibweise: {page: 20, box: [73, 134, 145, 177]}
+  wahrscheinlichkeiten: {page: 20, box: [73, 186, 522, 259]}
+  gitter: {page: 20, box: [180, 425, 458, 685]}
+  loesung-saeulen: {from: LO, page: 16, box: [183, 173, 462, 434]}
+items:
+  - id: a1
+    text: Beim 2-maligen Werfen eines Spielwürfels gibt es 36 mögliche Würfelergebnisse.
+    prompt: |
+      Vervollständigen Sie die nachstehende Tabelle durch Eintragen der entsprechenden Zahlen.
+
+      Anzahl der möglichen Würfelergebnisse, bei denen …
+
+      | die Augenzahl beim 2. Wurf kleiner als beim 1. Wurf ist | beide Augenzahlen gleich sind | die Augenzahl beim 2. Wurf größer als beim 1. Wurf ist |
+      |:---:|:---:|:---:|
+      | 15 | ? | ? |
+    type: number
+    sentence: |
+      beide Augenzahlen gleich: __1__
+      Augenzahl beim 2. Wurf größer als beim 1. Wurf: __2__
+    correct: [6, 15]
+    topic: "5.3"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Augenzahl beim 2. Wurf kleiner als beim 1. Wurf ist.
+    type: number
+    sentence: $P($„die Augenzahl ist beim 2. Wurf kleiner als beim 1. Wurf“$) =$ __1__
+    correct: [0.416..0.42]
+    solution: $P($„die Augenzahl ist beim 2. Wurf kleiner als beim 1. Wurf“$) = \dfrac{15}{36} = 0,4166...$
+    topic: "5.3"
+    suggested: [topic, range]
+  - id: a3
+    text: |
+      Folgende Bedingungen gelten für ein Spiel:
+
+      Ist die Augenzahl beim 2. Wurf kleiner als beim 1. Wurf, so gewinnt man 5 Euro.
+      Ist die Augenzahl beim 2. Wurf größer als beim 1. Wurf, so gewinnt man 3 Euro.
+      Sind die beiden Augenzahlen gleich, so verliert man 10 Euro.
+    prompt: Berechnen Sie den Erwartungswert für den Gewinn bei diesem Spiel.
+    type: number
+    sentence: __1__ Euro
+    correct: [1.66..1.7]
+    solution: |
+      $X$ … Gewinn in Euro
+      $E(X) = 5 \cdot \dfrac{15}{36} - 10 \cdot \dfrac{6}{36} + 3 \cdot \dfrac{15}{36} = 1,66...$
+      Der Erwartungswert für den Gewinn bei diesem Spiel beträgt rund 1,7 Euro.
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Im Folgenden sind die Wahrscheinlichkeiten einer Zufallsvariablen $X$ für ein anderes Gewinnspiel dargestellt.
+      Die Zufallsvariable $X$ gibt dabei die größte geworfene Augenzahl beider Würfe an.
+
+      Es wird folgende Schreibweise verwendet:
+
+      ![In einer runden Klammer stehen zwei Würfelbilder, getrennt durch einen Beistrich: zuerst ein Würfel mit der Augenzahl 1, beschriftet mit „1. Wurf“, dann ein Würfel mit der Augenzahl 4, beschriftet mit „2. Wurf“.](fig:schreibweise)
+
+      ![Drei Zeilen, die Würfe sind als Würfelbilder dargestellt. P(X = 1) = P({(1, 1)}) = 1/36. P(X = 2) = P({(2, 1), (1, 2), (2, 2)}) = 3/36. P(X = 3) = P({(3, 1), (3, 2), (3, 3), (2, 3), (1, 3)}) = 5/36.](fig:wahrscheinlichkeiten)
+      usw.
+      $P(X = 6) = ... = \dfrac{11}{36}$
+
+      Die obigen Wahrscheinlichkeiten bilden eine arithmetische Folge.
+    prompt: Zeigen Sie dies für $P(X = 1)$, $P(X = 2)$ und $P(X = 3)$.
+    type: self_assessed
+    solution: |
+      Bei einer arithmetischen Folge ist die Differenz aufeinanderfolgender Folgenglieder konstant.
+      Es gilt:
+      $P(X = 2) - P(X = 1) = P(X = 3) - P(X = 2) = \dfrac{2}{36}$
+      Es handelt sich hier also um eine arithmetische Folge.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    prompt: Erstellen Sie ein rekursives Bildungsgesetz für diese Folge.
+    type: self_assessed
+    solution: $a_{n+1} = a_n + \dfrac{2}{36} \quad$ mit $\quad a_1 = \dfrac{1}{36}$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b3
+    prompt: |
+      Stellen Sie im nachstehenden Koordinatensystem die zugehörige Wahrscheinlichkeitsfunktion als Säulendiagramm dar.
+
+      ![Leeres Koordinatensystem mit Gitter: waagrecht k von 0 bis 6, senkrecht P(X = k) mit waagrechten Gitterlinien im Abstand von 1/36; beschriftet sind 0, 1/36, 5/36 und 10/36.](fig:gitter)
+    type: self_assessed
+    solution: "![Säulendiagramm mit den Höhen 1/36 bei k = 1, 3/36 bei k = 2, 5/36 bei k = 3, 7/36 bei k = 4, 9/36 bei k = 5 und 11/36 bei k = 6.](fig:loesung-saeulen)"
+    topic: B_P_5.2
+    suggested: [topic]

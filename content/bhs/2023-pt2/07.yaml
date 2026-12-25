@@ -1,0 +1,145 @@
+title: Flugzeuge
+figures:
+  steigflug: {page: 16, box: [210, 185, 432, 371]}
+  gitter: {page: 17, box: [192, 413, 453, 662]}
+  loesung-vektor: {from: LO, page: 13, box: [191, 528, 453, 781]}
+items:
+  - id: a1
+    text: |
+      Ein bestimmtes Flugzeug befindet sich nach dem Start im Steigflug. Barbara befindet sich im Punkt $B$ und sieht das Flugzeug zunächst im Punkt $F_1$ und kurze Zeit später im Punkt $F_2$ (siehe nachstehende nicht maßstabgetreue Abbildung in der Ansicht von der Seite).
+
+      ![Auf einer waagrechten Strecke liegt der Punkt B; links von B hat sie die Länge a, rechts von B die Länge c. Am linken Ende führt die Strecke h₁ senkrecht nach oben zum Punkt F₁, am rechten Ende die längere Strecke h₂ senkrecht nach oben zum Punkt F₂; an beiden Enden ist ein rechter Winkel eingezeichnet. Die Strecke b verbindet B mit F₁, die Strecke d verbindet B mit F₂ und die Strecke e verbindet F₁ mit F₂. Bei B liegen der Winkel α zwischen a und b sowie der Winkel β zwischen c und d.](fig:steigflug)
+    prompt: Kreuzen Sie die **nicht** zutreffende Formel an.
+    type: choice
+    pick: 1
+    options:
+      - $b = \dfrac{h_1}{\sin(\alpha)}$
+      - $d = \sin(90°) \cdot \dfrac{h_2}{\sin(\beta)}$
+      - $e = \sqrt{b^2 + d^2 - 2 \cdot b \cdot d \cdot \cos(180° - \alpha - \beta)}$
+      - $a = \dfrac{h_1}{\cos(\alpha)}$
+      - $c = \dfrac{h_2}{\tan(\beta)}$
+    correct: [4]
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Zwei Flugzeuge fliegen in gleicher, konstant bleibender Höhe mit jeweils konstanter Geschwindigkeit.
+      Die Kurse der zwei Flugzeuge können dabei modellhaft in der Ansicht von oben als Vektoren dargestellt werden.
+
+      Das erste Flugzeug fliegt in 12 min vom Punkt $A$ zum Punkt $B$. Sein Kurs kann durch den Vektor $\overrightarrow{AB} = \begin{pmatrix} 90 \\ 70 \end{pmatrix}$ (in km) beschrieben werden.
+    prompt: Berechnen Sie die Geschwindigkeit dieses Flugzeugs auf seinem Weg von $A$ nach $B$ in km/h.
+    type: number
+    sentence: __1__ km/h
+    correct: [570..570.1]
+    solution: |
+      $\left|\overrightarrow{AB}\right| = \sqrt{90^2 + 70^2}$
+      $\left|\overrightarrow{AB}\right| = 114,01...$ km
+
+      12 min = 0,2 h
+
+      $v = \dfrac{114,01...}{0,2} = 570,0...$
+      Die Geschwindigkeit beträgt rund 570 km/h.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: b2
+    text: Das zweite Flugzeug fliegt vom Punkt $A$ zum Punkt $C$ einen Kurs, der durch den Vektor $\overrightarrow{AC} = \begin{pmatrix} 40 \\ 40 \end{pmatrix}$ (in km) beschrieben werden kann.
+    prompt: Berechnen Sie den Winkel zwischen den Vektoren $\overrightarrow{AB}$ und $\overrightarrow{AC}$.
+    type: number
+    sentence: __1__ °
+    correct: [7.1..7.13]
+    solution: |
+      $\arccos\left(\dfrac{\begin{pmatrix} 90 \\ 70 \end{pmatrix} \cdot \begin{pmatrix} 40 \\ 40 \end{pmatrix}}{\left|\begin{pmatrix} 90 \\ 70 \end{pmatrix}\right| \cdot \left|\begin{pmatrix} 40 \\ 40 \end{pmatrix}\right|}\right) = 7,12...°$
+      Der Winkel beträgt rund 7,1°.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: b3
+    text: Das zweite Flugzeug fliegt vom Punkt $C$ aus direkt zum Punkt $B$.
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Vektor $\overrightarrow{CB}$ als Pfeil ausgehend vom Punkt $C$ ein.
+
+      ![Koordinatensystem mit Gitter, x und y in km jeweils von 0 bis 100 in Schritten von 10. Eingezeichnet ist nur der Punkt A = (10 | 10).](fig:gitter)
+    type: self_assessed
+    solution: "![Der Pfeil führt vom Punkt C = (50 | 50) zum Punkt B = (100 | 80).](fig:loesung-vektor)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Flugzeug befindet sich im Landeanflug auf einen Flughafen. Nachdem es einen Kontrollpunkt überflogen hat, kann seine Höhe über der Landebahn näherungsweise durch die Polynomfunktion 3. Grades $h$ beschrieben werden.
+
+      $h(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$
+      $x$ … waagrechte Entfernung vom Kontrollpunkt in km
+      $h(x)$ … Höhe über der Landebahn in der Entfernung $x$ in m
+
+      In einer waagrechten Entfernung von 12 km vom Kontrollpunkt nimmt die Höhe pro km waagrechter Entfernung am stärksten ab.
+    prompt: Tragen Sie die fehlenden Zeichen („<“, „=“ oder „>“) in die dafür vorgesehenen Kästchen ein.
+    type: gaps
+    sentence: |
+      $h'(12)$ __1__ $0$
+      $h''(12)$ __2__ $0$
+    options:
+      - - $<$
+        - $=$
+        - $>$
+      - - $<$
+        - $=$
+        - $>$
+    correct: [1, 2]
+    topic: "4.4"
+    suggested: [topic]
+  - id: c2
+    text: Der Graph der Funktion $h$ hat den Wendepunkt $W = (12 \mid 1\,000)$ und den Tiefpunkt $T = (24 \mid 0)$.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der Funktion $h$.
+    type: self_assessed
+    solution: |
+      $h'(x) = 3 \cdot a \cdot x^2 + 2 \cdot b \cdot x + c$
+      $h''(x) = 6 \cdot a \cdot x + 2 \cdot b$
+
+      I: $h(12) = 1\,000$
+      II: $h''(12) = 0$
+      III: $h(24) = 0$
+      IV: $h'(24) = 0$
+
+      *oder:*
+
+      I: $12^3 \cdot a + 12^2 \cdot b + 12 \cdot c + d = 1\,000$
+      II: $6 \cdot a \cdot 12 + 2 \cdot b = 0$
+      III: $24^3 \cdot a + 24^2 \cdot b + 24 \cdot c + d = 0$
+      IV: $3 \cdot a \cdot 24^2 + 2 \cdot b \cdot 24 + c = 0$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: c3
+    prompt: Berechnen Sie die Koeffizienten der Funktion $h$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+    correct: [0.289..0.29, -10.42..-10.4, 0, 2000]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = \dfrac{125}{432} = 0,289...$
+      $b = -\dfrac{125}{12} = -10,4...$
+      $c = 0$
+      $d = 2\,000$
+    topic: B_P_4.1
+    suggested: [topic, range]
+  - id: d1
+    text: |
+      Bei einem Landeanflug eines Flugzeugs wurde die Außentemperatur in verschiedenen Höhen gemessen (siehe nachstehende Tabelle).
+
+      | Höhe über dem Meeresspiegel in m | 2 925 | 2 301 | 2 000 | 1 665 | 1 370 | 1 108 | 700 | 200 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Außentemperatur in °C | −5 | −4 | −2 | +1 | +3 | +5 | +8 | +8 |
+
+      Die Außentemperatur soll in Abhängigkeit von der Höhe über dem Meeresspiegel durch die lineare Funktion $T$ beschrieben werden.
+
+      $h$ … Höhe über dem Meeresspiegel in m
+      $T(h)$ … Außentemperatur in der Höhe $h$ in °C
+    prompt: Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $T$ auf.
+    type: self_assessed
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $T(h) = -0,0057 \cdot h + 10,43$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
