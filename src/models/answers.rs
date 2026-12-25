@@ -29,13 +29,10 @@ pub struct Week {
     pub wrong: i64,
 }
 
-#[derive(Debug, FromQueryResult)]
-pub struct ByTopic {
-    pub id: i64,
-    pub code: String,
-    pub name: String,
+#[derive(Debug, Default, FromQueryResult)]
+pub struct Totals {
     pub correct: i64,
-    pub wrong: i64,
+    pub total: i64,
 }
 
 /// An answer in the data export.
@@ -122,21 +119,15 @@ impl Model {
         Ok(Week::find_by_statement(statement).all(db).await?)
     }
 
-    /// Answers per topic, the most practised first.
+    /// How many answers were right and how many there are.
     ///
     /// # Errors
     /// When the query fails.
-    pub async fn by_topic(db: &DatabaseConnection, user_id: i64) -> ModelResult<Vec<ByTopic>> {
-        let sql = "
-            SELECT p.id, p.code, p.name,
-                count(*) FILTER (WHERE a.correct) AS correct,
-                count(*) FILTER (WHERE NOT a.correct) AS wrong
-            FROM answers a
-            JOIN items i ON i.id = a.item_id
-            JOIN topics p ON p.id = i.topic_id
-            WHERE a.user_id = $1
-            GROUP BY p.id ORDER BY count(*) DESC, p.position";
+    pub async fn totals(db: &DatabaseConnection, user_id: i64) -> ModelResult<Totals> {
+        let sql = "SELECT count(*) FILTER (WHERE correct) AS correct, count(*) AS total
+            FROM answers WHERE user_id = $1";
         let statement = Statement::from_sql_and_values(DbBackend::Postgres, sql, [user_id.into()]);
-        Ok(ByTopic::find_by_statement(statement).all(db).await?)
+        let totals = Totals::find_by_statement(statement).one(db).await?;
+        Ok(totals.unwrap_or_default())
     }
 }

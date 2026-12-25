@@ -16,6 +16,23 @@ pub struct Progress {
     pub failed: i64,
 }
 
+/// The subject area a competence code belongs to, as in the catalogues.
+#[must_use]
+pub fn area(code: &str) -> &'static str {
+    // Part B of the BHS catalogue continues the chapters of part A.
+    let chapter = code.strip_prefix("B_P_").unwrap_or(code);
+    match chapter.split([' ', '.']).next() {
+        Some("AG" | "2") => "Algebra und Geometrie",
+        Some("FA") => "Funktionale Abhängigkeiten",
+        Some("AN" | "4") => "Analysis",
+        Some("WS") => "Wahrscheinlichkeit und Statistik",
+        Some("1") => "Zahlen und Maße",
+        Some("3") => "Funktionale Zusammenhänge",
+        Some("5") => "Stochastik",
+        _ => "Weitere Themen",
+    }
+}
+
 impl Model {
     /// # Errors
     /// When there is no such topic or the query fails.
@@ -51,5 +68,23 @@ impl Model {
             [user_id.into(), school.into()],
         );
         Ok(Progress::find_by_statement(statement).all(db).await?)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::area;
+    use crate::content;
+
+    #[test]
+    fn every_topic_has_an_area() {
+        assert_eq!(area("AG 2.1"), "Algebra und Geometrie");
+        assert_eq!(area("3.10"), "Funktionale Zusammenhänge");
+        assert_eq!(area("B_P_5.2"), "Stochastik");
+        for codes in content::topics().unwrap().values() {
+            for code in codes.keys() {
+                assert_ne!(area(code), "Weitere Themen", "{code}");
+            }
+        }
     }
 }

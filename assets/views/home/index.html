@@ -7,6 +7,7 @@
       <h1>Übe für die Mathematik-Matura</h1>
       <p class="lead my-4">Echte Aufgaben der österreichischen Zentralmatura, mit sofortiger Auswertung und Lösungen. Kostenlos, weil Bildung ein Grundrecht ist.</p>
       <a class="btn btn-primary btn-lg me-2" href="/register">Registrieren</a> <a class="btn btn-outline-secondary btn-lg" href="/login">Anmelden</a>
+      <p class="text-body-secondary mt-4 mb-0">{{ ahs.questions }} Fragen aus {{ ahs.exams }} AHS-Prüfungen und {{ bhs.questions }} Fragen aus {{ bhs.exams }} BHS-Prüfungen</p>
     </div>
     <figure class="col-lg-6 mb-0">
       <div class="panel sample exam-text">
@@ -25,10 +26,22 @@
     </figure>
   </div>
 </div></div>
-<section class="band"><div class="container">
-  <div class="row g-4">
-    <div class="col-md-6"><h2 class="h4">Maturaaufgaben</h2><p class="mb-0">{{ ahs.questions }} Fragen aus {{ ahs.exams }} AHS-Prüfungen und {{ bhs.questions }} Fragen aus {{ bhs.exams }} BHS-Prüfungen, nach Prüfung oder Thema.</p></div>
-    <div class="col-md-6"><h2 class="h4">Lernfortschritt</h2><p class="mb-0">Du siehst, was du schon kannst und was du noch üben solltest.</p></div>
+<section class="band" id="auswertung"><div class="container">
+  <div class="row gx-lg-5 gy-4 align-items-center">
+    <div class="col-lg-5">
+      <h2>Du siehst, was du kannst und was noch fehlt</h2>
+      <p>Jede Antwort zählt für deine Auswertung. Sie zeigt für jedes Gebiet der Matura, wie viele Fragen du schon gelöst hast und wo du noch danebenliegst.</p>
+      <p>Daraus ergibt sich, was du als Nächstes üben solltest: Themen mit den meisten offenen Fehlern stehen ganz oben.</p>
+    </div>
+    <figure class="col-lg-7 mb-0">
+      <div class="panel sample">
+        <h3 class="h6">Nach Gebiet</h3>
+        {% include "home/areas.html" %}
+        <h3 class="h6 mt-4">Als Nächstes üben</h3>
+        {% include "home/weak.html" %}
+      </div>
+      <figcaption class="small text-body-secondary mt-2">Beispiel mit erfundenen Zahlen</figcaption>
+    </figure>
   </div>
 </div></section>
 <section class="band is-white" id="lehrer"><div class="container">

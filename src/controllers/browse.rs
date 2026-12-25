@@ -1,4 +1,6 @@
 //! Lists of questions, with the student's progress, and the achievements.
+use std::collections::HashSet;
+
 use loco_rs::{
     auth::session::{CurrentUser, Session},
     prelude::*,
@@ -87,7 +89,12 @@ async fn topic_index(
     session: Session,
     State(ctx): State<AppContext>,
 ) -> Result<Response> {
-    let topics = topics::Model::with_progress(&ctx.db, &user.school_type, user.id).await?;
+    let mut topics = topics::Model::with_progress(&ctx.db, &user.school_type, user.id).await?;
+    // Part B of the BHS catalogue goes to the areas of part A.
+    let mut areas: Vec<&str> = topics.iter().map(|t| topics::area(&t.code)).collect();
+    let mut seen = HashSet::new();
+    areas.retain(|area| seen.insert(*area));
+    topics.sort_by_key(|t| areas.iter().position(|a| *a == topics::area(&t.code)));
     let rows: Vec<_> = topics
         .iter()
         .map(|topic| {
@@ -95,6 +102,7 @@ async fn topic_index(
                 "url": format!("/topics/{}", topic.id),
                 "title": topic.name,
                 "note": topic.code,
+                "area": topics::area(&topic.code),
                 "total": topic.total,
                 "solved": topic.solved,
                 "failed": topic.failed,

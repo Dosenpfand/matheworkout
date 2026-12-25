@@ -6,7 +6,7 @@ use serde_json::{json, Value};
 
 use crate::{
     models::{
-        answers, assignments, items, learning_groups,
+        answers, assignments, items, learning_groups, topics,
         user_achievements::{self, ACHIEVEMENTS},
         users,
         videos::{self, CATEGORIES},
@@ -14,7 +14,7 @@ use crate::{
     views::layout::{assignment_rows, page},
 };
 
-const TOPICS_SHOWN: usize = 10;
+const WEAK_TOPICS_SHOWN: usize = 5;
 
 /// Examples for visitors; what the others take stays a surprise.
 const ACHIEVEMENTS_SHOWN: [&str; 6] = [
@@ -42,11 +42,53 @@ fn bars(rows: Vec<(Value, i64, i64)>) -> Value {
     json!(rows)
 }
 
+/// Rows for `home/areas.html`: solved, wrong and open questions per subject area.
+fn areas(topics: &[topics::Progress]) -> Value {
+    let mut areas: Vec<(&str, i64, i64, i64)> = Vec::new();
+    for topic in topics {
+        let name = topics::area(&topic.code);
+        let at = areas.iter().position(|a| a.0 == name).unwrap_or_else(|| {
+            areas.push((name, 0, 0, 0));
+            areas.len() - 1
+        });
+        areas[at].1 += topic.solved;
+        areas[at].2 += topic.failed;
+        areas[at].3 += topic.total;
+    }
+    let rows: Vec<_> = areas
+        .into_iter()
+        .map(|(name, solved, failed, total)| area_row(name, solved, failed, total))
+        .collect();
+    json!(rows)
+}
+
+fn area_row(name: &str, solved: i64, failed: i64, total: i64) -> Value {
+    json!({ "name": name, "solved": solved, "failed": failed, "total": total })
+}
+
+/// The topics with the most questions that were tried but never solved.
+fn weak_topics(mut topics: Vec<topics::Progress>) -> Value {
+    topics.retain(|t| t.failed > 0);
+    topics.sort_by_key(|t| std::cmp::Reverse(t.failed));
+    let rows: Vec<_> = topics
+        .iter()
+        .take(WEAK_TOPICS_SHOWN)
+        .map(|t| {
+            json!({
+                "name": t.name,
+                "code": t.code,
+                "failed": t.failed,
+                "url": format!("/random?topic={}", t.id),
+            })
+        })
+        .collect();
+    json!(rows)
+}
+
 async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
-    let topics = answers::Model::by_topic(&ctx.db, user.id).await?;
+    let answers::Totals { correct, total } = answers::Model::totals(&ctx.db, user.id).await?;
+    let topics = topics::Model::with_progress(&ctx.db, &user.school_type, user.id).await?;
     let weeks = answers::Model::by_week(&ctx.db, user.id).await?;
-    let correct: i64 = topics.iter().map(|t| t.correct).sum();
-    let total = correct + topics.iter().map(|t| t.wrong).sum::<i64>();
     let names = user_achievements::Model::names(&ctx.db, user.id).await?;
     let earned: Vec<_> = ACHIEVEMENTS
         .iter()
@@ -57,15 +99,6 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
         .await?
         .into_iter()
         .filter(|a| a.current)
-        .collect();
-    let topic_rows = topics
-        .into_iter()
-        .take(TOPICS_SHOWN)
-        .map(|t| {
-            let row =
-                json!({ "label": t.code, "title": t.name, "url": format!("/topics/{}", t.id) });
-            (row, t.correct, t.wrong)
-        })
         .collect();
     let week_rows = weeks
         .into_iter()
@@ -79,7 +112,10 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
         "correct": correct,
         "percent": if total == 0 { 0 } else { correct * 100 / total },
         "weeks": bars(week_rows),
-        "topics": bars(topic_rows),
+        "areas": areas(&topics),
+        "solved": topics.iter().map(|t| t.solved).sum::<i64>(),
+        "questions": topics.iter().map(|t| t.total).sum::<i64>(),
+        "weak_topics": weak_topics(topics),
         "achievements": earned,
         "assignments": assignment_rows(&current),
         "groups": memberships.iter().map(|g| json!({
@@ -113,6 +149,17 @@ async fn index(
         let data = json!({
             "ahs": count("ahs"),
             "bhs": count("bhs"),
+            "areas": [
+                area_row("Algebra und Geometrie", 41, 9, 84),
+                area_row("Funktionale Abhängigkeiten", 58, 12, 110),
+                area_row("Analysis", 22, 17, 78),
+                area_row("Wahrscheinlichkeit und Statistik", 35, 6, 72),
+            ],
+            "weak_topics": [
+                { "name": "Ableitungsfunktion und Stammfunktion", "code": "AN 3.1", "failed": 6 },
+                { "name": "Änderungsraten im Kontext", "code": "AN 1.3", "failed": 4 },
+                { "name": "Lineare Gleichungssysteme", "code": "AG 2.5", "failed": 3 },
+            ],
             "achievements": examples,
             "achievements_total": ACHIEVEMENTS.len(),
         });

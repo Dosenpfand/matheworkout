@@ -89,12 +89,19 @@ main:has(.band) + .site-footer { margin-top: 0; border-top: 0; }
 .action.is-main:hover, .action.is-main:focus-visible { background: var(--brand-dark); }
 .figure-large { font-size: 2.5rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
 
+.areas li + li { margin-top: 1rem; }
+.areas .bar-progress { height: .75rem; }
+.weak li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--bs-border-color); }
+.weak li:first-child { border-top: 0; padding-top: 0; }
+
 /* Lists of exams, topics and tasks */
 .rows { padding: 0; overflow: hidden; list-style: none; }
 .rows > * { display: flex; align-items: center; gap: .5rem 1.25rem; padding: .85rem clamp(1rem, 3vw, 1.5rem); border-top: 1px solid var(--bs-border-color); color: inherit; }
 .rows > :first-child { border-top: 0; }
 a.row-link { text-decoration: none; }
 a.row-link:hover, a.row-link:focus-visible { background: var(--brand-tint); }
+.panel.rows > h2.row-heading { margin: 0; padding-block: .75rem; background: var(--ground); font-size: 1rem; }
+.areas, .weak { margin-top: .75rem; }
 .row-progress { flex: 0 0 11rem; font-size: .9rem; color: var(--bs-secondary-color); }
 .task-row { align-items: baseline; }
 .task-number { flex: 0 0 1.75rem; text-align: right; color: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }

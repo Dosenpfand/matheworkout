@@ -1,0 +1,7 @@
+{# The topics to practise next; without `url` they are only an example. #}
+<ul class="weak list-unstyled mb-0">
+  {% for topic in weak_topics %}<li>
+    <span><strong>{{ topic.name }}</strong><br><span class="text-body-secondary small">{{ topic.code }}, {% if topic.failed == 1 %}eine Frage{% else %}{{ topic.failed }} Fragen{% endif %} noch falsch</span></span>
+    {% if topic.url %}<a class="btn btn-outline-primary btn-sm" href="{{ topic.url }}" aria-label="{{ topic.name }} üben">Üben</a>{% endif %}
+  </li>{% endfor %}
+</ul>

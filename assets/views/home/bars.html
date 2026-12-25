@@ -4,7 +4,7 @@
   <tbody>
   {% for row in rows %}
     <tr>
-      <th scope="row" class="fw-normal text-nowrap">{% if row.url %}<a href="{{ row.url }}" title="{{ row.title }}">{{ row.label }}</a>{% else %}{{ row.label }}{% endif %}</th>
+      <th scope="row" class="fw-normal text-nowrap">{{ row.label }}</th>
       <td><span class="bar" aria-hidden="true">{% if row.correct > 0 %}<i class="bar-correct" style="width: {{ row.correct_width }}%"></i>{% endif %}{% if row.wrong > 0 %}<i class="bar-wrong" style="width: {{ row.wrong_width }}%"></i>{% endif %}</span></td>
       <td class="text-end">{{ row.correct }}</td>
       <td class="text-end">{{ row.wrong }}</td>

@@ -4,7 +4,8 @@
 <h1 class="mb-4">{{ heading }}</h1>
 {% if rows | length == 0 %}<p>Hier gibt es noch keine Aufgaben.</p>{% else %}
 <div class="panel rows">
-  {% for row in rows %}
+  {% set_global area = "" %}{% for row in rows %}
+  {% if row.area and row.area != area %}{% set_global area = row.area %}<h2 class="row-heading">{{ row.area }}</h2>{% endif %}
   <a class="row-link" href="{{ row.url }}">
     <span class="flex-grow-1"><strong>{{ row.title }}</strong> <span class="text-body-secondary">{{ row.note }}</span></span>
     <span class="row-progress">{{ row.solved }} von {{ row.total }} gelöst
