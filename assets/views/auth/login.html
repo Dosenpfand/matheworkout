@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Anmelden – matheworkout{% endblock title %}
+{% block content %}
+<h1>Anmelden</h1>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/login">
+  <input type="hidden" name="return_to" value="{{ return_to }}">
+  <label>E-Mail-Adresse <input type="email" name="email" value="{{ email | default(value='') }}" autocomplete="username" required></label>
+  <label>Passwort <input type="password" name="password" autocomplete="current-password" required></label>
+  <button>Anmelden</button>
+</form>
+<a href="/forgot">Passwort vergessen?</a>
+{% endblock content %}

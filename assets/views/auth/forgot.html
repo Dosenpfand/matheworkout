@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Passwort vergessen – matheworkout{% endblock title %}
+{% block content %}
+<h1>Passwort vergessen</h1>
+<form method="post" action="/forgot">
+  <label>E-Mail-Adresse <input type="email" name="email" autocomplete="username" required></label>
+  <button>Link anfordern</button>
+</form>
+{% endblock content %}

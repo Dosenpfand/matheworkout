@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Registrieren – matheworkout{% endblock title %}
+{% block content %}
+<h1>Registrieren</h1>
+<form method="post" action="/register">
+  <label>Vorname <input name="first_name" value="{{ form.first_name | default(value='') }}" autocomplete="given-name" required></label>
+  {% if errors.first_name %}<p class="text-danger">{{ errors.first_name }}</p>{% endif %}
+  <label>Nachname <input name="last_name" value="{{ form.last_name | default(value='') }}" autocomplete="family-name" required></label>
+  {% if errors.last_name %}<p class="text-danger">{{ errors.last_name }}</p>{% endif %}
+  <label>E-Mail-Adresse <input type="email" name="email" value="{{ form.email | default(value='') }}" autocomplete="username" required></label>
+  {% if errors.email %}<p class="text-danger">{{ errors.email }}</p>{% endif %}
+  <label>Passwort <input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+  {% if errors.password %}<p class="text-danger">{{ errors.password }}</p>{% endif %}
+  <label>Passwort wiederholen <input type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label>
+  {% if errors.password_confirmation %}<p class="text-danger">{{ errors.password_confirmation }}</p>{% endif %}
+  <label>Rolle <select name="role"><option value="student">Schüler:in</option><option value="teacher"{% if form.role | default(value='') == "teacher" %} selected{% endif %}>Lehrer:in</option></select></label>
+  {% if errors.role %}<p class="text-danger">{{ errors.role }}</p>{% endif %}
+  <label>Schultyp <select name="school_type"><option value="ahs">AHS</option><option value="bhs"{% if form.school_type | default(value='') == "bhs" %} selected{% endif %}>BHS</option></select></label>
+  {% if errors.school_type %}<p class="text-danger">{{ errors.school_type }}</p>{% endif %}
+  <button>Registrieren</button>
+</form>
+{% endblock content %}

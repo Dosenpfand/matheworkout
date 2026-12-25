@@ -1,0 +1,57 @@
+[workspace]
+
+[package]
+name = "matheworkout"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "matheworkout-cli"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[workspace.dependencies]
+loco-rs = { version = "1.4", default-features = false }
+
+[dependencies]
+loco-rs = { workspace = true , features = ["auth_session", "cli", "with-db", "cache_inmem", "worker", "db-postgres", "compression", "generators", "mailer"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+tokio = { version = "1.45", default-features = false, features = [
+  "rt-multi-thread",
+] }
+async-trait = { version = "0.1" }
+axum = { version = "0.8" }
+tracing = { version = "0.1" }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+migration = { path = "migration" }
+sea-orm = { version = "2.0", features = [
+  "sqlx-postgres",
+  "runtime-tokio-rustls",
+  "macros",
+] }
+chrono = { version = "0.4" }
+validator = { version = "0.20" }
+uuid = { version = "1.6", features = ["v4"] }
+include_dir = { version = "0.7" }
+
+[[bin]]
+name = "matheworkout-cli"
+path = "src/bin/main.rs"
+required-features = []
+
+[dev-dependencies]
+# `testing-core` leaves out the HTML selector assertions (`assert_css_*`);
+# switch to `testing` to get them, at the cost of a slower first `cargo test`.
+loco-rs = { workspace = true, features = ["testing"] }
+
+# Dependencies build without debug info. Your own crates keep it, so
+# breakpoints and backtraces in app code work as before; this roughly halves
+# the size of target/.
+[profile.dev.package."*"]
+debug = false
+
+# Password hashing is deliberately slow; unoptimised it dominates the test time.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

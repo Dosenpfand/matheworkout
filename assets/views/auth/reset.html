@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Neues Passwort – matheworkout{% endblock title %}
+{% block content %}
+<h1>Neues Passwort setzen</h1>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+<form method="post">
+  <label>Neues Passwort <input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+  <label>Passwort wiederholen <input type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label>
+  <button>Passwort speichern</button>
+</form>
+{% endblock content %}

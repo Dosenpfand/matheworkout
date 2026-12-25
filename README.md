@@ -1,60 +1,23 @@
 # MatheWorkout
 
-Practice for the Austrian high school certificate exam (matura) in maths.
+Practice for the Austrian high school certificate exam (Matura) in maths.
+Live at [matheworkout.at](https://matheworkout.at/).
 
-## Run
+Built with [Loco](https://loco.rs) (Rust), Postgres, server-rendered Tera templates, HTMX and KaTeX.
 
-```
-export FLASK_APP=app/__init__.py
-export FLASK_DEBUG=1
-flask fab create-admin
-flask run
-```
+## Run locally
 
-## Setup local development
-Dependencies are managed with [uv](https://docs.astral.sh/uv/) (`pyproject.toml` and `uv.lock`).
-Install all dependencies including the development ones
-```
-uv sync
-```
-(add new ones with `uv add <package>`, update the lock file with `uv lock --upgrade`) and install the pre-commit hooks
-```
-pre-commit install
+```sh
+docker run -d --name matheworkout-pg -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_USER=loco -e POSTGRES_PASSWORD=loco -e POSTGRES_DB=matheworkout_development postgres:18-alpine
+docker run -d --name matheworkout-mail -p 1025:1025 -p 8025:8025 axllent/mailpit
+cargo loco start --server-and-worker   # http://localhost:5150, mail at http://localhost:8025
 ```
 
-## Migrate database schema
+## Test
+
+```sh
+docker exec matheworkout-pg createdb -U loco matheworkout_test
+cargo test
+cargo clippy --all-targets -- -D warnings
 ```
-flask db migrate -m "message."
-flask db upgrade
-```
-
-## Redeploy from backup
-
-Create database and user:
-```bash
-sudo -u postgres psql
-# create database matheueben;
-# create user mathesuper with encrypted password '123456';
-# grant all privileges on database matheueben to mathesuper;
-# alter database matheueben owner to mathesuper;
-```
-
-Import database backup:
-```bash
-sudo -u postgres psql matheueben < backup.sql
-```
-
-or in the container:
-```bash
-psql -U db_user -h postgres -p 5432 -d db_database < backup.sql
-```
-
-Clean up database:
-```bash
-flask fab security-cleanup
-flask fab create-db
-```
-
-## Live instance
-
-A live instance of the project is reachable at [matheworkout.at](https://matheworkout.at/).

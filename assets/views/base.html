@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}matheworkout{% endblock title %}</title>
+</head>
+<body>
+<header>
+  <a href="/">matheworkout</a>
+  {% if user %}
+  <span>{{ user.first_name }}</span>
+  <form method="post" action="/logout"><button>Abmelden</button></form>
+  {% else %}
+  <a href="/login">Anmelden</a> <a href="/register">Registrieren</a>
+  {% endif %}
+</header>
+<main>
+  {% if flash %}<div class="alert alert-{{ flash.level }}" role="alert">{{ flash.text }}</div>{% endif %}
+  {% block content %}{% endblock content %}
+</main>
+</body>
+</html>
