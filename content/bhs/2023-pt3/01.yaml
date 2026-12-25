@@ -1,0 +1,65 @@
+title: Straßenrad-WM
+text: Die Straßenrad-WM 2018 in Tirol führte unter anderem durch den Innsbrucker Stadtteil Hötting.
+figures:
+  hoehe: {page: 3, box: [113, 496, 518, 693]}
+  loesung-hoehe: {from: LO, page: 4, box: [116, 394, 523, 590]}
+  geschwindigkeit: {page: 4, box: [93, 149, 298, 250]}
+  weg: {page: 4, box: [93, 255, 298, 356]}
+items:
+  - id: a1
+    text: |
+      Der Streckenabschnitt mit der größten Steigung heißt *Höttinger Höll*. Dort beträgt die maximale Steigung 25 %.
+
+      Jemand vergleicht diese Steigung mit jener auf der *Kitzbüheler Streif*.
+
+      Der Streckenabschnitt auf der Kitzbüheler Streif mit der größten Steigung heißt *Mausefalle*. Dort beträgt der maximale Steigungswinkel 40,4°.
+    prompt: Überprüfen Sie nachweislich, ob die maximale Steigung der Mausefalle größer als jene der Höttinger Höll ist.
+    type: self_assessed
+    solution: $\tan(40,4°) = 0,851... > 0,25$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: Die Steigung entlang eines 7,9 km langen Teilabschnitts wird modellhaft als konstant mit 5,7 % angenommen.
+    prompt: Berechnen Sie den Höhenunterschied auf diesem Teilabschnitt in Metern.
+    type: number
+    sentence: __1__ m
+    correct: [449.5..450.3]
+    solution: |
+      Steigungswinkel $\alpha$ auf diesem Teilabschnitt:
+      $\alpha = \arctan(0,057) = 3,26...°$
+
+      Höhenunterschied $\Delta h$ auf diesem Teilabschnitt:
+      $\Delta h = 7\,900 \cdot \sin(\alpha) = 449,57...$
+      Der Höhenunterschied auf diesem Teilabschnitt beträgt rund 449,6 m.
+
+      *Da $\sin(\arctan(0,057)) \approx 0,057$ gilt, ist auch folgende Berechnung als richtig zu werten:*
+      $7\,900 \cdot 0,057 = 450,3$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für einen bestimmten Teilabschnitt kann die Höhe über dem Meeresspiegel in Abhängigkeit vom zurückgelegten Weg $x$ durch die Funktion $h$ modelliert werden (siehe nachstehende Abbildung).
+
+      ![Graph von h; waagrechte Achse x in km von 0 bis 35, senkrechte Achse h(x) in m bis 1 100. Der Graph beginnt bei x = 0 in der Höhe von etwa 580 m und verläuft unter anderem durch etwa (5|650), (10|930), (11,5|1 040), (15|750), (20|580), (24|890), (25|830) und (30|580). Er endet bei etwa x = 31,5.](fig:hoehe)
+
+      Im Intervall $[5;\ 15]$ gibt es genau eine Stelle $x_1$, an der gilt: $h'(x_1) = 0$ und $h''(x_1) < 0$
+    prompt: Kennzeichnen Sie in der obigen Abbildung den zugehörigen Punkt $P = (x_1 \mid h(x_1))$ auf dem Graphen von $h$.
+    type: self_assessed
+    solution: "![P ist der Hochpunkt des Graphen bei etwa x = 11,5 in der Höhe von etwa 1 040 m.](fig:loesung-hoehe)"
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: Von den zwei Radrennfahrern $R_1$ und $R_2$ werden die auf verschiedenen Streckenabschnitten aufgezeichneten Weg-Zeit- und Geschwindigkeit-Zeit-Diagramme verglichen.
+    prompt: Ordnen Sie den beiden Diagrammen jeweils die zutreffende Aussage aus A bis D zu.
+    type: match
+    rows:
+      - "![Diagramm mit der Zeit in Sekunden auf der waagrechten und der Geschwindigkeit in Metern pro Sekunde auf der senkrechten Achse. Der Graph von R₁ ist eine waagrechte Gerade oberhalb der Zeitachse. Der Graph von R₂ ist eine ansteigende Gerade, die schon am Beginn über jener von R₁ liegt.](fig:geschwindigkeit)"
+      - "![Diagramm mit der Zeit in Sekunden auf der waagrechten und dem Weg in Metern auf der senkrechten Achse. Die Graphen von R₁ und R₂ sind ansteigende Geraden, die als zueinander parallel gekennzeichnet sind. Die Gerade von R₁ liegt über jener von R₂.](fig:weg)"
+    options:
+      - $R_1$ und $R_2$ fahren mit der gleichen Geschwindigkeit.
+      - $R_1$ befindet sich im Stillstand und $R_2$ beschleunigt.
+      - Die Geschwindigkeit von $R_1$ ist zu jedem Zeitpunkt höher als jene von $R_2$.
+      - Die Geschwindigkeit von $R_1$ ist konstant und $R_2$ beschleunigt.
+    correct: [D, A]
+    topic: "4.2"
+    suggested: [topic]

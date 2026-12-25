@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="190pt" height="191pt" viewBox="0 0 190 191">
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00143125 -0.00010625 C 0.00143125 -50.097762 -40.61185 -90.711044 -90.7056 -90.711044 C -140.803256 -90.711044 -181.416538 -50.097762 -181.416538 -0.00010625 C -181.416538 50.093644 -140.803256 90.706925 -90.7056 90.706925 C -40.61185 90.706925 0.00143125 50.093644 0.00143125 -0.00010625 Z M 0.00143125 -0.00010625 " transform="matrix(1, 0, 0, -1, 185.3306, 96.0038)"/>
+<path fill="none" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.0005 -0.00010625 L 90.707531 0.0428625 " transform="matrix(1, 0, 0, -1, 94.6245, 96.0038)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 96.890625 96.003906 C 96.890625 97.257812 95.871094 98.273438 94.625 98.273438 C 93.371094 98.273438 92.355469 97.257812 92.355469 96.003906 C 92.355469 94.757812 93.371094 93.734375 94.625 93.734375 C 95.871094 93.734375 96.890625 94.757812 96.890625 96.003906 "/>
+</svg>

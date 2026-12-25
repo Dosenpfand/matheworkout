@@ -1,0 +1,88 @@
+title: Ruderboot
+text: |
+  In der nachstehenden Abbildung ist der zur $y$-Achse symmetrische Querschnitt eines Ruderboots modellhaft dargestellt.
+
+  ![Koordinatensystem mit x und y in m. Die Wasseroberfläche liegt auf der x-Achse. Rechts verläuft der Graph von f vom Punkt P knapp rechts der y-Achse unter Wasser hinauf bis N auf der x-Achse bei x = 1. Von N führt der strichlierte Graph von g steil hinauf zum Punkt A, der über Wasser liegt. Links ist der Querschnitt gespiegelt.](fig:querschnitt)
+
+  Der Graph der Funktion $f$ ist die Begrenzungslinie des Querschnitts vom Punkt $P$ bis zum Punkt $N$.
+  Der Graph der quadratischen Funktion $g$ ist die Begrenzungslinie des Querschnitts vom Punkt $N$ bis zum Punkt $A$.
+
+  Für die Funktion $f$ gilt:
+  $f(x) = 1,6 \cdot x^3 - 2,4 \cdot x^2 + 1,7 \cdot x - 0,9$
+figures:
+  querschnitt: {page: 9, box: [173, 169, 448, 373]}
+  verbindung: {page: 10, box: [298, 55, 565, 259]}
+  ruder: {page: 10, box: [113, 346, 525, 563]}
+items:
+  - id: a1
+    text: |
+      Im Punkt $N = (1 \mid 0)$ haben die Funktionen $f$ und $g$ die gleiche Steigung.
+      Der Graph von $g$ verläuft durch den Punkt $A = (1,05 \mid 0,35)$.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der quadratischen Funktion $g$.
+    type: self_assessed
+    solution: |
+      $g(x) = a \cdot x^2 + b \cdot x + c$
+      $g'(x) = 2 \cdot a \cdot x + b$
+
+      I: $g(1,05) = 0,35$
+      II: $g(1) = 0$
+      III: $g'(1) = f'(1) = 1,7$
+
+      *oder:*
+
+      I: $a \cdot 1,05^2 + b \cdot 1,05 + c = 0,35$
+      II: $a \cdot 1^2 + b \cdot 1 + c = 0$
+      III: $2 \cdot a \cdot 1 + b = 1,7$
+    topic: "4.4"
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Berechnen Sie die Koeffizienten von $g$.
+
+      $g(x) = a \cdot x^2 + b \cdot x + c$
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [106, -210.3, 104.3]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = 106$
+      $b = -210,3$
+      $c = 104,3$
+    topic: "2.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung sind der Wendepunkt $W_1$ der Funktion $f$ sowie der Wendepunkt $W_2$ der zu $f$ symmetrischen Funktion $h$ eingezeichnet.
+      Zwischen den Punkten $W_1$ und $W_2$ soll eine horizontale Verbindung $s$ angebracht werden.
+
+      ![Querschnitt des Boots im Koordinatensystem mit x und y in m. Unterhalb der x-Achse liegen rechts der Graph von f mit dem Punkt W₁ und links der Graph von h mit dem Punkt W₂. Die waagrechte Strecke s verbindet W₂ und W₁.](fig:verbindung)
+    prompt: Berechnen Sie mithilfe der Funktion $f$ die Länge von $s$.
+    type: number
+    sentence: $s =$ __1__ m
+    correct: [1]
+    solution: |
+      $f''(x) = 0$ *oder* $9,6 \cdot x - 4,8 = 0$
+      $x = 0,5$
+      $s = 2 \cdot 0,5$ m $= 1$ m
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die beiden Ruder tauchen unter dem Winkel $\alpha$ in das Wasser ein (siehe nachstehende Abbildung).
+
+      ![Querschnitt des Boots im Koordinatensystem mit x und y in m. Die waagrechte Oberkante endet rechts im Punkt A = (1,05|0,35) und links im gespiegelten Punkt. Durch jeden dieser beiden Punkte verläuft ein Ruder, das nach außen zum Wasser abfällt und mit der Oberkante den Winkel α einschließt. Das Stück jedes Ruders vom Bootsrand bis zum inneren, oberen Ende hat die Länge b. Die inneren Enden der beiden Ruder haben den waagrechten Abstand d und liegen symmetrisch zur y-Achse.](fig:ruder)
+    prompt: Kreuzen Sie die richtige Formel zur Berechnung des Winkels $\alpha$ an.
+    type: choice
+    pick: 1
+    options:
+      - $\alpha = \arccos\left(\dfrac{1,05 - 0,5 \cdot d}{b}\right)$
+      - $\alpha = \arctan\left(\dfrac{1,05 - d}{b}\right)$
+      - $\alpha = \arcsin\left(\dfrac{0,35}{b}\right)$
+      - $\alpha = \arccos\left(\dfrac{b}{1,05}\right)$
+      - $\alpha = \arcsin\left(\dfrac{1,05 - 0,5 \cdot d}{b}\right)$
+    correct: [1]
+    topic: "2.12"
+    suggested: [topic]

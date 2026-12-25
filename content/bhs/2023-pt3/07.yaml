@@ -1,0 +1,117 @@
+title: Puzzles
+figures:
+  baum: {page: 18, box: [140, 145, 500, 391]}
+  loesung-baum: {from: LO, page: 16, box: [143, 58, 503, 302]}
+items:
+  - id: a1
+    text: |
+      Bei einem sogenannten *Rundpuzzle* werden die Teile in Ringen aneinandergelegt.
+      Der innerste Ring besteht aus 4 Teilen. Die Anzahl der Teile jedes Ringes ist in der nachstehenden Tabelle angegeben.
+
+      | $n$ (Nummer des Ringes – von innen aus gezählt) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | $r_n$ (Anzahl der Teile im $n$-ten Ring) | 4 | 10 | 16 | 22 | 32 | 36 | 38 | 42 |
+
+      Die Anzahl der Teile im jeweiligen Ring kann durch die Folge $(r_n)$ beschrieben werden.
+    prompt: Begründen Sie, warum sich die Anzahl der Teile im $n$-ten Ring bis $n = 4$ durch eine arithmetische Folge beschreiben lässt.
+    type: self_assessed
+    solution: Es handelt sich um eine arithmetische Folge, weil (bis $n = 4$) jeder Ring um 6 Teile mehr hat als der vorige.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    prompt: Weisen Sie nach, dass sich die Anzahl der Teile im $n$-ten Ring ab $n = 5$ nicht mehr durch eine arithmetische Folge beschreiben lässt.
+    type: self_assessed
+    solution: Im 5. Ring befinden sich 32 Teile, das sind um 10 (und nicht um 6) mehr als im 4. Ring.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a3
+    text: |
+      Die gesamte Anzahl aller Teile bis zum $n$-ten Ring kann bis $n = 4$ mithilfe der nachstehenden Formel berechnet werden.
+
+      $s_n = k \cdot n^2 + \ell \cdot n$
+      $s_n$ … gesamte Anzahl der Teile in den ersten $n$ Ringen
+      $n$ … Anzahl der Ringe
+      $k, \ell$ … Parameter
+
+      Es gilt: $s_1 = 4$ und $s_2 = 14$
+    prompt: Berechnen Sie die Parameter $k$ und $\ell$.
+    type: number
+    sentence: |
+      $k =$ __1__
+      $\ell =$ __2__
+    correct: [3, 1]
+    solution: |
+      I: $k \cdot 1^2 + \ell \cdot 1 = 4$
+      II: $k \cdot 2^2 + \ell \cdot 2 = 14$
+
+      Berechnung mittels Technologieeinsatz:
+      $k = 3$
+      $\ell = 1$
+    topic: "2.7"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Vom Hersteller $B$ gibt es Puzzles, deren Teilezahlen der Folge $(b_n)$ entsprechen.
+      $b_1$ ist dabei die Teilezahl des größten Puzzles (d. h. des Puzzles mit den meisten Teilen).
+
+      $b_n = 4\,000 \cdot q^{n-1} \quad$ mit $\quad n \leq 6$
+
+      Das fünftgrößte Puzzle ($n = 5$) hat 250 Teile.
+    prompt: Ermitteln Sie den Parameter $q$.
+    type: number
+    sentence: $q =$ __1__
+    correct: [0.5]
+    solution: |
+      $4\,000 \cdot q^{5-1} = 250$
+      $q = \sqrt[4]{\dfrac{250}{4\,000}} = 0,5$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      Das fünftgrößte Puzzle des Herstellers $C$ hat doppelt so viele Teile wie das fünftgrößte Puzzle des Herstellers $B$. Dieses Verhältnis gilt für alle Puzzlegrößen.
+
+      Die Teilezahlen der Puzzles des Herstellers $C$ entsprechen der Folge $(c_n)$.
+    prompt: Kreuzen Sie das auf die Folge $(c_n)$ zutreffende Bildungsgesetz an.
+    type: choice
+    pick: 1
+    options:
+      - $c_n = 4\,000 \cdot q^{2 \cdot n - 1}$
+      - $c_n = 4\,000 \cdot q^{2 \cdot (n-1)}$
+      - $c_n = 4\,000 \cdot (2 \cdot q)^{n-1}$
+      - $c_n = (4\,000 \cdot 2) \cdot q^{n-1}$
+      - $c_n = 4\,000 \cdot q^{(n-1)^2}$
+    correct: [4]
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei einem Puzzle für Kinder sind noch 4 Lücken für jeweils 1 Teil frei.
+
+      Andreas nimmt eines der 4 Teile und versucht so oft, es in jede der Lücken zu legen, bis er die richtige Lücke gefunden hat.
+      Dieser Vorgang wird bis zur 3. Lücke durch das nachstehende Baumdiagramm beschrieben.
+
+      ![Baumdiagramm mit drei Stufen für die 1., 2. und 3. Lücke. In jeder Stufe führt ein Ast nach links zu „passt“ und einer nach rechts zu „passt nicht“; nur von „passt nicht“ geht es weiter. An den Ästen zu „passt nicht“ stehen von oben nach unten 3/4, 2/3 und 1/2. An den drei Ästen zu „passt“ stehen leere Kästchen.](fig:baum)
+    prompt: Tragen Sie im obigen Baumdiagramm die fehlenden Wahrscheinlichkeiten in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      Kästchen bei der 1. Lücke: __1__
+      Kästchen bei der 2. Lücke: __2__
+      Kästchen bei der 3. Lücke: __3__
+    correct: [0.25, 0.33..0.334, 0.5]
+    solution: "![In den Kästchen stehen von oben nach unten 1/4, 1/3 und 1/2.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Lena wählt ein Teil zufällig aus und betrachtet die folgenden zwei Ereignisse:
+
+      $E_1$ … „das Teil passt in die 1. Lücke“
+      $E_2$ … „das Teil passt nicht in die 1. Lücke, aber es passt in die 2. Lücke“
+    prompt: Zeigen Sie, dass die Wahrscheinlichkeit für das Ereignis $E_1$ gleich groß wie die Wahrscheinlichkeit für das Ereignis $E_2$ ist.
+    type: self_assessed
+    solution: |
+      $P(E_1) = \dfrac{1}{4}$
+      $P(E_2) = \dfrac{3}{4} \cdot \dfrac{1}{3} = \dfrac{1}{4}$
+      Die beiden Wahrscheinlichkeiten sind gleich groß.
+    topic: "5.4"
+    suggested: [topic]

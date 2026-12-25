@@ -1,0 +1,95 @@
+title: Käse
+figures:
+  koordinatensystem: {page: 5, box: [138, 356, 500, 562]}
+  loesung-graph: {from: LO, page: 6, box: [138, 331, 503, 535]}
+  eiweiss: {page: 6, box: [120, 110, 517, 322]}
+items:
+  - id: a1
+    text: |
+      Bei der Herstellung von Käse werden verschiedene Enzyme verwendet.
+
+      Die Masse eines bestimmten Enzyms nimmt mit der Zeit exponentiell ab.
+
+      Zu Beginn der Beobachtung ($t = 0$) betrug die Masse 0,19 µg, nach 15 Wochen betrug die Masse 0,06 µg.
+
+      Die Masse des Enzyms in µg soll in Abhängigkeit von der Zeit $t$ in Wochen näherungsweise durch die Exponentialfunktion $f$ beschrieben werden.
+    prompt: |
+      Stellen Sie eine Gleichung der Exponentialfunktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: |
+      $f(t) = a \cdot b^t$
+
+      $a = 0,19$
+
+      $f(15) = 0,06$ *oder* $0,19 \cdot b^{15} = 0,06$
+      $b = \sqrt[15]{\dfrac{0,06}{0,19}} = 0,926...$
+
+      $f(t) = 0,19 \cdot 0,926...^t$
+
+      *oder:*
+
+      $f(t) = 0,19 \cdot e^{-0,0768... \cdot t}$
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der Exponentialfunktion $f$ im Intervall $[0;\ 15]$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter; waagrechte Achse t in Wochen von 0 bis 15, senkrechte Achse Masse in µg von 0 bis 0,2 mit Gitterlinien im Abstand 0,01.](fig:koordinatensystem)
+    type: self_assessed
+    solution: "![Der Graph von f fällt von (0|0,19) über etwa (6|0,12) bis (15|0,06) und wird dabei immer flacher.](fig:loesung-graph)"
+    topic: "3.5"
+    suggested: [topic]
+  - id: a3
+    text: |
+      Zum Volumen eines anderen Enzyms wurden die nachstehenden Daten ermittelt.
+
+      | Zeit in Wochen | 0 | 2 | 15 |
+      |:---|:---:|:---:|:---:|
+      | Volumen in ml | 0,040 | 0,033 | 0,034 |
+    prompt: Begründen Sie anhand der Daten aus der obigen Tabelle, warum das Volumen in Abhängigkeit von der Zeit **nicht** durch ein lineares Modell beschrieben werden kann.
+    type: self_assessed
+    solution: |
+      Da das Volumen zuerst abnimmt, aber zwischen der 2. und 15. Woche wieder zunimmt, kann der Zusammenhang nicht durch ein lineares Modell beschrieben werden.
+
+      *Auch eine rechnerische Überprüfung (z. B. mittels Geradengleichung oder Berechnung der Differenzenquotienten) ist als richtig zu werten.*
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei der Reifung eines Käses einer bestimmten Sorte ändert sich dessen Eiweißgehalt.
+      In der nachstehenden Abbildung ist die zeitliche Entwicklung des Eiweißgehalts während der Reifung als Graph der linearen Funktion $E$ dargestellt.
+
+      ![Koordinatensystem; waagrechte Achse Reifedauer in Wochen von 0 bis 22, senkrechte Achse Eiweißgehalt in Prozent von 0 bis 35. Der Graph von E ist eine fallende Gerade durch die Punkte (0|35), (10|30) und (20|25).](fig:eiweiss)
+    prompt: |
+      Stellen Sie eine Gleichung der linearen Funktion $E$ auf.
+
+      $E(t) =$ ?
+    type: self_assessed
+    solution: |
+      $E(t) = -0,5 \cdot t + 35$
+      $t$ … Reifedauer in Wochen
+      $E(t)$ … Eiweißgehalt bei der Reifedauer $t$ in Prozent
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei Käse ist die Gesamtmasse die Summe aus der Trockenmasse und der Masse an enthaltenem Wasser.
+
+      Jemand kauft ein Käsestück mit einer Gesamtmasse von 120 g.
+      Der Wasseranteil dieses Käsestücks beträgt 35 %.
+      Auf der Verpackung wird der Fettanteil in der Trockenmasse mit 40 % angegeben.
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die Trockenmasse beträgt 85 g.
+      - Die Fettmasse beträgt 35 g.
+      - Der Fettanteil an der Gesamtmasse beträgt 26 %.
+      - Der Anteil der Trockenmasse an der Gesamtmasse beträgt 60 %.
+      - Die Wassermasse beträgt 30 g.
+    correct: [3]
+    topic: "1.5"
+    suggested: [topic]

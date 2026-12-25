@@ -1,0 +1,144 @@
+title: Avengers
+text: Die Avengers sind eine Gruppe von Superheldinnen und Superhelden des Comicverlags MARVEL™. Neben zahlreichen Comics gibt es auch mehrere Verfilmungen ihrer Geschichten.
+figures:
+  mengen: {page: 13, box: [93, 372, 284, 541]}
+  loesung-mengen: {from: LO, page: 13, box: [223, 134, 415, 304]}
+  kreis: {page: 15, box: [221, 301, 418, 498]}
+  loesung-kreis: {from: LO, page: 14, box: [223, 261, 420, 457]}
+items:
+  - id: a1
+    text: |
+      Die verschiedenen Superheldinnen und Superhelden tauchen dabei oft in mehreren Filmen auf.
+
+      Die nachstehende Tabelle ist für die 4 Superhelden Captain America, Hulk, Iron Man und Thor ausgefüllt.
+
+      | Filmtitel | mitwirkende Superhelden |
+      |:---|:---|
+      | *Civil War* | Captain America, Iron Man |
+      | *Ragnarok* | Hulk, Thor |
+      | *Avengers* | Captain America, Hulk, Iron Man, Thor |
+    prompt: |
+      Kennzeichnen Sie im nachstehenden Venn-Diagramm denjenigen Bereich, in dem Iron Man liegt.
+
+      ![Venn-Diagramm mit den drei einander überschneidenden Mengen C (oben), A (links unten) und R (rechts unten).](fig:mengen)
+
+      $A$ … Menge der Superhelden, die in *Avengers* mitwirken
+      $C$ … Menge der Superhelden, die in *Civil War* mitwirken
+      $R$ … Menge der Superhelden, die in *Ragnarok* mitwirken
+    type: self_assessed
+    solution: "![Markiert ist der Bereich, in dem A und C einander überschneiden, ohne den Teil, der auch zu R gehört.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie den Bereich des Venn-Diagramms, in dem Captain America liegt, in Mengensymbolik an.
+    type: self_assessed
+    solution: $(C \cap A) \backslash R$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: Kreuzen Sie diejenige Menge an, die **nicht** leer ist.
+    type: choice
+    pick: 1
+    options:
+      - $R \backslash (C \cup A)$
+      - $(C \cap R) \backslash A$
+      - $A \backslash (C \cup R)$
+      - $A \cap R \cap C$
+      - $(R \cap A) \backslash C$
+    correct: [5]
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a4
+    text: "Der Superheld Black Panther liegt in der folgenden Menge: $C \\backslash (A \\cup R)$"
+    prompt: Geben Sie an, in wie vielen der obigen 3 Filme Black Panther gemeinsam mit Hulk und Thor zu sehen ist.
+    type: number
+    sentence: in __1__ Filmen
+    correct: [0]
+    solution: 0 (Black Panther ist in keinem dieser 3 Filme gemeinsam mit Thor und Hulk zu sehen.)
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle sind die Erscheinungsjahre und die Einnahmen der ersten 6 MARVEL™-Filme angegeben.
+
+      | Filmtitel | Erscheinungsjahr | Einnahmen pro Film in Millionen US-Dollar |
+      |:---|:---:|:---:|
+      | *Der unglaubliche Hulk* | 2008 | 263,4 |
+      | *Iron Man* | 2008 | 585,2 |
+      | *Iron Man 2* | 2010 | 623,9 |
+      | *The First Avenger* | 2011 | 370,6 |
+      | *Thor* | 2011 | 449,3 |
+      | *Avengers* | 2012 | 1 519,6 |
+
+      Die Entwicklung der Einnahmen pro Film soll in Abhängigkeit vom Erscheinungsjahr durch die lineare Funktion $f$ beschrieben werden.
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $f$ auf. Wählen Sie dabei $t = 0$ für das Erscheinungsjahr 2008.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $f(t) = 154,42 \cdot t + 326,49$ *(Koeffizienten gerundet)*
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2008
+      $f(t)$ … Einnahmen pro Film zur Zeit $t$ in Millionen US-Dollar
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie den zugehörigen Korrelationskoeffizienten.
+    type: number
+    sentence: $r =$ __1__
+    correct: [0.569..0.57]
+    solution: |
+      Berechnung des Korrelationskoeffizienten $r$ mittels Technologieeinsatz:
+      $r = 0,569...$
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Auf einer bestimmten Online-Plattform werden Filme mit 1 bis 5 Sternen bewertet.
+
+      In der nachstehenden Tabelle sind die Bewertungen aller 23 MARVEL™-Filme (Stand 2019) eingetragen.
+
+      | Anzahl der Filme | Bewertung in Sternen |
+      |:---|:---|
+      | 1 | ★★★ (3) |
+      | 6 | ★★★½ (3,5) |
+      | 15 | ★★★★ (4) |
+      | 1 | ★★★★½ (4,5) |
+
+      Die Bewertungen dieser 23 Filme sollen in einem Kreisdiagramm dargestellt werden.
+    prompt: |
+      Vervollständigen Sie das nachstehende Kreisdiagramm durch Einzeichnen der entsprechenden 4 Sektoren.
+
+      ![Kreis mit markiertem Mittelpunkt und einem eingezeichneten Radius, der vom Mittelpunkt waagrecht nach rechts führt.](fig:kreis)
+    type: self_assessed
+    solution: |
+      ![Kreisdiagramm mit vier Sektoren. Vom waagrechten Radius aus gegen den Uhrzeigersinn: ein schmaler Sektor für 3 Sterne, ein Sektor von etwa einem Viertel des Kreises für 3,5 Sterne, der größte Sektor für 4 Sterne und ein schmaler Sektor für 4,5 Sterne.](fig:loesung-kreis)
+
+      3 bzw. 4,5 Sterne: 15,7°
+      3,5 Sterne: 93,9°
+      4 Sterne: 234,8°
+
+      *(Werte gerundet)*
+    topic: "5.1"
+    suggested: [topic]
+  - id: c2
+    text: Die Zufallsvariable $X$ gibt die Anzahl der Sterne eines aus diesen 23 Filmen zufällig ausgewählten Films an.
+    prompt: Berechnen Sie den Erwartungswert $E(X)$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [3.84..3.85]
+    solution: $E(X) = \dfrac{1}{23} \cdot 3 + \dfrac{6}{23} \cdot 3,5 + \dfrac{15}{23} \cdot 4 + \dfrac{1}{23} \cdot 4,5 = 3,847...$
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: c3
+    text: Daniela wählt 2 verschiedene dieser 23 Filme zufällig aus.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass beide Filme jeweils eine Bewertung von mindestens 4 Sternen haben.
+    type: number
+    sentence: __1__
+    correct: [0.47..0.475]
+    solution: |
+      $\dfrac{16}{23} \cdot \dfrac{15}{22} = \dfrac{120}{253} = 0,4743...$
+      Die Wahrscheinlichkeit beträgt rund 47,4 %.
+    topic: "5.4"
+    suggested: [topic, range]

@@ -1,0 +1,107 @@
+title: Fluggepäck
+figures:
+  dichte: {page: 12, box: [150, 190, 490, 350]}
+  loesung-dichte: {from: LO, page: 11, box: [153, 627, 492, 787]}
+items:
+  - id: a1
+    text: |
+      Bei einer bestimmten Fluglinie darf jeder Fluggast höchstens 2 Gepäckstücke aufgeben.
+
+      In der nachstehenden Tabelle ist die Häufigkeitsverteilung der Anzahl der Gepäckstücke pro Fluggast für einen bestimmten Flug dieser Fluglinie dargestellt.
+
+      | Anzahl $i$ der Gepäckstücke pro Fluggast | 0 | 1 | 2 |
+      |:---|:---:|:---:|:---:|
+      | absolute Häufigkeit der Fluggäste mit $i$ Gepäckstücken | $H_0$ | $H_1$ | $H_2$ |
+    prompt: |
+      Stellen Sie mithilfe der obigen Tabelle eine Formel zur Berechnung des arithmetischen Mittels $\overline{x}$ der Anzahl der Gepäckstücke pro Fluggast auf.
+
+      $\overline{x} =$ ?
+    type: self_assessed
+    solution: $\overline{x} = \dfrac{H_1 + 2 \cdot H_2}{H_0 + H_1 + H_2}$
+    topic: "5.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Kreuzen Sie denjenigen Ausdruck an, der in jedem Fall die Standardabweichung der Anzahl der Gepäckstücke pro Fluggast angibt.
+    type: choice
+    pick: 1
+    options:
+      - $\sqrt{\dfrac{(0 - \overline{x})^2 + (1 - \overline{x})^2 + (2 - \overline{x})^2}{3}}$
+      - $\sqrt{\dfrac{(H_0 - \overline{x})^2 + (H_1 - \overline{x})^2 + (H_2 - \overline{x})^2}{3}}$
+      - $\sqrt{\dfrac{(0 - \overline{x})^2 \cdot H_0 + (1 - \overline{x})^2 \cdot H_1 + (2 - \overline{x})^2 \cdot H_2}{H_1 + 2 \cdot H_2}}$
+      - $\sqrt{\dfrac{(0 - \overline{x})^2 \cdot H_0 + (1 - \overline{x})^2 \cdot H_1 + (2 - \overline{x})^2 \cdot H_2}{H_0 + H_1 + H_2}}$
+      - $\sqrt{\dfrac{(H_0 - \overline{x})^2 \cdot 0 + (H_1 - \overline{x})^2 \cdot 1 + (H_2 - \overline{x})^2 \cdot 2}{H_0 + H_1 + H_2}}$
+    correct: [4]
+    topic: "5.2"
+    suggested: [topic]
+  - id: a3
+    text: Für eine Reisegruppe von 12 Fluggästen beträgt der Median der Anzahl der Gepäckstücke pro Fluggast 2.
+    prompt: |
+      Vervollständigen Sie die nachstehende Tabelle.
+
+      | Anzahl $i$ der Gepäckstücke pro Fluggast | 0 | 1 | 2 |
+      |:---|:---:|:---:|:---:|
+      | Anzahl der Fluggäste mit $i$ Gepäckstücken | 5 | ? | ? |
+    type: number
+    sentence: |
+      Anzahl der Fluggäste mit 1 Gepäckstück: __1__
+      Anzahl der Fluggäste mit 2 Gepäckstücken: __2__
+    correct: [0, 7]
+    solution: |
+      | Anzahl $i$ der Gepäckstücke pro Fluggast | 0 | 1 | 2 |
+      |:---|:---:|:---:|:---:|
+      | Anzahl der Fluggäste mit $i$ Gepäckstücken | 5 | **0** | **7** |
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: Die Masse eines aufgegebenen Gepäckstücks ist annähernd normalverteilt mit dem Erwartungswert 20 kg und der Standardabweichung 2 kg.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass ein Gepäckstück eine Masse von mindestens 25 kg hat.
+    type: number
+    sentence: __1__
+    correct: [0.006..0.0063]
+    solution: |
+      $X$ … Masse in kg
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 25) = 0,0062...$
+      Die Wahrscheinlichkeit, dass ein Gepäckstück eine Masse von mindestens 25 kg hat, beträgt rund 0,6 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      In der nachstehenden Abbildung ist der Graph der zugehörigen Dichtefunktion dargestellt.
+
+      ![Glockenförmiger Graph über der Achse Masse in kg mit neun senkrechten Hilfslinien in gleichen Abständen. Die mittlere Linie verläuft durch den Hochpunkt und ist mit Erwartungswert beschriftet. Auf der nächsten Linie rechts davon ist der Wendepunkt des Graphen eingezeichnet.](fig:dichte)
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass die Masse eines Gepäckstücks um höchstens 2 kg vom Erwartungswert abweicht.
+    type: self_assessed
+    solution: "![Markiert ist die Fläche unter dem Graphen von der ersten Hilfslinie links des Erwartungswerts bis zur ersten Hilfslinie rechts davon, also zwischen den beiden Wendepunkten.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Immer wieder werden Gepäckstücke beim Transport beschädigt.
+
+      Die Wahrscheinlichkeit, dass ein Gepäckstück beim Transport beschädigt wird, beträgt jeweils 0,7 %.
+
+      Eine Zufallsstichprobe von 300 Gepäckstücken wird nach dem Transport untersucht.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass höchstens 2 dieser Gepäckstücke beim Transport beschädigt worden sind.
+    type: number
+    sentence: __1__
+    correct: [0.649..0.65]
+    solution: |
+      Binomialverteilung mit $n = 300$, $p = 0,007$
+      $X$ … Anzahl der Gepäckstücke, die beim Transport beschädigt worden sind
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 2) = 0,649...$
+      Die Wahrscheinlichkeit, dass höchstens 2 dieser Gepäckstücke beim Transport beschädigt worden sind, beträgt rund 65 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c2
+    prompt: |
+      Beschreiben Sie ein Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet wird.
+
+      $P(E) = 1 - 0,993^{300} \approx 0,88$
+    type: self_assessed
+    solution: Mindestens 1 dieser Gepäckstücke ist beim Transport beschädigt worden.
+    topic: "5.5"
+    suggested: [topic]

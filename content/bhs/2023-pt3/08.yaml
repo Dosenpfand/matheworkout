@@ -1,0 +1,108 @@
+title: Erde
+figures:
+  gezeitenkraft: {page: 19, box: [200, 216, 440, 428]}
+  loesung-gezeitenkraft: {from: LO, page: 17, box: [205, 128, 438, 331]}
+  spiegelung: {page: 20, box: [143, 96, 500, 340]}
+  loesung-spiegelung: {from: LO, page: 17, box: [147, 344, 503, 586]}
+  triangulation: {page: 21, box: [116, 111, 518, 285]}
+  loesung-triangulation: {from: LO, page: 18, box: [120, 59, 523, 233]}
+items:
+  - id: a1
+    text: |
+      In jedem Punkt der Erdoberfläche entsteht eine Gezeitenkraft, die vereinfacht betrachtet durch Addition von Anziehungskraft des Mondes und Trägheitskraft zustandekommt.
+
+      Der Punkt $A$ liegt auf der Erdoberfläche. In diesem Punkt sind die zugehörigen Kraftvektoren als Pfeile dargestellt. (Siehe nachstehende modellhafte Abbildung.)
+
+      ![Die Erde als Kreis auf einem Kästchengitter; der Punkt A liegt an der obersten Stelle des Kreises. Von A aus führt der strichlierte Pfeil 2 Kästchen nach links und der durchgezogene Pfeil 2 Kästchen nach rechts und 1 Kästchen nach unten.](fig:gezeitenkraft)
+
+      Der durchgezogene Pfeil symbolisiert dabei die Anziehungskraft des Mondes, der strichlierte Pfeil symbolisiert die Trägheitskraft.
+    prompt: Zeichnen Sie in der obigen Abbildung die resultierende Gezeitenkraft im Punkt $A$ als Pfeil ein.
+    type: self_assessed
+    solution: "![Der Pfeil der Gezeitenkraft führt von A aus 1 Kästchen senkrecht nach unten.](fig:loesung-gezeitenkraft)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      Der Punkt $B$ liegt ebenfalls auf der Erdoberfläche. Auch hier sind die zugehörigen Kraftvektoren als Pfeile eingezeichnet. (Siehe nachstehende modellhafte Abbildung.)
+
+      ![Die Erde als Kreis mit einer waagrechten Geraden durch den Mittelpunkt; daneben ein Koordinatensystem mit der x-Achse nach rechts und der y-Achse nach oben. A liegt an der obersten, B an der untersten Stelle des Kreises. Von A und B führt je ein strichlierter Pfeil nach links. Der durchgezogene Pfeil von A führt nach rechts unten und ist mit dem Vektor (a₁, a₂) beschriftet. Der durchgezogene Pfeil von B führt nach rechts oben; sein Vektor hat zwei leere Kästchen übereinander.](fig:spiegelung)
+
+      Die entsprechenden Vektoren sind entlang der eingezeichneten Geraden gespiegelt.
+    prompt: |
+      Ergänzen Sie in der obigen Abbildung mithilfe von $a_1$ und $a_2$ die fehlenden Koordinaten des Vektors für die Anziehungskraft des Mondes im Punkt $B$.
+
+      $\begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: self_assessed
+    solution: |
+      $\begin{pmatrix} \boxed{a_1} \\ \boxed{-a_2} \end{pmatrix}$
+
+      ![Beim durchgezogenen Pfeil von B steht im oberen Kästchen a₁ und im unteren Kästchen −a₂.](fig:loesung-spiegelung)
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a3
+    text: |
+      Im Mittelpunkt der Erde ist der Vektor der Trägheitskraft $\vec{f}$ der Gegenvektor zur Anziehungskraft $\vec{a}$ des Mondes.
+      Dabei gilt: $\vec{f} \neq \begin{pmatrix} 0 \\ 0 \end{pmatrix}$ und $\vec{a} \neq \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+    prompt: Kreuzen Sie die **nicht** zutreffende Gleichung an.
+    type: choice
+    pick: 1
+    options:
+      - $\vec{f} = -\vec{a}$
+      - $\vec{f} \cdot \vec{a} = 0$
+      - $|\vec{f}| = |\vec{a}|$
+      - $\vec{f} + \vec{a} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+      - $\vec{f} - \vec{a} = 2 \cdot \vec{f}$
+    correct: [2]
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Mithilfe der sogenannten *Triangulation* lässt sich die Entfernung Erde–Mond bestimmen. Dazu werden unter anderem ausgehend von den Punkten $P$ und $Q$ auf der Erde mehrere Winkel bestimmt (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Links die Erde als Kreis mit dem Mittelpunkt M, rechts der Mond als kleiner Kreis mit einem markierten Punkt am linken Rand. Die Punkte P (rechts oben) und Q (rechts unten) liegen auf dem Erdkreis; die Strecken MP und MQ haben die Länge r und sind über P und Q hinaus verlängert. P, Q und M sind jeweils mit dem Punkt am Mond verbunden; die Strecke von M dorthin hat die Länge e. Bei P liegt der Winkel α zwischen der Verlängerung von MP und der Strecke zum Mond, bei Q der Winkel β zwischen der Verlängerung von MQ und der Strecke zum Mond. Beim Punkt am Mond teilt die Strecke e den Winkel in ε₁ (auf der Seite von P) und ε₂ (auf der Seite von Q).](fig:triangulation)
+    prompt: |
+      Markieren Sie in der obigen Abbildung den Winkel $\gamma$, für den gilt:
+
+      $360° = (180° - \alpha) + (180° - \beta) + \varepsilon_1 + \varepsilon_2 + \gamma$
+    type: self_assessed
+    solution: $\gamma$ ist der Winkel bei $M$ zwischen den Strecken $MP$ und $MQ$.
+    topic: "2.5"
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung von $\sin(\varepsilon_1)$ auf. Verwenden Sie dabei $r$, $e$ und $\alpha$.
+
+      $\sin(\varepsilon_1) =$ ?
+    type: self_assessed
+    solution: |
+      $\sin(\varepsilon_1) = r \cdot \dfrac{\sin(180° - \alpha)}{e}$
+
+      *oder:*
+
+      $\sin(\varepsilon_1) = r \cdot \dfrac{\sin(\alpha)}{e}$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b3
+    prompt: |
+      Zeichnen Sie in der obigen Abbildung diejenige Strecke ein, deren Länge $\ell$ sich mit dem nachstehenden Ausdruck berechnen lässt.
+
+      $\ell = \sqrt{2 \cdot r^2 - 2 \cdot r^2 \cdot \cos(\gamma)}$
+    type: self_assessed
+    solution: "![Die Strecke ℓ verbindet die Punkte P und Q. Bei M ist der Winkel γ zwischen MP und MQ markiert.](fig:loesung-triangulation)"
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: c1
+    text: In einer Fernseh-Dokumentation über die Erde wurden einige Überlegungen zur Größe der Erde angestellt. Die Erde wurde dabei modellhaft als kugelförmig angenommen.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: __1__ man den Durchmesser der Erde, so __2__ sich ihr Volumen.
+    options:
+      - - Verdoppelt
+        - Verdreifacht
+        - Vervierfacht
+      - - verdoppelt
+        - verachtfacht
+        - verneunfacht
+    correct: [1, 2]
+    topic: "2.5"
+    suggested: [topic]

@@ -1,0 +1,74 @@
+title: Bremsvorgänge
+figures:
+  zug: {page: 7, box: [236, 396, 403, 553]}
+  motorboot: {page: 8, box: [200, 141, 438, 252]}
+  graph-a: {page: 8, box: [361, 319, 515, 438]}
+  graph-b: {page: 8, box: [361, 440, 515, 559]}
+  graph-c: {page: 8, box: [361, 561, 515, 680]}
+  graph-d: {page: 8, box: [361, 683, 515, 801]}
+items:
+  - id: a1
+    text: |
+      Ein LKW bremst vor einer Kreuzung ab.
+
+      Die Weg-Zeit-Funktion dieses LKW für den Zeitraum vom Beginn des Bremsvorgangs bis zum Stillstand wird mit $s_\text{L}$ bezeichnet.
+
+      $s_\text{L}(t) = 12 \cdot t - t^2$
+      $t$ … Zeit in s mit $t = 0$ für den Beginn des Bremsvorgangs
+      $s_\text{L}(t)$ … zurückgelegter Weg zur Zeit $t$ in m
+    prompt: Berechnen Sie die Geschwindigkeit des LKW zu Beginn des Bremsvorgangs. Geben Sie das Ergebnis in km/h an.
+    type: number
+    sentence: __1__ km/h
+    correct: [43.2]
+    solution: |
+      $v_\text{L}(t) = s_\text{L}'(t) = 12 - 2 \cdot t$
+      $v_\text{L}(0) = 12$
+      12 m/s = 43,2 km/h
+      Die Geschwindigkeit des LKW zu Beginn des Bremsvorgangs beträgt 43,2 km/h.
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem der LKW zum Stillstand kommt.
+    type: number
+    sentence: $t =$ __1__ s
+    correct: [6]
+    solution: |
+      $v_\text{L}(t) = 0$ *oder* $12 - 2 \cdot t = 0$
+      $t = 6$
+      Nach 6 s kommt der LKW zum Stillstand.
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein Zug bremst vor einer Haltestelle ab. In der nachstehenden Abbildung ist der Graph der Weg-Zeit-Funktion $s_\text{Z}$ für die letzten 200 m vor dem Stillstand dargestellt.
+
+      ![Koordinatensystem; waagrechte Achse t in s von 0 bis 40, senkrechte Achse Weg in m von 0 bis 200. Der gekrümmte Graph verläuft durch die Punkte (0|0), (20|150) und (40|200), außerdem durch etwa (10|88) und (30|188). Bei (40|200) verläuft er waagrecht.](fig:zug)
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung die momentane Geschwindigkeit dieses Zuges zur Zeit $t = 20$.
+    type: number
+    sentence: __1__ m/s
+    correct: [4..6]
+    solution: |
+      Die momentane Geschwindigkeit des Zuges zur Zeit $t = 20$ beträgt 5 m/s.
+      *Toleranzbereich:* $[4;\ 6]$
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Während einer Fahrt mit einem Motorboot wird der Motor abgestellt. Durch den Widerstand im Wasser wird das Motorboot abgebremst.
+
+      In der nachstehenden Abbildung ist der Graph der zugehörigen Geschwindigkeit-Zeit-Funktion des Motorboots dargestellt.
+
+      ![Koordinatensystem ohne Skalierung mit t in s und v(t) in m/s. Der Graph von v beginnt auf der senkrechten Achse bei einem positiven Wert, fällt zuerst steil und dann immer flacher und nähert sich der waagrechten Achse.](fig:motorboot)
+    prompt: Ordnen Sie den beiden Funktionen jeweils den zutreffenden Graphen aus A bis D zu.
+    type: match
+    rows:
+      - Weg-Zeit-Funktion des Motorboots
+      - Beschleunigung-Zeit-Funktion des Motorboots
+    options:
+      - "![Der Graph beginnt bei einem negativen Wert auf der senkrechten Achse, verläuft dort waagrecht, steigt dann immer steiler an und endet auf der waagrechten Achse.](fig:graph-a)"
+      - "![Der Graph beginnt bei einem negativen Wert auf der senkrechten Achse, steigt zuerst steil und dann immer flacher an und nähert sich von unten der waagrechten Achse.](fig:graph-b)"
+      - "![Der Graph beginnt im Ursprung, verläuft dort waagrecht und steigt dann immer steiler an.](fig:graph-c)"
+      - "![Der Graph beginnt im Ursprung, steigt zuerst steil und dann immer flacher an und verläuft am Ende fast waagrecht.](fig:graph-d)"
+    correct: [D, B]
+    topic: "4.5"
+    suggested: [topic]
