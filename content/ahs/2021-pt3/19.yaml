@@ -1,0 +1,28 @@
+title: Vokabeltest
+text: |
+  Bei einem Test sollen 16 Schülerinnen und Schüler jeweils 10 Vokabel übersetzen.
+  Das nachstehende Säulendiagramm stellt das Ergebnis dieses Tests dar.
+
+  ![Säulendiagramm, waagrecht die Anzahl der korrekt übersetzten Vokabel von 0 bis 10, senkrecht die Anzahl der Schülerinnen und Schüler von 0 bis 5. Höhen der Säulen: 2 bei 3, 3 bei 4, 1 bei 5, 4 bei 6, 3 bei 7, 2 bei 8 und 1 bei 10. Bei 0, 1, 2 und 9 ist keine Säule.](fig:diagramm)
+figures:
+  diagramm: {page: 21, box: [266, 124, 565, 262]}
+  boxplot-1: {page: 21, box: [156, 333, 429, 409]}
+  boxplot-2: {page: 21, box: [156, 413, 429, 489]}
+  boxplot-3: {page: 21, box: [156, 493, 429, 568]}
+  boxplot-4: {page: 21, box: [156, 572, 429, 648]}
+  boxplot-5: {page: 21, box: [156, 652, 429, 728]}
+  boxplot-6: {page: 21, box: [156, 732, 429, 808]}
+items:
+  - prompt: Kreuzen Sie denjenigen Boxplot an, der die Daten aus dem Säulendiagramm passend wiedergibt.
+    type: choice
+    pick: 1
+    options:
+      - "![Boxplot: linkes Ende bei 3, Box von 4 bis 7, Strich in der Box bei 6, rechtes Ende bei 10.](fig:boxplot-1)"
+      - "![Boxplot: Box von 3 bis 10, Strich in der Box bei 6, keine Linien links und rechts der Box.](fig:boxplot-2)"
+      - "![Boxplot: linkes Ende bei 3, Box von 4 bis 8, Strich in der Box bei 6, rechtes Ende bei 10.](fig:boxplot-3)"
+      - "![Boxplot: linkes Ende bei 3, Box von 5 bis 7, Strich in der Box bei 6, rechtes Ende bei 10.](fig:boxplot-4)"
+      - "![Boxplot: linkes Ende bei 0, Box von 3 bis 7, Strich in der Box bei 5, rechtes Ende bei 10.](fig:boxplot-5)"
+      - "![Boxplot: Box von 0 bis 10, Strich in der Box bei 5, keine Linien links und rechts der Box.](fig:boxplot-6)"
+    correct: [1]
+    topic: WS 1.1
+    suggested: [topic]

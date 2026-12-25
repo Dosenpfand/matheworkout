@@ -1,0 +1,20 @@
+title: Gleichungssystem
+text: |
+  Von einem linearen Gleichungssystem mit zwei Gleichungen in den zwei Variablen $x$ und $y$ ist die Gleichung $\mathrm{I}$ gegeben.
+
+  $\mathrm{I}\colon 2 \cdot x + y = 1$
+
+  Die Lösungsmenge des Gleichungssystems soll leer sein.
+items:
+  - prompt: |
+      Geben Sie eine passende Gleichung $\mathrm{II}$ in $x$ und $y$ an.
+
+      $\mathrm{II}\colon$ ?
+    type: self_assessed
+    solution: |
+      $\mathrm{II}\colon 2 \cdot x + y = c$ mit $c \in \mathbb{R} \setminus \{1\}$
+      (z. B. $\mathrm{II}\colon 2 \cdot x + y = 5$)
+
+      *Alle Gleichungen $2 \cdot x + y = c$ mit $c \in \mathbb{R} \setminus \{1\}$ (und alle dazu äquivalenten Gleichungen) sind richtig.*
+    topic: AG 2.5
+    suggested: [topic]

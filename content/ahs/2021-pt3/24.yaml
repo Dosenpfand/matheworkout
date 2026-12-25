@@ -1,0 +1,15 @@
+title: Approximation durch die Normalverteilung
+text: Gegeben ist eine binomialverteilte Zufallsvariable, die durch die normalverteilte Zufallsvariable $X$ mit dem Erwartungswert $\mu$ und der Standardabweichung $\sigma$ approximiert wird.
+items:
+  - prompt: Kreuzen Sie die beiden Ausdrücke an, deren Wert mindestens 66 % beträgt.
+    type: choice
+    pick: 2
+    options:
+      - $P(0 \leq X \leq \mu)$
+      - $P(\mu \leq X)$
+      - $P(X \leq \mu - \sigma)$
+      - $P(\mu - \sigma \leq X \leq \mu + \sigma)$
+      - $P(\mu - 2 \cdot \sigma \leq X)$
+    correct: [4, 5]
+    topic: WS 3.4
+    suggested: [topic]

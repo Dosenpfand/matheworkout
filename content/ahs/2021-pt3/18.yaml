@@ -1,0 +1,24 @@
+title: Zufluss und Abfluss
+text: |
+  Die Flüssigkeitsmenge in einem bestimmten Gefäß ändert sich durch Zufluss und Abfluss.
+  Die reelle Funktion $r$ ordnet jedem Zeitpunkt $t \in [0;\ 6]$ die momentane Änderungsrate $r(t)$ der Flüssigkeitsmenge in diesem Gefäß zu ($t$ in h, $r(t)$ in L/h).
+
+  ![Koordinatensystem mit Gitter, waagrecht t in h von 0 bis 6, senkrecht r(t) in L/h von −3 bis 3. Der Graph von r verläuft ungefähr durch die Punkte (0|0), (1|1,5), (2|0), (3|−2,2), (4|−3), (5|−2,2) und (6|0).](fig:graph)
+
+  Dabei gilt:
+  $\displaystyle\int_0^2 r(t)\,\mathrm{d}t = 2$ und $\displaystyle\int_2^6 r(t)\,\mathrm{d}t = -8$
+figures:
+  graph: {page: 20, box: [194, 185, 432, 320]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Es ist möglich, dass sich zum Zeitpunkt $t = 0$ genau 5 L Flüssigkeit im Gefäß befinden.
+      - Zum Zeitpunkt $t = 2$ befinden sich genau 2 L Flüssigkeit im Gefäß.
+      - Zum Zeitpunkt $t = 2$ ist die Flüssigkeitsmenge im Gefäß am größten.
+      - Zum Zeitpunkt $t = 4$ befindet sich weniger Flüssigkeit im Gefäß als zum Zeitpunkt $t = 6$.
+      - Zum Zeitpunkt $t = 6$ befindet sich um 6 L weniger Flüssigkeit im Gefäß als zum Zeitpunkt $t = 0$.
+    correct: [3, 5]
+    topic: AN 4.3
+    suggested: [topic]

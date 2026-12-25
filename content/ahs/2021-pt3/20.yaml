@@ -1,0 +1,19 @@
+title: Ergänzung von Werten
+text: |
+  Eine Datenliste enthält folgende Werte:
+
+  17, 20, 22, 25, 27, 28, 30, 31
+items:
+  - prompt: |
+      Ergänzen Sie die Datenliste um zwei ganzzahlige Werte $a$ und $b$ so, dass der Median $m = 26$ und das arithmetische Mittel $\overline{x} = 25$ gleich bleiben.
+
+      $a =$ ?
+      $b =$ ?
+    type: self_assessed
+    solution: |
+      $a = 16$
+      $b = 34$
+
+      *Auch zwei andere ganzzahlige Werte, deren Summe 50 ergibt und die sich vom arithmetischen Mittel $\overline{x} = 25$ um mindestens 2 unterscheiden, sind als richtig zu werten.*
+    topic: WS 1.4
+    suggested: [topic]

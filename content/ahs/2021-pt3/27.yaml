@@ -1,0 +1,69 @@
+title: Auslastung von Flügen
+text: Für Fluggesellschaften ist eine hohe Auslastung ihrer Flüge wichtig.
+items:
+  - id: a1
+    text: |
+      Häufig werden bei Flügen nicht alle verkauften Tickets in Anspruch genommen. Daher werden üblicherweise mehr Tickets verkauft, als Plätze zur Verfügung stehen.
+      Die Wahrscheinlichkeit, dass eine Person (unabhängig von den anderen Personen) ihr Ticket in Anspruch nimmt, beträgt 90 %.
+      Für einen bestimmten Flug werden 6 % mehr Tickets verkauft, als Plätze zur Verfügung stehen.
+
+      Es stehen $m$ Plätze zur Verfügung.
+      Es werden $n$ Tickets verkauft.
+      Bei $n$ verkauften Tickets beträgt der Erwartungswert für die in Anspruch genommenen Tickets 477.
+    prompt: Berechnen Sie $n$ und $m$.
+    type: number
+    sentence: |
+      $n =$ __1__
+      $m =$ __2__
+    correct: [530, 500]
+    solution: |
+      $n = \dfrac{477}{0,9} = 530$
+
+      $m = \dfrac{530}{1,06} = 500$
+    topic: WS 3.2
+    suggested: [topic]
+  - id: a2
+    text: |
+      Folgendes Ereignis $E$ wird betrachtet:
+      $E$ … „für mindestens 1 Person, die ihr Ticket in Anspruch nehmen möchte, steht kein Platz zur Verfügung“
+    prompt: Berechnen Sie die Wahrscheinlichkeit $P(E)$.
+    type: number
+    sentence: $P(E) =$ __1__
+    correct: [0.00012..0.00013]
+    solution: |
+      $X$ … Anzahl der Personen, die ihr Ticket in Anspruch nehmen
+      Die Zufallsvariable $X$ ist binomialverteilt mit den Parametern $n = 530$ und $p = 0,9$.
+
+      $P(X \geq 501) = 0,00012...$
+    topic: WS 3.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für einen bestimmten Flug eines voll besetzten Flugzeugs kann der Zusammenhang zwischen der Flugdistanz $s$ und dem Treibstoffverbrauch $V(s)$ näherungsweise durch die Funktion $V\colon [2\,000;\ 10\,000] \to \mathbb{R}^+$ beschrieben werden.
+
+      $V(s) = 4 + \left(\dfrac{s}{128\,000} - \dfrac{1}{4}\right) \cdot \dfrac{s}{1\,000} \cdot e^{-\frac{s}{4\,000}}$ mit $2\,000 \leq s \leq 10\,000$
+
+      $s$ … Flugdistanz in km
+      $V(s)$ … Treibstoffverbrauch bei der Flugdistanz $s$ in Litern pro Fluggast pro 100 km
+    prompt: Ermitteln Sie die Flugdistanz $d$ (in km), bei der der Treibstoffverbrauch am geringsten ist.
+    type: number
+    sentence: $d =$ __1__ km
+    correct: [3507..3508]
+    solution: |
+      $V'(d) = 0$
+      $d = 3\,507,5...$ km
+      $(V''(3\,507,5...) > 0)$
+    topic: AN 3.3
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie die Menge an Treibstoff (in L), die dieses Flugzeug für die Flugdistanz $d$ benötigt, wenn es mit 271 Fluggästen voll besetzt ist.
+    type: number
+    sentence: __1__ L
+    correct: [34880..35000]
+    solution: |
+      $V(3\,507,5...) = 3,67...$
+      $3,67... \cdot 271 \cdot 35,0... = 34\,934,1...$
+
+      Die benötigte Menge an Treibstoff beträgt rund $34\,934$ L.
+    topic: FA 1.4
+    suggested: [topic, range]

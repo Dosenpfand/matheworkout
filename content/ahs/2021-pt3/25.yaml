@@ -1,0 +1,58 @@
+title: Krankenstände
+text: Die durchschnittliche Dauer der Krankenstände von Angestellten in einem bestimmten Betrieb ist in den letzten Jahren gesunken.
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle ist für das Jahr 2000 und für das Jahr 2015 jeweils die durchschnittliche Dauer der Krankenstände in Tagen angegeben.
+
+      | Jahr | durchschnittliche Dauer der Krankenstände in Tagen |
+      |:---:|:---:|
+      | 2000 | 12,6 |
+      | 2015 | 9,9 |
+
+      Mithilfe dieser Daten soll eine lineare Funktion $K$ erstellt werden, die die durchschnittliche Dauer der Krankenstände in Abhängigkeit von der Zeit $t$ ab dem Jahr 2000 beschreibt.
+    prompt: |
+      Stellen Sie eine Gleichung der linearen Funktion $K$ auf.
+
+      $K(t) =$ ?
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2000
+      $K(t)$ … durchschnittliche Dauer der Krankenstände zur Zeit $t$ in Tagen
+    type: self_assessed
+    solution: $K(t) = -0,18 \cdot t + 12,6$
+    topic: FA 2.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      Es wird folgende Berechnung durchgeführt:
+      $\dfrac{9,9 - 12,6}{12,6} \approx -0,214$
+    prompt: Interpretieren Sie das Ergebnis dieser Berechnung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die durchschnittliche Dauer der Krankenstände hat im Zeitraum von 2000 bis 2015 um rund 21,4 % abgenommen.
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Aus langjähriger Erfahrung ist bekannt, dass im Winter der Angestellte $A$ mit einer Wahrscheinlichkeit von 20 % und der Angestellte $B$ mit einer Wahrscheinlichkeit von 30 % erkrankt.
+
+      Dabei wird modellhaft angenommen, dass alle Erkrankungen unabhängig voneinander erfolgen.
+    prompt: |
+      Beschreiben Sie ein im gegebenen Sachzusammenhang mögliches Ereignis $E$, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet wird.
+
+      $P(E) = 1 - 0,8 \cdot 0,7$
+    type: self_assessed
+    solution: $E$ … „mindestens 1 der beiden Angestellten erkrankt in einem Winter“
+    topic: WS 2.3
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass der Angestellte $A$ in höchstens 1 von 5 Wintern erkrankt.
+    type: number
+    sentence: __1__
+    correct: [0.737..0.74]
+    solution: |
+      $X$ … Anzahl der Winter mit Erkrankungen des Angestellten $A$
+      $X$ ist binomialverteilt mit $n = 5$, $p = 0,2$.
+
+      $P(X \leq 1) = P(X = 0) + P(X = 1) = 0,8^5 + 5 \cdot 0,8^4 \cdot 0,2 = 0,73728$
+    topic: WS 3.2
+    suggested: [topic, range]

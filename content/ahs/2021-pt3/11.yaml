@@ -1,0 +1,26 @@
+title: Körperliche Leistungsfähigkeit
+text: |
+  Im Rahmen einer Studie wird jährlich die körperliche Leistungsfähigkeit bestimmter Personen untersucht. Das Ergebnis wird in Punkten angegeben. Modellhaft wird angenommen, dass diese Punktzahl mit zunehmendem Alter exponentiell abnimmt.
+
+  Lena ist eine dieser Personen. Von ihr sind folgende Daten bekannt:
+
+  | Alter in Jahren | 55 | 60 |
+  |:---|:---:|:---:|
+  | Punktzahl | $1\,800$ | $1\,650$ |
+items:
+  - prompt: Ermitteln Sie unter Verwendung eines exponentiellen Modells, ab welchem Alter Lena voraussichtlich höchstens $1\,200$ Punkte erreichen wird.
+    type: number
+    sentence: ab einem Alter von __1__ Jahren
+    correct: [78..79]
+    solution: |
+      $t$ … Jahre ab dem Alter von 55 Jahren
+
+      $1\,650 = 1\,800 \cdot a^5$
+      $a = 0,9827...$
+      $1\,200 = 1\,800 \cdot 0,9827...^t$
+      $t = 23,29...$
+
+      Ab einem Alter von rund 78,3 Jahren wird Lena voraussichtlich höchstens $1\,200$ Punkte erreichen.
+
+      *Auch „78 Jahre“ bzw. „79 Jahre“ ist als richtig zu werten.*
+    topic: FA 5.2

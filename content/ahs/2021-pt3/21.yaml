@@ -1,0 +1,22 @@
+title: Feuerwehreinsatz
+text: |
+  Die Feuerwehren in Niederösterreich veröffentlichten im Jahr 2017 folgende Daten über die Anzahl der Einsätze:
+
+  | | |
+  |:---|---:|
+  | Gesamtzahl | $65\,270$ |
+  | Davon werden besonders erwähnt: | |
+  | Menschenrettung | $2\,395$ |
+  | Brandeinsatz | $4\,026$ |
+  | Brandsicherheitswache | $12\,708$ |
+  | Fehl- und Täuschungsalarm | $5\,283$ |
+
+  *Datenquelle: https://www.noen.at/niederoesterreich/chronik-gericht/bilanz-noe-feuerwehren-mussten-im-vorjahr-65-000-mal-ausruecken-bilanz-feuerwehr-noe-feuerwehreinsaetze-79417723 [23.09.2019].*
+items:
+  - prompt: Geben Sie anhand der angeführten Daten die relative Häufigkeit $h$ dafür an, dass es sich bei einem Feuerwehreinsatz um einen Brandeinsatz handelt.
+    type: number
+    sentence: $h =$ __1__
+    correct: [0.061..0.062]
+    solution: $h = \dfrac{4\,026}{65\,270} = \dfrac{33}{535} = 0,0616...$
+    topic: WS 1.3
+    suggested: [topic, range]

@@ -1,0 +1,22 @@
+title: Zeit-Geschwindigkeit-Funktion
+text: |
+  Für die Bewegung eines bestimmten Körpers gibt $v(t)$ die Geschwindigkeit zum Zeitpunkt $t$ an ($t$ in s, $v(t)$ in m/s). Der Graph von $v$ ist im Zeitintervall $[0;\ 30]$ in der nachstehenden Abbildung dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 30, senkrecht v(t) in m/s mit den Werten 0, 5 und 10. Der Graph von v ist ein nach unten offener Parabelbogen, ungefähr durch die Punkte (0|0), (5|6), (10|9,3), (15|10,5), (20|9,3), (25|6) und (30|0).](fig:graph)
+
+  Unten stehend sind Aussagen über die Zeit-Weg-Funktion $s$ und die Zeit-Beschleunigung-Funktion $a$ für diese Bewegung angeführt ($t$ in s, $s(t)$ in m, $a(t)$ in m/s²).
+figures:
+  graph: {page: 17, box: [185, 186, 435, 306]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - "Es gilt: $s(10) < 10$."
+      - Es gibt einen Zeitpunkt $t_0 \in [0;\ 30]$ mit $a(t_0) = 0$.
+      - Zum Zeitpunkt $t = 15$ ist die Beschleunigung maximal.
+      - "Es gilt: $s(30) - s(0) > 300$."
+      - "Für alle $t_1, t_2 \\in [0;\\ 30]$ mit $t_2 > t_1$ gilt: $s(t_2) > s(t_1)$."
+    correct: [2, 5]
+    topic: AN 3.2
+    suggested: [topic]

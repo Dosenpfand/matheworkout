@@ -1,0 +1,9 @@
+title: Sektoren eines Glücksrads
+text: |
+  Ein bestimmtes Glücksrad hat drei unterschiedlich große Sektoren. Einer dieser Sektoren ist grün markiert, einer ist rot markiert und einer ist gelb markiert.
+  Die Wahrscheinlichkeit, dass der Zeiger des Glücksrads nach einer Drehung auf den gelben Sektor zeigt, beträgt für jede Drehung des Glücksrads (unabhängig von den vorangegangenen Drehungen) konstant $p$.
+items:
+  - prompt: Beschreiben Sie ein mögliches Ereignis im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit durch $(1 - p)^3$ berechnet werden kann.
+    type: self_assessed
+    solution: Mit $(1 - p)^3$ kann die Wahrscheinlichkeit dafür berechnet werden, dass bei 3-maligem Drehen nach keiner dieser Drehungen der Zeiger des Glücksrads auf den gelben Sektor zeigt.
+    topic: WS 2.3

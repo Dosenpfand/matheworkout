@@ -1,0 +1,21 @@
+title: Grad einer Polynomfunktion
+text: |
+  Nachstehend ist der Graph der Polynomfunktion $f$ abgebildet. Außerhalb des dargestellten Bereichs hat $f$ keine Null-, keine Extrem- und keine Wendestellen.
+
+  ![Koordinatensystem ohne Zahlen. Der Graph von f ist symmetrisch zur senkrechten Achse. Er fällt von links oben bis knapp unter die x-Achse, steigt dann bis zu einem Punkt auf der senkrechten Achse deutlich oberhalb des Ursprungs, fällt wieder bis knapp unter die x-Achse und steigt danach steil nach rechts oben.](fig:graph)
+figures:
+  graph: {page: 12, box: [212, 168, 408, 328]}
+items:
+  - prompt: Begründen Sie, warum der Grad von $f$ mindestens 4 sein muss.
+    type: self_assessed
+    solution: |
+      Die Funktion hat 4 Nullstellen.
+
+      *oder:*
+
+      Die Funktion hat 3 Extremstellen.
+
+      *oder:*
+
+      Die Funktion hat 2 Wendestellen.
+    topic: FA 4.4

@@ -1,0 +1,24 @@
+title: Treppe
+text: |
+  In der nachstehenden Abbildung ist eine Treppe mit der Stufenhöhe $h$ (in cm), der Stufenlänge $l$ (in cm) und dem Steigungswinkel $\varphi$ dargestellt.
+
+  ![Treppe mit vier gleichen Stufen, die nach rechts ansteigt. Jede Stufe besteht aus einer senkrechten Strecke h und einer daran rechts oben anschließenden waagrechten Strecke l mit einem rechten Winkel dazwischen. Eine schräge Gerade verbindet den Fußpunkt der ersten Stufe mit den Enden aller Stufen; sie schließt mit dem waagrechten Boden den Winkel φ ein.](fig:treppe)
+
+  Es sollen folgende Bedingungen erfüllt sein:
+
+  - $2 \cdot h + l = 63$
+  - Die Stufenlänge $l$ liegt im Intervall [21 cm; 36,5 cm].
+figures:
+  treppe: {page: 8, box: [178, 168, 442, 328]}
+items:
+  - prompt: Ermitteln Sie den kleinstmöglichen und den größtmöglichen Steigungswinkel $\varphi$ (in °), bei dem die oben genannten Bedingungen erfüllt sind.
+    type: number
+    sentence: |
+      kleinstmöglicher Steigungswinkel $\varphi$: __1__ °
+      größtmöglicher Steigungswinkel $\varphi$: __2__ °
+    correct: [19.9..20, 45]
+    solution: |
+      kleinstmöglicher Steigungswinkel $\varphi$: $19,95...°$
+      größtmöglicher Steigungswinkel $\varphi$: $45°$
+    topic: AG 4.1
+    suggested: [topic, range]

@@ -1,0 +1,17 @@
+title: Punkt auf einer Geraden
+text: |
+  Die Gerade $g$ verläuft durch die Punkte $A$ und $B$ und kann durch $g\colon X = A + t \cdot \overrightarrow{AB}$ mit $t \in \mathbb{R}$ beschrieben werden.
+
+  Für den Punkt $C \in g$ gilt: $t = -1,5$.
+figures:
+  gerade: {page: 7, box: [148, 264, 472, 458]}
+  loesung: {from: LO, page: 8, box: [148, 127, 472, 322]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den Punkt $C$ ein.
+
+      ![Gitter ohne Achsen mit der steigenden Geraden g. Auf g liegen die Punkte A und B; B liegt 4 Kästchen rechts und 2 Kästchen oberhalb von A. Der gezeichnete Teil von g reicht von 10 Kästchen links und 5 Kästchen unterhalb von A bis 12 Kästchen rechts und 6 Kästchen oberhalb von A.](fig:gerade)
+    type: self_assessed
+    solution: "![Der Punkt C liegt auf der Geraden g, 6 Kästchen links und 3 Kästchen unterhalb von A.](fig:loesung)"
+    topic: AG 3.4
+    suggested: [topic]

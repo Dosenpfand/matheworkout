@@ -1,0 +1,11 @@
+title: Flächeninhalt von Rechtecken
+text: Die Funktion $f$ ordnet der Breite $x$ (mit $x > 0$) eines Rechtecks mit dem Flächeninhalt 26 cm² die Länge $f(x)$ zu ($x, f(x)$ in cm).
+items:
+  - prompt: |
+      Stellen Sie eine Funktionsgleichung von $f$ auf.
+
+      $f(x) =$ ?
+    type: self_assessed
+    solution: $f(x) = \dfrac{26}{x}$
+    topic: FA 3.4
+    suggested: [topic]

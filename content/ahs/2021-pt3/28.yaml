@@ -1,0 +1,55 @@
+title: Atemstromstärke
+text: |
+  Unter *Atemstromstärke* versteht man die pro Zeiteinheit ein- bzw. ausgeatmete Luftmenge. Sie wird modellhaft durch die Funktion $f$ in Abhängigkeit von der Zeit $t$ beschrieben ($t$ in s, $f(t)$ in L/s).
+
+  Für die Atemstromstärke von Mathias gilt modellhaft:
+  $f(t) = 0,5 \cdot \sin(1,25 \cdot t)$
+
+  Ein Atemzyklus besteht aus einer vollständigen Einatmungsphase und einer vollständigen Ausatmungsphase. Die Beobachtung beginnt bei $t = 0$.
+  In der nachstehenden Abbildung ist ein Atemzyklus dargestellt.
+
+  ![Koordinatensystem ohne Zahlen, waagrecht t in s, senkrecht f(t) in L/s. Der Graph von f beginnt im Ursprung und verläuft zuerst als Bogen oberhalb der t-Achse, dann als gleich großer Bogen unterhalb der t-Achse, bis er wieder auf der t-Achse endet. Der Abschnitt mit dem oberen Bogen ist mit „Einatmungsphase“, der gleich lange Abschnitt mit dem unteren Bogen mit „Ausatmungsphase“ beschriftet.](fig:atemzyklus)
+figures:
+  atemzyklus: {page: 31, box: [168, 276, 450, 560]}
+items:
+  - id: a1
+    text: In der Ausatmungsphase des betrachteten Atemzyklus von Mathias hat die Funktion $f$ an der Stelle $t_1$ eine Extremstelle.
+    prompt: Ermitteln Sie $t_1$ (in s).
+    type: number
+    sentence: $t_1 =$ __1__ s
+    correct: [3.76..3.8]
+    solution: |
+      $t_1 = \dfrac{6 \cdot \pi}{5} = 3,76...$
+      $t_1 = 3,76...$ s
+    topic: FA 6.4
+    suggested: [topic, range]
+  - id: a2
+    text: Im betrachteten Atemzyklus gibt $t_2$ mit $t_2 > 0$ denjenigen Zeitpunkt an, zu dem das Luftvolumen in der Lunge von Mathias erstmals nach Beginn des Atemzyklus minimal ist.
+    prompt: Ermitteln Sie $t_2$ (in s).
+    type: number
+    sentence: $t_2 =$ __1__ s
+    correct: [5..5.03]
+    solution: |
+      $t_2 = \dfrac{8 \cdot \pi}{5} = 5,02...$
+      $t_2 = 5,02...$ s
+    topic: FA 6.4
+    suggested: [topic, range]
+  - id: b1
+    text: Zu Beginn einer Einatmungsphase befinden sich 3,5 Liter Luft in der Lunge von Mathias.
+    prompt: |
+      Interpretieren Sie die nachstehende Berechnung im gegebenen Sachzusammenhang.
+
+      $\displaystyle\int_0^{2,5} f(t)\,\mathrm{d}t + 3,5 \approx 4,29$
+    type: self_assessed
+    solution: 2,5 s nach Beginn der Einatmungsphase befinden sich rund 4,29 Liter Luft in der Lunge von Mathias.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    text: Die Funktion $V$ beschreibt das Volumen $V(t)$ der eingeatmeten Luft von Mathias während einer Einatmungsphase in Abhängigkeit von der Zeit $t$ (Beginn der Einatmungsphase bei $t = 0$ und $V(0) = 0$, $t$ in s, $V(t)$ in L).
+    prompt: Ergänzen Sie die beiden fehlenden Zahlen in der nachstehenden Funktionsgleichung von $V$.
+    type: number
+    sentence: $V(t) = -0,4 \cdot \cos($ __1__ $\cdot\ t) +$ __2__
+    correct: [1.25, 0.4]
+    solution: $V(t) = -0,4 \cdot \cos(1,25 \cdot t) + 0,4$
+    topic: AN 3.1
+    suggested: [topic]

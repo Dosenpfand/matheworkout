@@ -1,0 +1,14 @@
+title: Parameter einer quadratischen Gleichung
+text: Gegeben ist die quadratische Gleichung $x^2 + k \cdot x + 4 \cdot k = 0$ mit dem Parameter $k \in \mathbb{R}$.
+items:
+  - prompt: Ermitteln Sie die zwei unterschiedlichen Werte $k_1$ und $k_2$ von $k$, für die die gegebene Gleichung genau eine Lösung hat.
+    type: number
+    sentence: |
+      $k_1 =$ __1__
+      $k_2 =$ __2__
+    correct: [0 or 16, 16 or 0]
+    solution: |
+      $k_1 = 0$
+      $k_2 = 16$
+    topic: AG 2.3
+    suggested: [topic]

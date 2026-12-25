@@ -1,0 +1,21 @@
+title: Bestimmtes Integral
+text: |
+  Die Polynomfunktion $f\colon \mathbb{R} \to \mathbb{R}$ hat eine bestimmte Stammfunktion $F$. Von dieser Stammfunktion $F$ sind nachstehend einige Wertepaare gegeben.
+
+  | $x$ | $F(x)$ |
+  |:---:|:---:|
+  | 0 | 0 |
+  | 1 | 1 |
+  | 2 | 3 |
+  | 3 | 6 |
+  | 4 | 10 |
+  | 5 | 15 |
+
+  Weiters ist die Funktion $g\colon \mathbb{R} \to \mathbb{R}$ mit $g(x) = f(x) + 2$ gegeben.
+items:
+  - prompt: Berechnen Sie $\displaystyle\int_1^4 g(x)\,\mathrm{d}x$.
+    type: number
+    sentence: $\displaystyle\int_1^4 g(x)\,\mathrm{d}x =$ __1__
+    correct: [15]
+    solution: $\displaystyle\int_1^4 g(x)\,\mathrm{d}x = \int_1^4 (f(x) + 2)\,\mathrm{d}x = (F(x) + 2 \cdot x)\Big|_1^4 = F(4) + 8 - (F(1) + 2) = 15$
+    topic: AN 4.2

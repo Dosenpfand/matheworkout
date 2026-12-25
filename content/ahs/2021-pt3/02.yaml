@@ -1,0 +1,10 @@
+title: Bremsvorgang
+text: |
+  Ein PKW fährt mit einer Geschwindigkeit von 30 m/s und soll mit einer Bremsung zum Stillstand gebracht werden. Seine Geschwindigkeit nimmt dabei pro Sekunde um $b$ m/s ab.
+
+  Mit $t$ wird die Zeitdauer vom Beginn des Bremsvorgangs bis zum Stillstand des PKWs bezeichnet ($t$ in s).
+items:
+  - prompt: Stellen Sie eine Gleichung auf, die den Zusammenhang zwischen $t$ und $b$ beschreibt.
+    type: self_assessed
+    solution: $30 - b \cdot t = 0$
+    topic: AG 2.2

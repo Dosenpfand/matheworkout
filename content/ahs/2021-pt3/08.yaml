@@ -1,0 +1,14 @@
+title: Schnittpunkte einer Geraden mit der $x$-Achse
+text: Jede Gleichung der Form $y = k \cdot x + d$ mit $k, d \in \mathbb{R}$ beschreibt eine Gerade in der Ebene.
+items:
+  - prompt: |
+      Geben Sie diejenigen Bedingungen an, die die Parameter $k$ und $d$ einer solchen Geraden auf jeden Fall erfüllen müssen, damit diese **keinen** Schnittpunkt mit der $x$-Achse hat.
+
+      Bedingung für $k$: ?
+      Bedingung für $d$: ?
+    type: self_assessed
+    solution: |
+      Bedingung für $k$: $k = 0$
+      Bedingung für $d$: $d \neq 0$
+    topic: FA 2.3
+    suggested: [topic]

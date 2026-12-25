@@ -1,0 +1,18 @@
+title: Zahlendarstellungen
+text: |
+  Für Zahlen gibt es verschiedene Darstellungsmöglichkeiten. So ist etwa $\dfrac{1}{2} = 0,5$ als endliche Dezimalzahl oder $\dfrac{1}{6} = 0,1\dot{6}$ als periodische Dezimalzahl darstellbar.
+
+  Unten stehend sind Aussagen zu Darstellungsmöglichkeiten verschiedener Zahlen gegeben.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Jede rationale Zahl lässt sich als endliche Dezimalzahl oder als periodische Dezimalzahl darstellen.
+      - Jede reelle Zahl kann als Bruch zweier ganzer Zahlen dargestellt werden.
+      - Jeder Bruch zweier ganzer Zahlen kann als endliche Dezimalzahl dargestellt werden.
+      - Es gibt rationale Zahlen, die man nicht als Bruch zweier ganzer Zahlen darstellen kann.
+      - Es gibt Quadratwurzeln natürlicher Zahlen, die nicht als Bruch zweier ganzer Zahlen dargestellt werden können.
+    correct: [1, 5]
+    topic: AG 1.1
+    suggested: [topic]

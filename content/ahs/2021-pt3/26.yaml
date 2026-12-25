@@ -1,0 +1,83 @@
+title: Hurrikans – tropische Wirbelstürme
+text: Die *Saffir-Simpson-Hurrikan-Skala* teilt Hurrikans anhand ihrer Windgeschwindigkeit in fünf Kategorien – von Kategorie 1 (schwach) bis Kategorie 5 (verwüstend) – ein.
+items:
+  - id: a1
+    text: |
+      Den einzelnen Hurrikan-Kategorien dieser Skala sind unterschiedliche Schadenspotenziale zugeordnet, die den verursachten Schaden beschreiben:
+
+      | Hurrikan-Kategorie | 1 | 2 | 3 | 4 | 5 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | Schadenspotenzial | 1 | 10 | 50 | 250 | 500 |
+
+      *Datenquelle: Pielke Jr., Roger A. und Christopher W. Landsea: Normalized Hurricane Damages in the United States: 1925–95. In: Weather and Forecasting 13(3) (1998), S. 621–631.*
+    prompt: Weisen Sie unter Verwendung der Werte aus der Tabelle nach, dass der Zusammenhang zwischen der Hurrikan-Kategorie und dem Schadenspotenzial **nicht** linear und auch **nicht** exponentiell ist.
+    type: self_assessed
+    solution: |
+      $S_i$ … Schadenspotenzial bei der Hurrikan-Kategorie $i$
+
+      $S_2 = S_1 + 9$, $S_3 = S_2 + 40$
+      Die absolute Änderung des Schadenspotenzials für zwei aufeinanderfolgende Kategorien ist nicht konstant.
+      Der Zusammenhang zwischen der Hurrikan-Kategorie und dem Schadenspotenzial ist nicht linear.
+
+      $S_2 = S_1 \cdot 10$, $S_3 = S_2 \cdot 5$
+      Die relative Änderung des Schadenspotenzials für zwei aufeinanderfolgende Kategorien ist nicht konstant.
+      Der Zusammenhang zwischen der Hurrikan-Kategorie und dem Schadenspotenzial ist nicht exponentiell.
+    topic: FA 5.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im 45-jährigen Zeitraum von 1972 bis 2016 traten 110 *Große Hurrikans* auf (das sind Hurrikans, die auf der Saffir-Simpson-Hurrikan-Skala in eine der Kategorien 3, 4 und 5 fallen).
+
+      Für den Zeitraum von 1972 bis 2016 wird die Anzahl aller Hurrikans pro Jahr untersucht.
+
+      $\overline{x}$ … arithmetisches Mittel der Anzahl aller Hurrikans pro Jahr
+      $h$ … relativer Anteil der Großen Hurrikans an der Gesamtzahl aller Hurrikans von 1972 bis 2016
+    prompt: |
+      Stellen Sie unter Verwendung von $\overline{x}$ eine Formel zur Berechnung von $h$ auf.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = \dfrac{110}{45 \cdot \overline{x}}$
+    topic: WS 1.3
+    suggested: [topic]
+  - id: b2
+    text: |
+      Die nachstehende Tabelle gibt einen Überblick über die Anzahl aller Hurrikans pro Jahr für den Zeitraum von 1972 bis 2016.
+
+      | Anzahl aller Hurrikans pro Jahr | Anzahl der Jahre |
+      |:---:|:---:|
+      | 0 bis 2 | 2 |
+      | 3 bis 5 | 20 |
+      | 6 bis 8 | 14 |
+      | 9 bis 11 | 7 |
+      | 12 bis 14 | 1 |
+      | 15 bis 17 | 1 |
+
+      *Datenquelle: Landsea, Christopher W., Gabriel A. Vecchi et al.: Impact of Duration Thresholds on Atlantic Tropical Cyclone Counts. In: Journal of Climate 23(10) (2010), S. 2 508–2 519.*
+
+      Eine exakte Berechnung des arithmetischen Mittels $\overline{x}$ der Anzahl aller Hurrikans pro Jahr ist anhand der in der obigen Tabelle zusammengefassten Daten nicht möglich. Mithilfe der Klassenmitten aus der linken Spalte kann jedoch ein Näherungswert für $\overline{x}$ berechnet werden. Dabei wird z. B. für „9 bis 11“ als Klassenmitte der Wert 10 verwendet.
+    prompt: Berechnen Sie diesen Näherungswert für $\overline{x}$.
+    type: number
+    sentence: "Näherungswert für $\\overline{x}$: __1__"
+    correct: [6.2]
+    solution: |
+      Näherungswert für $\overline{x}$: $\dfrac{1 \cdot 2 + 4 \cdot 20 + 7 \cdot 14 + 10 \cdot 7 + 13 \cdot 1 + 16 \cdot 1}{45} = 6,2$
+    topic: WS 1.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Windgeschwindigkeiten werden oft in Kilometern pro Stunde (km/h) oder Knoten (kn) angegeben.
+      Es gilt:
+      1 kn = 1,852 km/h
+
+      Zwischen der Windgeschwindigkeit $v$ (in km/h) und der Windgeschwindigkeit $v_\text{k}$ (in kn) besteht ein direkt proportionaler Zusammenhang.
+    prompt: Stellen Sie eine Gleichung auf, die diesen Zusammenhang beschreibt.
+    type: self_assessed
+    solution: |
+      $v = 1,852 \cdot v_\text{k}$
+
+      *oder:*
+
+      $v_\text{k} = 0,539... \cdot v$
+    topic: FA 2.6
+    suggested: [topic]
