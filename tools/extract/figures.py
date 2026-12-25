@@ -76,12 +76,46 @@ def close_seams(svg: str) -> str:
         cut = (min(xs) - x, min(ys) - y, x + sx * w - max(xs), y + sy * h - max(ys))
         return use if max(cut) < 1 else match[0]
 
-    return re.sub(
+    svg = re.sub(
         r'<g clip-path="url\(#([^)]+)\)">\s*(<use xlink:href="#([^"]+)" transform='
         rf'"matrix\({number}, 0, 0, {number}, {number}, {number}\)"/>)\s*</g>',
         unclip,
         svg,
     )
+    return overlap_tiles(svg, sizes)
+
+
+def overlap_tiles(svg: str, sizes: dict[str, tuple[float, float]]) -> str:
+    """Stretches tiles of a photo a little under the next one: browsers blend
+    the edges with the background, which shows as thin lines."""
+    number = r"(-?[\d.]+)"
+    use = (
+        r'(<use xlink:href="#([^"]+)" transform="matrix\()'
+        rf'{number}, 0, 0, {number}, {number}, {number}\)"/>'
+    )
+    # Only JPEGs: they are never transparent, so an overlap stays invisible.
+    photos = set(re.findall(r'<image id="([^"]+)"[^>]*?href="data:image/jpeg', svg))
+    tiles = [
+        (x, y, x + sx * sizes[name][0], y + sy * sizes[name][1])
+        for _, name, *matrix in re.findall(use, svg)
+        if name in photos and name in sizes
+        for sx, sy, x, y in [map(float, matrix)]
+    ]
+
+    def stretch(match: re.Match) -> str:
+        start, name, *matrix = match.groups()
+        if name not in photos or name not in sizes:
+            return match[0]
+        sx, sy, x, y = map(float, matrix)
+        w, h = sizes[name]
+        right, bottom = x + sx * w, y + sy * h
+        if any(abs(t[0] - right) < 1 and t[1] < bottom and t[3] > y for t in tiles):
+            sx += 0.5 / w
+        if any(abs(t[1] - bottom) < 1 and t[0] < right and t[2] > x for t in tiles):
+            sy += 0.5 / h
+        return f'{start}{sx:.6f}, 0, 0, {sy:.6f}, {x}, {y})"/>'
+
+    return re.sub(use, stretch, svg)
 
 
 def crop(booklet: Booklet, task: str, name: str, spec: dict) -> str | None:

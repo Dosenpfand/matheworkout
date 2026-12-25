@@ -72,10 +72,10 @@
 </clipPath>
 </defs>
 <g clip-path="url(#clip-0)">
-<use xlink:href="#source-5" transform="matrix(0.24, 0, 0, 0.24, 3.14714, -1.524046)"/>
+<use xlink:href="#source-5" transform="matrix(0.240522, 0, 0, 0.240000, 3.14714, -1.524046)"/>
 </g>
 <g clip-path="url(#clip-1)">
-<use xlink:href="#source-8" transform="matrix(0.24, 0, 0, 0.24, 232.347121, -1.524046)"/>
+<use xlink:href="#source-8" transform="matrix(0.240000, 0, 0, 0.240000, 232.347121, -1.524046)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 236.710938 238.113281 L 264.925781 238.113281 L 264.925781 -1.09375 L 236.710938 -1.09375 Z M 236.710938 238.113281 "/>
 <g clip-path="url(#clip-2)">
