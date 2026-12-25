@@ -25,16 +25,59 @@
     </figure>
   </div>
 </div></div>
-<div class="container">
-<div class="row g-4 my-4">
-  <section class="col-md-4"><h2 class="h4">Maturaaufgaben</h2><p>{{ ahs.questions }} Fragen aus {{ ahs.exams }} AHS-Prüfungen und {{ bhs.questions }} Fragen aus {{ bhs.exams }} BHS-Prüfungen, nach Prüfung oder Thema.</p></section>
-  <section class="col-md-4"><h2 class="h4">Lernfortschritt</h2><p>Du siehst, was du schon kannst und was du noch üben solltest.</p></section>
-  <section class="col-md-4"><h2 class="h4">Für den Unterricht</h2><p>Lehrer:innen stellen Hausübungen für ihre Klassen zusammen und sehen die Ergebnisse.</p></section>
-</div>
-<div class="row g-4">
-  <section class="col-lg-4"><h2 class="h5">Was ist matheworkout?</h2>{% set embed = "S8RLHKugo1I" %}{% include "pages/video.html" %}</section>
-  <section class="col-lg-4"><h2 class="h5">Einführung für Schüler:innen</h2>{% set embed = "mJFkMYANFfM" %}{% include "pages/video.html" %}</section>
-  <section class="col-lg-4"><h2 class="h5">Einführung für Lehrer:innen</h2>{% set embed = "dI8IrB1BaEk" %}{% include "pages/video.html" %}</section>
-</div>
-</div>
+<section class="band"><div class="container">
+  <div class="row g-4">
+    <div class="col-md-6"><h2 class="h4">Maturaaufgaben</h2><p class="mb-0">{{ ahs.questions }} Fragen aus {{ ahs.exams }} AHS-Prüfungen und {{ bhs.questions }} Fragen aus {{ bhs.exams }} BHS-Prüfungen, nach Prüfung oder Thema.</p></div>
+    <div class="col-md-6"><h2 class="h4">Lernfortschritt</h2><p class="mb-0">Du siehst, was du schon kannst und was du noch üben solltest.</p></div>
+  </div>
+</div></section>
+<section class="band is-white" id="lehrer"><div class="container">
+  <div class="row gx-lg-5 gy-4 align-items-center">
+    <div class="col-lg-5">
+      <h2>Für Lehrer:innen: Hausübungen, die sich selbst auswerten</h2>
+      <p>Lade deine Klasse mit einem Link ein und stell Hausübungen aus echten Maturaaufgaben zusammen. Danach siehst du, wer was gelöst hat und welche Aufgabe ihr noch besprechen solltet.</p>
+      <ul>
+        <li>Aufgaben nach Prüfung oder Thema auswählen</li>
+        <li>Ergebnisse als Excel-taugliche Datei speichern</li>
+        <li>Angaben drucken, mit oder ohne Lösungen</li>
+      </ul>
+      <a class="btn btn-primary" href="/register">Kostenlos registrieren</a>
+    </div>
+    <figure class="col-lg-7 mb-0">
+      <div class="panel sample">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><strong class="panel-title mb-0">Übung Funktionen</strong><span class="text-body-secondary">7A, fällig am 14. März</span></div>
+        <div class="table-responsive"><table class="table align-middle results mb-0">
+          <thead><tr><th scope="col">Schüler:in</th><th scope="col">Gelöst</th>{% for n in [1, 2, 3, 4, 5] %}<th scope="col" class="text-center">{{ n }}</th>{% endfor %}</tr></thead>
+          <tbody>
+          <tr><th scope="row">Lena B.</th><td class="text-nowrap">5 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td></tr>
+          <tr><th scope="row">Jakob F.</th><td class="text-nowrap">3 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td></tr>
+          <tr><th scope="row">Amina K.</th><td class="text-nowrap">4 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td></tr>
+          <tr><th scope="row">Paul S.</th><td class="text-nowrap">2 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td><td class="text-center"><span class="status is-open" aria-hidden="true"></span><span class="visually-hidden">kein Versuch</span></td><td class="text-center"><span class="status is-open" aria-hidden="true"></span><span class="visually-hidden">kein Versuch</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <figcaption class="small text-body-secondary mt-2">Beispiel mit erfundenen Namen. Frage 3 haben die meisten noch nicht gelöst.</figcaption>
+    </figure>
+  </div>
+</div></section>
+<section class="band" id="errungenschaften"><div class="container">
+  <div class="col-lg-8 px-0">
+    <h2>Errungenschaften halten dich dran</h2>
+    <p>Fürs Üben bekommst du Abzeichen: manche schon nach der ersten richtigen Antwort, andere erst nach einer ganzen Matura. Sechs von {{ achievements_total }} zeigen wir hier, die übrigen entdeckst du selbst.</p>
+  </div>
+  <ul class="row list-unstyled g-3 mt-2 mb-0">
+    {% for achievement in achievements %}<li class="col-md-6 col-lg-4"><div class="panel h-100 d-flex align-items-center gap-3">
+      <img class="achievement flex-shrink-0" src="/static/img/achievements/{{ achievement.name }}.png" alt="" loading="lazy">
+      <div><strong>{{ achievement.title }}</strong><br>{{ achievement.description }}</div>
+    </div></li>{% endfor %}
+  </ul>
+</div></section>
+<section class="band is-white"><div class="container">
+  <h2 class="mb-4">Videos zum Kennenlernen</h2>
+  <div class="row g-4">
+    <div class="col-lg-4"><h3 class="h5">Was ist matheworkout?</h3>{% set embed = "S8RLHKugo1I" %}{% include "pages/video.html" %}</div>
+    <div class="col-lg-4"><h3 class="h5">Für Schüler:innen</h3>{% set embed = "mJFkMYANFfM" %}{% include "pages/video.html" %}</div>
+    <div class="col-lg-4"><h3 class="h5">Für Lehrer:innen</h3>{% set embed = "dI8IrB1BaEk" %}{% include "pages/video.html" %}</div>
+  </div>
+</div></section>
 {% endblock content %}

@@ -75,6 +75,11 @@ body:has(main.form-width) { background: linear-gradient(var(--grid) 1px, transpa
 .sample-choices .is-correct { background: var(--bs-success-bg-subtle); border-color: var(--bs-success); font-weight: 600; }
 .sample-choices .mark { padding: 0; }
 
+.band { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.band.is-white { background: #fff; border-block: 1px solid var(--bs-border-color); }
+.band h2:not(.h4) { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); margin-bottom: 1rem; }
+main:has(.band) + .site-footer { margin-top: 0; border-top: 0; }
+
 /* Dashboard */
 .action { display: block; height: 100%; color: inherit; text-decoration: none; transition: border-color .15s; }
 .action:hover, .action:focus-visible { border-color: var(--brand); }

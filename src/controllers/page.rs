@@ -16,6 +16,16 @@ use crate::{
 
 const TOPICS_SHOWN: usize = 10;
 
+/// Examples for visitors; what the others take stays a surprise.
+const ACHIEVEMENTS_SHOWN: [&str; 6] = [
+    "beginner",
+    "nth-root",
+    "night-owl",
+    "speed",
+    "infinity-rat",
+    "board",
+];
+
 /// Rows for `home/bars.html`, scaled to the longest bar.
 fn bars(rows: Vec<(Value, i64, i64)>) -> Value {
     let longest = rows.iter().map(|(_, c, w)| c + w).max().unwrap_or(1).max(1);
@@ -96,7 +106,16 @@ async fn index(
                 "exams": found.map_or(0, |c| c.exams),
             })
         };
-        let data = json!({ "ahs": count("ahs"), "bhs": count("bhs") });
+        let examples: Vec<_> = ACHIEVEMENTS
+            .iter()
+            .filter(|a| ACHIEVEMENTS_SHOWN.contains(&a.name))
+            .collect();
+        let data = json!({
+            "ahs": count("ahs"),
+            "bhs": count("bhs"),
+            "achievements": examples,
+            "achievements_total": ACHIEVEMENTS.len(),
+        });
         return page(&v, session, None, "home/index.html", data);
     };
     let data = dashboard(&ctx, &user).await?;
