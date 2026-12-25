@@ -1,0 +1,13 @@
+title: Punktladungen
+text: Der Betrag $F$ der Kraft zwischen zwei Punktladungen $q_1$ und $q_2$ im Abstand $r$ wird beschrieben durch die Gleichung $F = C \cdot \dfrac{q_1 \cdot q_2}{r^2}$ ($C$ … physikalische Konstante).
+items:
+  - prompt: Geben Sie an, um welchen Faktor sich der Betrag $F$ der Kraft ändert, wenn der Betrag der Punktladungen $q_1$ und $q_2$ jeweils verdoppelt und der Abstand $r$ zwischen diesen beiden Punktladungen halbiert wird!
+    type: number
+    sentence: __1__
+    correct: [16]
+    solution: |
+      $F = C \cdot \dfrac{2 \cdot q_1 \cdot 2 \cdot q_2}{\left(\frac{r}{2}\right)^2} = C \cdot \dfrac{16 \cdot q_1 \cdot q_2}{r^2}$
+
+      Der Betrag der Kraft $F$ wird 16-mal so groß.
+    topic: AG 2.1
+    suggested: [topic]

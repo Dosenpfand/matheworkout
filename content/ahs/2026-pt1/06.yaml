@@ -1,0 +1,16 @@
+title: Sinuswert eines Winkels
+text: |
+  In der nachstehenden Abbildung sind die Winkel $\alpha$ und $\beta$ sowie die zugehörigen Punkte $P$ und $Q$ in einem Einheitskreis dargestellt. Die Punkte $P$ und $Q$ liegen zueinander symmetrisch bezüglich der $x$-Achse.
+
+  ![Einheitskreis mit P im 2. Quadranten und Q im 3. Quadranten; α führt zu P, β führt zu Q.](fig:einheitskreis)
+figures:
+  einheitskreis: {page: 8, box: [210, 182, 410, 370]}
+items:
+  - prompt: |
+      Geben Sie $\sin(\alpha)$ mithilfe von $\sin(\beta)$ an.
+
+      $\sin(\alpha) =$ ?
+    type: self_assessed
+    solution: $\sin(\alpha) = -\sin(\beta)$
+    topic: AG 4.2
+    suggested: [topic]

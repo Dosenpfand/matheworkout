@@ -1,0 +1,15 @@
+title: Punkt auf einer Geraden
+text: |
+  Gegeben ist eine Parameterdarstellung der Geraden $g$.
+
+  $g\colon X = R + m \cdot \overrightarrow{RS}$ mit $m \in \mathbb{R}$
+
+  Verlängert man die Strecke $RS$ um zwei Drittel ihrer Länge über $S$ hinaus, so erhält man den Punkt $T$.
+items:
+  - prompt: Tragen Sie in der nachstehenden Gleichung die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: $T = R \,+$ __1__ $\cdot\, \overrightarrow{RS}$
+    correct: [1.66..1.67]
+    solution: $T = R + \dfrac{5}{3} \cdot \overrightarrow{RS}$
+    topic: AG 3.4
+    suggested: [topic, range]

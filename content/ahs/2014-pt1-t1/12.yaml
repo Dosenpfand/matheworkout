@@ -1,0 +1,26 @@
+title: Sinusfunktion
+text: |
+  Im untenstehenden Diagramm sind die Graphen zweier Funktionen $f$ und $g$ dargestellt.
+
+  ![Zwei Sinuskurven durch den Ursprung. f (durchgezogen) hat Hochpunkte bei (π/2|2) und (5π/2|2) und einen Tiefpunkt bei (3π/2|−2). g (strichliert) hat Hochpunkte bei (π/4|1) und (5π/4|1) und Tiefpunkte bei (3π/4|−1) und (7π/4|−1).](fig:sinus)
+
+  Die Funktion $f$ hat die Funktionsgleichung $f(x) = a \cdot \sin(b \cdot x)$ mit den reellen Parametern $a$ und $b$. Wenn diese Parameter in entsprechender Weise verändert werden, erhält man die Funktion $g$.
+figures:
+  sinus: {page: 16, box: [75, 185, 545, 382]}
+items:
+  - prompt: |
+      Wie müssen die Parameter $a$ und $b$ verändert werden, um aus $f$ die Funktion $g$ zu erhalten?
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine mathematisch korrekte Aussage entsteht!
+    type: gaps
+    sentence: Um den Graphen von $g$ zu erhalten, muss $a$ __1__ und $b$ __2__.
+    options:
+      - - verdoppelt werden
+        - halbiert werden
+        - gleich bleiben
+      - - verdoppelt werden
+        - halbiert werden
+        - gleich bleiben
+    correct: [2, 1]
+    topic: FA 6.3
+    suggested: [topic]

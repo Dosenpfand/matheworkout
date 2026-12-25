@@ -4,18 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}matheworkout{% endblock title %}</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script defer src="/static/vendor/katex/katex.min.js"></script>
+  <script defer src="/static/vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="/static/vendor/htmx.min.js"></script>
+  <script defer src="/static/js/app.js"></script>
 </head>
 <body>
-<header>
-  <a href="/">matheworkout</a>
-  {% if user %}
-  <span>{{ user.first_name }}</span>
-  <form method="post" action="/logout"><button>Abmelden</button></form>
-  {% else %}
-  <a href="/login">Anmelden</a> <a href="/register">Registrieren</a>
-  {% endif %}
+<header class="navbar border-bottom mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/">matheworkout</a>
+    <div class="d-flex gap-2 align-items-center">
+      {% if user %}
+      <span>{{ user.first_name }}</span>
+      <form method="post" action="/logout"><button class="btn btn-outline-secondary btn-sm">Abmelden</button></form>
+      {% else %}
+      <a class="btn btn-outline-secondary btn-sm" href="/login">Anmelden</a>
+      <a class="btn btn-primary btn-sm" href="/register">Registrieren</a>
+      {% endif %}
+    </div>
+  </div>
 </header>
-<main>
+<main class="{% block width %}container{% endblock width %}">
   {% if flash %}<div class="alert alert-{{ flash.level }}" role="alert">{{ flash.text }}</div>{% endif %}
   {% block content %}{% endblock content %}
 </main>

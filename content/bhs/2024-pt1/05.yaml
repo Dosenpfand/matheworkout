@@ -1,0 +1,66 @@
+title: Speiseeis
+items:
+  - id: a1
+    text: |
+      Bei einem Eisstand wird Speiseeis in zwei Portionsgrößen verkauft: Mini-Portionen mit 1 Eiskugel und Normal-Portionen mit 3 Eiskugeln.
+
+      Eine Mini-Portion kostet € 1,50.
+      Eine Normal-Portion kostet € 4.
+
+      An einem bestimmten Tag werden € 1.020 eingenommen und insgesamt 720 Eiskugeln verkauft.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Anzahl $x$ der verkauften Mini-Portionen und der Anzahl $y$ der verkauften Normal-Portionen.
+    type: self_assessed
+    solution: |
+      I: $1,5 \cdot x + 4 \cdot y = 1\,020$
+      II: $x + 3 \cdot y = 720$
+    topic: "2.7"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein Becher mit Speiseeis wird aus der Kühlvitrine entnommen. Die Temperatur des Speiseeises in Abhängigkeit von der Zeit kann modellhaft durch die Funktion $T$ beschrieben werden.
+
+      $T(t) = -35 \cdot e^{-0,03 \cdot t} + 25$
+      $t$ … Zeit in min mit $t = 0$ für den Zeitpunkt der Entnahme aus der Kühlvitrine
+      $T(t)$ … Temperatur des Speiseeises zur Zeit $t$ in °C
+    prompt: Tragen Sie im nachstehenden Satz die fehlende Zahl ein.
+    type: number
+    sentence: Die Temperatur des Speiseeises bei der Entnahme aus der Kühlvitrine beträgt __1__ °C.
+    correct: [-10]
+    solution: Die Temperatur des Speiseeises bei der Entnahme aus der Kühlvitrine beträgt –10 °C.
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    text: Das gefrorene Speiseeis schmilzt ab einer Temperatur von 0 °C.
+    prompt: Ermitteln Sie denjenigen Zeitpunkt, ab dem das gefrorene Speiseeis schmilzt.
+    type: number
+    sentence: $t =$ __1__ min
+    correct: [11.2..11.3]
+    solution: |
+      $T(t) = 0$ *oder* $-35 \cdot e^{-0,03 \cdot t} + 25 = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 11,21...$
+      Das Speiseeis beginnt etwa 11,2 min nach der Entnahme aus der Kühlvitrine zu schmelzen.
+    topic: "2.11"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Bei der Herstellung von Speiseeis wird die Eismasse zu Beginn langsam abgekühlt.
+      Dieser Abkühlvorgang kann durch die Exponentialfunktion $f$ mit einer Halbwertszeit von 4 h beschrieben werden.
+
+      $f(t) = c \cdot e^{-\lambda \cdot t}$
+      $t$ … Zeit in h mit $t = 0$ für den Beginn des Abkühlvorgangs
+      $f(t)$ … Temperatur der Eismasse zur Zeit $t$ in °C
+      $c, \lambda$ … positive Parameter
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $f(2) \approx 0,25 \cdot c$
+      - $f(2) \approx 0,33 \cdot c$
+      - $f(2) \approx 0,50 \cdot c$
+      - $f(2) \approx 0,71 \cdot c$
+      - $f(2) \approx 2,00 \cdot c$
+    correct: [4]
+    topic: "3.5"
+    suggested: [topic]

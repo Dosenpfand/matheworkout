@@ -1,0 +1,127 @@
+# Competence codes of the official catalogues with short names for the site.
+ahs:
+  AG 1.1: Zahlenmengen
+  AG 1.2: Algebraische Begriffe
+  AG 2.1: Terme und Formeln
+  AG 2.2: Lineare Gleichungen
+  AG 2.3: Quadratische Gleichungen
+  AG 2.4: Lineare Ungleichungen
+  AG 2.5: Lineare Gleichungssysteme
+  AG 3.1: Vektoren als Zahlentupel
+  AG 3.2: Vektoren geometrisch deuten
+  AG 3.3: Rechnen mit Vektoren
+  AG 3.4: Geraden
+  AG 3.5: Normalvektoren
+  AG 4.1: Rechtwinkeliges Dreieck
+  AG 4.2: Sinus und Cosinus im Einheitskreis
+  FA 1.1: Funktionsbegriff
+  FA 1.2: Formeln als Funktionen
+  FA 1.3: Tabellen und Graphen von Funktionen
+  FA 1.4: Funktionswerte ermitteln
+  FA 1.5: Eigenschaften von Funktionen
+  FA 1.6: Schnittpunkte von Funktionsgraphen
+  FA 1.7: Funktionen als Modelle
+  FA 1.8: Funktionen mit mehreren Veränderlichen
+  FA 1.9: Funktionstypen im Überblick
+  FA 2.1: Lineare Funktionen erkennen und darstellen
+  FA 2.2: Lineare Funktionen – Werte und Parameter ermitteln
+  FA 2.3: Lineare Funktionen – Wirkung von k und d
+  FA 2.4: Lineare Funktionen – Eigenschaften
+  FA 2.5: Lineare Funktionen – Angemessenheit
+  FA 2.6: Direkte Proportionalität
+  FA 3.1: Potenzfunktionen erkennen und darstellen
+  FA 3.2: Potenzfunktionen – Werte und Parameter ermitteln
+  FA 3.3: Potenzfunktionen – Wirkung von a und b
+  FA 3.4: Indirekte Proportionalität
+  FA 4.1: Polynomfunktionen – typische Verläufe
+  FA 4.2: Polynomfunktionen – Tabellen und Graphen
+  FA 4.3: Polynomfunktionen – Werte ermitteln
+  FA 4.4: Polynomfunktionen – Null-, Extrem- und Wendestellen
+  FA 5.1: Exponentialfunktionen erkennen und darstellen
+  FA 5.2: Exponentialfunktionen – Werte ermitteln
+  FA 5.3: Exponentialfunktionen – Wirkung der Parameter
+  FA 5.4: Exponentialfunktionen – Eigenschaften
+  FA 5.5: Halbwertszeit und Verdoppelungszeit
+  FA 5.6: Exponentialfunktionen – Angemessenheit
+  FA 6.1: Sinusfunktionen erkennen und darstellen
+  FA 6.2: Sinusfunktionen – Werte ermitteln
+  FA 6.3: Sinusfunktionen – Wirkung von a und b
+  FA 6.4: Periodizität
+  FA 6.5: Zusammenhang von Sinus und Cosinus
+  FA 6.6: Ableitung von Sinus und Cosinus
+  AN 1.1: Absolute und relative Änderung
+  AN 1.2: Differenzen- und Differenzialquotient
+  AN 1.3: Änderungsraten im Kontext
+  AN 1.4: Differenzengleichungen
+  AN 2.1: Ableitungsregeln
+  AN 3.1: Ableitungsfunktion und Stammfunktion
+  AN 3.2: Graphen von Funktion und Ableitungsfunktion
+  AN 3.3: Eigenschaften mithilfe der Ableitung
+  AN 4.1: Bestimmtes Integral als Grenzwert
+  AN 4.2: Integrationsregeln
+  AN 4.3: Bestimmtes Integral im Kontext
+  WS 1.1: Statistische Darstellungen lesen
+  WS 1.2: Statistische Darstellungen erstellen
+  WS 1.3: Statistische Kennzahlen
+  WS 1.4: Arithmetisches Mittel und Median
+  WS 2.1: Grundraum und Ereignisse
+  WS 2.2: Relative Häufigkeit als Schätzwert
+  WS 2.3: Wahrscheinlichkeiten berechnen
+  WS 2.4: Binomialkoeffizient
+  WS 3.1: Zufallsvariable und Erwartungswert
+  WS 3.2: Binomialverteilung
+  WS 3.3: Binomialverteilung erkennen
+  WS 3.4: Normalapproximation
+  WS 4.1: Konfidenzintervalle
+bhs:
+  "1.1": Rechnen mit Zahlen
+  "1.2": Gleitkommadarstellung
+  "1.3": Einheiten und Zehnerpotenzen
+  "1.4": Abschätzen und Runden
+  "1.5": Prozent und Promille
+  "1.6": Betrag einer Zahl
+  "2.1": Rechnen mit Termen
+  "2.2": Potenzen und Wurzeln
+  "2.3": Logarithmen
+  "2.4": Lineare Gleichungen
+  "2.5": Elementare Geometrie
+  "2.6": Formeln
+  "2.7": Lineare Gleichungssysteme in zwei Variablen
+  "2.8": Lineare Gleichungssysteme in mehreren Variablen
+  "2.9": Quadratische Gleichungen
+  "2.10": Exponentialgleichungen
+  "2.11": Gleichungen mit Technologieeinsatz
+  "2.12": Rechtwinkeliges Dreieck
+  "3.1": Funktionsbegriff
+  "3.2": Lineare Funktionen
+  "3.3": Potenzfunktionen
+  "3.4": Polynomfunktionen
+  "3.5": Exponentialfunktionen
+  "3.6": Lineare und exponentielle Modelle vergleichen
+  "3.7": Nullstellen
+  "3.8": Schnittpunkte von Funktionsgraphen
+  "3.9": Modellieren mit Funktionen
+  "3.10": Winkelfunktionen
+  "4.1": Grenzwert und Stetigkeit
+  "4.2": Änderungsraten
+  "4.3": Ableitungsregeln
+  "4.4": Eigenschaften mithilfe der Ableitung
+  "4.5": Funktion, Ableitung und Stammfunktion
+  "4.6": Integrationsregeln
+  "4.7": Bestimmtes Integral als Grenzwert
+  "4.8": Bestimmtes Integral als Flächeninhalt
+  "5.1": Daten aufbereiten und darstellen
+  "5.2": Lage- und Streuungsmaße
+  "5.3": Wahrscheinlichkeitsbegriff
+  "5.4": Mehrstufige Zufallsexperimente
+  "5.5": Binomialverteilung
+  "5.6": Normalverteilung
+  B_P_1.1: Mengen
+  B_P_2.1: Vektoren
+  B_P_2.2: Allgemeines Dreieck
+  B_P_3.1: Modellieren mit Polynomfunktionen
+  B_P_3.2: Folgen
+  B_P_3.3: Logarithmusfunktionen
+  B_P_4.1: Umkehraufgaben
+  B_P_5.1: Regression
+  B_P_5.2: Diskrete Zufallsvariable

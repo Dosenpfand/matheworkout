@@ -1,0 +1,4 @@
+<nav class="d-flex flex-wrap gap-1" aria-label="Aufgaben">
+{% for task in exam.tasks %}<a class="btn btn-sm {% if task.status == "approved" %}btn-success{% elif task.status == "flagged" %}btn-warning{% elif task.status == "changed" %}btn-info{% else %}btn-outline-secondary{% endif %}{% if number is defined and number == task.number %} active{% endif %}" href="/review/{{ exam.school }}/{{ exam.name }}/{{ task.number }}" title="{{ task.title }}">{{ task.number }}</a>
+{% endfor %}
+</nav>

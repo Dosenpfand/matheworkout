@@ -1,0 +1,25 @@
+title: Schulstatistik
+text: |
+  Das nachstehende Diagramm stellt für das Schuljahr 2009/10 folgende Daten dar:
+
+  - die Anzahl der Schüler/innen **nur** aus der AHS-Unterstufe
+  - die Gesamtanzahl der Schüler/innen der 1.–4. Klasse (Hauptschule **und** AHS-Unterstufe)
+
+  ![Säulendiagramm mit zwei Säulen je Bundesland, AHS-Unterstufe und Gesamt 1.–4. Klasse. Näherungswerte in Tausend: Burgenland 3 und 9, Kärnten 8 und 22, Niederösterreich 21 und 63, Oberösterreich 16 und 62, Salzburg 7 und 23, Steiermark 14 und 44, Tirol 7 und 30, Vorarlberg 4 und 13, Wien 33 und 61.](fig:schulen)
+
+  *Quelle: http://www.bmukk.gv.at/schulstatistik*
+figures:
+  schulen: {page: 23, box: [55, 228, 570, 442]}
+items:
+  - prompt: Kreuzen Sie jene beiden Aussagen an, die aus dem Diagramm gefolgert werden können!
+    type: choice
+    pick: 2
+    options:
+      - In Kärnten ist der Anteil an AHS-Schülerinnen und -Schülern größer als in Tirol.
+      - In Wien gibt es die meisten Schüler/innen in den 1.–4. Klassen.
+      - Der Anteil an AHS-Schülerinnen und -Schülern ist in Wien höher als in allen anderen Bundesländern.
+      - Es gehen in Salzburg mehr Schüler/innen in die AHS als im Burgenland in die 1.–4. Klasse insgesamt.
+      - In Niederösterreich gehen ca. 3-mal so viele Schüler/innen in die Hauptschule wie in die AHS.
+    correct: [1, 3]
+    topic: WS 1.1
+    suggested: [topic]

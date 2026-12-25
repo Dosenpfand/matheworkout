@@ -1,0 +1,99 @@
+title: Tomaten
+figures:
+  verteilung: {page: 9, box: [130, 108, 515, 335]}
+  graph-1: {page: 10, box: [242, 263, 344, 349]}
+  graph-2: {page: 10, box: [242, 355, 344, 440]}
+  graph-3: {page: 10, box: [242, 446, 344, 532]}
+  graph-4: {page: 10, box: [242, 537, 344, 623]}
+  graph-5: {page: 10, box: [242, 629, 344, 715]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind die Erntemengen an Tomaten in Österreich für einige ausgewählte Jahre angegeben.
+
+      | Jahr | Erntemenge in Kilotonnen |
+      |:---:|:---:|
+      | 2002 | 29,9 |
+      | 2005 | 35,3 |
+      | 2014 | 57,3 |
+    prompt: Zeigen Sie mithilfe des Differenzenquotienten, dass zwischen der Zeit und der Erntemenge kein linearer Zusammenhang besteht.
+    type: self_assessed
+    solution: |
+      $\dfrac{35,3 - 29,9}{2005 - 2002} = 1,8$ bzw. $\dfrac{57,3 - 35,3}{2014 - 2005} = 2,\dot{4}$ bzw. $\dfrac{57,3 - 29,9}{2014 - 2002} = 2,28\dot{3}$
+
+      Es liegt kein linearer Zusammenhang vor, weil die Differenzenquotienten nicht gleich sind.
+
+      *Für die Punktevergabe ist es nicht erforderlich, alle drei angegebenen Differenzenquotienten zu ermitteln. Auch ein Nachweis mit den Kehrwerten der angegebenen Differenzenquotienten ist als richtig zu werten.*
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Weltweit wurden im Jahr 2018 bei einer Anbaufläche von 47 625 km² insgesamt rund 182 Megatonnen Tomaten geerntet.
+
+      In den Niederlanden wurden im Jahr 2018 durchschnittlich 51 kg Tomaten pro m² Anbaufläche geerntet.
+
+      Daniel behauptet:
+      „Im Jahr 2018 betrug die durchschnittliche Erntemenge pro m² Anbaufläche in den Niederlanden mehr als das 10-Fache der weltweiten durchschnittlichen Erntemenge pro m² Anbaufläche.“
+    prompt: Überprüfen Sie nachweislich, ob Daniels Behauptung richtig ist.
+    type: self_assessed
+    solution: |
+      $182\ \text{Mt} = 1,82 \cdot 10^{11}\ \text{kg}$
+      $47\,625\ \text{km}^2 = 4,7625 \cdot 10^{10}\ \text{m}^2$
+      $\dfrac{1,82 \cdot 10^{11}\ \text{kg}}{4,7625 \cdot 10^{10}\ \text{m}^2} = 3,82...\ \text{kg/m}^2$
+      $51\ \text{kg/m}^2 > 10 \cdot 3,82...\ \text{kg/m}^2$
+
+      Daniels Behauptung ist richtig.
+    topic: "1.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Zufallsvariable $X$ beschreibt die Masse einer Tomate einer bestimmten Sorte in g.
+
+      Die zugehörige Verteilungsfunktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![S-förmiger Graph der Verteilungsfunktion über der Masse von 0 bis 190 g; bei 110 g beträgt die Wahrscheinlichkeit 0,5.](fig:verteilung)
+    prompt: Tragen Sie die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: $P(X \geq$ __1__ $) = 0,2$
+    correct: [133..139]
+    solution: |
+      $P(X \geq 136) = 0,2$
+
+      *Toleranzbereich:* $[133;\ 139]$
+    topic: "5.6"
+    suggested: [topic]
+  - id: d1
+    text: "Für Saatgut von Tomaten einer bestimmten Sorte gilt: Jedes einzelne Korn dieses Saatguts keimt unabhängig von den anderen Körnern mit einer Wahrscheinlichkeit von 93 %."
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei einer Zufallsstichprobe von 100 Körnern dieses Saatguts höchstens 88 Körner keimen.
+    type: number
+    sentence: __1__
+    correct: [0.046..0.05]
+    solution: |
+      Binomialverteilung mit $n = 100$ und $p = 0,93$
+      $X$ … Anzahl der keimenden Körner des Saatguts
+
+      $P(X \leq 88) = 0,0469...$
+      Die Wahrscheinlichkeit, dass bei einer Zufallsstichprobe von 100 Körnern dieses Saatguts höchstens 88 Körner keimen, beträgt rund 4,7 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: e1
+    text: |
+      Zur Berechnung der für den Anbau von Nutzpflanzen benötigten Masse an Saatgut kann die nachstehende Formel verwendet werden.
+
+      $A = \dfrac{T \cdot N}{K}$
+      $A$ … benötigte Masse an Saatgut
+      $T$ … Masse eines Korns des Saatguts
+      $N$ … Anzahl der gekeimten Pflanzen
+      $K > 0$ … Keimfähigkeit
+    prompt: Kreuzen Sie denjenigen Graphen an, der die Abhängigkeit zwischen zwei Größen in dieser Formel richtig darstellt. (Die jeweils nicht angegebenen Größen werden als konstant angenommen.)
+    type: choice
+    pick: 1
+    options:
+      - "![A in Abhängigkeit von N: fallende Hyperbel.](fig:graph-1)"
+      - "![N in Abhängigkeit von K: fallende Hyperbel.](fig:graph-2)"
+      - "![N in Abhängigkeit von T: steigende Gerade durch den Ursprung.](fig:graph-3)"
+      - "![A in Abhängigkeit von T: steigende Gerade durch den Ursprung.](fig:graph-4)"
+      - "![A in Abhängigkeit von K: steigende Gerade durch den Ursprung.](fig:graph-5)"
+    correct: [4]
+    topic: "2.6"
+    suggested: [topic]

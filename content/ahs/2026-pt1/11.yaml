@@ -1,0 +1,20 @@
+title: Indirekte Proportionalität
+text: |
+  Für die Mantelfläche $M$ eines Drehzylinders mit dem Radius $r$ und der Höhe $h$ gilt:
+
+  $M = 2 \cdot \pi \cdot r \cdot h$
+
+  Wenn eine der drei Variablen als konstant angenommen wird, beschreibt diese Gleichung einen funktionalen Zusammenhang zwischen den beiden anderen Variablen.
+items:
+  - prompt: Kreuzen Sie die beiden Zuordnungen an, die eine indirekte Proportionalität beschreiben.
+    type: choice
+    pick: 2
+    options:
+      - $r \mapsto M(r)$
+      - $h \mapsto M(h)$
+      - $M \mapsto r(M)$
+      - $h \mapsto r(h)$
+      - $r \mapsto h(r)$
+    correct: [4, 5]
+    topic: FA 3.4
+    suggested: [topic]

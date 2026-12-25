@@ -1,0 +1,20 @@
+title: Pflanzenwachstum
+text: |
+  Die unten stehende Abbildung beschreibt näherungsweise das Wachstum einer schnellwüchsigen Pflanze. Sie zeigt die Wachstumsgeschwindigkeit $v$ in Abhängigkeit von der Zeit $t$ während eines Zeitraums von 60 Tagen.
+
+  ![v(t) in cm pro Tag: steigt geradlinig von 0 bei t = 0 auf 4 bei t = 40, bleibt bis t = 50 bei 4 und fällt geradlinig auf 0 bei t = 60.](fig:wachstum)
+figures:
+  wachstum: {page: 22, box: [75, 200, 545, 424]}
+items:
+  - prompt: Geben Sie an, um wie viel cm die Pflanze in diesem Zeitraum insgesamt gewachsen ist!
+    type: number
+    sentence: __1__ cm
+    correct: [140]
+    solution: |
+      $\dfrac{40 \cdot 4}{2} + 10 \cdot 4 + \dfrac{10 \cdot 4}{2} = 140$
+
+      Die Pflanze wächst in diesen 60 Tagen 140 cm.
+
+      Ein weiterer (sehr aufwendiger) Lösungsweg wäre die Berechnung der Funktionsgleichungen in den einzelnen Wachstumsabschnitten sowie die Berechnung der entsprechenden bestimmten Integrale.
+    topic: AN 4.3
+    suggested: [topic]

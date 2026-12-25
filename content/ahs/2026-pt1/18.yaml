@@ -1,0 +1,15 @@
+title: Bestimmtes Integral
+text: |
+  In der nachstehenden Abbildung ist der Graph der Funktion $f$ dargestellt.
+
+  ![Der Graph von f verläuft waagrecht bei −3 von x = −5 bis −1, dann geradlinig durch den Ursprung bis (1|3) und waagrecht bei 3 bis x = 5.](fig:graph)
+figures:
+  graph: {page: 20, box: [170, 152, 450, 388]}
+items:
+  - prompt: Ermitteln Sie den Wert des bestimmten Integrals $\displaystyle\int_{-3}^2 f(x)\,\mathrm{d}x$.
+    type: number
+    sentence: $\displaystyle\int_{-3}^2 f(x)\,\mathrm{d}x =$ __1__
+    correct: [-3]
+    solution: $\displaystyle\int_{-3}^2 f(x)\,\mathrm{d}x = -3$
+    topic: AN 4.3
+    suggested: [topic]

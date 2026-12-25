@@ -1,0 +1,19 @@
+title: Gleichung einer quadratischen Funktion
+text: |
+  Im nachfolgenden Koordinatensystem ist der Graph einer quadratischen Funktion $f$ mit der Gleichung $f(x) = a \cdot x^2 + b$ ($a, b \in \mathbb{R}$) dargestellt.
+
+  ![Nach oben offene Parabel mit dem Scheitel (0|2) durch die Punkte (−4|6), (−2|3), (2|3) und (4|6).](fig:parabel)
+figures:
+  parabel: {page: 13, box: [145, 195, 475, 462]}
+items:
+  - prompt: Ermitteln Sie die Werte der Parameter $a$ und $b$! Die für die Berechnung relevanten Punkte mit ganzzahligen Koordinaten können dem Diagramm entnommen werden.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [0.25, 2]
+    solution: |
+      $a = \dfrac{1}{4}$ oder $a = 0,25$
+      $b = 2$
+    topic: FA 3.2
+    suggested: [topic]

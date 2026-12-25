@@ -1,0 +1,15 @@
+title: Lineare Funktion
+text: Gegeben ist eine lineare Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot x + b$ mit $a, b \in \mathbb{R} \backslash \{0\}$ und $a \neq b$.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf alle $x \in \mathbb{R}$ zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $f(x - 1) = f(x) - f(0)$
+      - $f(x - 1) = f(x) - a$
+      - $f(x + 2) = f(x) + 2 \cdot b$
+      - $f(x + 2) = f(x + 1) + f(1)$
+      - $f(x + 1) = f(x) + a$
+    correct: [2, 5]
+    topic: FA 2.4
+    suggested: [topic]

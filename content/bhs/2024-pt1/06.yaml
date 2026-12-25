@@ -1,0 +1,65 @@
+title: Wasserstand
+text: |
+  Zur Beschreibung des zeitlichen Verlaufs des gemessenen Wasserstands eines Flusses werden die Polynomfunktion 3. Grades $f$ und die quadratische Funktion $g$ verwendet (siehe nachstehende Abbildung).
+
+  ![Wasserstand in cm über der Zeit in h. f beginnt bei 164, steigt kurz auf etwa 167 und fällt bis 138 bei etwa 27 h; dort schließt g an und fällt bis 130 bei 50 h. Die Fortsetzungen beider Graphen sind strichliert.](fig:wasserstand)
+
+  $t$ … Zeit in h mit $t = 0$ für den Beginn der Messung
+  $f(t)$ … Wasserstand zum Zeitpunkt $t$ in cm mit $0 \leq t \leq 27,1$
+  $g(t)$ … Wasserstand zum Zeitpunkt $t$ in cm mit $27,1 \leq t \leq 50$
+figures:
+  wasserstand: {page: 14, box: [185, 176, 440, 352]}
+items:
+  - id: a1
+    text: "Es gilt: $f(t) = 0,00469 \\cdot t^3 - 0,218 \\cdot t^2 + 1,48 \\cdot t + 164$"
+    prompt: Berechnen Sie den Zeitpunkt $t_1$, zu dem der Wasserstand um 10 % niedriger als zu Beginn der Messung ist.
+    type: number
+    sentence: $t_1 =$ __1__ h
+    correct: [17.8..18]
+    solution: |
+      $164 \cdot 0,9 = 147,6$
+      $f(t) = 147,6$ *oder* $0,00469 \cdot t^3 - 0,218 \cdot t^2 + 1,48 \cdot t + 164 = 147,6$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 17,86... \quad (t_2 = -5,70... \quad t_3 = 34,31...)$
+    topic: "2.11"
+    suggested: [topic, range]
+  - id: a2
+    prompt: Berechnen Sie die momentane Änderungsrate des Wasserstands 10 h nach Beginn der Messung. Geben Sie das Ergebnis mit der zugehörigen Einheit an.
+    type: self_assessed
+    solution: |
+      $f'(10) = -1,473$
+
+      Die momentane Änderungsrate des Wasserstands 10 h nach Beginn der Messung beträgt $-1,473$ cm/h.
+    topic: "4.2"
+    suggested: [topic]
+  - id: a3
+    text: "Zum Zeitpunkt $t_2$ gilt: $f'(t_2) = \\dfrac{f(20) - f(0)}{20 - 0}$"
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Zum Zeitpunkt $t_2$ ist __1__ gleich groß wie __2__ im Intervall $[0;\ 20]$.
+    options:
+      - - die prozentuelle Änderung des Wasserstands seit Beginn der Messung
+        - die momentane Änderungsrate des Wasserstands
+        - der Wasserstand
+      - - die mittlere Änderungsrate des Wasserstands
+        - die absolute Änderung des Wasserstands
+        - die relative Änderung des Wasserstands
+    correct: [2, 1]
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: Man betrachtet die Polynomfunktion 3. Grades $f$ und die quadratische Funktion $g$ als Funktionen mit dem Definitionsbereich $\mathbb{R}$.
+    prompt: Ordnen Sie den beiden Satzanfängen jeweils eine Fortsetzung aus A bis D so zu, dass zutreffende Aussagen entstehen.
+    type: match
+    rows:
+      - $f$
+      - $g$
+    options:
+      - hat 2 Wendepunkte.
+      - hat genau 1 Extremstelle.
+      - ist im gesamten Definitionsbereich positiv gekrümmt.
+      - nimmt beliebig große Funktionswerte an.
+    correct: [D, B]
+    topic: "3.4"
+    suggested: [topic]

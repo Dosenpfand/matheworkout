@@ -1,0 +1,25 @@
+title: Gartenprodukte
+text: |
+  Für eine Studie wurden in einer bestimmten Region die Ausgaben von privaten Haushalten für Gartenprodukte erhoben.
+
+  Im nachstehenden Prozentstreifen sind die prozentuellen Anteile der erhobenen Ausgaben für „Gartenpflanzen“, „Gartengeräte“ und „sonstige Gartenprodukte“ dargestellt.
+
+  ![Prozentstreifen: Gartenpflanzen 60 %, Gartengeräte 15 %, sonstige Gartenprodukte 25 %.](fig:prozentstreifen)
+
+  Die Ergebnisse dieser Erhebung sollen auch als Säulendiagramm dargestellt werden.
+figures:
+  prozentstreifen: {page: 21, box: [160, 222, 460, 292]}
+  saeulen: {page: 21, box: [160, 420, 460, 582]}
+  loesung: {from: LO, page: 22, box: [160, 130, 460, 292]}
+items:
+  - prompt: |
+      Vervollständigen Sie das nachstehende Säulendiagramm durch Einzeichnen der fehlenden Säule für „sonstige Gartenprodukte“.
+
+      ![Säulendiagramm der Ausgaben in Millionen Euro: Gartenpflanzen 48, Gartengeräte 12, die Säule für sonstige Gartenprodukte fehlt.](fig:saeulen)
+    type: self_assessed
+    solution: |
+      ![Die ergänzte Säule für sonstige Gartenprodukte reicht bis 20.](fig:loesung)
+
+      *Im Hinblick auf die Punktevergabe ist die Beschriftung der Säule mit dem Wert 20 nicht erforderlich.*
+    topic: WS 1.2
+    suggested: [topic]

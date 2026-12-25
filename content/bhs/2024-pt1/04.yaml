@@ -1,0 +1,37 @@
+title: Judo
+text: Judo ist eine japanische Kampfsportart.
+figures:
+  mitglieder: {page: 11, box: [118, 196, 525, 466]}
+  flaeche: {page: 11, box: [215, 566, 425, 758]}
+  loesung-flaeche: {from: LO, page: 10, box: [220, 276, 425, 472]}
+items:
+  - id: a1
+    text: |
+      Im nachstehenden Diagramm ist für einige ausgewählte Jahre die Anzahl der Mitglieder im Österreichischen Judoverband jeweils zum Jahresende dargestellt.
+
+      ![Säulendiagramm der Mitglieder: 2005: 16 177; 2007: 16 277; 2009: 15 726; 2011: 22 209; 2013: 24 982; 2015: 24 992; 2017: 25 621; 2019: 25 075.](fig:mitglieder)
+    prompt: Berechnen Sie die Spannweite der Anzahl der Mitglieder im Österreichischen Judoverband für die angegebenen Jahre.
+    type: number
+    sentence: __1__
+    correct: [9895]
+    solution: |
+      $25\,621 - 15\,726 = 9\,895$
+
+      Die Spannweite beträgt 9 895 Mitglieder.
+
+      *Im Hinblick auf die Punktevergabe ist eine Angabe der Spannweite als Intervall* $[15\,726;\ 25\,621]$ *als falsch zu werten.*
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist die benötigte quadratische Fläche für einen Judowettkampf dargestellt.
+
+      ![Quadratische Kampffläche mit der Seitenlänge y, rundum von einer Sicherheitsfläche der Breite x umgeben.](fig:flaeche)
+    prompt: |
+      Kennzeichnen Sie in der obigen Abbildung diejenige Fläche, deren Inhalt $A$ mit dem nachstehenden Ausdruck berechnet werden kann.
+
+      $A = (2 \cdot x + y)^2 - y^2$
+    type: self_assessed
+    solution: "![Gekennzeichnet ist die Sicherheitsfläche rund um die Kampffläche.](fig:loesung-flaeche)"
+    topic: "2.5"
+    suggested: [topic]

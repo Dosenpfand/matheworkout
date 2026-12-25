@@ -1,0 +1,26 @@
+title: Differenzen- und Differenzialquotient
+text: |
+  In der nachstehenden Abbildung ist der Graph einer differenzierbaren Funktion $f$ dargestellt.
+
+  ![Der Graph von f steigt immer steiler an; auf der x-Achse sind x₁ und rechts davon x₂ markiert, beide positiv.](fig:graph)
+
+  Es gilt:
+  $a = \dfrac{f(x_2) - f(x_1)}{x_2 - x_1}$
+  $b = \lim\limits_{z \to x_2} \dfrac{f(z) - f(x_2)}{z - x_2}$
+  $c = \lim\limits_{\Delta x \to 0} \dfrac{f(x_2 + \Delta x) - f(x_2)}{\Delta x}$
+figures:
+  graph: {page: 16, box: [200, 150, 420, 332]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Es gilt: __1__ und __2__."
+    options:
+      - - $a < b$
+        - $a = b$
+        - $a > b$
+      - - $b < c$
+        - $b = c$
+        - $b > c$
+    correct: [1, 2]
+    topic: AN 1.2
+    suggested: [topic]

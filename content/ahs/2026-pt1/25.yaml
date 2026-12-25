@@ -1,0 +1,79 @@
+title: Golf
+text: |
+  Beim Golf ist der sogenannte *Abschlag* der erste Schlag, der auf einer Spielbahn gespielt wird.
+
+  Modellhaft wird angenommen, dass der Golfball den Boden im Abschlagpunkt verlässt und dass die betrachtete Spielbahn eben bzw. waagrecht ist.
+items:
+  - id: a1
+    text: |
+      Die Flugbahn eines bestimmten Golfballs nach dem Abschlag wird durch die quadratische Funktion $h_1$ modelliert.
+      $x$ … waagrechte Entfernung vom Abschlagpunkt in m
+      $h_1(x)$ … Flughöhe des Golfballs bei der Entfernung $x$ in m
+
+      Der Golfball erreicht an der Stelle $x = 120$ die größte Flughöhe.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: An der Stelle $x = 60$ gilt __1__ und an der Stelle $x = 120$ gilt __2__.
+    options:
+      - - $h_1'(60) = 0$
+        - $h_1'(60) > 0$
+        - $h_1'(60) < 0$
+      - - $h_1(120) = 0$
+        - $h_1'(120) = 0$
+        - $h_1''(120) = 0$
+    correct: [2, 2]
+    topic: AN 3.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die Flugbahn eines anderen Golfballs nach dem Abschlag wird durch die Funktion $h_2$ modelliert.
+
+      $h_2(x) = -\dfrac{1}{140\,000} \cdot x^3 + \dfrac{5}{16} \cdot x$
+      $x$ … waagrechte Entfernung vom Abschlagpunkt in m
+      $h_2(x)$ … Flughöhe des Golfballs bei der Entfernung $x$ in m
+    prompt: Berechnen Sie diejenige waagrechte Entfernung vom Abschlagpunkt, in der der Golfball auf dem Boden auftrifft.
+    type: number
+    sentence: __1__ m
+    correct: [209..209.2]
+    solution: |
+      $h_2(x) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_1 = 209,1... \quad (x_2 = 0,\ x_3 = -209,1...)$
+      Der Golfball trifft in einer waagrechten Entfernung von rund 209 m vom Abschlagpunkt auf dem Boden auf.
+    topic: FA 4.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Beim Abschlag besteht ein Zusammenhang zwischen der Schlägerkopfgeschwindigkeit (Geschwindigkeit, mit der der Golfball vom Schläger getroffen wird) und der Ballgeschwindigkeit (Geschwindigkeit, mit der der Golfball den Abschlagpunkt verlässt).
+
+      Dieser Zusammenhang kann modellhaft als direkt proportional angenommen und durch die Funktion $b$ beschrieben werden.
+      $v$ … Schlägerkopfgeschwindigkeit in m/s
+      $b(v)$ … Ballgeschwindigkeit bei der Schlägerkopfgeschwindigkeit $v$ in m/s
+
+      Bei einem bestimmten Abschlag beträgt die Schlägerkopfgeschwindigkeit 45 m/s und die Ballgeschwindigkeit 65 m/s.
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $b$ auf.
+
+      $b(v) =$ ?
+    type: self_assessed
+    solution: $b(v) = \dfrac{65}{45} \cdot v \quad \left(= \dfrac{13}{9} \cdot v = 1,\dot{4} \cdot v\right)$
+    topic: FA 2.6
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Schlagweite gibt die waagrechte Entfernung vom Abschlagpunkt bis zu demjenigen Punkt an, auf dem der Golfball zum Liegen kommt.
+
+      Bei 20 Abschlägen erzielt John die Schlagweiten $L_1, L_2, \ldots, L_{20}$.
+
+      Das arithmetische Mittel dieser 20 Schlagweiten wird mit $\overline{L}$ bezeichnet.
+      Für die beim 21. Abschlag erzielte Schlagweite $L_{21}$ gilt: $L_{21} = \overline{L} + d$ mit $d > 0$
+
+      Das arithmetische Mittel dieser 21 Schlagweiten wird mit $\overline{L}_\text{neu}$ bezeichnet.
+    prompt: Tragen Sie die in der nachstehenden Gleichung fehlende Zahl ein.
+    type: number
+    sentence: $\overline{L}_\text{neu} = \overline{L} \,+$ __1__ $\cdot\, d$
+    correct: [0.047..0.048]
+    solution: $\overline{L}_\text{neu} = \overline{L} + \dfrac{1}{21} \cdot d$
+    topic: WS 1.4
+    suggested: [topic, range]

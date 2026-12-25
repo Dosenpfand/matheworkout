@@ -1,0 +1,10 @@
+title: Spielwürfel
+text: Ein fairer Spielwürfel, dessen Seitenflächen mit den Augenzahlen 1 bis 6 beschriftet sind, wird 3-mal geworfen.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei diesen 3 Würfen genau 1-mal eine gerade Augenzahl geworfen wird.
+    type: number
+    sentence: __1__
+    correct: [0.37..0.38]
+    solution: $3 \cdot \left(\dfrac{1}{2}\right)^2 \cdot \dfrac{1}{2} = \dfrac{3}{8}$
+    topic: WS 2.3
+    suggested: [range]

@@ -1,0 +1,20 @@
+title: Binomialverteilung
+text: |
+  Die nachstehende Abbildung zeigt die Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$. Die Zufallsvariable $X$ ist binomialverteilt mit den Parametern $n = 40$ und $p$.
+
+  ![Säulendiagramm von P(X = k) für k von 0 bis 40, annähernd symmetrisch mit dem Maximum bei k = 18.](fig:verteilung)
+figures:
+  verteilung: {page: 26, box: [90, 165, 530, 288]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $E(X) = 20$
+      - $1 - P(X \leq 17) < 0,5$
+      - $p < 0,5$
+      - $P(9 \leq X \leq 27) = 1$
+      - $P(X > 40) = 0$
+    correct: [3, 5]
+    topic: WS 3.2
+    suggested: [topic]

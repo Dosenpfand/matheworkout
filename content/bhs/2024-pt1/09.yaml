@@ -1,0 +1,74 @@
+title: Vektorrennen
+text: |
+  Beim Spiel *Vektorrennen* zeichnen die Spieler/innen Pfeile auf einer Rennstrecke in einem Koordinatensystem ein.
+  Diese Pfeile stellen die Bewegung ihres Fahrzeugs dar.
+figures:
+  martin: {page: 20, box: [130, 228, 510, 472]}
+  loesung-martin: {from: LO, page: 16, box: [140, 176, 510, 420]}
+  emese: {page: 21, box: [175, 92, 446, 324]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung sind die ersten zwei Bewegungen des Fahrzeugs von Martin auf einer bestimmten Rennstrecke dargestellt.
+
+      ![Koordinatensystem mit der Rennstrecke zwischen y = 1 und y = 5. Der Pfeil v₁ führt von (0|4) nach (1|4), der Pfeil v₂ von (1|4) nach P = (3|3).](fig:martin)
+
+      Der Vektor $\vec{v}_2$ ist in der obigen Abbildung als Pfeil dargestellt.
+    prompt: Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      $\vec{v}_2 = \begin{pmatrix} x \\ y \end{pmatrix}$ mit $x =$ __1__ und $y =$ __2__
+    correct: [2, -1]
+    solution: $\vec{v}_2 = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Zeichnen Sie in der obigen Abbildung den Vektor $\vec{v}_3 = \begin{pmatrix} 5 \\ -1 \end{pmatrix}$ als Pfeil ausgehend vom Punkt $P$ ein.
+    type: self_assessed
+    solution: |
+      ![Der Pfeil v₃ führt von P = (3|3) nach (8|2).](fig:loesung-martin)
+
+      Der Winkel $\alpha$ gehört zur Teilaufgabe a4.
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a3
+    text: Die Länge der Strecke $s$ ist die Summe der Längen der Vektoren $\vec{v}_1$, $\vec{v}_2$ und $\vec{v}_3$.
+    prompt: Berechnen Sie die Länge der Strecke $s$.
+    type: number
+    sentence: $s =$ __1__ cm
+    correct: [8.3..8.34]
+    solution: |
+      $s = 1 + \sqrt{2^2 + (-1)^2} + \sqrt{5^2 + (-1)^2} = 8,33...$
+      Die Länge der Strecke $s$ beträgt rund 8,3 cm.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: a4
+    text: |
+      Für einen Winkel $\alpha$ gilt:
+
+      $\alpha = \arccos\left(\dfrac{\vec{v}_2 \cdot \vec{v}_3}{|\vec{v}_2| \cdot |\vec{v}_3|}\right)$
+    prompt: Zeichnen Sie in der obigen Abbildung $\alpha$ mit dem Punkt $P$ als Scheitel ein.
+    type: self_assessed
+    solution: |
+      ![α liegt bei P zwischen dem Pfeil v₃ und der Verlängerung des Pfeils v₂.](fig:loesung-martin)
+
+      *Ein Einzeichnen eines anderen Winkels mit dem gleichen Winkelmaß ist ebenfalls als richtig zu werten.*
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung sind die Bewegungen des Fahrzeugs von Emese auf einer anderen Rennstrecke dargestellt.
+
+      ![Fünf aneinandergereihte Pfeile: a von (2|9) nach (4|9), b von (4|9) nach (6|8), c von (6|8) nach (8|7), d von (8|7) nach (9|5), e von (9|5) nach (9|2).](fig:emese)
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $\vec{c} - \vec{b} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+      - $|\vec{b}| = |\vec{d}|$
+      - $\vec{a} \cdot \vec{e} = 0$
+      - $\vec{a} + \vec{e} = \begin{pmatrix} -3 \\ 2 \end{pmatrix}$
+      - $\arccos\left(\dfrac{\vec{b} \cdot \vec{c}}{|\vec{b}| \cdot |\vec{c}|}\right) = 0°$
+    correct: [4]
+    topic: B_P_2.1
+    suggested: [topic]

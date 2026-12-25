@@ -1,0 +1,27 @@
+title: Steigung einer linearen Funktion
+text: Fünf lineare Funktionen sind in verschiedener Weise dargestellt.
+figures:
+  graph: {page: 12, box: [140, 480, 408, 688]}
+items:
+  - prompt: Kreuzen Sie jene beiden Darstellungen an, bei denen die Steigung der dargestellten linearen Funktion den Wert $k = -2$ annimmt!
+    type: choice
+    pick: 2
+    options:
+      - |
+        | $x$ | $m(x)$ |
+        |:---:|:---:|
+        | 5 | 3 |
+        | 6 | 1 |
+        | 8 | –3 |
+      - $g(x) = -2 + 3x$
+      - |
+        | $x$ | $h(x)$ |
+        |:---:|:---:|
+        | 0 | –2 |
+        | 1 | 0 |
+        | 2 | 2 |
+      - "![Steigende Gerade f durch (−2|0) und (0|2).](fig:graph)"
+      - $l(x) = \dfrac{3 - 4x}{2}$
+    correct: [1, 5]
+    topic: FA 2.2
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Wahlumfrage
+text: |
+  Bei einer Wahlumfrage in einer bestimmten Region wird eine große Zahl an nach dem Zufallsprinzip ausgewählten Personen befragt.
+
+  Unter allen befragten Personen haben dabei $a$ Personen eine Antwort gegeben. Die restlichen $b$ Personen verweigerten hingegen die Antwort.
+
+  Für eine weitere Wahlumfrage in dieser Region unter denselben Rahmenbedingungen soll ein Schätzwert $p$ für die Wahrscheinlichkeit, dass eine Person die Antwort verweigert, bestimmt werden.
+items:
+  - prompt: |
+      Stellen Sie mithilfe von $a$ und $b$ eine Formel zur Berechnung von $p$ auf.
+
+      $p =$ ?
+    type: self_assessed
+    solution: $p = \dfrac{b}{a + b}$
+    topic: WS 2.2
+    suggested: [topic]

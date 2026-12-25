@@ -1,0 +1,13 @@
+title: Parallele Geraden
+text: |
+  Gegeben sind die Geraden $g\colon y = 2 \cdot x - 6$ und $h\colon X = \begin{pmatrix} 1 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 4 \\ b \end{pmatrix}$ mit $t, b \in \mathbb{R}$.
+
+  Die Geraden $g$ und $h$ sind parallel zueinander.
+items:
+  - prompt: Ermitteln Sie $b$.
+    type: number
+    sentence: $b =$ __1__
+    correct: [8]
+    solution: $b = 8$
+    topic: AG 3.4
+    suggested: [topic]

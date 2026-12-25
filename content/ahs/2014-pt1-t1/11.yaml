@@ -1,0 +1,15 @@
+title: Exponentialfunktion
+text: "Eine reelle Funktion $f$ mit der Gleichung $f(x) = c \\cdot a^x$ ist eine Exponentialfunktion, für deren reelle Parameter $c$ und $a$ gilt: $c \\neq 0,\\ a > 1$."
+items:
+  - prompt: Kreuzen Sie jene beiden Aussagen an, die auf diese Exponentialfunktion $f$ und alle Werte $k, h \in \mathbb{R},\ k > 1$ zutreffen!
+    type: choice
+    pick: 2
+    options:
+      - $f(k \cdot x) = k \cdot f(x)$
+      - $\dfrac{f(x + h)}{f(x)} = a^h$
+      - $f(x + 1) = a \cdot f(x)$
+      - $f(0) = 0$
+      - $f(x + h) = f(x) + f(h)$
+    correct: [2, 3]
+    topic: FA 5.4
+    suggested: [topic]

@@ -1,0 +1,18 @@
+title: Ableitungswerte ordnen
+text: |
+  Gegeben ist der Graph einer Polynomfunktion $f$.
+
+  ![Graph von f durch die Punkte (−2|−1), (−1|1,4), (0|2), (1|1,7), (2|1,4), (3|2) und (4|4,4).](fig:graph)
+figures:
+  graph: {page: 18, box: [170, 180, 440, 422]}
+items:
+  - prompt: |
+      Ordnen Sie die Werte $f'(0)$, $f'(1)$, $f'(3)$ und $f'(4)$ der Größe nach, beginnend mit dem kleinsten Wert!
+      (Die konkreten Werte von $f'(0)$, $f'(1)$, $f'(3)$ und $f'(4)$ sind dabei nicht anzugeben.)
+    type: self_assessed
+    solution: |
+      $f'(1) < f'(0) < f'(3) < f'(4)$
+
+      Auch die Ordnung der Werte in der Form $f'(1), f'(0), f'(3), f'(4)$ gilt als richtig.
+    topic: AN 3.3
+    suggested: [topic]

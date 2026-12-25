@@ -1,0 +1,20 @@
+title: Definition der Winkelfunktionen
+text: |
+  Die nachstehende Abbildung zeigt ein rechtwinkeliges Dreieck $PQR$.
+
+  ![Dreieck PQR mit rechtem Winkel bei R, Winkel α bei P und β bei Q. Die Seite p liegt P gegenüber, q liegt Q gegenüber, r ist die Hypotenuse PQ.](fig:dreieck)
+figures:
+  dreieck: {page: 10, box: [205, 175, 415, 338]}
+items:
+  - prompt: Kreuzen Sie jene beiden Gleichungen an, die für das dargestellte Dreieck gelten!
+    type: choice
+    pick: 2
+    options:
+      - $\sin \alpha = \dfrac{p}{r}$
+      - $\sin \alpha = \dfrac{q}{r}$
+      - $\tan \beta = \dfrac{p}{q}$
+      - $\tan \alpha = \dfrac{r}{p}$
+      - $\cos \beta = \dfrac{p}{r}$
+    correct: [1, 5]
+    topic: AG 4.1
+    suggested: [topic]

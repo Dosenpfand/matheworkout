@@ -1,0 +1,17 @@
+title: Schnitt zweier Funktionen
+text: Gegeben sind die beiden reellen Funktionen $f$ und $g$ mit den Gleichungen $f(x) = x^2$ und $g(x) = -x^2 + 8$.
+figures:
+  graphen: {page: 21, box: [145, 288, 475, 598]}
+  loesung: {from: LO, page: 18, box: [145, 215, 475, 526]}
+items:
+  - prompt: |
+      Im nachstehenden Koordinatensystem sind die Graphen der beiden Funktionen $f$ und $g$ dargestellt. Schraffieren Sie jene Fläche, deren Größe $A$ mit $A = \displaystyle\int_0^1 g(x)\,\mathrm{d}x - \int_0^1 f(x)\,\mathrm{d}x$ berechnet werden kann!
+
+      ![Nach oben offene Parabel f mit dem Scheitel (0|0) und nach unten offene Parabel g mit dem Scheitel (0|8); sie schneiden einander in (−2|4) und (2|4).](fig:graphen)
+    type: self_assessed
+    solution: |
+      Zu schraffieren ist das Flächenstück zwischen den Graphen $f$ und $g$, der Geraden $x = 1$ sowie der senkrechten Koordinatenachse.
+
+      ![Schraffiert ist die Fläche zwischen f und g von x = 0 bis x = 1.](fig:loesung)
+    topic: AN 4.3
+    suggested: [topic]

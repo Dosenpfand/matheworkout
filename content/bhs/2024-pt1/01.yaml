@@ -1,0 +1,80 @@
+title: Karo
+text: Das Karo ist ein Symbol, das zum Beispiel auf Spielkarten vorkommt.
+figures:
+  karo: {page: 4, box: [391, 190, 545, 360]}
+  baum: {page: 4, box: [125, 583, 515, 748]}
+  loesung-baum: {from: LO, page: 5, box: [128, 58, 515, 226]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist ein Karo als graue Fläche dargestellt. Die Begrenzungslinie der Fläche zwischen den Punkten $A$ und $C$ wird mithilfe der Funktion $f$ modelliert.
+
+      ![Karo mit nach innen gewölbten Seiten, Mittelpunkt im Ursprung. Der Graph von f verläuft von A auf der negativen x-Achse über B nach C auf der positiven senkrechten Achse.](fig:karo)
+
+      Die Funktion $f$ ist eine Polynomfunktion 3. Grades mit $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$.
+
+      Der Graph von $f$ verläuft durch die Punkte $A = (-4,2 \mid 0)$, $B = (-2 \mid 2)$ und $C = (0 \mid 5,2)$.
+      Die Steigung der Tangente an den Graphen der Funktion $f$ im Punkt $B$ beträgt 1,2.
+    prompt: Erstellen Sie mithilfe dieser Informationen ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$, $c$ und $d$.
+    type: self_assessed
+    solution: |
+      $f'(x) = 3 \cdot a \cdot x^2 + 2 \cdot b \cdot x + c$
+
+      I: $f(-4,2) = 0$
+      II: $f(-2) = 2$
+      III: $f(0) = 5,2$
+      IV: $f'(-2) = 1,2$
+
+      *oder:*
+
+      I: $-4,2^3 \cdot a + 4,2^2 \cdot b - 4,2 \cdot c + d = 0$
+      II: $-8 \cdot a + 4 \cdot b - 2 \cdot c + d = 2$
+      III: $d = 5,2$
+      IV: $12 \cdot a - 4 \cdot b + c = 1,2$
+    topic: "4.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie $a$, $b$, $c$ und $d$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+    correct: [0.016..0.0162, 0.26..0.265, 2.06..2.07, 5.2]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = \dfrac{41}{2\,541} = 0,0161...$
+      $b = \dfrac{3\,361}{12\,705} = 0,2645...$
+      $c = \dfrac{5\,246}{2\,541} = 2,0645...$
+      $d = \dfrac{26}{5} = 5,2$
+    topic: "2.8"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein Kartenspiel besteht aus 52 Karten. Auf 13 dieser Karten ist ein Karo abgebildet, auf allen anderen nicht.
+
+      Markus zieht nach dem Zufallsprinzip und ohne Zurücklegen 2 Karten aus diesem Kartenspiel.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm mit den entsprechenden Wahrscheinlichkeiten so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm mit den Ausgängen Karo und kein Karo; die sechs Wahrscheinlichkeiten fehlen.](fig:baum)
+    type: self_assessed
+    solution: "![Erste Stufe: Karo 13/52, kein Karo 39/52. Nach Karo: Karo 12/51, kein Karo 39/51. Nach kein Karo: Karo 13/51, kein Karo 38/51.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie die Wahrscheinlichkeit, dass auf mindestens 1 der 2 gezogenen Karten ein Karo abgebildet ist.
+    type: number
+    sentence: __1__
+    correct: [0.44..0.442]
+    solution: |
+      $1 - \dfrac{39}{52} \cdot \dfrac{38}{51} = \dfrac{15}{34} = 0,4411...$
+
+      *oder:*
+
+      $\dfrac{13}{52} + \dfrac{39}{52} \cdot \dfrac{13}{51} = \dfrac{15}{34} = 0,4411...$
+
+      Die Wahrscheinlichkeit beträgt rund 44,1 %.
+    topic: "5.4"
+    suggested: [topic, range]

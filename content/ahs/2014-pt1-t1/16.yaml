@@ -1,0 +1,20 @@
+title: Eigenschaften einer Funktion
+text: |
+  Von einer reellen Polynomfunktion $f$ sind der Graph und die Funktionsgleichung der Ableitungsfunktion $f'$ gegeben: $f'(x) = -x + 2$.
+
+  ![Fallende Gerade f′ durch (0|2) und (2|0).](fig:ableitung)
+figures:
+  ableitung: {page: 20, box: [175, 190, 440, 448]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Stelle $x_1 = 0$ ist eine Wendestelle von $f$.
+      - Im Intervall $[0;\ 1]$ ist $f$ streng monoton fallend.
+      - Die Tangente an den Graphen der Funktion $f$ im Punkt $(0 \mid f(0))$ hat die Steigung 2.
+      - Die Stelle $x_2 = 2$ ist eine lokale Maximumstelle von $f$.
+      - Der Graph der Funktion $f$ weist im Intervall $[2;\ 3]$ eine Linkskrümmung (positive Krümmung) auf.
+    correct: [3, 4]
+    topic: AN 3.3
+    suggested: [topic]

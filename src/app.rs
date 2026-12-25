@@ -47,17 +47,23 @@ impl Hooks for App {
         )])
     }
 
-    fn routes(_ctx: &AppContext) -> AppRoutes {
-        AppRoutes::with_default_routes() // controller routes below
+    fn routes(ctx: &AppContext) -> AppRoutes {
+        let routes = AppRoutes::with_default_routes() // controller routes below
             .add_route(controllers::auth::routes())
-            .add_route(controllers::page::routes())
+            .add_route(controllers::page::routes());
+        // Shows solutions and writes to `content/`: never on the live site.
+        if ctx.environment == Environment::Production {
+            routes
+        } else {
+            routes.add_route(controllers::review::routes())
+        }
     }
     async fn connect_workers(_ctx: &AppContext, _queue: &Queue) -> Result<()> {
         Ok(())
     }
 
-    #[allow(unused_variables)]
     fn register_tasks(tasks: &mut Tasks) {
+        tasks.register(tasks::content_check::ContentCheck);
         // tasks-inject (do not remove)
     }
     async fn truncate(ctx: &AppContext) -> Result<()> {

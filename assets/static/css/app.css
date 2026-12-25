@@ -1,0 +1,24 @@
+/* Exam content. Figures are black on transparent, so they need a light ground. */
+.exam-text { line-height: 1.6; }
+.exam-text p:last-child { margin-bottom: 0; }
+.exam-text .katex { font-size: 1.08em; }
+/* Keeps fractions on consecutive lines apart. */
+.exam-text .katex .base { margin-block: .2em; }
+.exam-text img { display: block; max-width: 100%; height: auto; margin: .75rem auto; padding: .25rem; background: #fff; }
+.exam-text table { width: auto; margin: .75rem auto; }
+.exam-text th, .exam-text td { padding: .25rem .75rem; border: 1px solid var(--bs-border-color); }
+.exam-text .form-check-label :is(img, table) { margin: 0; }
+.choices .is-correct :is(th, td) { border-color: var(--bs-success-border-subtle); }
+
+.gap-label { display: inline-block; min-width: 4rem; text-align: center; border-bottom: 1px solid; }
+.answer-number { display: inline-block; width: 9rem; }
+.match-letter { flex: 0 0 1.75rem; font-weight: 600; }
+.choices .form-check { padding: .5rem .75rem .5rem 2.25rem; border: 1px solid var(--bs-border-color); margin: -1px 0 0; }
+.choices .is-correct { background: var(--bs-success-bg-subtle); }
+
+/* Review page */
+.pdf-page { width: 100%; border: 1px solid var(--bs-border-color); margin-bottom: 1rem; }
+.alt-text { font-size: .8rem; color: var(--bs-secondary-color); text-align: center; }
+@media (min-width: 992px) {
+  .review-column { height: calc(100vh - 11rem); overflow-y: auto; }
+}

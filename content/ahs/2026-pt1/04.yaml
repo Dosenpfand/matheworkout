@@ -1,0 +1,19 @@
+title: Addition von Vektoren
+text: |
+  Die nachstehende Abbildung zeigt einen Körper mit dem Massenmittelpunkt $M$, der auf einer schrägen Unterlage liegt. Auf den Körper wirken die Schwerkraft $\vec{F}_\text{G}$ und die Normalkraft $\vec{F}_\text{N}$.
+
+  ![Raster mit einem Körper auf einer schrägen Unterlage. Von M aus zeigt F_G fünf Kästchen nach unten und F_N zwei Kästchen nach links und vier nach oben.](fig:kraefte)
+
+  Die Kraft $\vec{F}_\text{S}$ ist die Summe der Schwerkraft und der Normalkraft.
+figures:
+  kraefte: {page: 6, box: [190, 172, 430, 465]}
+  loesung: {from: LO, page: 7, box: [190, 128, 430, 420]}
+items:
+  - prompt: Zeichnen Sie in der obigen Abbildung den Vektor der Kraft $\vec{F}_\text{S}$ ausgehend vom Punkt $M$ ein.
+    type: self_assessed
+    solution: |
+      ![Der Vektor F_S zeigt von M aus zwei Kästchen nach links und ein Kästchen nach unten.](fig:loesung)
+
+      *Im Hinblick auf die Punktevergabe ist die Beschriftung des Vektors mit $\vec{F}_\text{S}$ nicht erforderlich.*
+    topic: AG 3.3
+    suggested: [topic]

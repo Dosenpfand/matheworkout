@@ -1,0 +1,90 @@
+title: Windparks
+text: Windenergie kann zur Gewinnung von elektrischer Energie genutzt werden.
+figures:
+  windrad: {page: 5, box: [192, 228, 455, 490]}
+  skizze: {page: 6, box: [155, 92, 485, 405]}
+  dichte: {page: 7, box: [75, 122, 565, 418]}
+  loesung-dichte: {from: LO, page: 7, box: [78, 74, 565, 372]}
+items:
+  - id: a1
+    text: |
+      Der Rotor einer Windkraftanlage besteht unter anderem aus Rotorblättern.
+      Der Mittelpunkt des Rotors hat die horizontale Entfernung $a$ vom Turm der Windkraftanlage.
+      Die Spitze eines Rotorblatts hat die horizontale Entfernung $b$ vom Turm der Windkraftanlage.
+      Die Spitze eines Rotorblatts hat die Entfernung $\ell$ vom Mittelpunkt des Rotors.
+
+      ![Foto einer Windkraftanlage und Skizze: Trapez mit den parallelen waagrechten Seiten a (oben) und b (unten), dem senkrechten Turm links und dem Rotorblatt ℓ rechts. α ist der Winkel zwischen der Waagrechten nach rechts und ℓ.](fig:windrad)
+
+      *Bildquelle: BMBWF*
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung von $b$ auf. Verwenden Sie dabei $a$, $\ell$ und $\alpha$.
+
+      $b =$ ?
+    type: self_assessed
+    solution: |
+      $b = a + \ell \cdot \cos(\alpha)$
+
+      *oder:*
+
+      $b = a + \ell \cdot \sin(90° - \alpha)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Für eine bestimmte Windkraftanlage gilt:
+      $a = 3\ \text{m},\ b = 13\ \text{m},\ \ell = 60\ \text{m}$
+    prompt: Berechnen Sie den Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [80..80.5]
+    solution: |
+      $\alpha = \arccos\left(\dfrac{b - a}{\ell}\right)$
+      $\alpha = 80,4...°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Offshore-Windparks werden auf dem Meer in Küstennähe errichtet.
+      In einer Broschüre über einen Offshore-Windpark ist die nachstehende Skizze abgebildet.
+
+      ![Skizze mit einer Höhenskala in m, Meeresspiegel bei 0, Gitterabstand 10 m. Der Turm reicht von 10 bis 100, das Fundament von −70 bis 10, der Meeresgrund liegt bei etwa −26.](fig:skizze)
+    prompt: Kreuzen Sie die auf die obige Skizze zutreffende Aussage an. (Die Prozent-Angaben sind auf ganze Zahlen gerundet.)
+    type: choice
+    pick: 1
+    options:
+      - Rund 33 % der Höhe des Fundaments befinden sich über dem Meeresspiegel.
+      - Rund 91 % der Höhe des Fundaments befinden sich unterhalb des Meeresgrunds.
+      - Rund 53 % der Gesamthöhe (Fundament und Turm) entsprechen der Turmhöhe.
+      - Rund 27 % der Gesamthöhe (Fundament und Turm) befinden sich über dem Meeresspiegel.
+      - Rund 51 % der Höhe des Fundaments befinden sich zwischen Meeresgrund und Meeresspiegel.
+    correct: [3]
+    topic: "1.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Betriebsstunden pro Jahr eines bestimmten Offshore-Windparks werden durch die normalverteilte Zufallsvariable $X$ modelliert.
+
+      Der Graph der zugehörigen Dichtefunktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![Glockenkurve über den Betriebsstunden pro Jahr von 2 000 bis 6 000 mit dem Maximum bei 4 000.](fig:dichte)
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass $X$ einen Wert von mindestens 4 400 Betriebsstunden pro Jahr annimmt.
+    type: self_assessed
+    solution: |
+      ![Markiert ist die Fläche unter der Kurve mit dem Maximum bei 4 000 rechts von 4 400.](fig:loesung-dichte)
+
+      Die zweite Kurve gehört zur Teilaufgabe c2.
+    topic: "5.6"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Die Betriebsstunden pro Jahr eines anderen Windparks werden durch die normalverteilte Zufallsvariable $Y$ modelliert.
+      Der Erwartungswert von $Y$ beträgt 3 200 Betriebsstunden pro Jahr.
+      Die Standardabweichung von $Y$ ist größer als die Standardabweichung von $X$.
+    prompt: Skizzieren Sie in der obigen Abbildung einen möglichen Verlauf des Graphen der Dichtefunktion von $Y$.
+    type: self_assessed
+    solution: |
+      ![Die Dichtefunktion von Y ist eine niedrigere und breitere Glockenkurve mit dem Maximum bei 3 200.](fig:loesung-dichte)
+
+      Maximumstelle bei 3 200 Betriebsstunden pro Jahr, Glockenkurve niedriger und breiter als jene von $X$.
+    topic: "5.6"
+    suggested: [topic]

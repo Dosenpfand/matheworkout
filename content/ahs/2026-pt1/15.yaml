@@ -1,0 +1,21 @@
+title: Autofahrt
+text: |
+  Mara fährt mit dem Auto. Der dabei von ihr im Zeitintervall $[0;\ 4]$ zurückgelegte Weg in Abhängigkeit von der Zeit kann näherungsweise durch eine Polynomfunktion $s$ beschrieben werden.
+  $t$ … Zeit in h mit $t = 0$ für den Beginn der Autofahrt
+  $s(t)$ … bis zum Zeitpunkt $t$ zurückgelegter Weg in km
+
+  Es gilt: $0 < t_1 < 4$
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine in jedem Fall richtige Aussage entsteht.
+    type: gaps
+    sentence: Mit __1__ wird die Momentanbeschleunigung zum Zeitpunkt $t_1$ ermittelt; mit $\dfrac{s'(t_1) - s'(0)}{t_1 - 0}$ wird __2__ im Zeitintervall $[0;\ t_1]$ ermittelt.
+    options:
+      - - $s'(t_1)$
+        - $s''(t_1)$
+        - $s'''(t_1)$
+      - - die mittlere Beschleunigung
+        - die mittlere Geschwindigkeit
+        - der zurückgelegte Weg
+    correct: [2, 1]
+    topic: AN 1.3
+    suggested: [topic]

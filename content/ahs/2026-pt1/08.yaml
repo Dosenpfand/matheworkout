@@ -1,0 +1,25 @@
+title: Geschwindigkeit eines Körpers
+text: |
+  Die Geschwindigkeit eines bestimmten Körpers in Abhängigkeit von der Zeit $t$ kann modellhaft durch die lineare Funktion $v$ mit $v(t) = a \cdot t + b$ mit $a, b \in \mathbb{R}$ beschrieben werden ($t$ in s mit $t = 0$ für den Beginn der Bewegung, $v(t)$ in m/s).
+
+  Nach 2 s hat der Körper eine Geschwindigkeit von 14 m/s.
+  Nach 4 s hat der Körper eine Geschwindigkeit von 18 m/s.
+figures:
+  koordinatensystem: {page: 10, box: [95, 295, 530, 568]}
+  loesung: {from: LO, page: 11, box: [95, 130, 530, 402]}
+items:
+  - prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Punkt $P = (3,5 \mid v(3,5))$ ein.
+
+      ![Leeres Koordinatensystem, waagrecht t in s von 0 bis 5, senkrecht v(t) in m/s von 0 bis 25.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der Punkt P ist bei 3,5 s und 17 m/s eingezeichnet.](fig:loesung)
+
+      $P = (3,5 \mid 17)$
+
+      *Toleranzbereich für $v(3,5)$:* $(16;\ 18)$
+
+      *Im Hinblick auf die Punktevergabe ist die Beschriftung des Punktes mit $P$ nicht erforderlich.*
+    topic: FA 2.2
+    suggested: [topic]

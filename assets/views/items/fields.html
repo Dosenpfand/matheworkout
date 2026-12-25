@@ -1,0 +1,46 @@
+{# The answer fields of `question`. `solution`, when given, marks the correct answers. #}
+{% if question.kind == "choice" %}
+  <div class="choices my-3">
+  {% for option in question.options[0] %}
+    <div class="form-check{% if solution and loop.index in solution.correct %} is-correct{% endif %}">
+      <input class="form-check-input" type="{% if question.pick and question.pick == 1 %}radio{% else %}checkbox{% endif %}" name="{{ name }}" value="{{ loop.index }}" id="{{ name }}-{{ loop.index }}"{% if solution and loop.index in solution.correct %} checked{% endif %}>
+      <label class="form-check-label w-100" for="{{ name }}-{{ loop.index }}">{{ option | safe }}</label>
+    </div>
+  {% endfor %}
+  </div>
+{% elif question.kind == "gaps" %}
+  <p>{% for text in question.sentence %}{{ text | safe }}{% if not loop.last %}<span class="gap-label">({{ loop.index }})</span>{% endif %}{% endfor %}</p>
+  <div class="row my-3">
+  {% for options in question.options %}{% set gap = loop.index %}
+    <fieldset class="col-sm choices">
+      <legend class="fs-6 text-center">({{ gap }})</legend>
+      {% for option in options %}
+      <div class="form-check{% if solution and solution.correct[gap - 1] == loop.index %} is-correct{% endif %}">
+        <input class="form-check-input" type="radio" name="{{ name }}-{{ gap }}" value="{{ loop.index }}" id="{{ name }}-{{ gap }}-{{ loop.index }}"{% if solution and solution.correct[gap - 1] == loop.index %} checked{% endif %}>
+        <label class="form-check-label w-100" for="{{ name }}-{{ gap }}-{{ loop.index }}">{{ option | safe }}</label>
+      </div>
+      {% endfor %}
+    </fieldset>
+  {% endfor %}
+  </div>
+{% elif question.kind == "match" %}
+  {% set letters = ["A", "B", "C", "D", "E", "F", "G", "H"] %}
+  <div class="row my-3 g-4">
+    <div class="col-sm">
+    {% for row in question.rows %}{% set number = loop.index %}
+      <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
+        <label for="{{ name }}-{{ number }}">{{ row | safe }}</label>
+        <select class="form-select w-auto" name="{{ name }}-{{ number }}" id="{{ name }}-{{ number }}">
+          <option value=""></option>
+          {% for option in question.options[0] %}<option value="{{ loop.index }}"{% if solution and solution.correct[number - 1] == loop.index %} selected{% endif %}>{{ letters[loop.index0] }}</option>{% endfor %}
+        </select>
+      </div>
+    {% endfor %}
+    </div>
+    <div class="col-sm">
+    {% for option in question.options[0] %}<div class="d-flex mb-2"><span class="match-letter">{{ letters[loop.index0] }}</span><div>{{ option | safe }}</div></div>{% endfor %}
+    </div>
+  </div>
+{% elif question.kind == "number" %}
+  <p class="my-3">{% for text in question.sentence %}{{ text | safe }}{% if not loop.last %}<input class="form-control answer-number" type="text" autocomplete="off" name="{{ name }}-{{ loop.index }}" aria-label="Antwort {{ loop.index }}"{% if solution %} value="{{ solution.ranges[loop.index0] }}"{% endif %}>{% endif %}{% endfor %}</p>
+{% endif %}

@@ -1,0 +1,15 @@
+title: Positive rationale Zahlen
+text: Gegeben ist die Zahlenmenge $\mathbb{Q}^+$.
+items:
+  - prompt: Kreuzen Sie jene beiden Zahlen an, die Elemente dieser Zahlenmenge sind!
+    type: choice
+    pick: 2
+    options:
+      - $\sqrt{5}$
+      - $0,9 \cdot 10^{-3}$
+      - $\sqrt{0,01}$
+      - $\dfrac{\pi}{4}$
+      - $-1,41 \cdot 10^3$
+    correct: [2, 3]
+    topic: AG 1.1
+    suggested: [topic]

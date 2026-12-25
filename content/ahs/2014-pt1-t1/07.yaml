@@ -1,0 +1,22 @@
+title: Zerfallsprozess
+text: |
+  Der unten abgebildete Graph einer Funktion $N$ stellt einen exponentiellen Zerfallsprozess dar; dabei bezeichnet $t$ die Zeit und $N(t)$ die zum Zeitpunkt $t$ vorhandene Menge des zerfallenden Stoffes. Für die zum Zeitpunkt $t = 0$ vorhandene Menge gilt: $N(0) = 800$.
+
+  ![Fallender, immer flacher werdender Graph von N über t von 0 bis 9; waagrechte Gitterlinien ohne Beschriftung. Höhe über der t-Achse in Gitterabständen: 8 bei t = 0, etwa 5 bei t = 2, 4 bei t = 3, 2 bei t = 6, 1 bei t = 9.](fig:zerfall)
+
+  Mit $t_\text{H}$ ist diejenige Zeitspanne gemeint, nach deren Ablauf die ursprüngliche Menge des zerfallenden Stoffes auf die Hälfte gesunken ist.
+figures:
+  zerfall: {page: 11, box: [90, 200, 530, 400]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $t_\text{H} = 6$
+      - $t_\text{H} = 2$
+      - $t_\text{H} = 3$
+      - $N(t_\text{H}) = 400$
+      - $N(t_\text{H}) = 500$
+    correct: [3, 4]
+    topic: FA 5.5
+    suggested: [topic]

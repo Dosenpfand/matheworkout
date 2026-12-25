@@ -1,0 +1,13 @@
+title: Potenzfunktion
+text: |
+  Gegeben ist eine Potenzfunktion $f$ mit $f(x) = x^z$ mit $z \in \mathbb{Z} \backslash \{0\}$.
+
+  Es gilt: $f(1) = 2 \cdot f(2)$
+items:
+  - prompt: Ermitteln Sie $z$.
+    type: number
+    sentence: $z =$ __1__
+    correct: [-1]
+    solution: $z = -1$
+    topic: FA 3.2
+    suggested: [topic]

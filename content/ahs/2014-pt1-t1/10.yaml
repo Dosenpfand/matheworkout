@@ -1,0 +1,22 @@
+title: Wachstum
+text: Die Funktion $f$ beschreibt einen exponentiellen Wachstumsprozess der Form $f(t) = c \cdot a^t$ in Abhängigkeit von der Zeit $t$.
+items:
+  - prompt: |
+      Ermitteln Sie für $t = 2$ und $t = 3$ die Werte der Funktion $f$!
+
+      | $t$ | $f(t)$ |
+      |:---:|:---:|
+      | 0 | 400 |
+      | 1 | 600 |
+      | 2 | $f(2)$ |
+      | 3 | $f(3)$ |
+    type: number
+    sentence: |
+      $f(2) =$ __1__
+      $f(3) =$ __2__
+    correct: [900, 1350]
+    solution: |
+      $f(2) = 900$
+      $f(3) = 1\,350$
+    topic: FA 5.2
+    suggested: [topic]

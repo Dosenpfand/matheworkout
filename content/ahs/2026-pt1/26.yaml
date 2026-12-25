@@ -1,0 +1,83 @@
+title: Blobbing
+text: |
+  Blobbing ist eine Wassersportart.
+
+  Eine Person (der Blobber) sitzt dabei auf einem im Wasser treibenden Luftkissen. Eine weitere Person (der Jumper) springt von einem Sprungturm aus auf das Luftkissen und schleudert dadurch den Blobber in die Luft, bevor dieser im Wasser landet.
+figures:
+  situation: {page: 29, box: [283, 246, 565, 436]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden (nicht maßstabgetreuen) Abbildung wird eine Situation beim Blobbing modelliert.
+
+      ![Koordinatensystem mit Sprungturm links, Luftkissen auf der Wasseroberfläche, Jumper im Punkt J oben am Turm und Blobber im Punkt B oben nahe dem rechten Rand des Luftkissens. α liegt zwischen der Waagrechten durch J und der Strecke JB. Von B aus verläuft die parabelförmige Flugbahn h bis zur Wasseroberfläche.](fig:situation)
+
+      Unmittelbar vor dem Absprung befindet sich der Jumper im Punkt $J = (0,5 \mid 8)$ und der Blobber im Punkt $B = (8 \mid 2,4)$. Der Jumper sieht den Blobber unter dem Tiefenwinkel $\alpha$.
+    prompt: Berechnen Sie $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [36.7..37]
+    solution: |
+      $\tan(\alpha) = \dfrac{8 - 2,4}{8 - 0,5} = \dfrac{5,6}{7,5}$
+      $\alpha = 36,74...°$
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Die Funktion $h$ mit $h(x) = a \cdot x^2 + b \cdot x + c$ mit $a, b, c \in \mathbb{R}$ und $a \neq 0$ beschreibt modellhaft die Flugbahn des Blobbers vom Wegschleudern bis zum Auftreffen auf die Wasseroberfläche.
+      $x$ … waagrechte Entfernung des Blobbers vom Sprungturm in m
+      $h(x)$ … Höhe des Blobbers über der Wasseroberfläche an der Stelle $x$ in m
+
+      Die maximale Höhe des Blobbers entspricht 65 % der Absprunghöhe des Jumpers und wird in einer waagrechten Entfernung von 10,5 m vom Sprungturm erreicht.
+    prompt: Erstellen Sie ein Gleichungssystem, mit dem die Koeffizienten $a$, $b$ und $c$ der Funktion $h$ berechnet werden können.
+    type: self_assessed
+    solution: |
+      $h'(x) = 2 \cdot a \cdot x + b$
+
+      I: $h(8) = 2,4$
+      II: $h(10,5) = 8 \cdot 0,65 \ (= 5,2)$
+      III: $h'(10,5) = 0$
+
+      *oder:*
+
+      I: $a \cdot 8^2 + b \cdot 8 + c = 2,4$
+      II: $a \cdot 10,5^2 + b \cdot 10,5 + c = 5,2$
+      III: $2 \cdot a \cdot 10,5 + b = 0$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: a3
+    text: Gemäß diesem Modell trifft der Blobber in einer bestimmten waagrechten Entfernung vom Sprungturm auf die Wasseroberfläche.
+    prompt: Berechnen Sie diese Entfernung.
+    type: number
+    sentence: __1__ m
+    correct: [13.9..14]
+    solution: |
+      $h(x) = -0,448 \cdot x^2 + 9,408 \cdot x - 44,192$
+      $h(x) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_1 = 13,90... \quad (x_2 = 7,09...)$
+      Der Blobber trifft in einer waagrechten Entfernung von rund 13,9 m vom Sprungturm auf die Wasseroberfläche.
+    topic: FA 4.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Bei einem bestimmten Blobbing-Wettbewerb werden die erreichten Höhen von 20 am Wettbewerb teilnehmenden Blobbern auf Dezimeter genau gemessen.
+
+      Folgende Ergebnisse werden veröffentlicht:
+
+      - Die geringste erreichte Höhe beträgt 1,2 m und die größte erreichte Höhe beträgt 7,9 m.
+      - Genau 7 Blobber erreichten eine Höhe von höchstens 3 m.
+      - Genau 10 Blobber überschritten eine Höhe von 3 m und erreichten eine Höhe von höchstens 4,5 m.
+    prompt: Kreuzen Sie die beiden auf jeden Fall zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Der Median der erreichten Höhen ist mindestens 4,5 m.
+      - Das arithmetische Mittel der erreichten Höhen ist kleiner als 4,5 m.
+      - Die Spannweite der erreichten Höhen ist mindestens 8,4 m.
+      - Der Modus der erreichten Höhen ist höchstens 3 m.
+      - Die relative Häufigkeit der erreichten Höhen von mehr als 4,5 m beträgt 0,15.
+    correct: [2, 5]
+    topic: WS 1.3
+    suggested: [topic]

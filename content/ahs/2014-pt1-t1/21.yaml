@@ -1,0 +1,10 @@
+title: Arithmetisches Mittel
+text: Neun Athleten eines Sportvereins absolvieren einen Test. Der arithmetische Mittelwert der neun Testergebnisse $x_1, x_2, \ldots, x_9$ ist $\overline{x} = 8$. Ein zehnter Sportler war während der ersten Testdurchführung abwesend. Er holt den Test nach, sein Testergebnis ist $x_{10} = 4$.
+items:
+  - prompt: Berechnen Sie das arithmetische Mittel der ergänzten Liste $x_1, x_2, \ldots, x_{10}$!
+    type: number
+    sentence: $\overline{x}_\text{neu} =$ __1__
+    correct: [7.6]
+    solution: $\overline{x}_\text{neu} = 7,6$
+    topic: WS 1.4
+    suggested: [topic]

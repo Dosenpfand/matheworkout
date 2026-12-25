@@ -1,0 +1,20 @@
+title: Zahlen und deren Eigenschaften
+text: Gegeben sind vier Zahlen.
+items:
+  - prompt: Ordnen Sie den vier Zahlen jeweils die zutreffende Eigenschaft aus A bis F zu.
+    type: match
+    rows:
+      - $\sqrt{1,44}$
+      - $\pi \cdot \sqrt{1,44}$
+      - $-\sqrt{1,44}$
+      - $\dfrac{1}{\sqrt{1,44}}$
+    options:
+      - keine reelle Zahl
+      - irrationale Zahl
+      - negative rationale Zahl ohne endliche Dezimaldarstellung
+      - positive rationale Zahl ohne endliche Dezimaldarstellung
+      - positive rationale Zahl mit endlicher Dezimaldarstellung
+      - negative rationale Zahl mit endlicher Dezimaldarstellung
+    correct: [E, B, F, D]
+    topic: AG 1.1
+    suggested: [topic]

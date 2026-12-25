@@ -1,0 +1,23 @@
+title: Diskrete Zufallsvariable
+text: |
+  Die unten stehende Abbildung zeigt die Wahrscheinlichkeitsverteilung einer diskreten Zufallsvariablen $X$.
+
+  ![Säulendiagramm von P(X = k) für k von 0 bis 12; die Säulen für k = 3, 4, 5 und 6 sind schraffiert.](fig:verteilung)
+figures:
+  verteilung: {page: 27, box: [115, 190, 510, 438]}
+items:
+  - prompt: |
+      Welcher der folgenden Ausdrücke beschreibt die Wahrscheinlichkeit, die dem Inhalt der schraffierten Fläche entspricht?
+      Kreuzen Sie den zutreffenden Ausdruck an!
+    type: choice
+    pick: 1
+    options:
+      - $1 - P(X \leq 2)$
+      - $P(X \leq 6) - P(X \leq 3)$
+      - $P(X \geq 3) + P(X \leq 6)$
+      - $P(3 \leq X \leq 6)$
+      - $P(X \leq 6) - P(X < 2)$
+      - $P(3 < X < 6)$
+    correct: [4]
+    topic: WS 3.1
+    suggested: [topic]

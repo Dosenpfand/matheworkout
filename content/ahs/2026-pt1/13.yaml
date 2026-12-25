@@ -1,0 +1,13 @@
+title: Radfahren
+text: |
+  Die jeweilige Anzahl der Radfahrerinnen und Radfahrer, die in den Jahren 2013 und 2021 an einer bestimmten Messstelle vorbeigefahren sind, wird mit $R_{2013}$ bzw. $R_{2021}$ bezeichnet.
+
+  Im Jahr 2021 sind an dieser Messstelle um 100 % mehr Radfahrerinnen und Radfahrer als im Jahr 2013 vorbeigefahren.
+items:
+  - prompt: Geben Sie den Wert des nachstehenden Terms an.
+    type: number
+    sentence: $\dfrac{R_{2021}}{R_{2013}} - 1 =$ __1__
+    correct: [1]
+    solution: $\dfrac{R_{2021}}{R_{2013}} - 1 = 1$
+    topic: AN 1.1
+    suggested: [topic]

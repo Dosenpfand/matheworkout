@@ -1,0 +1,106 @@
+title: Wohnungen
+figures:
+  mengen: {page: 18, box: [92, 168, 215, 272]}
+  loesung-mengen: {from: LO, page: 14, box: [262, 162, 380, 266]}
+  plan: {page: 19, box: [205, 93, 435, 198]}
+  loesung-plan: {from: LO, page: 15, box: [214, 222, 436, 322]}
+items:
+  - id: a1
+    text: |
+      Tanja und Moritz suchen eine gemeinsame Wohnung. Sie teilen die gefundenen Wohnungen nach 3 Kriterien ein.
+
+      ![Venn-Diagramm mit den drei Mengen S, F und G, die einander überschneiden.](fig:mengen)
+
+      $F$ … Menge der Wohnungen mit einem Fenster im Badezimmer
+      $S$ … Menge der Wohnungen mit zwei Schlafzimmern
+      $G$ … Menge der Wohnungen mit einem Garten
+
+      Tanja wünscht sich eine Wohnung, die sowohl zwei Schlafzimmer als auch ein Fenster im Badezimmer als auch einen Garten hat.
+
+      Die Menge der Wohnungen, die Tanjas Wünschen entsprechen, wird mit $T$ bezeichnet.
+    prompt: |
+      Geben Sie $T$ in Mengensymbolik an. Verwenden Sie dabei $F$, $S$ und $G$.
+
+      $T =$ ?
+    type: self_assessed
+    solution: $T = S \cap F \cap G$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      Moritz wünscht sich eine Wohnung aus der folgenden Menge:
+      $M = G \backslash (S \cap F)$
+    prompt: Markieren Sie die Menge $M$ in der obigen Abbildung.
+    type: self_assessed
+    solution: "![Markiert ist die gesamte Menge G ohne den Bereich, in dem alle drei Mengen einander überschneiden.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Tarek beobachtet die Wertsteigerung seiner Wohnung im Zeitraum von 2014 bis 2020.
+
+      | Jahr | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Wert der Wohnung in tausend Euro | 153 | 155 | 158 | 163 | 170 | 171 | 180 |
+
+      Tarek nimmt an, dass sich die zeitliche Entwicklung des Wertes seiner Wohnung näherungsweise durch die quadratische Funktion $W$ beschreiben lässt.
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2014
+      $W(t)$ … Wert der Wohnung zur Zeit $t$ in tausend Euro
+    prompt: Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der quadratischen Funktion $W$ auf.
+    type: self_assessed
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $W(t) = 0,345 \cdot t^2 + 2,393 \cdot t + 152,619$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b2
+    text: Tarek plant, seine Wohnung im Jahr 2025 zu verkaufen.
+    prompt: Berechnen Sie mithilfe der Funktion $W$ den prognostizierten Wert der Wohnung im Jahr 2025 in Euro.
+    type: number
+    sentence: € __1__
+    correct: [220600..221000]
+    solution: |
+      $W(11) = 220,7...$
+
+      Gemäß diesem Modell hat die Wohnung im Jahr 2025 einen Wert von rund € 221.000.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Sanja betrachtet den Plan einer Wohnung mit Terrasse. Die Grundfläche dieser Wohnung hat modellhaft die Form eines Parallelogramms (siehe nachstehende Abbildung).
+
+      ![Parallelogramm (Wohnung) mit den Seiten a und b, der Diagonale e und dem Winkel α links oben. Rechts schließt ein Dreieck (Terrasse) an; seine rechte Seite ist mit b beschriftet, der Winkel rechts oben mit α, der Winkel unten mit γ.](fig:plan)
+    prompt: |
+      Stellen Sie mithilfe von $\alpha$ eine Formel zur Berechnung von $\gamma$ auf.
+
+      $\gamma =$ ?
+    type: self_assessed
+    solution: $\gamma = 180° - 2 \cdot \alpha$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: c2
+    text: Der Flächeninhalt der Wohnung und der Flächeninhalt der Terrasse sollen berechnet werden.
+    prompt: Ordnen Sie der Wohnung und der Terrasse jeweils die zutreffende Formel zur Berechnung ihres Flächeninhalts aus A bis D zu.
+    type: match
+    rows:
+      - Wohnung
+      - Terrasse
+    options:
+      - $A = \dfrac{1}{2} \cdot b \cdot b \cdot \sin(\gamma)$
+      - $A = \dfrac{1}{2} \cdot a \cdot b \cdot \sin(\alpha)$
+      - $A = b \cdot b \cdot \sin(\alpha - \gamma)$
+      - $A = a \cdot b \cdot \sin(180° - \alpha)$
+    correct: [D, A]
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: c3
+    prompt: |
+      Kennzeichnen Sie in der obigen Abbildung einen Winkel $\omega$, der durch den nachstehenden Ausdruck berechnet werden kann.
+      $\omega = \arcsin\left(\dfrac{\sin(\alpha) \cdot b}{e}\right)$
+    type: self_assessed
+    solution: |
+      ![ω liegt rechts oben im Parallelogramm zwischen der Seite a und der Diagonale e.](fig:loesung-plan)
+
+      *Ein Kennzeichnen eines anderen Winkels mit dem gleichen Winkelmaß ist ebenfalls als richtig zu werten.*
+    topic: B_P_2.2
+    suggested: [topic]

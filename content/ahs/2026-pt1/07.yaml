@@ -1,0 +1,24 @@
+title: Orangensaft
+text: |
+  Ein Betrieb verkauft Orangensaft. Der wöchentliche Gewinn aus dem Verkauf von Orangensaft kann durch die Funktion $G$ modelliert werden.
+
+  Es gilt:
+  $G(x) = -0,0001 \cdot x^3 + 0,2 \cdot x^2 - 75 \cdot x - 10\,000$
+  $x$ … verkaufte Orangensaftmenge in Hektolitern (hl)
+  $G(x)$ … Gewinn bei $x$ in €
+
+  Es können höchstens 1 100 hl Orangensaft pro Woche verkauft werden.
+items:
+  - prompt: Ermitteln Sie das größtmögliche Intervall für die verkaufte Orangensaftmenge, für das der wöchentliche Gewinn mindestens € 16.000 beträgt.
+    type: number
+    sentence: "[ __1__ ; __2__ ]"
+    correct: [1050.8..1051, 1100]
+    solution: |
+      $G(x) \geq 16\,000$
+
+      Berechnung mittels Technologieeinsatz:
+      $1\,050,8... \leq x \leq 1\,162,0...$
+
+      größtmögliches Intervall: $[1\,050,8...;\ 1\,100]$
+    topic: FA 4.3
+    suggested: [range]

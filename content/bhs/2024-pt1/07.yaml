@@ -1,0 +1,97 @@
+title: Bärenwald Arbesbach
+text: In der Gemeinde Arbesbach im Waldviertel wurde von einem Tierschutzverein eine Auffangstation für Bären errichtet.
+figures:
+  mengen: {page: 16, box: [115, 517, 305, 625]}
+  loesung-mengen: {from: LO, page: 13, box: [230, 224, 415, 332]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind die jährlichen Futterkosten pro Bär für das Jahr 2008 angegeben.
+
+      | Futtermittel | jährliche Futterkosten pro Bär in Euro | Futterspende |
+      |:---|:---:|:---:|
+      | Obst | 1 960 | nein |
+      | Gemüse | 1 070 | nein |
+      | Brot | 270 | nein |
+      | Essensreste | 200 | ja |
+      | Walnüsse | keine | ja |
+      | Honig | keine | ja |
+      | Sonstiges | 937 | nein |
+
+      Im Jahr 2008 wurden im Bärenwald 6 Bären versorgt. Das Jahr 2008 war ein Schaltjahr mit 366 Tagen.
+    prompt: Berechnen Sie die täglichen Futterkosten im Jahr 2008 für diese 6 Bären.
+    type: number
+    sentence: € __1__
+    correct: [72.7..73]
+    solution: |
+      $\dfrac{4\,437 \cdot 6}{366} = 72,737...$
+
+      Die täglichen Futterkosten im Jahr 2008 für diese 6 Bären betrugen rund € 72,74.
+    topic: "1.1"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Im nachstehenden Venn-Diagramm sind die Mengen $F$ und $S$ dargestellt.
+
+      ![Venn-Diagramm mit den Mengen F und S; in der Schnittmenge steht 1, die Anzahlen für F ohne S und S ohne F fehlen.](fig:mengen)
+
+      $F$ … Menge der Futtermittel, die Futterkosten verursacht haben
+      $S$ … Menge der Futtermittel, die als Futterspende abgegeben wurden
+    prompt: Geben Sie dasjenige Futtermittel an, das im Bereich $F \cap S$ liegt.
+    type: self_assessed
+    solution: Essensreste
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: Tragen Sie die zwei fehlenden Anzahlen der Elemente (von $F \backslash S$ und $S \backslash F$) in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      $F \backslash S$: __1__
+      $S \backslash F$: __2__
+    correct: [4, 2]
+    solution: "![In F ohne S steht 4, in der Schnittmenge 1, in S ohne F steht 2.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im Bärenwald Arbesbach steht eine Tafel mit Informationen über die Vermehrung von Streunerkatzen. Auf dieser Tafel findet man folgende Angaben:
+
+      | Jahr $n$ | Anzahl der Streunerkatzen im Jahr $n$ |
+      |:---:|:---:|
+      | 1 | 2 |
+      | 2 | 12 |
+      | 3 | 66 |
+      | 4 | 382 |
+      | 6 | 12 680 |
+
+      Die zeitliche Entwicklung der Anzahl der Streunerkatzen kann als Folge $(a_n)$ aufgefasst werden.
+    prompt: Zeigen Sie, dass es sich bei $(a_n)$ **nicht** um eine geometrische Folge handelt.
+    type: self_assessed
+    solution: |
+      $\dfrac{12}{2} = 6$
+      $\dfrac{66}{12} = 5,5$
+      Da der Quotient zweier aufeinanderfolgender Folgenglieder nicht konstant ist, handelt es sich nicht um eine geometrische Folge.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    text: In einem einfachen Modell soll die Vermehrung von Streunerkatzen dennoch näherungsweise durch eine geometrische Folge beschrieben werden. Diese geometrische Folge wird mit $(b_n)$ bezeichnet.
+    prompt: Erstellen Sie nur mithilfe der Folgenglieder $b_1 = 2$ und $b_4 = 382$ ein explizites Bildungsgesetz der geometrischen Folge $(b_n)$.
+    type: self_assessed
+    solution: |
+      $b_n = b_1 \cdot q^{n-1}$
+      $b_1 = 2$ und $b_4 = 382$
+      $382 = 2 \cdot q^3$
+      $q = 5,758...$
+      $b_n = 2 \cdot 5,758...^{n-1}$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b3
+    prompt: Zeigen Sie, dass $b_6$ um weniger als 1 % (von $a_6$) kleiner als $a_6$ ist.
+    type: self_assessed
+    solution: |
+      $a_6 = 12\,680$
+      $b_6 = 2 \cdot 5,758...^5 = 12\,669,2...$
+      $1 - \dfrac{12\,669,2...}{12\,680} = 0,0008...$
+      $b_6$ ist also um weniger als 1 % kleiner als $a_6$.
+    topic: B_P_3.2
+    suggested: [topic]

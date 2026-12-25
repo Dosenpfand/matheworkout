@@ -1,0 +1,20 @@
+title: Vektorkonstruktion
+text: |
+  Die Abbildung zeigt zwei als Pfeile dargestellte Vektoren $\vec{a}$ und $\vec{b}$ und einen Punkt $P$.
+
+  ![Raster mit dem Vektor a (drei Kästchen nach rechts, drei nach oben), dem Vektor b (zwei nach links, zwei nach oben) und dem Punkt P.](fig:vektoren)
+figures:
+  vektoren: {page: 8, box: [155, 175, 465, 422]}
+  loesung: {from: LO, page: 5, box: [150, 165, 470, 395]}
+items:
+  - prompt: |
+      Ergänzen Sie die unten stehende Abbildung um einen Pfeil, der vom Punkt $P$ ausgeht und den Vektor $\vec{a} - \vec{b}$ darstellt!
+
+      ![Dieselbe Abbildung zum Einzeichnen.](fig:vektoren)
+    type: self_assessed
+    solution: |
+      ![Der Pfeil a − b zeigt von P aus fünf Kästchen nach rechts und eines nach oben.](fig:loesung)
+
+      Die Darstellung des gesuchten Pfeils reicht aus. Der Anfangspunkt des Ergebnispfeils muss $P$ sein.
+    topic: AG 3.3
+    suggested: [topic]

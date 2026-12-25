@@ -1,0 +1,90 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pillow", "pyyaml"]
+# ///
+"""Crops the figures named in the task files out of the PDFs as SVG.
+
+    uv run tools/extract/figures.py ahs-2026-pt1
+
+A figure is `name: {page: 8, box: [x0, y0, x1, y1]}`, in the pixels of the
+ruler on the sheets; `from: LO` takes it from the solutions. The box may be
+generous: it is trimmed to what is drawn. Ink crossing its edge is reported.
+"""
+
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from math import ceil, floor
+
+import yaml
+from common import FIGURES, VIEW_DPI, Booklet, booklets, run
+from PIL import Image
+
+PAD = 4  # pixels; the trimming is only as exact as the 75 dpi image
+SCALE = 72 / VIEW_DPI
+
+
+def trim(booklet: Booklet, source: str, page: int, box: list[int]):
+    path = next((booklet.work / "text").glob(f"{source}-page-*{page:02}.png"))
+    ink = Image.open(path).convert("L").crop(box).point(lambda v: 255 if v < 225 else 0)
+    found = ink.getbbox()
+    if not found:
+        raise ValueError("nothing drawn in this box")
+    x0, y0, x1, y1 = found
+    cut = [
+        side
+        for side, touches in (
+            ("left", x0 == 0),
+            ("top", y0 == 0),
+            ("right", x1 == ink.width),
+            ("bottom", y1 == ink.height),
+        )
+        if touches
+    ]
+    return (box[0] + x0, box[1] + y0, box[0] + x1, box[1] + y1), cut
+
+
+def crop(booklet: Booklet, task: str, name: str, spec: dict) -> str | None:
+    source, page = spec.get("from", "AU"), spec["page"]
+    label = f"{booklet.key} {task}-{name}"
+    try:
+        (x0, y0, x1, y1), cut = trim(booklet, source, page, spec["box"])
+    except ValueError as e:
+        return f"{label}: {e}"
+    # Never beyond the box: a table border may be right behind it.
+    bx0, by0, bx1, by1 = spec["box"]
+    x0, y0 = max(x0 - PAD, bx0), max(y0 - PAD, by0)
+    x1, y1 = min(x1 + PAD, bx1), min(y1 + PAD, by1)
+    left, top = floor(x0 * SCALE), floor(y0 * SCALE)
+    width, height = ceil(x1 * SCALE) - left, ceil(y1 * SCALE) - top
+    out = FIGURES / booklet.school / booklet.content.name / f"{task}-{name}.svg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    run(
+        "pdftocairo", "-svg", "-f", page, "-l", page,
+        "-x", left, "-y", top, "-W", width, "-H", height,
+        # Without this poppler centres the figure on the original page size.
+        "-paperw", width, "-paperh", height,
+        booklet.pdf(source), out,
+    )  # fmt: skip
+    return f"{label}: cut off at the {', '.join(cut)}?" if cut else None
+
+
+def main() -> None:
+    known = booklets()
+    jobs = []
+    for key in sys.argv[1:]:
+        booklet = known[key]
+        folder = FIGURES / booklet.school / booklet.content.name
+        for old in folder.glob("*.svg"):
+            old.unlink()
+        for path in sorted(booklet.content.glob("[0-9]*.yaml")):
+            task = yaml.safe_load(path.read_text())
+            for name, spec in task.get("figures", {}).items():
+                jobs.append((booklet, path.stem, name, spec))
+    with ThreadPoolExecutor(8) as pool:
+        problems = [p for p in pool.map(lambda j: crop(*j), jobs) if p]
+    print(f"{len(jobs)} figures")
+    print("\n".join(problems))
+
+
+if __name__ == "__main__":
+    main()

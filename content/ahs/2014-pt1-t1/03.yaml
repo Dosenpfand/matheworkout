@@ -1,0 +1,16 @@
+title: Quadratische Gleichung
+text: Die Anzahl der Lösungen der quadratischen Gleichung $rx^2 + sx + t = 0$ in der Menge der reellen Zahlen hängt von den Koeffizienten $r$, $s$ und $t$ ab.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine mathematisch korrekte Aussage entsteht!
+    type: gaps
+    sentence: Die quadratische Gleichung $rx^2 + sx + t = 0$ hat genau dann **für alle** $r \neq 0;\ r, s, t \in \mathbb{R}$ __1__, wenn __2__ gilt.
+    options:
+      - - zwei reelle Lösungen
+        - keine reelle Lösung
+        - genau eine reelle Lösung
+      - - $r^2 - 4st > 0$
+        - $t^2 = 4rs$
+        - $s^2 - 4rt > 0$
+    correct: [1, 3]
+    topic: AG 2.3
+    suggested: [topic]

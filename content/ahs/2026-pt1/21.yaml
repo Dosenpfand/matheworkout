@@ -1,0 +1,13 @@
+title: Änderung einer Datenliste
+text: |
+  Eine bestimmte Datenliste besteht aus 20 Werten, die alle voneinander verschieden sind. Das arithmetische Mittel dieser Datenliste beträgt 46.
+
+  Ein Wert der Datenliste wird von 42 auf 48 geändert.
+items:
+  - prompt: Berechnen Sie das arithmetische Mittel $\overline{x}$ der geänderten Datenliste.
+    type: number
+    sentence: $\overline{x} =$ __1__
+    correct: [46.3]
+    solution: $\overline{x} = 46,3$
+    topic: WS 1.4
+    suggested: [topic]

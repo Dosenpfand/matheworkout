@@ -1,0 +1,19 @@
+title: Fruchtsäfte
+text: |
+  Es sollen 50 Liter Fruchtsaft C mit einem Fruchtanteil von mindestens $c\ \%$ hergestellt werden. Dafür werden ausschließlich die Fruchtsäfte A und B verwendet. Fruchtsaft A hat einen Fruchtanteil von $a\ \%$. Fruchtsaft B hat einen Fruchtanteil von $b\ \%$.
+
+  Für die Herstellung von Fruchtsaft C werden $x$ Liter von Fruchtsaft B verwendet.
+items:
+  - prompt: Kreuzen Sie diejenige Ungleichung an, mit der in jedem Fall alle möglichen Werte von $x$ berechnet werden können.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{a}{100} \cdot x + \dfrac{b}{100} \cdot (50 - x) \geq \dfrac{c}{100} \cdot 50$
+      - $\dfrac{a}{100} \cdot x + \dfrac{b}{100} \cdot (50 - x) \leq \dfrac{c}{100} \cdot 50$
+      - $\dfrac{a}{100} \cdot (50 - x) + \dfrac{b}{100} \cdot x \geq \dfrac{c}{100} \cdot 50$
+      - $\dfrac{a}{100} \cdot (50 - x) + \dfrac{b}{100} \cdot x \leq \dfrac{c}{100} \cdot 50$
+      - $50 \cdot \left(\dfrac{a}{100} \cdot (50 - x) + \dfrac{b}{100} \cdot x\right) \geq \dfrac{c}{100}$
+      - $50 \cdot \left(\dfrac{a}{100} \cdot x + \dfrac{b}{100} \cdot (50 - x)\right) \leq \dfrac{c}{100}$
+    correct: [3]
+    topic: AG 2.4
+    suggested: [topic]

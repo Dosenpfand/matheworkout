@@ -1,0 +1,38 @@
+title: Parallele Geraden
+text: |
+  Gegeben sind Gleichungen der Geraden $g$ und $h$. Die beiden Geraden sind nicht ident.
+
+  $g\colon y = -\dfrac{x}{4} + 8$
+
+  $h\colon X = \begin{pmatrix} 4 \\ 3 \end{pmatrix} + s \cdot \begin{pmatrix} 4 \\ -1 \end{pmatrix}$ mit $s \in \mathbb{R}$
+items:
+  - prompt: Begründen Sie, warum diese beiden Geraden parallel zueinander liegen!
+    type: self_assessed
+    solution: |
+      Parallele Geraden haben die gleiche Steigung bzw. parallele Richtungsvektoren.
+
+      $k_g = -\dfrac{1}{4}$
+
+      $\overrightarrow{a_h} = \begin{pmatrix} 4 \\ -1 \end{pmatrix} \parallel \begin{pmatrix} 1 \\ -\frac{1}{4} \end{pmatrix}$ und aus $\vec{a} = \begin{pmatrix} 1 \\ k \end{pmatrix}$ folgt $k_h = k_g$
+
+      *oder*
+
+      $g\colon X = \begin{pmatrix} 4 \\ 7 \end{pmatrix} + t \begin{pmatrix} 4 \\ -1 \end{pmatrix},\ t \in \mathbb{R}$
+
+      $\begin{pmatrix} 4 \\ -1 \end{pmatrix} = \begin{pmatrix} 4 \\ -1 \end{pmatrix}$
+      Somit ist $\overrightarrow{a_g} = \overrightarrow{a_h}$.
+
+      *Oder:*
+
+      Auch eine Begründung mit Normalvektoren ist möglich.
+
+      $g\colon x + 4y = 32$
+      $h\colon x + 4y = 16$
+
+      Somit ist $\overrightarrow{n_g} \parallel \overrightarrow{n_h}$.
+
+      *oder*
+
+      $\overrightarrow{n_g} \cdot \overrightarrow{a_h} = 0$
+    topic: AG 3.4
+    suggested: [topic]

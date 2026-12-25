@@ -21,3 +21,15 @@ docker exec matheworkout-pg createdb -U loco matheworkout_test
 cargo test
 cargo clippy --all-targets -- -D warnings
 ```
+
+## Content
+
+The questions are files in `content/`, transcribed from the exam PDFs; the two zip
+archives with the PDFs go into the repo root (not in git). Needs `uv`, `poppler` and `node`.
+How to add an exam: [`.claude/skills/extract-exam/SKILL.md`](.claude/skills/extract-exam/SKILL.md).
+
+```sh
+uv run tools/extract/prepare.py ahs-2026-pt1   # unpack and render the PDFs of an exam
+cargo loco start                               # compare and approve at http://localhost:5150/review
+cargo loco task content_check                  # validate all files
+```

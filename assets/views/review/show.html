@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.school | upper }} {{ exam.name }} – Aufgabe {{ number }}{% endblock title %}
+{% block width %}container-fluid{% endblock width %}
+{% block content %}
+<div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+  <a href="/review">Alle Prüfungen</a>
+  <strong>{{ exam.school | upper }} {{ exam.name }}</strong>
+  {% include "review/tasks.html" %}
+</div>
+<form method="post" class="d-flex gap-2 mb-3">
+  <input class="form-control" type="text" name="note" value="{{ note | default(value="") }}" placeholder="Anmerkung: Was stimmt nicht?" aria-label="Anmerkung">
+  <button class="btn btn-warning" name="approved" value="false">Anmerkung</button>
+  <button class="btn btn-success" name="approved" value="true" accesskey="f">Freigeben</button>
+</form>
+<div class="row">
+  <div class="col-lg-6 review-column">
+    {% if pages %}{% for file in pages %}<img class="pdf-page" src="/review/{{ exam.school }}/{{ exam.name }}/pages/{{ file }}" alt="PDF {{ file }}">{% endfor %}
+    {% else %}<p class="alert alert-info">Keine PDF-Seiten. Bitte <code>uv run tools/extract/prepare.py {{ exam.school }}-{{ exam.name }}</code> ausführen.</p>{% endif %}
+  </div>
+  <div class="col-lg-6 review-column exam-text">
+    <h1 class="h3">{{ title }}</h1>
+    {% if text %}{{ text | safe }}{% endif %}
+    {% for item in items %}{% set question = item.question %}{% set solution = item.solution %}{% set name = "item" ~ loop.index %}
+    <section class="border-top pt-3 mt-3">
+      {% if question.part %}<h2 class="h5">{{ question.part }})</h2>{% endif %}
+      {% if question.text %}{{ question.text | safe }}{% endif %}
+      <div class="d-flex gap-2 mt-3">{% if question.number %}<strong>{{ question.number }})</strong>{% endif %}<div class="flex-grow-1">{{ question.prompt | safe }}</div></div>
+      {% include "items/fields.html" %}
+      {% if solution.text %}<div class="alert alert-success mt-3"><strong>Lösung</strong>{{ solution.text | safe }}</div>{% endif %}
+      <p class="small">
+        <span class="badge text-bg-{% if item.topic_suggested %}warning{% else %}light{% endif %}">{{ item.topic }} {{ item.topic_name }}{% if item.topic_suggested %} (Vorschlag){% endif %}</span>
+        {% if item.range_suggested %}<span class="badge text-bg-warning">Toleranz geschätzt</span>{% endif %}
+      </p>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+<script defer src="/static/js/review.js"></script>
+{% endblock content %}

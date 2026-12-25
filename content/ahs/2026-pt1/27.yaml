@@ -1,0 +1,81 @@
+title: Freizeitpark
+text: In einem Freizeitpark werden neue Attraktionen und Fahrgeschäfte errichtet.
+figures:
+  achteck: {page: 32, box: [195, 95, 445, 332]}
+  loesung: {from: LO, page: 30, box: [195, 300, 445, 540]}
+items:
+  - id: a1
+    text: |
+      Es wird ein neues Riesenrad errichtet. Die Gondeln dieses Riesenrads bewegen sich im Testbetrieb modellhaft mit der konstanten Geschwindigkeit $v$ (in km/h) entlang einer Kreisbahn mit einem Durchmesser von 96 m. Eine Gondel wird modellhaft als Punkt auf dieser Kreisbahn angenommen.
+
+      Für eine volle Umdrehung benötigt eine Gondel 20 min.
+    prompt: Berechnen Sie $v$ in km/h.
+    type: number
+    sentence: $v =$ __1__ km/h
+    correct: [0.9..0.91]
+    solution: |
+      $v = \dfrac{96 \cdot \pi}{20} \cdot \dfrac{60}{1\,000}$
+      $v = 0,904...\ \text{km/h}$
+    topic: AG 2.1
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Eine bestimmte Gondel befindet sich zum Zeitpunkt $t = 0$ auf der Höhe des Mittelpunkts ihrer Kreisbahn in der Aufwärtsbewegung.
+
+      Die Höhe dieser Gondel relativ zum Mittelpunkt ihrer Kreisbahn in Abhängigkeit von der Zeit $t$ kann durch die Funktion $f\colon \mathbb{R}_0^+ \to \mathbb{R}$ modelliert werden.
+
+      Es gilt:
+
+      $f(t) = a \cdot \sin(b \cdot t)$
+      $t$ … Zeit in min
+      $f(t)$ … Höhe der Gondel relativ zum Mittelpunkt ihrer Kreisbahn zum Zeitpunkt $t$ in m
+      $a, b$ … positive reelle Parameter
+    prompt: Ermitteln Sie $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__ m
+      $b =$ __2__ rad/min
+    correct: [48, 0.31..0.315]
+    solution: |
+      $a = 48\ \text{m}$
+      $b = \dfrac{\pi}{10}\ \text{rad/min}$
+    topic: FA 6.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Grundfläche des neuen Autodroms hat annähernd die Form eines regelmäßigen 8-Ecks (siehe nachstehende Abbildung).
+
+      ![Regelmäßiges Achteck mit der Seitenlänge a, durch Strecken der Länge r vom Mittelpunkt zu den Ecken in acht Dreiecke geteilt.](fig:achteck)
+
+      Es gilt: $\cos\left(\dfrac{\psi}{2}\right) = \dfrac{\dfrac{a}{2}}{r}$
+    prompt: Zeichnen Sie in der obigen Abbildung den Winkel $\psi$ ein.
+    type: self_assessed
+    solution: |
+      ![ψ ist der Innenwinkel des Achtecks zwischen zwei benachbarten Seiten.](fig:loesung)
+
+      *Auch ein Einzeichnen von $\psi$ an einer anderen passenden Stelle in der Abbildung ist als richtig zu werten.*
+
+      *Das Einzeichnen von $\dfrac{\psi}{2}$ ist nicht als richtig zu werten.*
+
+      *Im Hinblick auf die Punktevergabe ist die Beschriftung des Winkels mit $\psi$ nicht erforderlich.*
+    topic: AG 4.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei jedem Fahrgeschäft erhält der Fahrgast ein Ticket, das nach dem Zufallsprinzip in 1 von $n$ Farben unabhängig von den anderen Tickets ausgedruckt wird ($n \geq 3$).
+
+      Hat der Fahrgast 3 Tickets unterschiedlicher Farbe gesammelt, so gewinnt er einen Preis.
+
+      Die Anzahl $n$ der Farben wird dabei so gewählt, dass die Wahrscheinlichkeit für den Gewinn eines Preises beim Kauf von 3 Tickets mindestens 70 % beträgt.
+    prompt: Berechnen Sie, wie groß $n$ dafür mindestens sein muss.
+    type: number
+    sentence: $n =$ __1__
+    correct: [10]
+    solution: |
+      $\dfrac{n}{n} \cdot \dfrac{n - 1}{n} \cdot \dfrac{n - 2}{n} \geq 0,7$
+
+      Berechnung mittels Technologieeinsatz:
+      $n \geq 9,2...$
+      $n = 10$
+    topic: WS 2.3
+    suggested: [topic]

@@ -1,0 +1,94 @@
+title: Pistazien
+text: Pistazien werden meist mit ihrer Schale angeboten.
+figures:
+  logo: {page: 34, box: [354, 56, 566, 280]}
+items:
+  - id: a1
+    text: |
+      Das Unternehmen *Pistazienwunder* füllt Pistazien in Packungen ab und verkauft sie.
+
+      Die Kosten für die Produktion dieser Packungen werden durch die Polynomfunktion $K$ modellhaft beschrieben. Der Erlös aus dem Verkauf dieser Packungen wird durch die lineare Funktion $E$ modellhaft beschrieben.
+
+      Es wird angenommen, dass alle produzierten Packungen auch verkauft werden.
+
+      Es gilt:
+
+      $K(x) = \dfrac{x^3}{10^6} - \dfrac{15 \cdot x^2}{10^4} + 1,5 \cdot x + 1\,000$
+      $E(x) = p \cdot x$
+      $x$ … Anzahl der produzierten und verkauften Packungen
+      $K(x)$ … Kosten für die Produktion von $x$ Packungen in Euro
+      $E(x)$ … Erlös aus dem Verkauf von $x$ Packungen in Euro
+      $p$ … Verkaufspreis in Euro pro Packung
+
+      Der maximale Gewinn wird beim Verkauf von 1 500 Packungen erzielt.
+    prompt: Berechnen Sie $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [3.75]
+    solution: |
+      $G(x) = p \cdot x - \left(\dfrac{x^3}{10^6} - \dfrac{15 \cdot x^2}{10^4} + 1,5 \cdot x + 1\,000\right)$
+      $G'(1\,500) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $p = 3,75$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Dem Unternehmen *Pistazienwunder* gelingt es, die Fixkosten für die Produktion der Packungen zu senken. Alle anderen Rahmenbedingungen bleiben unverändert.
+
+      Lisa behauptet: „Obwohl die Fixkosten geringer sind, wird weiterhin bei einem Verkauf von 1 500 Pistazien-Packungen der maximale Gewinn erzielt.“
+    prompt: Begründen Sie, warum Lisas Behauptung richtig ist.
+    type: self_assessed
+    solution: |
+      Der Funktionsgraph der Kostenfunktion und der Funktionsgraph der Gewinnfunktion werden durch die (Änderung der) Fixkosten nur in vertikaler Richtung verschoben. (Daher ist die Maximumstelle der Gewinnfunktion unabhängig von den Fixkosten.)
+
+      *oder:*
+
+      Beim Ableiten der Gewinnfunktion fällt derjenige Koeffizient weg, der sich aus den Fixkosten ergibt. (Daher ist die Maximumstelle der Gewinnfunktion unabhängig von den Fixkosten.)
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Das Logo des Unternehmens *Pistazienwunder* hat die Form einer Pistazie in der Ansicht von der Seite (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit dem Logo: links die Strecke g₁ von (−6|0) nach (−3|10), rechts g₂ von (3|10) nach (6|0), unten ein Halbkreis mit Radius 6. Zwei Strecken führen von (−3|10) und (3|10) nach (0|4). Grau markiert ist die Fläche zwischen dem Graphen von f und diesen Strecken von (−2|8) über (0|4) bis (2|8).](fig:logo)
+
+      Es gilt:
+      $g_1(x) = k_1 \cdot x + d_1$ mit $-6 \leq x \leq -3$
+      $g_2(x) = k_2 \cdot x + d_2$ mit $3 \leq x \leq 6$
+      $f(x) = -0,5 \cdot x^2 + 10$ mit $-2 \leq x \leq 2$
+      $x, f(x), g_1(x), g_2(x)$ … Maße in Längeneinheiten (LE)
+      $k_1, k_2, d_1, d_2$ … reelle Parameter
+
+      Der größere Teil des Logos wird von den Graphen der Funktionen $g_1$ und $g_2$ und zwei weiteren Strecken sowie von einem Halbkreis mit dem Mittelpunkt $M = (0 \mid 0)$ und dem Radius $r = 6$ LE begrenzt.
+
+      Der kleinere Teil des Logos wird vom Graphen der Funktion $f$ und von zwei Strecken begrenzt und ist in der Abbildung grau markiert dargestellt.
+
+      Die Eckpunkte des größeren Teils des Logos haben ganzzahlige Koordinaten.
+    prompt: Berechnen Sie den Anteil $p_A$ des Flächeninhalts der grau markierten Fläche am gesamten Flächeninhalt des Logos in Prozent.
+    type: number
+    sentence: $p_A =$ __1__ %
+    correct: [9.39..9.4]
+    solution: |
+      Flächeninhalt der grau markierten Fläche: $2 \cdot \left(\displaystyle\int_0^2 f(x)\,\mathrm{d}x - 12\right) = \dfrac{40}{3}$
+
+      $p_A = \dfrac{\dfrac{40}{3}}{\dfrac{40}{3} + 18 \cdot \pi + 72}$
+
+      $p_A = 9,39...\ \%$
+    topic: AN 4.3
+    suggested: [topic, range]
+  - id: b2
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Für die Funktionen $g_1$ und $g_2$ gilt: __1__ und __2__."
+    options:
+      - - $k_1 = -k_2$
+        - $k_1 = k_2$
+        - $k_1 = -\dfrac{1}{k_2}$
+      - - $d_1 = -d_2$
+        - $d_1 = d_2$
+        - $d_1 = -\dfrac{1}{d_2}$
+    correct: [1, 2]
+    topic: FA 2.3
+    suggested: [topic]

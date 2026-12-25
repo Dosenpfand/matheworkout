@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Prüfung der Aufgaben{% endblock title %}
+{% block content %}
+<h1>Prüfung der Aufgaben</h1>
+<p>Grün: freigegeben. Gelb: Anmerkung. Blau: seit der Prüfung geändert. Grau: offen.</p>
+{% for exam in exams %}
+<h2 class="h4 mt-4">{{ exam.school | upper }} {{ exam.name }} <small class="text-secondary">{{ exam.date }}</small></h2>
+{% include "review/tasks.html" %}
+{% endfor %}
+{% endblock content %}
