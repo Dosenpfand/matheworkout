@@ -1,0 +1,105 @@
+title: Ressourcen
+text: |
+  Im Zeitraum von 1970 bis 2010 hat der jährliche globale Rohstoffverbrauch von 22 Milliarden Tonnen auf 70 Milliarden Tonnen zugenommen.
+  Im selben Zeitraum hat sich die Weltbevölkerung auf 7 Milliarden verdoppelt.
+
+  *Vgl. http://derstandard.at/2000041471018/Weltweiter-Rohstoffverbrauch-seit-1970-mehr-als-verdreifacht [26.11.2020].*
+figures:
+  modelle: {page: 21, box: [196, 111, 444, 286]}
+  graph-a: {page: 22, box: [381, 149, 525, 258]}
+  graph-b: {page: 22, box: [381, 262, 525, 373]}
+  graph-c: {page: 22, box: [381, 379, 525, 488]}
+  graph-d: {page: 22, box: [381, 494, 525, 603]}
+items:
+  - id: a1
+    prompt: Berechnen Sie auf Basis dieser Angaben den durchschnittlichen jährlichen Rohstoffverbrauch pro Person im Jahr 1970.
+    type: number
+    sentence: __1__ Tonnen
+    correct: [6.28..6.3]
+    solution: |
+      $\dfrac{22 \cdot 10^9}{3,5 \cdot 10^9} = 6,28...$
+      Der durchschnittliche jährliche Rohstoffverbrauch pro Person betrug im Jahr 1970 rund 6,3 Tonnen.
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Die zeitliche Entwicklung des globalen Rohstoffverbrauchs kann durch eine arithmetische Folge oder durch eine geometrische Folge modelliert werden.
+
+      Im Modell $A$ wird das jährliche prozentuelle Wachstum bezogen auf das jeweilige Vorjahr als konstant angenommen.
+    prompt: Erstellen Sie für das Modell $A$ ein explizites Bildungsgesetz für den globalen Rohstoffverbrauch. Wählen Sie $n = 1$ für das Jahr 1970, d. h., $n = 41$ entspricht dem Jahr 2010.
+    type: self_assessed
+    solution: |
+      $b_n = b_1 \cdot q^{n-1}$
+      $b_n$ … jährlicher Rohstoffverbrauch im Jahr $n$ in Milliarden Tonnen
+
+      $b_1 = 22$
+      $b_{41} = 70$
+      $q = \sqrt[40]{\dfrac{70}{22}} = 1,02935...$
+      $b_n = 22 \cdot 1,0294^{n-1}$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a3
+    text: Im Modell $B$ wird das jährliche absolute Wachstum als konstant angenommen.
+    prompt: Erstellen Sie für das Modell $B$ ein rekursives Bildungsgesetz für den globalen Rohstoffverbrauch. Wählen Sie $n = 1$ für das Jahr 1970, d. h., $n = 41$ entspricht dem Jahr 2010.
+    type: self_assessed
+    solution: |
+      $a_{n+1} = a_n + d$
+      $a_n$ … jährlicher Rohstoffverbrauch im Jahr $n$ in Milliarden Tonnen
+
+      $a_1 = 22$
+      $a_{41} = 70$
+      $d = \dfrac{70 - 22}{40} = 1,2$
+      $a_{n+1} = a_n + 1,2 \quad$ (mit $a_1 = 22$)
+
+      *Der Punkt ist auch zu vergeben, wenn das Startglied $a_1 = 22$ beim rekursiven Bildungsgesetz nicht angegeben ist.*
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a4
+    text: Für das Jahr 2050 wird ein jährlicher globaler Rohstoffbedarf von 180 Milliarden Tonnen angenommen.
+    prompt: |
+      Tragen Sie die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+
+      180 Milliarden Tonnen $= 1,8 \cdot 10^{\,\boxed{\phantom{mm}}}$ kg
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [14]
+    solution: 180 Milliarden Tonnen $= 1,8 \cdot 10^{14}$ kg
+    topic: "1.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die zeitliche Entwicklung des jährlichen globalen Rohstoffverbrauchs kann durch die streng monoton steigende lineare Funktion $g$ oder durch die streng monoton steigende Exponentialfunktion $h$ modelliert werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit t in Jahren und g(t), h(t) in Milliarden Tonnen. Die Graphen von g und h verlaufen beide von (1970|22) bis (2010|70). Der Graph von g ist eine Gerade, der Graph von h liegt dazwischen unterhalb davon.](fig:modelle)
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Für __1__ von $g$ und $h$ gilt: __2__."
+    options:
+      - - genau 1 Stelle
+        - genau 2 Stellen
+        - mehr als 2 Stellen
+      - - $g(t) = h(t) = 0$
+        - $g'(t) = h'(t)$
+        - $g''(t) = h''(t)$
+    correct: [1, 2]
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: Die zeitliche Entwicklung des jährlichen globalen Rohstoffverbrauchs kann durch verschiedene Polynomfunktionen modelliert werden.
+    prompt: Ordnen Sie den beiden Aussagen jeweils den entsprechenden Funktionsgraphen aus A bis D zu.
+    type: match
+    rows:
+      - |
+        Für alle $t$ mit $2010 < t < 2050$ gilt:
+        $f''(t) > 0$
+      - |
+        Für genau ein $t$ mit $1970 < t < 2050$ gilt:
+        $f'(t) = 0$ und $f''(t) < 0$
+    options:
+      - "![Graph von f ab 1970: Er beginnt fast waagrecht, steigt immer stärker, etwa ab 2010 immer schwächer und ist kurz nach 2050 fast waagrecht.](fig:graph-a)"
+      - "![Graph von f ab 1970: Er steigt zuerst immer schwächer, verläuft um 2010 flach und steigt danach bis über 2050 hinaus immer stärker.](fig:graph-b)"
+      - "![Graph von f ab 1970: Er steigt über 2010 hinaus immer schwächer, erreicht zwischen 2010 und 2050 seine größte Höhe und fällt danach leicht.](fig:graph-c)"
+      - "![Graph von f ab 1970: Er fällt zuerst, erreicht zwischen 1970 und 2010 seine geringste Höhe, steigt danach über 2010 hinaus und wird gegen 2050 flacher.](fig:graph-d)"
+    correct: [B, C]
+    topic: "4.4"
+    suggested: [topic]

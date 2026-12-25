@@ -1,0 +1,72 @@
+title: Bäume
+figures:
+  blatt: {page: 6, box: [183, 286, 462, 490]}
+  loesung-blatt: {from: LO, page: 5, box: [180, 126, 462, 328]}
+items:
+  - id: a1
+    text: |
+      Die Form des Blattes einer Buche lässt sich in einem Koordinatensystem näherungsweise durch die Fläche zwischen dem Graphen der Funktion $f$ und dem Graphen der Funktion $g$ beschreiben.
+
+      $f(x) = 0,0047 \cdot x^3 - 0,2 \cdot x^2 + 1,28 \cdot x \quad$ mit $\quad 0 \leq x \leq x_\text{N}$
+      $g(x) = -f(x)$
+
+      $x, f(x), g(x)$ … Koordinaten in cm
+
+      In der nachstehenden Abbildung ist der Graph der Funktion $f$ dargestellt.
+
+      ![Koordinatensystem mit x in cm sowie f(x) und g(x) in cm, ohne Zahlen an den Achsen. Der Graph von f beginnt im Ursprung, steigt bis zu einem Hochpunkt und fällt bis zur Nullstelle x_N. Waagrechte Hilfslinien liegen in gleichen Abständen ober- und unterhalb der x-Achse, eine senkrechte Hilfslinie verläuft durch den Hochpunkt; dieser liegt auf der dritten Hilfslinie über der x-Achse.](fig:blatt)
+    prompt: Zeichnen Sie in der obigen Abbildung den Graphen der Funktion $g$ im Intervall $[0; x_\text{N}]$ ein.
+    type: self_assessed
+    solution: "![Der Graph von g ist der an der x-Achse gespiegelte Graph von f. Er beginnt im Ursprung, hat seinen Tiefpunkt auf der dritten Hilfslinie unter der x-Achse und endet bei x_N.](fig:loesung-blatt)"
+    topic: "3.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Nullstelle $x_\text{N}$.
+    type: number
+    sentence: $x_\text{N} =$ __1__ cm
+    correct: [7.8..7.85]
+    solution: |
+      $f(x) = 0$ *oder* $0,0047 \cdot x^3 - 0,2 \cdot x^2 + 1,28 \cdot x = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_1 = 0$, $x_2 = 7,84...$, $x_3 = 34,70...$
+      $x_\text{N} = 7,84...$
+    topic: "3.7"
+    suggested: [topic, range]
+  - id: a3
+    prompt: Berechnen Sie gemäß diesem Modell den Flächeninhalt dieses Blattes.
+    type: number
+    sentence: __1__ cm²
+    correct: [23.3..23.31]
+    solution: |
+      $2 \cdot \displaystyle\int_0^{7,84...} f(x) \, \mathrm{d}x = 23,30...$
+      Der Flächeninhalt dieses Blattes beträgt rund 23,3 cm².
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für eine Modellrechnung werden folgende Annahmen getroffen:
+      An einem bestimmten Sommertag scheint die Sonne 14,5 Stunden lang.
+      Ein Blatt eines Laubbaums produziert bei Sonnenschein pro Stunde 2,14 mg Sauerstoff.
+      Ein Laubbaum hat 30 000 Blätter.
+    prompt: Berechnen Sie die Sauerstoffmenge, die solch ein Laubbaum an diesem Sommertag produziert. Geben Sie das Ergebnis in Kilogramm an.
+    type: number
+    sentence: __1__ kg
+    correct: [0.93..0.931]
+    solution: |
+      $\dfrac{30\,000 \cdot 2,14 \cdot 14,5}{1\,000 \cdot 1\,000} = 0,9309$
+      Ein solcher Laubbaum produziert an diesem Sommertag rund 0,93 kg Sauerstoff.
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Eine Person benötigt 0,816 kg Sauerstoff pro Tag.
+      Man möchte wissen, wie viele solcher Laubbäume erforderlich sind, um den täglichen Sauerstoffbedarf von $x$ Personen zu decken. Diese Anzahl an Laubbäumen wird mit $n$ bezeichnet.
+    prompt: |
+      Stellen Sie mithilfe von $x$ eine Formel zur Berechnung von $n$ auf.
+
+      $n =$ ?
+    type: self_assessed
+    solution: $n = \dfrac{0,816}{0,9309} \cdot x$ *oder* $n = 0,8765... \cdot x$
+    topic: "2.6"
+    suggested: [topic]

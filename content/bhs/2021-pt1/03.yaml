@@ -1,0 +1,73 @@
+title: Sonnenlicht und Vitamin D
+text: Für die Bildung von Vitamin D in der Haut ist Sonnenlicht nötig. Ist der Einfallswinkel der Sonnenstrahlen in der Atmosphäre zu klein, kann kein Vitamin D gebildet werden.
+figures:
+  einfallswinkel: {page: 8, box: [78, 232, 562, 440]}
+items:
+  - id: a1
+    text: |
+      Für jeden Tag eines Jahres wird der größte Einfallswinkel der Sonnenstrahlen betrachtet. Für eine bestimmte Stadt ist die zeitliche Entwicklung dieses Winkels als Graph der Funktion $S$ dargestellt.
+
+      ![Graph von S über der Zeit t von 0 bis 365 Tagen; S(t) in Grad. Abgelesen etwa: S(0) = 25, S(30) = 30, S(60) = 40, S(90) = 52, S(120) = 63, S(150) = 70, Hochpunkt mit rund 71 bei etwa 173 Tagen, S(210) = 67, S(240) = 58, S(300) = 35, S(330) = 27, S(360) = 25.](fig:einfallswinkel)
+
+      $t$ … Zeit ab Jahresbeginn in Tagen
+      $S(t)$ … größter Einfallswinkel der Sonnenstrahlen zur Zeit $t$ in Grad (°)
+    prompt: Lesen Sie dasjenige Zeitintervall ab, in dem der größte Einfallswinkel der Sonnenstrahlen mindestens 45° beträgt.
+    type: number
+    sentence: "[ __1__ ; __2__ ] (in Tagen)"
+    correct: [70..80, 270..280]
+    solution: |
+      $[73; 273]$ (in Tagen)
+
+      *Toleranzbereich für die untere Grenze:* $[70; 80]$
+      *Toleranzbereich für die obere Grenze:* $[270; 280]$
+    topic: "3.1"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Es wird folgende Berechnung durchgeführt: $\dfrac{S(90) - S(0)}{90} \approx 0,3$
+    prompt: Interpretieren Sie das Ergebnis dieser Berechnung im gegebenen Sachzusammenhang. Geben Sie dabei die zugehörige Einheit an.
+    type: self_assessed
+    solution: |
+      In den ersten 90 Tagen des Jahres steigt der größte Einfallswinkel der Sonnenstrahlen pro Tag um durchschnittlich 0,3°.
+
+      *oder:*
+
+      Die mittlere Änderungsrate des größten Einfallswinkels der Sonnenstrahlen im Zeitintervall $[0; 90]$ beträgt 0,3° pro Tag.
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Vitamin-D-Konzentration in Claudias Blut sinkt ab Herbstbeginn und lässt sich durch die Funktion $N$ beschreiben.
+
+      $N(t) = N_0 \cdot e^{-0,0173 \cdot t}$
+
+      $t$ … Zeit ab Herbstbeginn in Tagen
+      $N(t)$ … Vitamin-D-Konzentration in Claudias Blut zur Zeit $t$ in Nanogramm pro Milliliter (ng/ml)
+      $N_0$ … Vitamin-D-Konzentration in Claudias Blut zu Herbstbeginn in ng/ml
+
+      Der Körper ist ausreichend mit Vitamin D versorgt, wenn dessen Konzentration im Blut mindestens 30 ng/ml beträgt.
+
+      Claudia möchte wissen, wie hoch die Vitamin-D-Konzentration im Blut zu Herbstbeginn mindestens sein muss, damit ihr Körper nach 60 Tagen noch ausreichend mit Vitamin D versorgt ist.
+    prompt: Berechnen Sie die dafür notwendige Vitamin-D-Konzentration zu Herbstbeginn.
+    type: number
+    sentence: __1__ ng/ml
+    correct: [84.7..85]
+    solution: |
+      $30 = N_0 \cdot e^{-0,0173 \cdot 60} \quad \Rightarrow \quad N_0 = 84,7...$
+      Die Vitamin-D-Konzentration im Blut zu Herbstbeginn muss (mindestens) rund 85 ng/ml betragen.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b2
+    text: Im obigen Modell beträgt die Halbwertszeit beim Abbau von Vitamin D in Claudias Körper 40 Tage.
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Nach 80 Tagen ist noch die Hälfte von $N_0$ vorhanden.
+      - Nach 100 Tagen ist noch ein Drittel von $N_0$ vorhanden.
+      - Nach 120 Tagen ist noch ein Viertel von $N_0$ vorhanden.
+      - Nach 140 Tagen ist noch ein Achtel von $N_0$ vorhanden.
+      - Nach 160 Tagen ist noch ein Sechzehntel von $N_0$ vorhanden.
+    correct: [5]
+    topic: "3.5"
+    suggested: [topic]

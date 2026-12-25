@@ -1,0 +1,75 @@
+title: Zirkus
+figures:
+  dichte: {page: 5, box: [141, 380, 453, 533]}
+  verteilung: {page: 5, box: [141, 539, 453, 711]}
+items:
+  - id: a1
+    text: |
+      Eine bestimmte Zirkusvorstellung wurde von 65 Erwachsenen und 57 Kindern besucht. Diese bezahlten insgesamt Eintritt in Höhe von 1.179 Euro.
+      Eine andere Zirkusvorstellung mit den gleichen Eintrittspreisen wurde von 82 Erwachsenen und 74 Kindern besucht. Diese bezahlten insgesamt Eintritt in Höhe von 1.502 Euro.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung des Eintrittspreises $x$ für einen Erwachsenen und des Eintrittspreises $y$ für ein Kind.
+    type: self_assessed
+    solution: |
+      $65 \cdot x + 57 \cdot y = 1\,179$
+      $82 \cdot x + 74 \cdot y = 1\,502$
+    topic: "2.7"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Eintrittspreise $x$ und $y$.
+    type: number
+    sentence: |
+      $x =$ __1__ Euro
+      $y =$ __2__ Euro
+    correct: [12, 7]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $x = 12$
+      $y = 7$
+      Der Eintrittspreis für einen Erwachsenen beträgt € 12, der Eintrittspreis für ein Kind beträgt € 7.
+    topic: "2.7"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Eine Gruppe von $n$ Personen bestellt Eintrittskarten für einen anderen Zirkus zu einem Eintrittspreis von $p$ Euro pro Person. Bis zum Tag der Vorstellung hat sich die Gruppengröße jedoch um $k$ Personen erhöht, und der Veranstalter gewährt deshalb allen eine Ermäßigung von 5 % auf den Eintrittspreis.
+    prompt: Kreuzen Sie den richtigen Ausdruck zur Berechnung des insgesamt bezahlten Eintritts an.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{(n + k) \cdot p}{0,95}$
+      - $(n + k) \cdot p \cdot 0,95$
+      - $0,95 \cdot (n + k \cdot p)$
+      - $0,05 \cdot (n + k) \cdot p$
+      - $(n \cdot k + p) \cdot 0,95$
+    correct: [2]
+    topic: "1.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Dauer der Zirkusvorstellungen ist annähernd normalverteilt mit dem Erwartungswert $\mu = 120$ min und der Standardabweichung $\sigma = 5$ min.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Zirkusvorstellung mindestens 118 min dauert.
+    type: number
+    sentence: __1__
+    correct: [0.655..0.66]
+    solution: |
+      $X$ … Dauer der Zirkusvorstellung in min
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 118) = 0,6554...$
+      Die Wahrscheinlichkeit beträgt rund 65,5 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Zirkusvorstellung höchstens 125 min dauert, soll mithilfe der zugehörigen Dichtefunktion $f$ bzw. mithilfe der zugehörigen Verteilungsfunktion $F$ dargestellt werden.
+    prompt: Kreuzen Sie diejenige Darstellung an, die **nicht** dieser Wahrscheinlichkeit entspricht.
+    type: choice
+    pick: 1
+    options:
+      - $0,5 + \displaystyle\int_{120}^{125} f(x) \, \mathrm{d}x$
+      - $\displaystyle\int_{-\infty}^{125} f(x) \, \mathrm{d}x$
+      - $1 - F(125)$
+      - "![Glockenförmiger Graph von f über der Zeit in min mit dem Hochpunkt bei 120. Grau markiert ist die Fläche unter dem Graphen links von 125.](fig:dichte)"
+      - "![S-förmiger Graph von F über der Zeit in min; die senkrechte Achse zeigt die Wahrscheinlichkeit von 0 bis 1. Bei 125 ist die senkrechte Strecke von der waagrechten Achse hinauf bis zum Graphen (etwa 0,84) markiert.](fig:verteilung)"
+    correct: [3]
+    topic: "5.6"
+    suggested: [topic]

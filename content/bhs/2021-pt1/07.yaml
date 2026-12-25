@@ -1,0 +1,163 @@
+title: Schlosspark
+figures:
+  dreieck: {page: 16, box: [378, 106, 540, 236]}
+  blumenbeet: {page: 16, box: [216, 506, 424, 640]}
+  labyrinth: {page: 17, box: [172, 204, 468, 456]}
+  loesung-labyrinth: {from: LO, page: 13, box: [172, 152, 468, 404]}
+items:
+  - id: a1
+    text: |
+      In einem Schlosspark wird ein dreieckiges Blumenbeet angelegt (siehe nachstehende Abbildung – Maße in m).
+
+      ![Dreieck mit zwei 10 m langen Seiten, die einander links unten treffen: eine verläuft waagrecht, die andere schräg nach rechts oben. Die dritte Seite s liegt rechts; an ihren beiden Enden beträgt der Winkel jeweils 70°.](fig:dreieck)
+    prompt: |
+      Ergänzen Sie den nachstehenden Ausdruck durch Eintragen der richtigen Werte in die dafür vorgesehenen Kästchen.
+
+      $s = \sqrt{\boxed{\phantom{mm}} + \boxed{\phantom{mm}} - 2 \cdot 10^2 \cdot \cos\left(\boxed{\phantom{mm}}\right)}$
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      mittleres Kästchen: __2__
+      rechtes Kästchen: __3__ °
+    correct: [100, 100, 40]
+    solution: |
+      $s = \sqrt{\boxed{10^2} + \boxed{10^2} - 2 \cdot 10^2 \cdot \cos\left(\boxed{40°}\right)}$
+
+      *Der Punkt ist auch zu vergeben, wenn im 3. Kästchen das Grad-Zeichen fehlt.*
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a2
+    text: Das Blumenbeet soll mit einem Vlies gegen Unkraut abgedeckt werden. Das Abdecken des Blumenbeets kostet pro Quadratmeter € 1,42.
+    prompt: Berechnen Sie die Kosten für das Abdecken des Blumenbeets.
+    type: number
+    sentence: € __1__
+    correct: [45.6..45.64]
+    solution: |
+      $\dfrac{1}{2} \cdot 10 \cdot 10 \cdot \sin(40°) \cdot 1,42 = 45,637...$
+      Die Kosten für das Abdecken des Blumenbeets betragen € 45,64.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein rechteckiges Blumenbeet mit den Seitenlängen $b$ und $h$ ist in einen Bereich für Rosen und einen Bereich für Tulpen unterteilt. Die Begrenzungslinie zwischen diesen Bereichen kann modellhaft durch den Graphen der Funktion $f$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x und f(x) in m. Das Rechteck reicht waagrecht von 0 bis b und senkrecht von 0 bis h. Der Graph von f beginnt auf der x-Achse bei a, steigt bis zu einem Hochpunkt unterhalb von h und fällt bis zur x-Achse bei b. Der weiße Bereich zwischen dem Graphen und der x-Achse ist mit „Tulpen“ beschriftet, der graue Rest des Rechtecks mit „Rosen“ und A.](fig:blumenbeet)
+    prompt: |
+      Stellen Sie mithilfe der obigen Abbildung eine Formel zur Berechnung des Inhalts $A$ der grau markierten Fläche auf.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = b \cdot h - \displaystyle\int_a^b f(x) \, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    text: |
+      $f$ ist eine Polynomfunktion 3. Grades mit $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$.
+      Folgende Punkte liegen auf dem Graphen von $f$: $(3 \mid 0,8)$, $(5 \mid 2,7)$, $(7 \mid 3,7)$, $(9 \mid 2,3)$.
+    prompt: Berechnen Sie mithilfe dieser Punkte die Koeffizienten $a$, $b$, $c$ und $d$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+    correct: [-0.0313..-0.031, 0.356..0.3563, -0.369..-0.3687, -0.4563..-0.456]
+    solution: |
+      I: $f(3) = 0,8$
+      II: $f(5) = 2,7$
+      III: $f(7) = 3,7$
+      IV: $f(9) = 2,3$
+
+      *oder:*
+
+      I: $a \cdot 3^3 + b \cdot 3^2 + c \cdot 3 + d = 0,8$
+      II: $a \cdot 5^3 + b \cdot 5^2 + c \cdot 5 + d = 2,7$
+      III: $a \cdot 7^3 + b \cdot 7^2 + c \cdot 7 + d = 3,7$
+      IV: $a \cdot 9^3 + b \cdot 9^2 + c \cdot 9 + d = 2,3$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = -\dfrac{1}{32} = -0,03125$
+      $b = \dfrac{57}{160} = 0,35625$
+      $c = -\dfrac{59}{160} = -0,36875$
+      $d = -\dfrac{73}{160} = -0,45625$
+    topic: B_P_3.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Im Schlosspark gibt es ein Labyrinth aus Hecken. Der Weg durch das Labyrinth wird durch Aneinanderreihen der Vektoren $\vec{a}, \vec{b}, \vec{c}, \ldots, \vec{h}$ (in alphabetischer Reihenfolge) beschrieben. Dabei beginnt jeder Vektor an der Spitze des vorherigen Vektors.
+
+      Es gilt: $\vec{e} = \begin{pmatrix} 0 \\ 3 \end{pmatrix}$, $\vec{f} = \begin{pmatrix} -2 \\ 0 \end{pmatrix}$, $\vec{g} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$, $\vec{h} = \begin{pmatrix} 4 \\ 0 \end{pmatrix}$ (Maße in m)
+
+      In der nachstehenden Abbildung ist die quadratische Grundfläche des Labyrinths dargestellt. Der Startpunkt $A$ des Weges durch das Labyrinth, die ersten vier Vektoren und der Punkt $P$ sind bereits eingezeichnet.
+
+      ![Koordinatensystem mit x und y in m. Die Grundfläche ist das graue Quadrat von 0 bis 10 in beiden Richtungen. Der Weg führt von A = (2|0) mit dem Pfeil a nach (2|5), mit b nach (4|8), mit c nach (4|3) und mit d nach P = (7|3).](fig:labyrinth)
+    prompt: |
+      Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+
+      $\vec{b} = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [2, 3]
+    solution: $\vec{b} = \begin{pmatrix} 2 \\ 3 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie die Länge des Weges durch das Labyrinth vom Startpunkt $A$ zum Punkt $P$.
+    type: number
+    sentence: __1__ m
+    correct: [16.6..16.61]
+    solution: |
+      $5 + \sqrt{2^2 + 3^2} + 5 + 3 = 16,60...$
+      Die Länge des Weges durch das Labyrinth vom Startpunkt $A$ zum Punkt $P$ beträgt rund 16,6 m.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c3
+    prompt: Vervollständigen Sie ausgehend vom Punkt $P$ den Weg durch das Labyrinth durch Einzeichnen der Vektoren $\vec{e}$, $\vec{f}$, $\vec{g}$ und $\vec{h}$.
+    type: self_assessed
+    solution: "![Der Weg führt von P = (7|3) mit dem Pfeil e nach (7|6), mit f nach (5|6), mit g nach (6|8) und mit h nach (10|8).](fig:loesung-labyrinth)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c4
+    prompt: Kreuzen Sie die auf die gegebenen Vektoren **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die Vektoren $\vec{a}$ und $\vec{c}$ sind Gegenvektoren.
+      - Die Vektoren $\vec{f}$ und $\vec{g}$ haben den gleichen Betrag.
+      - Die Vektoren $\vec{f}$ und $\vec{h}$ sind parallel.
+      - Die Vektoren $\vec{d}$ und $\vec{e}$ haben den gleichen Betrag.
+      - Die Vektoren $\vec{d}$ und $\vec{e}$ stehen normal aufeinander.
+    correct: [2]
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: d1
+    text: |
+      Im Schlosspark wird Schilf gepflanzt. In den ersten Wochen nach der Pflanzung wird die Höhe einer bestimmten Pflanze notiert.
+
+      | Zeit $t$ nach der Pflanzung in Wochen | 1 | 2 | 3 | 4 | 5 | 6 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Höhe der Pflanze zur Zeit $t$ in cm | 30 | 34 | 39 | 44 | 48 | 52 |
+
+      Die Höhe dieser Pflanze soll in Abhängigkeit von der Zeit $t$ durch die lineare Funktion $h$ beschrieben werden.
+
+      $t$ … Zeit nach der Pflanzung in Wochen
+      $h(t)$ … Höhe der Pflanze zur Zeit $t$ in cm
+    prompt: Ermitteln Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $h$.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $h(t) = 4,49 \cdot t + 25,47$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: d2
+    prompt: Berechnen Sie gemäß diesem Modell die Höhe der Pflanze 20 Wochen nach der Pflanzung.
+    type: number
+    sentence: __1__ cm
+    correct: [115..115.3]
+    solution: |
+      $h(20) = 115,1...$
+      Die Höhe der Pflanze 20 Wochen nach der Pflanzung beträgt rund 115 cm.
+    topic: B_P_5.1
+    suggested: [topic, range]

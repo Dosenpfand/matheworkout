@@ -1,0 +1,108 @@
+title: Kinderlieder
+text: |
+  Eine Pädagogin fragt die 26 Kinder ihrer Gruppe, ob sie das Kinderlied *Aramsamsam* und ob sie das Kinderlied *Backe, backe Kuchen* kennen.
+  7 Kinder kennen beide Kinderlieder.
+  Insgesamt 13 Kinder kennen das Kinderlied *Aramsamsam*.
+  3 Kinder kennen keines der beiden Kinderlieder.
+figures:
+  kreisdiagramm: {page: 14, box: [214, 614, 426, 826]}
+  loesung-kreisdiagramm: {from: LO, page: 10, box: [118, 430, 528, 640]}
+  mengen: {page: 15, box: [88, 94, 378, 264]}
+  loesung-mengen: {from: LO, page: 11, box: [174, 55, 464, 226]}
+items:
+  - id: a1
+    text: Die Pädagogin wählt 2 verschiedene Kinder aus den 26 Kindern ihrer Gruppe zufällig aus.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass beide Kinder sowohl das Kinderlied *Aramsamsam* als auch das Kinderlied *Backe, backe Kuchen* kennen.
+    type: number
+    sentence: __1__
+    correct: [0.064..0.065]
+    solution: |
+      $\dfrac{7}{26} \cdot \dfrac{6}{25} = 0,06461...$
+      Die Wahrscheinlichkeit, dass beide Kinder sowohl das Kinderlied *Aramsamsam* als auch das Kinderlied *Backe, backe Kuchen* kennen, beträgt rund 6,46 %.
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: a2
+    prompt: |
+      Beschreiben Sie ein mögliches Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet wird.
+
+      $P(E) = \dfrac{3}{26} \cdot \dfrac{2}{25}$
+    type: self_assessed
+    solution: Beide Kinder kennen keines der beiden Kinderlieder.
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle sollen für diesen Sachverhalt die zugehörigen Prozentsätze für die Gruppe von 26 Kindern eingetragen werden.
+
+      | | |
+      |:---|---:|
+      | kennen genau eines der beiden Kinderlieder | % |
+      | kennen beide Kinderlieder | % |
+      | kennen keines der beiden Kinderlieder | 11,54 % |
+    prompt: Tragen Sie in der obigen Tabelle die beiden fehlenden Zahlen ein.
+    type: number
+    sentence: |
+      kennen genau eines der beiden Kinderlieder: __1__ %
+      kennen beide Kinderlieder: __2__ %
+    correct: [61.5..61.54, 26.9..26.93]
+    solution: |
+      | | |
+      |:---|---:|
+      | kennen genau eines der beiden Kinderlieder | 61,54 % |
+      | kennen beide Kinderlieder | 26,92 % |
+      | kennen keines der beiden Kinderlieder | 11,54 % |
+    topic: "5.1"
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Vervollständigen Sie das nachstehende Kreisdiagramm so, dass es den durch die Tabelle beschriebenen Sachverhalt wiedergibt.
+
+      ![Kreis mit markiertem Mittelpunkt. Eingezeichnet ist nur ein Radius; er verläuft vom Mittelpunkt waagrecht nach rechts.](fig:kreisdiagramm)
+    type: self_assessed
+    solution: "![Kreisdiagramm mit drei beschrifteten Sektoren: „kennen genau eines der beiden Kinderlieder“ mit einem Winkel von etwa 222°, „kennen beide Kinderlieder“ mit etwa 97° und „kennen keines der beiden Kinderlieder“ mit etwa 42°.](fig:loesung-kreisdiagramm)"
+    topic: "5.1"
+    suggested: [topic]
+  - id: c1
+    prompt: |
+      Vervollständigen Sie das nachstehende Venn-Diagramm durch Eintragen aller Anzahlen in die dafür vorgesehenen Kästchen.
+
+      ![Venn-Diagramm: Im Rechteck G liegen zwei einander überlappende Ellipsen A (links) und B (rechts). Vier leere Kästchen: im linken Teil von A, im Überlappungsbereich, im rechten Teil von B und links unten außerhalb der beiden Ellipsen.](fig:mengen)
+
+      $G$ … Menge aller Kinder der Gruppe
+      $A$ … Menge der Kinder, die das Kinderlied *Aramsamsam* kennen
+      $B$ … Menge der Kinder, die das Kinderlied *Backe, backe Kuchen* kennen
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      mittleres Kästchen: __2__
+      rechtes Kästchen: __3__
+      Kästchen links unten, außerhalb der Ellipsen: __4__
+    correct: [6, 7, 10, 3]
+    solution: "![Im linken Kästchen (nur A) steht 6, im mittleren (A und B) 7, im rechten (nur B) 10 und im Kästchen außerhalb der Ellipsen 3.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie die Anzahl der Elemente der Menge $(A \cup B) \setminus (A \cap B)$.
+    type: number
+    sentence: __1__
+    correct: [16]
+    solution: $6 + 10 = 16$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c3
+    text: |
+      Mit den Kindern, denen beide Kinderlieder bekannt sind, singt die Pädagogin das bis dahin allen Kindern der Gruppe unbekannte Kinderlied *Twinkle, twinkle, little star*.
+
+      $T$ … Menge der Kinder, die das Kinderlied *Twinkle, twinkle, little star* mit der Pädagogin singen
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $T \subseteq (A \cup B)$
+      - $T \subseteq (A \cap B)$
+      - $T \subseteq (G \setminus B)$
+      - $T \nsubseteq (B \setminus A)$
+      - $T \nsubseteq (A \setminus B)$
+    correct: [3]
+    topic: B_P_1.1
+    suggested: [topic]

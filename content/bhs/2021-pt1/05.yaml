@@ -1,0 +1,106 @@
+title: Darts
+text: |
+  *Darts* ist ein Spiel, bei dem Pfeile auf eine kreisförmige Dartscheibe geworfen werden (siehe nachstehende Abbildung).
+
+  ![Dartscheibe aus zwei Kreisen mit gemeinsamem Mittelpunkt. Der innere Kreis mit den hellen und dunklen Feldern hat den Durchmesser d, der äußere Kreis hat den Durchmesser D. Der kleine Kreis in der Mitte ist mit „Bull’s Eye“ beschriftet.](fig:scheibe)
+figures:
+  scheibe: {page: 12, box: [258, 174, 420, 338]}
+  sehwinkel: {page: 12, box: [128, 596, 505, 722]}
+  loesung-sehwinkel: {from: LO, page: 8, box: [132, 232, 508, 356]}
+  flugbahn: {page: 13, box: [202, 96, 438, 264]}
+items:
+  - id: a1
+    text: |
+      In der obigen Abbildung sind die Durchmesser zweier Kreise gekennzeichnet, die einen gemeinsamen Mittelpunkt haben. Der innere Kreis hat den Durchmesser $d = 34$ cm und der äußere Kreis den Durchmesser $D = 45$ cm.
+    prompt: Berechnen Sie, wie viel Prozent die Fläche des inneren Kreises bezogen auf jene des äußeren Kreises ausmacht.
+    type: number
+    sentence: __1__ %
+    correct: [57..57.1]
+    solution: |
+      $\dfrac{A_1}{A_2} = \dfrac{d^2}{D^2} = 0,570...$
+      Die Fläche des inneren Kreises macht rund 57 % der Fläche des äußeren Kreises aus.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Eine Dartscheibe mit dem Durchmesser $D$ hängt senkrecht an einer Wand (siehe unten stehende nicht maßstabgetreue Abbildung in der Ansicht von der Seite).
+      Der Mittelpunkt der Dartscheibe und das Auge eines Spielers befinden sich in der gleichen Höhe über dem Boden.
+      $L$ ist der Abstand des Auges vom Mittelpunkt der Dartscheibe. $\alpha$ ist der Sehwinkel, unter dem der Spieler die Dartscheibe sieht.
+
+      ![Links die Dartscheibe als senkrechte Strecke der Länge D mit markiertem Mittelpunkt, rechts der Spieler mit markiertem Auge. Vom Auge führt je eine Linie zum oberen und zum unteren Ende der Dartscheibe.](fig:sehwinkel)
+    prompt: Zeichnen Sie in der obigen Abbildung die Größen $L$ und $\alpha$ ein.
+    type: self_assessed
+    solution: "![L ist die Länge der waagrechten Strecke vom Mittelpunkt der Dartscheibe zum Auge. α ist der Winkel beim Auge zwischen den beiden Linien zum oberen und zum unteren Ende der Dartscheibe.](fig:loesung-sehwinkel)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Stellen Sie mithilfe von $D$ und $L$ eine Formel zur Berechnung von $\alpha$ auf.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = 2 \cdot \arctan\left(\dfrac{D}{2 \cdot L}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die nachstehende Abbildung zeigt modellhaft die Flugbahn eines Dartpfeils zwischen dem Abwurfpunkt $A$ und dem Zielpunkt $Z$.
+
+      ![Koordinatensystem mit x in cm und f(x) in cm. Der Graph von f beginnt im Punkt Z auf der senkrechten Achse, steigt bis zu einem Hochpunkt und fällt dann bis zum Punkt A, der tiefer als Z liegt.](fig:flugbahn)
+
+      Die Flugbahn kann in diesem Modell durch den Graphen der quadratischen Funktion $f$ beschrieben werden:
+
+      $f(x) = a \cdot x^2 + b \cdot x + c$
+
+      $x$ … horizontaler Abstand zur Dartscheibe in cm
+      $f(x)$ … Höhe über dem Boden im Abstand $x$ in cm
+
+      Der Zielpunkt $Z$ befindet sich in einer Höhe von 173 cm über dem Boden.
+      Die größte Höhe von 182 cm über dem Boden erreicht der Pfeil an derjenigen Stelle, an der er vom Zielpunkt $Z$ einen horizontalen Abstand von 75 cm hat.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      $f'(x) = 2 \cdot a \cdot x + b$
+
+      I: $f(0) = 173$
+      II: $f(75) = 182$
+      III: $f'(75) = 0$
+
+      *oder:*
+
+      I: $c = 173$
+      II: $5\,625 \cdot a + 75 \cdot b + c = 182$
+      III: $150 \cdot a + b = 0$
+    topic: "4.4"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie die Koeffizienten $a$, $b$ und $c$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [-0.0016, 0.24, 173]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = -\dfrac{1}{625} = -0,0016$
+      $b = \dfrac{6}{25} = 0,24$
+      $c = 173$
+    topic: "2.8"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Ein Spieler wirft 5-mal hintereinander auf eine Dartscheibe. Die Wahrscheinlichkeit, das sogenannte *Bull’s Eye* in der Mitte der Dartscheibe zu treffen, beträgt bei jedem Wurf $p$.
+    prompt: Ordnen Sie den beiden Satzanfängen jeweils eine Fortsetzung aus A bis D zu, sodass zutreffende Aussagen entstehen.
+    type: match
+    rows:
+      - Mit dem Ausdruck $\dbinom{5}{4} \cdot p^4 \cdot (1 - p) + p^5$ wird die Wahrscheinlichkeit berechnet, dass der Spieler bei 5 Würfen …
+      - Mit dem Ausdruck $1 - \dbinom{5}{4} \cdot p^4 \cdot (1 - p) - p^5$ wird die Wahrscheinlichkeit berechnet, dass der Spieler bei 5 Würfen …
+    options:
+      - … höchstens 3-mal das Bull’s Eye trifft.
+      - … mindestens 3-mal das Bull’s Eye trifft.
+      - … höchstens 4-mal das Bull’s Eye trifft.
+      - … mindestens 4-mal das Bull’s Eye trifft.
+    correct: [D, A]
+    topic: "5.5"
+    suggested: [topic]

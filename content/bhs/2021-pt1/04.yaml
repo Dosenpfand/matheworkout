@@ -1,0 +1,58 @@
+title: Steig- bzw. Sinkflug von Flugzeugen
+figures:
+  sinkflug: {page: 10, box: [118, 278, 525, 464]}
+  aenderungsrate: {page: 11, box: [98, 110, 550, 354]}
+items:
+  - id: a1
+    text: |
+      Ein Flugzeug beginnt zur Zeit $t = 0$ in einer Flughöhe von 12 000 m mit dem Sinkflug. Dabei nimmt die Flughöhe um 90 m/min ab. Die Flughöhe (in Metern) in Abhängigkeit von der Zeit $t$ (in Minuten) soll für den Sinkflug durch die lineare Funktion $h_1$ beschrieben werden.
+    prompt: Stellen Sie eine Gleichung der Funktion $h_1$ auf.
+    type: self_assessed
+    solution: |
+      $h_1(t) = -90 \cdot t + 12\,000$
+
+      $t$ … Zeit in min
+      $h_1(t)$ … Flughöhe zur Zeit $t$ in m
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Für ein zweites Flugzeug zeigt der nachstehend dargestellte Graph der Funktion $h_2$ den Zusammenhang zwischen der Flughöhe und der Zeit.
+
+      ![Koordinatensystem mit der Zeit in min und der Flughöhe in m. Der Graph von h₂ ist eine fallende Gerade durch die Punkte (0|12 000), (4|11 500), (16|10 000) und (28|8 500).](fig:sinkflug)
+    prompt: Überprüfen Sie nachweislich, ob das zweite Flugzeug schneller als das erste Flugzeug sinkt.
+    type: self_assessed
+    solution: |
+      Ablesen der Steigung der Funktion $h_1$ aus der Funktionsgleichung: $k_1 = -90$
+      Ablesen der Steigung der Funktion $h_2$ aus dem Funktionsgraphen: $k_2 = -125$
+      $|k_1| < |k_2|$
+
+      Das zweite Flugzeug sinkt also schneller als das erste Flugzeug.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die momentane Änderungsrate der Flughöhe (Steig- bzw. Sinkgeschwindigkeit) eines Flugzeugs auf einem Flug von München nach Frankfurt am Main kann näherungsweise durch die Funktion $f$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Graph von f über der Zeit t von 0 bis etwa 2 350 s; die senkrechte Achse zeigt die momentane Änderungsrate der Flughöhe in m/s von −30 bis 30. Der Graph beginnt im Ursprung und schwankt zunächst zwischen etwa 2 und 28; bei 500 s liegt er bei etwa 15, bei 570 s bei etwa 5, bei 650 s bei etwa −4, bei 700 s bei etwa −10. Danach schwankt er zwischen 0 und etwa −20. Zwischen den Teilstrichen 500 und 1 000 der Zeitachse liegen fünf Kästchen zu je 100 s.](fig:aenderungsrate)
+      *Datenquelle: https://de.flightaware.com/live/flight/DLH99/history/20180905/0710Z/EDDM/EDDF/tracklog [22.02.2019].*
+
+      Zur Zeit $t = 0$ hebt das Flugzeug in München ab.
+    prompt: Lesen Sie aus der obigen Abbildung diejenige Zeit $t_\text{m}$ ab, zu der das Flugzeug seine maximale Flughöhe erreicht.
+    type: number
+    sentence: $t_\text{m} =$ __1__ s
+    correct: [590..610]
+    solution: |
+      $t_\text{m} = 600$ s
+
+      *Toleranzbereich:* $[590; 610]$
+    topic: "4.5"
+    suggested: [topic]
+  - id: b2
+    text: |
+      Es wird folgende Berechnung durchgeführt: $\displaystyle\int_{1\,550}^{1\,800} f(t) \, \mathrm{d}t = -1\,249$ m
+    prompt: Interpretieren Sie das Ergebnis dieser Berechnung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die Flughöhe des Flugzeugs nimmt im Zeitintervall $[1\,550; 1\,800]$ um 1 249 m ab.
+    topic: "4.8"
+    suggested: [topic]
