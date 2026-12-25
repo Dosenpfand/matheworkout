@@ -61,6 +61,7 @@ items:
 - Copy the wording exactly. Leave out headings ("Aufgabenstellung"), point
   markers, "[2 aus 5]" and scoring sentences; keep tolerances and accepted
   alternatives in `solution`. "nebenstehend" becomes "nachstehend".
+- Emphasis that matters stays: an underlined or bold "nicht" becomes `**nicht**`.
 - A line break in the file is a line break on the page; paragraphs go on one line.
 - All variables and formulas in `$…$`, with `\cdot`, `\dfrac`, `\colon` for
   functions (`$f\colon \mathbb{R} \to \mathbb{R}$`) and `\,` between thousands.
