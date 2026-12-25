@@ -1,0 +1,61 @@
+title: Bremsen
+figures:
+  geschwindigkeit: {page: 5, box: [185, 165, 455, 352]}
+  loesung-geschwindigkeit: {from: LO, page: 5, box: [192, 183, 452, 370]}
+  verteilung: {page: 6, box: [128, 216, 515, 395]}
+  loesung-verteilung: {from: LO, page: 5, box: [130, 466, 515, 643]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist die Geschwindigkeit-Zeit-Funktion für die Fahrt eines Autos in einem bestimmten Zeitraum modellhaft dargestellt.
+
+      ![Geschwindigkeit in m/s über der Zeit in s. Der Graph verläuft geradlinig von (0 | 25) nach (10 | 30) und dann waagrecht bis (30 | 30). Das Gitter reicht bis über 40 s und 45 m/s hinaus.](fig:geschwindigkeit)
+    prompt: Ermitteln Sie die Länge desjenigen Weges, den das Auto im Zeitintervall $[0;\ 30]$ zurückgelegt hat.
+    type: number
+    sentence: __1__ m
+    correct: [875]
+    solution: |
+      $10 \cdot 25 + \dfrac{1}{2} \cdot 10 \cdot 5 + 20 \cdot 30 = 875$
+
+      Die Länge des Weges, den das Auto im Zeitintervall $[0;\ 30]$ zurückgelegt hat, beträgt 875 m.
+    topic: "4.8"
+    suggested: [topic]
+  - id: a2
+    text: Im Zeitintervall $[30;\ 35]$ bremst das Auto. Die Beschleunigung während dieses Bremsvorgangs beträgt konstant $-5\ \text{m/s}^2$.
+    prompt: Zeichnen Sie in der obigen Abbildung den Graphen der Geschwindigkeit-Zeit-Funktion im Zeitintervall $[30;\ 35]$ ein.
+    type: self_assessed
+    solution: "![Der Graph fällt im Zeitintervall von 30 s bis 35 s geradlinig von (30 | 30) nach (35 | 5).](fig:loesung-geschwindigkeit)"
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bremsbeläge haben eine begrenzte Lebensdauer, die in der Einheit km angegeben wird.
+
+      Die Lebensdauer von Bremsbelägen vom Typ A wird durch die normalverteilte Zufallsvariable $X$ modelliert.
+      10 % dieser Bremsbeläge haben eine Lebensdauer von weniger als 35 000 km.
+      10 % dieser Bremsbeläge haben eine Lebensdauer von mehr als 47 000 km.
+
+      In der nachstehenden Abbildung ist der Graph der zugehörigen Verteilungsfunktion dargestellt.
+
+      ![S-förmiger Graph der Verteilungsfunktion über der Lebensdauer in km. Bei den Wahrscheinlichkeiten 0,5 und 0,9 führen Hilfslinien zum Graphen und hinunter zur waagrechten Achse; dort steht jeweils ein leeres Kästchen, links für 0,5 und rechts für 0,9.](fig:verteilung)
+    prompt: Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      rechtes Kästchen: __2__
+    correct: [41000, 47000]
+    solution: "![Im linken Kästchen (Wahrscheinlichkeit 0,5) steht 41 000, im rechten Kästchen (Wahrscheinlichkeit 0,9) steht 47 000.](fig:loesung-verteilung)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: b2
+    text: Die Lebensdauer von Bremsbelägen vom Typ B wird durch die normalverteilte Zufallsvariable $Y$ mit dem Erwartungswert $\mu = 50\,000\ \text{km}$ und der Standardabweichung $\sigma = 4\,000\ \text{km}$ modelliert.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass ein nach dem Zufallsprinzip ausgewählter Bremsbelag vom Typ B eine Lebensdauer von höchstens 43 000 km hat.
+    type: number
+    sentence: __1__
+    correct: [0.04..0.041]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $P(Y \leq 43\,000) = 0,040...$
+      Die Wahrscheinlichkeit beträgt rund 4 %.
+    topic: "5.6"
+    suggested: [topic, range]

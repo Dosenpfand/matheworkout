@@ -1,0 +1,148 @@
+title: Stadtbibliothek
+text: In einer Stadtbibliothek können verschiedene Medien (Bücher, Spiele und DVDs) entlehnt werden.
+figures:
+  baum: {page: 17, box: [90, 280, 564, 428]}
+  loesung-baum: {from: LO, page: 11, box: [88, 128, 562, 275]}
+  mengen: {page: 18, box: [76, 108, 290, 275]}
+  loesung-mengen: {from: LO, page: 12, box: [215, 54, 430, 216]}
+items:
+  - id: a1
+    text: |
+      Die Entlehnfrist für ein Buch kann höchstens 2-mal verlängert werden.
+
+      Am Ende der 1. Entlehnfrist eines nach dem Zufallsprinzip ausgewählten Buches wird diese mit einer Wahrscheinlichkeit von 43 % verlängert.
+    prompt: |
+      Tragen Sie die im nachstehenden Baumdiagramm fehlenden Wahrscheinlichkeiten ein.
+
+      ![Baumdiagramm. Am Ende der 1. Entlehnfrist: links keine Verlängerung, rechts Verlängerung, beide Wahrscheinlichkeiten fehlen. Nach der Verlängerung am Ende der 2. Entlehnfrist: links keine Verlängerung, die Wahrscheinlichkeit fehlt, rechts Verlängerung mit 0,23.](fig:baum)
+    type: number
+    sentence: |
+      Ende der 1. Entlehnfrist, keine Verlängerung: __1__
+      Ende der 1. Entlehnfrist, Verlängerung: __2__
+      Ende der 2. Entlehnfrist, keine Verlängerung: __3__
+    correct: [0.57, 0.43, 0.77]
+    solution: "![Ende der 1. Entlehnfrist: keine Verlängerung 0,57, Verlängerung 0,43. Ende der 2. Entlehnfrist: keine Verlängerung 0,77, Verlängerung 0,23.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: a2
+    text: Die Zufallsvariable $X$ beschreibt, wie oft die Entlehnfrist bis zur Rückgabe des Buches verlängert wird.
+    prompt: |
+      Tragen Sie die in der nachstehenden Tabelle fehlenden Wahrscheinlichkeiten ein.
+
+      | $x_i$ | $P(X = x_i)$ |
+      |:---:|:---:|
+      | 0 | ? |
+      | 1 | 0,3311 |
+      | 2 | ? |
+    type: number
+    sentence: |
+      $P(X = 0) =$ __1__
+      $P(X = 2) =$ __2__
+    correct: [0.57, 0.0989..0.099]
+    solution: |
+      | $x_i$ | $P(X = x_i)$ |
+      |:---:|:---:|
+      | 0 | 0,57 |
+      | 1 | 0,3311 |
+      | 2 | 0,0989 |
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: a3
+    prompt: Berechnen Sie den Erwartungswert der Zufallsvariablen $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [0.528..0.53]
+    solution: $E(X) = 0 \cdot 0,57 + 1 \cdot 0,3311 + 2 \cdot 0,0989 = 0,5289$
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      An einem bestimmten Tag entlehnen 485 Personen Medien aus der Stadtbibliothek. Im nachstehenden Venn-Diagramm ist dargestellt, welche Arten von Medien diese Personen jeweils entlehnen.
+
+      ![Venn-Diagramm aus drei einander überlappenden Ellipsen S (links), D (oben) und B (rechts). Äußerer Bereich von S: 79, äußerer Bereich von D: 45, äußerer Bereich von B: 205; diese drei Bereiche sind grau, alle Überlappungen sind weiß. Überlappung aller drei Ellipsen: 27, Überlappung nur von S und B: 54. Leere Kästchen stehen in der Überlappung nur von S und D (links) und in der Überlappung nur von D und B (rechts).](fig:mengen)
+
+      $S$ … Menge der Personen, die Spiele entlehnen
+      $D$ … Menge der Personen, die DVDs entlehnen
+      $B$ … Menge der Personen, die Bücher entlehnen
+
+      Die Menge $S$ enthält insgesamt gleich viele Elemente wie die Menge $B \backslash (D \cup S)$.
+    prompt: Tragen Sie die im obigen Venn-Diagramm fehlenden Zahlen ein.
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      rechtes Kästchen: __2__
+    correct: [45, 30]
+    solution: "![Im linken Kästchen (S und D ohne B) steht 45, im rechten Kästchen (D und B ohne S) steht 30.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie die im obigen Venn-Diagramm grau markierte Menge im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Es handelt sich um die Menge der Personen, die entweder nur Bücher oder nur Spiele oder nur DVDs entlehnen.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b3
+    text: |
+      Gustav entlehnt sowohl Bücher als auch Spiele, aber keine DVDs.
+      Evelyn entlehnt Spiele, aber keine DVDs und keine Bücher.
+    prompt: Ordnen Sie den beiden Personen jeweils die Menge, in der sich diese Person befindet, aus A bis D zu.
+    type: match
+    rows:
+      - Gustav
+      - Evelyn
+    options:
+      - $S \backslash (D \cup B)$
+      - $(B \cap S) \backslash D$
+      - $(D \cup B) \backslash S$
+      - $(B \cap D) \backslash S$
+    correct: [B, A]
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Tabelle ist die Anzahl der entlehnten Medien für den Zeitraum von 2015 bis 2019 angegeben.
+
+      | Jahr | 2015 | 2016 | 2017 | 2018 | 2019 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der entlehnten Medien | 34 000 | 35 500 | 38 000 | 41 300 | 44 100 |
+
+      Die zeitliche Entwicklung der Anzahl der entlehnten Medien kann näherungsweise durch die Exponentialfunktion $f$ beschrieben werden.
+
+      $f(t) = a \cdot b^t$
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2015
+      $f(t)$ … Anzahl der entlehnten Medien zur Zeit $t$
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der Exponentialfunktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: |
+      $f(t) = 33\,577 \cdot 1,06946^t$ *(Parameter gerundet)*
+
+      *oder:*
+
+      $f(t) = 33\,577 \cdot e^{0,067 \cdot t}$ *(Parameter gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die zeitliche Entwicklung der Einnahmen der Stadtbibliothek kann näherungsweise durch die lineare Regressionsfunktion $g$ beschrieben werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2015
+      $g(t)$ … Einnahmen zur Zeit $t$ in GE
+
+      Für den zugehörigen Korrelationskoeffizienten $r$ gilt: $r > 0$
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Steigung der Funktion $g$ ist __1__ und hat die Einheit __2__.
+    options:
+      - - positiv
+        - negativ
+        - "null"
+      - - Jahre pro GE
+        - GE
+        - GE pro Jahr
+    correct: [1, 3]
+    topic: B_P_5.1
+    suggested: [topic]

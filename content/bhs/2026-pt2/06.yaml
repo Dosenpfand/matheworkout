@@ -1,0 +1,78 @@
+title: Bologna
+text: |
+  Bologna ist eine italienische Stadt, die unter anderem für ihre vielen Türme bekannt ist.
+
+  ![Gemälde von zwei hohen Türmen nebeneinander; der linke ist deutlich höher und schlanker, der rechte neigt sich nach links. Davor stehen niedrige Häuser.](fig:gemaelde)
+
+  *Bildquelle: Jakob Alt, public domain, https://upload.wikimedia.org/wikipedia/commons/a/ad/Jakob\_Alt\_-\_Die\_Türme\_Asinelli\_und\_Garisenda\_in\_Bologna\_-\_ca1836.jpeg [27.06.2025] (adaptiert).*
+figures:
+  gemaelde: {page: 13, box: [434, 94, 566, 302]}
+  asinelli: {page: 13, box: [465, 358, 566, 500]}
+  garisenda: {page: 13, box: [408, 560, 566, 790]}
+  boxplot: {page: 14, box: [168, 394, 475, 503]}
+  loesung-boxplot: {from: LO, page: 9, box: [172, 407, 478, 510]}
+items:
+  - id: a1
+    text: |
+      Wahrzeichen der Stadt sind unter anderem die zwei schiefen Türme *Torre della Garisenda* und *Torre degli Asinelli*.
+
+      In der nachstehenden nicht maßstabgetreuen Abbildung ist die Neigung des *Torre degli Asinelli* modellhaft dargestellt.
+
+      ![Rechtwinkeliges Dreieck, das auf der Spitze steht: Vom Fußpunkt am Boden geht eine senkrechte Seite mit 97,2 m nach oben, dort schließt im rechten Winkel eine waagrechte Seite mit 2,23 m nach rechts an. Die dritte Seite ist der schiefe Turm. α ist der Winkel zwischen dem Boden (nach rechts) und dem Turm.](fig:asinelli)
+    prompt: Berechnen Sie den in der obigen Abbildung eingezeichneten Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [88.6..89]
+    solution: $\alpha = \arctan\left(\dfrac{97,2}{2,23}\right) = 88,68...°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Der *Torre della Garisenda* hatte ursprünglich eine Länge von 60 m und wurde später auf 47 m gekürzt (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Der Turm ist eine nach links geneigte Strecke, die mit der Senkrechten einen Winkel von 4° einschließt. Vom Fußpunkt aus sind 47 m durchgezogen und die Verlängerung bis 60 m strichliert. x ist der waagrechte Abstand zwischen den Endpunkten der beiden Längen.](fig:garisenda)
+    prompt: Berechnen Sie die in der obigen Abbildung eingezeichnete Länge $x$.
+    type: number
+    sentence: $x =$ __1__ m
+    correct: [0.9..0.91]
+    solution: |
+      $x = (60 - 47) \cdot \cos(86°)$
+      $x = 0,906...\ \text{m}$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Viele der im Mittelalter vorhandenen Türme der Stadt stehen heute nicht mehr.
+
+      Die Höhen der 24 Türme, die heute noch stehen, werden mit $h_1, h_2, \ldots, h_{24}$ bezeichnet.
+      Das arithmetische Mittel dieser Höhen wird mit $\overline{h}$ bezeichnet.
+    prompt: Ordnen Sie den beiden Ausdrücken jeweils die zutreffende Beschreibung aus A bis D zu.
+    type: match
+    rows:
+      - $24 \cdot \overline{h}$
+      - $\dfrac{1}{24} \cdot \displaystyle\sum_{i=1}^{24} h_i$
+    options:
+      - Summe der Höhen aller 24 Türme
+      - Interquartilsabstand der Höhen aller 24 Türme
+      - arithmetisches Mittel der Höhen aller 24 Türme
+      - Median der Höhen aller 24 Türme
+    correct: [A, C]
+    topic: "5.2"
+    suggested: [topic]
+  - id: b2
+    text: |
+      Der *Torre degli Asinelli* ist mit einer Höhe von 97,2 m der höchste der 24 Türme. Die Spannweite der Höhen aller 24 Türme beträgt 81,2 m.
+
+      In der nachstehenden Abbildung ist ein Boxplot zu den Höhen aller 24 Türme dargestellt.
+
+      ![Boxplot über einer Achse mit der Höhe in m, ohne Zahlen. Drei leere Kästchen: eines unter dem linken Ende des Boxplots, eines unter dem rechten Ende und eines über einem Pfeil, der vom linken bis zum rechten Ende reicht.](fig:boxplot)
+    prompt: Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      Kästchen links unten: __1__
+      Kästchen rechts unten: __2__
+      Kästchen oben: __3__
+    correct: [16, 97.2, 81.2]
+    solution: "![Im Kästchen links unten steht 16, rechts unten 97,2 und oben 81,2.](fig:loesung-boxplot)"
+    topic: "5.2"
+    suggested: [topic]

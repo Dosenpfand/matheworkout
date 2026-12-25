@@ -1,0 +1,68 @@
+title: Spielfiguren
+figures:
+  foto-kegel: {page: 11, box: [446, 128, 566, 186]}
+  querschnitt: {page: 11, box: [152, 220, 490, 384]}
+  foto-trivial: {page: 12, box: [446, 54, 566, 120]}
+items:
+  - id: a1
+    text: |
+      Spielfiguren, die beim Spiel *Mensch ärgere Dich nicht* verwendet werden, sind in der nachstehenden Abbildung dargestellt.
+
+      ![Foto von fünf Spielfiguren mit breitem Fuß, schmaler Taille und kugelförmigem Kopf.](fig:foto-kegel)
+
+      *Bildquelle: BMB*
+
+      Eine solche Spielfigur ist in der nachstehenden Abbildung im Querschnitt dargestellt.
+
+      ![Liegende Spielfigur im Koordinatensystem mit x und y in cm, symmetrisch zur x-Achse. Die obere Begrenzungslinie besteht aus dem Graphen von f, der auf der y-Achse beginnt und über etwa (0,5 | 0,52) und (1 | 0,34) zum Punkt P bei etwa (1,5 | 0,25) verläuft, und dem Graphen von g, der von P über etwa (2 | 0,34) und (2,2 | 0,4) zu (2,5 | 0) verläuft. Die untere Begrenzungslinie ist strichliert. d ist der Abstand zwischen oberer und unterer Begrenzungslinie bei x = 0.](fig:querschnitt)
+
+      Die obere Begrenzungslinie kann durch die Graphen der Funktionen $f$ und $g$, die im Punkt $P$ aufeinandertreffen, modelliert werden.
+
+      $f(x) = a \cdot x^3 + b \cdot x^2 + 0,6 \quad \text{mit} \quad 0 \leq x \leq 1,5$
+    prompt: Geben Sie den Wert von $d$ an.
+    type: number
+    sentence: $d =$ __1__ cm
+    correct: [1.2]
+    solution: $d = 1,2\ \text{cm}$
+    topic: "3.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $f(0,25) > f(1)$
+      - $f'(1,25) > 0$
+      - $f'(1) < g'(2)$
+      - $f(1,5) = g(1,5)$
+      - $f''(0,25) < 0$
+    correct: [2]
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Spielfiguren für *Trivial Pursuit* können mit bis zu 6 färbigen Steinen befüllt werden. In der nachstehenden Abbildung sind eine befüllte und eine nicht befüllte Spielfigur dargestellt.
+
+      ![Foto von zwei runden Spielfiguren mit je sechs gleich großen, keilförmigen Fächern; die linke ist mit Steinen befüllt, die rechte ist leer.](fig:foto-trivial)
+
+      *Bildquelle: BMB*
+
+      Anna, Paula und Lilli spielen *Trivial Pursuit*. Nach einigen Runden ergibt sich folgender Spielstand:
+
+      Paula hat doppelt so viele Steine wie Anna.
+      Lilli hat um 1 Stein mehr als Anna.
+      Anna, Paula und Lilli haben zusammen 9 Steine.
+
+      $A$ … Anzahl der Steine von Anna
+      $P$ … Anzahl der Steine von Paula
+      $L$ … Anzahl der Steine von Lilli
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung von $A$, $P$ und $L$.
+    type: self_assessed
+    solution: |
+      I: $P = 2 \cdot A$
+      II: $L = A + 1$
+      III: $A + P + L = 9$
+
+      *Der Punkt ist auch zu vergeben, wenn die Lösung des Gleichungssystems* ($A = 2$, $L = 3$, $P = 4$) *angegeben ist.*
+    topic: "2.8"
+    suggested: [topic]

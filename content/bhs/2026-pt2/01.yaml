@@ -1,0 +1,62 @@
+title: Gartenzäune
+figures:
+  latten: {page: 3, box: [150, 181, 495, 388]}
+  aluminiumzaun: {page: 4, box: [150, 92, 490, 282]}
+items:
+  - id: a1
+    text: |
+      Ein bestimmter Gartenzaun besteht aus verschieden langen Latten. Die Spitzen der Latten liegen auf dem Graphen der quadratischen Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x + c$ (siehe nachstehende Abbildung).
+
+      ![Nach unten geöffnete Parabel f über der x-Achse (in m), darunter 13 senkrechte Latten. Eingezeichnet sind der höchste Punkt S = (1,00 | 1,20) und rechts davon der Punkt P = (1,90 | 1,04) an der Spitze der letzten Latte.](fig:latten)
+
+      Der Graph von $f$ verläuft durch die Punkte $S$ und $P$.
+      $S$ ist der Scheitelpunkt von $f$.
+    prompt: Erstellen Sie mithilfe der Informationen zu $S$ und $P$ ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      $f'(x) = 2 \cdot a \cdot x + b$
+
+      I: $f(1) = 1,20$
+      II: $f(1,9) = 1,04$
+      III: $f'(1) = 0$
+
+      *oder:*
+
+      I: $a + b + c = 1,20$
+      II: $1,9^2 \cdot a + 1,9 \cdot b + c = 1,04$
+      III: $2 \cdot a + b = 0$
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Begrenzungslinien eines bestimmten Aluminiumzauns können durch die Graphen der Polynomfunktionen $g$ und $h$ modelliert werden (siehe nachstehende Abbildung).
+
+      ![Zwei gleich geformte glockenartige Kurven über der x-Achse von 0 bis 2,8 m. Die obere Kurve g beginnt und endet bei 1 m, die untere Kurve h beginnt und endet bei 0,6 m; beide steigen bis zur Mitte und fallen dann, h erreicht dort 1 m. Am Rand verlaufen beide waagrecht. Die Fläche A zwischen g und h ist grau.](fig:aluminiumzaun)
+    prompt: Begründen Sie, warum die Polynomfunktion $g$ mindestens den Grad 4 haben muss.
+    type: self_assessed
+    solution: Da der Graph von $g$ zwei Wendepunkte hat, muss die Polynomfunktion $g$ mindestens den Grad 4 haben.
+    topic: "3.4"
+    suggested: [topic]
+  - id: b2
+    text: "Es gilt: $g(x) = h(x) + c$"
+    prompt: Geben Sie den Wert von $c$ an.
+    type: number
+    sentence: $c =$ __1__ m
+    correct: [0.4]
+    solution: $c = 0,4\ \text{m}$
+    topic: "3.4"
+    suggested: [topic]
+  - id: b3
+    text: Die in der obigen Abbildung grau markierte Fläche hat den Inhalt $A$.
+    prompt: Kreuzen Sie die **nicht** zutreffende Formel zur Berechnung von $A$ an.
+    type: choice
+    pick: 1
+    options:
+      - $A = \displaystyle\int_0^{2,8} \big(g(x) - h(x)\big)\, \mathrm{d}x$
+      - $A = \displaystyle\int_0^{2,8} g(x)\, \mathrm{d}x - \int_0^{2,8} h(x)\, \mathrm{d}x$
+      - $A = \displaystyle\int_0^{2,8} c\, \mathrm{d}x$
+      - $A = \displaystyle\int_0^{2,8} \big((h(x) + c) - h(x)\big)\, \mathrm{d}x$
+      - $A = \displaystyle\int_0^{2,8} \big(g(x) - h(x) + c\big)\, \mathrm{d}x$
+    correct: [5]
+    topic: "4.8"
+    suggested: [topic]

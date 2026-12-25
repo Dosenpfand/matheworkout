@@ -1,0 +1,64 @@
+title: Billard
+text: Es gibt verschiedene Arten des Billardspiels. Allen gemeinsam ist, dass Kugeln auf einem Billardtisch mit einem Queue gestoßen werden.
+figures:
+  tisch: {page: 15, box: [72, 233, 568, 530]}
+  loesung-tisch: {from: LO, page: 10, box: [76, 129, 568, 424]}
+  stoss: {page: 16, box: [225, 108, 410, 212]}
+  bande: {page: 16, box: [175, 357, 465, 520]}
+items:
+  - id: a1
+    text: |
+      In den Eckpunkten $A$, $B$, $C$ und $D$ eines bestimmten Billardtisches befinden sich vier der sogenannten *Taschen*. Der Billardtisch ist in der nachstehenden Abbildung modellhaft in der Ansicht von oben dargestellt. Die Punkte $A$, $B$, $C$ und $D$ bilden ein Rechteck.
+
+      ![Billardtisch im Koordinatensystem mit x und y in cm und einem Gitterabstand von 20 cm. A liegt im Ursprung, B auf der x-Achse, D auf der y-Achse und C = (254 | 127) rechts oben.](fig:tisch)
+
+      Tarik und Gabi versuchen, die Kugeln von verschiedenen Punkten aus in die Taschen zu stoßen.
+
+      Tarik stößt eine Kugel im Punkt $S$ an. Die Kugel bewegt sich danach geradlinig zum Eckpunkt $C$.
+
+      Es gilt: $\overrightarrow{SC} = \begin{pmatrix} 74 \\ 107 \end{pmatrix}$
+    prompt: Zeichnen Sie in der obigen Abbildung den Punkt $S$ ein.
+    type: self_assessed
+    solution: "![Der Punkt S liegt bei (180 | 20).](fig:loesung-tisch)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Länge derjenigen Strecke, die die Kugel vom Punkt $S$ bis zum Eckpunkt $C$ zurücklegt.
+    type: number
+    sentence: __1__ cm
+    correct: [130..130.1]
+    solution: |
+      $|\overrightarrow{SC}| = \sqrt{74^2 + 107^2} = 130,0...$
+
+      Die Kugel legt eine Strecke mit einer Länge von rund 130 cm zurück.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: a3
+    text: |
+      Gabi trifft bei einem Stoß mit einer Kugel zwei weitere Kugeln. Diese beiden Kugeln bewegen sich danach in Richtung der Vektoren $\vec{a}$ und $\vec{b}$ (siehe nachstehende Abbildung in der Ansicht von oben).
+
+      ![Zwei Pfeile mit gemeinsamem Anfangspunkt: a zeigt nach links unten zu einer Kugel, b nach rechts und leicht nach unten zu einer zweiten Kugel. α ist der Winkel zwischen den beiden Pfeilen.](fig:stoss)
+
+      $\vec{a} = \begin{pmatrix} -13 \\ -20 \end{pmatrix}, \ \vec{b} = \begin{pmatrix} 25 \\ -5 \end{pmatrix}$
+    prompt: Berechnen Sie den Winkel $\alpha$, den die Vektoren $\vec{a}$ und $\vec{b}$ einschließen.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [111.7..112]
+    solution: $\alpha = \arccos\left(\dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|}\right) = 111,71...°$
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Bei einem bestimmten Stoß rollt die Kugel in Richtung des Vektors $\vec{c}$ zum Rand des Billardtischs. Dort prallt die Kugel ab und bewegt sich anschließend in Richtung des Vektors $\vec{d}$ weiter (siehe nachstehende Abbildung in der Ansicht von oben).
+
+      ![Rechteckiger Billardtisch im Koordinatensystem mit x und y in cm, eine Ecke im Ursprung, eine Seite auf der x-Achse. Der Pfeil c führt nach rechts unten bis zu einem Punkt auf der x-Achse, der Pfeil d von dort nach rechts oben. Beide schließen mit der x-Achse den Winkel γ ein.](fig:bande)
+
+      Es gilt: $\vec{d} = \begin{pmatrix} d_1 \\ d_2 \end{pmatrix} \quad \text{mit} \quad |\vec{c}| = |\vec{d}|$
+    prompt: |
+      Geben Sie mithilfe von $d_1$ und $d_2$ die Koordinaten des Vektors $\vec{c}$ an.
+
+      $\vec{c} =$ ?
+    type: self_assessed
+    solution: $\vec{c} = \begin{pmatrix} d_1 \\ -d_2 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]

@@ -1,0 +1,78 @@
+title: ChatGPT
+text: Die erste öffentliche Version von ChatGPT wurde im November 2022 vorgestellt.
+figures:
+  user: {page: 8, box: [100, 304, 540, 438]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind die Anzahlen der weltweiten Aufrufe von ChatGPT für die ersten drei Monate nach der Veröffentlichung angegeben.
+
+      | Monat | Anzahl der Aufrufe |
+      |:---|:---|
+      | November 2022 | 152,7 Tausend |
+      | Dezember 2022 | 266 Millionen |
+      | Jänner 2023 | 616 Millionen |
+    prompt: |
+      Tragen Sie die fehlende Hochzahl in das dafür vorgesehene Kästchen ein.
+
+      $152,7\ \text{Tausend} = 1,527 \cdot 10^{\square}$
+    type: number
+    sentence: "Hochzahl: __1__"
+    correct: [5]
+    solution: $152,7\ \text{Tausend} = 1,527 \cdot 10^5$
+    topic: "1.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, um wie viel Prozent die Anzahl der Aufrufe im Jänner 2023 größer war als jene im Dezember 2022.
+    type: number
+    sentence: __1__ %
+    correct: [131..132]
+    solution: |
+      $\dfrac{616 - 266}{266} = 1,315...$
+
+      Die Anzahl der Aufrufe im Jänner 2023 war um rund 132 % größer als jene im Dezember 2022.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In einem einfachen Modell werden die zeitlichen Verläufe der Anzahl der User von ChatGPT mit jenen von Instagram und von Spotify verglichen. Dabei werden die Zeitintervalle von der jeweiligen Veröffentlichung bis zum Erreichen von 1 Million Usern betrachtet.
+
+      Für diese 3 Dienste kann die jeweilige Anzahl der User näherungsweise durch die Exponentialfunktion $C$, $I$ bzw. $S$ beschrieben werden.
+
+      $C(t) = C_0 \cdot a_C^{\,t}$
+      $I(t) = I_0 \cdot a_I^{\,t}$
+      $S(t) = S_0 \cdot a_S^{\,t}$
+
+      $t$ … Zeit nach der jeweiligen Veröffentlichung in Tagen
+      $C(t), I(t), S(t)$ … Anzahl der User zur Zeit $t$
+      $C_0, I_0, S_0$ … positive Parameter
+
+      In der nachstehenden Abbildung sind die Graphen dieser Exponentialfunktionen dargestellt.
+
+      ![Anzahl der User über der Zeit t in Tagen, drei Graphen, die nahe bei 0 beginnen und bei 1 000 000 enden: C bei etwa 5 Tagen, I bei 75 Tagen, S bei 150 Tagen. I liegt bei 50 Tagen bei etwa 100 000, S bei 75 Tagen bei etwa 30 000 und bei 125 Tagen bei etwa 320 000.](fig:user)
+    prompt: Kreuzen Sie die auf die Exponentialfunktion $C$ zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $C(0) = 0$
+      - $C'(0) = 0$
+      - $C''(0) = 0$
+      - $C$ ist positiv gekrümmt.
+      - $C$ hat eine Polstelle.
+    correct: [4]
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Die drei Änderungsfaktoren $a_C$, $a_I$ und $a_S$ sind __1__ und es gilt: __2__."
+    options:
+      - - kleiner als 0
+        - größer als 0 und kleiner als 1
+        - größer als 1
+      - - $I'(25) > S'(125)$
+        - $I(50) < S(75)$
+        - $I(75) = S(150)$
+    correct: [3, 3]
+    topic: "3.5"
+    suggested: [topic]

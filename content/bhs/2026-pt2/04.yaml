@@ -1,0 +1,74 @@
+title: Neugeborene
+figures:
+  koerpermasse: {page: 10, box: [165, 95, 470, 400]}
+items:
+  - id: a1
+    text: |
+      Im Jahr 2020 kamen in Österreich 83 603 Kinder zur Welt. Davon waren 42 934 Buben.
+
+      Aus allen im Jahr 2020 in Österreich geborenen Kindern wird 1 Kind nach dem Zufallsprinzip ausgewählt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass dieses Kind ein Bub ist.
+    type: number
+    sentence: __1__
+    correct: [0.51..0.514]
+    solution: |
+      $\dfrac{42\,934}{83\,603} = 0,5135...$
+
+      Die Wahrscheinlichkeit beträgt rund 51,4 %.
+    topic: "5.3"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Im Jahr 2010 erhielten in Oberösterreich 3 % aller neugeborenen Buben den Vornamen Lukas.
+      In einer Zufallsstichprobe von 15 Buben, die im Jahr 2010 in Oberösterreich geboren worden sind, werden die Vornamen betrachtet.
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung im gegebenen Sachzusammenhang.
+
+      $1 - 0,97^{15} \approx 0,37$
+    type: self_assessed
+    solution: Die Wahrscheinlichkeit, dass mindestens 1 Bub (in dieser Zufallsstichprobe) den Vornamen Lukas hat, beträgt rund 37 %.
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Abbildung ist die zeitliche Entwicklung der Körpermasse eines bestimmten Buben für die ersten zwei Lebensjahre modellhaft dargestellt.
+
+      ![Körpermasse in kg über dem Alter in Monaten. Der Graph verläuft als gekrümmte Kurve von P₀ = (0 | 3,5) über etwa (2 | 5,4), (4 | 6,9), (6 | 8), (8 | 8,9) und (10 | 9,5) nach P₁ = (12 | 10) und von dort geradlinig nach P₂ = (24 | 12,7).](fig:koerpermasse)
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die Körpermasse nimmt im 1. Lebensjahr um 6,5 kg zu.
+      - Die absolute Änderung der Körpermasse ist im 1. Lebensjahr mehr als doppelt so groß wie im 2. Lebensjahr.
+      - Die Körpermasse nimmt im 1. Lebensjahr um mehr als 200 % zu.
+      - Die Körpermasse nimmt im 1. Lebensjahr um durchschnittlich rund 0,54 kg pro Monat zu.
+      - Die mittlere Änderungsrate der Körpermasse ist im 1. Lebensjahr größer als im 2. Lebensjahr.
+    correct: [3]
+    topic: "4.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie näherungsweise mithilfe der obigen Abbildung die momentane Änderungsrate der Modellfunktion zum Zeitpunkt $t = 6$.
+    type: number
+    sentence: __1__ kg/Monat
+    correct: [0.4..0.6]
+    solution: |
+      0,5 kg/Monat
+
+      *Toleranzbereich:* $[0,4;\ 0,6]$
+    topic: "4.2"
+    suggested: [topic]
+  - id: c3
+    text: |
+      Die zeitliche Entwicklung der Körpermasse im 2. Lebensjahr kann näherungsweise durch die lineare Funktion $m$ beschrieben werden.
+
+      $t$ … Alter in Monaten
+      $m(t)$ … Körpermasse im Alter $t$ in kg
+    prompt: Stellen Sie mithilfe der Punkte $P_1$ und $P_2$ eine Gleichung der linearen Funktion $m$ auf.
+    type: self_assessed
+    solution: |
+      $m(t) = k \cdot t + d$
+      $k = \dfrac{12,7 - 10}{24 - 12} = 0,225$
+      $d = 10 - 0,225 \cdot 12 = 7,3$
+      $m(t) = 0,225 \cdot t + 7,3$
+    topic: "3.2"
+    suggested: [topic]
