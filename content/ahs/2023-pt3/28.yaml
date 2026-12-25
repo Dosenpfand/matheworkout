@@ -1,0 +1,66 @@
+title: Wachstum von Tierpopulationen
+items:
+  - id: a1
+    text: |
+      Die Populationsgröße (Anzahl der Individuen) einer bestimmten Tierart kann modellhaft durch die Funktion $N\colon \mathbb{R}_0^+ \to \mathbb{R}^+$ in Abhängigkeit von der Zeit $t$ beschrieben werden.
+
+      Dabei gilt:
+
+      $N(t) = \dfrac{500}{1 + 4 \cdot e^{-0,2 \cdot t}}$
+
+      $t$ … Zeit in Wochen
+      $N(t)$ … Populationsgröße zum Zeitpunkt $t$
+
+      Zum Zeitpunkt $t_\text{v}$ ist die Population auf das Doppelte ihrer Größe zum Zeitpunkt $t = 0$ angewachsen.
+    prompt: Berechnen Sie $t_\text{v}$.
+    type: number
+    sentence: $t_\text{v} =$ __1__ Wochen
+    correct: [4.9..4.91]
+    solution: |
+      $N(0) = 100$
+      $N(t_\text{v}) = 2 \cdot N(0)$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_\text{v} = 4,9...$
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Wachstumsgeschwindigkeit einer anderen Tierpopulation lässt sich durch die Polynomfunktion $f$ mit $f(t) = a \cdot t^2 + b \cdot t + c$ mit $a, b, c \in \mathbb{R}$ und $a \neq 0$ modellieren. Dabei gibt $f(t)$ die momentane Änderungsrate der Anzahl der Individuen in Abhängigkeit von der Zeit $t$ an ($t$ in Wochen, $f(t)$ in Individuen pro Woche).
+
+      Die Wachstumsgeschwindigkeit zum Zeitpunkt $t = 0$ beträgt 15 Individuen pro Woche und erreicht nach 7 Wochen ihr Maximum. Nach 35 Wochen beträgt die Wachstumsgeschwindigkeit 0 Individuen pro Woche.
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: |
+      $f(t) = a \cdot t^2 + b \cdot t + c$
+      $f(0) = 15$, $f(35) = 0$, $f'(7) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $f(t) = -\dfrac{1}{49} \cdot t^2 + \dfrac{2}{7} \cdot t + 15$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b2
+    text: Es wird angenommen, dass die Tierpopulation zu Beginn der Beobachtungen aus 50 Individuen besteht.
+    prompt: Interpretieren Sie $50 + \displaystyle\int_0^7 f(t)\,\mathrm{d}t$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Ausdruck gibt die Größe der Tierpopulation (Anzahl der Individuen) nach 7 Wochen an.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b3
+    text: Einer der nachstehenden Ausdrücke beschreibt die mittlere Änderungsrate der Größe der Tierpopulation im Zeitintervall $[t_1;\ t_2]$ mit $t_1 < t_2$.
+    prompt: Kreuzen Sie den jedenfalls zutreffenden Ausdruck an.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{f(t_2) - f(t_1)}{t_2 - t_1}$
+      - $\dfrac{\displaystyle\int_{t_1}^{t_2} f(t)\,\mathrm{d}t}{t_2 - t_1}$
+      - $\displaystyle\int_0^{t_1} f(t)\,\mathrm{d}t - \int_0^{t_2} f(t)\,\mathrm{d}t$
+      - $\dfrac{f(t_2) - f(t_1)}{t_2}$
+      - $f(t_2) - f(t_1)$
+      - $\dfrac{f(t_2) - f(t_1)}{f(t_1)}$
+    correct: [2]
+    topic: AN 4.3
+    suggested: [topic]

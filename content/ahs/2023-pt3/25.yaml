@@ -1,0 +1,75 @@
+title: Flugreisen
+figures:
+  geschwindigkeit: {page: 28, box: [165, 113, 478, 298]}
+items:
+  - id: a1
+    text: |
+      In Österreich waren im Jahr 2018 die Parkgebühren in der Nähe der unten angeführten Flughäfen unterschiedlich hoch.
+
+      | Flughafen | Parkgebühren pro Woche in Euro |
+      |:---|:---:|
+      | Klagenfurt | $K$ |
+      | Salzburg | 54 |
+      | Linz | $L$ |
+      | Graz | $G$ |
+      | Wien-Schwechat | $W$ |
+      | Innsbruck | 147 |
+
+      *Quelle: https://www.derstandard.at/story/2000079383984/ranking-wo-das-parken-teurer-ist-als-der-flug [09.08.2022].*
+    prompt: Berechnen Sie, um wie viel Prozent die Parkgebühren pro Woche am Flughafen Innsbruck höher als am Flughafen Salzburg waren.
+    type: number
+    sentence: um __1__ %
+    correct: [172..172.3]
+    solution: |
+      $\dfrac{147 - 54}{54} = 1,7\dot{2}$
+
+      Die Parkgebühren am Flughafen Innsbruck waren um rund 172 % höher als die Parkgebühren am Flughafen Salzburg.
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: a2
+    text: Das arithmetische Mittel dieser 6 Parkgebühren beträgt $D$ (in Euro).
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung der Parkgebühren $G$ am Flughafen Graz auf. Verwenden Sie dabei $D$ und die Einträge der obigen Tabelle.
+
+      $G =$ ?
+    type: self_assessed
+    solution: $G = 6 \cdot D - K - 54 - L - W - 147$
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein Flugzeug beschleunigt auf der Startbahn und hebt nach 32 s ab. Die Geschwindigkeit des Flugzeugs wird als lineare Funktion $v$ in Abhängigkeit von der Zeit $t$ modelliert. In der nachstehenden Abbildung ist der Graph der Funktion $v$ dargestellt.
+
+      ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 32, senkrecht v(t) in m/s von 0 bis 80. Der Graph von v ist eine Strecke vom Ursprung zum Punkt (32|70).](fig:geschwindigkeit)
+    prompt: Berechnen Sie die Länge desjenigen Weges, den das Flugzeug bis zum Abheben zurücklegt, in Metern.
+    type: number
+    sentence: __1__ m
+    correct: [1120]
+    solution: |
+      $32 \cdot \dfrac{70}{2} = 1\,120$
+
+      Die Länge des bis zum Abheben zurückgelegten Weges beträgt $1\,120$ m.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für einen bestimmten Flug haben 124 Personen jeweils einen Platz gebucht.
+
+      Modellhaft wird angenommen: Die für einen Flug gebuchten Plätze werden unabhängig voneinander jeweils mit der Wahrscheinlichkeit $p$ in Anspruch genommen.
+
+      Für die Wahrscheinlichkeit des Ereignisses $E$ gilt:
+
+      $P(E) = 1 - \dbinom{124}{123} \cdot p^{123} \cdot (1 - p) - \dbinom{124}{124} \cdot p^{124}$
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass jedenfalls eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Das Ereignis $E$ ist: „Es werden __1__ __2__ der gebuchten Plätze in Anspruch genommen.“"
+    options:
+      - - höchstens
+        - genau
+        - mindestens
+      - - "122"
+        - "123"
+        - "124"
+    correct: [1, 1]
+    topic: WS 3.2
+    suggested: [topic]

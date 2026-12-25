@@ -1,0 +1,18 @@
+title: Anzahl von Nullstellen, Extremstellen und Wendestellen
+text: |
+  Gegeben ist eine Polynomfunktion 4. Grades $f$.
+
+  Im Folgenden sind Aussagen über die genaue Anzahl von verschiedenen reellen Nullstellen, lokalen Extremstellen und Wendestellen angeführt.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf $f$ zutreffen können.
+    type: choice
+    pick: 2
+    options:
+      - Die Funktion $f$ kann 0 reelle Nullstellen, 1 lokale Extremstelle und 0 Wendestellen haben.
+      - Die Funktion $f$ kann 1 reelle Nullstelle, 3 lokale Extremstellen und 2 Wendestellen haben.
+      - Die Funktion $f$ kann 2 verschiedene reelle Nullstellen, 2 lokale Extremstellen und 2 Wendestellen haben.
+      - Die Funktion $f$ kann 3 verschiedene reelle Nullstellen, 2 lokale Extremstellen und 0 Wendestellen haben.
+      - Die Funktion $f$ kann 4 verschiedene reelle Nullstellen, 3 lokale Extremstellen und 1 Wendestelle haben.
+    correct: [1, 2]
+    topic: FA 4.4
+    suggested: [topic]

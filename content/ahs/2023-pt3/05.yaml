@@ -1,0 +1,19 @@
+title: Paralleler Vektor
+text: |
+  Gegeben ist der Vektor $\vec{a} = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$.
+
+  Ein Vektor $\vec{b}$ soll zum Vektor $\vec{a}$ parallel sein und eine größere Länge als $\vec{a}$ haben.
+items:
+  - prompt: |
+      Geben Sie die Komponenten eines möglichen Vektors $\vec{b}$ an.
+
+      $\vec{b} = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: self_assessed
+    solution: |
+      möglicher Vektor:
+
+      $\vec{b} = \begin{pmatrix} 4 \\ -2 \\ 6 \end{pmatrix}$
+
+      Der Vektor $\vec{b}$ muss ein Vielfaches des Vektors $\vec{a}$ sein, der Betrag des Proportionalitätsfaktors muss größer als 1 sein. Jeder Vektor $\vec{b}$ der Form $\vec{b} = k \cdot \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$ mit $|k| > 1$ ist daher richtig.
+    topic: AG 3.3
+    suggested: [topic]

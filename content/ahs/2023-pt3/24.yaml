@@ -1,0 +1,17 @@
+title: Therapie
+text: |
+  Die Anwendung einer bestimmten Therapie ist bei 90 % der Personen erfolgreich.
+  Ein Facharzt wendet diese Therapie bei 30 Personen an.
+  Die als binomialverteilt angenommene Zufallsvariable $X$ gibt die Anzahl derjenigen Personen an, bei denen die Therapie erfolgreich ist.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Anzahl derjenigen Personen, bei denen die Therapie erfolgreich ist, größer als der Erwartungswert $E(X)$ ist.
+    type: number
+    sentence: __1__
+    correct: [0.41..0.412]
+    solution: |
+      Die Zufallsvariable $X$ ist binomialverteilt mit den Parametern $n = 30$ und $p = 0,9$:
+
+      $E(X) = 27$
+      $P(X \geq 28) = 0,4113...$
+    topic: WS 3.2
+    suggested: [range]

@@ -1,0 +1,20 @@
+title: Position eines Schiffes
+text: |
+  Ein Schiff fährt an einem bestimmten Tag von 8:10 Uhr bis 8:30 Uhr mit konstanter Geschwindigkeit einen geradlinigen Kurs.
+
+  In einem kartesischen Koordinatensystem wird die Position dieses Schiffes um 8:10 Uhr durch den Punkt $A = (2 \mid 3)$ festgelegt, die Position um 8:30 Uhr durch den Punkt $B = (10 \mid 5)$.
+
+  Der Vektor $\vec{s}$ beschreibt die Veränderung der Position dieses Schiffes in einem Zeitintervall von 5 min.
+items:
+  - prompt: |
+      Geben Sie die Komponenten des Vektors $\vec{s}$ an.
+
+      $\vec{s} = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [2, 0.5]
+    solution: $\vec{s} = \begin{pmatrix} 2 \\ 0,5 \end{pmatrix}$
+    topic: AG 3.3
+    suggested: [topic]

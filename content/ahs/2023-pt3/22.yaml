@@ -1,0 +1,21 @@
+title: Kugeln
+text: |
+  In einem Gefäß befinden sich 5 rote und $n$ grüne Kugeln ($n \geq 2$).
+
+  Es werden 3 Kugeln ohne Zurücklegen aus dem Gefäß gezogen.
+
+  Die Wahrscheinlichkeit, dass genau 2 grüne Kugeln gezogen werden, wird mit $p$ bezeichnet.
+items:
+  - prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $p = \dfrac{n}{n + 5} \cdot \dfrac{n - 1}{n + 5} \cdot \dfrac{5}{n + 5} \cdot 3$
+      - $p = \left(\dfrac{n}{n + 5}\right)^2 \cdot \dfrac{5}{n + 5}$
+      - $p = \dfrac{n}{n + 5} \cdot \dfrac{n - 1}{n + 4} \cdot \dfrac{5}{n + 3} \cdot 3$
+      - $p = \dfrac{5}{n + 5} \cdot \left(\dfrac{n}{n + 5}\right)^2 \cdot 3$
+      - $p = \dfrac{5}{n + 5} \cdot \dfrac{n}{n + 4} \cdot \dfrac{n - 1}{n + 3}$
+      - $p = \dfrac{5}{n + 5} \cdot \dfrac{n}{n + 5} \cdot \dfrac{n - 1}{n + 5}$
+    correct: [3]
+    topic: WS 2.3
+    suggested: [topic]

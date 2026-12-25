@@ -1,0 +1,16 @@
+title: Spenden
+text: Anton spendet an 3 Forschungseinrichtungen jeweils einen Geldbetrag von $a$ Euro und an 5 Tierschutzvereine jeweils einen Geldbetrag von $(a + 10)$ Euro.
+items:
+  - prompt: |
+      Geben Sie den durchschnittlichen Geldbetrag $G$ (in Euro), den Anton gespendet hat, in Abhängigkeit von $a$ an.
+
+      $G =$ ? Euro
+    type: self_assessed
+    solution: |
+      $G = \dfrac{3 \cdot a + 5 \cdot (a + 10)}{8}$ Euro
+
+      *oder:*
+
+      $G = a + 6,25$ Euro
+    topic: AG 2.1
+    suggested: [topic]

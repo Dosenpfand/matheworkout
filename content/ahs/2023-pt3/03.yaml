@@ -1,0 +1,18 @@
+title: Kraft und Beschleunigung
+text: |
+  Wirkt eine Kraft auf einen ruhenden Körper, so wird dieser Körper in Richtung der Kraft beschleunigt. Für den Betrag der Kraft gilt $F = m \cdot a$, wobei mit $m$ die Masse und mit $a$ die Beschleunigung des Körpers bezeichnet wird ($F$ in Newton (N), $m$ in kg, $a$ in m/s²).
+
+  Auf eine bestimmte ruhende Kugel wirkt eine Kraft von $F_1 = 5$ N. Dadurch wird diese Kugel mit $a_1 = 0,625$ m/s² beschleunigt. Auf eine zweite ruhende Kugel gleicher Masse soll eine Kraft $F_2$ so wirken, dass diese Kugel mit $a_2 = 0,5$ m/s² beschleunigt wird.
+items:
+  - prompt: Berechnen Sie $F_2$ in N.
+    type: number
+    sentence: $F_2 =$ __1__ N
+    correct: [4]
+    solution: |
+      $F_1 = m \cdot a_1$
+      $F_2 = m \cdot a_2$
+
+      $F_2 = \dfrac{a_2}{a_1} \cdot F_1$
+
+      $F_2 = 4$ N
+    topic: AG 2.5

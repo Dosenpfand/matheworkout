@@ -1,0 +1,11 @@
+title: Luftdruck
+text: |
+  Der Luftdruck nimmt mit zunehmender Seehöhe ab.
+
+  Die Funktion $p\colon \mathbb{R}_0^+ \to \mathbb{R}^+$ beschreibt modellhaft den Luftdruck $p$ in Abhängigkeit von der Seehöhe $h$ ($h$ in m, $p(h)$ in Hektopascal (hPa)).
+  Es gilt: $h_1 = 300$ m und $h_2 = 500$ m
+items:
+  - prompt: Interpretieren Sie den Ausdruck $\dfrac{p(h_2) - p(h_1)}{h_2 - h_1}$ im gegebenen Sachzusammenhang unter Angabe der zugehörigen Einheit.
+    type: self_assessed
+    solution: Der Ausdruck beschreibt die durchschnittliche Änderung des Luftdrucks in hPa/m bei einer Änderung der Seehöhe von 300 m auf 500 m.
+    topic: AN 1.3

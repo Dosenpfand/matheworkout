@@ -1,0 +1,19 @@
+title: Segelboot
+text: |
+  In der nachstehenden Abbildung ist ein Modell eines Segelboots dargestellt.
+
+  ![Segelboot mit senkrechtem Mast. Das Segel ist ein Dreieck links vom Mast: Die untere Seite b ist waagrecht und steht im rechten Winkel zum Mast, die schräge Seite führt von ihrem linken Ende nach oben zum Mast. Der Winkel α liegt an der oberen Ecke des Segels zwischen Mast und schräger Seite. h ist die Länge vom unteren Rand des Segels bis zur Spitze des Mastes, d der Abstand von der oberen Ecke des Segels bis zur Spitze des Mastes.](fig:segelboot)
+figures:
+  segelboot: {page: 8, box: [210, 155, 410, 362]}
+items:
+  - prompt: |
+      Stellen Sie eine Formel zur Berechnung des Winkels $\alpha$ auf. Verwenden Sie dabei $h$, $d$ und $b$.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: |
+      $\alpha = \arctan\left(\dfrac{b}{h - d}\right)$ *oder* $\alpha = \arcsin\left(\dfrac{b}{\sqrt{b^2 + (h - d)^2}}\right)$ *oder* $\alpha = \arccos\left(\dfrac{h - d}{\sqrt{b^2 + (h - d)^2}}\right)$
+
+      Auch die Schreibweisen mit „$\tan^{-1}$“ oder „$\sin^{-1}$“ oder „$\cos^{-1}$“ sind als richtig zu werten.
+    topic: AG 4.1
+    suggested: [topic]

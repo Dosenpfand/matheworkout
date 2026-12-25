@@ -1,0 +1,21 @@
+title: Monotonie- und Krümmungsverhalten einer Polynomfunktion
+text: |
+  Nachstehend ist der Graph der Polynomfunktion 3. Grades $f$ dargestellt. Alle charakteristischen Punkte dieses Graphen (Schnittpunkte mit den Achsen, Extrempunkte, Wendepunkte) haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit Gitter, x von −3 bis 2, senkrecht von −1 bis 4. Der Graph von f kommt von links unten und verläuft durch die Punkte (−3|0), (−2|4), (−1|2), (0|0) und (1|4).](fig:graph)
+figures:
+  graph: {page: 9, box: [215, 180, 402, 364]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Funktion $f$ ist im Intervall __1__ streng monoton steigend und ändert ihr Krümmungsverhalten an der Stelle __2__.
+    options:
+      - - $(-\infty;\ -2)$
+        - $(-1;\ 1)$
+        - $(-2;\ 0)$
+      - - $x = -2$
+        - $x = -1$
+        - $x = 0$
+    correct: [1, 2]
+    topic: FA 1.5
+    suggested: [topic]

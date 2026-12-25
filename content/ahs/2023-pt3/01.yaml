@@ -1,0 +1,9 @@
+title: Lineare Gleichung
+text: |
+  Gegeben ist die folgende Gleichung in der Variablen $x \in \mathbb{Z}$:
+  $2 \cdot x - c = 0$ mit $c \in \mathbb{R}$
+items:
+  - prompt: Geben Sie alle reellen Zahlen $c$ an, für die diese Gleichung eine Lösung in $\mathbb{Z}$ hat.
+    type: self_assessed
+    solution: "$..., -4, -2, 0, 2, 4, ...$ (alle geraden ganzen Zahlen)"
+    topic: AG 1.2

@@ -1,0 +1,25 @@
+title: Sinusfunktionen
+text: Vier Graphen von Funktionen der Form $f(x) = a \cdot \sin(b \cdot x)$ mit $a \in \mathbb{R}$ und $b \in \mathbb{R}^+$ sind in den unten stehenden Abbildungen dargestellt.
+figures:
+  graph-1: {page: 14, box: [101, 238, 262, 368]}
+  graph-2: {page: 14, box: [101, 374, 262, 504]}
+  graph-3: {page: 14, box: [101, 509, 262, 640]}
+  graph-4: {page: 14, box: [101, 645, 262, 775]}
+items:
+  - prompt: Ordnen Sie den vier Graphen jeweils die passende Bedingung für $a$ und $b$ aus A bis F zu.
+    type: match
+    rows:
+      - "![Der Graph von f verläuft durch den Ursprung, den Tiefpunkt (π/3|−1,5), den Punkt (2π/3|0), den Hochpunkt (π|1,5) und die Punkte (4π/3|0) und (2π|0).](fig:graph-1)"
+      - "![Der Graph von f verläuft durch den Ursprung, den Hochpunkt (3π/4|1,5) und den Punkt (3π/2|0) und liegt danach bis über 2π hinaus unterhalb der x-Achse.](fig:graph-2)"
+      - "![Der Graph von f verläuft durch den Ursprung, den Hochpunkt (π/4|0,75), den Punkt (π/2|0), den Tiefpunkt (3π/4|−0,75) und die Punkte (π|0), (3π/2|0) und (2π|0).](fig:graph-3)"
+      - "![Der Graph von f verläuft durch den Ursprung und ungefähr durch den Hochpunkt (0,3π|1,8), den Punkt (0,55π|0), den Tiefpunkt (0,85π|−1,8), den Punkt (1,1π|0) und den Hochpunkt (1,4π|1,8).](fig:graph-4)"
+    options:
+      - $a < 0$ und $b < 1$
+      - $a < 0$ und $b > 1$
+      - $0 < a < 1$ und $b < 1$
+      - $0 < a < 1$ und $b > 1$
+      - $a > 1$ und $b < 1$
+      - $a > 1$ und $b > 1$
+    correct: [B, E, D, F]
+    topic: FA 6.3
+    suggested: [topic]

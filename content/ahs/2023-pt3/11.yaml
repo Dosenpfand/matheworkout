@@ -1,0 +1,21 @@
+title: Aufrufe eines Videos
+text: |
+  Ein Video wurde auf eine Internetplattform hochgeladen. Zu Beginn der Beobachtung waren 500 Aufrufe zu verzeichnen. Im Zeitintervall $[0;\ t_1]$ wird die Anzahl der bisher erfolgten Aufrufe durch eine Exponentialfunktion beschrieben.
+
+  In der nachstehenden Tabelle sind Wertepaare dieser Exponentialfunktion angegeben.
+
+  | Zeit nach Beginn der Beobachtung in h | Anzahl der Aufrufe |
+  |:---:|:---:|
+  | 0 | 500 |
+  | 1 | 700 |
+  | 2 | 980 |
+  | 3 | $1\,372$ |
+  | $t_1$ | $10\,330$ |
+items:
+  - prompt: Berechnen Sie $t_1$.
+    type: number
+    sentence: $t_1 =$ __1__ h
+    correct: [8.99..9]
+    solution: $t_1 = 8,99...$
+    topic: FA 5.2
+    suggested: [range]

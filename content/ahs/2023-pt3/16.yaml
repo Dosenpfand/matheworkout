@@ -1,0 +1,20 @@
+title: Graph einer Ableitungsfunktion
+text: |
+  Nachstehend ist der Graph der Ableitungsfunktion $f'$ einer Polynomfunktion $f$ dargestellt. Die Ableitungsfunktion $f'$ ist eine Polynomfunktion 3. Grades und hat 3 ganzzahlige Nullstellen.
+
+  ![Koordinatensystem mit Gitter, x von −3 bis 3, senkrecht von −3 bis 2. Der Graph von f′ kommt von links unten und verläuft durch die Punkte (−3|0), (−1|0) und (3|0) sowie ungefähr durch (−2|0,8), (0|−1,5), (1|−2,7) und (2|−2,5). Rechts von 3 verläuft er steil nach oben.](fig:ableitung)
+figures:
+  ableitung: {page: 18, box: [214, 168, 405, 312]}
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf die Polynomfunktion $f$ jedenfalls zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $f$ ist im Intervall $[2;\ 3]$ streng monoton steigend.
+      - $f$ ist im Intervall $[2;\ 3]$ linksgekrümmt (positiv gekrümmt).
+      - "Es gilt: $f(-3) \\leq f(3)$"
+      - $f$ hat genau 2 Wendestellen.
+      - $f$ hat genau 2 lokale Maximumstellen.
+    correct: [2, 4]
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,21 @@
+title: Graph und Sekante
+text: |
+  In der nachstehenden Abbildung sind der Graph der differenzierbaren Funktion $f$ sowie die Sekante durch die Punkte $(a \mid f(a))$ und $(b \mid f(b))$ dargestellt.
+
+  ![Koordinatensystem ohne Zahlen, auf der x-Achse sind rechts vom Ursprung a und weiter rechts b markiert. Der Graph von f liegt oberhalb der x-Achse und steigt nach rechts immer steiler an. Eine Gerade schneidet ihn in den Punkten an den Stellen a und b.](fig:sekante)
+figures:
+  sekante: {page: 16, box: [225, 166, 397, 322]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Der Ausdruck $\lim\limits_{a \to b} \dfrac{f(b) - f(a)}{b - a}$ ist __1__ und entspricht der __2__.
+    options:
+      - - der Differenzenquotient im Intervall $[a;\ b]$
+        - der Differenzialquotient an der Stelle $b$
+        - die mittlere Änderungsrate im Intervall $[a;\ b]$
+      - - Sekantensteigung im Intervall $[a;\ b]$
+        - Tangentensteigung in $(a \mid f(a))$
+        - Tangentensteigung in $(b \mid f(b))$
+    correct: [2, 3]
+    topic: AN 1.2
+    suggested: [topic]

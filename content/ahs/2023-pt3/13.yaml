@@ -1,0 +1,23 @@
+title: Staffelmarathon
+text: |
+  Alljährlich treten Teams zu je vier Personen beim Staffelmarathon in Linz an. Dabei wird in auf vier aufeinanderfolgenden Streckenabschnitten insgesamt ein Marathon (ca. 42,2 km) absolviert.
+
+  Ein bestimmtes Team besteht aus den Personen $A$, $B$, $C$ und $D$. Die nachstehende Tabelle zeigt die erreichten Laufzeiten in den Jahren 2017 und 2018 für die jeweiligen Streckenabschnitte.
+
+  | Jahr | 1. Streckenabschnitt: Person $A$ | 2. Streckenabschnitt: Person $B$ | 3. Streckenabschnitt: Person $C$ | 4. Streckenabschnitt: Person $D$ |
+  |:---|:---|:---|:---|:---|
+  | 2017 | 43 min | 1 h 4 min | 41 min | 1 h 8 min |
+  | 2018 | 41 min | 58 min | 42 min | 1 h 2 min |
+items:
+  - prompt: |
+      Geben Sie diejenige Person an, deren Laufzeit sich prozentuell am meisten verändert hat, und berechnen Sie diese prozentuelle Änderung.
+
+      Person: ?
+      prozentuelle Änderung: ? %
+    type: self_assessed
+    solution: |
+      Person: $B$
+
+      prozentuelle Änderung: $-9,375$ %
+    topic: AN 1.1
+    suggested: [topic]

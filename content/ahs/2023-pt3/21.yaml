@@ -1,0 +1,18 @@
+title: Kopf oder Zahl
+text: |
+  Eine Münze hat eine Kopfseite $K$ und eine Zahlseite $Z$.
+
+  Diese Münze wird 3-mal geworfen. Dabei ist zum Beispiel $ZKK$ ein möglicher Ausgang dieses Zufallsversuchs.
+
+  Dabei bedeutet der 1. Buchstabe das Ergebnis des 1. Wurfes, der 2. Buchstabe das Ergebnis des 2. Wurfes und der 3. Buchstabe das Ergebnis des 3. Wurfes.
+
+  Mit $E$ wird das Ereignis bezeichnet, dass der 2. Wurf das Ergebnis $Z$ hat.
+items:
+  - prompt: |
+      Geben Sie das Ereignis $E$ als Teilmenge des zugehörigen Grundraums dieses Zufallsversuchs an.
+
+      $E = \{$ ? $\}$
+    type: self_assessed
+    solution: $E = \{KZK, KZZ, ZZK, ZZZ\}$
+    topic: WS 2.1
+    suggested: [topic]

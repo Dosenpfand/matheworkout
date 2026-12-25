@@ -1,0 +1,60 @@
+title: Passwörter
+text: |
+  Passwörter bestehen aus Zeichen, die in einer festgelegten Reihenfolge angeordnet sind. Es ist erlaubt, dass in einem Passwort Zeichen mehrfach vorkommen.
+
+  Die Anzahl der Stellen eines Passworts wird als Passwortlänge $k$ bezeichnet ($k \in \mathbb{N}$, $k \geq 2$).
+  Für jede dieser Stellen wird ein Zeichen aus jeweils $n$ verschiedenen Zeichen gewählt ($n \in \mathbb{N}$, $n \geq 2$).
+
+  Die Anzahl $A$ aller möglichen Passwörter kann mithilfe der Formel $A = n^k$ berechnet werden.
+items:
+  - id: a1
+    text: |
+      Ein bestimmter Computer kann 1 Milliarde Passwörter pro Sekunde überprüfen.
+      Für die Überprüfung von $n^k$ Passwörtern benötigt der Computer $t$ Stunden.
+    prompt: |
+      Stellen Sie mithilfe von $k$ und $n$ eine Formel zur Berechnung von $t$ auf.
+
+      $t =$ ?
+    type: self_assessed
+    solution: $t = \dfrac{n^k}{60 \cdot 60 \cdot 10^9} \quad \left(= \dfrac{n^k}{3,6 \cdot 10^{12}}\right)$
+    topic: AG 2.1
+    suggested: [topic]
+  - id: a2
+    text: Diese Formel zur Berechnung von $t$ kann als Funktion in Abhängigkeit von $k$ und $n$ aufgefasst werden.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Ist $k$ konstant, so ist $t$ in Abhängigkeit von $n$ eine __1__; ist $n$ konstant, so ist $t$ in Abhängigkeit von $k$ eine __2__.
+    options:
+      - - lineare Funktion
+        - Potenzfunktion
+        - Exponentialfunktion
+      - - lineare Funktion
+        - Potenzfunktion
+        - Exponentialfunktion
+    correct: [2, 3]
+    topic: FA 1.9
+    suggested: [topic]
+  - id: b1
+    text: |
+      Das Passwort für den Zugang auf eine bestimmte Website wird automatisch von einem Zufallsgenerator erzeugt. Der Zufallsgenerator wählt jedes Zeichen unabhängig von den anderen Zeichen und mit gleicher Wahrscheinlichkeit aus 26 Buchstaben und 10 Ziffern aus ($n = 36$). Die Passwortlänge beträgt 8 Zeichen ($k = 8$).
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass das Passwort nur aus Buchstaben besteht.
+    type: number
+    sentence: __1__
+    correct: [0.074..0.0741]
+    solution: |
+      $\left(\dfrac{26}{36}\right)^8 = 0,0740...$
+
+      Die Wahrscheinlichkeit, dass das Passwort nur aus Buchstaben besteht, beträgt rund 7,4 %.
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass das Passwort höchstens 1 Ziffer enthält.
+    type: number
+    sentence: __1__
+    correct: [0.3..0.302]
+    solution: |
+      $\left(\dfrac{26}{36}\right)^8 + 8 \cdot \left(\dfrac{26}{36}\right)^7 \cdot \dfrac{10}{36} = 0,3017...$
+
+      Die Wahrscheinlichkeit, dass das Passwort höchstens 1 Ziffer enthält, beträgt rund 30,2 %.
+    topic: WS 3.2
+    suggested: [topic, range]

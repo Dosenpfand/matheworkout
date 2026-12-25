@@ -1,0 +1,16 @@
+title: Polynomfunktion dritten Grades
+text: Gegeben ist eine Polynomfunktion 3. Grades $f$ mit $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ mit $a, b, c, d \in \mathbb{R}$, $a \neq 0$ und $d \neq 0$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Stelle $x = 0$ ist für $b = 0$ und $c \neq 0$ jedenfalls eine __1__ und für $c = 0$ und $b \neq 0$ jedenfalls eine __2__.
+    options:
+      - - Nullstelle
+        - Extremstelle
+        - Wendestelle
+      - - Nullstelle
+        - Extremstelle
+        - Wendestelle
+    correct: [3, 2]
+    topic: AN 3.3
+    suggested: [topic]

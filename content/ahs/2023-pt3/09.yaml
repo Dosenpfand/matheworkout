@@ -1,0 +1,20 @@
+title: Graph einer quadratischen Funktion
+text: |
+  Gegeben ist der Graph einer Funktion $f\colon \mathbb{R} \to \mathbb{R}$ der Form $f(x) = a \cdot x^2 + b$ mit $a, b \in \mathbb{R}$.
+
+  Für eine Funktion $g\colon \mathbb{R} \to \mathbb{R}$ der Form $g(x) = c \cdot x^2 + d$ mit $c, d \in \mathbb{R}$ gilt: $c < -a$ und $d > b$
+figures:
+  graph: {page: 11, box: [130, 241, 490, 465]}
+  loesung: {from: LO, page: 12, box: [130, 133, 490, 358]}
+items:
+  - prompt: |
+      Skizzieren Sie in der nachstehenden Abbildung den Graphen einer solchen Funktion $g$.
+
+      ![Koordinatensystem ohne Zahlen. Der Graph von f ist eine nach oben offene Parabel, deren Scheitel auf der senkrechten Achse etwas oberhalb des Ursprungs liegt.](fig:graph)
+    type: self_assessed
+    solution: |
+      ![Der Graph von g ist eine nach unten offene Parabel. Ihr Scheitel liegt auf der senkrechten Achse oberhalb des Scheitels von f; sie ist schmäler als der Graph von f und schneidet die x-Achse links und rechts vom Ursprung.](fig:loesung)
+
+      Der Graph von $g$ muss eine nach unten geöffnete Parabel sein, deren Scheitel auf der senkrechten Achse oberhalb des Scheitels von $f$ liegt und die klar erkennbar schmäler als der Graph von $f$ ist.
+    topic: FA 3.3
+    suggested: [topic]

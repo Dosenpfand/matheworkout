@@ -1,0 +1,21 @@
+title: Grenzkosten und Gesamtkosten
+text: |
+  Die Grenzkosten für die Produktion eines bestimmten Produkts werden durch die Funktion $K'$ modelliert. Es gilt:
+
+  $K'(x) = \dfrac{1}{100} \cdot \left(x^3 - \dfrac{x^2}{2} + 3 \cdot x + 4\right)$
+
+  $x$ … Produktionsmenge in Stück
+  $K'(x)$ … Grenzkosten bei der Produktionsmenge $x$ in Euro pro Stück
+
+  Die Gesamtkosten werden in Euro angegeben.
+items:
+  - prompt: Berechnen Sie denjenigen Betrag, um den die Gesamtkosten steigen, wenn man von diesem Produkt 110 Stück statt 100 Stück produziert.
+    type: number
+    sentence: € __1__
+    correct: [115505..115505.3]
+    solution: |
+      $K(110) - K(100) = \displaystyle\int_{100}^{110} K'(x)\,\mathrm{d}x = 115\,505,233...$
+
+      Die Gesamtkosten steigen um € 115.505,23.
+    topic: AN 4.3
+    suggested: [range]

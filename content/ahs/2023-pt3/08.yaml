@@ -1,0 +1,18 @@
+title: Swimmingpool
+text: |
+  Aus einem Swimmingpool wird Wasser abgelassen.
+
+  Die Funktion $h\colon [0;\ 6] \to \mathbb{R}$ mit $h(t) = 180 - 30 \cdot t$ beschreibt modellhaft die Höhe der Wasseroberfläche in Abhängigkeit von der Zeit $t$ ($t$ in h, $h(t)$ in cm).
+items:
+  - prompt: |
+      Interpretieren Sie die Koeffizienten $180$ und $-30$ im gegebenen Sachzusammenhang unter Angabe der zugehörigen Einheiten.
+
+      $180$: ?
+      $-30$: ?
+    type: self_assessed
+    solution: |
+      $180$: Zum Zeitpunkt $t = 0$ beträgt die Höhe der Wasseroberfläche 180 cm.
+
+      $-30$: Die Höhe der Wasseroberfläche sinkt um 30 cm pro h.
+    topic: FA 2.2
+    suggested: [topic]

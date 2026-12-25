@@ -1,0 +1,15 @@
+title: Vorzeichen statistischer Kennzahlen
+text: Gegeben ist eine Datenliste mit den Werten $x_1 < ... < x_n$ mit $x_1 < 0$ und $x_n > 0$.
+items:
+  - prompt: Kreuzen Sie die beiden statistischen Kennzahlen an, die bei der oben beschriebenen Datenliste jedenfalls positiv sind.
+    type: choice
+    pick: 2
+    options:
+      - Spannweite
+      - arithmetisches Mittel
+      - Standardabweichung
+      - Minimum
+      - Median
+    correct: [1, 3]
+    topic: WS 1.3
+    suggested: [topic]
