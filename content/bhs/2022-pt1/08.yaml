@@ -1,0 +1,92 @@
+title: Kinderrätsel
+figures:
+  nikolaus: {page: 20, box: [158, 214, 486, 368]}
+items:
+  - id: a1
+    text: |
+      *Das Haus vom Nikolaus* ist ein Zeichenrätsel für Kinder. Ziel ist es, ein „Haus“, das aus einem Quadrat, seinen Diagonalen und einem aufgesetzten Dreieck besteht, ohne Absetzen nachzuzeichnen.
+      In den nachstehenden Abbildungen ist eine Lösung durch das Zeichnen der Vektoren von $\vec{a}$ (beginnend links unten) bis $\vec{h}$ (endet rechts unten) dargestellt.
+
+      ![Dreimal dasselbe Haus aus einem Quadrat mit Diagonalen, die einander im rechten Winkel schneiden, und einem Dreieck darüber. Links: a führt von links unten nach links oben, b von links oben nach rechts oben, c von rechts oben nach links unten. Mitte: d führt von links unten nach rechts unten, e von rechts unten nach links oben, f von links oben zur Spitze. Rechts: g führt von der Spitze nach rechts oben, h von rechts oben nach rechts unten.](fig:nikolaus)
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $\vec{a} + \vec{b} + \vec{c} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+      - $\vec{f} + \vec{g} = \vec{b}$
+      - $\vec{a} + \vec{b} + \vec{c} + \vec{d} + \vec{e} + \vec{f} + \vec{g} + \vec{h} = \vec{d}$
+      - $\vec{e} + \vec{f} + \vec{g} + \vec{c} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+      - $\vec{e} + \vec{b} + \vec{h} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+    correct: [4]
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Vervollständigen Sie den nachstehenden Ausdruck zur Berechnung der Länge von $\vec{c}$ durch Eintragen der richtigen Zahl.
+    type: number
+    sentence: $|\vec{c}| =$ __1__ $\cdot\ |\vec{a}|$
+    correct: [1.41..1.42]
+    solution: $|\vec{c}| = \sqrt{2} \cdot |\vec{a}|$
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: a3
+    prompt: |
+      Begründen Sie, warum die nachstehende Gleichung gilt.
+
+      $\vec{a} \cdot \vec{b} = \vec{e} \cdot \vec{c}$
+    type: self_assessed
+    solution: |
+      Sowohl $\vec{a}$ und $\vec{b}$ als auch $\vec{e}$ und $\vec{c}$ schließen jeweils einen rechten Winkel ein.
+      Somit gilt: $\vec{a} \cdot \vec{b} = \vec{e} \cdot \vec{c} = 0$.
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a4
+    text: |
+      In einem bestimmten Koordinatensystem gilt: $\vec{c} = \begin{pmatrix} -2 \\ -2 \end{pmatrix}$.
+    prompt: |
+      Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+
+      $\vec{e} = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [-2, 2]
+    solution: $\vec{e} = \begin{pmatrix} -2 \\ 2 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      *Zahlenfolgen-Rätsel* sind beliebte Rätselaufgaben. Dabei soll man eine gegebene Zahlenfolge fortsetzen.
+    prompt: Vervollständigen Sie die nachstehende Zahlenfolge so, dass die Zahlen eine geometrische Folge bilden.
+    type: number
+    sentence: 27; 18; __1__ ; __2__
+    correct: [12, 8]
+    solution: 27; 18; 12; 8
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    prompt: Erstellen Sie ein rekursives Bildungsgesetz, mit dem man die Zahlenfolge 27; 18 als arithmetische Folge fortsetzen kann.
+    type: self_assessed
+    solution: |
+      $a_{n+1} = a_n - 9$ mit $a_1 = 27$
+
+      *Der Punkt ist auch dann zu vergeben, wenn das Startglied* $a_1 = 27$ *nicht angegeben ist.*
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einem Rätselheft ist folgende Angabe zu finden:
+
+      Chiara und Beatrice haben gemeinsam einen Geldbetrag von $k$ Euro.
+      Chiara hat um 1 Euro mehr als Beatrice.
+    prompt: |
+      Erstellen Sie mithilfe von $k$ ein Gleichungssystem zur Berechnung von $x$ und $y$.
+
+      $x$ … Geldbetrag von Chiara in Euro
+      $y$ … Geldbetrag von Beatrice in Euro
+    type: self_assessed
+    solution: |
+      $x + y = k$
+      $x - 1 = y$
+    topic: "2.7"
+    suggested: [topic]

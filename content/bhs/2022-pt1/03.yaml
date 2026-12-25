@@ -1,0 +1,87 @@
+title: Stand-up-Paddling
+text: |
+  *Stand-up-Paddling* ist eine Wassersportart, bei der man aufrecht auf einem Board steht und paddelt.
+figures:
+  board: {page: 8, box: [128, 216, 520, 342]}
+  strecke: {page: 9, box: [187, 92, 457, 320]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist der Entwurf für ein zweifärbiges Board in der Ansicht von oben dargestellt.
+
+      ![Koordinatensystem mit x und y in m; der Ursprung O liegt am linken Ende des Boards. Oberhalb der x-Achse verlaufen die Graphen von f und g von der y-Achse bis zur x-Achse: f erreicht sie bei 4 m, g liegt darunter und erreicht sie bei 2,8 m. Grau markiert ist der Bereich zwischen den beiden Graphen und der x-Achse. Unterhalb der x-Achse sind beide Linien gespiegelt und strichliert. b ist der senkrechte Abstand vom höchsten Punkt des Graphen von f zum tiefsten Punkt der gespiegelten Linie.](fig:board)
+    prompt: |
+      Stellen Sie mithilfe der Funktionen $f$ und $g$ eine Formel zur Berechnung des Inhalts $A$ der grau markierten Fläche auf.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = \displaystyle\int_0^4 f(x)\, \mathrm{d}x - \displaystyle\int_0^{2,8} g(x)\, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Der Entwurf ist symmetrisch bezüglich der $x$-Achse.
+      Für die Funktion $f$ gilt:
+
+      $f(x) = -0,0125 \cdot x^3 + 0,02 \cdot x^2 + 0,07 \cdot x + 0,2 \quad$ mit $\quad 0 \leq x \leq 4$
+    prompt: Berechnen Sie die maximale Breite $b$ des Boards.
+    type: number
+    sentence: $b =$ __1__ m
+    correct: [0.64]
+    solution: |
+      Berechnung der Extremstellen von $f$ mittels Technologieeinsatz:
+
+      $f'(x) = 0$ *oder* $-0,0375 \cdot x^2 + 0,04 \cdot x + 0,07 = 0$
+      $x_1 = 2 \quad (x_2 = -0,933...)$
+      $f(2) = 0,32$
+      $b = 2 \cdot f(2)$
+      $b = 0,64\ \text{m}$
+
+      *In der Abbildung ist erkennbar, dass der Hochpunkt von* $f$ *an der Stelle* $x_1$ *ist. Ein (rechnerischer) Nachweis, dass* $x_1$ *eine Maximumstelle ist, und eine Überprüfung der Randstellen sind daher nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Barbaras Stand-up-Paddling-Trainingsstrecke verläuft um 3 Bojen herum (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x und y in m. Die Strecke beginnt beim Start auf der y-Achse etwas oberhalb des Ursprungs. Der Graph von p₁ steigt zum Hochpunkt H, fällt zum Tiefpunkt T und steigt wieder bis zur Stelle 80. Dort schließt der Graph von p₂ an; er steigt bis etwa zur Stelle 120 und fällt dann bis zum Ziel an der Stelle 160. Die drei Bojen liegen knapp unter H, knapp über T und knapp unter dem höchsten Punkt des Graphen von p₂.](fig:strecke)
+
+      In einem Modell kann der Verlauf von Barbaras Trainingsstrecke durch die Graphen der Funktionen $p_1$ und $p_2$ beschrieben werden.
+
+      Es gilt:
+
+      $p_1(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d \quad$ mit $\quad 0 \leq x < 80$
+
+      Die Punkte $H = (25 \mid 200)$ und $T = (70 \mid 60)$ sind Extrempunkte des Graphen der Funktion $p_1$.
+    prompt: Erstellen Sie mithilfe der Informationen zu $H$ und $T$ ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$, $c$ und $d$.
+    type: self_assessed
+    solution: |
+      $p_1'(x) = 3 \cdot a \cdot x^2 + 2 \cdot b \cdot x + c$
+
+      I: $p_1(25) = 200$
+      II: $p_1(70) = 60$
+      III: $p_1'(25) = 0$
+      IV: $p_1'(70) = 0$
+
+      *oder:*
+
+      I: $15\,625 \cdot a + 625 \cdot b + 25 \cdot c + d = 200$
+      II: $343\,000 \cdot a + 4\,900 \cdot b + 70 \cdot c + d = 60$
+      III: $1\,875 \cdot a + 50 \cdot b + c = 0$
+      IV: $14\,700 \cdot a + 140 \cdot b + c = 0$
+    topic: "4.4"
+    suggested: [topic]
+  - id: b2
+    text: Der Graph der quadratischen Funktion $p_2$ beschreibt den Verlauf von Barbaras Trainingsstrecke für $80 \leq x \leq 160$ (siehe obige Abbildung).
+    prompt: Kreuzen Sie diejenige Ungleichung an, die auf die Funktion $p_2$ **nicht** zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - $p_2'(150) < 0$
+      - $p_2'(90) > 0$
+      - $p_2''(90) > 0$
+      - $p_2(150) > 0$
+      - $p_2''(150) < 0$
+    correct: [3]
+    topic: "4.4"
+    suggested: [topic]

@@ -1,0 +1,62 @@
+title: Kleingartensiedlung
+figures:
+  grundstueck: {page: 10, box: [205, 297, 440, 480]}
+  gartenhaus: {page: 11, box: [80, 92, 560, 306]}
+items:
+  - id: a1
+    text: |
+      In einem Plan ist ein Grundstück durch 3 gerade Seiten und durch den Graphen der Funktion $f$ begrenzt (siehe unten stehende Abbildung).
+
+      $f(x) = 0,01 \cdot x^2 + 0,01 \cdot x + 16 \quad$ mit $\quad 0 \leq x \leq 20$
+      $x, f(x)$ … Koordinaten in m
+
+      Das Grundstück soll so halbiert werden, dass 2 Kleingärten mit gleich großem Flächeninhalt entstehen.
+
+      Die Halbierung soll – wie in der nachstehenden Abbildung dargestellt – an der Stelle $a$ erfolgen.
+
+      ![Koordinatensystem mit x und f(x) in m. Das Grundstück wird unten von der x-Achse, links von der senkrechten Achse, rechts von der senkrechten Strecke an der Stelle 20 und oben vom steigenden Graphen von f begrenzt. An der Stelle a zwischen 0 und 20 führt eine strichlierte senkrechte Strecke von der x-Achse zum Graphen.](fig:grundstueck)
+    prompt: Berechnen Sie die Stelle $a$.
+    type: number
+    sentence: $a =$ __1__ m
+    correct: [10.6..10.7]
+    solution: |
+      $\dfrac{1}{2} \cdot \displaystyle\int_0^{20} f(x)\, \mathrm{d}x = 174,3...$
+      $\displaystyle\int_0^a f(x)\, \mathrm{d}x = 174,3...$
+
+      *oder:*
+
+      $\displaystyle\int_0^a f(x)\, \mathrm{d}x = \displaystyle\int_a^{20} f(x)\, \mathrm{d}x$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 10,61...$
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein Gartenhaus mit einem Pultdach hat eine rechteckige Grundfläche mit den Seiten $a$ und $b$ (siehe nachstehende Abbildungen).
+
+      ![Abbildung 1: Gartenhaus von der Seite mit der waagrechten Unterkante a, der linken Wand der Höhe H und der rechten Wand der Höhe h. Das Dach fällt geradlinig von links nach rechts. In der Höhe h ist eine waagrechte Strecke a eingezeichnet, die mit der linken Wand einen rechten Winkel und mit dem Dach den Winkel α einschließt. Abbildung 2: Schrägansicht des Gartenhauses mit den Grundkanten a und b und den Wandhöhen H und h. Das Dach ist ein graues Rechteck, das über die Wände hinausragt; an zwei benachbarten Seiten ist der Überstand mit jeweils 30 cm beschriftet.](fig:gartenhaus)
+
+      $a, b, h, H$ … Längen in cm
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung der Höhe $H$ auf. Verwenden Sie dabei $a$ und $h$ sowie den Winkel $\alpha$.
+
+      $H =$ ?
+    type: self_assessed
+    solution: $H = h + a \cdot \tan(\alpha)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b2
+    text: In der obigen Abbildung 2 ist das Pultdach als graues Rechteck dargestellt, das auf allen 4 Seiten jeweils gleich weit über den Rand reicht.
+    prompt: Kreuzen Sie den richtigen Ausdruck für den Inhalt der Fläche des grauen Rechtecks an.
+    type: choice
+    pick: 1
+    options:
+      - $b \cdot \sqrt{(H - h)^2 - a^2} + 60 \cdot 60$
+      - $\sqrt{(H - h + a)^2} \cdot (b + 60)$
+      - $\left(\sqrt{(H - h)^2 + a^2} + 60\right) \cdot (b + 60)$
+      - $60 \cdot b + \sqrt{H^2 - h^2 + a^2} \cdot b$
+      - $(60 + (H^2 - h^2 + a^2)) \cdot b$
+    correct: [3]
+    topic: "2.5"
+    suggested: [topic]

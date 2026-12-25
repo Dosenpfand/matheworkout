@@ -1,0 +1,77 @@
+title: Bluthochdruck bei Erwachsenen
+figures:
+  dichte: {page: 12, box: [187, 238, 450, 374]}
+items:
+  - id: a1
+    text: |
+      Der Blutdruck wird in der Einheit *Millimeter Quecksilbersäule* (mmHg) angegeben. Ab einem (systolischen) Blutdruck von 140 mmHg spricht man von *Bluthochdruck*.
+
+      Der Blutdruck der Bevölkerung eines bestimmten Landes ist annähernd normalverteilt mit dem Erwartungswert $\mu = 130\ \text{mmHg}$ und der Standardabweichung $\sigma = 11,9\ \text{mmHg}$. In der nachstehenden Abbildung ist der Graph der zugehörigen Dichtefunktion dargestellt.
+
+      ![Glockenförmiger Graph über dem Blutdruck von 80 bis 180 mmHg mit dem Hochpunkt bei 130 mmHg. Die Fläche unter dem Graphen rechts von 140 mmHg ist grau markiert und mit „Bluthochdruck“ beschriftet.](fig:dichte)
+    prompt: Berechnen Sie, wie viel Prozent der Bevölkerung dieses Landes Bluthochdruck haben.
+    type: number
+    sentence: __1__ %
+    correct: [20..20.1]
+    solution: |
+      $X$ … Blutdruck in mmHg
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 140) = 0,200...$
+
+      Rund 20 % der Bevölkerung dieses Landes haben Bluthochdruck.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: a2
+    text: Laut einer Studie der Weltgesundheitsorganisation ist der Blutdruck im Idealfall normalverteilt mit dem Erwartungswert 115 mmHg und einer kleineren Standardabweichung.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Für den Graphen der Dichtefunktion im Idealfall gilt im Vergleich zum oben dargestellten Graphen: Der Hochpunkt liegt __1__ und __2__."
+    options:
+      - - weiter links
+        - weiter rechts
+        - an der gleichen Stelle
+      - - höher
+        - niedriger
+        - auf der gleichen Höhe
+    correct: [1, 1]
+    topic: "5.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einem bestimmten Land beträgt die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person Bluthochdruck hat, $p$.
+      Es werden 20 Personen zufällig und unabhängig voneinander ausgewählt.
+    prompt: |
+      Kreuzen Sie das Ereignis $E$ an, für dessen Wahrscheinlichkeit gilt:
+
+      $P(E) = \dbinom{20}{2} \cdot p^2 \cdot (1 - p)^{18} + \dbinom{20}{1} \cdot p^1 \cdot (1 - p)^{19} + \dbinom{20}{0} \cdot p^0 \cdot (1 - p)^{20}$
+    type: choice
+    pick: 1
+    options:
+      - Mindestens 2 Personen haben Bluthochdruck.
+      - Höchstens 2 Personen haben Bluthochdruck.
+      - Genau 2 Personen haben Bluthochdruck.
+      - Mindestens 2 Personen haben keinen Bluthochdruck.
+      - Höchstens 2 Personen haben keinen Bluthochdruck.
+    correct: [2]
+    topic: "5.5"
+    suggested: [topic]
+  - id: b2
+    text: 250 Personen werden zufällig und unabhängig voneinander ausgewählt. Jemand berechnet den Erwartungswert der Anzahl der Personen, die Bluthochdruck haben.
+    prompt: Berechnen Sie die Wahrscheinlichkeit $p$, bei der sich ein Erwartungswert von 55 ergibt.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.22]
+    solution: $p = \dfrac{55}{250} = 0,22$
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Jahr 1975 hatten in einer bestimmten Stadt 40,8 % aller Männer Bluthochdruck. Im Jahr 2015 hatten in dieser Stadt nur noch 25,2 % aller Männer Bluthochdruck.
+
+      Jemand argumentiert: „Im Jahr 1975 war die Anzahl der Männer mit Bluthochdruck in dieser Stadt daher sicher größer als jene im Jahr 2015.“
+    prompt: Begründen Sie, warum diese Argumentation unzulässig ist.
+    type: self_assessed
+    solution: Um die jeweilige Anzahl der Männer mit Bluthochdruck berechnen zu können, muss man die Anzahl aller Männer in dieser Stadt in den beiden Jahren kennen. Das ist hier nicht der Fall.
+    topic: "1.5"
+    suggested: [topic]

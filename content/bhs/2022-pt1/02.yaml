@@ -1,0 +1,118 @@
+title: Papier
+figures:
+  produktion: {page: 7, box: [205, 206, 425, 363]}
+  ableitung-1: {page: 7, box: [79, 530, 267, 626]}
+  ableitung-2: {page: 7, box: [79, 631, 267, 727]}
+  ableitung-3: {page: 7, box: [79, 731, 267, 827]}
+  ableitung-4: {page: 7, box: [329, 530, 517, 626]}
+  ableitung-5: {page: 7, box: [329, 631, 517, 727]}
+items:
+  - id: a1
+    text: |
+      Normales Schreibpapier hat pro Quadratmeter eine Masse von 80 g.
+      Ein Blatt im Format A4 misst $210\ \text{mm} \times 297\ \text{mm}$.
+      Eva möchte einen Brief versenden, der aus 3 Blättern normalem Schreibpapier im Format A4 und einem Briefumschlag besteht. Der Briefumschlag wiegt 4 g.
+      Ein Standardbrief darf inklusive Briefumschlag höchstens 20 g wiegen.
+    prompt: Überprüfen Sie nachweislich, ob Eva diesen Brief als Standardbrief versenden kann.
+    type: self_assessed
+    solution: |
+      Gesamtflächeninhalt der 3 Blätter in mm²: $3 \cdot 210 \cdot 297 = 187\,110$
+      $187\,110\ \text{mm}^2 = 0,18711\ \text{m}^2$
+
+      Masse der 3 Blätter inklusive Briefumschlag in g: $0,18711 \cdot 80 + 4 = 18,9688$
+
+      Eva kann den Brief als Standardbrief versenden, da er nur rund 19 g wiegt.
+    topic: "1.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im Jahr 2019 betrug die weltweite Gesamtproduktion von Papier 412 Millionen Tonnen.
+      Im Folgenden sind die Produktionsmengen der vier Staaten mit der größten Papierproduktion im Jahr 2019 angegeben.
+
+      China: 109 Millionen Tonnen
+      USA: 69 Millionen Tonnen
+      Japan: 25 Millionen Tonnen
+      Deutschland: 22 Millionen Tonnen
+      *Datenquelle: DIE PAPIERINDUSTRIE – Leistungsbericht PAPIER 2021*
+    prompt: Berechnen Sie, wie viel Prozent der weltweiten Gesamtproduktion von Papier im Jahr 2019 von diesen vier Staaten insgesamt hergestellt wurden.
+    type: number
+    sentence: __1__ %
+    correct: [54.6..55]
+    solution: |
+      $\dfrac{109 + 69 + 25 + 22}{412} = \dfrac{225}{412} = 0,54611...$
+
+      Von diesen vier Staaten wurden im Jahr 2019 insgesamt rund 54,61 % der weltweiten Gesamtproduktion von Papier hergestellt.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b2
+    text: Der mittlere Energieverbrauch für die Herstellung von 1 kg Papier in Deutschland wird mit 2,5 Kilowattstunden (kWh) angegeben.
+    prompt: Berechnen Sie den Gesamtenergieverbrauch für die Papierherstellung in Deutschland im Jahr 2019 in Gigawattstunden (GWh).
+    type: number
+    sentence: __1__ GWh
+    correct: [55000]
+    solution: |
+      $22 \cdot 10^6\ \text{t} = 2,2 \cdot 10^{10}\ \text{kg}$
+
+      Gesamtenergieverbrauch in kWh: $2,5 \cdot 2,2 \cdot 10^{10} = 5,5 \cdot 10^{10}$
+      $5,5 \cdot 10^{10}\ \text{kWh} = 55\,000\ \text{GWh}$
+
+      Der Gesamtenergieverbrauch für die Papierherstellung in Deutschland im Jahr 2019 betrug 55 000 GWh.
+    topic: "1.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Tabelle ist die Gesamtproduktion von Papier in Österreich für die Jahre 1990, 2000 und 2012 angegeben.
+
+      | Jahr | 1990 | 2000 | 2012 |
+      |:---|:---:|:---:|:---:|
+      | Gesamtproduktion von Papier in Millionen Tonnen | 2,93 | 4,39 | 5,00 |
+
+      *Datenquelle: Austropapier*
+    prompt: Zeigen Sie mithilfe des Differenzenquotienten, dass sich die Entwicklung der Gesamtproduktion von Papier in Österreich im Zeitraum von 1990 bis 2012 **nicht** durch ein lineares Modell beschreiben lässt.
+    type: self_assessed
+    solution: |
+      Für die jeweiligen Differenzenquotienten gilt:
+
+      $\dfrac{4,39 - 2,93}{10} = 0,146$ bzw. $\dfrac{5,00 - 4,39}{12} = 0,050...$ bzw. $\dfrac{5,00 - 2,93}{22} = 0,094...$
+
+      Es liegt kein lineares Modell vor, weil die Differenzenquotienten nicht gleich sind.
+
+      *Für die Punktevergabe ist es nicht erforderlich, alle 3 angegebenen Differenzenquotienten zu ermitteln. Auch ein Nachweis mit den Kehrwerten der angegebenen Differenzenquotienten ist als richtig zu werten.*
+    topic: "4.2"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Zur Papierherstellung wird gebleichter Zellstoff benötigt. Dieser wurde lange Zeit hauptsächlich mit Chlor gebleicht.
+
+      Die weltweite Produktionsmenge von Zellstoff, der mit Chlor gebleicht wurde, kann in den Jahren ab 1990 durch die Funktion $C$ modelliert werden.
+
+      $t$ … Zeit ab 1990 in Jahren
+      $C(t)$ … weltweite Produktionsmenge zur Zeit $t$ in Millionen Tonnen pro Jahr
+
+      Der Graph der Funktion $C$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit t von 0 bis 20 und C(t) von 0 bis 70. Der Graph von C fällt immer flacher werdend, abgelesen etwa durch (0|64), (4|44), (10|21), (16|8) und (20|4).](fig:produktion)
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung den Wert des nachstehenden Ausdrucks.
+    type: number
+    sentence: $|C(10) - C(0)| \approx$ __1__ Millionen Tonnen pro Jahr
+    correct: [40..46]
+    solution: |
+      $|C(10) - C(0)| \approx 43$ Millionen Tonnen pro Jahr
+
+      *Toleranzbereich:* $[40;\ 46]$
+    topic: "1.6"
+    suggested: [topic]
+  - id: d2
+    text: Die Funktion $C$ ist eine quadratische Funktion. Eine der unten stehenden Abbildungen zeigt den Graphen der Ableitungsfunktion $C'$.
+    prompt: Kreuzen Sie die zutreffende Abbildung an.
+    type: choice
+    pick: 1
+    options:
+      - "![Der Graph von C′ ist eine Strecke von etwa (0|−5,6) bis etwa (20|−0,3).](fig:ableitung-1)"
+      - "![Der Graph von C′ ist eine Kurve, die immer flacher werdend von etwa (0|−6,2) bis etwa (20|−1,2) steigt.](fig:ableitung-2)"
+      - "![Der Graph von C′ ist eine Strecke von etwa (0|−1) bis etwa (20|−6).](fig:ableitung-3)"
+      - "![Der Graph von C′ ist eine Strecke von etwa (0|1) bis etwa (20|6).](fig:ableitung-4)"
+      - "![Der Graph von C′ ist eine Kurve, die immer flacher werdend von etwa (0|5,3) bis etwa (20|0,3) fällt.](fig:ableitung-5)"
+    correct: [1]
+    topic: "4.5"
+    suggested: [topic]

@@ -1,0 +1,98 @@
+title: Winterdienst
+figures:
+  schneepflug: {page: 3, box: [177, 172, 470, 275]}
+  loesung-winkel: {from: LO, page: 4, box: [177, 130, 470, 227]}
+  dichte-a: {page: 4, box: [330, 211, 548, 314]}
+  dichte-b: {page: 4, box: [330, 318, 548, 420]}
+  dichte-c: {page: 4, box: [330, 424, 548, 526]}
+  dichte-d: {page: 4, box: [330, 530, 548, 632]}
+  salzmenge: {page: 5, box: [92, 196, 545, 404]}
+  loesung-salzmenge: {from: LO, page: 5, box: [98, 388, 545, 596]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist ein Schneepflug mit einem Räumschild mit der Breite $b$ auf einer 3,25 m breiten Straße in der Ansicht von oben modellhaft dargestellt.
+
+      ![Straße zwischen zwei waagrechten Linien im Abstand von 3,25 m. Das Räumschild ist eine schräge Strecke der Länge b vom unteren Straßenrand nach rechts oben zum oberen Straßenrand. Rechts davon steht der Schneepflug.](fig:schneepflug)
+
+      Der Winkel $\alpha$ kann mit der nachstehenden Formel berechnet werden.
+
+      $\alpha = \arcsin\left(\dfrac{3,25}{b}\right)$
+    prompt: Kennzeichnen Sie in der obigen Abbildung den Winkel $\alpha$.
+    type: self_assessed
+    solution: |
+      ![Der Winkel α liegt am unteren Ende des Räumschilds zwischen dem Räumschild und dem unteren Straßenrand, rechts vom Räumschild.](fig:loesung-winkel)
+
+      *Auch ein Kennzeichnen des Winkels* $\alpha$ *an einer anderen Stelle in der Abbildung ist als richtig zu werten.*
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Beim Winterdienst werden LKWs mit Auftausalz befüllt. Die Füllmenge pro LKW in m³ ist annähernd normalverteilt.
+
+      In den unten stehenden Abbildungen ist jeweils der Graph der zugehörigen Dichtefunktion dargestellt. Die in den Abbildungen grau markierten Flächen entsprechen jeweils der Wahrscheinlichkeit für ein bestimmtes Ereignis.
+    prompt: Ordnen Sie den beiden Ereignissen jeweils die passende Abbildung aus A bis D zu.
+    type: match
+    rows:
+      - Ein zufällig ausgewählter LKW wird mit mehr als 6,0 m³ befüllt.
+      - Ein zufällig ausgewählter LKW wird mit höchstens 5,7 m³ befüllt.
+    options:
+      - "![Glockenförmiger Graph über der Füllmenge pro LKW in m³ mit dem Hochpunkt bei 5,8. Grau markiert ist die Fläche unter dem Graphen links von 6,0.](fig:dichte-a)"
+      - "![Glockenförmiger Graph über der Füllmenge pro LKW in m³ mit dem Hochpunkt bei 5,8. Grau markiert ist die Fläche unter dem Graphen rechts von 6,0.](fig:dichte-b)"
+      - "![Glockenförmiger Graph über der Füllmenge pro LKW in m³ mit dem Hochpunkt bei 5,8. Grau markiert ist die Fläche unter dem Graphen zwischen 5,7 und 6,0.](fig:dichte-c)"
+      - "![Glockenförmiger Graph über der Füllmenge pro LKW in m³ mit dem Hochpunkt bei 5,8. Grau markiert ist die Fläche unter dem Graphen links von 5,7.](fig:dichte-d)"
+    correct: [B, D]
+    topic: "5.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Auf einer Straße wird Auftausalz gestreut. Durch den nachfolgenden Verkehr nimmt die Salzmenge auf der Straße allerdings wieder ab.
+
+      Die Salzmenge auf der Straße in Prozent der gestreuten Salzmenge hängt von der Anzahl der Fahrzeuge, die die Straße befahren, ab. Sie kann näherungsweise durch die Exponentialfunktion $f$ beschrieben werden (siehe nachstehende Abbildung).
+
+      $x$ … Anzahl der Fahrzeuge
+      $f(x)$ … Salzmenge auf der Straße nach $x$ Fahrzeugen in %
+
+      ![Koordinatensystem mit x von 0 bis 1 200 und der Salzmenge f(x), g(x) von 0 bis 100 %. Der Graph von f fällt immer flacher werdend vom Punkt P = (0|100) durch den Punkt Q = (1 000|20).](fig:salzmenge)
+    prompt: Stellen Sie mithilfe der Punkte $P$ und $Q$ eine Gleichung der Exponentialfunktion $f$ auf.
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot b^x$
+      $a = 100$
+      $20 = 100 \cdot b^{1\,000}$
+      $b = 0,99839...$
+      $f(x) = 100 \cdot 0,99839...^x$
+
+      *oder:*
+
+      $f(x) = a \cdot e^{\lambda \cdot x}$
+      $a = 100$
+      $20 = 100 \cdot e^{\lambda \cdot 1\,000}$
+      $\lambda = -0,001609...$
+      $f(x) = 100 \cdot e^{-0,001609... \cdot x}$
+    topic: "3.5"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie, nach wie vielen Fahrzeugen die Salzmenge auf der Straße auf 10 % der gestreuten Salzmenge gesunken ist.
+    type: number
+    sentence: nach __1__ Fahrzeugen
+    correct: [1430..1431]
+    solution: |
+      $f(x) = 10$ *oder* $100 \cdot 0,99839...^x = 10$
+      $x = 1\,430,6...$
+
+      Nach rund 1 431 Fahrzeugen befinden sich nur mehr 10 % der gestreuten Salzmenge auf der Straße.
+
+      *Im Hinblick auf die Punktevergabe ist es **nicht** erforderlich, das Ergebnis auf eine ganze Zahl gerundet anzugeben.*
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: c3
+    text: Bei einem anderen Auftausalz sinkt die Salzmenge auf der Straße nach 600 Fahrzeugen auf die Hälfte der gestreuten Salzmenge. Dieser Zusammenhang kann durch die Exponentialfunktion $g$ beschrieben werden.
+    prompt: Zeichnen Sie in der obigen Abbildung den Graphen der Funktion $g$ im Intervall $[0;\ 1\,200]$ ein.
+    type: self_assessed
+    solution: |
+      ![Der Graph von g fällt immer flacher werdend von (0|100) durch (600|50) bis (1 200|25); er verläuft oberhalb des Graphen von f.](fig:loesung-salzmenge)
+
+      *Im Hinblick auf die Punktevergabe ist es erforderlich, dass der Graph der Exponentialfunktion* $g$ *durch die Punkte* $(0 \mid 100)$ *und* $(600 \mid 50)$ *geht.*
+    topic: "3.5"
+    suggested: [topic]

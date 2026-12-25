@@ -1,0 +1,119 @@
+title: Lärm
+figures:
+  venn: {page: 14, box: [197, 302, 442, 500]}
+  loesung-venn: {from: LO, page: 11, box: [200, 128, 444, 324]}
+  koordinatensystem: {page: 15, box: [147, 248, 492, 395]}
+  loesung-graph: {from: LO, page: 12, box: [150, 55, 492, 202]}
+  sektoren: {page: 16, box: [245, 146, 395, 294]}
+  loesung-sektoren: {from: LO, page: 12, box: [247, 630, 397, 778]}
+items:
+  - id: a1
+    text: |
+      Eine Gruppe von 61 Personen wurde zu Lärmstörungen im Alltag befragt.
+
+      Als Lärmquellen standen zur Auswahl:
+
+      - Lärm aus Nachbarwohnungen ($N$)
+      - Lärm von Straßenverkehr ($S$)
+      - Lärm von Baustellen ($B$)
+
+      Dabei waren Mehrfachnennungen bzw. auch die Angabe, sich nicht durch die angegebenen Lärmquellen gestört zu fühlen, möglich.
+      Die Ergebnisse sind im nachstehenden Venn-Diagramm dargestellt.
+
+      ![Venn-Diagramm mit drei einander überlappenden Ellipsen: S oben, N links unten, B rechts unten. Anzahlen in den Bereichen: nur S 2, nur N 6, nur B 8, Überlappung von N und S ohne die Mitte 7, Überlappung von S und B ohne die Mitte 1, Überlappung von N und B ohne die Mitte 10, Mitte 15, außerhalb aller Ellipsen 12.](fig:venn)
+    prompt: Kennzeichnen Sie in der obigen Abbildung die Menge $(N \cap S) \backslash B$.
+    type: self_assessed
+    solution: "![Grau markiert ist der Bereich mit der Zahl 7, die Überlappung von N und S ohne den Teil, der auch in B liegt.](fig:loesung-venn)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      David behauptet: „Aus dem Venn-Diagramm kann man ablesen, dass nur 1 Person angibt, dass sie sowohl durch Lärm von Baustellen als auch durch Lärm von Straßenverkehr gestört wird.“
+    prompt: Erklären Sie, warum diese Behauptung falsch ist.
+    type: self_assessed
+    solution: Insgesamt fühlen sich 16 Personen sowohl durch Lärm von Baustellen als auch durch Lärm von Straßenverkehr gestört, weil auch die 15 Personen der Menge $S \cap B \cap N$ durch diese Beschreibung erfasst sind.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    text: Eine der befragten Personen wird zufällig ausgewählt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass diese Person angegeben hat, dass sie nur durch Lärm aus Nachbarwohnungen gestört wird.
+    type: number
+    sentence: __1__
+    correct: [0.098..0.1]
+    solution: |
+      $\dfrac{6}{61} = 0,098...$
+
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person nur durch Lärm aus Nachbarwohnungen gestört wird, beträgt rund 10 %.
+    topic: "5.3"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Laura steht 1 m von einem Lautsprecher entfernt und fühlt sich durch den hohen Schallpegel von 110 Dezibel (dB) gestört. Daher beschließt sie, sich vom Lautsprecher zu entfernen.
+
+      Die Funktion $L$ beschreibt den Schallpegel in Abhängigkeit von der Entfernung $r$ von diesem Lautsprecher.
+
+      $L(r) = 110 - 20 \cdot \lg(r) \quad$ mit $\quad r \geq 1$
+
+      $r$ … Entfernung vom Lautsprecher in m
+      $L(r)$ … Schallpegel bei der Entfernung $r$ in dB
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der Funktion $L$ im Intervall $[1;\ 15]$ ein.
+
+      ![Leeres Koordinatensystem mit r von 1 bis 15 m und L(r) von 70 bis 120 dB.](fig:koordinatensystem)
+    type: self_assessed
+    solution: "![Der Graph von L beginnt bei (1|110) und fällt immer flacher werdend, etwa durch (2|104), (5|96) und (10|90) bis (15|86,5).](fig:loesung-graph)"
+    topic: B_P_3.3
+    suggested: [topic]
+  - id: b2
+    text: Laura möchte sich an einer Stelle aufhalten, an der der Lautsprecher einen Schallpegel von 75 dB erzeugt.
+    prompt: Berechnen Sie die Entfernung dieser Stelle vom Lautsprecher.
+    type: number
+    sentence: __1__ m
+    correct: [56..56.3]
+    solution: |
+      $75 = 110 - 20 \cdot \lg(r)$
+
+      Berechnung mittels Technologieeinsatz:
+      $r = 56,2...$
+      Die Entfernung beträgt rund 56 m.
+    topic: B_P_3.3
+    suggested: [topic, range]
+  - id: b3
+    text: |
+      Jonas behauptet: „Wenn ich meine Entfernung von 10 m auf 20 m vergrößere, dann sinkt der Schallpegel auf die Hälfte.“
+    prompt: Zeigen Sie, dass diese Behauptung falsch ist.
+    type: self_assessed
+    solution: |
+      $\dfrac{L(10)}{2} = 45$
+      $L(20) = 83,9...$
+
+      *Auch ein allgemeiner Nachweis, dass eine Verdoppelung der Entfernung nicht zu einer Halbierung des Schallpegels führt, ist als richtig zu werten.*
+    topic: B_P_3.3
+    suggested: [topic]
+  - id: b4
+    text: |
+      Elisabeth möchte die Gleichung $L = 110 - 20 \cdot \lg(r)$ nach $r$ umformen und führt folgende Umformung durch:
+
+      $\dfrac{L - 110}{-20} = \lg(r)$
+
+      $e^{\frac{L - 110}{-20}} = r$
+    prompt: Beschreiben Sie den Fehler, den Elisabeth bei der Umformung gemacht hat.
+    type: self_assessed
+    solution: |
+      Der dekadische Logarithmus $\lg$ ist die Umkehrfunktion der Exponentialfunktion mit der Basis 10, nicht mit der Basis $e$.
+
+      *oder:*
+
+      Elisabeth hat bei der Umformung anstelle der Basis 10 die Basis $e$ verwendet.
+    topic: "2.3"
+    suggested: [topic]
+  - id: c1
+    text: Im Jahr 2007 wurde in Kärnten eine Umfrage zur Lärmbelästigung durchgeführt. 9,7 % aller Befragten gaben an, dass sie sich „mittelmäßig“ gestört fühlen.
+    prompt: |
+      Kennzeichnen Sie im nachstehenden Diagramm denjenigen Sektor, der diesem Prozentsatz entspricht.
+
+      ![Kreisdiagramm mit fünf unbeschrifteten Sektoren. Von der waagrechten Linie nach rechts aus im Uhrzeigersinn betragen die Winkel etwa 8°, 13°, 35°, 46° und 258°.](fig:sektoren)
+    type: self_assessed
+    solution: "![Grau markiert ist der dritte Sektor im Uhrzeigersinn von der waagrechten Linie aus, mit einem Winkel von etwa 35°.](fig:loesung-sektoren)"
+    topic: "5.1"
+    suggested: [topic]

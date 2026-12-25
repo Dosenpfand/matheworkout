@@ -1,0 +1,140 @@
+title: Wasser
+figures:
+  saeulen: {page: 17, box: [142, 479, 502, 724]}
+  loesung-saeulen: {from: LO, page: 13, box: [145, 128, 506, 370]}
+  molekuel: {page: 19, box: [218, 94, 427, 258]}
+items:
+  - id: a1
+    text: |
+      Der durchschnittliche tägliche Wasserverbrauch pro Einwohner/in in Wien setzt sich folgendermaßen zusammen:
+
+      | | |
+      |:---|---:|
+      | Duschen, Baden | 44 L |
+      | WC-Spülung | 40 L |
+      | Wäschewaschen | 15 L |
+      | Körperpflege | 9 L |
+      | Geschirrspülen | 6 L |
+      | Kochen, Trinken | 3 L |
+      | Wohnungsreinigung | 8 L |
+      | Gartenbewässerung | 5 L |
+
+      *Datenquelle: https://www.wien.gv.at/wienwasser/verbrauch.html [04.06.2019].*
+
+      Der oben angegebene Wasserverbrauch wird in 4 Kategorien unterteilt:
+
+      - $K_1$: Duschen, Baden und Körperpflege
+      - $K_2$: WC-Spülung
+      - $K_3$: Kochen, Trinken
+      - $K_4$: Sonstiges (Wäschewaschen, Geschirrspülen, Wohnungsreinigung, Gartenbewässerung)
+    prompt: |
+      Vervollständigen Sie das nachstehende Säulendiagramm.
+
+      ![Säulendiagramm mit den Kategorien K₁ bis K₄ und dem täglichen Wasserverbrauch von 0 bis 60 Litern, Gitterabstand 2 Liter. Nur bei K₃ ist eine Säule eingezeichnet; sie hat die Höhe 3.](fig:saeulen)
+    type: self_assessed
+    solution: "![Die Säule bei K₁ hat die Höhe 53, bei K₂ 40, bei K₃ 3 und bei K₄ 34.](fig:loesung-saeulen)"
+    topic: "5.1"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Auf einer Website ist zu lesen:
+      „Aktuell liegt der weltweite jährliche Süßwasserbedarf bei geschätzt 4 370 km³, wobei die Grenze der nachhaltigen Nutzung mit 4 000 km³ angegeben wird.“
+    prompt: Berechnen Sie, um wie viel Prozent man den aktuellen Süßwasserbedarf reduzieren müsste, um die Grenze der nachhaltigen Nutzung zu erreichen.
+    type: number
+    sentence: um __1__ %
+    correct: [8.4..8.5]
+    solution: |
+      $\dfrac{370}{4\,370} = 0,0846... = 8,46...\ \%$
+
+      Man müsste den Süßwasserbedarf um rund 8,5 % reduzieren.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Der sogenannte *Earth Overshoot Day* („Welterschöpfungstag“) ist ein bestimmter Tag des Jahres, an dem die menschliche Nachfrage an natürlichen Ressourcen (wie zum Beispiel auch Süßwasser) die Kapazität der Erde in diesem Jahr übersteigt. Ab dem darauffolgenden Tag befindet sich die Menschheit in einem Defizit.
+
+      | Jahr | *Earth Overshoot Day* | Anzahl der Tage im Defizit |
+      |:---|:---:|:---:|
+      | 1990 | 10. Oktober | 82 |
+      | 1995 | 3. Oktober | 89 |
+      | 2000 | 22. September | 100 |
+      | 2005 | 24. August | 129 |
+      | 2010 | 6. August | 147 |
+      | 2015 | 3. August | 150 |
+      | 2016 | 3. August | 150 |
+      | 2017 | 30. Juli | 154 |
+
+      *Datenquelle: https://www.overshootday.org/newsroom/past-earth-overshoot-days/ [24.11.2021].*
+
+      Die Anzahl der Tage im Defizit soll in Abhängigkeit von der Zeit $t$ in Jahren beschrieben werden.
+    prompt: Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der zugehörigen linearen Funktion auf. Wählen Sie $t = 0$ für das Jahr 1990.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+
+      $f(t) = 2,885 \cdot t + 78,96$ *(Koeffizienten gerundet)*
+
+      $t$ … Zeit ab 1990 in Jahren
+      $f(t)$ … Anzahl der Tage im Defizit zur Zeit $t$
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b3
+    prompt: Argumentieren Sie mithilfe des Korrelationskoeffizienten, dass die lineare Regressionsfunktion ein geeignetes Modell darstellt, um die Entwicklung des *Earth Overshoot Day* zu beschreiben.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $r = 0,978...$
+
+      Da der Korrelationskoeffizient nahe bei 1 liegt, lässt sich ein linearer Zusammenhang zwischen diesen beiden Größen vermuten.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b4
+    prompt: Ermitteln Sie mithilfe dieses Modells, nach welcher Zeit $t$ sich die Menschheit 364 Tage im Defizit befindet.
+    type: number
+    sentence: $t =$ __1__ Jahre
+    correct: [98.6..99]
+    solution: |
+      $f(t) = 364$
+      $t = 98,7...$ Jahre
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In der nachstehenden Abbildung ist ein Wassermolekül ($\text{H}_2\text{O}$) bestehend aus zwei Wasserstoffatomen ($\text{H}$) und einem Sauerstoffatom ($\text{O}$) als gleichschenkeliges Dreieck dargestellt.
+
+      ![Dreieck mit den Eckpunkten H, H und O. Die beiden Seiten von O zu den Eckpunkten H haben jeweils die Länge w und schließen den Winkel 104,45° ein. Die Seite zwischen den beiden Eckpunkten H hat die Länge x. Der Winkel α liegt beim linken Eckpunkt H zwischen w und x.](fig:molekuel)
+
+      Es gilt: $w = 0,09584$ Nanometer (nm).
+    prompt: |
+      Tragen Sie die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+
+      $0,09584\ \text{nm} = 9,584 \cdot 10^{\boxed{\phantom{mm}}}\ \text{m}$
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [-11]
+    solution: $0,09584\ \text{nm} = 9,584 \cdot 10^{-11}\ \text{m}$
+    topic: "1.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie die Seitenlänge $x$.
+    type: number
+    sentence: $x =$ __1__ nm
+    correct: [0.15..0.152]
+    solution: |
+      $x = \sqrt{0,09584^2 + 0,09584^2 - 2 \cdot 0,09584^2 \cdot \cos(104,45°)} = 0,1515...$
+      $x = 0,1515...\ \text{nm}$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c3
+    prompt: Kreuzen Sie denjenigen Zusammenhang an, der im obigen Dreieck **nicht** gilt.
+    type: choice
+    pick: 1
+    options:
+      - $2 \cdot \alpha = 180° - 104,45°$
+      - $\dfrac{w}{\sin(\alpha)} = \dfrac{x}{\sin(104,45°)}$
+      - $w^2 = x^2 + w^2 - 2 \cdot x \cdot w \cdot \cos(\alpha)$
+      - $\cos(\alpha) = \dfrac{x}{2 \cdot w}$
+      - $\sin(\alpha) = \dfrac{w}{x}$
+    correct: [5]
+    topic: B_P_2.2
+    suggested: [topic]
