@@ -1,0 +1,56 @@
+title: Fahrzeiten
+text: Sophie und Anna pendeln täglich zum Arbeitsplatz. Ihre Fahrzeiten werden als normalverteilt angenommen.
+figures:
+  dichte: {page: 3, box: [170, 550, 475, 695]}
+items:
+  - id: a1
+    text: |
+      Die normalverteilte Zufallsvariable $X$ beschreibt die Fahrzeit von Sophie. Der Erwartungswert beträgt $\mu = 40\ \text{min}$. Die zugehörige Dichtefunktion wird mit $f$ bezeichnet.
+
+      Es wird folgendes Ereignis $E$ betrachtet:
+      $E$ … Sophies Fahrzeit ist um mindestens 5 min länger als $\mu$ und um höchstens 10 min länger als $\mu$
+    prompt: |
+      Vervollständigen Sie die nachstehende Formel durch Eintragen der fehlenden Zahlen in die dafür vorgesehenen Kästchen.
+
+      $P(E) = \displaystyle\int_{\boxed{\phantom{mm}}}^{\boxed{\phantom{mm}}} f(x) \, \mathrm{d}x$
+
+      $x$ … Fahrzeit in min
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [50, 45]
+    solution: |
+      $P(E) = \displaystyle\int_{45}^{50} f(x) \, \mathrm{d}x$
+
+      *Auch der folgende Ausdruck ist im Hinblick auf die Punktevergabe als richtig zu werten:*
+
+      $P(E) = \displaystyle\int_{\mu + 5}^{\mu + 10} f(x) \, \mathrm{d}x$
+    topic: "5.6"
+    suggested: [topic]
+  - id: b1
+    text: Die Fahrzeit von Anna wird durch die normalverteilte Zufallsvariable $Y$ mit dem Erwartungswert $\mu = 37\ \text{min}$ und der Standardabweichung $\sigma = 3,5\ \text{min}$ modelliert.
+    prompt: Berechnen Sie dasjenige um $\mu$ symmetrische Intervall, in dem eine zufällig ausgewählte Fahrzeit mit einer Wahrscheinlichkeit von 90 % liegt.
+    type: number
+    sentence: "[__1__ min; __2__ min]"
+    correct: [31.2..31.3, 42.7..42.8]
+    solution: |
+      $P(\mu - a < Y < \mu + a) = 0,9$
+
+      Berechnung mittels Technologieeinsatz:
+      $[31,24...\ \text{min};\ 42,75...\ \text{min}]$
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      In der nachstehenden Abbildung ist der Graph der zugehörigen Dichtefunktion dargestellt.
+
+      ![Glockenförmiger Graph über einer waagrechten Achse mit der Fahrzeit in min von 26 bis 52 in Schritten von 2. Der höchste Punkt liegt bei 37. Bei 40 führt eine senkrechte Strecke von der Achse zum Graphen; die Fläche rechts davon zwischen Graph und Achse ist grau. Ab etwa 48 ist der Graph von der Achse kaum mehr zu unterscheiden.](fig:dichte)
+    prompt: Interpretieren Sie den Inhalt der grau markierten Fläche im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Der Inhalt der grau markierten Fläche entspricht der Wahrscheinlichkeit, dass Annas Fahrzeit mindestens 40 min beträgt.
+
+      *Auch eine Interpretation mit mindestens 40 min und höchstens 48 min ist als richtig zu werten.*
+    topic: "5.6"
+    suggested: [topic]

@@ -1,0 +1,73 @@
+title: Im Kino
+figures:
+  baum: {page: 4, box: [105, 328, 540, 490]}
+  loesung-baum: {from: LO, page: 5, box: [105, 262, 540, 415]}
+  sehwinkel: {page: 5, box: [200, 98, 445, 268]}
+items:
+  - id: a1
+    text: |
+      Eine bestimmte Kinovorstellung wird ausschließlich von Erwachsenen und Kindern, insgesamt 76 Personen, besucht.
+      Die Hälfte der Erwachsenen und 75 % der Kinder konsumieren während dieser Kinovorstellung Getränke. Insgesamt konsumieren 50 Personen während dieser Kinovorstellung Getränke.
+
+      $x$ … Anzahl der Erwachsenen in dieser Kinovorstellung
+      $y$ … Anzahl der Kinder in dieser Kinovorstellung
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung von $x$ und $y$.
+    type: self_assessed
+    solution: |
+      I: $x + y = 76$
+      II: $\dfrac{1}{2} \cdot x + \dfrac{3}{4} \cdot y = 50$
+    topic: "2.7"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für eine andere Kinovorstellung sind die Wahrscheinlichkeiten, dass eine zufällig ausgewählte Person ein Getränk oder Popcorn konsumiert, im nachstehenden Baumdiagramm dargestellt.
+
+      ![Zweistufiges Baumdiagramm. Erste Stufe: Getränk mit der Wahrscheinlichkeit p, kein Getränk mit leerem Kästchen. Nach Getränk: Popcorn 0,7, kein Popcorn mit leerem Kästchen. Nach kein Getränk: Popcorn 0,2, kein Popcorn mit leerem Kästchen.](fig:baum)
+    prompt: Tragen Sie im obigen Baumdiagramm die fehlenden Wahrscheinlichkeiten in die dafür vorgesehenen Kästchen ein.
+    type: self_assessed
+    solution: |
+      ![Erste Stufe: Getränk p, kein Getränk 1 − p. Nach Getränk: Popcorn 0,7, kein Popcorn 0,3. Nach kein Getränk: Popcorn 0,2, kein Popcorn 0,8.](fig:loesung-baum)
+
+      *Auch ein Eintragen der Zahl* 0,25 *anstelle von* $1 - p$ *ist als richtig zu werten.*
+    topic: "5.4"
+    suggested: [topic]
+  - id: b2
+    text: Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person ein Getränk und Popcorn konsumiert, beträgt 52,5 %.
+    prompt: Berechnen Sie $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.75]
+    solution: |
+      $p \cdot 0,7 = 0,525$
+      $p = 0,75$
+    topic: "5.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Leon sieht von seinem Sitzplatz aus die Leinwand mit der Höhe $h$ unter einem bestimmten Sehwinkel (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Vom Auge einer Person links geht eine waagrechte Strecke der Länge e im rechten Winkel zur senkrechten Leinwand der Höhe h. Zwei weitere Strecken führen vom Auge zum oberen und zum unteren Ende der Leinwand. Der Winkel zwischen e und der oberen Strecke ist α, der Winkel zwischen e und der unteren Strecke ist β. x ist die Länge des Leinwandteils unterhalb von e.](fig:sehwinkel)
+    prompt: Kreuzen Sie die in jedem Fall richtige Formel an.
+    type: choice
+    pick: 1
+    options:
+      - $h = e \cdot (\tan(\alpha) + \tan(\beta))$
+      - $\alpha = \arctan\left(\dfrac{e}{x}\right)$
+      - $e = x \cdot \tan(\alpha)$
+      - $x = h - e \cdot \tan(\beta)$
+      - $\beta = \arctan\left(\dfrac{h - x}{e}\right)$
+    correct: [1]
+    topic: "2.12"
+    suggested: [topic]
+  - id: c2
+    text: "Es gilt: $e = 10\\ \\text{m}$, $x = 4\\ \\text{m}$, $h = 6\\ \\text{m}$"
+    prompt: Berechnen Sie den Sehwinkel, unter dem Leon die Leinwand sieht.
+    type: number
+    sentence: "Sehwinkel: __1__ °"
+    correct: [33..33.2]
+    solution: |
+      $\alpha + \beta = \arctan\left(\dfrac{h - x}{e}\right) + \arctan\left(\dfrac{x}{e}\right) = \arctan\left(\dfrac{6 - 4}{10}\right) + \arctan\left(\dfrac{4}{10}\right) = 33,1...°$
+
+      Der Sehwinkel beträgt rund 33°.
+    topic: "2.12"
+    suggested: [topic, range]

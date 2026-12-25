@@ -1,0 +1,57 @@
+title: Swimmingpools
+figures:
+  achtformpool: {page: 11, box: [205, 262, 435, 395]}
+items:
+  - id: a1
+    text: Lauras Pool hat die Form eines Drehzylinders. Dieser Pool hat einen Innendurchmesser von 4 m und eine Höhe von 130 cm. Er ist zu 90 % mit Wasser befüllt.
+    prompt: Berechnen Sie das Volumen des Wassers in Lauras Pool in Litern.
+    type: number
+    sentence: __1__ L
+    correct: [14700..14703]
+    solution: |
+      $V = 20^2 \cdot \pi \cdot 13 \cdot 0,9 = 14\,702,6...$
+
+      Das Volumen des Wassers in Lauras Pool beträgt rund 14 703 L.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Martin hat einen sogenannten *Achtformpool*. Die Form eines solchen Achtformpools in der Ansicht von oben besteht aus zwei Kreisbögen (siehe nachstehende Abbildung).
+
+      ![Zwei gleich große Kreisbögen nebeneinander, die einander in zwei Punkten treffen, einer senkrecht über dem anderen. Vom Mittelpunkt des linken Kreisbogens führt je eine Strecke der Länge r zu diesen beiden Punkten. Der Winkel zwischen den beiden Strecken, der auf der linken, vom anderen Kreisbogen abgewandten Seite liegt, ist grau und beträgt 290°. x ist der Abstand der beiden Punkte.](fig:achtformpool)
+    prompt: |
+      Stellen Sie mithilfe von $r$ eine Formel zur Berechnung von $x$ auf.
+
+      $x =$ ?
+    type: self_assessed
+    solution: |
+      $x = 2 \cdot r \cdot \sin(35°)$
+
+      *oder:*
+
+      $x = 1,147... \cdot r$
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Zur Reinigung des Wassers in einem Pool werden eine Wasserpumpe und ein Sandfilter verwendet.
+
+      Dabei gilt:
+
+      $v = \dfrac{P}{r^2 \cdot \pi}$
+      $P$ … Leistung der Wasserpumpe in m³/s
+      $r$ … Radius des Sandfilters in m
+      $v$ … Durchflussgeschwindigkeit des Wassers in m/s
+    prompt: Ordnen Sie den beiden Satzanfängen jeweils eine Fortsetzung aus A bis D so zu, dass zutreffende Aussagen entstehen.
+    type: match
+    rows:
+      - Wenn $P$ bei konstantem $r$ um 20 % erhöht wird,
+      - Wenn $r$ bei konstantem $P$ um 20 % verringert wird,
+    options:
+      - nimmt $v$ um 20 % zu.
+      - nimmt $v$ um rund 56 % zu.
+      - nimmt $v$ um 44 % ab.
+      - nimmt $v$ um 20 % ab.
+    correct: [A, B]
+    topic: "2.6"
+    suggested: [topic]

@@ -1,0 +1,73 @@
+title: Erderwärmung
+text: |
+  Für jedes Jahr im Zeitraum von 1980 bis 2018 wurde die Abweichung der weltweiten Durchschnittstemperatur dieses Jahres von der weltweiten Durchschnittstemperatur im 20. Jahrhundert ermittelt. Die Ergebnisse wurden in der unten stehenden Abbildung in Form eines Säulendiagramms dargestellt.
+  Solche Abweichungen werden als *Temperaturanomalie* bezeichnet.
+
+  Auf Basis der ermittelten Daten wurden die zwei verschiedenen Modellfunktionen $E$ und $Q$ für die zeitliche Entwicklung der Temperaturanomalie erstellt. Die Graphen von $E$ und $Q$ sind in der Abbildung ebenfalls dargestellt.
+
+  ![Säulendiagramm der Temperaturanomalie in °C für jedes Jahr von 1980 bis 2018, abgelesen etwa: 1980 0,28, 1985 0,16, 1990 0,45, 1995 0,47, 1998 0,65, 2000 0,42, 2005 0,67, 2010 0,72, 2014 0,74, 2015 0,93, 2016 0,99, 2017 0,91, 2018 0,82; alle übrigen Säulen liegen zwischen 0,16 und 0,7. Darüber die Graphen von E (durchgezogen) durch etwa (0 | 0,23), (30 | 0,68), (40 | 0,98) und (50 | 1,41) und von Q (strichliert) durch etwa (0 | 0,24), (30 | 0,69), (40 | 0,95), (50 | 1,25) und (60 | 1,62).](fig:anomalie)
+
+  $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1980
+  $E(t), Q(t)$ … (modellhafte) Temperaturanomalie zur Zeit $t$ in °C
+figures:
+  anomalie: {page: 8, box: [120, 276, 505, 592]}
+  boxplot: {page: 8, box: [130, 684, 515, 778]}
+  loesung-boxplot: {from: LO, page: 7, box: [130, 126, 515, 218]}
+items:
+  - id: a1
+    text: |
+      Aus den Daten zur Temperaturanomalie in den Jahren 1980 bis 2018 soll ein Boxplot erstellt werden. In der nachstehenden Abbildung ist ein Teil dieses Boxplots eingezeichnet.
+
+      ![Unvollständiger Boxplot über einer Achse mit der Temperaturanomalie in °C von 0 bis 1,5. Eingezeichnet sind das linke Ende bei 0,16, die Box von 0,33 bis 0,66 und der Strich in der Box bei 0,54. Rechts von der Box ist nichts eingezeichnet.](fig:boxplot)
+    prompt: Vervollständigen Sie den obigen Boxplot unter Verwendung der Daten aus dem obigen Säulendiagramm.
+    type: self_assessed
+    solution: |
+      ![Von der Box geht eine waagrechte Linie nach rechts bis zum rechten Ende des Boxplots bei 0,99.](fig:loesung-boxplot)
+
+      *Toleranzbereich für das Maximum:* $[0,95;\ 1]$
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: Die Funktion $E$ ist eine Exponentialfunktion, die Funktion $Q$ ist eine quadratische Funktion.
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die Funktion $E$ ist streng monoton steigend.
+      - "Es gilt: $E'(55) > Q'(55)$"
+      - Der Graph der Funktion $E$ ist negativ gekrümmt.
+      - Die 2. Ableitungsfunktion $E''$ ist eine Exponentialfunktion.
+      - Die 1. Ableitungsfunktion $Q'$ ist eine lineare Funktion.
+    correct: [3]
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für die Funktion $E$ gilt:
+
+      $E(t) = 0,23 \cdot 1,037^t$
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1980
+      $E(t)$ … (modellhafte) Temperaturanomalie zur Zeit $t$ in °C
+    prompt: Interpretieren Sie die Zahl 1,037 im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Die Temperaturanomalie nimmt gemäß der Funktion $E$ um 3,7 % pro Jahr im Vergleich zum jeweiligen Vorjahr zu.
+
+      *oder:*
+
+      1,037 ist derjenige Faktor, um den die Temperaturanomalie pro Jahr gemäß der Funktion $E$ im Vergleich zum jeweiligen Vorjahr zunimmt.
+    topic: "3.5"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie mithilfe der Funktion $E$, nach welcher Zeit die Temperaturanomalie 2,5 °C beträgt.
+    type: number
+    sentence: Nach __1__ Jahren
+    correct: [65.6..66]
+    solution: |
+      $E(t) = 2,5$ *oder* $0,23 \cdot 1,037^t = 2,5$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 65,6...$
+      Nach rund 66 Jahren beträgt die Temperaturanomalie 2,5 °C.
+    topic: "2.10"
+    suggested: [topic, range]

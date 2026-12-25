@@ -1,0 +1,79 @@
+title: Zugfahrt
+figures:
+  wege: {page: 6, box: [180, 243, 460, 425]}
+  geschwindigkeit: {page: 7, box: [130, 304, 515, 498]}
+items:
+  - id: a1
+    text: |
+      Die Stadt Hall liegt auf der Strecke zwischen Innsbruck und Salzburg und ist 12 km von Innsbruck entfernt. Um 8:00 Uhr fährt in Hall ein Güterzug in Richtung Salzburg ab.
+      Einige Zeit später fährt in Innsbruck ein Schnellzug ebenfalls in Richtung Salzburg ab.
+
+      In der nachstehenden Abbildung sind die Graphen der Weg-Zeit-Funktionen der beiden Züge dargestellt. Dabei wird modellhaft angenommen, dass die jeweilige Geschwindigkeit der beiden Züge während ihrer Fahrt konstant ist.
+
+      ![Zwei steigende Geraden, waagrecht die Zeit ab 8:00 Uhr in h von 0 bis 1, senkrecht die Entfernung von Innsbruck in km von 0 bis 60. s_G verläuft durch (0 | 12), (0,2 | 20) und (0,7 | 40). s_S beginnt bei (0,2 | 0) und verläuft durch (0,7 | 40).](fig:wege)
+
+      Die Fahrt des Güterzugs wird durch die Weg-Zeit-Funktion $s_\text{G}$ beschrieben.
+      Die Fahrt des Schnellzugs wird durch die Weg-Zeit-Funktion $s_\text{S}$ beschrieben.
+
+      $t$ … Zeit ab 8:00 Uhr in h
+      $s_\text{G}(t)$ … Entfernung des Güterzugs von Innsbruck zur Zeit $t$ in km
+      $s_\text{S}(t)$ … Entfernung des Schnellzugs von Innsbruck zur Zeit $t$ in km
+    prompt: Stellen Sie eine Gleichung der Weg-Zeit-Funktion $s_\text{G}$ auf.
+    type: self_assessed
+    solution: $s_\text{G}(t) = 40 \cdot t + 12$
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Der Schnellzug fährt um 8:12 Uhr ab.
+      - Die Geschwindigkeit des Schnellzugs beträgt 80 km/h.
+      - Der Schnellzug holt nach 40 km Fahrt den Güterzug ein.
+      - Der Schnellzug holt eine halbe Stunde nach seiner Abfahrt den Güterzug ein.
+      - Zum Zeitpunkt der Abfahrt des Schnellzugs hat der Güterzug einen Vorsprung von 12 km.
+    correct: [5]
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein bestimmter Zug fährt ohne Zwischenstopp von Innsbruck nach Völs. Die Fahrzeit beträgt 4 min.
+
+      Der zurückgelegte Weg lässt sich näherungsweise durch die Weg-Zeit-Funktion $s$ beschreiben.
+
+      $s(t) = -0,12 \cdot t^3 + 0,72 \cdot t^2$ mit $0 \leq t \leq 4$
+      $t$ … Zeit nach der Abfahrt in min
+      $s(t)$ … zurückgelegter Weg zur Zeit $t$ in km
+    prompt: Zeigen Sie, dass dieser Zug nach 4 min stillsteht.
+    type: self_assessed
+    solution: |
+      $s'(t) = -0,36 \cdot t^2 + 1,44 \cdot t$
+      $s'(4) = -0,36 \cdot 4^2 + 1,44 \cdot 4 = 0$
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie die maximale Geschwindigkeit dieses Zuges in km/h.
+    type: number
+    sentence: __1__ km/h
+    correct: [86.4]
+    solution: |
+      $s''(t) = -0,72 \cdot t + 1,44$
+      $s''(t) = 0$ *oder* $-0,72 \cdot t + 1,44 = 0$
+      $t = 2$
+      $s'(2) = 1,44$
+      $1,44\ \text{km/min} = 86,4\ \text{km/h}$
+
+      Die maximale Geschwindigkeit des Zuges beträgt 86,4 km/h.
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Der Graph der Geschwindigkeit-Zeit-Funktion $v$ eines anderen Zuges ist in der nachstehenden Abbildung modellhaft dargestellt.
+
+      ![Graph von v, waagrecht t in s von 0 bis 280, senkrecht v(t) in m/s von 0 bis 60. Der Graph steigt vom Ursprung aus immer flacher und verläuft etwa durch (60 | 27), (120 | 42), (180 | 50) und (280 | 56). Die Fläche zwischen dem Graphen und der t-Achse von t = 120 bis t = 180 ist grau.](fig:geschwindigkeit)
+    prompt: Interpretieren Sie den Inhalt der in der obigen Abbildung grau markierten Fläche im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Inhalt der grau markierten Fläche gibt die Länge des Weges an, den dieser Zug im Zeitintervall $[120;\ 180]$ zurücklegt.
+    topic: "4.8"
+    suggested: [topic]

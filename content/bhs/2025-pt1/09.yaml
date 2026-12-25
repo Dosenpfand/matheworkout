@@ -1,0 +1,91 @@
+title: Windräder
+figures:
+  foto: {page: 18, box: [370, 360, 567, 587]}
+  windrad: {page: 19, box: [217, 273, 316, 436]}
+  skizze: {page: 19, box: [326, 275, 430, 385]}
+items:
+  - id: a1
+    text: |
+      Windräder können unterschiedliche Anzahlen an Rotorblättern aufweisen. Die jeweilige Anzahl der Rotorblätter verschiedener Windräder kann durch die Folge $(f_n)$ beschrieben werden.
+
+      Dabei gilt: $f_1 = 2$ und $f_2 = 3$
+
+      Max nimmt an, dass $(f_n)$ eine geometrische Folge ist.
+    prompt: Zeigen Sie, dass das Folgenglied $f_3$ gemäß diesem Modell nicht ganzzahlig ist.
+    type: self_assessed
+    solution: |
+      $f_3 = \dfrac{3}{2} \cdot 3 = 4,5$
+
+      Das Folgenglied $f_3$ ist gemäß diesem Modell nicht ganzzahlig.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    text: Michaela nimmt an, dass $(f_n)$ eine arithmetische Folge ist.
+    prompt: Erstellen Sie ein rekursives Bildungsgesetz für diese arithmetische Folge.
+    type: self_assessed
+    solution: |
+      $f_{n+1} = f_n + 1$ mit $f_1 = 2$
+
+      *Der Punkt ist auch dann zu vergeben, wenn das Startglied $f_1$ nicht angegeben ist.*
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein Hobby-Handwerker plant den Bau von Western-Windrädern mit unterschiedlichen Anzahlen an Rotorblättern.
+
+      ![Foto eines Western-Windrads: ein Rad aus vielen schmalen Rotorblättern mit einer Windfahne auf einem hohen Gittermast, dahinter flaches Land.](fig:foto)
+
+      *Bildquelle: Agnes Monkelbaan – own work, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Goingarijp.\_(actm)\_02.jpg#/media/File:Goingarijp.\_(actm)\_01.jpg [25.04.2023].*
+
+      Die Anzahlen der Rotorblätter lassen sich mithilfe der arithmetischen Folge $(w_n)$ beschreiben.
+
+      $w_n = 5 \cdot (n + 3)$
+
+      Dieses Bildungsgesetz soll in einer anderen Form dargestellt werden.
+    prompt: Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: $w_n =$ __1__ $+\ (n - 1)\ \cdot$ __2__
+    correct: [20, 5]
+    solution: $w_n = 20 + (n - 1) \cdot 5$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Sabine teilt die Windräder in einer bestimmten Region nach mehreren Merkmalen ein.
+
+      $D$ … Menge der Windräder mit genau 3 Rotorblättern
+      $V$ … Menge der Windräder mit genau 4 Rotorblättern
+      $S$ … Menge der Windräder, die Strom erzeugen
+      $M$ … Menge der Windräder, die Mehl mahlen
+
+      Für die Windräder in dieser Region gilt: $M \subseteq V$
+    prompt: Interpretieren Sie diese Aussage im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Alle Windräder, die Mehl mahlen, haben genau 4 Rotorblätter.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: d1
+    text: |
+      In den nachstehenden Abbildungen ist ein bestimmtes Windrad mit 3 Rotorblättern dargestellt.
+
+      ![Foto eines Windrads auf einem hohen Mast; die 3 Rotorblätter sind mit schwarzen Strecken nachgezeichnet.](fig:windrad)
+
+      *Bildquelle: BMBWF*
+
+      ![Skizze der 3 Rotorblätter: Von einem Punkt gehen drei Strecken der Länge r aus. Zwei davon schließen den Winkel α ein, ihre Endpunkte sind durch eine Strecke der Länge a verbunden.](fig:skizze)
+
+      Für dieses Windrad gilt:
+      $\alpha = 120°$
+      $a = 60,62\ \text{m}$
+    prompt: Berechnen Sie den Radius $r$.
+    type: number
+    sentence: $r =$ __1__ m
+    correct: [34.9..35]
+    solution: |
+      $60,62^2 = 2 \cdot r^2 - 2 \cdot r^2 \cdot \cos(120°)$
+
+      Berechnung mittels Technologieeinsatz:
+      $r = 34,99...$
+      Der Radius beträgt rund 35 m.
+    topic: B_P_2.2
+    suggested: [topic, range]

@@ -1,0 +1,118 @@
+title: James Bond
+text: James Bond ist ein erfundener britischer Geheimagent. In den bisher veröffentlichten James-Bond-Filmen spielten verschiedene Schauspieler die Rolle dieses Geheimagenten.
+figures:
+  mengen: {page: 12, box: [75, 215, 298, 410]}
+  loesung-mengen: {from: LO, page: 10, box: [205, 125, 435, 318]}
+  anzahlen: {page: 13, box: [200, 203, 430, 395]}
+  loesung-anzahlen: {from: LO, page: 10, box: [205, 330, 435, 520]}
+items:
+  - id: a1
+    text: |
+      Die Menge $G$ aller James-Bond-Filme wird gemäß dem nachstehenden Venn-Diagramm eingeteilt.
+
+      ![Venn-Diagramm mit der Grundmenge G als Rechteck und den drei einander überschneidenden Mengen S (oben), O (links unten) und A (rechts unten).](fig:mengen)
+
+      $G$ … Menge aller James-Bond-Filme
+      $O$ … Menge der James-Bond-Filme, die einen Oscar gewonnen haben
+      $S$ … Menge der James-Bond-Filme, die einen Schauplatz in Österreich haben
+      $A$ … Menge der James-Bond-Filme, in denen James Bond ein Auto der Marke *Aston Martin* fährt
+
+      Der Film *Im Geheimdienst Ihrer Majestät* hat einen Schauplatz in Österreich, James Bond fährt darin ein Auto der Marke *Aston Martin*, aber der Film hat keinen Oscar gewonnen.
+    prompt: Markieren Sie im obigen Venn-Diagramm denjenigen Bereich, in dem der Film *Im Geheimdienst Ihrer Majestät* liegt.
+    type: self_assessed
+    solution: "![Markiert ist der Bereich, in dem S und A einander überschneiden, ohne den Teil, der auch zu O gehört.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      Bis zum Jahr 2020 wurden insgesamt 24 James-Bond-Filme veröffentlicht.
+
+      Genau 1 Film hat sowohl einen Schauplatz in Österreich als auch einen Oscar gewonnen und James Bond fährt darin ein Auto der Marke *Aston Martin*.
+
+      Insgesamt haben 4 verschiedene James-Bond-Filme einen Oscar gewonnen.
+    prompt: |
+      Tragen Sie in das nachstehende Venn-Diagramm die fehlenden drei Zahlen in die dafür vorgesehenen Kästchen ein.
+
+      ![Venn-Diagramm mit der Grundmenge G und den Mengen S (oben), O (links unten) und A (rechts unten). Nur S: 1, nur A: 6, S und O ohne A: 0, S und A ohne O: 3, O und A ohne S: 3. Leere Kästchen stehen links oben außerhalb der drei Mengen, im Bereich nur von O und in der Mitte, wo alle drei Mengen einander überschneiden.](fig:anzahlen)
+    type: number
+    sentence: |
+      Kästchen links oben, außerhalb der drei Mengen: __1__
+      Kästchen im Bereich nur von $O$: __2__
+      Kästchen in der Mitte: __3__
+    correct: [10, 0, 1]
+    solution: "![Im Kästchen links oben außerhalb der drei Mengen steht 10, im Bereich nur von O steht 0 und in der Mitte steht 1.](fig:loesung-anzahlen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: Geben Sie die Anzahl derjenigen James-Bond-Filme an, die einen Schauplatz in Österreich haben.
+    type: number
+    sentence: __1__
+    correct: [5]
+    solution: "5"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle sind die Einspielergebnisse einiger ausgewählter James-Bond-Filme seit 1985 angegeben.
+
+      | Filmtitel | Jahr | Einspielergebnis in Mio. US-Dollar |
+      |:---|:---:|:---:|
+      | *Im Angesicht des Todes* | 1985 | 157,8 |
+      | *Lizenz zum Töten* | 1989 | 156,2 |
+      | *Der Morgen stirbt nie* | 1997 | 346,6 |
+      | *Stirb an einem anderen Tag* | 2002 | 456,0 |
+      | *Casino Royale* | 2006 | 599,2 |
+      | *Skyfall* | 2012 | 1 108,6 |
+
+      Die zeitliche Entwicklung der Einspielergebnisse soll mithilfe der Daten aus der obigen Tabelle in einem einfachen Modell durch die lineare Funktion $f$ beschrieben werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1985
+      $f(t)$ … Einspielergebnis zur Zeit $t$ in Mio. US-Dollar
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: $f(t) = 32,20 \cdot t + 36,01$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, um wie viel Prozent das tatsächliche Einspielergebnis des Films *Skyfall* über dem mit der Funktion $f$ berechneten Einspielergebnis liegt.
+    type: number
+    sentence: __1__ %
+    correct: [22..22.5]
+    solution: |
+      $\dfrac{1\,108,6 - f(27)}{f(27)} = \dfrac{1\,108,6 - 905,456...}{905,456...} = 0,224...$
+
+      Das tatsächliche Einspielergebnis des Films *Skyfall* liegt rund 22 % über dem mit der Funktion $f$ berechneten Einspielergebnis.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In den insgesamt 24 bis zum Jahr 2020 veröffentlichten James-Bond-Filmen spielte der Schauspieler Sean Connery 6-mal die Rolle des James Bond.
+
+      Für einen Filmabend werden 3 verschiedene James-Bond-Filme nach dem Zufallsprinzip ausgewählt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass in mindestens 1 ausgewählten Film Sean Connery die Rolle des James Bond spielt.
+    type: number
+    sentence: __1__
+    correct: [0.596..0.6]
+    solution: |
+      $1 - \dfrac{18}{24} \cdot \dfrac{17}{23} \cdot \dfrac{16}{22} = 0,596...$
+
+      Die Wahrscheinlichkeit beträgt rund 60 %.
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      In der nachstehenden Tabelle ist für jeden der 24 Filme die Anzahl der Autos, mit denen James Bond fährt, angegeben.
+
+      | Anzahl der Autos pro Film | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Filme | 5 | 6 | 8 | 3 | 0 | 1 | 1 |
+    prompt: Ermitteln Sie den Erwartungswert für die Anzahl der Autos, mit denen James Bond in einem zufällig ausgewählten Film fährt.
+    type: number
+    sentence: "Erwartungswert: __1__"
+    correct: [2.75]
+    solution: $1 \cdot \dfrac{5}{24} + 2 \cdot \dfrac{6}{24} + 3 \cdot \dfrac{8}{24} + 4 \cdot \dfrac{3}{24} + 6 \cdot \dfrac{1}{24} + 7 \cdot \dfrac{1}{24} = 2,75$
+    topic: B_P_5.2
+    suggested: [topic]

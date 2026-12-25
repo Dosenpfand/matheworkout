@@ -1,0 +1,73 @@
+title: Kunststoff
+items:
+  - id: a1
+    text: |
+      In einem einfachen Modell wird angenommen:
+      Die Menge an Kunststoffmüll in Österreich ist im Zeitraum von 1994 bis 2012 pro Jahr um 0,8 % im Vergleich zum jeweiligen Vorjahr gestiegen. Im Jahr 2012 betrug die Menge an Kunststoffmüll in Österreich rund 875 000 Tonnen.
+    prompt: Berechnen Sie die Menge an Kunststoffmüll in Österreich im Jahr 1994.
+    type: number
+    sentence: __1__ Tonnen
+    correct: [758000..758100]
+    solution: |
+      $\dfrac{875\,000}{1,008^{18}} = 758\,085,9...$
+
+      Im Jahr 1994 betrug die Menge an Kunststoffmüll in Österreich rund 758 000 Tonnen.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle sind die jährlichen weltweiten Produktionsmengen an Kunststoff für drei ausgewählte Jahre angegeben.
+
+      | Jahr | 1976 | 1989 | 2002 |
+      |:---|:---:|:---:|:---:|
+      | Produktionsmenge in Millionen Tonnen | 50 | 100 | 200 |
+
+      Chris behauptet: „Die zeitliche Entwicklung der Produktionsmenge im Zeitraum von 1976 bis 2002 kann durch eine lineare Funktion beschrieben werden.“
+    prompt: Zeigen Sie, dass die Behauptung von Chris falsch ist.
+    type: self_assessed
+    solution: |
+      $g(t) = k \cdot t + d$
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1976
+      $g(t)$ … Produktionsmenge zur Zeit $t$ in Millionen Tonnen
+
+      $d = 50$
+      $k = \dfrac{100 - 50}{1989 - 1976} = \dfrac{50}{13}$
+      $g(t) = \dfrac{50}{13} \cdot t + 50$
+      $g(26) = 150 \neq 200$
+
+      Daher kann die zeitliche Entwicklung der Produktionsmenge in diesem Zeitraum nicht durch eine lineare Funktion beschrieben werden.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    text: |
+      Die zeitliche Entwicklung der Produktionsmenge im Zeitraum von 1976 bis 2002 kann durch die Exponentialfunktion $f$ beschrieben werden.
+
+      $f(t) = 50 \cdot a^t$
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1976
+      $f(t)$ … Produktionsmenge zur Zeit $t$ in Millionen Tonnen
+      $a$ … Parameter
+    prompt: Ermitteln Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.054..1.055]
+    solution: |
+      $100 = 50 \cdot a^{13}$
+      $a = \sqrt[13]{2} = 1,0547...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Der *Great Pacific Garbage Patch* ist ein riesiger Müllteppich im Nordpazifik.
+
+      Laut einer Untersuchung aus dem Jahr 2018 befinden sich im Great Pacific Garbage Patch auf einer Wasseroberfläche von 1,6 Millionen km² insgesamt $1,8 \cdot 10^{12}$ Kunststoffteile.
+    prompt: Berechnen Sie die durchschnittliche Anzahl an Kunststoffteilen pro Quadratmeter im Great Pacific Garbage Patch.
+    type: number
+    sentence: __1__ Kunststoffteile pro Quadratmeter
+    correct: [1.125]
+    solution: |
+      $1,6\ \text{Millionen km}^2 = 1,6 \cdot 10^{12}\ \text{m}^2$
+      $\dfrac{1,8 \cdot 10^{12}}{1,6 \cdot 10^{12}} = 1,125$
+
+      Die durchschnittliche Anzahl an Kunststoffteilen pro Quadratmeter beträgt 1,125.
+    topic: "1.3"
+    suggested: [topic]

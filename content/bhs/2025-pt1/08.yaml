@@ -1,0 +1,113 @@
+title: Spielesammlung
+text: Franziska und Sandra spielen verschiedene Brettspiele einer Spielesammlung.
+figures:
+  dame: {page: 15, box: [308, 180, 575, 410]}
+  solitaer: {page: 16, box: [279, 52, 575, 280]}
+  zug-a: {page: 16, box: [327, 357, 478, 466]}
+  zug-b: {page: 16, box: [327, 472, 478, 581]}
+  zug-c: {page: 16, box: [327, 587, 478, 696]}
+  zug-d: {page: 16, box: [327, 702, 478, 811]}
+  tangram: {page: 17, box: [215, 88, 425, 272]}
+  oberstes-teil: {page: 17, box: [225, 405, 420, 588]}
+items:
+  - id: a1
+    text: |
+      Bei dem Spiel *Dame* werden auf einem Spielbrett Spielsteine schräg gezogen.
+
+      Im nachstehenden Koordinatensystem ist ein Spielzug von Franziska durch die Vektoren $\vec{a}$ und $\vec{b}$ dargestellt.
+
+      ![Spielbrett mit 8 mal 8 Feldern im Koordinatensystem mit Achsen in LE. Der Pfeil von Vektor a führt vom Punkt A = (3,5 | 1,5) zum Punkt (1,5 | 3,5). Dort beginnt der Pfeil von Vektor b; er führt zum Punkt (3,5 | 5,5).](fig:dame)
+
+      $x, y$ … Koordinaten in Längeneinheiten (LE)
+
+      Für die Vektoren $\vec{a}$ und $\vec{b}$ gilt folgender Zusammenhang: $\vec{a} \cdot \vec{b} = 0$
+    prompt: Beschreiben Sie die geometrische Bedeutung dieses Zusammenhangs.
+    type: self_assessed
+    solution: Die Vektoren $\vec{a}$ und $\vec{b}$ schließen einen rechten Winkel ein.
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      In einem anderen Spielzug zieht Sandra einen Spielstein entlang des Vektors $\vec{c}$.
+      Der Vektor $\vec{c}$ ist der Gegenvektor von $\vec{b}$.
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $\left|\vec{b}\right| = \left|\vec{c}\right|$
+      - $\vec{b} = -\vec{c}$
+      - $\vec{b} \cdot \vec{c} = -\left|\vec{b}\right|^2$
+      - $\vec{c} = \dfrac{1}{\left|\vec{b}\right|} \cdot \vec{b}$
+      - $\vec{b} + \vec{c} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+    correct: [4]
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      *Solitär* ist ein Spiel, das man alleine spielt. Dabei werden Spielsteine durch Überspringen vom Spielfeld entfernt.
+
+      ![Dreieckiges Spielfeld im Koordinatensystem mit Achsen in LE, die Spitze oben bei x = 5. Punkte liegen in fünf waagrechten Reihen: auf der x-Achse bei x = 1, 3, 5, 7 und 9 sowie darüber in der Höhe von etwa 1,7 bei x = 2, 4, 6 und 8, von etwa 3,5 bei x = 3, 5 und 7, von etwa 5,2 bei x = 4 und 6 und von etwa 6,9 bei x = 5.](fig:solitaer)
+
+      Die ersten zwei Spielzüge können durch folgende Vektoren beschrieben werden:
+
+      $\vec{u} = \begin{pmatrix} -4 \\ 0 \end{pmatrix}$, $\vec{v} = \begin{pmatrix} 2 \\ 2 \cdot \sqrt{3} \end{pmatrix}$
+      $x, y$ … Koordinaten in Längeneinheiten (LE)
+    prompt: Zeigen Sie rechnerisch, dass die zwei Vektoren $\vec{u}$ und $\vec{v}$ die gleiche Länge haben.
+    type: self_assessed
+    solution: |
+      $\left|\begin{pmatrix} -4 \\ 0 \end{pmatrix}\right| = 4$
+
+      $\left|\begin{pmatrix} 2 \\ 2 \cdot \sqrt{3} \end{pmatrix}\right| = \sqrt{2^2 + (2 \cdot \sqrt{3})^2} = 4$
+
+      Beide Vektoren haben die Länge 4 LE.
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Ordnen Sie den Vektoren $\vec{u}$ und $\vec{v}$ jeweils eine passende Darstellung aus A bis D zu.
+    type: match
+    rows:
+      - $\vec{u}$
+      - $\vec{v}$
+    options:
+      - "![Spielfeld mit einem Pfeil vom Punkt bei x = 3 in der Höhe 3,5 zum Punkt bei x = 5 in der Höhe 6,9.](fig:zug-a)"
+      - "![Spielfeld mit einem Pfeil vom Punkt bei x = 7 in der Höhe 3,5 zum Punkt bei x = 3 in der Höhe 3,5.](fig:zug-b)"
+      - "![Spielfeld mit einem Pfeil vom Punkt bei x = 6 in der Höhe 5,2 zum Punkt bei x = 6 in der Höhe 1,7.](fig:zug-c)"
+      - "![Spielfeld mit einem Pfeil vom Punkt bei x = 3 in der Höhe 3,5 zum Punkt bei x = 5 in der Höhe 0.](fig:zug-d)"
+    correct: [B, A]
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Spielesammlung enthält auch ein dreieckiges *Tangram*-Spiel (siehe nachstehende Abbildung).
+
+      ![Großes Dreieck, das in fünf Teile zerlegt ist. Das Teil links unten ist ein dunkelgraues Dreieck: Seine Seite a liegt auf der linken Seite des großen Dreiecks, seine Seite b auf der Grundlinie. Zwischen a und b liegt links unten der Winkel α. Am oberen Ende von a liegt der Winkel β zwischen a und der dritten Seite.](fig:tangram)
+
+      Für das in der obigen Abbildung dunkelgrau markierte spitzwinkelige Dreieck gilt:
+
+      $a = 5,44\ \text{cm}$, $b = 3,83\ \text{cm}$, $\beta = 43,23°$
+    prompt: Berechnen Sie den Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [60..60.2]
+    solution: |
+      $\dfrac{3,83}{\sin(43,23°)} = \dfrac{5,44}{\sin(180° - 43,23° - \alpha)}$
+
+      Berechnung mittels Technologieeinsatz:
+      $\alpha = 60,1...°$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Das oberste Teil des Tangram-Spiels ist in der nachstehenden Abbildung dunkelgrau markiert.
+
+      ![Dasselbe große Dreieck. Das oberste Teil ist ein dunkelgraues Dreieck: Von der Spitze aus ist seine linke Seite 4,17 cm und seine rechte Seite 5,87 cm lang, der Winkel zwischen diesen Seiten beträgt 60°.](fig:oberstes-teil)
+    prompt: Berechnen Sie den Flächeninhalt des obersten Teiles.
+    type: number
+    sentence: $A =$ __1__ cm²
+    correct: [10.59..10.6]
+    solution: |
+      Flächeninhalt des obersten Teiles:
+      $A = \dfrac{1}{2} \cdot 4,17 \cdot 5,87 \cdot \sin(60°)$
+      $A = 10,599...\ \text{cm}^2$
+    topic: B_P_2.2
+    suggested: [topic, range]
