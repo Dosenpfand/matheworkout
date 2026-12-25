@@ -34,6 +34,7 @@ enum Set {
     Topic(i64),
     Assignment(i64),
     Wrong,
+    Repeat,
     Random(Option<i64>),
 }
 
@@ -44,6 +45,7 @@ impl Set {
             ("topic", Some(id)) => Self::Topic(id),
             ("assignment", Some(id)) => Self::Assignment(id),
             ("wrong", _) => Self::Wrong,
+            ("repeat", _) => Self::Repeat,
             ("random", id) => Self::Random(id),
             _ => Self::Exam,
         }
@@ -55,6 +57,7 @@ impl Set {
             Self::Topic(id) => format!("?set=topic-{id}"),
             Self::Assignment(id) => format!("?set=assignment-{id}"),
             Self::Wrong => "?set=wrong".to_string(),
+            Self::Repeat => "?set=repeat".to_string(),
             Self::Random(None) => "?set=random".to_string(),
             Self::Random(Some(id)) => format!("?set=random-{id}"),
         }
@@ -201,6 +204,10 @@ impl Loaded {
                 "Falsch beantwortete Aufgaben".to_string(),
                 Some("/answered/wrong".to_string()),
             ),
+            (Set::Repeat, _) => (
+                "Aufgaben zum Wiederholen".to_string(),
+                Some("/answered/repeat".to_string()),
+            ),
             (Set::Assignment(id), _) => (
                 assignments::Model::find_visible(&ctx.db, user, id)
                     .await?
@@ -223,10 +230,16 @@ impl Loaded {
                 "label": label, "up": up, "next": format!("/random{next}"), "random": true,
             }));
         }
-        let wrong;
-        let listed = if set == Set::Wrong {
-            wrong = items::Model::list(&ctx.db, user.id, Scope::Wrong).await?;
-            &wrong
+        // Answered questions leave these lists, so there is no progress to show.
+        let shrinking = match set {
+            Set::Wrong => Some(Scope::Wrong),
+            Set::Repeat => Some(Scope::Repeat),
+            _ => None,
+        };
+        let current;
+        let listed = if let Some(scope) = shrinking {
+            current = items::Model::list(&ctx.db, user.id, scope).await?;
+            &current
         } else {
             &self.listed
         };
@@ -234,8 +247,7 @@ impl Loaded {
         all.dedup();
         let link = |key: &str| format!("/tasks/{key}{}", set.query());
         let position = all.iter().filter(|(o, _)| *o <= here).count();
-        // A solved question leaves the list of wrong ones, so there is no progress.
-        let total = (set != Set::Wrong).then_some(all.len());
+        let total = shrinking.is_none().then_some(all.len());
         Ok(json!({
             "label": label,
             "up": up,
@@ -392,6 +404,7 @@ mod tests {
             Set::Topic(12),
             Set::Assignment(7),
             Set::Wrong,
+            Set::Repeat,
             Set::Random(None),
             Set::Random(Some(3)),
         ] {

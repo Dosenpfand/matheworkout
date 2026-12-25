@@ -16,6 +16,8 @@ pub enum Scope {
     Wrong,
     /// Answered correctly at least once
     Correct,
+    /// Solved once, but long ago or wrong the last time
+    Repeat,
 }
 
 #[derive(Debug, FromQueryResult)]
@@ -117,6 +119,9 @@ impl Model {
             }
             Scope::Wrong => "NOT s.solved",
             Scope::Correct => "s.solved",
+            Scope::Repeat => {
+                "s.solved AND (NOT s.last_correct OR s.last_at < now() - interval '30 days')"
+            }
         };
         let sql = format!(
             "SELECT i.id, i.key, i.content->>'id' AS part, i.kind, t.key AS task_key, t.number, t.title,
@@ -126,8 +131,9 @@ impl Model {
             JOIN tasks t ON t.id = i.task_id
             JOIN exams e ON e.id = t.exam_id
             JOIN topics p ON p.id = i.topic_id
-            LEFT JOIN (SELECT item_id, bool_or(correct) AS solved FROM answers
-                WHERE user_id = $1 GROUP BY item_id) s ON s.item_id = i.id
+            LEFT JOIN (SELECT item_id, bool_or(correct) AS solved, max(created_at) AS last_at,
+                    (array_agg(correct ORDER BY id DESC))[1] AS last_correct
+                FROM answers WHERE user_id = $1 GROUP BY item_id) s ON s.item_id = i.id
             WHERE i.active AND {condition}
             ORDER BY e.date DESC, e.school, e.name, t.number, i.position"
         );

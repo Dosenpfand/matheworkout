@@ -1,11 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="mb-4">Hallo {{ user.first_name }}</h1>
-<div class="row g-3 mb-4">
-  <div class="col-md-4"><a class="panel action is-main" href="/random"><strong>Zufallsaufgabe</strong>Gleich loslegen</a></div>
-  <div class="col-md-4"><a class="panel action" href="/exams"><strong>Maturaprüfungen</strong>Eine ganze Prüfung durchgehen</a></div>
-  <div class="col-md-4"><a class="panel action" href="/topics"><strong>Themen</strong>Gezielt ein Gebiet üben</a></div>
+<div class="actions mb-4">
+  {% if resume %}<a class="panel action is-main" href="{{ resume.url }}"><strong>Weiterüben</strong>{{ resume.exam }}, Aufgabe {{ resume.number }} von {{ resume.tasks }}</a>{% endif %}
+  <a class="panel action{% if not resume %} is-main{% endif %}" href="/random"><strong>Zufallsaufgabe</strong>Gleich loslegen</a>
+  <a class="panel action" href="/exams"><strong>Maturaprüfungen</strong>Eine ganze Prüfung durchgehen</a>
+  <a class="panel action" href="/topics"><strong>Themen</strong>Gezielt ein Gebiet üben</a>
 </div>
+{% set has_goal = goal.days_left is not none or goal.weekly %}
+{% if has_goal or not user.can_teach %}
+<section class="panel goal"><h2 class="visually-hidden">Dein Ziel</h2>
+  {% if has_goal %}<div class="d-flex flex-wrap column-gap-5 row-gap-3">{% include "home/goal.html" %}</div>{% endif %}
+  <details{% if has_goal %} class="mt-3"{% endif %}>
+    <summary>{% if has_goal %}Ziel ändern{% else %}Maturadatum und Wochenziel festlegen{% endif %}</summary>
+    <form class="d-flex flex-wrap align-items-end gap-3 mt-3" method="post" action="/account/goal">
+      <label>Datum deiner Matura <input class="form-control" type="date" name="matura_on" min="{{ today }}" value="{% if goal.days_left is not none %}{{ matura_on }}{% endif %}"></label>
+      <label>Fragen pro Woche <input class="form-control" type="number" name="weekly_goal" min="1" max="500" placeholder="z. B. 20" value="{% if goal.weekly %}{{ goal.weekly }}{% endif %}"></label>
+      <button class="btn btn-primary">Speichern</button>
+    </form>
+  </details>
+</section>
+{% endif %}
 {% if user.can_teach %}
 <section class="panel"><h2>Unterrichten</h2>
 <ol class="mb-0"><li>Erstelle eine <a href="/groups">Klasse</a> und schick den Beitrittslink an deine Schüler:innen.</li><li>Erstelle eine <a href="/assignments">Hausübung</a> für die Klasse.</li><li>Füge Fragen aus <a href="/exams">Prüfungen</a> und <a href="/topics">Themen</a> hinzu.</li></ol></section>
@@ -34,12 +49,30 @@
       <h3 class="h6">Als Nächstes üben</h3>
       {% if weak_topics | length > 0 %}{% include "home/weak.html" %}{% else %}<p>Du hast alle Fragen gelöst, die du bisher probiert hast. Nimm eine <a href="/random">Zufallsaufgabe</a>.</p>{% endif %}
     </div>
-    <div class="col-12">
-      <h3 class="h6">Letzte Wochen</h3>
-      {% set rows = weeks %}{% set first_column = "Woche ab" %}{% include "home/bars.html" %}
+    <div class="col-lg-7">
+      <h3 class="h6">Richtig beantwortet: letzte 30 Tage und 30 Tage davor</h3>
+      {% if trends | length > 0 %}{% include "home/trend.html" %}{% else %}<p>Sobald du in einem Gebiet fünf Fragen beantwortet hast, siehst du hier, ob du besser wirst.</p>{% endif %}
+    </div>
+    <div class="col-lg-5">
+      <h3 class="h6">Letzte 12 Wochen</h3>
+      {% include "home/calendar.html" %}
     </div>
   </div>
   {% endif %}
+</section>
+{% if repeat > 0 %}
+<section class="panel d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div><h2 class="panel-title mb-1">Wiederholen</h2>{% if repeat == 1 %}Eine Frage, die{% else %}{{ repeat }} Fragen, die{% endif %} du vor mehr als 30 Tagen gelöst oder zuletzt wieder falsch beantwortet hast</div>
+  <a class="btn btn-outline-primary" href="/answered/repeat">Wiederholen</a>
+</section>
+{% endif %}
+<section class="panel">
+  <h2>Prüfungen</h2>
+  <ul class="exam-tiles list-unstyled">
+    {% for exam in exams %}<li><a href="{{ exam.url }}"><strong>{{ exam.title }}</strong><span class="small text-body-secondary">{{ exam.solved }} von {{ exam.total }} gelöst</span>
+      <span class="bar bar-progress" aria-hidden="true">{% if exam.solved > 0 %}<i class="bar-correct" style="width: {{ exam.solved * 100 / exam.total }}%"></i>{% endif %}{% if exam.failed > 0 %}<i class="bar-wrong" style="width: {{ exam.failed * 100 / exam.total }}%"></i>{% endif %}</span></a></li>
+    {% endfor %}
+  </ul>
 </section>
 <section class="panel">
   <h2>Errungenschaften</h2>

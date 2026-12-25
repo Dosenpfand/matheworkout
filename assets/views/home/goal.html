@@ -1,0 +1,4 @@
+{# Countdown and weekly goal; only what is set. #}
+{% if goal.days_left is not none %}<div><div class="figure-large">{% if goal.days_left == 0 %}Heute{% else %}{{ goal.days_left }}{% endif %}</div>{% if goal.days_left == 0 %}ist deine Matura. Viel Erfolg!{% elif goal.days_left == 1 %}Tag bis zur Matura{% else %}Tage bis zur Matura{% endif %}</div>{% endif %}
+{% if goal.weekly %}<div class="goal-week"><div class="figure-large">{{ goal.this_week }}</div>von {{ goal.weekly }} Fragen diese Woche{% if goal.percent == 100 %}, Ziel erreicht{% endif %}
+  <span class="bar bar-progress" aria-hidden="true">{% if goal.percent > 0 %}<i class="bar-correct" style="width: {{ goal.percent }}%"></i>{% endif %}</span></div>{% endif %}

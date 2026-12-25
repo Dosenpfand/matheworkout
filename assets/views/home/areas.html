@@ -1,7 +1,7 @@
 {# Solved, wrong and open questions per subject area. #}
 <ul class="areas list-unstyled mb-0">
   {% for area in areas %}<li>
-    <div class="d-flex flex-wrap justify-content-between column-gap-3"><strong>{{ area.name }}</strong><span class="text-body-secondary">{{ area.solved }} von {{ area.total }} gelöst{% if area.failed > 0 %}, {{ area.failed }} noch falsch{% endif %}</span></div>
+    <div class="d-flex flex-wrap justify-content-between column-gap-3"><strong>{{ area.name }}</strong><span class="text-body-secondary">{{ area.solved }} von {{ area.total }} gelöst{% if area.failed > 0 %}, {{ area.failed }} falsch{% endif %}</span></div>
     <span class="bar bar-progress" aria-hidden="true">{% if area.solved > 0 %}<i class="bar-correct" style="width: {{ area.solved * 100 / area.total }}%"></i>{% endif %}{% if area.failed > 0 %}<i class="bar-wrong" style="width: {{ area.failed * 100 / area.total }}%"></i>{% endif %}</span>
   </li>{% endfor %}
 </ul>

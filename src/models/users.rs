@@ -327,6 +327,21 @@ impl ActiveModel {
         Ok(self.update(db).await?)
     }
 
+    /// The date of the exam and the number of questions per week, both optional.
+    ///
+    /// # Errors
+    /// When the update fails.
+    pub async fn set_goal(
+        mut self,
+        db: &DatabaseConnection,
+        matura_on: Option<Date>,
+        weekly_goal: Option<i32>,
+    ) -> ModelResult<Model> {
+        self.matura_on = ActiveValue::set(matura_on);
+        self.weekly_goal = ActiveValue::set(weekly_goal);
+        Ok(self.update(db).await?)
+    }
+
     /// # Errors
     /// `ModelError::Message` for an unknown role, or when the update fails.
     pub async fn change_role(mut self, db: &DatabaseConnection, role: &str) -> ModelResult<Model> {

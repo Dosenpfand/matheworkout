@@ -1,0 +1,12 @@
+{# Share of right answers per subject area, now and before. #}
+<table class="table table-sm align-middle trend mb-0">
+  <thead><tr><th scope="col"><span class="visually-hidden">Gebiet</span></th><th scope="col">davor</th><th scope="col">jetzt</th><th scope="col"><span class="visually-hidden">Veränderung</span></th></tr></thead>
+  <tbody>{% for t in trends %}
+    <tr>
+      <th scope="row">{{ t.name }}</th>
+      <td>{% if t.before is none %}–{% else %}{{ t.before }}&nbsp;%{% endif %}</td>
+      <td>{% if t.now is none %}–{% else %}<strong>{{ t.now }}&nbsp;%</strong>{% endif %}</td>
+      <td>{% if t.change is none %}{% elif t.change > 0 %}<span class="trend-up">▲&nbsp;{{ t.change }}</span>{% elif t.change < 0 %}<span class="trend-down">▼&nbsp;{{ 0 - t.change }}</span>{% else %}={% endif %}</td>
+    </tr>{% endfor %}
+  </tbody>
+</table>

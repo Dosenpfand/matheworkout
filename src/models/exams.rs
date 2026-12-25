@@ -16,6 +16,15 @@ pub struct Progress {
     pub failed: i64,
 }
 
+/// Where to go on in an exam.
+#[derive(Debug, FromQueryResult)]
+pub struct Unfinished {
+    pub exam_name: String,
+    pub task_key: String,
+    pub number: i32,
+    pub tasks: i32,
+}
+
 /// `2026-pt1` as `Haupttermin 2026`, `2014-pt3-t2` as `2. Nebentermin 2014, Teil 2`
 #[must_use]
 pub fn title(name: &str) -> String {
@@ -49,6 +58,41 @@ impl Model {
             .one(db)
             .await?
             .ok_or_else(|| ModelError::EntityNotFound)
+    }
+
+    /// The next open task of the exam the student went through last: one where
+    /// they did the first task or two in a row, not just a random one.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn unfinished(
+        db: &DatabaseConnection,
+        school: &str,
+        user_id: i64,
+    ) -> ModelResult<Option<Unfinished>> {
+        let sql = "
+            WITH mine AS (
+                SELECT t.exam_id, t.number, max(a.id) AS last
+                FROM answers a JOIN items i ON i.id = a.item_id JOIN tasks t ON t.id = i.task_id
+                WHERE a.user_id = $1 GROUP BY t.exam_id, t.number
+            ), open AS (
+                SELECT DISTINCT t.exam_id, t.key, t.number FROM items i
+                JOIN tasks t ON t.id = i.task_id JOIN exams e ON e.id = t.exam_id
+                WHERE i.active AND e.school = $2
+                    AND NOT EXISTS (SELECT FROM answers WHERE user_id = $1 AND item_id = i.id)
+            ), here AS (
+                SELECT m.exam_id, m.number FROM mine m
+                WHERE (m.number = 1 OR EXISTS (SELECT FROM mine p
+                        WHERE p.exam_id = m.exam_id AND p.number = m.number - 1))
+                    AND EXISTS (SELECT FROM open WHERE open.exam_id = m.exam_id)
+                ORDER BY m.last DESC LIMIT 1
+            )
+            SELECT e.name AS exam_name, open.key AS task_key, open.number,
+                (SELECT max(number) FROM tasks WHERE exam_id = e.id) AS tasks
+            FROM here JOIN open ON open.exam_id = here.exam_id JOIN exams e ON e.id = here.exam_id
+            ORDER BY open.number < here.number, open.number LIMIT 1";
+        let rows = super::select(db, sql, [user_id.into(), school.into()]).await?;
+        Ok(rows.into_iter().next())
     }
 
     /// Exams of a school type, newest first.

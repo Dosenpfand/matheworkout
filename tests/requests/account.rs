@@ -203,3 +203,32 @@ async fn public_pages_need_no_account() {
     })
     .await;
 }
+
+#[tokio::test]
+async fn students_set_a_date_and_a_weekly_goal() {
+    with_app(|request, ctx| async move {
+        let user = setup(&request, &ctx, "student").await;
+        let set = async |matura_on: &str, weekly_goal: &str| {
+            let form = [("matura_on", matura_on), ("weekly_goal", weekly_goal)];
+            post(&request, "/account/goal", &form).await;
+            let user = reload(&ctx, &user).await.unwrap();
+            (user.matura_on.map(|d| d.to_string()), user.weekly_goal)
+        };
+        let date = Some("2099-05-05".to_string());
+        assert_eq!(set("2099-05-05", "20").await, (date.clone(), Some(20)));
+        let home = visit(&request, "/").await;
+        assert!(home.contains("Tage bis zur Matura") && home.contains("von 20 Fragen diese Woche"));
+        // Nothing changes when a value makes no sense.
+        for (matura_on, goal) in [
+            ("2001-01-01", "20"),
+            ("morgen", "20"),
+            ("", "0"),
+            ("", "viele"),
+        ] {
+            assert_eq!(set(matura_on, goal).await, (date.clone(), Some(20)));
+        }
+        assert_eq!(set("", "").await, (None, None));
+        assert!(visit(&request, "/").await.contains("Wochenziel festlegen"));
+    })
+    .await;
+}

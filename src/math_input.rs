@@ -9,6 +9,8 @@ pub fn evaluate(input: &str) -> Option<f64> {
     let chars: Vec<char> = without_thousands_points(input)
         .to_lowercase()
         .replace("**", "^")
+        .replace('²', "^2")
+        .replace('³', "^3")
         .chars()
         .filter(|c| !c.is_whitespace())
         .map(|c| match c {
@@ -175,6 +177,12 @@ impl Parser {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn superscripts() {
+        assert_eq!(evaluate("10²"), Some(100.0));
+        assert_eq!(evaluate("2 · 2³"), Some(16.0));
+    }
 
     /// Values computed with `safe_math_eval` of the previous (Python) site.
     #[test]

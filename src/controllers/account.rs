@@ -16,7 +16,7 @@ use crate::{
         user_achievements::{self, ACHIEVEMENTS},
         users::{self, ProfileParams, MIN_PASSWORD_LENGTH},
     },
-    views::layout::{flash, page},
+    views::layout::{flash, page, today},
 };
 
 #[derive(Debug, Deserialize)]
@@ -30,6 +30,15 @@ struct PasswordParams {
 struct DeleteParams {
     current: String,
 }
+
+/// Empty fields remove the date or the goal.
+#[derive(Debug, Deserialize)]
+struct GoalParams {
+    matura_on: String,
+    weekly_goal: String,
+}
+
+const MAX_WEEKLY_GOAL: i32 = 500;
 
 fn back(session: Session, level: &str, text: &str) -> Result<Response> {
     let session = flash(session, level, text)?;
@@ -66,6 +75,39 @@ async fn update(
         .change_profile(&ctx.db, &params)
         .await?;
     back(session, "success", "Gespeichert.")
+}
+
+/// The form for this is on the start page.
+#[debug_handler]
+async fn set_goal(
+    CurrentUser(user): CurrentUser<users::Model>,
+    session: Session,
+    State(ctx): State<AppContext>,
+    Form(params): Form<GoalParams>,
+) -> Result<Response> {
+    let matura_on = match params.matura_on.trim() {
+        "" => Ok(None),
+        text => text.parse::<Date>().map(Some),
+    };
+    let weekly_goal = match params.weekly_goal.trim() {
+        "" => Ok(None),
+        text => text.parse::<i32>().map(Some),
+    };
+    let (level, text) = match (matura_on, weekly_goal) {
+        (Ok(Some(date)), _) if date < today() => ("danger", "Dieses Datum ist schon vorbei."),
+        (Ok(date), Ok(goal)) if goal.is_none_or(|g| (1..=MAX_WEEKLY_GOAL).contains(&g)) => {
+            let user = user.into_active_model();
+            user.set_goal(&ctx.db, date, goal).await?;
+            ("success", "Gespeichert.")
+        }
+        (Ok(_), _) => (
+            "danger",
+            "Das Wochenziel muss zwischen 1 und 500 Fragen liegen.",
+        ),
+        _ => ("danger", "Bitte gib ein gültiges Datum an."),
+    };
+    let session = flash(session, level, text)?;
+    Ok((session, format::redirect("/")?).into_response())
 }
 
 #[debug_handler]
@@ -116,6 +158,8 @@ async fn export(
         "email": user.email,
         "role": user.role,
         "school_type": user.school_type,
+        "matura_on": user.matura_on,
+        "weekly_goal": user.weekly_goal,
         "registered_at": user.created_at,
         "email_verified_at": user.email_verified_at,
         "classes": member_of.iter().map(|g| &g.name).collect::<Vec<_>>(),
@@ -171,6 +215,7 @@ pub fn routes() -> Routes {
     Routes::new()
         .add("/account", get(show))
         .add("/account", post(update))
+        .add("/account/goal", post(set_goal))
         .add("/account/password", post(change_password))
         .add("/account/export", get(export))
         .add("/account/statistics/delete", post(delete_statistics))

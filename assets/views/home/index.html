@@ -22,31 +22,45 @@
           <li class="is-correct">Median <span class="mark">✓ richtig</span></li>
         </ul>
       </div>
-      <figcaption class="small text-body-secondary mt-2">Gekürzt nach Aufgabe 19 der AHS-Matura vom 7. Mai 2024</figcaption>
+      <figcaption class="small text-body-secondary mt-2">Gekürzt aus der AHS-Matura vom 7. Mai 2024</figcaption>
     </figure>
   </div>
 </div></div>
 <section class="band" id="auswertung"><div class="container">
   <div class="row gx-lg-5 gy-4 align-items-center">
-    <div class="col-lg-5">
+    <div class="col-lg-6">
       <h2>Du siehst, was du kannst und was noch fehlt</h2>
       <p>Jede Antwort zählt für deine Auswertung. Sie zeigt für jedes Gebiet der Matura, wie viele Fragen du schon gelöst hast und wo du noch danebenliegst.</p>
       <p>Daraus ergibt sich, was du als Nächstes üben solltest: Themen mit den meisten offenen Fehlern stehen ganz oben.</p>
     </div>
-    <figure class="col-lg-7 mb-0">
+    <figure class="col-lg-6 mb-0">
       <div class="panel sample">
         <h3 class="h6">Nach Gebiet</h3>
         {% include "home/areas.html" %}
         <h3 class="h6 mt-4">Als Nächstes üben</h3>
         {% include "home/weak.html" %}
       </div>
-      <figcaption class="small text-body-secondary mt-2">Beispiel mit erfundenen Zahlen</figcaption>
     </figure>
+  </div>
+  <div class="row g-4 mt-2">
+    <div class="col-lg-4"><div class="panel h-100">
+      <h3 class="panel-title">Dein Ziel im Blick</h3>
+      <div class="d-flex flex-column gap-4 mt-3">{% include "home/goal.html" %}</div>
+    </div></div>
+    <div class="col-lg-4"><div class="panel h-100">
+      <h3 class="panel-title">Regelmäßig üben</h3>
+      {% include "home/calendar.html" %}
+    </div></div>
+    <div class="col-lg-4"><div class="panel h-100">
+      <h3 class="panel-title">Wirst du besser?</h3>
+      <p class="mb-2">Richtig beantwortet in den letzten 30 Tagen und in den 30 Tagen davor</p>
+      {% include "home/trend.html" %}
+    </div></div>
   </div>
 </div></section>
 <section class="band is-white" id="lehrer"><div class="container">
   <div class="row gx-lg-5 gy-4 align-items-center">
-    <div class="col-lg-5">
+    <div class="col-lg-6">
       <h2>Für Lehrer:innen: Hausübungen, die sich selbst auswerten</h2>
       <p>Lade deine Klasse mit einem Link ein und stell Hausübungen aus echten Maturaaufgaben zusammen. Danach siehst du, wer was gelöst hat und welche Aufgabe ihr noch besprechen solltet.</p>
       <ul>
@@ -56,9 +70,9 @@
       </ul>
       <a class="btn btn-primary" href="/register">Kostenlos registrieren</a>
     </div>
-    <figure class="col-lg-7 mb-0">
+    <figure class="col-lg-6 mb-0">
       <div class="panel sample">
-        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><strong class="panel-title mb-0">Übung Funktionen</strong><span class="text-body-secondary">7A, fällig am 14. März</span></div>
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><strong class="panel-title mb-0">Beispiel: Übung Funktionen</strong><span class="text-body-secondary">7A, fällig am 14. März</span></div>
         <div class="table-responsive"><table class="table align-middle results mb-0">
           <thead><tr><th scope="col">Schüler:in</th><th scope="col">Gelöst</th>{% for n in [1, 2, 3, 4, 5] %}<th scope="col" class="text-center">{{ n }}</th>{% endfor %}</tr></thead>
           <tbody>
@@ -69,14 +83,13 @@
           </tbody>
         </table></div>
       </div>
-      <figcaption class="small text-body-secondary mt-2">Beispiel mit erfundenen Namen. Frage 3 haben die meisten noch nicht gelöst.</figcaption>
     </figure>
   </div>
 </div></section>
 <section class="band" id="errungenschaften"><div class="container">
   <div class="col-lg-8 px-0">
     <h2>Errungenschaften halten dich dran</h2>
-    <p>Fürs Üben bekommst du Abzeichen: manche schon nach der ersten richtigen Antwort, andere erst nach einer ganzen Matura. Sechs von {{ achievements_total }} zeigen wir hier, die übrigen entdeckst du selbst.</p>
+    <p>Fürs Üben bekommst du Abzeichen, manche schon nach der ersten richtigen Antwort, andere erst nach einer ganzen Matura. Ein paar Beispiele:</p>
   </div>
   <ul class="row list-unstyled g-3 mt-2 mb-0">
     {% for achievement in achievements %}<li class="col-md-6 col-lg-4"><div class="panel h-100 d-flex align-items-center gap-3">
@@ -84,6 +97,10 @@
       <div><strong>{{ achievement.title }}</strong><br>{{ achievement.description }}</div>
     </div></li>{% endfor %}
   </ul>
+  <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+    <strong class="fs-5">… und {{ more_achievements | length }} weitere, die du beim Üben entdeckst</strong>
+    <span class="more-achievements" aria-hidden="true">{% for name in more_achievements %}<img class="achievement is-locked" src="/static/img/achievements/{{ name }}.png" alt="" loading="lazy">{% endfor %}</span>
+  </div>
 </div></section>
 <section class="band is-white"><div class="container">
   <h2 class="mb-4">Videos zum Kennenlernen</h2>

@@ -169,6 +169,7 @@ async fn answered(
     let (scope, heading, query) = match result.as_str() {
         "wrong" => (Scope::Wrong, "Falsch beantwortete Aufgaben", "?set=wrong"),
         "correct" => (Scope::Correct, "Richtig beantwortete Aufgaben", ""),
+        "repeat" => (Scope::Repeat, "Aufgaben zum Wiederholen", "?set=repeat"),
         _ => return not_found(),
     };
     let listed = items::Model::list(&ctx.db, user.id, scope).await?;

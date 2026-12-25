@@ -11,6 +11,7 @@ use super::{
 
 /// The same question counts again only after this time.
 pub const RETRY_MINUTES: i64 = 5;
+/// Including the current one
 const WEEKS_SHOWN: i32 = 12;
 
 impl ActiveModelBehavior for ActiveModel {}
@@ -21,12 +22,20 @@ pub enum Recorded {
     TooSoon,
 }
 
+#[derive(Debug, Clone, FromQueryResult)]
+pub struct Day {
+    pub date: Date,
+    pub answers: i64,
+}
+
+/// Answers to a topic in the last 30 days and in the 30 days before.
 #[derive(Debug, FromQueryResult)]
-pub struct Week {
-    /// Monday
-    pub start: Date,
+pub struct Recent {
+    pub code: String,
     pub correct: i64,
-    pub wrong: i64,
+    pub total: i64,
+    pub correct_before: i64,
+    pub total_before: i64,
 }
 
 #[derive(Debug, Default, FromQueryResult)]
@@ -92,31 +101,73 @@ impl Model {
         Ok(Recorded::Counted(earned))
     }
 
-    /// Answers per week, oldest first, without gaps, up to the current week.
+    /// Every day from a Monday some weeks ago until today.
     ///
     /// # Errors
     /// When the query fails.
-    pub async fn by_week(db: &DatabaseConnection, user_id: i64) -> ModelResult<Vec<Week>> {
+    pub async fn by_day(db: &DatabaseConnection, user_id: i64) -> ModelResult<Vec<Day>> {
         let sql = "
-            WITH mine AS (
-                SELECT date_trunc('week', created_at AT TIME ZONE 'Europe/Vienna') AS week, correct
+            WITH this AS (SELECT (now() AT TIME ZONE 'Europe/Vienna')::date::timestamp AS today)
+            SELECT d.day::date AS date, count(a.id) AS answers
+            FROM this
+            CROSS JOIN generate_series(
+                date_trunc('week', today) - ($2 - 1) * interval '1 week', today, interval '1 day'
+            ) AS d(day)
+            LEFT JOIN answers a ON a.user_id = $1
+                AND (a.created_at AT TIME ZONE 'Europe/Vienna')::date = d.day::date
+            GROUP BY d.day ORDER BY d.day";
+        super::select(db, sql, [user_id.into(), WEEKS_SHOWN.into()]).await
+    }
+
+    /// Weeks in a row with at least one answer. The current week counts once
+    /// there is one, but does not end the row before.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn weeks_in_a_row(db: &DatabaseConnection, user_id: i64) -> ModelResult<i64> {
+        // Consecutive weeks share the same `island`.
+        let sql = "
+            WITH weeks AS (
+                SELECT DISTINCT date_trunc('week', created_at AT TIME ZONE 'Europe/Vienna') AS week
                 FROM answers WHERE user_id = $1
-            ), this AS (SELECT date_trunc('week', now() AT TIME ZONE 'Europe/Vienna') AS week)
-            SELECT w.week::date AS start,
-                count(*) FILTER (WHERE mine.correct) AS correct,
-                count(*) FILTER (WHERE NOT mine.correct) AS wrong
-            FROM this, generate_series(
-                greatest((SELECT min(week) FROM mine), this.week - ($2 - 1) * interval '1 week'),
-                this.week, interval '1 week') AS w(week)
-            LEFT JOIN mine ON mine.week = w.week
-            WHERE EXISTS (SELECT FROM mine)
-            GROUP BY w.week ORDER BY w.week";
-        let statement = Statement::from_sql_and_values(
-            DbBackend::Postgres,
-            sql,
-            [user_id.into(), WEEKS_SHOWN.into()],
-        );
-        Ok(Week::find_by_statement(statement).all(db).await?)
+            ), numbered AS (
+                SELECT week, week + row_number() OVER (ORDER BY week DESC) * interval '1 week' AS island
+                FROM weeks
+            )
+            SELECT count(*) AS weeks FROM numbered
+            WHERE island = (SELECT island FROM numbered ORDER BY week DESC LIMIT 1)
+                AND (SELECT max(week) FROM weeks)
+                    >= date_trunc('week', now() AT TIME ZONE 'Europe/Vienna') - interval '1 week'";
+        let statement = Statement::from_sql_and_values(DbBackend::Postgres, sql, [user_id.into()]);
+        let row = db.query_one_raw(statement).await?;
+        Ok(row
+            .map(|row| row.try_get("", "weeks"))
+            .transpose()?
+            .unwrap_or(0))
+    }
+
+    /// The last 60 days per topic of a school type, in catalogue order.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn recent(
+        db: &DatabaseConnection,
+        user_id: i64,
+        school: &str,
+    ) -> ModelResult<Vec<Recent>> {
+        let sql = "
+            SELECT p.code,
+                count(*) FILTER (WHERE new AND correct) AS correct,
+                count(*) FILTER (WHERE new) AS total,
+                count(*) FILTER (WHERE NOT new AND correct) AS correct_before,
+                count(*) FILTER (WHERE NOT new) AS total_before
+            FROM (SELECT item_id, correct, created_at > now() - interval '30 days' AS new
+                FROM answers WHERE user_id = $1 AND created_at > now() - interval '60 days') a
+            JOIN items i ON i.id = a.item_id
+            JOIN topics p ON p.id = i.topic_id
+            WHERE p.school = $2
+            GROUP BY p.id ORDER BY p.position";
+        super::select(db, sql, [user_id.into(), school.into()]).await
     }
 
     /// How many answers were right and how many there are.

@@ -306,3 +306,66 @@ async fn lists_and_random_tasks() {
     })
     .await;
 }
+
+#[tokio::test]
+async fn the_start_page_leads_on() {
+    with_app(|mut request, ctx| async move {
+        let user = setup(&mut request, &ctx).await;
+        let home = request.get("/").await.text();
+        assert!(!home.contains("Weiterüben") && !home.contains("/answered/repeat"));
+
+        // One question somewhere in an exam is not going through it, two tasks in a row are.
+        answer(&request, "ahs-2026-pt1-20/answer", &[("1", "0,2448")]).await;
+        assert!(!request.get("/").await.text().contains("Weiterüben"));
+        let next = items::Model::find_active_by_key(&ctx.db, "ahs-2026-pt1-21")
+            .await
+            .unwrap();
+        answers::Model::record(&ctx.db, &user, &next, false)
+            .await
+            .unwrap();
+        let home = request.get("/").await.text();
+        assert!(home.contains("href=\"/tasks/ahs-2026-pt1-22\""));
+        assert!(home.contains("Aufgabe 22 von 28"));
+
+        // Solved long ago: time to repeat, until answered again.
+        let sql = "UPDATE answers SET created_at = created_at - interval '40 days'";
+        ctx.db.execute_unprepared(sql).await.unwrap();
+        assert!(request.get("/").await.text().contains("/answered/repeat"));
+        let list = request.get("/answered/repeat").await.text();
+        assert!(list.contains("ahs-2026-pt1-20?set=repeat") && !list.contains("ahs-2026-pt1-21"));
+        assert_eq!(
+            answers::Model::weeks_in_a_row(&ctx.db, user.id)
+                .await
+                .unwrap(),
+            0
+        );
+        answer(
+            &request,
+            "ahs-2026-pt1-20/answer?set=repeat",
+            &[("1", "0,2448")],
+        )
+        .await;
+        assert!(!request.get("/").await.text().contains("/answered/repeat"));
+        assert_eq!(
+            answers::Model::weeks_in_a_row(&ctx.db, user.id)
+                .await
+                .unwrap(),
+            1
+        );
+
+        let sql = "INSERT INTO answers (correct, user_id, item_id, created_at)
+            SELECT true, user_id, item_id, now() - weeks * interval '7 days'
+            FROM (SELECT * FROM answers LIMIT 1) a, unnest(ARRAY[1, 2, 4]) AS weeks";
+        ctx.db.execute_unprepared(sql).await.unwrap();
+        assert_eq!(
+            answers::Model::weeks_in_a_row(&ctx.db, user.id)
+                .await
+                .unwrap(),
+            3
+        );
+        let days = answers::Model::by_day(&ctx.db, user.id).await.unwrap();
+        assert!((78..=84).contains(&days.len()));
+        assert_eq!(days.last().unwrap().answers, 1);
+    })
+    .await;
+}

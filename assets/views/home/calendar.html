@@ -1,0 +1,8 @@
+{# A square per day, a column per week; darker means more questions. #}
+{% set weeks = calendar.weeks %}
+<p class="mb-2">{% if weeks == 1 %}Serie: <strong>eine Woche</strong>{% elif weeks > 1 %}<strong>{{ weeks }} Wochen in Folge</strong> geübt{% else %}Übe diese Woche, um eine Serie zu starten.{% endif %}</p>
+<div class="calendar" role="img" aria-label="In den letzten 12 Wochen an {{ calendar.active_days }} Tagen geübt">
+  {% for month in calendar.months %}<span style="grid-area: 1 / {{ month.column }}">{{ month.name }}</span>{% endfor %}
+  <span style="grid-area: 2 / 1">Mo</span><span style="grid-area: 4 / 1">Mi</span><span style="grid-area: 6 / 1">Fr</span><span style="grid-area: 8 / 1">So</span>
+  <div class="calendar-days">{% for day in calendar.days %}<i class="level-{{ day.level }}" title="{{ day.date }} {% if day.answers == 1 %}eine Frage{% else %}{{ day.answers }} Fragen{% endif %}"></i>{% endfor %}</div>
+</div>
