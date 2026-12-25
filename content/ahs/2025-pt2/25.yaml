@@ -1,0 +1,69 @@
+title: Autokauf
+figures:
+  kosten: {page: 27, box: [150, 290, 488, 488]}
+items:
+  - id: a1
+    text: |
+      Frau Klinger vergleicht die Gesamtkosten für ein bestimmtes Elektroauto mit jenen für ein bestimmtes Auto mit Verbrennungsmotor.
+
+      Die Gesamtkosten in Abhängigkeit von der Zeit lassen sich näherungsweise für das Elektroauto durch die lineare Funktion $e\colon [0;\ 60] \to \mathbb{R}^+$ und für das Auto mit Verbrennungsmotor durch die lineare Funktion $m\colon [0;\ 60] \to \mathbb{R}^+$ beschreiben ($t$ in Monaten mit $t = 0$ für den Zeitpunkt des Kaufes, $e(t), m(t)$ in €).
+      Der Graph von $m$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Der Graph von m ist eine steigende Gerade, waagrecht t in Monaten von 0 bis 60, senkrecht e(t), m(t) in €. Sie beginnt bei (0|16 000) und verläuft durch den Gitterpunkt (50|28 000).](fig:kosten)
+
+      Die Kosten für den Erwerb des Elektroautos betragen € 18.000, die Ausgaben pro Monat betragen € 160.
+    prompt: Ermitteln Sie, nach wie vielen Monaten die Gesamtkosten für beide Autos gleich hoch sind.
+    type: number
+    sentence: Nach __1__ Monaten
+    correct: [23..27]
+    solution: |
+      $m(t) = 16\,000 + \dfrac{12\,000}{50} \cdot t$
+      $e(t) = 18\,000 + 160 \cdot t$
+
+      $m(t) = e(t)$
+      $t = 25$
+      Nach 25 Monaten sind die Gesamtkosten für beide Autos gleich hoch.
+
+      *Toleranzbereich:* $[23;\ 27]$
+    topic: FA 1.6
+    suggested: [topic]
+  - id: a2
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für das Auto mit Verbrennungsmotor betragen die Gesamtkosten nach 12 Monaten rund __1__; die Ausgaben pro Monat betragen __2__.
+    options:
+      - - € 19.000
+        - € 21.000
+        - € 17.000
+      - - € 240
+        - € 480
+        - € 120
+    correct: [1, 1]
+    topic: FA 2.2
+    suggested: [topic]
+  - id: a3
+    text: Frau Klinger entscheidet sich für das Elektroauto und plant, pro Monat $1\,600$ km mit diesem Elektroauto zu fahren.
+    prompt: Berechnen Sie die zu erwartenden Kosten pro gefahrenem Kilometer nach den ersten 60 Monaten unter Berücksichtigung der Kosten für den Erwerb.
+    type: number
+    sentence: __1__ €/km
+    correct: [0.287..0.29]
+    solution: 0,2875 €/km
+    topic: FA 2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der Energieverbrauch eines bestimmten Elektroautos kann in Abhängigkeit von der Geschwindigkeit modellhaft durch die Funktion $f\colon [8;\ 130] \to \mathbb{R}^+$ beschrieben werden.
+
+      $f(v) = 0,01 \cdot v^2 + \dfrac{545}{v} + 56$
+      $v$ … Geschwindigkeit in km/h
+      $f(v)$ … Energieverbrauch bei der Geschwindigkeit $v$ in Wattstunden pro km
+    prompt: Berechnen Sie die Geschwindigkeit $v_1$, bei der der Energieverbrauch minimal ist.
+    type: number
+    sentence: $v_1 =$ __1__ km/h
+    correct: [30..30.1]
+    solution: |
+      $f'(v_1) = 0$
+      Berechnung mittels Technologieeinsatz:
+      $v_1 = 30,09...$ km/h
+    topic: AN 3.3
+    suggested: [topic, range]

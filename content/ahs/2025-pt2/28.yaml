@@ -1,0 +1,77 @@
+title: Spielwürfel
+text: |
+  Bei den folgenden Spielen werden ein oder mehrere faire Würfel mit den Augenzahlen 1, 2, 3, 4, 5 und 6 geworfen.
+
+  Das Würfelergebnis entscheidet über den weiteren Spielverlauf.
+figures:
+  pasch: {page: 32, box: [112, 278, 527, 320]}
+items:
+  - id: a1
+    text: |
+      Beim Spiel *Monopoly* werden zwei Würfel geworfen. Bei einem Pasch zeigen beide Würfel nach dem Werfen die gleiche Augenzahl (siehe nachstehende Abbildung).
+
+      ![Sechs Würfelpaare: zweimal 1, zweimal 2, zweimal 3, zweimal 4, zweimal 5 und zweimal 6.](fig:pasch)
+
+      Wird ein Pasch geworfen, dann wird ein weiteres Mal gewürfelt. Erzielt man 3 Pasch-Würfe in Folge, dann muss man seine Spielfigur auf das sogenannte *Gefängnisfeld* setzen.
+
+      Leo wirft die beiden Würfel.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Leo 3 Pasch-Würfe in Folge erzielt.
+    type: number
+    sentence: __1__
+    correct: [0.0046..0.0047]
+    solution: |
+      Wahrscheinlichkeit für einen Pasch: $\dfrac{1}{6} \cdot \dfrac{1}{6} \cdot 6 = \dfrac{1}{6}$
+      Wahrscheinlichkeit für 3 Pasch-Würfe in Folge: $\left(\dfrac{1}{6}\right)^3 = 0,0046...$
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Beim Spiel *Die Legenden von Andor* wird je nach Spielfigur nach unterschiedlichen Regeln gewürfelt.
+
+      Für eine bestimmte Runde dieses Spieles gilt:
+      Patrick spielt die Figur *Bogenschütze* und darf mit einem Würfel bis zu 2-mal würfeln.
+      Ist die geworfene Augenzahl beim ersten Wurf 5 oder 6, dann ist die jeweilige Augenzahl Patricks Würfelergebnis in dieser Runde.
+      Ist die geworfene Augenzahl beim ersten Wurf unter 5, dann würfelt er genau ein weiteres Mal, und die zweite geworfene Augenzahl ist Patricks Würfelergebnis in dieser Runde.
+
+      Die Zufallsvariable $X$ gibt Patricks Würfelergebnis in dieser Runde an.
+    prompt: Berechnen Sie die Wahrscheinlichkeit $P(X \geq 5)$.
+    type: number
+    sentence: $P(X \geq 5) =$ __1__
+    correct: [0.55..0.56]
+    solution: $P(X \geq 5) = P(X = 5) + P(X = 6) = \left(\dfrac{1}{6} + \dfrac{4}{6} \cdot \dfrac{1}{6}\right) \cdot 2 = \dfrac{5}{9} = 0,\dot{5}$
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie den Erwartungswert $E(X)$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [4.16..4.2]
+    solution: $E(X) = \dfrac{1}{9} + 2 \cdot \dfrac{1}{9} + 3 \cdot \dfrac{1}{9} + 4 \cdot \dfrac{1}{9} + 5 \cdot \dfrac{5}{18} + 6 \cdot \dfrac{5}{18} = \dfrac{25}{6} = 4,1\dot{6}$
+    topic: WS 3.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Bei einer Variante des Spieles *Kniffel* wird mit 5 verschiedenfärbigen Würfeln gewürfelt. Dabei werden die auftretenden Augenzahlen zu unterschiedlichen Kategorien zusammengefasst.
+
+      Werden alle 5 Würfel auf einmal geworfen, können insgesamt $7\,776$ mögliche Ausgänge auftreten.
+
+      Paul wirft alle 5 Würfel auf einmal. Für zwei ausgewählte Kategorien sind in der nachstehenden Tabelle jeweils die Anzahl der dafür günstigen Ausgänge sowie die gerundete Wahrscheinlichkeit des Eintretens angeführt.
+
+      | Kategorie | Beschreibung | Anzahl der günstigen Ausgänge | Wahrscheinlichkeit |
+      |:---|:---:|:---:|:---:|
+      | *Kniffel* | 5 gleiche Augenzahlen | 6 | $a$ |
+      | *Full House* | 3 gleiche Augenzahlen und 2 gleiche andere Augenzahlen | $b$ | 3,8580 % |
+    prompt: Ermitteln Sie die Wahrscheinlichkeit $a$ und die Anzahl der günstigen Ausgänge $b$.
+    type: number
+    sentence: |
+      $a =$ __1__ %
+      $b =$ __2__
+    correct: [0.077..0.0772, 300]
+    solution: |
+      $\dfrac{6}{7\,776} = 0,000771...$
+      $a = 0,0771...$ %
+
+      $0,03858 \cdot 7\,776 = 299,99...$
+      $b = 300$
+    topic: WS 2.3
+    suggested: [topic, range]

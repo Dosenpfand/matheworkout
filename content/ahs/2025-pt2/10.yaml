@@ -1,0 +1,27 @@
+title: Höhe eines Körpers über dem Boden
+text: |
+  Die Funktion $h\colon \mathbb{R}_0^+ \to \mathbb{R}_0^+$ beschreibt modellhaft die Höhe eines Körpers über dem Boden in Abhängigkeit von der Zeit $t$.
+
+  Es gilt:
+
+  $h(t) = -5 \cdot t^2 + h_0$
+  $t$ … Zeit in s
+  $h(t)$ … Höhe des Körpers über dem Boden zum Zeitpunkt $t$ in m
+  $h_0$ … Höhe des Körpers über dem Boden zum Zeitpunkt $t = 0$ in m
+
+  Zum Zeitpunkt $t = 1$ s befindet sich der Körper in einer Höhe von 40 m.
+figures:
+  koordinatensystem: {page: 12, box: [186, 376, 436, 678]}
+  loesung: {from: LO, page: 13, box: [186, 122, 436, 422]}
+items:
+  - prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen von $h$ im Intervall $[0;\ 3]$ ein.
+
+      ![Leeres Koordinatensystem, waagrecht t in s mit den Werten 0 bis 3, senkrecht h(t) in m von 0 bis 60 mit Linien alle 5 m.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der Graph von h fällt immer steiler und verläuft durch (0|45), (1|40), (2|25) und (3|0).](fig:loesung)
+
+      *Im Hinblick auf die Punktevergabe ist es erforderlich, dass der Graph rechtsgekrümmt ist und die Punkte* $(0 \mid 45)$, $(1 \mid 40)$ *und* $(3 \mid 0)$ *enthält.*
+    topic: FA 3.1
+    suggested: [topic]

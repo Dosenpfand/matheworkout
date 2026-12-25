@@ -1,0 +1,22 @@
+title: Funktion und Stammfunktion
+text: |
+  Gegeben ist eine Polynomfunktion $f$ vom Grad $n$ mit $n \geq 1$.
+
+  Die Funktionen $F_1$ und $F_2$ sind zwei verschiedene Stammfunktionen von $f$.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die in jedem Fall auf alle $x \in \mathbb{R}$ zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $f'(x) = F_1'(x)$
+      - |
+        Es gibt eine Zahl $c \in \mathbb{R}$ mit $c \neq 1$, für die gilt:
+        $F_2'(x) = c \cdot F_1'(x)$
+      - |
+        Es gibt eine Zahl $c \in \mathbb{R}$ mit $c \neq 0$, für die gilt:
+        $f'(x) = F_2'(x) + c$
+      - $f(x) = F_1'(x)$
+      - $F_1'(x) - F_2'(x) = 0$
+    correct: [4, 5]
+    topic: AN 3.1
+    suggested: [topic]

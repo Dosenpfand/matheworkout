@@ -1,0 +1,14 @@
+title: Umfang eines Rechtecks
+text: |
+  Ein Rechteck hat die Seitenlängen $a$ und $a + 5$ mit $a \in \mathbb{R}^+$.
+
+  Der Umfang $u$ dieses Rechtecks kann in Abhängigkeit von dessen Seitenlänge $a$ als lineare Funktion $u\colon \mathbb{R}^+ \to \mathbb{R}^+$ beschrieben werden.
+items:
+  - prompt: |
+      Stellen Sie eine Funktionsgleichung von $u$ auf.
+
+      $u(a) =$ ?
+    type: self_assessed
+    solution: $u(a) = 4 \cdot a + 10$
+    topic: FA 2.1
+    suggested: [topic]

@@ -1,0 +1,26 @@
+title: Ableitungsfunktionen
+text: |
+  Gegeben sind die reellen Funktionen $f, g, h$ mit $a \in \mathbb{R} \backslash \{0\}$.
+
+  Es gilt:
+  $f(x) = a \cdot x^3$
+  $g(x) = 3 \cdot a \cdot x^3$
+  $h(x) = a \cdot x^2$
+items:
+  - prompt: Ordnen Sie den vier nachstehenden Ableitungen jeweils den passenden Term aus A bis F zu.
+    type: match
+    rows:
+      - $f'(x)$
+      - $(3 \cdot g(x))'$
+      - $(f(x) + g(x))'$
+      - $(g(x) - f(x))'$
+    options:
+      - $3 \cdot h(x)$
+      - $6 \cdot h(x)$
+      - $9 \cdot h(x)$
+      - $12 \cdot h(x)$
+      - $18 \cdot h(x)$
+      - $27 \cdot h(x)$
+    correct: [A, F, D, B]
+    topic: AN 2.1
+    suggested: [topic]

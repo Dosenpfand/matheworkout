@@ -1,0 +1,21 @@
+title: Wassertank
+text: |
+  Für einen Wassertank kann der Wasserstand an einem bestimmten Tag in Abhängigkeit von der Zeit $t$ durch die Funktion $w\colon [0;\ 24] \to \mathbb{R}^+$ modelliert werden ($t$ in h mit $t = 0$ für 0 Uhr an diesem Tag, $w(t)$ in dm).
+
+  Um 7 Uhr beträgt der Wasserstand 4 dm.
+
+  Es gilt: $\dfrac{w(13) - w(7)}{w(7)} = 1,25$
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Um 13 Uhr ist der Wasserstand um __1__ höher als um 7 Uhr; die absolute Änderung des Wasserstands von 7 Uhr bis 13 Uhr beträgt __2__.
+    options:
+      - - 1,25 %
+        - 25 %
+        - 125 %
+      - - 4 dm
+        - 5 dm
+        - 9 dm
+    correct: [3, 2]
+    topic: AN 1.1
+    suggested: [topic]

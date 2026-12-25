@@ -1,0 +1,16 @@
+title: Direkte Proportionalität
+text: |
+  Gegeben ist die reelle Funktion $f$, die eine direkte Proportionalität beschreibt.
+
+  Es gilt:
+
+  - $f(2) = 5$
+  - $f(3) = c$ mit $c \in \mathbb{R}$
+items:
+  - prompt: Geben Sie den Wert von $c$ an.
+    type: number
+    sentence: $c =$ __1__
+    correct: [7.5]
+    solution: $c = \dfrac{15}{2}$
+    topic: FA 2.6
+    suggested: [topic]

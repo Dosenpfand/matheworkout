@@ -1,0 +1,16 @@
+title: Temperaturverlauf
+text: |
+  Während eines bestimmten Experiments wird eine Flüssigkeit aufgewärmt. Der Temperaturverlauf während der ersten 20 s ist in der nachstehenden Abbildung als Graph einer stetigen Funktion dargestellt.
+
+  ![Graph der Temperatur in °C (senkrecht, 0 bis 50) in Abhängigkeit von der Zeit in s (waagrecht, 0 bis 20). Er verläuft durch (0|10), ungefähr (5|19), (10|28) und (15|34) sowie (20|40).](fig:temperatur)
+figures:
+  temperatur: {page: 9, box: [192, 186, 430, 362]}
+items:
+  - prompt: Begründen Sie mithilfe des dargestellten Temperaturverlaufs, warum auch die Zeit im Intervall [0 s; 20 s] in Abhängigkeit von der Temperatur im Intervall [10 °C; 40 °C] als Funktion betrachtet werden kann.
+    type: self_assessed
+    solution: |
+      Die Zeit kann als Funktion der Temperatur betrachtet werden, weil jeder Temperatur im Intervall [10 °C; 40 °C] genau ein Zeitpunkt im Intervall [0 s; 20 s] zugeordnet werden kann.
+
+      *Die Argumentation über strenge Monotonie ist ebenfalls als richtig zu werten.*
+    topic: FA 1.1
+    suggested: [topic]

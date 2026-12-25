@@ -1,0 +1,20 @@
+title: Zurückgelegter Weg
+text: |
+  Die differenzierbare Funktion $s$ gibt den zurückgelegten Weg eines bestimmten Fahrzeugs in Abhängigkeit von der Zeit $t$ an.
+
+  Für die zwei Zeitpunkte $t_1$ und $t_2$ mit $0 < t_1 < t_2$ gilt:
+  $\dfrac{s(t_2) - s(t_1)}{t_2 - t_1} < s'(t_1)$
+items:
+  - prompt: Kreuzen Sie diejenige Aussage an, die auf jeden Fall zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - Das Fahrzeug beginnt zum Zeitpunkt $t_1$ zu bremsen.
+      - Das Fahrzeug fährt im Zeitintervall $[t_1;\ t_2]$ mit konstanter Geschwindigkeit.
+      - Die Momentangeschwindigkeit des Fahrzeugs zum Zeitpunkt $t_1$ ist größer als die mittlere Geschwindigkeit des Fahrzeugs im Zeitintervall $[t_1;\ t_2]$.
+      - Die Momentangeschwindigkeit des Fahrzeugs ist zum Zeitpunkt $t_2$ größer als zum Zeitpunkt $t_1$.
+      - Die mittlere Beschleunigung des Fahrzeugs im Zeitintervall $[t_1;\ t_2]$ ist kleiner als die Momentanbeschleunigung zum Zeitpunkt $t_1$.
+      - Die Momentangeschwindigkeit des Fahrzeugs ist zum Zeitpunkt $t_2$ kleiner als zum Zeitpunkt $t_1$.
+    correct: [3]
+    topic: AN 1.3
+    suggested: [topic]

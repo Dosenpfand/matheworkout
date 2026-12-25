@@ -1,0 +1,75 @@
+title: Seegrundstück
+text: |
+  An einem See liegt ein Grundstück. Dieses Grundstück ist in der nachstehenden Abbildung in der Ansicht von oben als grau markierte Fläche dargestellt.
+
+  ![Grau markierte Fläche im Koordinatensystem (x in m, f(x) in m) zwischen x = 0 und x = 50. Unten liegt an der x-Achse die Zufahrtsstraße, oben am See der Graph von f. Er beginnt auf der senkrechten Achse bei 25; die senkrechte Grundstücksgrenze bei x = 50 ist mit 34 m beschriftet und schließt mit der x-Achse einen rechten Winkel ein.](fig:grundstueck)
+
+  Der Graph der Polynomfunktion $f\colon [0;\ 50] \to \mathbb{R},\ x \mapsto f(x)$ beschreibt modellhaft die Uferlinie des Grundstücks ($x$ in m, $f(x)$ in m).
+figures:
+  grundstueck: {page: 30, box: [166, 168, 456, 346]}
+  zaun: {page: 31, box: [150, 160, 490, 328]}
+  plane: {page: 31, box: [165, 500, 470, 705]}
+items:
+  - id: a1
+    text: Die Polynomfunktion $f$ ist durch die Gleichung $f(x) = -0,0002 \cdot x^3 + 0,013 \cdot x^2 + c \cdot x + d$ mit $c, d \in \mathbb{R}^+$ gegeben.
+    prompt: Ermitteln Sie $c$ und $d$.
+    type: number
+    sentence: |
+      $c =$ __1__
+      $d =$ __2__
+    correct: [0.03, 25]
+    solution: |
+      $f(0) = 25$
+      $f(50) = 34$
+
+      Berechnung mittels Technologieeinsatz:
+      $d = 25$
+      $c = 0,03$
+    topic: FA 4.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Das Grundstück soll in zwei Grundstücke mit gleich großem Flächeninhalt geteilt werden.
+      Die Teilungslinie verläuft parallel zur senkrechten Achse durch die Stelle $x_0$.
+    prompt: Ermitteln Sie $x_0$.
+    type: number
+    sentence: $x_0 =$ __1__
+    correct: [27.4..27.5]
+    solution: |
+      $\displaystyle\int_0^{50} f(x)\,\mathrm{d}x = 1\,516,66...$
+      $\dfrac{1\,516,66...}{2} = \displaystyle\int_0^{x_0} f(x)\,\mathrm{d}x$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_0 = 27,43...$
+    topic: AN 4.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      An einer der Grundstücksgrenzen wird ein 34 m langer Zaun aus $n$ Brettern errichtet.
+
+      Die verwendeten Bretter sind jeweils $b$ cm breit und werden in einem Abstand von jeweils $a$ cm auf Querbalken befestigt. Der Zaun beginnt und endet mit einem Brett.
+
+      Ein Teil des Zaunes ist in der nachstehenden nicht maßstabgetreuen Abbildung dargestellt.
+
+      ![Senkrechte graue Bretter nebeneinander, links drei und rechts zwei, dazwischen Auslassungspunkte. Jedes Brett ist mit der Breite b, jeder Zwischenraum mit a beschriftet. Die Gesamtlänge vom linken Rand des ersten Bretts bis zum rechten Rand des letzten Bretts beträgt 34 m.](fig:zaun)
+    prompt: Stellen Sie eine Gleichung auf, die den Zusammenhang zwischen $a$, $b$ und $n$ beschreibt.
+    type: self_assessed
+    solution: $n \cdot b + (n - 1) \cdot a = 3\,400$
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b2
+    text: |
+      Als Sonnenschutz wird ausgehend von der Zaunoberkante in einer Höhe von 2,5 m eine Plane mit einer Seitenlänge von 2 m gespannt. Der Winkel zwischen Plane und Zaun beträgt 80°.
+
+      Der Einfallswinkel der Sonnenstrahlen zu einer bestimmten Tageszeit wird mit $\alpha$ bezeichnet. Zu dieser Tageszeit hat der Schattenbereich eine Länge von 4 m. (Siehe nachstehende nicht maßstabgetreue Abbildung in der Ansicht von der Seite.)
+
+      ![Links steht senkrecht der Zaun mit 2,5 m Höhe. Von seiner Oberkante führt die 2 m lange Plane schräg nach rechts unten; der Winkel zwischen Zaun und Plane beträgt 80°. Am Boden verläuft vom Fuß des Zauns im rechten Winkel zum Zaun der 4 m lange Schattenbereich nach rechts. Eine strichlierte Linie für die Sonnenstrahlen verläuft durch das Ende der Plane zum Ende des Schattenbereichs und schließt dort mit dem Boden den Winkel α ein.](fig:plane)
+    prompt: Berechnen Sie $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__°
+    correct: [46.6..47]
+    solution: |
+      $\tan(\alpha) = \dfrac{2,5 - 2 \cdot \cos(80°)}{4 - 2 \cdot \sin(80°)}$
+      $\alpha = 46,67...°$
+    topic: AG 4.1
+    suggested: [topic, range]

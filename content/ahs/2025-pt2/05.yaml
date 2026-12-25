@@ -1,0 +1,26 @@
+title: Einzeichnen eines Vektors
+text: |
+  In der unten stehenden Abbildung sind der Vektor $\vec{a}$ sowie der Punkt $P$ dargestellt.
+
+  Für einen Vektor $\vec{b}$ gilt:
+
+  - $\vec{a}$ und $\vec{b}$ haben die gleiche Länge
+  - $\vec{a} \cdot \vec{b} = 0$
+figures:
+  vektor: {page: 7, box: [175, 285, 445, 492]}
+  loesung-1: {from: LO, page: 8, box: [175, 128, 445, 332]}
+  loesung-2: {from: LO, page: 8, box: [175, 347, 445, 550]}
+items:
+  - prompt: |
+      Zeichnen Sie einen möglichen Vektor $\vec{b}$ als Pfeil ausgehend von $P$ ein.
+
+      ![Quadratisches Gitter mit dem Vektor a als Pfeil, der 3 Kästchen nach rechts und 2 Kästchen nach oben führt. Der Punkt P liegt auf einem Gitterpunkt, 1 Kästchen links und 2 Kästchen unterhalb vom Anfangspunkt des Pfeils.](fig:vektor)
+    type: self_assessed
+    solution: |
+      ![Der Vektor b führt von P aus 2 Kästchen nach links und 3 Kästchen nach oben.](fig:loesung-1)
+
+      *oder:*
+
+      ![Der Vektor b führt von P aus 2 Kästchen nach rechts und 3 Kästchen nach unten.](fig:loesung-2)
+    topic: AG 3.5
+    suggested: [topic]

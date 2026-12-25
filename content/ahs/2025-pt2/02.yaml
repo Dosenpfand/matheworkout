@@ -1,0 +1,16 @@
+title: Preisreduktion
+text: Der Preis eines bestimmten Produkts beträgt $a$ Euro. Dieser Preis wird 2-mal hintereinander jeweils um $p$ % reduziert. Danach beträgt der Preis dieses Produkts $b$ Euro.
+items:
+  - prompt: Kreuzen Sie die auf jeden Fall zutreffende Formel zur Berechnung von $b$ an.
+    type: choice
+    pick: 1
+    options:
+      - $b = a \cdot \left(1 - \dfrac{p}{100}\right)^2$
+      - $b = a - 2 \cdot a \cdot \dfrac{p}{100}$
+      - $b = a - a \cdot \left(1 - \dfrac{p}{100}\right)^2$
+      - $b = a - 2 \cdot a \cdot p$
+      - $b = a \cdot (1 - p)^2$
+      - $b = a - \left(a \cdot \dfrac{p}{100}\right)^2$
+    correct: [1]
+    topic: AG 2.1
+    suggested: [topic]

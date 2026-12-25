@@ -1,0 +1,24 @@
+title: Elektrobauteile
+text: |
+  Produzierte Elektrobauteile werden regelmäßig auf ihre Funktionstüchtigkeit hin überprüft.
+
+  Aus Erfahrung weiß man, dass 2 % aller produzierten Elektrobauteile nicht funktionstüchtig sind.
+
+  Es werden 100 Stück der produzierten Elektrobauteile nach dem Zufallsprinzip entnommen.
+
+  Die binomialverteilte Zufallsvariable $X$ gibt dabei die Anzahl derjenigen entnommenen Elektrobauteile an, die nicht funktionstüchtig sind.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass höchstens 4 der 100 entnommenen Elektrobauteile nicht funktionstüchtig sind.
+    type: number
+    sentence: __1__
+    correct: [0.949..0.95]
+    solution: |
+      $n = 100$
+      $p = 0,02$
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 4) = 0,9491...$
+
+      Die Wahrscheinlichkeit beträgt rund 94,9 %.
+    topic: WS 3.2
+    suggested: [range]

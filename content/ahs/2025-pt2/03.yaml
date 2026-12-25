@@ -1,0 +1,15 @@
+title: Quadratische Gleichungen
+text: Unten stehend sind fünf quadratische Gleichungen in der Variablen $x$ mit $a, b \in \mathbb{R}^+$ gegeben.
+items:
+  - prompt: Kreuzen Sie die beiden Gleichungen an, die keine reelle Lösung haben.
+    type: choice
+    pick: 2
+    options:
+      - $(x + a)^2 = b$
+      - $a \cdot x^2 = b$
+      - $a \cdot x^2 + b = 0$
+      - $x^2 + a \cdot x = b$
+      - $x^2 + a = -b$
+    correct: [3, 5]
+    topic: AG 2.3
+    suggested: [topic]

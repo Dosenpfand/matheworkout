@@ -1,0 +1,23 @@
+title: Bewegung eines Objekts
+text: |
+  Ein Objekt bewegt sich von einem Startpunkt aus zuerst $a$ Meter nach Osten (O), dann $b$ Meter nach Norden (N) und schließlich $c$ Meter wieder nach Osten (O) zu seinem Endpunkt mit $a, b, c > 0$. Modellhaft wird angenommen, dass die Bewegung in jede Richtung geradlinig und jede Richtungsänderung unmittelbar erfolgt.
+
+  Der Winkel zwischen der direkten Verbindung von Startpunkt und Endpunkt und der Richtung nach Norden wird mit $\beta$ bezeichnet. Er ist in der nachstehenden Skizze dargestellt.
+
+  ![Windrose mit den Richtungen N, O, S und W und dem Startpunkt in der Mitte. Eine Strecke führt vom Startpunkt nach rechts oben zum Endpunkt. Der Winkel β liegt zwischen der Richtung N und dieser Strecke.](fig:skizze)
+figures:
+  skizze: {page: 8, box: [205, 250, 415, 418]}
+items:
+  - prompt: |
+      Stellen Sie eine Gleichung zur Berechnung von $\beta$ auf. Verwenden Sie dabei $a$, $b$ und $c$.
+
+      $\beta =$ ?
+    type: self_assessed
+    solution: |
+      $\beta = 90° - \arctan\left(\dfrac{b}{a + c}\right)$
+
+      *oder:*
+
+      $\beta = \arctan\left(\dfrac{a + c}{b}\right)$
+    topic: AG 4.1
+    suggested: [topic]

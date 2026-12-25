@@ -1,0 +1,18 @@
+title: Größter Funktionswert in einem Intervall
+text: |
+  Gegeben ist die differenzierbare Funktion $g\colon [0;\ b] \to \mathbb{R},\ t \mapsto g(t)$.
+
+  In der nachstehenden Abbildung ist der Graph der Ableitungsfunktion $g'$ dargestellt.
+
+  ![Graph von g′ über der t-Achse von 0 bis b. Er beginnt im Ursprung, steigt zu einem Hochpunkt, fällt bis auf die t-Achse und berührt sie dort, steigt zu einem höheren Hochpunkt, fällt dann, schneidet dabei die t-Achse, erreicht einen Tiefpunkt unterhalb der t-Achse und steigt bis zur Stelle b etwas an, bleibt dort aber unterhalb der t-Achse.](fig:ableitung)
+
+  An der Stelle $t_1$ nimmt $g$ den größten Funktionswert im Intervall $[0;\ b]$ an.
+figures:
+  ableitung: {page: 19, box: [213, 180, 408, 350]}
+  loesung: {from: LO, page: 20, box: [213, 126, 408, 296]}
+items:
+  - prompt: Markieren Sie in der obigen Abbildung die Stelle $t_1$.
+    type: self_assessed
+    solution: "![Die Stelle t₁ ist dort markiert, wo der Graph von g′ die t-Achse von oben nach unten schneidet.](fig:loesung)"
+    topic: AN 3.3
+    suggested: [topic]

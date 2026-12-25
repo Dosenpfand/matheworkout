@@ -1,0 +1,20 @@
+title: Definitionsmengen von Termen
+text: Gegeben sind vier Terme über der Grundmenge $\mathbb{R}$.
+items:
+  - prompt: Ordnen Sie diesen vier Termen jeweils die größtmögliche Definitionsmenge aus A bis F zu.
+    type: match
+    rows:
+      - $\sqrt{x} - 1$
+      - $\sqrt{x - 1}$
+      - $\dfrac{x}{x - 1}$
+      - $\dfrac{x}{-x - 1}$
+    options:
+      - $\mathbb{R} \backslash \{-1\}$
+      - $[-1;\ \infty)$
+      - $\mathbb{R} \backslash \{0\}$
+      - $[0;\ \infty)$
+      - $\mathbb{R} \backslash \{1\}$
+      - $[1;\ \infty)$
+    correct: [D, F, E, A]
+    topic: AG 1.2
+    suggested: [topic]

@@ -1,0 +1,68 @@
+title: Wasserflöhe
+text: Wasserflöhe werden in Gartenteichen für die natürliche Reinigung eingesetzt.
+items:
+  - id: a1
+    text: |
+      Familie Hausmann züchtet in einem Aquarium Wasserflöhe.
+
+      Modellhaft wird angenommen, dass sich die Wasserflöhe im Aquarium exponentiell vermehren. Die Anzahl der Wasserflöhe hat sich 3 Tage nach Beginn der Zucht verdoppelt und es befinden sich nun 100 Wasserflöhe im Aquarium.
+
+      Die zeitliche Entwicklung der Anzahl der Wasserflöhe im Aquarium in den ersten 20 Tagen nach Beginn der Zucht kann durch die Exponentialfunktion $A$ beschrieben werden.
+      $t$ … Zeit in Tagen mit $t = 0$ für den Beginn der Zucht
+      $A(t)$ … Anzahl der Wasserflöhe im Aquarium zum Zeitpunkt $t$
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $A$ auf.
+
+      $A(t) =$ ?
+    type: self_assessed
+    solution: |
+      $A(t) = 50 \cdot 2^{\frac{t}{3}} = 50 \cdot 1,259...^t$
+
+      *oder:*
+
+      $A(t) = 50 \cdot e^{0,231... \cdot t}$
+    topic: FA 5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie denjenigen Zeitpunkt an, zu dem die Anzahl der Wasserflöhe im Aquarium 800 beträgt.
+    type: number
+    sentence: $t =$ __1__ Tage
+    correct: [12]
+    solution: $t = 12$ Tage
+    topic: FA 5.5
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einem bestimmten Gartenteich befinden sich Wasserflöhe.
+
+      Die momentane Änderungsrate der Anzahl der Wasserflöhe im Gartenteich in den ersten 30 Tagen nach Beobachtungsbeginn kann durch die Funktion $v$ beschrieben werden.
+
+      $v(t) = -1,12 \cdot t^3 + 45 \cdot t^2 - 490 \cdot t + 1\,450$
+      $t$ … Zeit in Tagen mit $t = 0$ für den Beobachtungsbeginn
+      $v(t)$ … momentane Änderungsrate der Anzahl der Wasserflöhe im Gartenteich zum Zeitpunkt $t$ in Wasserflöhen pro Tag
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung im gegebenen Sachzusammenhang unter Angabe der zugehörigen Einheit.
+
+      $\dfrac{1}{t_2 - t_1} \cdot \displaystyle\int_{t_1}^{t_2} v(t)\,\mathrm{d}t = 270$
+    type: self_assessed
+    solution: Durchschnittlich kommen im Zeitintervall $[t_1;\ t_2]$ 270 Wasserflöhe pro Tag dazu.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    text: Zum Zeitpunkt $t = 0$ sind $2\,500$ Wasserflöhe im Gartenteich vorhanden.
+    prompt: Ermitteln Sie die maximale Anzahl der Wasserflöhe im Gartenteich.
+    type: number
+    sentence: __1__ Wasserflöhe
+    correct: [10670..10680]
+    solution: |
+      $\displaystyle\int v(t)\,\mathrm{d}t = -\dfrac{7}{25} \cdot t^4 + 15 \cdot t^3 - 245 \cdot t^2 + 1\,450 \cdot t + C$ mit $C \in \mathbb{R}$
+      $C = 2\,500$
+
+      $v(t) = 0$
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 24,45...$ ($t_2 = 4,88...$; $t_3 = 10,84...$)
+
+      $-\dfrac{7}{25} \cdot t_1^4 + 15 \cdot t_1^3 - 245 \cdot t_1^2 + 1\,450 \cdot t_1 + 2\,500 = 10\,671,9...$
+      Die maximale Anzahl der Wasserflöhe im Gartenteich beträgt rund $10\,672$.
+    topic: AN 4.3
+    suggested: [topic, range]

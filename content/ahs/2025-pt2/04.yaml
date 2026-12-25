@@ -1,0 +1,21 @@
+title: Quader
+text: |
+  In der unten stehenden Abbildung ist ein Quader $ABCDEFGH$ dargestellt. Die Grundfläche dieses Quaders liegt in der $xy$-Ebene.
+
+  ![Quader im räumlichen Koordinatensystem: Grundfläche ABCD, darüber die Deckfläche EFGH mit E über A, F über B, G über C und H über D. D liegt im Ursprung, A auf der x-Achse, C auf der y-Achse und H auf der z-Achse.](fig:quader)
+
+  Es gilt: $D = (0 \mid 0 \mid 0)$, $C = (0 \mid 4 \mid 0)$, $E = (3 \mid 0 \mid 6)$
+figures:
+  quader: {page: 6, box: [160, 170, 462, 416]}
+items:
+  - prompt: Tragen Sie die Komponenten des Vektors $\overrightarrow{AG}$ in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      $\overrightarrow{AG}$:
+      oberes Kästchen: __1__
+      mittleres Kästchen: __2__
+      unteres Kästchen: __3__
+    correct: [-3, 4, 6]
+    solution: $\overrightarrow{AG} = \begin{pmatrix} -3 \\ 4 \\ 6 \end{pmatrix}$
+    topic: AG 3.2
+    suggested: [topic]

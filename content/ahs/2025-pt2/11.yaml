@@ -1,0 +1,20 @@
+title: Potenzfunktion
+text: |
+  Gegeben ist eine Potenzfunktion $f$ mit $f(x) = a \cdot x^z$ mit $a \in \mathbb{R} \backslash \{0\}$ und $z \in \mathbb{Z}$.
+
+  Für $f$ gelten die zwei nachstehenden Bedingungen.
+
+  - $f(1) = 8$
+  - $f(2 \cdot x) = \dfrac{1}{4} \cdot f(x)$ für alle $x \neq 0$
+items:
+  - prompt: Geben Sie $a$ und $z$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $z =$ __2__
+    correct: [8, -2]
+    solution: |
+      $a = 8$
+      $z = -2$
+    topic: FA 3.2
+    suggested: [topic]

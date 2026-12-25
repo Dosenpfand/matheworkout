@@ -1,0 +1,31 @@
+title: Diagramme
+text: |
+  Im nachstehenden Stängel-Blatt-Diagramm sind 20 Werte angegeben.
+
+  ![Stängel-Blatt-Diagramm. Stängel 1 mit den Blättern 4, 4, 5, 5, 5, 7. Stängel 2 mit den Blättern 1, 1, 1, 1, 1, 2, 2, 7, 7. Stängel 3 mit den Blättern 1, 1, 1, 2, 9.](fig:staengel-blatt)
+
+  Die Daten aus dem obigen Stängel-Blatt-Diagramm werden als Histogramm dargestellt.
+
+  Der Flächeninhalt eines Rechtecks in den unten stehenden Histogrammen entspricht der absoluten Häufigkeit der Werte in der jeweiligen Klasse.
+figures:
+  staengel-blatt: {page: 22, box: [218, 154, 404, 218]}
+  histogramm-1: {page: 22, box: [65, 369, 259, 504]}
+  histogramm-2: {page: 22, box: [326, 369, 519, 504]}
+  histogramm-3: {page: 22, box: [65, 508, 259, 642]}
+  histogramm-4: {page: 22, box: [326, 508, 519, 642]}
+  histogramm-5: {page: 22, box: [65, 646, 259, 781]}
+  histogramm-6: {page: 22, box: [326, 646, 519, 781]}
+items:
+  - prompt: Kreuzen Sie das zum obigen Stängel-Blatt-Diagramm passende Histogramm an.
+    type: choice
+    pick: 1
+    options:
+      - "![Histogramm: Rechteck von 14 bis 20 mit Höhe 1, von 20 bis 30 mit Höhe 0,9 und von 30 bis 40 mit Höhe 0,5.](fig:histogramm-1)"
+      - "![Histogramm: Rechteck von 14 bis 16 mit Höhe 5, von 16 bis 26 mit Höhe 8 und von 26 bis 40 mit Höhe 7.](fig:histogramm-2)"
+      - "![Histogramm: Rechteck von 14 bis 18 mit Höhe 1, von 18 bis 28 mit Höhe 0,9 und von 28 bis 40 mit Höhe 0,5.](fig:histogramm-3)"
+      - "![Histogramm: Rechteck von 14 bis 20 mit Höhe 0,6, von 20 bis 30 mit Höhe 0,9 und von 30 bis 40 mit Höhe 0,5.](fig:histogramm-4)"
+      - "![Histogramm: Rechteck von 14 bis 20 mit Höhe 6, von 20 bis 30 mit Höhe 10 und von 30 bis 40 mit Höhe 5.](fig:histogramm-5)"
+      - "![Histogramm: Rechteck von 14 bis 24 mit Höhe 1, von 24 bis 30 mit Höhe 0,5 und von 30 bis 40 mit Höhe 0,9.](fig:histogramm-6)"
+    correct: [1]
+    topic: WS 1.2
+    suggested: [topic]

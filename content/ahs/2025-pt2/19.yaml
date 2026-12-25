@@ -1,0 +1,21 @@
+title: Studium
+text: |
+  Die Anzahl der Personen, die ein bestimmtes Studium begonnen haben, und die Anzahl der Personen, die dieses Studium im ersten Semester abgebrochen haben, sind in der nachstehenden Grafik dargestellt.
+
+  ![Säulendiagramm mit zwei Säulen pro Jahr. Anzahl der Personen, die das Studium begonnen haben: 2016 100, 2017 225, 2018 450, 2019 700. Anzahl der Personen, die das Studium im ersten Semester abgebrochen haben: 2016 50, 2017 100, 2018 180, 2019 250.](fig:saeulen)
+figures:
+  saeulen: {page: 21, box: [150, 196, 468, 460]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die prozentuelle Zunahme der Anzahl der Personen, die das Studium begonnen haben, war im Zeitraum __1__ am größten; der relative Anteil der Personen, die dieses Studium im ersten Semester abgebrochen haben, ist im Zeitraum von 2016 bis 2019 __2__.
+    options:
+      - - von 2016 bis 2017
+        - von 2017 bis 2018
+        - von 2018 bis 2019
+      - - gleich geblieben
+        - gesunken
+        - gestiegen
+    correct: [1, 2]
+    topic: WS 1.1
+    suggested: [topic]

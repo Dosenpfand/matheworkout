@@ -1,0 +1,24 @@
+title: Bestimmtes Integral
+text: |
+  In der unten stehenden Abbildung sind die Graphen der Polynomfunktion 3. Grades $f$ und der linearen Funktion $g$ dargestellt.
+
+  Die Graphen von $f$ und $g$ sind symmetrisch zum Koordinatenursprung und schneiden einander in den Punkten $(a \mid f(a))$, $(0 \mid 0)$ und $(x_3 \mid f(x_3))$.
+
+  ![Auf der x-Achse liegen von links nach rechts die Stellen a, x₁, 0, x₂ und x₃. Der Graph von f schneidet die x-Achse bei x₁, 0 und x₂; er hat zwischen x₁ und 0 einen Hochpunkt und zwischen 0 und x₂ einen Tiefpunkt. Der Graph von g ist eine steigende Gerade durch den Ursprung. Die beiden Graphen schneiden einander an der Stelle a unterhalb der x-Achse, im Ursprung und an der Stelle x₃ oberhalb der x-Achse.](fig:graphen)
+
+  Es gilt: $I = \displaystyle\int_a^b (f(x) - g(x))\,\mathrm{d}x$ für $b > a$
+figures:
+  graphen: {page: 20, box: [170, 212, 450, 406]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Für $b < x_1$ ist $I < 0$.
+      - Für $b = 0$ ist $I = 0$.
+      - Für $b = x_2$ ist $I < 0$.
+      - Für $b = x_3$ ist $I = 0$.
+      - Für $b > x_3$ ist $I > 0$.
+    correct: [4, 5]
+    topic: AN 4.3
+    suggested: [topic]
