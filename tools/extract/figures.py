@@ -11,6 +11,7 @@ ruler on the sheets; `from: LO` takes it from the solutions. The box may be
 generous: it is trimmed to what is drawn. Ink crossing its edge is reported.
 """
 
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from math import ceil, floor
@@ -43,6 +44,46 @@ def trim(booklet: Booklet, source: str, page: int, box: list[int]):
     return (box[0] + x0, box[1] + y0, box[0] + x1, box[1] + y1), cut
 
 
+def close_seams(svg: str) -> str:
+    """Drops clips that only shave a sliver off an image.
+
+    PDFs store photos as tiles, and poppler rounds the clip of each tile to
+    whole points, which leaves white lines between them.
+    """
+    number = r"(-?[\d.]+)"
+    clips = {
+        name: tuple(map(float, corners))
+        for name, *corners in re.findall(
+            rf'<clipPath id="([^"]+)">\s*<path [^>]*d="M {number} {number} L {number} {number}'
+            rf' L {number} {number} L {number} {number} Z[^"]*"/>\s*</clipPath>',
+            svg,
+        )
+    }
+    sizes = {
+        name: (float(w), float(h))
+        for name, w, h in re.findall(
+            r'<image id="([^"]+)" x="0" y="0" width="(\d+)" height="(\d+)"', svg
+        )
+    }
+
+    def unclip(match: re.Match) -> str:
+        clip, use, image, *matrix = match.groups()
+        if clip not in clips or image not in sizes:
+            return match[0]
+        sx, sy, x, y = map(float, matrix)
+        xs, ys = clips[clip][::2], clips[clip][1::2]
+        w, h = sizes[image]
+        cut = (min(xs) - x, min(ys) - y, x + sx * w - max(xs), y + sy * h - max(ys))
+        return use if max(cut) < 1 else match[0]
+
+    return re.sub(
+        r'<g clip-path="url\(#([^)]+)\)">\s*(<use xlink:href="#([^"]+)" transform='
+        rf'"matrix\({number}, 0, 0, {number}, {number}, {number}\)"/>)\s*</g>',
+        unclip,
+        svg,
+    )
+
+
 def crop(booklet: Booklet, task: str, name: str, spec: dict) -> str | None:
     source, page = spec.get("from", "AU"), spec["page"]
     label = f"{booklet.key} {task}-{name}"
@@ -65,6 +106,7 @@ def crop(booklet: Booklet, task: str, name: str, spec: dict) -> str | None:
         "-paperw", width, "-paperh", height,
         booklet.pdf(source), out,
     )  # fmt: skip
+    out.write_text(close_seams(out.read_text()))
     return f"{label}: cut off at the {', '.join(cut)}?" if cut else None
 
 

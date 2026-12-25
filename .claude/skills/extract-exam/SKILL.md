@@ -78,3 +78,10 @@ items:
   out (period, half-life, where it is steeper). Read the values off the figure.
 - Empty answer boxes for formulas become a line `$b(v) =$ ?` in the prompt of
   a `self_assessed` item.
+- Answer boxes inside a figure or matrix become a `number` item whose sentence
+  names each box ("linkes Kästchen: __1__"). A missing <, = or > is a `gaps` item.
+- A probability is asked as plain `__1__` with a range like `[0.24..0.245]`; then
+  `0,24`, `24 %` and fractions all count. Write `%` behind the field only when
+  the PDF prints it there.
+- Nothing in a question may hold the answer, not even invisibly: empty boxes are
+  always `\boxed{\phantom{mm}}`. Descriptions say where grey areas are, not what they mean.
