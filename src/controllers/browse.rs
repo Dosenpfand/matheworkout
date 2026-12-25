@@ -173,12 +173,15 @@ async fn answered(
     let (scope, heading, query) = match result.as_str() {
         "wrong" => (Scope::Wrong, "Falsch beantwortete Aufgaben", "?set=wrong"),
         "correct" => (Scope::Correct, "Richtig beantwortete Aufgaben", ""),
-        "repeat" => (Scope::Repeat, "Aufgaben zum Wiederholen", "?set=repeat"),
+        "repeat" => (Scope::Repeat, "Heute wiederholen", "?set=repeat"),
         _ => return not_found(),
     };
     let listed = items::Model::list(&ctx.db, user.id, scope).await?;
     let data = json!({
         "heading": heading,
+        "note": matches!(scope, Scope::Repeat).then_some(
+            "Bis zu 10 Fragen am Tag. Falsch beantwortete kommen nach 2 Tagen wieder, danach in immer größeren Abständen: nach 7, 30 und 90 Tagen."
+        ),
         "tasks": task_list(&listed),
         "query": query,
         "show_exam": true,

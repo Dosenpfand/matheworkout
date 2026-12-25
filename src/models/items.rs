@@ -16,9 +16,38 @@ pub enum Scope {
     Wrong,
     /// Answered correctly at least once
     Correct,
-    /// Solved once, but long ago or wrong the last time
+    /// The questions to repeat today; `solved` is about today's answers only
     Repeat,
 }
+
+/// The set for today, `daily`. It follows from the answers before today, so
+/// it stays the same all day.
+///
+/// `step` counts the days with a right answer since the last wrong one. A
+/// question that was never wrong is one step ahead. After the last step the
+/// student knows it.
+const REPEAT: &str = "
+    WITH clock AS (SELECT (now() AT TIME ZONE 'Europe/Vienna')::date AS today),
+    history AS (
+        SELECT id, item_id, correct, (created_at AT TIME ZONE 'Europe/Vienna')::date AS day
+        FROM answers WHERE user_id = $1
+    ), earlier AS (
+        SELECT history.*, max(id) FILTER (WHERE NOT correct) OVER (PARTITION BY item_id) AS wrong_id
+        FROM history, clock WHERE day < today
+    ), steps AS (
+        SELECT item_id, max(day) AS last_day, (count(DISTINCT day) FILTER (
+                WHERE correct AND id > coalesce(wrong_id, 0)
+            ) + (wrong_id IS NULL)::int)::int AS step
+        FROM earlier GROUP BY item_id, wrong_id
+    ), due AS (
+        SELECT item_id, step, last_day + (ARRAY[2, 7, 30, 90])[step + 1] AS due_on FROM steps
+    ), daily AS (
+        SELECT d.item_id, (SELECT bool_or(correct) FROM history h
+                WHERE h.item_id = d.item_id AND h.day = today) AS today
+        FROM due d JOIN items i ON i.id = d.item_id AND i.active, clock
+        WHERE d.due_on <= today
+        ORDER BY d.step, d.due_on, d.item_id LIMIT 10
+    )";
 
 #[derive(Debug, FromQueryResult)]
 pub struct SchoolCount {
@@ -185,21 +214,25 @@ impl Model {
             }
             Scope::Wrong => "NOT s.solved",
             Scope::Correct => "s.solved",
-            Scope::Repeat => {
-                "s.solved AND (NOT s.last_correct OR s.last_at < now() - interval '30 days')"
-            }
+            Scope::Repeat => "true",
+        };
+        let (with, results) = if matches!(scope, Scope::Repeat) {
+            let results = "JOIN (SELECT item_id, today AS solved FROM daily)";
+            (REPEAT, results)
+        } else {
+            let results = "LEFT JOIN (SELECT item_id, bool_or(correct) AS solved
+                FROM answers WHERE user_id = $1 GROUP BY item_id)";
+            ("", results)
         };
         let sql = format!(
-            "SELECT i.id, i.key, i.content->>'id' AS part, i.kind, t.key AS task_key, t.number, t.title,
+            "{with} SELECT i.id, i.key, i.content->>'id' AS part, i.kind, t.key AS task_key, t.number, t.title,
                 e.school, e.name AS exam_name, e.date,
                 p.code AS topic_code, p.name AS topic_name, s.solved
             FROM items i
             JOIN tasks t ON t.id = i.task_id
             JOIN exams e ON e.id = t.exam_id
             JOIN topics p ON p.id = i.topic_id
-            LEFT JOIN (SELECT item_id, bool_or(correct) AS solved, max(created_at) AS last_at,
-                    (array_agg(correct ORDER BY id DESC))[1] AS last_correct
-                FROM answers WHERE user_id = $1 GROUP BY item_id) s ON s.item_id = i.id
+            {results} s ON s.item_id = i.id
             WHERE i.active AND {condition}
             ORDER BY e.date DESC, e.school, e.name, t.number, i.position"
         );

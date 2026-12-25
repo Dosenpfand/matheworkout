@@ -77,7 +77,12 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
         "weak_topics": statistics::weak_topics(&topics),
         "solved": topics.iter().map(|t| t.solved).sum::<i64>(),
         "questions": topics.iter().map(|t| t.total).sum::<i64>(),
-        "repeat": repeat.len(),
+        "repeat": {
+            "total": repeat.len(),
+            "done": repeat.iter().filter(|l| l.solved.is_some()).count(),
+            "next": repeat.iter().find(|l| l.solved.is_none())
+                .map(|l| format!("/tasks/{}?set=repeat#{}", l.task_key, l.key)),
+        },
         "exams": exams.iter().map(|e| json!({
             "url": format!("/exams/{}/{}", e.school, e.name),
             "title": exams::title(&e.name),

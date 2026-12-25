@@ -77,6 +77,7 @@ impl Set {
         match self {
             Self::Topic(id) | Self::Random(Some(id)) => Scope::Topic(id),
             Self::Assignment(id) => Scope::Assignment(id),
+            Self::Repeat => Scope::Repeat,
             _ => Scope::Exam(exam_id),
         }
     }
@@ -223,7 +224,7 @@ impl Loaded {
                 Some("/answered/wrong".to_string()),
             ),
             (Set::Repeat, _) => (
-                "Aufgaben zum Wiederholen".to_string(),
+                "Heute wiederholen".to_string(),
                 Some("/answered/repeat".to_string()),
             ),
             (Set::Assignment(id), _) => (
@@ -248,15 +249,11 @@ impl Loaded {
                 "label": label, "up": up, "next": format!("/random{next}"), "random": true,
             }));
         }
-        // Answered questions leave these lists, so there is no progress to show.
-        let shrinking = match set {
-            Set::Wrong => Some(Scope::Wrong),
-            Set::Repeat => Some(Scope::Repeat),
-            _ => None,
-        };
+        // Answered questions leave this list, so there is no progress to show.
+        let shrinking = set == Set::Wrong;
         let current;
-        let listed = if let Some(scope) = shrinking {
-            current = items::Model::list(&ctx.db, user.id, scope).await?;
+        let listed = if shrinking {
+            current = items::Model::list(&ctx.db, user.id, Scope::Wrong).await?;
             &current
         } else {
             &self.listed
@@ -265,7 +262,7 @@ impl Loaded {
         all.dedup();
         let link = |key: &str| format!("/tasks/{key}{}", set.query());
         let position = all.iter().filter(|(o, _)| *o <= here).count();
-        let total = shrinking.is_none().then_some(all.len());
+        let total = (!shrinking).then_some(all.len());
         Ok(json!({
             "label": label,
             "up": up,
@@ -315,7 +312,13 @@ async fn show(
     State(ctx): State<AppContext>,
 ) -> Result<Response> {
     let set = Set::parse(&query.set);
-    let loaded = Loaded::new(&ctx, &user, &key, set).await?;
+    let loaded = match Loaded::new(&ctx, &user, &key, set).await {
+        // Yesterday's page
+        Err(Error::NotFound) if set == Set::Repeat => {
+            return format::redirect(&format!("/tasks/{key}"));
+        }
+        loaded => loaded?,
+    };
     if set.is_over(&ctx, &user).await? {
         // The page of the assignment explains it.
         return format::redirect(&format!(
@@ -341,7 +344,7 @@ async fn answer(
     State(ctx): State<AppContext>,
     Form(fields): Form<Vec<(String, String)>>,
 ) -> Result<Response> {
-    let set = Set::parse(&query.set);
+    let mut set = Set::parse(&query.set);
     let model = items::Model::find_active_by_key(&ctx.db, &key).await?;
     let item = model.content()?;
     let (given, mut verdict) = item.answer.grade(&Submission::new(fields));
@@ -349,7 +352,14 @@ async fn answer(
         .one(&ctx.db)
         .await?
         .ok_or(Error::NotFound)?;
-    let loaded = Loaded::for_task(&ctx, &user, task, set).await?;
+    let loaded = match Loaded::for_task(&ctx, &user, task.clone(), set).await {
+        // At midnight the set changes, but the answer still counts.
+        Err(Error::NotFound) if set == Set::Repeat => {
+            set = Set::Exam;
+            Loaded::for_task(&ctx, &user, task, set).await?
+        }
+        loaded => loaded?,
+    };
     let mut views = loaded.views();
     let view = views
         .iter_mut()

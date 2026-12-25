@@ -327,12 +327,14 @@ async fn the_start_page_leads_on() {
         assert!(home.contains("href=\"/tasks/ahs-2026-pt1-22\""));
         assert!(home.contains("Aufgabe 22 von 28"));
 
-        // Solved long ago: time to repeat, until answered again.
+        // Solved long ago, or wrong: time to repeat.
         let sql = "UPDATE answers SET created_at = created_at - interval '40 days'";
         ctx.db.execute_unprepared(sql).await.unwrap();
         assert!(request.get("/").await.text().contains("/answered/repeat"));
         let list = request.get("/answered/repeat").await.text();
-        assert!(list.contains("ahs-2026-pt1-20?set=repeat") && !list.contains("ahs-2026-pt1-21"));
+        assert!(
+            list.contains("ahs-2026-pt1-20?set=repeat") && list.contains("ahs-2026-pt1-21?set")
+        );
         assert_eq!(
             answers::Model::weeks_in_a_row(&ctx.db, user.id)
                 .await
@@ -345,7 +347,7 @@ async fn the_start_page_leads_on() {
             &[("1", "0,2448")],
         )
         .await;
-        assert!(!request.get("/").await.text().contains("/answered/repeat"));
+        assert!(request.get("/").await.text().contains("1 von 2 geschafft"));
         assert_eq!(
             answers::Model::weeks_in_a_row(&ctx.db, user.id)
                 .await
@@ -366,6 +368,107 @@ async fn the_start_page_leads_on() {
         let days = answers::Model::by_day(&ctx.db, user.id).await.unwrap();
         assert!((78..=84).contains(&days.len()));
         assert_eq!(days.last().unwrap().answers, 1);
+    })
+    .await;
+}
+
+/// The questions in the set for today, by number, with today's result.
+async fn repeats(ctx: &AppContext, user: &users::Model) -> Vec<(i32, Option<bool>)> {
+    let listed = items::Model::list(&ctx.db, user.id, Scope::Repeat).await;
+    listed
+        .unwrap()
+        .iter()
+        .map(|l| (l.number, l.solved))
+        .collect()
+}
+
+#[tokio::test]
+async fn questions_come_back_in_growing_intervals() {
+    with_app(|mut request, ctx| async move {
+        let user = setup(&mut request, &ctx).await;
+        // Answers as (days ago, right), oldest first, and whether it is due.
+        type Case = (&'static [(i32, bool)], bool);
+        let cases: [Case; 14] = [
+            (&[(1, false)], false),
+            (&[(2, false)], true),
+            (&[(6, true)], false),
+            (&[(29, true)], false),
+            (&[(30, true)], true),
+            (&[(130, true), (90, true)], true),
+            (&[(230, true), (190, true), (95, true)], false),
+            (&[(10, false), (6, true)], false),
+            (&[(10, false), (7, true)], true),
+            // Twice on the same day is one step.
+            (&[(10, false), (7, true), (7, true)], true),
+            (&[(20, false), (18, true), (8, true)], false),
+            (&[(60, false), (50, true), (30, true)], true),
+            (&[(200, false), (180, true), (150, true), (89, true)], false),
+            // Known by now
+            (
+                &[
+                    (900, false),
+                    (800, true),
+                    (700, true),
+                    (600, true),
+                    (400, true),
+                ],
+                false,
+            ),
+        ];
+        for (number, (history, due)) in (1..).zip(cases) {
+            for (days, correct) in history {
+                let sql = format!(
+                    "INSERT INTO answers (user_id, item_id, correct, created_at)
+                    SELECT {}, id, {correct}, now() - interval '{days} days'
+                    FROM items WHERE key = 'ahs-2026-pt1-{number:02}'",
+                    user.id
+                );
+                ctx.db.execute_unprepared(&sql).await.unwrap();
+            }
+            let found = repeats(&ctx, &user).await.iter().any(|(n, _)| *n == number);
+            assert_eq!(found, due, "{history:?}");
+        }
+        assert_eq!(repeats(&ctx, &user).await.len(), 6);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn the_daily_set_stays_the_same_all_day() {
+    with_app(|mut request, ctx| async move {
+        let user = setup(&mut request, &ctx).await;
+        let sql = format!(
+            "INSERT INTO answers (user_id, item_id, correct, created_at)
+            SELECT {}, i.id, false, now() - interval '3 days' - t.number * interval '1 day'
+            FROM items i JOIN tasks t ON t.id = i.task_id WHERE t.key LIKE 'ahs-2026-pt1-%' AND t.number <= 24",
+            user.id
+        );
+        ctx.db.execute_unprepared(&sql).await.unwrap();
+        // Those waiting longest come first.
+        let before = repeats(&ctx, &user).await;
+        assert_eq!(before, (15..=24).map(|n| (n, None)).collect::<Vec<_>>());
+        let home = request.get("/").await.text();
+        assert!(home.contains("10 Fragen von früher") && home.contains("ahs-2026-pt1-15?set=repeat"));
+
+        answer(&request, "ahs-2026-pt1-20/answer?set=repeat", &[("1", "0,2448")]).await;
+        let after = repeats(&ctx, &user).await;
+        assert_eq!(after.len(), 10);
+        assert_eq!(after[5], (20, Some(true)));
+        assert!(request.get("/").await.text().contains("1 von 10 geschafft"));
+        let page = request.get("/tasks/ahs-2026-pt1-20?set=repeat").await.text();
+        assert!(page.contains("6 von 10") && page.contains("Heute wiederholen"));
+
+        // What is not in the set leads to the exam, and an answer still counts.
+        let res = request.get("/tasks/ahs-2026-pt1-01?set=repeat").await;
+        assert_eq!(res.header("location"), "/tasks/ahs-2026-pt1-01");
+        ctx.db
+            .execute_unprepared("DELETE FROM answers WHERE created_at < now() - interval '1 day'")
+            .await
+            .unwrap();
+        // Midnight: the set is empty, the open page can still be sent off.
+        age_answers(&ctx).await;
+        answer(&request, "ahs-2026-pt1-20/answer?set=repeat", &[("1", "0,2448")]).await;
+        assert!(!request.get("/").await.text().contains("/answered/repeat"));
     })
     .await;
 }

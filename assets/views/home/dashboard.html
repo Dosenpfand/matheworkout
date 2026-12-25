@@ -32,6 +32,14 @@
 {% if assignments | length > 0 %}
 <section class="panel"><h2>Aktuelle Hausübungen</h2>{% set rows = assignments %}{% set student = true %}{% include "assignments/list.html" %}</section>
 {% endif %}
+{% if repeat.total > 0 %}
+<section class="panel d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div class="flex-grow-1"><h2 class="panel-title mb-1">Heute wiederholen</h2>
+    {% if repeat.next %}{% if repeat.done > 0 %}{{ repeat.done }} von {{ repeat.total }} geschafft{% elif repeat.total == 1 %}Eine Frage von früher, damit sie sitzt{% else %}{{ repeat.total }} Fragen von früher, damit sie sitzen{% endif %}{% else %}Alles geschafft für heute!{% endif %}
+    <progress class="set-progress mt-2" value="{{ repeat.done }}" max="{{ repeat.total }}" aria-hidden="true"></progress></div>
+  <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" href="/answered/repeat">Alle ansehen</a>{% if repeat.next %}<a class="btn btn-primary" href="{{ repeat.next }}">{% if repeat.done > 0 %}Weitermachen{% else %}Los geht's{% endif %}</a>{% endif %}</div>
+</section>
+{% endif %}
 <section class="panel">
   <h2>Dein Fortschritt</h2>
   {% if total == 0 %}
@@ -64,12 +72,6 @@
   </div>
   {% endif %}
 </section>
-{% if repeat > 0 %}
-<section class="panel d-flex flex-wrap justify-content-between align-items-center gap-3">
-  <div><h2 class="panel-title mb-1">Wiederholen</h2>{% if repeat == 1 %}Eine Frage, die{% else %}{{ repeat }} Fragen, die{% endif %} du vor mehr als 30 Tagen gelöst oder zuletzt wieder falsch beantwortet hast</div>
-  <a class="btn btn-outline-primary" href="/answered/repeat">Wiederholen</a>
-</section>
-{% endif %}
 <section class="panel">
   <h2>Prüfungen</h2>
   <ul class="exam-tiles list-unstyled">
