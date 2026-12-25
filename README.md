@@ -14,6 +14,9 @@ docker run -d --name matheworkout-mail -p 1025:1025 -p 8025:8025 axllent/mailpit
 cargo loco start --server-and-worker   # http://localhost:5150, mail at http://localhost:8025
 ```
 
+Load the questions with `cargo loco task content_import`; run it again after changing `content/`.
+In production it only takes tasks that were approved at `/review`.
+
 ## Test
 
 ```sh
@@ -32,4 +35,5 @@ How to add an exam: [`.claude/skills/extract-exam/SKILL.md`](.claude/skills/extr
 uv run tools/extract/prepare.py ahs-2026-pt1   # unpack and render the PDFs of an exam
 cargo loco start                               # compare and approve at http://localhost:5150/review
 cargo loco task content_check                  # validate all files
+cargo loco task content_import                 # copy the questions to the database
 ```

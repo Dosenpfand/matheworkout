@@ -25,7 +25,7 @@
       {% if question.part %}<h2 class="h5">{{ question.part }})</h2>{% endif %}
       {% if question.text %}{{ question.text | safe }}{% endif %}
       <div class="d-flex gap-2 mt-3">{% if question.number %}<strong>{{ question.number }})</strong>{% endif %}<div class="flex-grow-1">{{ question.prompt | safe }}</div></div>
-      {% include "items/fields.html" %}
+      <form>{% include "items/fields.html" %}</form>
       {% if solution.text %}<div class="alert alert-success mt-3"><strong>Lösung</strong>{{ solution.text | safe }}</div>{% endif %}
       <p class="small">
         <span class="badge text-bg-{% if item.topic_suggested %}warning{% else %}light{% endif %}">{{ item.topic }} {{ item.topic_name }}{% if item.topic_suggested %} (Vorschlag){% endif %}</span>

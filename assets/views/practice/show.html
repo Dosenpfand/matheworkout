@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<nav class="d-flex justify-content-between gap-3" aria-label="Aufgabenliste">
+  {% if nav.up %}<a href="{{ nav.up }}">{{ nav.label }}</a>{% else %}<span>{{ nav.label }}</span>{% endif %}
+  {% if nav.total %}<span class="text-body-secondary text-nowrap">{{ nav.position }} von {{ nav.total }}</span>{% endif %}
+</nav>
+{% if nav.total %}<progress class="set-progress" value="{{ nav.position }}" max="{{ nav.total }}" aria-hidden="true"></progress>{% endif %}
+<h1 class="h3 mt-4 mb-1">{{ title }}</h1>
+<p class="text-body-secondary">{{ exam.school | upper }} {{ exam.title }}, Aufgabe {{ number }}</p>
+{% if text %}<div class="exam-text">{{ text | safe }}</div>{% endif %}
+{% for item in items %}{% include "practice/item.html" %}{% endfor %}
+<nav class="d-flex flex-wrap gap-2 border-top mt-4 pt-3 mb-5" aria-label="Weitere Aufgaben">
+  {% if nav.previous %}<a class="btn btn-outline-secondary" href="{{ nav.previous }}">Vorige Aufgabe</a>{% endif %}
+  {% if whole_task %}<a class="btn btn-outline-secondary" href="{{ whole_task }}">Ganze Aufgabe üben</a>{% endif %}
+  {% if nav.next %}<a class="btn btn-outline-primary ms-auto" href="{{ nav.next }}">{% if nav.random %}Nächste Zufallsaufgabe{% else %}Nächste Aufgabe{% endif %}</a>
+  {% elif nav.up %}<a class="btn btn-outline-primary ms-auto" href="{{ nav.up }}">Zur Übersicht</a>{% endif %}
+</nav>
+<div class="modal fade" id="input-help" tabindex="-1" aria-labelledby="input-help-title" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="input-help-title">Zahlen eingeben</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button></div>
+    <div class="modal-body"><ul class="mb-0">
+      <li>Komma und Punkt trennen beide die Dezimalstellen: <kbd>3,5</kbd> oder <kbd>3.5</kbd></li>
+      <li>Rechnen mit <kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>^</kbd> und Klammern: <kbd>1-0,95^10</kbd></li>
+      <li>Brüche: <kbd>44/95</kbd></li>
+      <li>Prozent: <kbd>46 %</kbd> ist dasselbe wie <kbd>0,46</kbd></li>
+      <li>Konstanten: <kbd>pi</kbd> und <kbd>e</kbd></li>
+      <li>Wurzel: <kbd>sqrt(2)</kbd></li>
+      <li>Logarithmen: <kbd>ln(x)</kbd> natürlich, <kbd>log(x)</kbd> zur Basis 10</li>
+      <li>Winkelfunktionen im Bogenmaß: <kbd>sin(x)</kbd>, <kbd>cos(x)</kbd>, <kbd>tan(x)</kbd>, <kbd>arcsin(x)</kbd>, <kbd>arccos(x)</kbd>, <kbd>arctan(x)</kbd></li>
+    </ul></div>
+  </div></div>
+</div>
+{% endblock content %}

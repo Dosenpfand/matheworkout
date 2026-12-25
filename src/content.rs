@@ -14,6 +14,9 @@ use serde::{de::DeserializeOwned, Deserialize, Serialize};
 
 pub const CONTENT_DIR: &str = "content";
 const FIGURES_DIR: &str = "assets/static/figures";
+const UNITS: [&str; 16] = [
+    "mm", "cm", "dm", "m", "km", "g", "dag", "kg", "t", "ml", "L", "s", "min", "h", "km²", "m²",
+];
 const SCHOOLS: [&str; 2] = ["ahs", "bhs"];
 
 pub type Topics = BTreeMap<String, BTreeMap<String, String>>;
@@ -39,8 +42,8 @@ pub struct Task {
     pub items: Vec<Item>,
 }
 
-/// One scored question.
-#[derive(Debug, Clone)]
+/// One scored question. Also stored as JSON in `items.content`.
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Item {
     /// `a1`, or nothing when the task has a single question
     pub id: Option<String>,
@@ -53,7 +56,8 @@ pub struct Item {
     pub suggested: Vec<Suggested>,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
 pub enum Answer {
     /// Without `pick` any number of options can be correct.
     Choice {
@@ -78,7 +82,7 @@ pub enum Answer {
     SelfAssessed,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize, Serialize)]
 pub struct Range {
     pub min: f64,
     pub max: f64,
@@ -623,15 +627,19 @@ fn decimal_commas(tex: &str) -> String {
     out
 }
 
-/// Keeps `12 680` and `44 %` on one line.
+/// Keeps `12 680`, `44 %` and `4,5 m` on one line.
 fn hold_numbers_together(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some((before, after)) = rest.split_once(' ') {
         out.push_str(before);
+        let unit = after
+            .split(|c: char| !c.is_alphanumeric())
+            .next()
+            .is_some_and(|word| UNITS.contains(&word));
         let digits = after.bytes().take_while(u8::is_ascii_digit).count();
         let joined = before.ends_with(|c: char| c.is_ascii_digit())
-            && (digits == 3 || after.starts_with('%'));
+            && (digits == 3 || unit || after.starts_with('%'));
         out.push(if joined { '\u{a0}' } else { ' ' });
         rest = after;
     }
@@ -851,8 +859,8 @@ mod tests {
     #[test]
     fn numbers_do_not_break() {
         assert_eq!(
-            hold_numbers_together("um 44 % bei 12 680 von 10 Tagen"),
-            "um 44\u{a0}% bei 12\u{a0}680 von 10 Tagen"
+            hold_numbers_together("um 44 % bei 12 680 von 10 Tagen, 4,5 m."),
+            "um 44\u{a0}% bei 12\u{a0}680 von 10 Tagen, 4,5\u{a0}m."
         );
     }
 

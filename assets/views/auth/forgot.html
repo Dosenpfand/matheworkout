@@ -2,8 +2,8 @@
 {% block title %}Passwort vergessen – matheworkout{% endblock title %}
 {% block content %}
 <h1>Passwort vergessen</h1>
-<form method="post" action="/forgot">
-  <label>E-Mail-Adresse <input type="email" name="email" autocomplete="username" required></label>
-  <button>Link anfordern</button>
+<form class="auth-form" method="post" action="/forgot">
+  <label class="form-label w-100">E-Mail-Adresse <input class="form-control" type="email" name="email" autocomplete="username" required></label>
+  <button class="btn btn-primary">Link anfordern</button>
 </form>
 {% endblock content %}

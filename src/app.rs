@@ -50,6 +50,8 @@ impl Hooks for App {
     fn routes(ctx: &AppContext) -> AppRoutes {
         let routes = AppRoutes::with_default_routes() // controller routes below
             .add_route(controllers::auth::routes())
+            .add_route(controllers::browse::routes())
+            .add_route(controllers::practice::routes())
             .add_route(controllers::page::routes());
         // Shows solutions and writes to `content/`: never on the live site.
         if ctx.environment == Environment::Production {
@@ -64,6 +66,7 @@ impl Hooks for App {
 
     fn register_tasks(tasks: &mut Tasks) {
         tasks.register(tasks::content_check::ContentCheck);
+        tasks.register(tasks::content_import::ContentImport);
         // tasks-inject (do not remove)
     }
     async fn truncate(ctx: &AppContext) -> Result<()> {

@@ -46,3 +46,9 @@ pub fn page(
     let body = format::render().view(v, template, data)?;
     Ok((session.remove(FLASH_KEY), body).into_response())
 }
+
+/// `11.05.2026`
+#[must_use]
+pub fn date(date: Date) -> String {
+    date.format("%d.%m.%Y").to_string()
+}

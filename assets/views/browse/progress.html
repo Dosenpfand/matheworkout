@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} – matheworkout{% endblock title %}
+{% block content %}
+<h1>{{ heading }}</h1>
+{% if rows | length == 0 %}<p>Hier gibt es noch keine Aufgaben.</p>{% else %}
+<div class="list-group">
+  {% for row in rows %}
+  <a class="list-group-item list-group-item-action d-flex flex-wrap align-items-center gap-3" href="{{ row.url }}">
+    <span class="flex-grow-1"><strong>{{ row.title }}</strong> <span class="text-body-secondary">{{ row.note }}</span></span>
+    <span class="text-body-secondary small">{{ row.solved }} von {{ row.total }} gelöst</span>
+    <span class="bar bar-progress" aria-hidden="true">{% if row.solved > 0 %}<i class="bar-correct" style="width: {{ row.solved * 100 / row.total }}%"></i>{% endif %}{% if row.failed > 0 %}<i class="bar-wrong" style="width: {{ row.failed * 100 / row.total }}%"></i>{% endif %}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock content %}

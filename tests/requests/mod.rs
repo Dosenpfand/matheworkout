@@ -1,4 +1,5 @@
 mod auth;
+mod practice;
 mod review;
 
 use std::future::Future;

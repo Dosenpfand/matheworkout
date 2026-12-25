@@ -3,11 +3,11 @@
 {% block content %}
 <h1>Anmelden</h1>
 {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
-<form method="post" action="/login">
+<form class="auth-form" method="post" action="/login">
   <input type="hidden" name="return_to" value="{{ return_to }}">
-  <label>E-Mail-Adresse <input type="email" name="email" value="{{ email | default(value='') }}" autocomplete="username" required></label>
-  <label>Passwort <input type="password" name="password" autocomplete="current-password" required></label>
-  <button>Anmelden</button>
+  <label class="form-label w-100">E-Mail-Adresse <input class="form-control" type="email" name="email" value="{{ email | default(value='') }}" autocomplete="username" required></label>
+  <label class="form-label w-100">Passwort <input class="form-control" type="password" name="password" autocomplete="current-password" required></label>
+  <button class="btn btn-primary">Anmelden</button>
 </form>
 <a href="/forgot">Passwort vergessen?</a>
 {% endblock content %}

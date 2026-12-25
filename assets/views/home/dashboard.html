@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Hallo {{ user.first_name }}</h1>
+<div class="d-flex flex-wrap gap-2 my-4">
+  <a class="btn btn-primary" href="/random">Zufallsaufgabe</a>
+  <a class="btn btn-outline-primary" href="/exams">Maturaprüfungen</a>
+  <a class="btn btn-outline-primary" href="/topics">Themen</a>
+</div>
+{% if total == 0 %}
+<p>Sobald du die erste Frage beantwortet hast, siehst du hier deine Statistik.</p>
+{% else %}
+<p class="lead">Du hast {% if total == 1 %}eine Frage{% else %}{{ total }} Fragen{% endif %} beantwortet, {{ percent }}&nbsp;% davon richtig.</p>
+<p><a href="/answered/wrong">Falsch beantwortete</a> · <a href="/answered/correct">Richtig beantwortete</a></p>
+<div class="row g-4">
+  <section class="col-lg-6">
+    <h2 class="h5">Letzte Wochen</h2>
+    {% set rows = weeks %}{% set first_column = "Woche ab" %}{% include "home/bars.html" %}
+  </section>
+  <section class="col-lg-6">
+    <h2 class="h5">Meistgeübte Themen</h2>
+    {% set rows = topics %}{% set first_column = "Thema" %}{% include "home/bars.html" %}
+  </section>
+</div>
+{% endif %}
+<section class="mt-4">
+  <h2 class="h5">Errungenschaften</h2>
+  {% if achievements | length > 0 %}<ul class="list-unstyled d-flex flex-wrap gap-4">
+    {% for achievement in achievements %}<li class="d-flex align-items-center gap-2"><img class="achievement" src="/static/img/achievements/{{ achievement.name }}.png" alt=""><span><strong>{{ achievement.title }}</strong><br><span class="small">{{ achievement.description }}</span></span></li>{% endfor %}
+  </ul>{% endif %}
+  <a href="/achievements">Alle Errungenschaften</a>
+</section>
+{% endblock content %}

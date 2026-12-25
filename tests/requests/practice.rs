@@ -1,0 +1,322 @@
+use axum::http::StatusCode;
+use loco_rs::{app::AppContext, testing::prelude::*, TestServer};
+use matheworkout::{
+    models::{
+        answers,
+        items::{self, Scope},
+        tasks, user_achievements,
+        users::{self, RegisterParams},
+    },
+    tasks::content_import::{import, Report},
+};
+use sea_orm::{ConnectionTrait, EntityTrait, PaginatorTrait};
+
+use super::with_app;
+
+async fn student(ctx: &AppContext, email: &str) -> users::Model {
+    let params = RegisterParams {
+        first_name: "Ada".into(),
+        last_name: "Lovelace".into(),
+        email: email.into(),
+        password: "sehr-geheim-1".into(),
+        password_confirmation: "sehr-geheim-1".into(),
+        role: "student".into(),
+        school_type: "ahs".into(),
+    };
+    users::Model::register(&ctx.db, &params).await.unwrap()
+}
+
+/// Imports all content and signs a student in.
+async fn setup(request: &mut TestServer, ctx: &AppContext) -> users::Model {
+    import(&ctx.db, false).await.unwrap();
+    let user = student(ctx, "ada@example.com").await;
+    sign_in(request, ctx, user.pid.to_string()).await.unwrap();
+    user
+}
+
+async fn answer(request: &TestServer, path: &str, fields: &[(&str, &str)]) -> String {
+    let res = request
+        .post(&format!("/items/{path}"))
+        .add_header("hx-request", "true")
+        .form(fields)
+        .await;
+    assert_eq!(res.status_code(), StatusCode::OK, "{path}");
+    res.text()
+}
+
+async fn count(ctx: &AppContext) -> u64 {
+    answers::Entity::find().count(&ctx.db).await.unwrap()
+}
+
+/// Lets the time for a retry pass.
+async fn age_answers(ctx: &AppContext) {
+    let sql = "UPDATE answers SET created_at = created_at - interval '6 minutes'";
+    ctx.db.execute_unprepared(sql).await.unwrap();
+}
+
+#[tokio::test]
+async fn import_is_repeatable_and_keeps_answers() {
+    with_app(|mut request, ctx| async move {
+        // Nothing is imported in production without a review.
+        let report = import(&ctx.db, true).await.unwrap();
+        let approved = report.items;
+        let report = import(&ctx.db, false).await.unwrap();
+        assert!(approved + report.items >= 106, "{report:?}");
+        let again = import(&ctx.db, false).await.unwrap();
+        assert_eq!(again, Report::default());
+
+        let user = student(&ctx, "ada@example.com").await;
+        sign_in(&mut request, &ctx, user.pid.to_string())
+            .await
+            .unwrap();
+        // A question that is gone from the files disappears, its answers stay.
+        let sql = "INSERT INTO items (key, position, kind, content, task_id, topic_id)
+            SELECT 'gone', 9, kind, content, task_id, topic_id FROM items WHERE key = 'ahs-2026-pt1-20';
+            INSERT INTO answers (correct, user_id, item_id)
+            SELECT true, users.id, items.id FROM users, items WHERE key = 'gone'";
+        ctx.db.execute_unprepared(sql).await.unwrap();
+        let page = request.get("/tasks/ahs-2026-pt1-20").await.text();
+        assert!(page.contains("id=\"gone\""));
+        assert_eq!(import(&ctx.db, false).await.unwrap().deactivated, 1);
+        let page = request.get("/tasks/ahs-2026-pt1-20").await.text();
+        assert!(!page.contains("id=\"gone\""));
+        assert_eq!(count(&ctx).await, 1);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn pages_need_a_sign_in() {
+    with_app(|request, ctx| async move {
+        import(&ctx.db, false).await.unwrap();
+        for path in [
+            "/tasks/ahs-2026-pt1-20",
+            "/exams",
+            "/topics",
+            "/random",
+            "/answered/wrong",
+            "/achievements",
+        ] {
+            let res = request.get(path).add_header("accept", "text/html").await;
+            assert!(res.status_code().is_redirection(), "{path}");
+        }
+        let res = request
+            .post("/items/ahs-2026-pt1-20/answer")
+            .form(&[("1", "0,2448")])
+            .await;
+        assert!(!res.status_code().is_success());
+        assert_eq!(count(&ctx).await, 0);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn every_task_renders_without_its_solution() {
+    with_app(|mut request, ctx| async move {
+        setup(&mut request, &ctx).await;
+        for task in tasks::Entity::find().all(&ctx.db).await.unwrap() {
+            let res = request.get(&format!("/tasks/{}", task.key)).await;
+            assert_eq!(res.status_code(), StatusCode::OK, "{}", task.key);
+            let page = res.text();
+            for trace in [
+                "is-correct",
+                "is-wrong",
+                " checked",
+                " selected",
+                "class=\"solution",
+                "-loesung",
+            ] {
+                assert!(!page.contains(trace), "{}: {trace}", task.key);
+            }
+        }
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn answers_are_graded_and_counted_once() {
+    with_app(|mut request, ctx| async move {
+        let user = setup(&mut request, &ctx).await;
+        let path = "ahs-2026-pt1-20/answer";
+
+        // Not an answer yet: nothing recorded, no solution shown.
+        for text in ["", "viel", "24,48"] {
+            let html = answer(&request, path, &[("1", text)]).await;
+            assert!(html.contains("alert-warning"), "{text}");
+            assert!(!html.contains("class=\"solution"), "{text}");
+        }
+        assert_eq!(count(&ctx).await, 0);
+
+        let html = answer(&request, path, &[("1", "0,5")]).await;
+        assert!(html.contains("Leider falsch") && html.contains("class=\"solution"));
+        assert_eq!(count(&ctx).await, 1);
+        let wrong = request.get("/answered/wrong").await.text();
+        assert!(wrong.contains("Falsche Alarme"));
+
+        let html = answer(&request, path, &[("1", "24,48 %")]).await;
+        assert!(html.contains("Richtig!") && html.contains("zählt nicht"));
+        assert_eq!(count(&ctx).await, 1, "too soon");
+
+        age_answers(&ctx).await;
+        let html = answer(&request, path, &[("1", "24,48 %")]).await;
+        assert!(html.contains("Volksschule"), "first right answer");
+        assert_eq!(count(&ctx).await, 2);
+        let wrong = request.get("/answered/wrong").await.text();
+        assert!(!wrong.contains("Falsche Alarme"));
+        let correct = request.get("/answered/correct").await.text();
+        assert!(correct.contains("Falsche Alarme"));
+
+        let home = request.get("/").await.text();
+        assert!(home.contains("2 Fragen") && home.contains("50&nbsp;%"));
+        assert!(home.contains("Volksschule"));
+        let names = user_achievements::Model::names(&ctx.db, user.id)
+            .await
+            .unwrap();
+        assert!(names.contains(&"nth-root".to_string()), "{names:?}");
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn a_double_click_counts_once() {
+    with_app(|mut request, ctx| async move {
+        let user = setup(&mut request, &ctx).await;
+        let item = items::Model::find_active_by_key(&ctx.db, "ahs-2026-pt1-20")
+            .await
+            .unwrap();
+        let record = || answers::Model::record(&ctx.db, &user, &item, true);
+        let (a, b, c) = tokio::join!(record(), record(), record());
+        assert!(a.is_ok() && b.is_ok() && c.is_ok());
+        assert_eq!(count(&ctx).await, 1);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn self_assessment_is_recorded_only_after_the_verdict() {
+    with_app(|mut request, ctx| async move {
+        setup(&mut request, &ctx).await;
+        let path = "ahs-2026-pt1-04/answer";
+        let html = answer(&request, path, &[]).await;
+        assert!(html.contains("class=\"solution") && html.contains("War sie richtig?"));
+        assert_eq!(count(&ctx).await, 0);
+        let html = answer(&request, path, &[("verdict", "correct")]).await;
+        assert!(html.contains("Richtig!"));
+        assert_eq!(count(&ctx).await, 1);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn works_without_javascript() {
+    with_app(|mut request, ctx| async move {
+        setup(&mut request, &ctx).await;
+        let post = |value: &'static str| {
+            request
+                .post("/items/ahs-2026-pt1-26-b1/answer")
+                .form(&[("choice", "2"), ("choice", value)])
+        };
+        let res = post("2").await;
+        assert_eq!(res.status_code(), StatusCode::UNPROCESSABLE_ENTITY);
+        let res = post("5").await;
+        assert_eq!(res.status_code(), StatusCode::OK);
+        let page = res.text();
+        assert!(page.contains("<html") && page.contains("Richtig!"));
+        assert_eq!(page.matches("class=\"solution").count(), 0, "b1 has none");
+        assert!(
+            page.contains("id=\"ahs-2026-pt1-26-a1\""),
+            "the whole task is there"
+        );
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn topics_show_only_their_questions_and_lead_on() {
+    with_app(|mut request, ctx| async move {
+        let user = setup(&mut request, &ctx).await;
+        let topic = items::Model::find_active_by_key(&ctx.db, "ahs-2026-pt1-26-b1")
+            .await
+            .unwrap()
+            .topic_id;
+        let listed = items::Model::list(&ctx.db, user.id, Scope::Topic(topic))
+            .await
+            .unwrap();
+        assert!(listed.len() > 1);
+
+        let set = format!("?set=topic-{topic}");
+        let page = request
+            .get(&format!("/tasks/ahs-2026-pt1-26{set}"))
+            .await
+            .text();
+        assert!(page.contains("/items/ahs-2026-pt1-26-b1/answer"));
+        assert!(!page.contains("/items/ahs-2026-pt1-26-a1/answer"));
+
+        // Following "next" visits every task of the topic once.
+        let mut keys: Vec<_> = listed.iter().map(|l| l.task_key.clone()).collect();
+        keys.dedup();
+        for pair in keys.windows(2) {
+            let page = request
+                .get(&format!("/tasks/{}{set}", pair[0]))
+                .await
+                .text();
+            assert!(
+                page.contains(&format!("href=\"/tasks/{}{set}\"", pair[1])),
+                "{pair:?}"
+            );
+        }
+
+        // A question outside of the set is not answered through it.
+        let res = request
+            .post(&format!(
+                "/items/ahs-2026-pt1-20/answer?set=topic-{}",
+                999_999
+            ))
+            .form(&[("1", "0,2448")])
+            .await;
+        assert_eq!(res.status_code(), StatusCode::NOT_FOUND);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn lists_and_random_tasks() {
+    with_app(|mut request, ctx| async move {
+        setup(&mut request, &ctx).await;
+        let exams = request.get("/exams").await.text();
+        assert!(exams.contains("Haupttermin 2026") && exams.contains("0 von 40 gelöst"));
+        assert!(!exams.contains("/exams/bhs"), "only the own school type");
+        for path in [
+            "/exams/ahs/2026-pt1",
+            "/exams/bhs/2024-pt1",
+            "/topics",
+            "/achievements",
+            "/answered/correct",
+        ] {
+            assert_eq!(
+                request.get(path).await.status_code(),
+                StatusCode::OK,
+                "{path}"
+            );
+        }
+        for path in [
+            "/exams/ahs/1999",
+            "/topics/999999",
+            "/answered/x",
+            "/tasks/x",
+        ] {
+            assert_eq!(
+                request.get(path).await.status_code(),
+                StatusCode::NOT_FOUND,
+                "{path}"
+            );
+        }
+        let res = request.get("/random").await;
+        let location = res.header("location").to_str().unwrap().to_string();
+        assert!(location.starts_with("/tasks/ahs-") && location.ends_with("?set=random"));
+        assert_eq!(request.get(&location).await.status_code(), StatusCode::OK);
+        let res = request.get("/random?topic=999999").await;
+        assert_eq!(res.header("location"), "/");
+    })
+    .await;
+}

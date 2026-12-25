@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} – matheworkout{% endblock title %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div><h1 class="mb-0">{{ heading }}</h1>{% if note %}<p class="text-body-secondary mb-0">{{ note }}</p>{% endif %}</div>
+  <div class="d-flex gap-2">
+    {% if random %}<a class="btn btn-outline-primary" href="{{ random }}">Zufallsaufgabe</a>{% endif %}
+    {% if tasks | length > 0 %}<a class="btn btn-primary" href="/tasks/{{ tasks[0].key }}{{ query }}">Von vorne üben</a>{% endif %}
+  </div>
+</div>
+{% if tasks | length == 0 %}<p>Hier gibt es keine Aufgaben.</p>{% else %}
+<ul class="list-group">
+  {% for task in tasks %}
+  <li class="list-group-item">
+    <a class="fw-semibold" href="/tasks/{{ task.key }}{{ query }}">{{ task.number }}. {{ task.title }}</a>
+    {% if show_exam %}<span class="text-body-secondary">{{ task.exam }}</span>{% endif %}
+    <ul class="list-unstyled mb-0 small">
+      {% for item in task.items %}
+      <li>
+        {% if item.solved == true %}<span class="text-success">✓ richtig</span>{% elif item.solved == false %}<span class="text-danger">✗ falsch</span>{% else %}<span class="text-body-secondary">○ offen</span>{% endif %}
+        {% if item.part %}<a href="/tasks/{{ task.key }}{{ query }}#{{ item.key }}">{{ item.part }}</a>{% endif %}
+        {% if show_topic %}<span class="text-body-secondary">{{ item.topic_code }} {{ item.topic_name }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock content %}

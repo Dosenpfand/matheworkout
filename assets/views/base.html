@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}matheworkout{% endblock title %}</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="manifest" href="/static/manifest.webmanifest">
   <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/static/css/app.css">
@@ -16,6 +20,13 @@
 <header class="navbar border-bottom mb-4">
   <div class="container">
     <a class="navbar-brand" href="/">matheworkout</a>
+    {% if user %}
+    <nav class="d-flex flex-wrap column-gap-3 me-auto" aria-label="Hauptmenü">
+      <a class="nav-link" href="/exams">Prüfungen</a>
+      <a class="nav-link" href="/topics">Themen</a>
+      <a class="nav-link" href="/random">Zufallsaufgabe</a>
+    </nav>
+    {% endif %}
     <div class="d-flex gap-2 align-items-center">
       {% if user %}
       <span>{{ user.first_name }}</span>

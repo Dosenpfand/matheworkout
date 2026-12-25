@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Errungenschaften – matheworkout{% endblock title %}
+{% block content %}
+<h1>Errungenschaften</h1>
+<p>Löse Aufgaben, um Errungenschaften freizuschalten. Was es dafür braucht, siehst du, sobald du sie hast.</p>
+<ul class="row list-unstyled g-3">
+  {% for achievement in achievements %}{% set has = achievement.name in earned %}
+  <li class="col-md-6 col-lg-4 d-flex align-items-center gap-3">
+    <img class="achievement{% if not has %} is-locked{% endif %}" src="/static/img/achievements/{{ achievement.name }}.png" alt="">
+    <div><strong>{{ achievement.title }}</strong><br>{% if has %}{{ achievement.description }}{% else %}<span class="text-body-secondary">noch nicht freigeschaltet</span>{% endif %}</div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock content %}
