@@ -1,0 +1,94 @@
+title: Asymmetrisches Satteldach
+text: Ein Haus wird geplant. Im Erstentwurf ist ein asymmetrisches Satteldach geplant, das aus zwei rechteckigen Dachflächen besteht.
+figures:
+  haus: {page: 17, box: [192, 226, 445, 396]}
+  loesung-haus: {from: LO, page: 15, box: [195, 170, 448, 335]}
+  querschnitt: {page: 18, box: [180, 140, 460, 360]}
+items:
+  - id: a1
+    text: |
+      Das Haus soll eine rechteckige Grundfläche und lotrechte Wände haben. Es ist in der nachstehenden Skizze modellhaft dargestellt.
+
+      ![Schrägbild des Hauses. Die Vorderseite ist ein Fünfeck: unten die waagrechte Seite d, links die lotrechte Seite h₁, rechts die längere lotrechte Seite h₂, oben die beiden Dachkanten m (links, länger) und n (rechts, kürzer), die am First den Winkel γ einschließen. Die Tiefe des Hauses ist b.](fig:haus)
+    prompt: |
+      Zeichnen Sie in der obigen Skizze denjenigen Winkel $\alpha$ ein, für den gilt:
+
+      $\dfrac{\sin(\alpha)}{n} = \dfrac{\sin(\gamma)}{\sqrt{(h_2 - h_1)^2 + d^2}}$
+    type: self_assessed
+    solution: "![Eine strichlierte Linie verbindet die oberen Enden von h₁ und h₂. Der Winkel α liegt links am oberen Ende von h₁ zwischen dieser Linie und der Dachkante m.](fig:loesung-haus)"
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a2
+    prompt: "Begründen Sie, warum der Winkel $\\alpha$ ein spitzer Winkel sein muss, wenn gilt: $\\gamma \\approx 139°$."
+    type: self_assessed
+    solution: Ein Dreieck kann wegen der Winkelsumme von 180° nur 1 stumpfen Winkel haben.
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a3
+    points: 2
+    prompt: Erstellen Sie eine Formel zur Berechnung des Volumens $V$ des oben dargestellten Hauses. Verwenden Sie dabei die eingezeichneten Seitenlängen und den Winkel $\gamma$.
+    type: self_assessed
+    solution: |
+      $V = \left(\dfrac{1}{2} \cdot m \cdot n \cdot \sin(\gamma) + \dfrac{(h_1 + h_2) \cdot d}{2}\right) \cdot b$
+
+      *Ein Punkt für den richtigen Ansatz, ein Punkt für das richtige Erstellen der Formel.*
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Es wird ein neuer Entwurf mit einer anderen Dachform erstellt. In der unten stehenden Abbildung ist die Querschnittsfläche des Hauses modellhaft dargestellt.
+      Die obere Begrenzungslinie verläuft dabei durch die Punkte $A = (0 \mid 7,5)$, $B = (7 \mid 10)$ und $C = (12 \mid 8)$. Dieser Verlauf soll durch den Graphen der quadratischen Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x + c$ beschrieben werden.
+
+      ![Koordinatensystem mit x in m und f(x) in m. Der Graph von f, beschriftet mit „neu“, verläuft als Bogen von (0|7,5) über (7|10) bis (12|8). Darunter verbinden zwei strichlierte Strecken, beschriftet mit „alt“, dieselben drei Punkte. Die Fläche zwischen dem Graphen von f und der x-Achse von 0 bis 12 ist grau.](fig:querschnitt)
+    prompt: Erstellen Sie mithilfe der Koordinaten von $A$, $B$ und $C$ ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      $f(0) = 7,5$
+      $f(7) = 10$
+      $f(12) = 8$
+
+      *oder:*
+
+      $a \cdot 0^2 + b \cdot 0 + c = 7,5$
+      $a \cdot 7^2 + b \cdot 7 + c = 10$
+      $a \cdot 12^2 + b \cdot 12 + c = 8$
+    topic: B_P_3.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie die Koeffizienten $a$, $b$ und $c$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [-0.0631..-0.063, 0.798..0.8, 7.5]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = -\dfrac{53}{840} = -0,063...$
+      $b = \dfrac{671}{840} = 0,798...$
+      $c = 7,5$
+    topic: "2.8"
+    suggested: [topic, range]
+  - id: b3
+    prompt: Berechnen Sie den Inhalt $Q_\text{neu}$ der grau markierten Querschnittsfläche des Hauses.
+    type: number
+    sentence: $Q_\text{neu} =$ __1__ m²
+    correct: [111..111.32]
+    solution: |
+      $Q_\text{neu} = \displaystyle\int_0^{12} f(x) \, \mathrm{d}x = 111,17...$
+
+      Der Inhalt der Querschnittsfläche beträgt rund 111,2 m².
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: b4
+    text: |
+      Der Inhalt der Querschnittsfläche des Hauses im alten Entwurf mit Satteldach (Erstentwurf) wird mit $Q_\text{alt}$ bezeichnet.
+
+      Es wird folgende Berechnung durchgeführt:
+
+      $\dfrac{Q_\text{neu} - Q_\text{alt}}{Q_\text{alt}} \approx 0,046$
+    prompt: Interpretieren Sie das Ergebnis dieser Berechnung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die Querschnittsfläche im neuen Entwurf ist um rund 4,6 % größer als im alten Entwurf.
+    topic: "1.5"
+    suggested: [topic]

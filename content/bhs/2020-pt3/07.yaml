@@ -1,0 +1,59 @@
+title: Handball
+figures:
+  spielfeld: {page: 13, box: [220, 180, 420, 306]}
+  torraum: {page: 13, box: [175, 552, 430, 672]}
+  spielzug: {page: 14, box: [132, 118, 510, 372]}
+  loesung-spielzug: {from: LO, page: 12, box: [135, 298, 515, 555]}
+items:
+  - id: a1
+    text: |
+      Von einem rechteckigen Handball-Spielfeld werden der Boden und die Bande renoviert.
+      Die Bande ist eine Wand, die das Spielfeld entlang der Begrenzungslinie umgibt.
+
+      ![Rechteckiges Handball-Spielfeld von oben. Die waagrechte Seite ist mit 2 · x beschriftet, die senkrechte Seite mit x.](fig:spielfeld)
+
+      Die Kosten der Renovierung für 1 m Bande betragen € 5, die Kosten der Renovierung für 1 m² Boden betragen € 7,50. Sämtliche Werkzeuge und Arbeitsmittel kosten einen fixen Betrag von € 5.000. Die gesamten Kosten der Renovierung für das oben dargestellte Spielfeld werden mit $K$ bezeichnet.
+    prompt: |
+      Erstellen Sie mithilfe von $x$ eine Formel zur Berechnung von $K$.
+
+      $K =$ ?
+    type: self_assessed
+    solution: $K = 15 \cdot x^2 + 30 \cdot x + 5\,000$
+    topic: "2.6"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die gesamten Kosten der Renovierung für ein Spielfeld mit der Breite $x = 20$ m.
+    type: number
+    sentence: € __1__
+    correct: [11600]
+    solution: |
+      $15 \cdot 20^2 + 30 \cdot 20 + 5\,000 = 11\,600$
+
+      Die gesamten Kosten der Renovierung betragen € 11.600.
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der *Torraum* wird durch die Torraumlinie begrenzt (siehe nachstehende Skizze).
+
+      ![Der Torraum ist oben durch eine waagrechte Linie begrenzt, in deren Mitte das Tor mit der Breite a liegt. Unter dem Tor liegt ein Rechteck mit der Breite a, links und rechts davon je ein Viertelkreis, dessen Mittelpunkt der jeweilige Endpunkt des Tores ist. Der Radius ist mit r beschriftet. Die Torraumlinie besteht aus den beiden Bögen und der unteren Seite des Rechtecks.](fig:torraum)
+
+      Die Fläche des Torraums setzt sich aus einem Rechteck und zwei Viertelkreisen zusammen.
+    prompt: |
+      Erstellen Sie aus $a$ und $r$ eine Formel zur Berechnung des Flächeninhalts $A$ des Torraums.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = r \cdot a + \dfrac{r^2 \cdot \pi}{2}$
+    topic: "2.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der unten stehenden Abbildung ist die Position eines Spielers mit **×** markiert. Ausgehend von dieser Position soll ein Spielzug eingezeichnet werden, der sich aus dem Vektor $\vec{s}_1 = \begin{pmatrix} 4 \\ 0 \end{pmatrix}$ und daran anschließend dem Vektor $\vec{s}_2 = \begin{pmatrix} 2 \\ 2 \end{pmatrix}$ zusammensetzt.
+
+      ![Koordinatensystem mit x in m und y in m und Gitterlinien im Abstand von 1 m. Der Spieler ist im Punkt (2|1) markiert. Die Torraumlinie verläuft von (3|10) in einem Bogen nach (9|4), waagrecht nach (12|4) und in einem Bogen nach (18|10). Auf der waagrechten Linie in der Höhe 10 sind die Punkte (9|10) und (12|10) mit kleinen Kreisen markiert.](fig:spielzug)
+    prompt: Zeichnen Sie in der obigen Abbildung diesen Spielzug mithilfe von Pfeilen ein.
+    type: self_assessed
+    solution: "![Ein Pfeil führt von (2|1) nach (6|1), ein zweiter Pfeil von (6|1) nach (8|3).](fig:loesung-spielzug)"
+    topic: B_P_2.1
+    suggested: [topic]

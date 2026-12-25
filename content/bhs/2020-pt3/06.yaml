@@ -1,0 +1,56 @@
+title: Streaming
+text: |
+  Ein Fernsehsender entschließt sich, einen Streaming-Dienst für Filme auf den Markt zu bringen. Damit können Filme über das Internet abgespielt werden.
+  Die Zeit nach der Markteinführung in Monaten wird mit $t$ bezeichnet.
+items:
+  - id: a1
+    text: |
+      Bei der Markteinführung ($t = 0$) nutzen 1 000 Kunden dieses Angebot.
+
+      Die Anzahl der Kunden steigt im 1. Jahr nach der Markteinführung pro Monat jeweils um etwa 20 % bezogen auf die Anzahl des jeweiligen Vormonats.
+
+      Die Anzahl der Kunden soll in Abhängigkeit von der Zeit $t$ beschrieben werden.
+    prompt: Erstellen Sie eine Gleichung der zugehörigen Funktion.
+    type: self_assessed
+    solution: $N(t) = 1\,000 \cdot 1,2^t$
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Anzahl der Kunden für $t = 7$.
+    type: number
+    sentence: __1__ Kunden
+    correct: [3583..3584]
+    solution: |
+      $N(7) = 3\,583,1...$
+
+      Zur Zeit $t = 7$ nutzen rund 3 583 Kunden das Angebot.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: a3
+    prompt: Berechnen Sie, wie lange es nach der Markteinführung dauert, bis die Anzahl der Kunden erstmals 8 000 übersteigt.
+    type: number
+    sentence: __1__ Monate
+    correct: [11.4..11.41]
+    solution: |
+      $N(t) = 8\,000$ *oder* $1\,000 \cdot 1,2^t = 8\,000$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 11,40...$
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle ist die Anzahl der Kunden für einen bestimmten Zeitraum angegeben.
+
+      | Zeit $t$ in Monaten | 18 | 20 | 24 | 26 | 28 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Kunden | 23 800 | 32 200 | 54 600 | 68 000 | 81 900 |
+
+      Die Anzahl der Kunden soll in Abhängigkeit von der Zeit $t$ beschrieben werden.
+    prompt: Ermitteln Sie eine Gleichung der zugehörigen linearen Regressionsfunktion.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $A(t) = 5\,820 \cdot t - 82\,919 \quad$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]

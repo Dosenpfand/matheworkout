@@ -1,0 +1,85 @@
+title: Sauna
+text: In der kalten Jahreszeit besuchen viele Menschen regelmäßig eine Sauna.
+figures:
+  temperatur: {page: 9, box: [78, 248, 405, 395]}
+  ableitungen: {page: 9, box: [95, 450, 408, 690]}
+  schweiss: {page: 10, box: [125, 110, 520, 245]}
+  dichte: {page: 10, box: [90, 486, 575, 632]}
+  loesung-dichte: {from: LO, page: 10, box: [84, 455, 565, 600]}
+items:
+  - id: a1
+    text: |
+      Der Graph der Funktion $f$ in der nachstehenden Abbildung zeigt die Körpertemperatur eines Saunagasts während eines Saunagangs.
+
+      $t$ … Zeit seit Betreten der Sauna in min
+      $f(t)$ … Körpertemperatur zur Zeit $t$ in °C
+
+      ![Graph von f über der Zeit t von 0 bis 15 min; f(t) in °C. Abgelesen etwa: f(0) = 36,6, f(2) = 37,1, f(4) = 37,5, f(6) = 37,8, f(8) = 38,0, f(10) = 38,15, f(12) = 38,3, f(15) = 38,4.](fig:temperatur)
+    prompt: |
+      Kreuzen Sie den zutreffenden Graphen der zugehörigen Ableitungsfunktion $f'$ an.
+
+      ![Koordinatensystem mit t in min und f′(t) in °C/min mit fünf Graphen für t von 0 bis 15. Graph 1 beginnt über der t-Achse und steigt immer schwächer. Graph 2 beginnt knapp über der t-Achse und steigt immer stärker. Graph 3 beginnt unter der t-Achse, steigt immer stärker und schneidet die t-Achse bei etwa 7. Graph 4 beginnt weit über der t-Achse, fällt immer schwächer und bleibt über der t-Achse. Graph 5 beginnt knapp unter der t-Achse und fällt immer stärker.](fig:ableitungen)
+    type: choice
+    pick: 1
+    options:
+      - Graph 1
+      - Graph 2
+      - Graph 3
+      - Graph 4
+      - Graph 5
+    correct: [4]
+    topic: "4.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Funktion $s$, deren Graph in der nachstehenden Abbildung dargestellt ist, beschreibt die momentane Schweißabsonderung eines Saunagasts zur Zeit $t$ bei einem 15-minütigen Saunagang.
+
+      ![Graph von s über der Zeit t in min; s(t) in g/min. Der Graph beginnt bei etwa (0|14), steigt über etwa (6|21) bis auf rund 26 bei etwa 12,5 min und endet bei etwa (15|25). Die Fläche zwischen dem Graphen und der t-Achse von 0 bis 15 ist grau.](fig:schweiss)
+    prompt: |
+      Erstellen Sie mithilfe der Funktion $s$ eine Formel zur Berechnung des Inhalts $A$ der grau markierten Fläche.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = \displaystyle\int_0^{15} s(t) \, \mathrm{d}t$
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    prompt: Beschreiben Sie die Bedeutung von $A$ im gegebenen Sachzusammenhang. Geben Sie dabei die zugehörige Einheit an.
+    type: self_assessed
+    solution: $A$ ist die Schweißmenge in Gramm, die der Saunagast während des Saunagangs abgesondert hat.
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einer bestimmten Sauna ist die Aufenthaltsdauer der Saunagäste annähernd normalverteilt mit dem Erwartungswert $\mu = 14$ min. In der nachstehenden Abbildung ist der Graph der zugehörigen Dichtefunktion dargestellt.
+
+      ![Glockenkurve über einer Achse für die Aufenthaltsdauer in min von 9 bis 18,5 mit senkrechten Hilfslinien im Abstand von 0,5. Die Kurve ist bei 14 am höchsten. Bei 13 und 15 beträgt ihre Höhe rund 80 %, bei 12 und 16 rund 41 % und bei 11 und 17 rund 14 % der größten Höhe.](fig:dichte)
+    prompt: Lesen Sie aus der obigen Abbildung die Standardabweichung $\sigma$ ab.
+    type: number
+    sentence: $\sigma =$ __1__ min
+    correct: [1..2]
+    solution: |
+      $\sigma = 1,5$ min
+      *Toleranzbereich:* $[1; 2]$
+    topic: "5.6"
+    suggested: [topic]
+  - id: c2
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass die Aufenthaltsdauer eines zufällig ausgewählten Saunagasts mehr als 16 min beträgt.
+    type: self_assessed
+    solution: "![Grau markiert ist die Fläche zwischen der Glockenkurve und der waagrechten Achse rechts von 16.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Frau Maier nimmt sich vor, zwischen Oktober und April an jedem Mittwoch die Sauna zu besuchen.
+      Sie stellt fest, dass sie diese Termine unabhängig voneinander mit jeweils 90%iger Wahrscheinlichkeit wahrnehmen kann.
+
+      Man betrachtet $n$ Wochen in diesem Zeitraum.
+    prompt: |
+      Beschreiben Sie ein mögliches Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet werden kann.
+
+      $P(E) = 1 - 0,1^n$
+    type: self_assessed
+    solution: In diesen $n$ Wochen besucht sie (mittwochs) mindestens 1-mal die Sauna.
+    topic: "5.5"
+    suggested: [topic]

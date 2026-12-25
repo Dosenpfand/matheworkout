@@ -1,0 +1,64 @@
+title: Sicherheit auf dem Schulweg
+text: Im Nahbereich von Schulen stellen die zu- und abfahrenden Fahrzeuge ein großes Problem dar.
+items:
+  - id: a1
+    text: Vor einer Schule werden Geschwindigkeitsmessungen durchgeführt. Es ist bekannt, dass sich Kfz-Lenker/innen mit einer Wahrscheinlichkeit von nur 26 % an das geltende Tempolimit halten.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass sich von 20 zufällig ausgewählten Kfz-Lenkerinnen und -Lenkern mehr als die Hälfte an das geltende Tempolimit hält.
+    type: number
+    sentence: __1__
+    correct: [0.005..0.0055]
+    solution: |
+      Binomialverteilung mit $n = 20$, $p = 0,26$
+      $X$ … Anzahl der Kfz-Lenker/innen, die sich an das geltende Tempolimit halten
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X > 10) = 0,0054...$
+
+      Die Wahrscheinlichkeit beträgt rund 0,5 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: b1
+    text: Vor einer Schule wurden über einen Zeitraum von einer Woche Geschwindigkeitsmessungen durchgeführt. 2 958 Fahrzeuge, das sind 85 % aller kontrollierten Fahrzeuge, fuhren langsamer als 33 km/h.
+    prompt: Berechnen Sie, wie viele Fahrzeuge in dieser Woche insgesamt kontrolliert wurden.
+    type: number
+    sentence: __1__ Fahrzeuge
+    correct: [3480]
+    solution: |
+      $2\,958 : 0,85 = 3\,480$
+      In dieser Woche wurden insgesamt 3 480 Fahrzeuge kontrolliert.
+    topic: "1.5"
+    suggested: [topic]
+  - id: b2
+    text: Die Ergebnisse dieser Geschwindigkeitsmessungen sollen in einem Boxplot dargestellt werden.
+    prompt: Erklären Sie, warum für diesen Boxplot die Aussage „Das Quartil $q_3$ beträgt 35 km/h“ nicht richtig sein kann.
+    type: self_assessed
+    solution: Diese Aussage kann nicht richtig sein, da bekannt ist, dass 85 % der Fahrzeuge langsamer als 33 km/h fuhren. Daher kann das Quartil $q_3$ (also diejenige Geschwindigkeit, die von mindestens 25 % der Fahrzeuge erreicht oder überschritten wurde) nicht größer als 33 km/h sein.
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Der relative Anteil derjenigen Schüler/innen, die mit dem Auto zur Schule gebracht werden, kann für einen bestimmten Zeitabschnitt modellhaft durch die Funktion $f$ beschrieben werden.
+
+      $f(t) = 0,1 + 0,2 \cdot b^t$
+
+      $t$ … Zeit ab Beginn der Beobachtung
+      $f(t)$ … relativer Anteil derjenigen Schüler/innen, die mit dem Auto zur Schule gebracht werden, zur Zeit $t$
+      $b$ … Parameter ($b > 0$, $b \neq 1$)
+    prompt: Beschreiben Sie den Einfluss des Parameters $b$ auf das Monotonieverhalten der Funktion $f$.
+    type: self_assessed
+    solution: |
+      Beschreibung des Einflusses des Parameters $b$ auf das Monotonieverhalten:
+      $b < 1$ … $f$ ist streng monoton fallend
+      $b > 1$ … $f$ ist streng monoton steigend
+    topic: "3.5"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Folgende Berechnung wurde durchgeführt:
+
+      $f(0) = 0,1 + 0,2 \cdot b^0 = 0,1 + 0 = 0,1$
+    prompt: Beschreiben Sie, welcher Fehler bei dieser Berechnung gemacht wurde.
+    type: self_assessed
+    solution: Es wurde fälschlich $b^0 = 0$ angenommen.
+    topic: "2.2"
+    suggested: [topic]

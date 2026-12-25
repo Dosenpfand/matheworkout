@@ -1,0 +1,65 @@
+title: Torre de Collserola
+text: |
+  Vom Fußpunkt des *Torre de Collserola* (Fernsehturm in Barcelona) bis zu dessen Aussichtsplattform führt ein Aufzug senkrecht nach oben.
+  In der nachstehenden Abbildung ist die Geschwindigkeit-Zeit-Funktion $v$ bei einer Aufzugsfahrt modellhaft dargestellt.
+
+  ![Graph von v über der Zeit t in s; v(t) in m/s. Der Graph steigt vom Ursprung in einem geschwungenen Bogen durch (15|0,6) bis (30|1,2), verläuft dann waagrecht bis (105|1,2) und fällt danach geradlinig bis (150|0).](fig:geschwindigkeit)
+
+  $t$ … Zeit in s
+  $v(t)$ … Geschwindigkeit zur Zeit $t$ in m/s
+figures:
+  geschwindigkeit: {page: 8, box: [130, 206, 500, 372]}
+items:
+  - id: a1
+    prompt: Ermitteln Sie die maximale Geschwindigkeit bei dieser Aufzugsfahrt in km/h.
+    type: number
+    sentence: __1__ km/h
+    correct: [4.32]
+    solution: |
+      maximale Geschwindigkeit: 1,2 m/s
+      $1,2 \cdot 3,6 = 4,32$
+
+      Die maximale Geschwindigkeit beträgt 4,32 km/h.
+    topic: "1.3"
+    suggested: [topic]
+  - id: b1
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung die Steigung $k$ der Geschwindigkeit-Zeit-Funktion $v$ im Zeitintervall $[105; 150]$.
+    type: number
+    sentence: $k =$ __1__
+    correct: [-0.027..-0.0266]
+    solution: $k = -\dfrac{1,2}{45} = -0,0266...$
+    topic: "3.2"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Interpretieren Sie die Steigung $k$ und ihr Vorzeichen im gegebenen Sachzusammenhang. Geben Sie dabei die zugehörige Einheit an.
+    type: self_assessed
+    solution: |
+      $k$ ist die Beschleunigung des Aufzugs in m/s². Das Vorzeichen gibt an, dass die Geschwindigkeit abnimmt.
+
+      *oder:*
+
+      Pro Sekunde nimmt die Geschwindigkeit des Aufzugs um rund 0,027 m/s ab.
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    points: 2
+    text: |
+      Im Zeitintervall $[0; 30]$ gilt für die Geschwindigkeit-Zeit-Funktion $v$:
+
+      $v(t) = -\dfrac{1}{11\,250} \cdot t^3 + \dfrac{1}{250} \cdot t^2 \quad$ mit $\quad 0 \leq t \leq 30$
+
+      Die Aufzugsfahrt dauert insgesamt 150 Sekunden.
+    prompt: Berechnen Sie die Länge des Weges, der bei dieser Aufzugsfahrt insgesamt zurückgelegt wird.
+    type: number
+    sentence: __1__ m
+    correct: [135]
+    solution: |
+      $\displaystyle\int_0^{30} \left(-\dfrac{1}{11\,250} \cdot t^3 + \dfrac{1}{250} \cdot t^2\right) \, \mathrm{d}t + 1,2 \cdot 75 + \dfrac{1,2 \cdot 45}{2} = 135$
+
+      *oder:*
+
+      $\dfrac{1,2 \cdot 30}{2} + 1,2 \cdot 75 + \dfrac{1,2 \cdot 45}{2} = 135$
+
+      Der zurückgelegte Weg hat eine Länge von insgesamt 135 m.
+    topic: "4.8"
+    suggested: [topic]

@@ -1,0 +1,112 @@
+title: Würfelspaß
+text: |
+  *Würfelspaß* ist ein Spiel, das mit herkömmlichen fairen Spielwürfeln gespielt wird, bei denen die Augenzahlen 1 bis 6 jeweils mit gleicher Wahrscheinlichkeit als Würfelergebnis auftreten. Die Spieler/innen müssen Aufträge erfüllen.
+figures:
+  mengen: {page: 16, box: [198, 392, 425, 610]}
+  loesung-mengen: {from: LO, page: 13, box: [208, 548, 440, 765]}
+items:
+  - id: a1
+    text: |
+      Auftrag „Größer“:
+      Ein Würfel wird 2-mal hintereinander geworfen. Der Auftrag „Größer“ ist erfüllt, wenn die Augenzahl des 2. Wurfes größer als die Augenzahl des 1. Wurfes ist.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, den Auftrag „Größer“ zu erfüllen.
+    type: number
+    sentence: __1__
+    correct: [0.416..0.42]
+    solution: |
+      Wahrscheinlichkeit, den Auftrag „Größer“ zu erfüllen: $\dfrac{5 + 4 + 3 + 2 + 1}{36} = \dfrac{15}{36}$
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Auftrag „Sieben“:
+      Es werden 2 Würfel gleichzeitig geworfen. Der Auftrag „Sieben“ ist erfüllt, wenn die Augensumme 7 ergibt.
+    prompt: Zeigen Sie, dass die Wahrscheinlichkeit, den Auftrag „Sieben“ zu erfüllen, kleiner ist als die Wahrscheinlichkeit, den Auftrag „Größer“ zu erfüllen.
+    type: self_assessed
+    solution: |
+      Wahrscheinlichkeit, den Auftrag „Sieben“ zu erfüllen: $6 \cdot \dfrac{1}{6} \cdot \dfrac{1}{6} = \dfrac{6}{36}$
+
+      Die Wahrscheinlichkeit, den Auftrag „Sieben“ zu erfüllen, ist also kleiner als die Wahrscheinlichkeit, den Auftrag „Größer“ zu erfüllen.
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Auftrag „Nur nicht 2“:
+      Es werden 5 Würfel gleichzeitig geworfen. Zeigt dabei kein einziger Würfel die Augenzahl 2, so erhält man 10 Punkte. Für jeden Würfel, der die Augenzahl 2 zeigt, werden 2 Punkte von diesen maximal erreichbaren 10 Punkten abgezogen.
+
+      Die Zufallsvariable $X$ beschreibt die Anzahl der Würfel, die dabei die Augenzahl 2 zeigen.
+
+      In der nachstehenden Tabelle sollen die Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$ und die Anzahl der jeweils erreichten Punkte dargestellt werden.
+
+      | $x_i$ | 0 | 1 | 2 | 3 | 4 | 5 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|
+      | $P(X = x_i)$ (gerundete Werte) | 0,4019 | 0,4019 | | 0,0322 | 0,0032 | 0,0001 |
+      | erreichte Punkte | | | | 4 | | |
+    prompt: Vervollständigen Sie in der obigen Tabelle die Zeile „erreichte Punkte“.
+    type: number
+    sentence: |
+      erreichte Punkte für $x_i = 0$: __1__
+      erreichte Punkte für $x_i = 1$: __2__
+      erreichte Punkte für $x_i = 2$: __3__
+      erreichte Punkte für $x_i = 4$: __4__
+      erreichte Punkte für $x_i = 5$: __5__
+    correct: [10, 8, 6, 2, 0]
+    solution: |
+      | $x_i$ | 0 | 1 | 2 | 3 | 4 | 5 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|
+      | erreichte Punkte | **10** | **8** | **6** | 4 | **2** | **0** |
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: b2
+    prompt: Ergänzen Sie in der obigen Tabelle die fehlende Wahrscheinlichkeit.
+    type: number
+    sentence: $P(X = 2) =$ __1__
+    correct: [0.16..0.161]
+    solution: |
+      $P(X = 2) = 1 - 0,4019 - 0,4019 - 0,0322 - 0,0032 - 0,0001 = 0,1607$
+
+      *Die gesuchte Wahrscheinlichkeit kann auch mithilfe der Binomialverteilung ermittelt werden. Man erhält dabei:* $P(X = 2) = 0,16075...$
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: b3
+    prompt: Bestimmen Sie den Erwartungswert für diejenige Zufallsvariable, die die Anzahl der erreichten Punkte beschreibt.
+    type: number
+    sentence: __1__ Punkte
+    correct: [8.3..8.34]
+    solution: |
+      $0,4019 \cdot 10 + 0,4019 \cdot 8 + 0,1607 \cdot 6 + 0,0322 \cdot 4 + 0,0032 \cdot 2 = 8,33...$
+      Der Erwartungswert beträgt rund 8,3 Punkte.
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Aufträge bei *Würfelspaß* unterscheiden sich hinsichtlich der Anzahl der Mitspieler/innen, der Anzahl der verwendeten Würfel und der Anzahl der erlaubten Würfe.
+
+      $A$ … Menge der Aufträge, bei denen alle Spieler/innen mitspielen
+      $B$ … Menge der Aufträge, bei denen mehrere Würfel verwendet werden
+      $C$ … Menge der Aufträge, bei denen mehrere Würfe erlaubt sind
+
+      Die nachstehende Tabelle gibt die Einteilung für 6 Aufträge wieder.
+
+      | | ist Element der Menge $A$ | ist Element der Menge $B$ | ist Element der Menge $C$ |
+      |:---|:---:|:---:|:---:|
+      | „Größer“ | nein | nein | ja |
+      | „Sieben“ | nein | ja | nein |
+      | „Nur nicht 2“ | nein | ja | nein |
+      | „Solo“ | nein | ja | ja |
+      | „Alle Achtung“ | ja | nein | nein |
+      | „8 gewinnt“ | ja | nein | ja |
+    prompt: |
+      Markieren Sie im nachstehenden Venn-Diagramm denjenigen Bereich, in dem der Auftrag „Nur nicht 2“ liegt.
+
+      ![Venn-Diagramm mit den drei einander überschneidenden Mengen C (oben), A (links unten) und B (rechts unten).](fig:mengen)
+    type: self_assessed
+    solution: "![Markiert ist der Bereich von B, der weder zu A noch zu C gehört.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c2
+    prompt: Geben Sie alle Aufträge an, die in der Menge $C \setminus (A \cup B)$ enthalten sind.
+    type: self_assessed
+    solution: „Größer“
+    topic: B_P_1.1
+    suggested: [topic]

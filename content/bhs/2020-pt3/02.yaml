@@ -1,0 +1,65 @@
+title: New Horizons
+text: "*New Horizons* ist eine Raumsonde, die im Jahr 2006 von der Erde aus in den Weltraum gestartet ist und immer noch unterwegs ist."
+figures:
+  entfernung: {page: 4, box: [100, 378, 525, 650]}
+  loesung-entfernung: {from: LO, page: 5, box: [110, 308, 535, 580]}
+  sehwinkel: {page: 5, box: [105, 92, 530, 245]}
+  loesung-sehwinkel: {from: LO, page: 5, box: [108, 590, 535, 745]}
+items:
+  - id: a1
+    text: |
+      Rund 9 Jahre nach ihrem Start flog *New Horizons* am Zwergplaneten Pluto vorbei. Sie bewegte sich in diesen 9 Jahren mit einer mittleren Geschwindigkeit von 16,2 km/s.
+      Es gilt vereinfacht: 1 Jahr = 365 Tage.
+    prompt: Berechnen Sie die Länge des Weges, den *New Horizons* in 9 Jahren zurückgelegt hat.
+    type: number
+    sentence: __1__ km
+    correct: [4590000000..4600000000]
+    solution: |
+      $16,2 \cdot 60 \cdot 60 \cdot 24 \cdot 365 \cdot 9 = 4\,597\,948\,800 \approx 4,6 \cdot 10^9$
+
+      Der zurückgelegte Weg hat eine Länge von rund $4,6 \cdot 10^9$ km.
+
+      *Das Ergebnis muss nicht in Gleitkommadarstellung angegeben werden.*
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Im unten stehenden Diagramm ist die Entfernung von *New Horizons* von der Erde in Abhängigkeit von der Zeit näherungsweise dargestellt. Eine in der Astronomie gebräuchliche Längeneinheit ist die sogenannte *astronomische Einheit* (AE).
+      In einer Entfernung von 30 bis 50 AE von der Erde durchfliegt *New Horizons* den sogenannten *Kuipergürtel*.
+
+      ![Diagramm mit der Zeit nach 2006 in Jahren von 0 bis über 20 und der Entfernung von der Erde in AE von 0 bis über 50. Der Graph für New Horizons ist eine Gerade durch den Ursprung; sie verläuft ungefähr durch die Punkte (3|10), (6|20) und (12|41) und endet bei etwa (17|58). Der Bereich zwischen 30 AE und 50 AE ist grau und mit „Kuipergürtel“ beschriftet.](fig:entfernung)
+    prompt: Lesen Sie aus dem obigen Diagramm ab, wie lange *New Horizons* benötigt, um den gesamten Kuipergürtel zu durchfliegen.
+    type: number
+    sentence: __1__ Jahre
+    correct: [5.5..6.5]
+    solution: |
+      *New Horizons* benötigt etwa 6 Jahre, um den gesamten Kuipergürtel zu durchfliegen.
+      *Toleranzbereich:* [5,5 Jahre; 6,5 Jahre]
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    text: 4 Jahre nach dem Start von *New Horizons* ist eine weitere Raumsonde von der Erde gestartet. Diese Raumsonde fliegt auf derselben Route wie *New Horizons*, aber mit der halben Geschwindigkeit.
+    prompt: Zeichnen Sie im obigen Diagramm die Entfernung dieser Raumsonde von der Erde in Abhängigkeit von der Zeit ein.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist eine Gerade, die im Punkt (4|0) beginnt und halb so steil ist wie jene für New Horizons. Sie verläuft ungefähr durch die Punkte (10|10) und (16|20) und erreicht kurz vor 22 Jahren 30 AE.](fig:loesung-entfernung)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die nachstehende (nicht maßstabgetreue) Skizze zeigt die Position von *New Horizons* relativ zur Sonne.
+
+      ![Links die Sonne als Kreis, rechts New Horizons als Punkt. Die Strecke vom Mittelpunkt des Kreises zu New Horizons hat die Länge x. Zwei strichlierte Linien führen von New Horizons zu je einem Punkt auf dem Kreis, einer oben und einer unten. Die Strecken vom Mittelpunkt zu diesen beiden Punkten haben die Länge r und stehen dort im rechten Winkel auf die strichlierten Linien.](fig:sehwinkel)
+    prompt: Zeichnen Sie in der obigen Skizze den Sehwinkel $\alpha$ ein, unter dem die Sonne von *New Horizons* aus gesehen wird.
+    type: self_assessed
+    solution: "![Der Winkel α liegt beim Punkt New Horizons zwischen den beiden strichlierten Linien.](fig:loesung-sehwinkel)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Erstellen Sie aus $r$ und $x$ eine Formel zur Berechnung des Sehwinkels $\alpha$.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = 2 \cdot \arcsin\left(\dfrac{r}{x}\right)$
+    topic: "2.12"
+    suggested: [topic]
