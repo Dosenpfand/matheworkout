@@ -1,0 +1,101 @@
+title: Kochzeit von Eiern
+text: |
+  Der Physiker Werner Gruber hat mit Hühnereiern experimentiert.
+  Er hat festgestellt, dass die Kochzeit von Eiern unter anderem abhängt von:
+
+  - dem Durchmesser $d$ des Eies (siehe nachstehende Abbildung)
+  - der Lagertemperatur $x$ vor dem Kochen
+
+  ![Ein aufrecht stehendes Ei. Der Durchmesser d ist als waagrechter Doppelpfeil an der breitesten Stelle eingezeichnet.](fig:ei)
+
+  *Datenquelle: Gruber, Werner: Die Genussformel. Kulinarische Physik. Salzburg: Ecowin 2008, S. 79–84.*
+figures:
+  ei: {page: 8, box: [411, 124, 542, 249]}
+  dichte: {page: 9, box: [128, 274, 506, 464]}
+items:
+  - id: a1
+    text: |
+      Ein Ei soll weich gekocht werden. Die Kochzeit kann in Abhängigkeit vom Durchmesser $d$ unter bestimmten Bedingungen näherungsweise durch die quadratische Funktion $W$ beschrieben werden:
+
+      $W(d) = a \cdot d^2$
+
+      $d$ … Durchmesser des Eies in mm
+      $W(d)$ … Kochzeit bei einem Durchmesser $d$ in min
+      $a$ … positiver Parameter
+
+      Bei einem Durchmesser von 45 mm ergibt sich eine Kochzeit von 5 min.
+    prompt: Ermitteln Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.00246..0.0025]
+    solution: $5 = a \cdot 45^2 \quad \Rightarrow \quad a = \dfrac{5}{45^2} = 0,00246...$
+    topic: "3.3"
+    suggested: [topic, range]
+  - id: a2
+    text: Zwei Eier mit unterschiedlichen Durchmessern werden weich gekocht. Der Durchmesser von Ei $B$ ist um 10 % größer als der Durchmesser von Ei $A$.
+    prompt: Zeigen Sie, dass die Kochzeit von Ei $B$ um mehr als 10 % länger ist als die Kochzeit von Ei $A$.
+    type: self_assessed
+    solution: |
+      $W(1,1 \cdot d) = a \cdot (1,1 \cdot d)^2 = a \cdot 1,21 \cdot d^2$
+      Ist der Durchmesser um 10 % größer, dann ist die Kochzeit um 21 % länger.
+
+      *Der geforderte Nachweis kann auch mit konkreten Zahlen erfolgen.*
+    topic: "3.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die quadratische Funktion $Z$ beschreibt näherungsweise die Kochzeit für ein weich gekochtes Ei in Abhängigkeit von der Lagertemperatur:
+
+      $Z(x) = -0,024 \cdot x^2 - 2,16 \cdot x + 252$
+
+      $x$ … Lagertemperatur in °C
+      $Z(x)$ … Kochzeit bei der Lagertemperatur $x$ in s
+
+      Ein Ei wird anstatt bei einer Temperatur von 4 °C (Kühlschranktemperatur) bei einer Temperatur von 20 °C (Raumtemperatur) gelagert.
+    prompt: Ermitteln Sie, um wie viele Sekunden die Kochzeit dadurch kürzer ist.
+    type: number
+    sentence: __1__ s
+    correct: [43.7..44]
+    solution: |
+      $Z(4) = 242,976$
+      $Z(20) = 199,2$
+
+      $Z(4) - Z(20) = 43,7...$
+
+      Die Kochzeit ist um rund 44 s kürzer.
+    topic: "3.4"
+    suggested: [topic, range]
+  - id: c1
+    text: Die Kochzeit für weich gekochte Eier ist unter bestimmten Bedingungen annähernd normalverteilt mit dem Erwartungswert $\mu = 5,5$ min und der Standardabweichung $\sigma = 0,35$ min.
+    prompt: Ermitteln Sie dasjenige um den Erwartungswert symmetrische Intervall, in dem die Kochzeit für ein zufällig ausgewähltes Ei mit einer Wahrscheinlichkeit von 90 % liegt.
+    type: number
+    sentence: |
+      untere Intervallgrenze: __1__ min
+      obere Intervallgrenze: __2__ min
+    correct: [4.9..4.93, 6.07..6.1]
+    solution: |
+      $X$ … Kochzeit für weich gekochte Eier in min
+
+      Berechnung des Intervalls mittels Technologieeinsatz:
+      $P(\mu - a \leq X \leq \mu + a) = 0,9 \quad \Rightarrow \quad$ [4,92 min; 6,08 min]
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Die Kochzeit für hart gekochte Eier ist unter bestimmten Bedingungen annähernd normalverteilt mit dem Erwartungswert $\mu = 9$ min und der Standardabweichung $\sigma = 0,5$ min. Der Graph der zugehörigen Dichtefunktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![Glockenkurve über einer waagrechten Achse mit der Kochzeit für hart gekochte Eier von 7 bis 11 min. Der Hochpunkt liegt bei 9 min, dort ist eine senkrechte Strecke von der Achse bis zur Kurve eingezeichnet. Bei 7 min und bei 11 min verläuft die Kurve fast auf der Achse.](fig:dichte)
+
+      $X$ … Kochzeit für hart gekochte Eier in min
+    prompt: Kreuzen Sie die auf diese Dichtefunktion **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $P(X \geq 9) = 0,5$
+      - $P(X \geq 10) = P(X \leq 8)$
+      - $P(8,5 \leq X \leq 9,5) \approx 0,68$
+      - $P(8 \leq X \leq 10) = 1 - P(X \geq 10)$
+      - $P(7 \leq X \leq 11) \approx 1$
+    correct: [4]
+    topic: "5.6"
+    suggested: [topic]

@@ -1,0 +1,140 @@
+title: Weihnachtsmarkt
+figures:
+  mengen: {page: 14, box: [395, 289, 564, 447]}
+  loesung-mengen: {from: LO, page: 9, box: [236, 172, 407, 332]}
+  tag-1: {page: 14, box: [89, 525, 227, 662]}
+  tag-2: {page: 14, box: [89, 667, 227, 804]}
+  stern: {page: 15, box: [218, 148, 415, 336]}
+  loesung-stern: {from: LO, page: 10, box: [222, 54, 420, 262]}
+  herz: {page: 15, box: [416, 592, 564, 722]}
+items:
+  - id: a1
+    text: |
+      Auf einem Weihnachtsmarkt werden Lebkuchensterne, Marmelade und Socken verkauft. Während des ersten Tages wurden 25 Personen bedient. Jede dieser Personen kaufte mindestens ein Produkt.
+
+      $L$ … Menge der Personen, die Lebkuchensterne kauften
+      $M$ … Menge der Personen, die Marmelade kauften
+      $S$ … Menge der Personen, die Socken kauften
+
+      6 Personen kauften sowohl Marmelade als auch Lebkuchensterne, aber keine Socken.
+      8 Personen kauften Socken.
+    prompt: |
+      Vervollständigen Sie das nachstehende Venn-Diagramm durch Eintragen der fehlenden Werte in die dafür vorgesehenen Kästchen.
+
+      ![Venn-Diagramm aus drei einander überlappenden Kreisen L (oben), M (links unten) und S (rechts unten). Eingetragen sind: nur in L 4, nur in S 2, in L und S ohne M 2, in allen drei Kreisen 1. Drei leere Kästchen: in L und M ohne S, nur in M sowie in M und S ohne L.](fig:mengen)
+    type: number
+    sentence: |
+      oberes Kästchen (in $L$ und $M$, nicht in $S$): __1__
+      linkes Kästchen (nur in $M$): __2__
+      unteres Kästchen (in $M$ und $S$, nicht in $L$): __3__
+    correct: [6, 7, 3]
+    solution: |
+      oberes Kästchen: 6
+      linkes Kästchen: 7
+      unteres Kästchen: 3
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Markieren Sie im obigen Venn-Diagramm die Menge $(L \cap S) \backslash M$.
+    type: self_assessed
+    solution: "![Markiert ist der Bereich, in dem L und S einander außerhalb von M überlappen; dort steht die Zahl 2. In den Kästchen stehen 6 (in L und M ohne S), 7 (nur in M) und 3 (in M und S ohne L).](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: Beschreiben Sie die Menge $(L \cap S) \backslash M$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $(L \cap S) \backslash M$ beschreibt die Menge aller Personen, die sowohl Lebkuchensterne als auch Socken, aber keine Marmelade kauften.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a4
+    text: Auch für die folgenden Tage wurden Venn-Diagramme erstellt.
+    prompt: Ordnen Sie den beiden Venn-Diagrammen jeweils die passende Aussage aus A bis D zu.
+    type: match
+    rows:
+      - "![Venn-Diagramm mit den Kreisen L, M und S: nur in L 7, nur in M 5, nur in S 0, in L und M ohne S 5, in L und S ohne M 4, in M und S ohne L 1, in allen drei Kreisen 2.](fig:tag-1)"
+      - "![Venn-Diagramm mit den Kreisen L, M und S: nur in L 9, nur in M 4, nur in S 2, in L und M ohne S 4, in L und S ohne M 4, in M und S ohne L 1, in allen drei Kreisen 0.](fig:tag-2)"
+    options:
+      - Es gab mehr Personen, die genau 2 verschiedene Produkte kauften, als Personen, die nur Lebkuchensterne kauften.
+      - Es gab gleich viele Personen, die sowohl Socken als auch Lebkuchensterne kauften, wie Personen, die nur Marmelade kauften.
+      - Es gab mehr Personen, die alle 3 Produkte kauften, als Personen, die nur Marmelade kauften.
+      - Es gab weniger Personen, die sowohl Lebkuchensterne als auch Socken kauften, als Personen, die sowohl Marmelade als auch Socken kauften.
+    correct: [A, B]
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist eine Ausstechform für Lebkuchensterne dargestellt. Es handelt sich dabei um einen regelmäßigen 5-zackigen Stern.
+
+      ![Regelmäßiger fünfzackiger Stern. Vom Mittelpunkt führen Linien zu den fünf äußeren Spitzen und zu den fünf inneren Ecken. Bei der linken unteren Zacke sind sie beschriftet: Die Strecke vom Mittelpunkt zur Spitze hat die Länge b, die beiden Strecken vom Mittelpunkt zu den benachbarten inneren Ecken haben jeweils die Länge a. Der Winkel α liegt beim Mittelpunkt zwischen den beiden Strecken der Länge a.](fig:stern)
+
+      Zur Berechnung der Länge einer Strecke $x$ wird folgender Ausdruck aufgestellt:
+
+      $x = \sqrt{a^2 + a^2 - 2 \cdot a \cdot a \cdot \cos(\alpha)}$
+    prompt: Zeichnen Sie in der obigen Abbildung die Strecke $x$ ein.
+    type: self_assessed
+    solution: |
+      ![Die Strecke x verbindet die beiden inneren Ecken links und rechts der linken unteren Zacke.](fig:loesung-stern)
+
+      *Der Punkt ist für das richtige Einzeichnen von* $x$ *in einer beliebigen Zacke zu vergeben.*
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      Für eine bestimmte Ausstechform gilt:
+
+      $a = 2$ cm
+      $b = 5$ cm
+      $\alpha = 72°$
+    prompt: Berechnen Sie den Flächeninhalt eines mit dieser Ausstechform ausgestochenen Lebkuchensterns.
+    type: number
+    sentence: __1__ cm²
+    correct: [29.3..29.4]
+    solution: |
+      $10 \cdot \dfrac{a \cdot b}{2} \cdot \sin\left(\dfrac{\alpha}{2}\right) = 10 \cdot \dfrac{2 \cdot 5}{2} \cdot \sin(36°) = 29,38...$
+
+      Der Flächeninhalt beträgt rund 29,4 cm².
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Aus einem Teig werden mit einer Ausstechform Lebkuchenherzen ausgestochen. Der Flächeninhalt eines solchen Lebkuchenherzens beträgt $A$ (in cm²), die Dicke beträgt $d$ (in cm). $N$ Lebkuchenherzen haben insgesamt ein Volumen $V$ (in cm³).
+
+      ![Foto einer herzförmigen Ausstechform aus Metall.](fig:herz)
+    prompt: |
+      Erstellen Sie aus $A$, $V$ und $d$ eine Formel zur Berechnung von $N$.
+
+      $N =$ ?
+    type: self_assessed
+    solution: $N = \dfrac{V}{d \cdot A}$
+    topic: "2.6"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Jemand beobachtete auf dem Weihnachtsmarkt das Kaufverhalten und bestimmte die folgenden Wahrscheinlichkeiten:
+
+      | Anzahl $n$ der Marmeladegläser | Wahrscheinlichkeit für den Kauf von $n$ Marmeladegläsern pro Person |
+      |:---:|:---:|
+      | 0 | 0,24 |
+      | 1 | 0,38 |
+      | 2 | 0,16 |
+      | 3 | 0,12 |
+      | 4 | |
+      | $\geq 5$ | 0 |
+    prompt: Vervollständigen Sie die obige Tabelle durch Eintragen des fehlenden Wertes.
+    type: number
+    sentence: "Wahrscheinlichkeit für $n = 4$: __1__"
+    correct: [0.1]
+    solution: $1 - (0,24 + 0,38 + 0,16 + 0,12) = 0,1$
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: d2
+    prompt: Berechnen Sie den Erwartungswert für die Anzahl der gekauften Marmeladegläser pro Person.
+    type: number
+    sentence: __1__
+    correct: [1.46]
+    solution: |
+      $0 \cdot 0,24 + 1 \cdot 0,38 + 2 \cdot 0,16 + 3 \cdot 0,12 + 4 \cdot 0,1 = 1,46$
+
+      Der Erwartungswert für die Anzahl der gekauften Marmeladegläser pro Person beträgt 1,46.
+    topic: B_P_5.2
+    suggested: [topic]

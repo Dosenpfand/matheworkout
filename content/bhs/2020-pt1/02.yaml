@@ -1,0 +1,73 @@
+title: Fressverhalten von Furchenwalen
+text: Bei einem Beutestoß nehmen Furchenwale mit weit geöffnetem Maul eine große Menge Meerwasser und die darin enthaltene Beute auf. Forscher/innen beobachteten dieses Fressverhalten. Sie ermittelten mithilfe von Sensoren die Geschwindigkeit des Furchenwals bei einem Beutestoß, die Größe der Maulöffnung und das gesamte Wasservolumen, das dabei aufgenommen wird.
+figures:
+  geschwindigkeit: {page: 6, box: [138, 290, 502, 494]}
+  volumen: {page: 7, box: [245, 146, 392, 362]}
+  graph-1: {page: 7, box: [168, 455, 264, 572]}
+  graph-2: {page: 7, box: [168, 576, 264, 693]}
+  graph-3: {page: 7, box: [168, 697, 264, 814]}
+  graph-4: {page: 7, box: [339, 455, 435, 572]}
+  graph-5: {page: 7, box: [339, 576, 435, 693]}
+items:
+  - id: a1
+    text: |
+      Die Geschwindigkeit eines Furchenwals bei einem Beutestoß, der insgesamt 20 s dauert, kann näherungsweise durch die Funktion $v$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem; waagrechte Achse: Zeit seit Beginn des Beutestoßes von 0 bis 20 s, senkrechte Achse: Geschwindigkeit von 0 bis 3,5 m/s. Der Graph von v verläuft als glatte Kurve durch etwa (0 | 1,4), (2 | 1,5), (4 | 1,7), (6 | 2,2), (8 | 3), (10 | 3,45), (12 | 2,95), (14 | 1,8), (16 | 0,9), (18 | 0,7) und (20 | 0,65).](fig:geschwindigkeit)
+    prompt: Schätzen Sie die Länge $s$ desjenigen Weges ab, der bei diesem Beutestoß zurückgelegt wird.
+    type: number
+    sentence: $s \approx$ __1__ m
+    correct: [30..50]
+    solution: |
+      $s \approx 40$ m
+      *Toleranzbereich:* $[30;\ 50]$
+    topic: "4.8"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Ein Forscher behauptet:
+      „Der Furchenwal erreicht bei diesem Beutestoß eine maximale Geschwindigkeit von 15 km/h.“
+    prompt: Weisen Sie nach, dass diese Behauptung falsch ist.
+    type: self_assessed
+    solution: 15 km/h sind rund 4,2 m/s, aus der Abbildung geht allerdings hervor, dass die Maximalgeschwindigkeit unter 3,5 m/s liegt.
+    topic: "1.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Größe der Maulöffnung bei einem Beutestoß eines Furchenwals kann näherungsweise durch die Funktion $m$ beschrieben werden:
+
+      $m(t) = \dfrac{1}{175} \cdot (-17 \cdot t^4 + 204 \cdot t^3 - 922,5 \cdot t^2 + 1\,863 \cdot t) \quad$ mit $\quad 0 \leq t \leq 6$
+
+      $t$ … Zeit seit Beginn des Öffnens des Mauls in s
+      $m(t)$ … Größe der Maulöffnung zur Zeit $t$ in m²
+    prompt: Ermitteln Sie die maximale Größe der Maulöffnung.
+    type: number
+    sentence: __1__ m²
+    correct: [8.1]
+    solution: |
+      Berechnung des Hochpunkts $H$ von $m$ im gegebenen Intervall mittels Technologieeinsatz:
+      $m'(t) = 0 \quad \Rightarrow \quad H = (3 \mid 8,1)$
+
+      Die maximale Größe der Maulöffnung beträgt 8,1 m².
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Funktion $w$ beschreibt näherungsweise das gesamte Wasservolumen, das ein Furchenwal während eines Beutestoßes aufnimmt (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit t in s von 0 bis 6 und w(t) in m³ von 0 bis 70. Der Graph von w verläuft als glatte Kurve durch etwa (0 | 0), (1 | 4), (2 | 19), (3 | 51), (4 | 66), (5 | 69) und (6 | 70).](fig:volumen)
+
+      $t$ … Zeit seit Beginn der Wasseraufnahme in s
+      $w(t)$ … gesamtes aufgenommenes Wasservolumen bis zur Zeit $t$ in m³
+    prompt: Kreuzen Sie den Graphen der zugehörigen Ableitungsfunktion $w'$ an.
+    type: choice
+    pick: 1
+    options:
+      - "![Koordinatensystem mit t in s und w′(t) in m³/s. Der Graph beginnt bei etwa (0 | −70), steigt S-förmig an und nähert sich ab etwa t = 5 von unten der waagrechten Achse.](fig:graph-1)"
+      - "![Koordinatensystem mit t in s und w′(t) in m³/s. Der Graph beginnt bei (0 | 0) und steigt immer stärker bis etwa (6 | 72).](fig:graph-2)"
+      - "![Koordinatensystem mit t in s und w′(t) in m³/s. Der Graph beginnt bei etwa (0 | 70), fällt S-förmig und nähert sich ab etwa t = 5 von oben der waagrechten Achse.](fig:graph-3)"
+      - "![Koordinatensystem mit t in s und w′(t) in m³/s. Der Graph beginnt knapp über 0, steigt bis zu einem Hochpunkt bei etwa (2,5 | 33), fällt danach und nähert sich ab etwa t = 5 der waagrechten Achse.](fig:graph-4)"
+      - "![Koordinatensystem mit t in s und w′(t) in m³/s. Der Graph beginnt knapp über 0, steigt S-förmig an und verläuft ab etwa t = 5 fast waagrecht bei 70.](fig:graph-5)"
+    correct: [4]
+    topic: "4.5"
+    suggested: [topic]

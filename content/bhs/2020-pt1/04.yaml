@@ -1,0 +1,90 @@
+title: Standseilbahnen
+text: Die Wägen von Standseilbahnen fahren auf Schienen und können große Steigungen bewältigen.
+figures:
+  strecke: {page: 10, box: [134, 298, 502, 498]}
+  ausweichstelle: {page: 11, box: [146, 160, 492, 268]}
+items:
+  - id: a1
+    text: |
+      Eine bestimmte Standseilbahn hat eine konstante Steigung von 40 %. Der Streckenverlauf dieser Bahn soll im unten stehenden Koordinatensystem dargestellt werden.
+
+      Die beiden Achsen des Koordinatensystems haben die gleiche Skalierung.
+      Die Talstation der Bahn liegt im Koordinatenursprung. Nur einer der Punkte $A$, $B$, $C$, $D$ und $E$ kommt als Bergstation der Bahn infrage.
+
+      ![Koordinatensystem mit Gitter ohne Zahlen; waagrechte Achse: horizontale Entfernung von der Talstation, senkrechte Achse: Höhenunterschied zur Talstation. Die Talstation liegt im Ursprung. Lage der Punkte in Gitterkästchen, zuerst nach rechts, dann nach oben: A (11 | 3), B (12 | 4), C (13 | 6), D (10 | 5), E (10 | 4).](fig:strecke)
+    prompt: Kreuzen Sie denjenigen Punkt an, der als Bergstation infrage kommt.
+    type: choice
+    pick: 1
+    options:
+      - $A$
+      - $B$
+      - $C$
+      - $D$
+      - $E$
+    correct: [5]
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, welchen Höhenunterschied ein Wagen dieser Bahn überwindet, wenn er von der Talstation bis zur Bergstation eine Fahrstrecke von 180 m zurücklegt.
+    type: number
+    sentence: __1__ m
+    correct: [66.8..67]
+    solution: |
+      Neigungswinkel $\alpha = \arctan(0,4) = 21,801...°$
+      Höhenunterschied $h = 180 \cdot \sin(\alpha) = 66,850...$
+
+      Der Wagen überwindet einen Höhenunterschied von rund 66,85 m.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    points: 2
+    text: |
+      Bei den meisten Standseilbahnen gibt es in der Mitte der Strecke eine Ausweichstelle, bei der der talwärts fahrende Wagen dem bergwärts fahrenden Wagen ausweichen kann.
+      In der nachstehenden Abbildung ist eine solche Ausweichstelle modellhaft dargestellt.
+
+      ![Koordinatensystem mit x in m von −2 bis 13 und y in m von 0 bis 3. Von links kommt ein waagrechtes Geradenstück in der Höhe 2 bis zum Punkt (0 | 2). Dort teilt sich die Strecke: Ein Zweig steigt bis (3 | 3), der andere, der fett gezeichnete Graph von f, fällt S-förmig von (0 | 2) bis (3 | 1). Beide Zweige verlaufen dann waagrecht bis x = 8 und treffen einander bei (11 | 2); von dort geht es waagrecht weiter.](fig:ausweichstelle)
+
+      Der Funktionsgraph von $f$ schließt an den Stellen 0 und 3 knickfrei an die eingezeichneten Geradenstücke an. „Knickfrei“ bedeutet, dass die Funktionen an denjenigen Stellen, an denen ihre Graphen aneinander anschließen, den gleichen Funktionswert und die gleiche Steigung haben.
+
+      Für die Funktion $f$ gilt:
+
+      $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$
+
+      $x, f(x)$ … Koordinaten in m
+
+      Die Koeffizienten $a$, $b$, $c$ und $d$ können mithilfe eines linearen Gleichungssystems berechnet werden. Der Ansatz für zwei der benötigten Gleichungen lautet:
+
+      $27 \cdot a + 9 \cdot b + 3 \cdot c + d = \boxed{\phantom{mm}}$
+      $27 \cdot a + 6 \cdot b + c = \boxed{\phantom{mm}}$
+    prompt: Vervollständigen Sie mithilfe der obigen Abbildung die beiden Gleichungen, indem Sie jeweils die fehlende Zahl in das dafür vorgesehene Kästchen schreiben.
+    type: number
+    sentence: |
+      $27 \cdot a + 9 \cdot b + 3 \cdot c + d =$ __1__
+      $27 \cdot a + 6 \cdot b + c =$ __2__
+    correct: [1, 0]
+    solution: |
+      $27 \cdot a + 9 \cdot b + 3 \cdot c + d = 1$
+      $27 \cdot a + 6 \cdot b + c = 0$
+    topic: "4.4"
+    suggested: [topic]
+  - id: b2
+    prompt: Lesen Sie aus der obigen Abbildung den Wert des Koeffizienten $d$ ab.
+    type: number
+    sentence: $d =$ __1__
+    correct: [2]
+    solution: $d = 2$
+    topic: "3.4"
+    suggested: [topic]
+  - id: c1
+    text: Der Umsatz des Weltmarktführers im Seilbahnbau betrug im Geschäftsjahr 2015/16 rund 834 Millionen Euro und lag somit um 5,04 % über dem Umsatz im Geschäftsjahr 2014/15.
+    prompt: Berechnen Sie den Umsatz im Geschäftsjahr 2014/15 in Millionen Euro.
+    type: number
+    sentence: __1__ Millionen Euro
+    correct: [793.9..794]
+    solution: |
+      $\dfrac{834}{1,0504} = 793,9...$
+
+      Der Umsatz im Geschäftsjahr 2014/15 betrug rund 794 Millionen Euro.
+      *Die Angabe des Zusatzes „Millionen Euro“ ist für die Punktevergabe nicht relevant.*
+    topic: "1.5"
+    suggested: [topic, range]

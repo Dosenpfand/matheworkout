@@ -1,0 +1,101 @@
+title: Sozialausgaben
+text: |
+  Sozialausgaben sind Geldleistungen, die der Staat Personen in bestimmten Lebenslagen zur Verfügung stellt.
+
+  Die Sozialausgaben in Österreich für ausgewählte Jahre im Zeitraum von 1990 bis 2015 sind in der nachstehenden Tabelle angegeben (Werte gerundet).
+
+  | Jahr | Sozialausgaben in Milliarden Euro |
+  |:---:|:---:|
+  | 1990 | 35,5 |
+  | 1995 | 51,0 |
+  | 2000 | 59,8 |
+  | 2005 | 71,2 |
+  | 2010 | 87,8 |
+  | 2015 | 102,5 |
+
+  *Datenquelle: Statistik Austria (Hrsg.): Statistisches Jahrbuch Österreichs 2017. Wien: Verlag Österreich 2016, S. 224.*
+figures:
+  entwicklung: {page: 21, box: [166, 174, 476, 416]}
+  verteilung: {page: 22, box: [198, 147, 438, 319]}
+items:
+  - id: a1
+    text: Die Sozialausgaben sollen in Abhängigkeit von der Zeit $t$ in Jahren ab 1990 näherungsweise durch eine lineare Funktion beschrieben werden.
+    prompt: Ermitteln Sie eine Gleichung der zugehörigen linearen Regressionsfunktion $S_1$. Wählen Sie $t = 0$ für das Jahr 1990.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $S_1(t) = 2,61 \cdot t + 35,3 \quad$ *(Koeffizienten gerundet)*
+
+      $t$ … Zeit in Jahren ($t = 0$ für das Jahr 1990)
+      $S_1(t)$ … Sozialausgaben zur Zeit $t$ in Milliarden Euro
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie den Wert der Steigung von $S_1$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Gemäß diesem Modell steigen die Sozialausgaben um rund 2,61 Milliarden Euro pro Jahr.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a3
+    prompt: Ermitteln Sie mithilfe von $S_1$ eine Prognose für die Sozialausgaben im Jahr 2020.
+    type: number
+    sentence: __1__ Milliarden Euro
+    correct: [113.6..114]
+    solution: |
+      $S_1(30) = 2,61 \cdot 30 + 35,3 = 113,64...$
+      Für das Jahr 2020 sind Sozialausgaben in Höhe von rund 113,6 Milliarden Euro zu erwarten.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Eine Sozialwissenschaftlerin geht von der Annahme aus, dass die Sozialausgaben in Österreich seit dem Jahr 2015 jährlich um 2,5 % bezogen auf das jeweilige Vorjahr steigen.
+
+      Dieses Modell soll durch eine Funktion $S_2$ beschrieben werden.
+
+      $t$ … Zeit ab 2015 in Jahren
+      $S_2(t)$ … Sozialausgaben zur Zeit $t$ in Milliarden Euro
+    prompt: Erstellen Sie eine Gleichung der Funktion $S_2$. Wählen Sie $t = 0$ für das Jahr 2015.
+    type: self_assessed
+    solution: $S_2(t) = 102,5 \cdot 1,025^t$
+    topic: "3.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Abbildung sind das Bruttoinlandsprodukt und die Sozialausgaben Österreichs für den Zeitraum von 1990 bis 2015 dargestellt.
+      Weiters ist die Regressionsgerade für das Bruttoinlandsprodukt für diesen Zeitraum eingezeichnet.
+
+      ![Koordinatensystem mit den Jahren von 1990 bis 2015 und Beträgen von 0 bis 350 Mrd. €. Die Regressionsgerade für das Bruttoinlandsprodukt verläuft von etwa (1990 | 135) über (2000 | 215) und (2010 | 298) bis (2015 | 340); die Punkte für das Bruttoinlandsprodukt liegen nahe bei ihr, der letzte bei etwa (2015 | 340). Die Punkte für die Sozialausgaben steigen von etwa (1990 | 35) auf etwa (2015 | 103).](fig:entwicklung)
+    prompt: Ermitteln Sie den Wert der Steigung der Regressionsgeraden für das Bruttoinlandsprodukt.
+    type: number
+    sentence: __1__
+    correct: [7..9]
+    solution: |
+      Steigung $k \approx \dfrac{340 - 140}{25} = 8$
+      *Toleranzbereich:* $[7;\ 9]$
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    text: Die Sozialquote ist das Verhältnis der Sozialausgaben zum Bruttoinlandsprodukt.
+    prompt: Ermitteln Sie die Sozialquote für das Jahr 2015.
+    type: number
+    sentence: __1__
+    correct: [0.285..0.32]
+    solution: |
+      Sozialquote für 2015: $\dfrac{102,5}{340} = 0,301...$
+      *Toleranzbereich:* $[0,285;\ 0,320]$
+    topic: "1.5"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die Verteilung der Sozialausgaben von insgesamt 102,5 Milliarden Euro für das Jahr 2015 ist in der nachstehenden Abbildung dargestellt. Der Bereich „Familie/Kinder“ ist markiert.
+
+      ![Kreisdiagramm mit den Sektoren Alter, Krankheit/Gesundheitsversorgung, Familie/Kinder, Hinterbliebene, Invalidität/Gebrechen, Arbeitslosigkeit und Wohnen. Der Sektor Familie/Kinder ist grau und hat einen Winkel von 35°.](fig:verteilung)
+    prompt: Ermitteln Sie den Betrag, der im Jahr 2015 für den Bereich „Familie/Kinder“ ausgegeben worden ist.
+    type: number
+    sentence: __1__ Milliarden Euro
+    correct: [9.9..10]
+    solution: |
+      $102,5 \cdot \dfrac{35°}{360°} = 9,9...$
+      Für den Bereich „Familie/Kinder“ sind im Jahr 2015 rund 10 Mrd. Euro ausgegeben worden.
+    topic: "5.1"
+    suggested: [topic, range]

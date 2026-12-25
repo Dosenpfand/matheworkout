@@ -1,0 +1,72 @@
+title: Eiffelturm
+text: Der Eiffelturm ist ein Wahrzeichen der Stadt Paris.
+figures:
+  sehwinkel: {page: 5, box: [122, 160, 520, 385]}
+items:
+  - id: a1
+    text: |
+      Die Metallkonstruktion des Eiffelturms hat eine Masse von 7 300 Tonnen, das sind
+
+      $7,3 \cdot 10^{\,\boxed{\phantom{mm}}}$ Kilogramm.
+    prompt: Tragen Sie den fehlenden Exponenten in das obige Kästchen ein.
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [6]
+    solution: $7,3 \cdot 10^6$ Kilogramm
+    topic: "1.3"
+    suggested: [topic]
+  - id: a2
+    points: 2
+    text: |
+      Die Masse $m$ ist das Produkt aus Dichte $\varrho$ und Volumen $V$, also $m = \varrho \cdot V$.
+      Das Metall des Eiffelturms hat eine Dichte von 7 800 kg/m³.
+      Die Grundfläche des Eiffelturms ist quadratisch und hat eine Seitenlänge von 125 m.
+
+      Stellen Sie sich vor, die Metallkonstruktion des Eiffelturms würde eingeschmolzen und zu einem Quader mit der gleichen Grundfläche gegossen.
+    prompt: Berechnen Sie die Höhe dieses Quaders in Zentimetern.
+    type: number
+    sentence: __1__ cm
+    correct: [5.9..6]
+    solution: |
+      7 300 t = 7 300 000 kg
+      Volumen des verbauten Metalls in m³: $V = \dfrac{7\,300\,000}{7\,800} = 935,897...$
+      Höhe des Quaders in m: $h = \dfrac{935,897...}{125^2} = 0,059...$
+      Der Quader wäre rund 6 cm hoch.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Im Jahr 1950 besuchten rund 1 027 000 Personen den Eiffelturm, im Jahr 1980 waren es rund 3 594 000 Personen.
+
+      Für den Zeitraum von 1950 bis 1980 kann die Anzahl der Personen, die den Eiffelturm pro Jahr besuchten, näherungsweise durch eine lineare Funktion $b$ beschrieben werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1950
+      $b(t)$ … Anzahl der Personen, die den Eiffelturm pro Jahr besuchten, zur Zeit $t$
+    prompt: Erstellen Sie eine Gleichung der Funktion $b$. Wählen Sie $t = 0$ für das Jahr 1950.
+    type: self_assessed
+    solution: |
+      $b(t) = k \cdot t + d$
+      $k = \dfrac{3\,594\,000 - 1\,027\,000}{30} = 85\,566,6...$
+      $d = 1\,027\,000$
+
+      $b(t) = 85\,567 \cdot t + 1\,027\,000 \quad$ *(Steigung gerundet)*
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Von Punkt $P$ aus sieht man den höchsten Punkt des $H$ Meter hohen Eiffelturms unter dem Höhenwinkel $\alpha$ und die $h$ Meter hohe Spitze unter dem Sehwinkel $\beta$ (siehe nachstehende Abbildung).
+
+      ![Der Eiffelturm mit der Gesamthöhe H steht links auf einer waagrechten Linie, rechts auf dieser Linie liegt der Punkt P. Die waagrechte Entfernung zwischen der Turmachse und P ist d. Die Spitze ist der oberste Abschnitt des Turms und hat die Höhe h. Von P führt eine Linie zum höchsten Punkt des Turms und eine zweite zum unteren Ende der Spitze. Der Winkel α liegt bei P zwischen der waagrechten Linie und der Linie zum höchsten Punkt, der Winkel β bei P zwischen den beiden Linien zum Turm.](fig:sehwinkel)
+    prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen des jeweils richtigen Satzteils so, dass eine korrekte Aussage entsteht.
+    type: gaps
+    sentence: Die Höhe __1__ ist durch den Ausdruck __2__ gegeben.
+    options:
+      - - $H$
+        - $h$
+        - $H - h$
+      - - $d \cdot \tan(\alpha + \beta)$
+        - $d \cdot \tan(\alpha - \beta)$
+        - $d \cdot \tan(\beta)$
+    correct: [3, 2]
+    topic: "2.12"
+    suggested: [topic]

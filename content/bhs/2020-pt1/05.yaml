@@ -1,0 +1,79 @@
+title: Psi-Tests
+text: |
+  Seit vielen Jahren hat die GWUP (Gesellschaft zur wissenschaftlichen Untersuchung von Parawissenschaften e. V.) ein Preisgeld für den Nachweis einer paranormalen (übersinnlichen) Fähigkeit ausgeschrieben.
+  Die behaupteten Fähigkeiten einer Versuchsperson werden dabei mit verschiedenen Tests überprüft.
+figures:
+  baum: {page: 13, box: [112, 182, 520, 306]}
+items:
+  - id: a1
+    text: |
+      Eine Versuchsperson muss auf Basis ihrer paranormalen Fähigkeiten angeben, unter welcher von 10 Schachteln ein Glas Wasser versteckt ist. Der Versuch wird 13-mal durchgeführt, wobei das Glas Wasser jedes Mal neu versteckt wird. Um die Testphase zu bestehen, müssen bei 13 Durchführungen des Versuchs 7 oder mehr Treffer erzielt werden.
+
+      Es wird angenommen, dass die Versuchsperson keine paranormalen Fähigkeiten besitzt und daher bei jeder Durchführung des Versuchs mit einer Wahrscheinlichkeit von 10 % einen Treffer erzielt.
+    prompt: Berechnen Sie den Erwartungswert für die Anzahl der Treffer.
+    type: number
+    sentence: __1__
+    correct: [1.3]
+    solution: |
+      $X$ … Anzahl der Treffer
+      Binomialverteilung mit $n = 13$, $p = 0,1$:
+
+      $E(X) = n \cdot p = 13 \cdot 0,1 = 1,3$
+    topic: "5.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Zeigen Sie, dass es wahrscheinlicher ist, dass diese Versuchsperson mindestens 1 Treffer erzielt, als dass sie gar keinen Treffer erzielt.
+    type: self_assessed
+    solution: $P(X = 0) = 0,9^{13} = 0,254... < 1 - P(X = 0)$
+    topic: "5.5"
+    suggested: [topic]
+  - id: a3
+    prompt: Ermitteln Sie die Wahrscheinlichkeit, mit der die Versuchsperson die Testphase besteht.
+    type: number
+    sentence: __1__
+    correct: [0.000099..0.0001]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $P(7 \leq X \leq 13) = 0,000099... = 0,0099...\ \%$
+
+      Die Wahrscheinlichkeit beträgt rund 0,01 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Eine Versuchsperson muss auf Basis ihrer paranormalen Fähigkeiten angeben, ob in einem Kabel Strom fließt oder nicht. Dieser Versuch wird 50-mal durchgeführt. Um die Testphase zu bestehen, müssen bei 50 Durchführungen des Versuchs 40 oder mehr Treffer erzielt werden.
+
+      Es wird angenommen, dass die Versuchsperson keine paranormalen Fähigkeiten besitzt und daher bei jeder Durchführung des Versuchs mit einer Wahrscheinlichkeit von 50 % einen Treffer erzielt.
+    prompt: Ordnen Sie den beiden Ereignissen jeweils die zutreffende Wahrscheinlichkeit aus A bis D zu.
+    type: match
+    rows:
+      - Die Versuchsperson erzielt mindestens 40 Treffer.
+      - Die Versuchsperson erzielt höchstens 20 Treffer.
+    options:
+      - $\displaystyle\sum_{k=20}^{50} \dbinom{50}{k} \cdot 0,5^k \cdot 0,5^{50-k}$
+      - $\displaystyle\sum_{k=0}^{20} \dbinom{50}{k} \cdot 0,5^k \cdot 0,5^{50-k}$
+      - $\displaystyle\sum_{k=0}^{40} \dbinom{50}{k} \cdot 0,5^k \cdot 0,5^{50-k}$
+      - $\displaystyle\sum_{k=40}^{50} \dbinom{50}{k} \cdot 0,5^k \cdot 0,5^{50-k}$
+    correct: [D, B]
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Sollte eine Versuchsperson die 1. Testphase bestehen, so muss die Versuchsperson die 2. Testphase ebenfalls bestehen, um das Preisgeld zu gewinnen.
+
+      Dieser Sachverhalt ist im nachstehenden Baumdiagramm dargestellt.
+
+      ![Zweistufiges Baumdiagramm. Erste Stufe: „1. Testphase bestanden“ mit der Wahrscheinlichkeit p₁, „1. Testphase nicht bestanden“ mit 1 − p₁. Zweite Stufe, nur nach „1. Testphase bestanden“: „2. Testphase bestanden“ mit p₂, „2. Testphase nicht bestanden“ mit 1 − p₂.](fig:baum)
+    prompt: |
+      Erstellen Sie mithilfe von $p_1$ und $p_2$ eine Formel zur Berechnung der Wahrscheinlichkeit, dass die Versuchsperson das Preisgeld nicht gewinnt.
+
+      $P($„Versuchsperson gewinnt das Preisgeld nicht“$) =$ ?
+    type: self_assessed
+    solution: |
+      $P($„Versuchsperson gewinnt das Preisgeld nicht“$) = (1 - p_1) + p_1 \cdot (1 - p_2)$
+
+      *oder:*
+
+      $P($„Versuchsperson gewinnt das Preisgeld nicht“$) = 1 - p_1 \cdot p_2$
+    topic: "5.4"
+    suggested: [topic]

@@ -1,0 +1,121 @@
+title: Stand-up-Paddling
+text: "*Stand-up-Paddling* ist eine Wassersportart, bei der eine Person aufrecht auf einem Board steht und paddelt."
+figures:
+  board: {page: 17, box: [156, 242, 478, 376]}
+  skala: {page: 17, box: [82, 576, 558, 634]}
+  loesung-skala: {from: LO, page: 12, box: [84, 436, 562, 492]}
+  laengen: {page: 18, box: [187, 252, 452, 462]}
+  loesung-laengen: {from: LO, page: 13, box: [174, 52, 448, 268]}
+  strecke: {page: 19, box: [160, 158, 484, 428]}
+items:
+  - id: a1
+    points: 2
+    text: |
+      In der nachstehenden Abbildung ist der Umriss des hinteren Teils eines Boards von oben betrachtet dargestellt. Die Begrenzungslinie kann näherungsweise durch eine Funktion $f$ mit $f(x) = a \cdot x^4 + b \cdot x^2 + c$ beschrieben werden.
+
+      ![Koordinatensystem mit x in cm und f(x) in cm. Der Graph von f verläuft symmetrisch zur senkrechten Achse, die Fläche zwischen dem Graphen und der x-Achse ist grau. Zwischen den beiden Nullstellen beträgt der Abstand 40; die rechte Nullstelle ist mit B bezeichnet. Rechts der senkrechten Achse ist der Hochpunkt A = (10 | 12) markiert, ein gleich hoher Hochpunkt liegt links davon. Auf der senkrechten Achse liegt ein Tiefpunkt etwas unterhalb dieser Höhe.](fig:board)
+
+      $x, f(x)$ … Koordinaten in cm
+    prompt: Erstellen Sie mithilfe der Informationen zu $A$ und $B$ ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      $f'(x) = 4 \cdot a \cdot x^3 + 2 \cdot b \cdot x$
+
+      I: $f(20) = 0$
+      II: $f(10) = 12$
+      III: $f'(10) = 0$
+
+      *oder:*
+
+      I: $a \cdot 20^4 + b \cdot 20^2 + c = 0$
+      II: $a \cdot 10^4 + b \cdot 10^2 + c = 12$
+      III: $4 \cdot a \cdot 10^3 + 2 \cdot b \cdot 10 = 0$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Koeffizienten $a$, $b$ und $c$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [-0.00014..-0.00013, 0.026..0.027, 10.6..10.7]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = -\dfrac{1}{7\,500} = -0,00013...$
+      $b = \dfrac{2}{75} = 0,026...$
+      $c = \dfrac{32}{3} = 10,66...$
+    topic: "2.8"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Auf einer Luftpumpe für ein aufblasbares Board sind die folgenden zwei Einheiten für den Druck angegeben: pound-force per square inch (psi) und Bar (bar). Die nachstehende Skala zeigt den Zusammenhang zwischen den beiden Einheiten, wobei die Maßzahlen direkt proportional zueinander sind.
+
+      ![Skala mit gleichmäßigen Teilstrichen. Oben stehen die Werte in bar, unten die Werte in psi. Übereinander stehen 0 bar und 0 psi sowie 0,55 bar und 8 psi. Über 15 psi ist ein leeres Kästchen für den Wert in bar.](fig:skala)
+    prompt: Vervollständigen Sie die obige Skala durch Eintragen des fehlenden Wertes.
+    type: number
+    sentence: "Kästchen: __1__ bar"
+    correct: [1.03..1.04]
+    solution: "![Über 15 psi steht im Kästchen der Wert 1,03 bar.](fig:loesung-skala)"
+    topic: "3.2"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Je nach Masse $m$ der Person wird ein aufblasbares Board in einer der drei Größen S, M und L empfohlen.
+
+      | | empfohlene Länge des Boards in cm | Masse $m$ der Person in kg |
+      |:---|:---:|:---:|
+      | Größe S | 270 | $m \leq 60$ |
+      | Größe M | 300 | $60 < m < 80$ |
+      | Größe L | 320 | $m \geq 80$ |
+    prompt: |
+      Veranschaulichen Sie im nachstehenden Koordinatensystem den Zusammenhang zwischen der Masse $m$ der Person und der empfohlenen Länge des Boards.
+
+      ![Leeres Koordinatensystem mit Gitter; waagrechte Achse: Masse m der Person in kg, nach einer Unterbrechung von 40 bis 100 in Zehnerschritten; senkrechte Achse: empfohlene Länge des Boards in cm, nach einer Unterbrechung von 200 bis 340 in Zwanzigerschritten.](fig:laengen)
+    type: self_assessed
+    solution: |
+      ![Drei waagrechte Strecken: in der Höhe 270 von der senkrechten Achse bis 60 kg mit ausgefülltem Punkt am Ende, in der Höhe 300 von 60 kg bis 80 kg mit leeren Kreisen an beiden Enden, in der Höhe 320 ab 80 kg nach rechts mit ausgefülltem Punkt am Beginn.](fig:loesung-laengen)
+
+      *Die Darstellung an den Sprungstellen ist für die Bepunktung nicht relevant.*
+    topic: "3.1"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Boards in diesen drei Größen werden in einem Sportgeschäft verkauft. Die Preise und Verkaufszahlen in den Monaten Juli und August sind der nachstehenden Tabelle zu entnehmen.
+
+      | | Preis pro Board in € | Verkaufszahlen im Juli | Verkaufszahlen im August |
+      |:---|:---:|:---:|:---:|
+      | Größe S | $a$ | 8 | 10 |
+      | Größe M | $b$ | 20 | 13 |
+      | Größe L | $c$ | 14 | 25 |
+    prompt: Ordnen Sie den beiden Ausdrücken jeweils die zutreffende Interpretation aus A bis D zu.
+    type: match
+    rows:
+      - $a \cdot 18 + b \cdot 33 + c \cdot 39$
+      - $\dfrac{a \cdot 10 + b \cdot 13 + c \cdot 25}{48}$
+    options:
+      - Der Ausdruck entspricht dem Anteil der Boards, die im August verkauft wurden, an der Gesamtzahl der verkauften Boards in den beiden Monaten.
+      - Der Ausdruck entspricht den Gesamteinnahmen aus dem Verkauf dieser Boards in den beiden Monaten.
+      - Der Ausdruck entspricht den durchschnittlichen Einnahmen pro Board im August.
+      - Der Ausdruck entspricht den Gesamteinnahmen aus dem Verkauf dieser Boards im August.
+    correct: [B, C]
+    topic: "2.6"
+    suggested: [topic]
+  - id: d1
+    text: |
+      In einem Hafen wurde eine Stand-up-Paddling-Trainingsstrecke mit Bojen markiert. Dabei muss man vom Start im Punkt $A$ zum Punkt $B$ und dann zum Punkt $C$ paddeln (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x in m und y in m. Eingezeichnet sind die Punkte A = (0 | 0), B = (15 | 55) und C = (70 | 40) sowie die Strecken von A nach B und von B nach C.](fig:strecke)
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung geometrisch.
+
+      $\overrightarrow{AB} \cdot \overrightarrow{BC} = 0$
+    type: self_assessed
+    solution: |
+      Die beiden Vektoren $\overrightarrow{AB}$ und $\overrightarrow{BC}$ stehen normal aufeinander.
+
+      *oder:*
+
+      Die Richtungsänderung im Punkt $B$ beträgt 90°.
+    topic: B_P_2.1
+    suggested: [topic]
