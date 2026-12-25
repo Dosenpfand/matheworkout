@@ -83,6 +83,11 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("change", ({ target }) => {
+  const maxMb = Number(target.dataset.maxMb);
+  if (maxMb && target.files[0]?.size > maxMb * 1e6) {
+    alert(`Diese Datei ist zu groß. Möglich sind ${maxMb} MB.`);
+    target.value = "";
+  }
   if (!target.matches("[data-check-all]")) return;
   for (const box of target.form.querySelectorAll("[name=item]")) box.checked = target.checked;
 });

@@ -39,6 +39,10 @@ server:
   host: <%= get_env(name="HOST") %>
   # Out of the box middleware configuration. to disable middleware you can changed the `enable` field to `false` of comment the middleware block
   middlewares:
+    # Photos from phones, for the profile picture
+    limit_payload:
+      enable: true
+      body_limit: 10mb
     static:
       enable: true
       must_exist: true

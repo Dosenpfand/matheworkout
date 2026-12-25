@@ -80,6 +80,9 @@ body:has(main.form-width) { background: linear-gradient(var(--grid) 1px, transpa
 .band h2:not(.h4) { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); margin-bottom: 1rem; }
 main:has(.band) + .site-footer { margin-top: 0; border-top: 0; }
 
+.avatar { flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; background: var(--brand-tint); color: var(--brand); font-size: .8rem; font-weight: 600; line-height: 1; }
+.avatar-large .avatar { width: 7rem; height: 7rem; font-size: 2.4rem; }
+
 /* Dashboard */
 .action { display: block; height: 100%; color: inherit; text-decoration: none; transition: border-color .15s; }
 .action:hover, .action:focus-visible { border-color: var(--brand); }

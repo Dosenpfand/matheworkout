@@ -36,7 +36,7 @@
     {% else %}<span class="me-auto"></span>{% endif %}
     <div class="d-flex gap-2 align-items-center">
       {% if user %}
-      <a class="nav-link" href="/account" title="Mein Konto">{{ user.first_name }}</a>
+      <a class="nav-link d-flex align-items-center gap-2" href="/account" title="Mein Konto">{% set person = user.avatar %}{% include "avatar.html" %}{{ user.first_name }}</a>
       <form method="post" action="/logout"><button class="btn btn-outline-secondary btn-sm">Abmelden</button></form>
       {% else %}
       <a class="btn btn-outline-secondary btn-sm" href="/login">Anmelden</a>

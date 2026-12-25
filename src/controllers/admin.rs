@@ -8,7 +8,7 @@ use serde_json::json;
 use super::roles::Admin;
 use crate::{
     models::{
-        items, learning_groups, users,
+        avatars, items, learning_groups, users,
         videos::{self, CATEGORIES},
     },
     views::layout::{encode, flash, page},
@@ -96,6 +96,24 @@ async fn change_role(
             .await?;
         flash(session, "success", &text)?
     };
+    Ok((session, format::redirect("/admin/users")?).into_response())
+}
+
+/// For pictures that do not belong on the site.
+#[debug_handler]
+async fn delete_avatar(
+    Admin(_user): Admin,
+    session: Session,
+    Path(id): Path<i64>,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let other = users::Entity::find_by_id(id)
+        .one(&ctx.db)
+        .await?
+        .ok_or(Error::NotFound)?;
+    let text = format!("Profilbild von {} gelöscht.", other.email);
+    avatars::Model::remove(&ctx.db, other).await?;
+    let session = flash(session, "success", &text)?;
     Ok((session, format::redirect("/admin/users")?).into_response())
 }
 
@@ -231,6 +249,7 @@ pub fn routes() -> Routes {
         .prefix("admin")
         .add("/users", get(users_index))
         .add("/users/{id}/role", post(change_role))
+        .add("/users/{id}/avatar/delete", post(delete_avatar))
         .add("/groups", get(groups))
         .add("/videos", get(videos_index))
         .add("/videos", post(create_video))

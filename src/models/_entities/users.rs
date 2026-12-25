@@ -26,6 +26,7 @@ pub struct Model {
     pub imported_by: Option<i64>,
     pub matura_on: Option<Date>,
     pub weekly_goal: Option<i32>,
+    pub avatar_at: Option<DateTimeWithTimeZone>,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
@@ -34,6 +35,8 @@ pub enum Relation {
     Answers,
     #[sea_orm(has_many = "super::assignments::Entity")]
     Assignments,
+    #[sea_orm(has_one = "super::avatars::Entity")]
+    Avatars,
     #[sea_orm(has_many = "super::group_members::Entity")]
     GroupMembers,
     #[sea_orm(has_many = "super::learning_groups::Entity")]
@@ -51,6 +54,12 @@ impl Related<super::answers::Entity> for Entity {
 impl Related<super::assignments::Entity> for Entity {
     fn to() -> RelationDef {
         Relation::Assignments.def()
+    }
+}
+
+impl Related<super::avatars::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::Avatars.def()
     }
 }
 

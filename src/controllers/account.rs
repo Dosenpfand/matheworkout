@@ -1,5 +1,6 @@
 //! The user's own data: change, export, delete.
-use axum::http::header;
+use axum::{extract::Multipart, http::header};
+use base64::prelude::{Engine, BASE64_STANDARD};
 use loco_rs::{
     auth::{
         session::{CurrentUser, Session},
@@ -12,7 +13,7 @@ use serde_json::json;
 
 use crate::{
     models::{
-        answers, learning_groups,
+        answers, avatars, learning_groups,
         user_achievements::{self, ACHIEVEMENTS},
         users::{self, ProfileParams, MIN_PASSWORD_LENGTH},
     },
@@ -138,6 +139,65 @@ async fn change_password(
     back(session, "success", "Dein Passwort ist geändert.")
 }
 
+/// The file, or nothing when the upload breaks off, usually because it is too large.
+async fn read_file(mut form: Multipart) -> Option<Vec<u8>> {
+    while let Some(field) = form.next_field().await.ok()? {
+        if field.name() == Some("file") {
+            return Some(field.bytes().await.ok()?.to_vec());
+        }
+    }
+    None
+}
+
+#[debug_handler]
+async fn upload_avatar(
+    CurrentUser(user): CurrentUser<users::Model>,
+    session: Session,
+    State(ctx): State<AppContext>,
+    form: Multipart,
+) -> Result<Response> {
+    let Some(file) = read_file(form).await else {
+        let text = "Das Bild konnte nicht hochgeladen werden. Es darf höchstens 10 MB groß sein.";
+        return back(session, "danger", text);
+    };
+    let image = tokio::task::spawn_blocking(move || avatars::shrink(&file))
+        .await
+        .map_err(Error::wrap)?;
+    let Some(image) = image else {
+        let text = "Dieses Bild können wir nicht lesen. Nimm bitte ein JPEG, PNG oder WebP.";
+        return back(session, "danger", text);
+    };
+    avatars::Model::store(&ctx.db, user, image).await?;
+    back(session, "success", "Dein Profilbild ist gespeichert.")
+}
+
+#[debug_handler]
+async fn delete_avatar(
+    CurrentUser(user): CurrentUser<users::Model>,
+    session: Session,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    avatars::Model::remove(&ctx.db, user).await?;
+    back(session, "success", "Dein Profilbild ist gelöscht.")
+}
+
+#[debug_handler]
+async fn show_avatar(
+    CurrentUser(user): CurrentUser<users::Model>,
+    Path(id): Path<i64>,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let avatar = avatars::Model::find_visible(&ctx.db, &user, id)
+        .await?
+        .ok_or(Error::NotFound)?;
+    let headers = [
+        (header::CONTENT_TYPE, "image/jpeg"),
+        (header::X_CONTENT_TYPE_OPTIONS, "nosniff"),
+        (header::CACHE_CONTROL, "private, max-age=604800"),
+    ];
+    Ok((headers, avatar.image).into_response())
+}
+
 /// Everything stored about the user, as a file.
 #[debug_handler]
 async fn export(
@@ -152,7 +212,11 @@ async fn export(
         .iter()
         .map(|a| json!({ "question": a.key, "correct": a.correct, "answered_at": a.created_at }))
         .collect();
+    let avatar = avatars::Model::find_visible(&ctx.db, &user, user.id)
+        .await?
+        .map(|a| format!("data:image/jpeg;base64,{}", BASE64_STANDARD.encode(a.image)));
     let data = json!({
+        "avatar": avatar,
         "first_name": user.first_name,
         "last_name": user.last_name,
         "email": user.email,
@@ -216,6 +280,9 @@ pub fn routes() -> Routes {
         .add("/account", get(show))
         .add("/account", post(update))
         .add("/account/goal", post(set_goal))
+        .add("/account/avatar", post(upload_avatar))
+        .add("/account/avatar/delete", post(delete_avatar))
+        .add("/avatars/{id}", get(show_avatar))
         .add("/account/password", post(change_password))
         .add("/account/export", get(export))
         .add("/account/statistics/delete", post(delete_statistics))

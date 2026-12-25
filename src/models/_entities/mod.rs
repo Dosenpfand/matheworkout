@@ -5,6 +5,7 @@ pub mod prelude;
 pub mod answers;
 pub mod assignment_items;
 pub mod assignments;
+pub mod avatars;
 pub mod exams;
 pub mod group_members;
 pub mod items;

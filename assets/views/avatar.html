@@ -1,0 +1,2 @@
+{# The picture of a `person`, or the initials. The name always stands next to it. #}
+{% if person.url %}<img class="avatar" src="{{ person.url }}" alt="">{% else %}<span class="avatar" aria-hidden="true">{{ person.initials }}</span>{% endif %}

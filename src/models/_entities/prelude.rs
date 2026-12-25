@@ -3,6 +3,7 @@
 pub use super::answers::Entity as Answers;
 pub use super::assignment_items::Entity as AssignmentItems;
 pub use super::assignments::Entity as Assignments;
+pub use super::avatars::Entity as Avatars;
 pub use super::exams::Entity as Exams;
 pub use super::group_members::Entity as GroupMembers;
 pub use super::items::Entity as Items;

@@ -5,6 +5,7 @@ mod m20220101_000001_users;
 mod m20261225_000001_practice;
 mod m20261226_000001_classes;
 mod m20261226_000002_goals;
+mod m20261226_000003_avatars;
 
 pub struct Migrator;
 
@@ -16,6 +17,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261225_000001_practice::Migration),
             Box::new(m20261226_000001_classes::Migration),
             Box::new(m20261226_000002_goals::Migration),
+            Box::new(m20261226_000003_avatars::Migration),
             // inject-above (do not remove this comment)
         ]
     }

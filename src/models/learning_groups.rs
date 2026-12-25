@@ -12,6 +12,7 @@ pub struct Member {
     pub id: i64,
     pub first_name: String,
     pub last_name: String,
+    pub avatar_at: Option<DateTimeWithTimeZone>,
     pub correct: i64,
 }
 
@@ -129,7 +130,7 @@ impl Model {
     /// When the query fails.
     pub async fn members(&self, db: &DatabaseConnection) -> ModelResult<Vec<Member>> {
         let sql = "
-            SELECT u.id, u.first_name, u.last_name,
+            SELECT u.id, u.first_name, u.last_name, u.avatar_at,
                 (SELECT count(*) FROM answers WHERE user_id = u.id AND correct) AS correct
             FROM users u JOIN group_members m ON m.user_id = u.id
             WHERE m.learning_group_id = $1

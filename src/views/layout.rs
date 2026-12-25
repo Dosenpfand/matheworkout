@@ -7,6 +7,25 @@ use crate::models::{assignments, users};
 
 const FLASH_KEY: &str = "flash";
 
+/// Data for `avatar.html`. The address changes with the picture, so browsers can keep it.
+#[must_use]
+pub fn avatar(
+    user_id: i64,
+    first_name: &str,
+    last_name: &str,
+    avatar_at: Option<DateTimeWithTimeZone>,
+) -> Value {
+    let initials: String = [first_name, last_name]
+        .iter()
+        .filter_map(|name| name.chars().next())
+        .flat_map(char::to_uppercase)
+        .collect();
+    json!({
+        "url": avatar_at.map(|at| format!("/avatars/{user_id}?v={}", at.timestamp_millis())),
+        "initials": initials,
+    })
+}
+
 /// Never hand the model itself to a template: it carries the password hash.
 #[must_use]
 pub fn user_json(user: &users::Model) -> Value {
@@ -14,6 +33,7 @@ pub fn user_json(user: &users::Model) -> Value {
         "first_name": user.first_name,
         "last_name": user.last_name,
         "email": user.email,
+        "avatar": avatar(user.id, &user.first_name, &user.last_name, user.avatar_at),
         "role": user.role,
         "school_type": user.school_type,
         "can_teach": user.can_teach(),

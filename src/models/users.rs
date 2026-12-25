@@ -214,6 +214,7 @@ pub struct Listed {
     pub role: String,
     pub school_type: String,
     pub verified: bool,
+    pub has_avatar: bool,
     pub answers: i64,
     /// Of all pages
     pub total: i64,
@@ -279,7 +280,7 @@ impl Model {
     ) -> ModelResult<Vec<Listed>> {
         let sql = "
             SELECT id, first_name, last_name, email, role, school_type,
-                email_verified_at IS NOT NULL AS verified,
+                email_verified_at IS NOT NULL AS verified, avatar_at IS NOT NULL AS has_avatar,
                 (SELECT count(*) FROM answers WHERE user_id = users.id) AS answers,
                 count(*) OVER () AS total
             FROM users

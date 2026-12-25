@@ -12,6 +12,20 @@
     <button class="btn btn-primary">Speichern</button>
   </form>
 </section>
+<section class="panel">
+  <h2>Profilbild</h2>
+  <div class="d-flex flex-wrap align-items-center gap-4">
+    <span class="avatar-large">{% set person = user.avatar %}{% include "avatar.html" %}</span>
+    <div class="flex-grow-1">
+      <form class="auth-form" method="post" action="/account/avatar" enctype="multipart/form-data">
+        <label class="form-label w-100">Foto oder Bild, höchstens 10 MB <input class="form-control" type="file" name="file" accept="image/jpeg,image/png,image/webp" data-max-mb="10" required></label>
+        <p class="small text-body-secondary">Nur du, deine Lehrer:innen und die Betreiber dieser Seite sehen dein Bild. Es wird quadratisch zugeschnitten.</p>
+        <button class="btn btn-primary">Hochladen</button>
+      </form>
+      {% if user.avatar.url %}<form class="mt-2" method="post" action="/account/avatar/delete" data-confirm="Dein Profilbild löschen?"><button class="btn btn-outline-danger">Bild löschen</button></form>{% endif %}
+    </div>
+  </div>
+</section>
 {% if groups | length > 0 %}<section class="panel">
   <h2>Klassen</h2>
   <ul class="list-group auth-form">{% for group in groups %}<li class="list-group-item d-flex justify-content-between align-items-center">{{ group.name }}<form method="post" action="/groups/{{ group.id }}/leave" data-confirm="Die Klasse {{ group.name }} verlassen?"><button class="btn btn-outline-danger btn-sm">Verlassen</button></form></li>{% endfor %}</ul>

@@ -18,7 +18,7 @@ use crate::{
     },
     settings::Settings,
     spreadsheet,
-    views::layout::{assignment_rows, flash, page},
+    views::layout::{assignment_rows, avatar, flash, page},
 };
 
 const MAX_IMPORTS_PER_DAY: usize = 50;
@@ -96,6 +96,7 @@ async fn show(
         .map(|m| {
             json!({
                 "id": m.id,
+                "avatar": avatar(m.id, &m.first_name, &m.last_name, m.avatar_at),
                 "name": format!("{} {}", m.last_name, m.first_name),
                 "correct": m.correct,
             })
