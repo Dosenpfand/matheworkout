@@ -15,7 +15,7 @@ items:
     prompt: |
       Tragen Sie die fehlende Hochzahl in das dafür vorgesehene Kästchen ein.
 
-      $152,7\ \text{Tausend} = 1,527 \cdot 10^{\square}$
+      $152,7\ \text{Tausend} = 1,527 \cdot 10^{\boxed{\phantom{mm}}}$
     type: number
     sentence: "Hochzahl: __1__"
     correct: [5]

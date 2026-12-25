@@ -445,6 +445,13 @@ impl Task {
 }
 
 impl Item {
+    fn text_of_sentence(&self) -> &str {
+        match &self.answer {
+            Answer::Gaps { sentence, .. } | Answer::Number { sentence, .. } => sentence,
+            _ => "",
+        }
+    }
+
     fn problems(&self) -> Vec<String> {
         let mut problems = Vec::new();
         let mut require = |ok: bool, text: &str| {
@@ -459,6 +466,12 @@ impl Item {
             .flatten()
             .flat_map(|text| text.split("\\phantom{").skip(1))
             .all(|rest| rest.starts_with("mm}"));
+        let markup = Parser::new_ext(self.text_of_sentence(), options())
+            .any(|event| matches!(event, Event::Start(Tag::List(_) | Tag::Heading { .. })));
+        require(
+            !markup,
+            "a line of the `sentence` starts like a list or heading",
+        );
         require(hides_nothing, "write empty boxes as `\\phantom{mm}`");
         let gaps_match = |sentence: &str, count: usize| {
             (1..=count).all(|n| sentence.matches(&marker(n)).count() == 1)
