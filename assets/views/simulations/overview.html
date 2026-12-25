@@ -11,6 +11,6 @@
 </li>{% endfor %}</ul>
 <div class="d-flex flex-wrap justify-content-between gap-2 mt-4">
   <form method="post" action="/simulations/{{ id }}/finish" data-confirm="Jetzt abgeben? Danach kannst du nichts mehr ändern."><button class="btn btn-primary btn-lg">Abgeben und auswerten</button></form>
-  <form method="post" action="/simulations/{{ id }}/delete" data-confirm="Diese Matura abbrechen? Alle Eingaben gehen verloren."><button class="btn btn-outline-danger">Abbrechen</button></form>
+  {% if not of_class %}<form method="post" action="/simulations/{{ id }}/delete" data-confirm="Diese Matura abbrechen? Alle Eingaben gehen verloren."><button class="btn btn-outline-danger">Abbrechen</button></form>{% endif %}
 </div>
 {% endblock content %}

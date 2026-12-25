@@ -28,6 +28,7 @@
 <section class="panel"><h2>Unterrichten</h2>
 <ol class="mb-0"><li>Erstelle eine <a href="/groups">Klasse</a> und schick den Beitrittslink an deine Schüler:innen.</li><li>Erstelle eine <a href="/assignments">Hausübung</a> für die Klasse.</li><li>Füge Fragen aus <a href="/exams">Prüfungen</a> und <a href="/topics">Themen</a> hinzu.</li></ol></section>
 {% endif %}
+{% if class_exams | length > 0 %}{% include "class_exams/pending.html" %}{% endif %}
 {% if assignments | length > 0 %}
 <section class="panel"><h2>Aktuelle Hausübungen</h2>{% set rows = assignments %}{% set student = true %}{% include "assignments/list.html" %}</section>
 {% endif %}

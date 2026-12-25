@@ -9,6 +9,7 @@ use loco_rs::{
 use serde::Deserialize;
 use serde_json::{json, Value};
 
+use super::class_exams;
 use crate::{
     content::{Item, Renderer},
     grading::Progress,
@@ -22,6 +23,9 @@ use crate::{
     },
     views::layout::{date, flash, page},
 };
+
+pub(super) const STILL_RUNNING: &str =
+    "Du hast noch eine Matura offen. Gib sie zuerst ab oder brich sie ab.";
 
 type Tasks = Vec<(tasks::Model, Vec<Entry>)>;
 
@@ -53,7 +57,7 @@ fn duration(seconds: i64) -> String {
 }
 
 /// Hands in what ran out of time, also when the student did not come back.
-async fn close_expired(ctx: &AppContext, user: &users::Model) -> Result<()> {
+pub(super) async fn close_expired(ctx: &AppContext, user: &users::Model) -> Result<()> {
     for listed in simulations::Model::list(&ctx.db, user.id).await? {
         if listed.finished_at.is_none() {
             let simulation = simulations::Model::find_owned(&ctx.db, user, listed.id).await?;
@@ -115,6 +119,7 @@ async fn index(
         "finished": finished.iter().map(row).collect::<Vec<_>>(),
         "exams": exams,
         "minutes": minutes,
+        "class_exams": class_exams::pending(&ctx, &user).await?,
     });
     page(&v, session, Some(&user), "simulations/index.html", data)
 }
@@ -129,11 +134,10 @@ async fn start(
     close_expired(&ctx, &user).await?;
     let exam = exams::Model::find_by_name(&ctx.db, &user.school_type, &params.exam).await?;
     let timed = params.timed.is_some();
-    match simulations::Model::start(&ctx.db, &user, &exam, timed).await {
+    match simulations::Model::start(&ctx.db, &user, &exam, timed, None).await {
         Ok(simulation) => format::redirect(&format!("/simulations/{}/1", simulation.id)),
         Err(ModelError::EntityAlreadyExists) => {
-            let text = "Du hast noch eine Matura offen. Gib sie zuerst ab oder brich sie ab.";
-            redirect(flash(session, "warning", text)?, "/simulations")
+            redirect(flash(session, "warning", STILL_RUNNING)?, "/simulations")
         }
         Err(err) => Err(err.into()),
     }
@@ -221,6 +225,7 @@ async fn show(
     let tasks = simulation.tasks(&ctx.db).await?;
     let mut data = json!({
         "id": id,
+        "of_class": simulation.class_exam_id.is_some(),
         "exam": format!("{} {}", exam.school.to_uppercase(), exams::title(&exam.name)),
     });
     if simulation.is_running() {
@@ -501,6 +506,11 @@ async fn delete(
     State(ctx): State<AppContext>,
 ) -> Result<Response> {
     let simulation = simulations::Model::find_owned(&ctx.db, &user, id).await?;
+    if simulation.class_exam_id.is_some() {
+        let text = "Eine Probematura deiner Klasse kannst du nicht löschen.";
+        let to = format!("/simulations/{id}");
+        return redirect(flash(session, "warning", text)?, &to);
+    }
     simulation.delete(&ctx.db).await?;
     redirect(flash(session, "success", "Gelöscht.")?, "/simulations")
 }

@@ -44,6 +44,6 @@
 </div>
 <div class="d-flex flex-wrap justify-content-between gap-2 mt-4">
   <a class="btn btn-primary" href="/simulations">Zu allen Durchgängen</a>
-  <form method="post" action="/simulations/{{ id }}/delete" data-confirm="Diesen Durchgang löschen? Deine Antworten bleiben in der Statistik."><button class="btn btn-outline-danger">Durchgang löschen</button></form>
+  {% if not of_class %}<form method="post" action="/simulations/{{ id }}/delete" data-confirm="Diesen Durchgang löschen? Deine Antworten bleiben in der Statistik."><button class="btn btn-outline-danger">Durchgang löschen</button></form>{% endif %}
 </div>
 {% endblock content %}

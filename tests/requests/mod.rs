@@ -1,5 +1,6 @@
 mod account;
 mod auth;
+mod class_exams;
 mod practice;
 mod reports;
 mod review;

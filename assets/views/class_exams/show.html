@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Probematura – {{ group.name }}{% endblock title %}
+{% block content %}
+<a class="breadcrumb-link" href="/groups/{{ group.id }}">{{ group.name }}</a>
+<h1>Probematura: {{ exam }}</h1>
+<p>{{ period }}, {% if timed %}mit{% else %}ohne{% endif %} Zeitlimit</p>
+<section class="panel"><h2>Ergebnisse</h2>
+  {% if students | length == 0 %}<p class="mb-0">In dieser Klasse ist noch niemand.</p>{% else %}
+  <div class="d-flex flex-wrap column-gap-5 row-gap-3 mb-4">
+    <div><div class="figure-large">{{ finished }}</div>von {{ students | length }} abgegeben</div>
+    {% if average %}<div><div class="figure-large">{{ average }}</div>von {{ max }} Punkten im Durchschnitt</div>{% endif %}
+  </div>
+  {% if has_grades %}<ul class="grade-counts list-unstyled">{% for g in grades %}<li><strong>{{ g.count }}</strong> {{ g.name }}</li>{% endfor %}</ul>{% endif %}
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th scope="col">Name</th><th scope="col">Punkte</th><th scope="col">Note</th><th scope="col" class="wide-only">Abgegeben</th></tr></thead>
+    <tbody>{% for s in students %}<tr><td><span class="d-flex align-items-center gap-2">{% set person = s.avatar %}{% include "avatar.html" %}{{ s.name }}</span></td>
+      {% if s.points is not none %}<td>{{ s.points }} von {{ s.max }}</td><td>{{ s.grade | default(value="–", boolean=true) }}</td>
+      {% else %}<td colspan="2" class="text-body-secondary">{% if s.finished_on %}bewertet die Aufgaben auf Papier noch{% elif s.started %}arbeitet noch{% else %}noch nicht begonnen{% endif %}</td>{% endif %}
+      <td class="wide-only">{{ s.finished_on | default(value="", boolean=true) }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small text-body-secondary mt-3 mb-0">Begründungen, Zeichnungen und Gleichungen lösen die Schüler:innen auf Papier und bewerten sie selbst.</p>{% endif %}
+</section>
+{% if tasks | length > 0 %}
+<section class="panel"><div class="row gx-lg-5 gy-4">
+  <div class="col-lg-6"><h2 class="panel-title">Schwächste Themen</h2>
+    {% if topics | length == 0 %}<p>Alles richtig.</p>{% else %}
+    <ul class="list-unstyled rows-plain">{% for t in topics %}<li><a class="fw-semibold" href="/topics/{{ t.id }}">{{ t.name }}</a><br><span class="small text-body-secondary">{{ t.code }}, {{ t.failed }} von {{ t.total }} Antworten falsch</span></li>{% endfor %}</ul>
+    <a class="btn btn-outline-primary btn-sm" href="/assignments/auto?group={{ group.id }}">Hausübung automatisch erstellen</a>{% endif %}
+  </div>
+  <div class="col-lg-6"><h2 class="panel-title">Erreichte Punkte je Aufgabe</h2>
+    <nav class="task-grid is-result" aria-label="Aufgaben">{% for t in tasks %}<a class="{% if t.percent >= 75 %}is-right{% elif t.percent < 40 %}is-wrong{% else %}is-partial{% endif %}" href="/tasks/{{ t.key }}" title="{{ t.title }}">{{ t.number }}<small>{{ t.percent }}&nbsp;%</small></a>{% endfor %}</nav>
+  </div>
+</div></section>
+{% endif %}
+<section class="panel"><h2>Einstellungen</h2>
+  <form class="d-flex flex-wrap align-items-end gap-3 mb-4" method="post">
+    <label>Erster Tag <input class="form-control" type="date" name="starts_on" value="{{ starts_on }}" required></label>
+    <label>Letzter Tag zum Beginnen <input class="form-control" type="date" name="due_on" value="{{ due_on }}" required></label>
+    <button class="btn btn-primary">Speichern</button>
+  </form>
+  <form method="post" action="/class-exams/{{ id }}/delete" data-confirm="Diese Probematura löschen? Du siehst die Ergebnisse dann nicht mehr. Die Schüler:innen behalten ihre."><button class="btn btn-outline-danger">Probematura löschen</button></form>
+</section>
+{% endblock content %}

@@ -12,13 +12,13 @@ use super::roles::Teacher;
 use crate::{
     mailers::auth::AuthMailer,
     models::{
-        assignments, attempts,
+        assignments, attempts, class_exams, exams,
         learning_groups::{self, Listed},
         users::{self, ImportRow},
     },
     settings::Settings,
     spreadsheet,
-    views::layout::{assignment_rows, avatar, flash, page},
+    views::layout::{assignment_rows, avatar, date, flash, page},
 };
 
 const MAX_IMPORTS_PER_DAY: usize = 50;
@@ -110,6 +110,20 @@ async fn show(
             })
         })
         .collect();
+    let class_exams: Vec<_> = class_exams::Model::list(&ctx.db, &group)
+        .await?
+        .iter()
+        .map(|c| {
+            json!({
+                "id": c.id,
+                "exam": exams::title(&c.exam_name),
+                "starts_on": date(c.starts_on),
+                "due_on": date(c.due_on),
+                "current": c.current,
+                "finished": c.finished,
+            })
+        })
+        .collect();
     let assignments: Vec<_> = assignments::Model::owned_by(&ctx.db, &user)
         .await?
         .into_iter()
@@ -120,6 +134,7 @@ async fn show(
         "join_url": Settings::load(&ctx)?.url(&format!("/join/{}", group.join_token)),
         "members": members,
         "assignments": assignment_rows(&assignments),
+        "class_exams": class_exams,
     });
     page(&v, session, Some(&user), "groups/show.html", data)
 }

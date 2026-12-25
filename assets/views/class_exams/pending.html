@@ -1,0 +1,12 @@
+{# What the student still has to do for a class. #}
+<section class="panel"><h2>Probematura deiner Klasse</h2>
+{% for c in class_exams %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+  <div><strong>{{ c.exam }}</strong><br>{{ c.group }}, {% if c.simulation %}begonnen{% else %}beginnen bis {{ c.due_on }}{% endif %}, {% if c.minutes %}{{ c.minutes }} Minuten{% else %}ohne Zeitlimit{% endif %}</div>
+  {% if c.finished %}<a class="btn btn-primary" href="/simulations/{{ c.simulation }}">Selbst bewerten</a>
+  {% elif c.simulation %}<a class="btn btn-primary" href="/simulations/{{ c.simulation }}">Fortsetzen</a>
+  {% else %}<form method="post" action="/class-exams/{{ c.id }}/start" data-confirm="Jetzt beginnen? {% if c.minutes %}Die {{ c.minutes }} Minuten laufen sofort los, und du{% else %}Du{% endif %} hast nur einen Versuch."><button class="btn btn-primary">Beginnen</button></form>{% endif %}
+</div>
+{% endfor %}
+<p class="small text-body-secondary mt-3 mb-0">Deine Lehrerin oder dein Lehrer sieht deine Punkte und Note und wie die ganze Klasse bei jeder Aufgabe abgeschnitten hat.</p>
+</section>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Neue Probematura – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<a class="breadcrumb-link" href="/groups/{{ group.id }}">{{ group.name }}</a>
+<h1>Neue Probematura</h1>
+<p>Alle in der Klasse machen dieselbe Prüfung im Matura-Modus. Du siehst danach Punkte, Noten und die schwächsten Themen.</p>
+<section class="panel">
+{% if exams | length == 0 %}<p class="mb-0">Für deinen Schultyp gibt es noch keine vollständige Prüfung.</p>{% else %}
+<form method="post" action="/class-exams">
+  <input type="hidden" name="group" value="{{ group.id }}">
+  <label class="form-label d-block">Prüfung <select class="form-select w-auto" name="exam" required>{% for exam in exams %}<option value="{{ exam.name }}">{{ exam.title }}</option>{% endfor %}</select></label>
+  <div class="d-flex flex-wrap gap-3">
+    <label class="form-label">Erster Tag <input class="form-control" type="date" name="starts_on" value="{{ today }}" required></label>
+    <label class="form-label">Letzter Tag zum Beginnen <input class="form-control" type="date" name="due_on" value="{{ in_a_week }}" required></label>
+  </div>
+  <label class="d-block mb-3"><input class="form-check-input me-1" type="checkbox" name="timed" value="1" checked> Mit Zeitlimit wie bei der Matura, ab dem Beginn</label>
+  <p class="small text-body-secondary">Die Prüfungen samt Lösungen sind öffentlich, auch hier auf der Seite. Zum Üben passt das gut, für eine Schularbeit nicht.</p>
+  <button class="btn btn-primary">Erstellen</button>
+</form>{% endif %}
+</section>
+{% endblock content %}

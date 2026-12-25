@@ -11,6 +11,15 @@
 </section>
 
 <section class="panel">
+  <div class="d-flex justify-content-between align-items-start"><h2 class="panel-title">Probematura</h2><a class="btn btn-outline-primary btn-sm" href="/class-exams/new?group={{ group.id }}">Neue Probematura</a></div>
+  {% if class_exams | length == 0 %}<p>Lass die ganze Klasse eine Prüfung im Matura-Modus machen und sieh danach Punkte, Noten und schwache Themen.</p>{% else %}
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th scope="col">Prüfung</th><th scope="col">Zeitraum</th><th scope="col">Abgegeben</th></tr></thead>
+    <tbody>{% for c in class_exams %}<tr><td><a href="/class-exams/{{ c.id }}">{{ c.exam }}</a>{% if c.current %} <span class="badge text-bg-primary">aktuell</span>{% endif %}</td><td>{{ c.starts_on }} bis {{ c.due_on }}</td><td>{{ c.finished }} von {{ members | length }}</td></tr>{% endfor %}</tbody>
+  </table></div>{% endif %}
+</section>
+
+<section class="panel">
   <h2>Schüler:innen</h2>
   {% if members | length == 0 %}<p>Noch ist niemand beigetreten.</p>{% else %}
   <div class="table-responsive"><table class="table align-middle members">

@@ -107,7 +107,8 @@ pub fn task_points(tasks: &[(tasks::Model, Vec<Entry>)]) -> Vec<TaskPoints> {
 }
 
 impl Model {
-    /// Begins an exam. `EntityAlreadyExists` when another one is running.
+    /// Begins an exam. `EntityAlreadyExists` when another one is running, or
+    /// the student has done the one of the class before.
     ///
     /// # Errors
     /// When there is no key for the exam or a query fails.
@@ -116,6 +117,7 @@ impl Model {
         user: &users::Model,
         exam: &exams::Model,
         timed: bool,
+        class_exam_id: Option<i64>,
     ) -> ModelResult<Self> {
         let scheme =
             matura::scheme(&exam.school, &exam.name).ok_or_else(|| ModelError::EntityNotFound)?;
@@ -123,6 +125,7 @@ impl Model {
         let simulation = ActiveModel {
             user_id: ActiveValue::set(user.id),
             exam_id: ActiveValue::set(exam.id),
+            class_exam_id: ActiveValue::set(class_exam_id),
             ends_at: ActiveValue::set(
                 timed.then(|| (Utc::now() + Duration::minutes(scheme.minutes)).into()),
             ),
@@ -162,6 +165,43 @@ impl Model {
             .one(db)
             .await?
             .ok_or_else(|| ModelError::EntityNotFound)
+    }
+
+    /// The one this student did for a class.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn of_class_exam(
+        db: &DatabaseConnection,
+        user: &users::Model,
+        class_exam_id: i64,
+    ) -> ModelResult<Option<Self>> {
+        Ok(Entity::find()
+            .filter(Column::ClassExamId.eq(class_exam_id))
+            .filter(Column::UserId.eq(user.id))
+            .one(db)
+            .await?)
+    }
+
+    /// Hands in what ran out of time in a class.
+    ///
+    /// # Errors
+    /// When a query fails.
+    pub async fn finish_expired(db: &DatabaseConnection, class_exam_id: i64) -> ModelResult<()> {
+        let end = Utc::now() - Duration::seconds(GRACE_SECONDS.into());
+        let expired = Entity::find()
+            .filter(Column::ClassExamId.eq(class_exam_id))
+            .filter(Column::FinishedAt.is_null())
+            .filter(Column::EndsAt.lt(end))
+            .find_also_related(users::Entity)
+            .all(db)
+            .await?;
+        for (simulation, user) in expired {
+            if let Some(user) = user {
+                simulation.finish(db, &user).await?;
+            }
+        }
+        Ok(())
     }
 
     /// Newest first.

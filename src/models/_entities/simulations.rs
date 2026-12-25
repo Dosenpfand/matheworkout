@@ -17,6 +17,7 @@ pub struct Model {
     pub grade: Option<i32>,
     pub user_id: i64,
     pub exam_id: i64,
+    pub class_exam_id: Option<i64>,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
@@ -37,8 +38,22 @@ pub enum Relation {
         on_delete = "Cascade"
     )]
     Users,
+    #[sea_orm(
+        belongs_to = "super::class_exams::Entity",
+        from = "Column::ClassExamId",
+        to = "super::class_exams::Column::Id",
+        on_update = "NoAction",
+        on_delete = "SetNull"
+    )]
+    ClassExams,
     #[sea_orm(has_many = "super::simulation_items::Entity")]
     SimulationItems,
+}
+
+impl Related<super::class_exams::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::ClassExams.def()
+    }
 }
 
 impl Related<super::exams::Entity> for Entity {

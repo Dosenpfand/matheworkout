@@ -4,6 +4,7 @@ use loco_rs::{
 };
 use serde_json::{json, Value};
 
+use super::class_exams;
 use crate::{
     models::{
         answers, assignments, exams,
@@ -66,6 +67,7 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
         })),
         "running": running.map(|s| json!({ "id": s.id, "exam": exams::title(&s.exam_name) })),
         "reports": if user.is_admin() { reports::Model::count_open(db).await? } else { 0 },
+        "class_exams": class_exams::pending(ctx, user).await?,
         "goal": statistics::goal(&days, user.matura_on, user.weekly_goal),
         "matura_on": user.matura_on,
         "today": days.last().map(|d| d.date),

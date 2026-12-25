@@ -8,6 +8,7 @@ pub mod assignment_items;
 pub mod assignments;
 pub mod attempts;
 pub mod avatars;
+pub mod class_exams;
 pub mod exams;
 pub mod group_members;
 pub mod items;
