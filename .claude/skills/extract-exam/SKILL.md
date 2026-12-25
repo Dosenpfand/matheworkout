@@ -21,7 +21,7 @@ task, plus SVG figures in `assets/static/figures/`.
    (`rsvg-convert`). It reports boxes that cut something off.
 5. `uv run tools/extract/check.py <key>` and `cargo loco task content_check`.
    Explain or fix every line of the first; the second must be clean.
-6. Second look by a fresh agent that compares `/review` (or the YAML) with the
+6. Second look by a fresh agent ([`agents.md`](agents.md) has the brief) that compares `/review` (or the YAML) with the
    PDF pages and derives the answers itself.
 7. One commit per exam. The user approves tasks at `/review`; notes land in
    `content/<school>/<name>/review.yaml`. Never write approvals yourself.

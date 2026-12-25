@@ -453,6 +453,13 @@ impl Item {
             }
         };
         let distinct = |list: &[usize]| list.iter().collect::<BTreeSet<_>>().len() == list.len();
+        // Invisible in the browser, but readable in the source of the page.
+        let hides_nothing = [self.text.as_deref(), Some(self.prompt.as_str())]
+            .into_iter()
+            .flatten()
+            .flat_map(|text| text.split("\\phantom{").skip(1))
+            .all(|rest| rest.starts_with("mm}"));
+        require(hides_nothing, "write empty boxes as `\\phantom{mm}`");
         let gaps_match = |sentence: &str, count: usize| {
             (1..=count).all(|n| sentence.matches(&marker(n)).count() == 1)
                 && !sentence.contains(&marker(count + 1))

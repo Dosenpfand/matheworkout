@@ -49,7 +49,7 @@ items:
     prompt: |
       Vervollständigen Sie die nachstehende Formel zur Berechnung der gesuchten Wahrscheinlichkeit.
 
-      $P($„genau 2 Saiten sind fehlerhaft“$) = \dbinom{n}{\boxed{\phantom{n}}} \cdot 0,03^{\boxed{\phantom{mm}}} \cdot \boxed{\phantom{mm}}^{\,\boxed{\phantom{mm}}}$
+      $P($„genau 2 Saiten sind fehlerhaft“$) = \dbinom{n}{\boxed{\phantom{mm}}} \cdot 0,03^{\boxed{\phantom{mm}}} \cdot \boxed{\phantom{mm}}^{\,\boxed{\phantom{mm}}}$
     type: self_assessed
     solution: $P($„genau 2 Saiten sind fehlerhaft“$) = \dbinom{n}{\boxed{2}} \cdot 0,03^{\boxed{2}} \cdot \boxed{0,97}^{\,\boxed{n-2}}$
     topic: WS 3.2
