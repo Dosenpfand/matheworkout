@@ -1,0 +1,20 @@
+title: Ziehen von Kugeln
+text: |
+  In einer Urne befinden sich $n$ Kugeln. Von den $n$ Kugeln sind 6 Kugeln rot, die restlichen Kugeln sind weiß. Aus dieser Urne werden nach dem Zufallsprinzip hintereinander 2 Kugeln ohne Zurücklegen gezogen.
+
+  Die zugehörigen Wahrscheinlichkeiten sind im nachstehenden Baumdiagramm dargestellt.
+
+  ![Baumdiagramm mit zwei Stufen. 1. Stufe: rot mit der Wahrscheinlichkeit 6/n, weiß mit (n − 6)/n. 2. Stufe nach rot: rot mit 5/(n − 1), weiß mit (n − 6)/(n − 1). 2. Stufe nach weiß: rot mit 6/(n − 1), weiß mit (n − 7)/(n − 1).](fig:baumdiagramm)
+
+  Die Wahrscheinlichkeit, dass die beiden gezogenen Kugeln rot sind, beträgt $p$.
+figures:
+  baumdiagramm: {page: 24, box: [105, 212, 516, 368]}
+items:
+  - prompt: |
+      Stellen Sie unter Verwendung von $n$ eine Gleichung zur Berechnung von $p$ auf.
+
+      $p =$ ?
+    type: self_assessed
+    solution: $p = \dfrac{6}{n} \cdot \dfrac{5}{n - 1}$
+    topic: WS 2.3
+    suggested: [topic]

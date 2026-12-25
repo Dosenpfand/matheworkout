@@ -1,0 +1,22 @@
+title: Gleichungssystem
+text: |
+  Gegeben ist ein Gleichungssystem in $x$ und $y$ mit $a, c \in \mathbb{R}$.
+
+  $\text{I:}\quad 2 \cdot x - y = 3$
+  $\text{II:}\quad a \cdot x + 2 \cdot y = c$
+
+  Dieses Gleichungssystem hat keine Lösung.
+items:
+  - prompt: Geben Sie jeweils einen Wert von $a$ und $c$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $c =$ __2__
+    correct: [-4, not -6]
+    solution: |
+      $a = -4$
+      $c = 0$
+
+      *Für $c$ ist jeder Wert außer $-6$ zulässig. Auch die Angabe $c \neq -6$ ist als richtig zu werten.*
+    topic: AG 2.5
+    suggested: [topic]

@@ -1,0 +1,25 @@
+title: Wahrscheinlichkeitsverteilung
+text: |
+  Ein fairer 6-seitiger Würfel mit den Augenzahlen 1, 2, 3, 4, 5 und 6 wird 2-mal geworfen.
+  Die Zufallsvariable $X$ gibt an, wie oft bei diesen 2 Würfen die Augenzahl 6 auftritt.
+figures:
+  verteilung-1: {page: 25, box: [108, 254, 229, 404]}
+  verteilung-2: {page: 25, box: [108, 410, 229, 561]}
+  verteilung-3: {page: 25, box: [108, 567, 229, 717]}
+  verteilung-4: {page: 25, box: [338, 254, 459, 404]}
+  verteilung-5: {page: 25, box: [338, 410, 459, 561]}
+  verteilung-6: {page: 25, box: [338, 567, 459, 717]}
+items:
+  - prompt: Kreuzen Sie diejenige Abbildung an, die die Wahrscheinlichkeitsverteilung von $X$ richtig darstellt.
+    type: choice
+    pick: 1
+    options:
+      - "![Stabdiagramm von P(X = k) mit fünf waagrechten Linien ohne Zahlen. Höhe der Stäbe: bei 0 fast null, bei 1 bis zur 2. Linie, bei 2 bis zur 5. Linie.](fig:verteilung-1)"
+      - "![Stabdiagramm von P(X = k) mit fünf waagrechten Linien ohne Zahlen. Höhe der Stäbe: bei 0 bis zur 5. Linie, bei 1 bis zur 4. Linie, bei 2 bis zur 3. Linie.](fig:verteilung-2)"
+      - "![Stabdiagramm von P(X = k) mit fünf waagrechten Linien ohne Zahlen. Höhe der Stäbe: bei 0 bis zur 5. Linie, bei 1 bis zur 3. Linie, bei 2 bis zur 1. Linie.](fig:verteilung-3)"
+      - "![Stabdiagramm von P(X = k) mit fünf waagrechten Linien ohne Zahlen. Höhe der Stäbe: bei 0 bis zur 5. Linie, bei 1 bis zur 2. Linie, bei 2 fast null.](fig:verteilung-4)"
+      - "![Stabdiagramm von P(X = k) mit fünf waagrechten Linien ohne Zahlen. Höhe der Stäbe: bei 0 bis zur 2. Linie, bei 1 bis zur 4. Linie, bei 2 bis zur 2. Linie.](fig:verteilung-5)"
+      - "![Stabdiagramm von P(X = k) mit fünf waagrechten Linien ohne Zahlen. Höhe der Stäbe: bei 0 bis zur 4. Linie, bei 1 bis zur 2. Linie, bei 2 bis zur 4. Linie.](fig:verteilung-6)"
+    correct: [4]
+    topic: WS 3.1
+    suggested: [topic]

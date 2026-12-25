@@ -1,0 +1,23 @@
+title: Parameterdarstellung einer Geraden
+text: Unten stehend sind die sechs Geraden $g_1, g_2, \ldots, g_6$ grafisch dargestellt. Die gekennzeichneten Punkte der Geraden haben ganzzahlige Koordinaten.
+figures:
+  gerade-1: {page: 7, box: [79, 260, 256, 396]}
+  gerade-2: {page: 7, box: [79, 402, 256, 538]}
+  gerade-3: {page: 7, box: [79, 543, 256, 680]}
+  gerade-4: {page: 7, box: [328, 260, 505, 396]}
+  gerade-5: {page: 7, box: [328, 402, 505, 538]}
+  gerade-6: {page: 7, box: [328, 543, 505, 680]}
+items:
+  - prompt: Kreuzen Sie die Darstellung derjenigen Geraden an, die eine Parameterdarstellung der Form $X = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} + t \cdot \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ mit $t \in \mathbb{R}$ und $a_1, a_2 \in \mathbb{Z}$ hat.
+    type: choice
+    pick: 1
+    options:
+      - "![Auf der Geraden g₁ sind die Punkte (−1|2) und (3|1) gekennzeichnet.](fig:gerade-1)"
+      - "![Auf der Geraden g₂ sind die Punkte (−4|1) und (2|3) gekennzeichnet.](fig:gerade-2)"
+      - "![Auf der Geraden g₃ sind die Punkte (2|3) und (3|1) gekennzeichnet.](fig:gerade-3)"
+      - "![Auf der Geraden g₄ sind die Punkte (2|−1) und (4|3) gekennzeichnet.](fig:gerade-4)"
+      - "![Auf der Geraden g₅ sind die Punkte (0|−1) und (3|1) gekennzeichnet.](fig:gerade-5)"
+      - "![Auf der Geraden g₆ sind die Punkte (0|0) und (1|3) gekennzeichnet.](fig:gerade-6)"
+    correct: [2]
+    topic: AG 3.4
+    suggested: [topic]

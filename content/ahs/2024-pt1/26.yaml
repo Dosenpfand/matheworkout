@@ -1,0 +1,74 @@
+title: Bungee-Jumping
+text: Bungee-Jumping ist eine Extremsportart, bei der man von einer Absprungplattform in großer Höhe an einem elastischen Seil befestigt in die Tiefe springt.
+items:
+  - id: a1
+    text: |
+      Sabine unternimmt einen Bungeesprung. Dabei schwingt sie am Seil mehrmals auf und ab.
+
+      Ihre Höhe über dem Boden in Abhängigkeit von der Zeit $t$ wird modellhaft durch die Funktion $h\colon \mathbb{R}_0^+ \to \mathbb{R}^+$ beschrieben.
+
+      $h(t) = a \cdot \left(e^{-0,03 \cdot t} \cdot \cos\left(\dfrac{\pi \cdot t}{6}\right) + 1\right)$
+
+      $t$ … Zeit nach dem Absprung in s
+      $h(t)$ … Höhe über dem Boden zum Zeitpunkt $t$ in m
+      $a$ … positiver Parameter
+
+      Zum Zeitpunkt $t = 0$ springt Sabine von der Absprungplattform in 90 m Höhe über dem Boden in die Tiefe.
+    prompt: Berechnen Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [45]
+    solution: |
+      $h(0) = a \cdot \left(e^{-0,03 \cdot 0} \cdot \cos\left(\dfrac{\pi \cdot 0}{6}\right) + 1\right) = 90$
+      $2 \cdot a = 90$
+      $a = 45$
+    topic: FA 1.4
+    suggested: [topic]
+  - id: a2
+    text: Die gesamte Zeitdauer, in der sich Sabine während des Bungeesprungs in einer Höhe von mehr als 70 m über dem Boden befindet, wird mit $d$ bezeichnet.
+    prompt: Ermitteln Sie $d$ in Sekunden.
+    type: number
+    sentence: $d =$ __1__ s
+    correct: [4.2..4.3]
+    solution: |
+      $h(t) = 70$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 1,803... \quad t_2 = 10,663... \quad t_3 = 13,149...$
+      $d = t_1 + (t_3 - t_2) = 4,289...$
+    topic: FA 1.4
+    suggested: [topic, range]
+  - id: a3
+    text: Nach Erreichen des tiefsten Punktes wird Sabine vom Seil wieder nach oben gezogen, bevor sie erneut fällt.
+    prompt: Berechnen Sie, wie viele Meter Sabine dabei nach oben gezogen wird.
+    type: number
+    sentence: __1__ m
+    correct: [69..69.1]
+    solution: |
+      $h'(t) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      lokales Minimum: $T_1 = (5,890... \mid 7,351...)$
+      lokales Maximum: $H_1 = (11,890... \mid 76,446...)$
+      $76,446... - 7,351... = 69,095...$
+
+      Sabine wird rund 69,1 m nach oben gezogen, bevor sie erneut fällt.
+    topic: AN 3.3
+    suggested: [topic, range]
+  - id: a4
+    text: Zum Zeitpunkt $t_1$ ist Sabines (vertikale) Fallgeschwindigkeit maximal.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: |
+      Für den Zeitpunkt $t_1$ gilt __1__;
+      die Fallgeschwindigkeit kann mit __2__ berechnet werden.
+    options:
+      - - $h''(t_1) > 0$
+        - $h''(t_1) < 0$
+        - $h''(t_1) = 0$
+      - - $h(t_1)$
+        - $|h'(t_1)|$
+        - $\displaystyle\int_0^{t_1} h(t)\,\mathrm{d}t$
+    correct: [3, 2]
+    topic: AN 3.3
+    suggested: [topic]

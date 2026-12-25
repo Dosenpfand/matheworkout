@@ -1,0 +1,18 @@
+title: Einheitskreis
+text: |
+  Für den Winkel $\alpha \in [0°;\ 360°)$ gilt:
+
+  $\sin(\alpha) = -0,5$ und $\cos(\alpha) < 0$
+
+  Im unten stehenden Koordinatensystem ist ein Einheitskreis dargestellt.
+
+  ![Koordinatensystem mit Gitter, 4 Kästchen entsprechen einer Einheit. Der Kreis hat den Mittelpunkt im Ursprung und den Radius 1.](fig:einheitskreis)
+figures:
+  einheitskreis: {page: 8, box: [195, 264, 425, 500]}
+  loesung: {from: LO, page: 9, box: [195, 135, 425, 370]}
+items:
+  - prompt: Zeichnen Sie in diesem Koordinatensystem den Punkt $P = (\cos(\alpha) \mid \sin(\alpha))$ ein.
+    type: self_assessed
+    solution: "![Der Punkt P liegt links unten auf dem Kreis, 2 Kästchen unterhalb der x-Achse, also in der Höhe −0,5.](fig:loesung)"
+    topic: AG 4.2
+    suggested: [topic]

@@ -1,0 +1,62 @@
+title: Bogenschießen
+text: Auf dem Gelände einer bestimmten 3-D-Bogenschießanlage wird mit Pfeil und Bogen auf Figuren geschossen.
+figures:
+  sehwinkel: {page: 27, box: [215, 426, 440, 592]}
+items:
+  - id: a1
+    text: |
+      Paul schießt einen Pfeil auf eine Figur. Die Flugbahn der Pfeilspitze vom Start im Punkt $S$ zum Ziel im Punkt $Z$ kann durch die Gerade $g$ modelliert werden.
+
+      Es gilt: $S = (0 \mid 0 \mid 1,8)$, $Z = (-5 \mid 7 \mid 8,5)$
+    prompt: |
+      Stellen Sie eine Gleichung von $g$ in Parameterdarstellung auf.
+
+      $g\colon X =$ ?
+    type: self_assessed
+    solution: |
+      $g\colon X = \begin{pmatrix} 0 \\ 0 \\ 1,8 \end{pmatrix} + t \cdot \begin{pmatrix} -5 \\ 7 \\ 6,7 \end{pmatrix}$ mit $t \in \mathbb{R}$
+
+      *Die Angabe von „$t \in \mathbb{R}$“ ist für die Punktevergabe nicht erforderlich.*
+    topic: AG 3.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      Lara sieht eine bestimmte Figur unter dem Sehwinkel $\alpha$. In der nachstehenden nicht maßstabgetreuen Abbildung ist der Zusammenhang zwischen dem Sehwinkel $\alpha$, der Entfernung $r$ und der Größe $h$ dargestellt.
+
+      ![Vom Auge links gehen zwei Strahlen nach rechts auseinander, zwischen ihnen liegt der Winkel α. Eine senkrechte Strecke der Länge h verbindet die beiden Strahlen. Die strichlierte waagrechte Strecke der Länge r führt vom Auge zur Strecke h und steht im rechten Winkel auf sie; zwischen ihr und dem oberen Strahl ist der Winkel α/2 eingezeichnet.](fig:sehwinkel)
+    prompt: |
+      Stellen Sie unter Verwendung von $\alpha$ und $r$ eine Formel zur Berechnung von $h$ auf.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = 2 \cdot r \cdot \tan\left(\dfrac{\alpha}{2}\right)$
+    topic: AG 4.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Paul schießt beim Training auf die 3 Ziele A, B und C. Er trifft diese bei jedem Schuss unabhängig von jedem anderen Schuss mit den in der nachstehenden Tabelle angeführten Wahrscheinlichkeiten.
+
+      | Ziel | A | B | C |
+      |:---|:---:|:---:|:---:|
+      | Wahrscheinlichkeit | $\dfrac{2}{5}$ | $\dfrac{7}{10}$ | $\dfrac{1}{4}$ |
+
+      Paul schießt nacheinander jeweils 1-mal auf die 3 Ziele A, B und C.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Paul mindestens 1 dieser 3 Ziele trifft.
+    type: number
+    sentence: __1__
+    correct: [0.865]
+    solution: |
+      $P($„Paul trifft mindestens 1 dieser 3 Ziele“$) = 1 - \dfrac{3}{5} \cdot \dfrac{3}{10} \cdot \dfrac{3}{4} = 0,865$
+
+      Die Wahrscheinlichkeit, dass Paul mindestens 1 dieser 3 Ziele trifft, beträgt 86,5 %.
+    topic: WS 2.3
+    suggested: [topic]
+  - id: c2
+    text: Paul schießt 10-mal auf das Ziel A. Die binomialverteilte Zufallsvariable $X$ gibt dabei die Anzahl der Treffer an.
+    prompt: Ermitteln Sie den Erwartungswert $E(X)$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [4]
+    solution: $E(X) = 10 \cdot \dfrac{2}{5} = 4$
+    topic: WS 3.2
+    suggested: [topic]

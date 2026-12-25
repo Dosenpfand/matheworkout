@@ -1,0 +1,28 @@
+title: Flächeninhalt zwischen zwei Funktionsgraphen
+text: |
+  In Abbildung 1 sind die Graphen der quadratischen Funktion $f$ und der linearen Funktion $g$ dargestellt.
+  In Abbildung 2 sind die Graphen der Funktionen $F$ und $G$ dargestellt.
+
+  Es gilt:
+  $F$ ist eine Stammfunktion von $f$.
+  $G$ ist eine Stammfunktion von $g$.
+
+  ![Koordinatensystem, waagrecht x von −1 bis 9, die senkrechte Achse hat keine Zahlen. Der Graph von f ist eine nach oben offene Parabel, die die x-Achse bei x = 4 berührt. Der Graph von g ist eine fallende Gerade, die die x-Achse bei x = 8 schneidet. Die Graphen schneiden einander bei x = 0 und x = 6; die Fläche zwischen ihnen ist grau.](fig:abbildung-1)
+  Abbildung 1
+
+  ![Koordinatensystem mit Gitter, waagrecht x von −1 bis 9, senkrecht von −4 bis 13. Der Graph von F verläuft ungefähr durch die Punkte (0|0), (1|3), (4|5,3), (6|6) und (8|10,7). Der Graph von G verläuft ungefähr durch die Punkte (0|−3), (2|4), (4|9), (6|12) und (8|13).](fig:abbildung-2)
+  Abbildung 2
+figures:
+  abbildung-1: {page: 20, box: [172, 246, 434, 422]}
+  abbildung-2: {page: 20, box: [172, 453, 445, 674]}
+items:
+  - prompt: Ermitteln Sie mithilfe der Abbildungen den Flächeninhalt $A$ der grau markierten Fläche.
+    type: number
+    sentence: $A =$ __1__
+    correct: [8.5..9.5]
+    solution: |
+      $A = \displaystyle\int_0^6 (g(x) - f(x))\,\mathrm{d}x = G(6) - G(0) - (F(6) - F(0)) = 12 - (-3) - (6 - 0)$
+      $A = 9$
+
+      *Toleranzbereich:* $[8,5;\ 9,5]$
+    topic: AN 4.3

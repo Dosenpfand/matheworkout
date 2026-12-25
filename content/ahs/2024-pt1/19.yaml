@@ -1,0 +1,23 @@
+title: Vergleich zweier Diagramme
+text: |
+  In den nachstehenden Abbildungen ist die Datenliste A in einem Stängel-Blatt-Diagramm und die Datenliste B als Boxplot dargestellt.
+
+  ![Stängel-Blatt-Diagramm der Datenliste A. Stängel 2 mit den Blättern 1, 7, 7, 9. Stängel 3 mit den Blättern 1, 3, 6, 6. Stängel 4 mit dem Blatt 3.](fig:staengel-blatt)
+
+  ![Boxplot der Datenliste B mit beschrifteten Werten: linkes Ende 21, Box von 27 bis 36, Strich in der Box bei 33, rechtes Ende 44.](fig:boxplot)
+figures:
+  staengel-blatt: {page: 21, box: [88, 176, 198, 242]}
+  boxplot: {page: 21, box: [225, 168, 535, 260]}
+items:
+  - prompt: Kreuzen Sie die beiden statistischen Kennzahlen an, bei denen sich die Datenlisten A und B unterscheiden.
+    type: choice
+    pick: 2
+    options:
+      - 1\. Quartil
+      - Spannweite
+      - 3\. Quartil
+      - Minimum
+      - Median
+    correct: [2, 5]
+    topic: WS 1.1
+    suggested: [topic]

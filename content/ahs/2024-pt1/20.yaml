@@ -1,0 +1,12 @@
+title: Arithmetisches Mittel
+text: |
+  Eine bestimmte Datenliste enthält 20 Werte und hat das arithmetische Mittel $\overline{x} = 15,5$.
+
+  Aus dieser Datenliste werden die Werte 4, 6, 13 und 27 entfernt. Die verbleibende Datenliste mit 16 Werten hat das arithmetische Mittel $\overline{x}_1$.
+items:
+  - prompt: Berechnen Sie das arithmetische Mittel $\overline{x}_1$.
+    type: number
+    sentence: $\overline{x}_1 =$ __1__
+    correct: [16.25]
+    solution: $\overline{x}_1 = \dfrac{15,5 \cdot 20 - 4 - 6 - 13 - 27}{16} = \dfrac{260}{16} = 16,25$
+    topic: WS 1.3

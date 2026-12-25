@@ -1,0 +1,27 @@
+title: Halbwertszeit
+text: |
+  Die Masse einer radioaktiven Substanz in Abhängigkeit von der Zeit $t$ kann durch eine Exponentialfunktion beschrieben werden. Dabei gilt:
+
+  $N(t) = N_0 \cdot e^{-k \cdot t}$
+
+  $N(t)$ … vorhandene Masse der radioaktiven Substanz zum Zeitpunkt $t$
+  $N_0$ … vorhandene Masse der radioaktiven Substanz zum Zeitpunkt $t = 0$
+  $k \in \mathbb{R}^+$ … Zerfallskonstante
+
+  Mit $\tau$ wird die Halbwertszeit der radioaktiven Substanz bezeichnet.
+  Mit $t^*$ wird ein beliebiger Zeitpunkt bezeichnet.
+  Es gilt: $t^* \neq \tau$ und $t^* > 0$
+items:
+  - prompt: Kreuzen Sie den zu $N(t^* + \tau)$ äquivalenten Ausdruck an.
+    type: choice
+    pick: 1
+    options:
+      - $2 \cdot N_0$
+      - $N(\tau)$
+      - $N\left(\dfrac{1}{2} \cdot t^*\right)$
+      - $2 \cdot N(\tau)$
+      - $N(2 \cdot t^*)$
+      - $\dfrac{1}{2} \cdot N(t^*)$
+    correct: [6]
+    topic: FA 5.5
+    suggested: [topic]

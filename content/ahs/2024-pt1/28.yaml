@@ -1,0 +1,86 @@
+title: Belastungstests
+text: |
+  Laktat ist ein Stoffwechselprodukt. Bei zunehmender körperlicher Belastung wird mehr Laktat im Körper produziert.
+  Bei Belastungstests werden unter anderem die Herzfrequenz und die Laktatkonzentration im Blut (in mmol/L) gemessen.
+figures:
+  leistung: {page: 34, box: [92, 336, 550, 620]}
+items:
+  - id: a1
+    text: |
+      Katharina unterzieht sich einem Belastungstest. Die Belastung wird bei diesem Test schrittweise erhöht, bis Katharina den Test nach 43 min abbricht.
+
+      Die Funktion $P\colon [0;\ 43] \to \mathbb{R}^+,\ t \mapsto P(t)$ beschreibt modellhaft die von Katharina erbrachte Leistung in Abhängigkeit von der Zeit $t$ ab Beginn des Belastungstests ($t$ in min, $P(t)$ in Watt). Der Graph von $P$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit Gitter, waagrecht t in min von 0 bis 43, senkrecht P(t) in Watt von 0 bis 400, die Achse ist zwischen 0 und 100 unterbrochen. Der Graph von P besteht aus waagrechten Strecken. Die erste liegt von 0 bis 3 in der Höhe 100. Danach springt der Graph alle 3 Minuten um 20 nach oben, zum Beispiel liegt er von 3 bis 6 in der Höhe 120 und von 6 bis 9 in der Höhe 140. Die letzte Strecke liegt von 42 bis 43 in der Höhe 380. An den Sprungstellen gehört jeweils der untere Punkt zum Graphen.](fig:leistung)
+
+      Für die im Zeitintervall $[t_A;\ t_B]$ (in min) verrichtete Arbeit $W$ (in Joule) gilt:
+
+      $W = 60 \cdot \displaystyle\int_{t_A}^{t_B} P(t)\,\mathrm{d}t$
+    prompt: Berechnen Sie die von Katharina im Zeitintervall $[30;\ 43]$ verrichtete Arbeit in Joule.
+    type: number
+    sentence: __1__ J
+    correct: [260400]
+    solution: |
+      $60 \cdot [3 \cdot (300 + 320 + 340 + 360) + 380] = 260\,400$
+
+      Die von Katharina im Zeitintervall $[30;\ 43]$ verrichtete Arbeit beträgt $260\,400$ J.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Im Rahmen dieses Belastungstests wird die Laktatkonzentration in Katharinas Blut gemessen.
+      Die Funktion $c_1\colon [0;\ 43] \to \mathbb{R}^+$ mit $c_1(t) = 1,13 + 4 \cdot 10^{-8} \cdot t^5$ beschreibt modellhaft die Laktatkonzentration in Abhängigkeit von der Zeit $t$ ab Beginn des Belastungstests ($t$ in min, $c_1(t)$ in mmol/L).
+    prompt: Ermitteln Sie diejenige Leistung (in Watt) während dieses Belastungstests, bei der eine Laktatkonzentration von 1,95 mmol/L erreicht wird.
+    type: number
+    sentence: __1__ Watt
+    correct: [280]
+    solution: |
+      $c_1(t) = 1,95$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 28,9...$
+      $P(28,9...) = 280$
+
+      Die Leistung bei einer Laktatkonzentration von 1,95 mmol/L beträgt 280 Watt.
+    topic: FA 1.4
+    suggested: [topic]
+  - id: a3
+    text: |
+      Bei diesem Belastungstest wird auch Katharinas Herzfrequenz gemessen.
+      Die Funktion $H\colon [0;\ 43] \to \mathbb{R}^+$ mit $H(t) = 2 \cdot t + 85$ beschreibt modellhaft die Herzfrequenz in Abhängigkeit von der Zeit $t$ ab Beginn des Belastungstests ($t$ in min, $H(t)$ in Schlägen/min).
+    prompt: |
+      Beschreiben Sie die Bedeutung der Zahlen 2 und 85 im gegebenen Sachzusammenhang. Geben Sie dabei jeweils die zugehörigen Einheiten an.
+
+      Bedeutung der Zahl 2: ?
+      Bedeutung der Zahl 85: ?
+    type: self_assessed
+    solution: |
+      Bedeutung der Zahl 2: Die Herzfrequenz nimmt pro Minute um 2 Schläge/min zu.
+      Bedeutung der Zahl 85: Die Herzfrequenz zu Beginn des Belastungstests beträgt 85 Schläge/min.
+
+      *Das Angeben der Zahlen 2 und 85 ist für die Punktevergabe nicht erforderlich.*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Katharina unterzieht sich einem anderen Belastungstest. Dabei wird die Laktatkonzentration in ihrem Blut zu Beginn, während und nach einer intensiven Belastung gemessen.
+
+      Die Funktion $c_2\colon [0;\ 30] \to \mathbb{R}^+$ mit $c_2(t) = 31,2 \cdot (e^{-0,066 \cdot t} - e^{-0,325 \cdot t}) + 1,13$ beschreibt modellhaft die Laktatkonzentration in Abhängigkeit von der Zeit $t$ ab Beginn des Belastungstests ($t$ in min, $c_2(t)$ in mmol/L).
+
+      Zum Zeitpunkt $t_1$ ist die Laktatkonzentration wieder auf die Hälfte des maximal erreichten Wertes abgesunken.
+    prompt: Ermitteln Sie $t_1$.
+    type: number
+    sentence: $t_1 =$ __1__ min
+    correct: [21..21.2]
+    solution: |
+      $t_\text{max}$ … Zeitpunkt des maximal erreichten Wertes der Laktatkonzentration
+
+      $c_2'(t_\text{max}) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_\text{max} = 6,155...$
+      $c_2(6,155...) = 17,69...$
+      $\dfrac{17,69...}{2} = c_2(t_1)$
+      $t_1 = 21,1...$ min
+    topic: AN 3.3
+    suggested: [topic, range]

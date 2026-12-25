@@ -1,0 +1,31 @@
+title: Beschleunigung
+text: |
+  Ein Körper bewegt sich im Zeitintervall $[0;\ 5]$ geradlinig mit einer konstanten Beschleunigung und kommt zum Zeitpunkt $t = 5$ zum Stillstand.
+
+  Für die Beschleunigung gilt: $a(t) = -0,4$
+
+  $t$ … Zeit in s
+  $a(t)$ … Beschleunigung zum Zeitpunkt $t$ in m/s²
+  $v(t)$ … Geschwindigkeit zum Zeitpunkt $t$ in m/s
+  $s(t)$ … zurückgelegter Weg zum Zeitpunkt $t$ in m
+
+  In zwei der unten stehenden Abbildungen wird die Bewegung des Körpers richtig dargestellt.
+figures:
+  graph-1: {page: 9, box: [103, 368, 236, 498]}
+  graph-2: {page: 9, box: [103, 504, 236, 634]}
+  graph-3: {page: 9, box: [103, 640, 236, 770]}
+  graph-4: {page: 9, box: [331, 368, 463, 498]}
+  graph-5: {page: 9, box: [331, 504, 463, 634]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Abbildungen an.
+    type: choice
+    pick: 2
+    options:
+      - "![Senkrechte Achse v(t) in m/s, waagrechte Achse t in s. Der Graph von v ist eine Strecke von (0|2) nach (5|0).](fig:graph-1)"
+      - "![Senkrechte Achse s(t) in m, waagrechte Achse t in s. Der Graph von s beginnt waagrecht im Punkt (0|0) und steigt immer steiler bis (5|2).](fig:graph-2)"
+      - "![Senkrechte Achse a(t) in m/s², waagrechte Achse t in s. Der Graph von a ist eine Strecke von (0|2) nach (5|0).](fig:graph-3)"
+      - "![Senkrechte Achse a(t) in m/s², waagrechte Achse t in s. Der Graph von a ist eine waagrechte Strecke von (0|−0,4) nach (5|−0,4).](fig:graph-4)"
+      - "![Senkrechte Achse v(t) in m/s, waagrechte Achse t in s. Der Graph von v ist eine waagrechte Strecke von (0|−0,4) nach (5|−0,4).](fig:graph-5)"
+    correct: [1, 4]
+    topic: AN 3.2
+    suggested: [topic]

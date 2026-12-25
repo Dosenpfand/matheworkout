@@ -1,0 +1,24 @@
+title: Lösungszeiten für Sudoku
+text: |
+  Bei einem Online-Sudoku werden 6 Spiele durchgeführt. In der nachstehenden Tabelle sind die Lösungszeiten der ersten 5 Spiele gegeben.
+
+  | Spiel | Lösungszeit in s |
+  |:---:|:---:|
+  | 1 | 356 |
+  | 2 | 321 |
+  | 3 | 378 |
+  | 4 | 450 |
+  | 5 | 298 |
+  | 6 | $t$ |
+
+  Der Median aller 6 Lösungszeiten beträgt 350 s.
+items:
+  - prompt: Geben Sie $t$ an.
+    type: number
+    sentence: $t =$ __1__ s
+    correct: [344]
+    solution: |
+      $\dfrac{356 + t}{2} = 350$
+      $t = 344$ s
+    topic: WS 1.3
+    suggested: [topic]

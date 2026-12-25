@@ -1,0 +1,15 @@
+title: Vergleich zweier Mengen
+text: Die Menge $A = \{x \in \mathbb{N} \mid 1 < x < 8\}$ ist eine Teilmenge der natürlichen Zahlen und die Menge $B = \{x \in \mathbb{Q} \mid 1 < x < 8\}$ ist eine Teilmenge der rationalen Zahlen.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Beide Mengen $A$ und $B$ enthalten rationale Zahlen.
+      - Die Menge $B$ ist eine Teilmenge der Menge $A$.
+      - Die zwei Mengen $A$ und $B$ enthalten gleich viele Zahlen.
+      - Die Menge $A$ enthält genau 6 Zahlen, die auch in der Menge $B$ enthalten sind.
+      - Beide Mengen $A$ und $B$ enthalten Zahlen, die größer als 7 sind.
+    correct: [1, 4]
+    topic: AG 1.1
+    suggested: [topic]

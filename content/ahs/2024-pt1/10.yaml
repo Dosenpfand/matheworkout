@@ -1,0 +1,19 @@
+title: Befüllen eines Wasserbeckens
+text: |
+  Ein leeres Wasserbecken wird vollständig mit Wasser befüllt.
+
+  Die Funktion $d\colon \mathbb{R}^+ \to \mathbb{R}^+$ beschreibt die Dauer des Befüllens in Abhängigkeit von der Zuflussrate $z$ ($z$ in m³/h, $d(z)$ in h).
+
+  Die nachstehende Abbildung zeigt den Graphen von $d$.
+
+  ![Koordinatensystem mit Gitter, waagrecht z in m³/h von 0 bis 17, senkrecht d(z) in h von 0 bis 14. Der Graph von d fällt, zuerst steil und dann immer flacher, und verläuft durch die Punkte (2|6), (3|4), (4|3), (6|2) und (12|1).](fig:graph)
+figures:
+  graph: {page: 12, box: [185, 230, 438, 447]}
+items:
+  - prompt: Geben Sie das Volumen $V$ des Wasserbeckens an.
+    type: number
+    sentence: $V =$ __1__ m³
+    correct: [12]
+    solution: $V = 12$ m³
+    topic: FA 3.4
+    suggested: [topic]

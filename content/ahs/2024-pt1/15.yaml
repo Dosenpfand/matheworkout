@@ -1,0 +1,19 @@
+title: Fallschirmsprung
+text: |
+  Die Geschwindigkeit einer Fallschirmspringerin bei einem bestimmten Fallschirmsprung in Abhängigkeit von der Zeit $t$ lässt sich für das Intervall $[0;\ 14]$ durch die differenzierbare Funktion $v$ modellieren ($t$ in s, $v(t)$ in m/s). Die unten stehende Abbildung zeigt den Graphen von $v$.
+
+  ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 14, senkrecht v(t) in m/s von 0 bis 50. Der Graph von v beginnt im Ursprung, steigt immer flacher und verläuft ungefähr durch die Punkte (1|9), (2|17), (3|23), (4|28,5), (5|33), (6|36,5), (7|39,5), (8|42), (10|46), (12|49) und (14|50,5).](fig:graph)
+figures:
+  graph: {page: 17, box: [122, 257, 500, 542]}
+  loesung: {from: LO, page: 18, box: [122, 135, 500, 416]}
+items:
+  - prompt: Kennzeichnen Sie in der Abbildung den Zeitpunkt $t_1$, zu dem die Beschleunigung der Fallschirmspringerin 5 m/s² beträgt.
+    type: self_assessed
+    solution: |
+      ![Eingezeichnet ist die Tangente an den Graphen von v mit der Steigung 5. Sie berührt den Graphen ungefähr im Punkt (3,8|27,5), darunter ist auf der Zeitachse t₁ knapp links von 4 markiert.](fig:loesung)
+
+      *Toleranzbereich:* $[3,0;\ 4,5]$
+
+      *Auch das Kennzeichnen des richtigen Punktes auf dem Graphen von $v$ ist als richtig zu werten.*
+    topic: AN 1.3
+    suggested: [topic]

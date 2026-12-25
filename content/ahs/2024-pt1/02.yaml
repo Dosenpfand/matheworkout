@@ -1,0 +1,22 @@
+title: Äpfel und Marillen
+text: |
+  Ein bestimmter Obsthändler verkauft Äpfel und Marillen.
+  Der Preis für 1 kg Äpfel beträgt $a$ Euro, der Preis für 1 kg Marillen beträgt $m$ Euro ($a, m \in \mathbb{R}^+$).
+
+  Es gilt:
+
+  - 1 kg Marillen kostet um 80 % mehr als 1 kg Äpfel.
+  - 1 kg Marillen kostet um 1,40 Euro mehr als 1 kg Äpfel.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Gleichungen an.
+    type: choice
+    pick: 2
+    options:
+      - $a \cdot 0,8 = m$
+      - $a + 1,8 = m$
+      - $a = m - 1,4$
+      - $a = \dfrac{m}{1,4}$
+      - $\dfrac{m}{a} = 1,8$
+    correct: [3, 5]
+    topic: AG 2.1
+    suggested: [topic]

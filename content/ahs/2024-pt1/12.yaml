@@ -1,0 +1,23 @@
+title: Sinusfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Funktion $f$ mit $f(x) = a \cdot \sin(b \cdot x)$ mit $a, b \in \mathbb{R}^+$.
+
+  ![Der Graph von f ist eine Sinuskurve durch den Ursprung, die dort steigt. Die Achsen haben keine Zahlen. Die Punkte P₁ und P₂ sind die dritte und die vierte Nullstelle rechts vom Ursprung; bei P₁ fällt der Graph, bei P₂ steigt er, dazwischen liegt ein Tiefpunkt.](fig:graph)
+
+  Die Punkte $P_1 = (x_1 \mid 0)$ und $P_2 = (x_2 \mid 0)$ mit $x_1 = \dfrac{3 \cdot \pi}{4}$ und $x_2 = \pi$ liegen auf dem Graphen von $f$.
+
+  Es gilt: $f\left(\dfrac{x_1 + x_2}{2}\right) = -3$
+figures:
+  graph: {page: 14, box: [155, 150, 465, 362]}
+items:
+  - prompt: Ermitteln Sie $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [3, 4]
+    solution: |
+      $a = 3$
+      $b = 4$
+    topic: FA 6.3
+    suggested: [topic]

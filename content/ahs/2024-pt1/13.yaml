@@ -1,0 +1,21 @@
+title: CO₂-Emissionen
+text: |
+  Die nachstehende Tabelle zeigt die Höhe der CO₂-Emissionen in Österreich für ausgewählte Jahre.
+
+  | Jahr | 1990 | 2005 | 2017 | 2018 |
+  |:---|:---:|:---:|:---:|:---:|
+  | CO₂-Emissionen in Millionen Tonnen | 78,5 | 92,5 | 82,0 | 79,0 |
+items:
+  - prompt: Berechnen Sie die Werte der nachstehend angegebenen Größen.
+    type: number
+    sentence: |
+      absolute Änderung der CO₂-Emissionen von 2017 auf 2018: __1__ Millionen Tonnen
+      relative Änderung der CO₂-Emissionen von 1990 auf 2005: __2__
+    correct: [-3, 0.178..0.18]
+    solution: |
+      absolute Änderung der CO₂-Emissionen von 2017 auf 2018: $-3$ Millionen Tonnen
+      relative Änderung der CO₂-Emissionen von 1990 auf 2005: $0,178...$ ($= 17,8...$ %)
+
+      *Die Angabe des Wertes 3 für die absolute Änderung ist nicht als richtig zu werten.*
+    topic: AN 1.1
+    suggested: [topic, range]

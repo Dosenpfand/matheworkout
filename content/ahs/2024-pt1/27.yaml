@@ -1,0 +1,109 @@
+title: Taschenlampen
+text: Ein Betrieb produziert und verkauft Taschenlampen.
+figures:
+  querschnitt: {page: 31, box: [150, 272, 490, 510]}
+items:
+  - id: a1
+    text: |
+      Der vordere Teil einer bestimmten Taschenlampe besteht aus der punktförmigen Lichtquelle $L$ und einem Reflektor, der die Lichtquelle umgibt.
+
+      Der Querschnitt des vorderen Teiles dieser Taschenlampe ist in der nachstehenden nicht maßstabgetreuen Abbildung in einem Koordinatensystem modellhaft dargestellt.
+
+      ![Koordinatensystem mit Achsen in cm. Der Reflektor ist ein nach rechts offener, zur x-Achse symmetrischer Bogen mit dem Scheitel im Ursprung. L liegt auf der x-Achse rechts vom Ursprung. Die Wand ist eine senkrechte Gerade bei x = 20. Die Punkte P und Q liegen auf dem oberen Teil des Reflektors, beide links von L, Q höher und weiter rechts als P. Von L führt je ein Pfeil zu P und zu Q. Von P führt ein waagrechter Pfeil der Länge m zum Punkt A auf der Wand, von Q ein waagrechter Pfeil der Länge n zum Punkt B auf der Wand.](fig:querschnitt)
+
+      Zwei geradlinige Lichtstrahlen gehen von der Lichtquelle $L$ aus und werden in den Punkten $P$ und $Q$ vom Reflektor parallel zur $x$-Achse auf eine Wand umgelenkt. Dort treffen sie in den Punkten $A$ und $B$ auf.
+
+      $L = (2,5 \mid 0)$
+      $\overline{LP} = 3$ cm und $\overline{LQ} = 4,1$ cm
+      $A = (20 \mid y_A)$ und $B = (20 \mid y_B)$
+      $m = 19,5$ cm
+
+      Es gilt: $\overline{LP} + m = \overline{LQ} + n$
+    prompt: Berechnen Sie $y_B$.
+    type: number
+    sentence: $y_B =$ __1__
+    correct: [4]
+    solution: |
+      $3 + 19,5 = 4,1 + n$
+      $n = 18,4$
+      $y_B = \sqrt{4,1^2 - (18,4 - 17,5)^2} = 4$
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei der Kontrolle einer Lieferung werden Taschenlampen auf die Fehler F₁, F₂ und F₃ hin überprüft. Diese 3 Fehler treten unabhängig voneinander auf.
+
+      In der nachstehenden Tabelle sind diese Fehler und die zugehörigen Wahrscheinlichkeiten angegeben.
+
+      | Fehler | Beschreibung | Wahrscheinlichkeit |
+      |:---:|:---|:---:|
+      | F₁ | Die Taschenlampe ist defekt. | $p_1$ |
+      | F₂ | Die Taschenlampe hat die falsche Farbe. | 0,02 |
+      | F₃ | Die Taschenlampe hat keine Aufbewahrungstasche. | 0,01 |
+
+      Eine Taschenlampe wird nach dem Zufallsprinzip ausgewählt und überprüft.
+    prompt: Ordnen Sie den vier Ereignissen jeweils die auf jeden Fall zutreffende Wahrscheinlichkeit aus A bis F zu.
+    type: match
+    rows:
+      - Die Taschenlampe ist defekt und hat die falsche Farbe.
+      - Die Taschenlampe hat die richtige Farbe.
+      - Die Taschenlampe ist nicht defekt, sie hat die richtige Farbe und sie hat keine Aufbewahrungstasche.
+      - Die Taschenlampe weist mindestens 1 dieser 3 Fehler auf.
+    options:
+      - $0,98$
+      - $1 - (1 - p_1) \cdot 0,98 \cdot 0,99$
+      - $p_1 \cdot 0,02$
+      - $1 - p_1 \cdot 0,02 \cdot 0,01$
+      - $p_1 \cdot 0,02 \cdot 0,01$
+      - $(1 - p_1) \cdot 0,98 \cdot 0,01$
+    correct: [C, A, F, B]
+    topic: WS 2.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Gesamtkosten für die Herstellung der Taschenlampen in Abhängigkeit von der Produktionsmenge $x$ können durch die differenzierbare Kostenfunktion $K$ modelliert werden.
+
+      $x$ … Produktionsmenge in Mengeneinheiten (ME)
+      $K(x)$ … Gesamtkosten bei der Produktionsmenge $x$ in Geldeinheiten (GE)
+
+      Die zugehörige Grenzkostenfunktion $K'$ hat die Funktionsgleichung
+      $K'(x) = 0,33 \cdot x^2 - 1,8 \cdot x + 3$.
+
+      Es gilt: $K(1) = 44,21$
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $K$ auf.
+
+      $K(x) =$ ?
+    type: self_assessed
+    solution: $K(x) = 0,11 \cdot x^3 - 0,9 \cdot x^2 + 3 \cdot x + 42$
+    topic: AN 3.1
+    suggested: [topic]
+  - id: c2
+    text: |
+      Im Folgenden wird angenommen, dass jede produzierte Taschenlampe auch verkauft wird.
+
+      Der Erlös aus dem Verkauf dieser Taschenlampen in Abhängigkeit von der Produktionsmenge $x$ kann durch die Funktion $E$ modelliert werden.
+
+      $E(x) = a \cdot x$
+
+      $x$ … Produktionsmenge in ME
+      $E(x)$ … Erlös bei der Produktionsmenge $x$ in GE
+      $a$ … Preis in GE/ME
+
+      Der Gewinn wird durch die Gewinnfunktion $G$ modelliert ($x$ in ME, $G(x)$ in GE).
+
+      Das Betriebsziel ist, bei einer Produktion und einem Verkauf von 5 ME Taschenlampen einen Gewinn von mindestens 100 GE zu erzielen.
+    prompt: Berechnen Sie den kleinstmöglichen Preis, mit dem dieses Betriebsziel erreicht wird.
+    type: number
+    sentence: __1__ GE/ME
+    correct: [29.65]
+    solution: |
+      $G(x) = a \cdot x - (0,11 \cdot x^3 - 0,9 \cdot x^2 + 3 \cdot x + 42)$
+      $G(5) \geq 100$
+
+      Berechnung mittels Technologieeinsatz:
+      $a \geq 29,65$
+
+      Der kleinstmögliche Preis beträgt 29,65 GE/ME.
+    topic: FA 1.7
+    suggested: [topic]

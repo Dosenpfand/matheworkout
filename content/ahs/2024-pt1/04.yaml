@@ -1,0 +1,25 @@
+title: Vektoren
+text: Gegeben sind zwei Vektoren $\vec{a}, \vec{b} \in \mathbb{R}^2$.
+figures:
+  vektoren-1: {page: 6, box: [159, 238, 265, 339]}
+  vektoren-2: {page: 6, box: [159, 344, 265, 446]}
+  vektoren-3: {page: 6, box: [159, 451, 265, 552]}
+  vektoren-4: {page: 6, box: [159, 557, 265, 658]}
+items:
+  - prompt: Ordnen Sie den vier Abbildungen jeweils diejenige Aussage aus A bis F zu, die auf die dargestellten Vektoren $\vec{a}$ und $\vec{b}$ zutrifft.
+    type: match
+    rows:
+      - "![Zwei Pfeile im Gitter. Der Vektor a führt 6 Kästchen nach rechts und 3 nach oben, der Vektor b 4 Kästchen nach rechts und 2 nach oben.](fig:vektoren-1)"
+      - "![Zwei Pfeile im Gitter. Der Vektor a führt 4 Kästchen nach rechts und 3 nach oben, der Vektor b 4 Kästchen waagrecht nach rechts.](fig:vektoren-2)"
+      - "![Zwei Pfeile im Gitter. Der Vektor a führt 6 Kästchen nach rechts und 2 nach unten, der Vektor b 3 Kästchen nach links und 1 nach oben.](fig:vektoren-3)"
+      - "![Zwei Pfeile im Gitter. Der Vektor a führt 1 Kästchen nach links und 4 nach oben, der Vektor b 4 Kästchen nach rechts und 1 nach oben.](fig:vektoren-4)"
+    options:
+      - $(\vec{a} - \vec{b}) \perp \vec{b}$
+      - $\vec{a} \cdot \vec{b} = 0$
+      - $\vec{b} = \dfrac{3}{2} \cdot \vec{a}$
+      - $\vec{a} = -2 \cdot \vec{b}$
+      - $(\vec{a} - \vec{b}) \perp \vec{a}$
+      - $\vec{b} = \dfrac{2}{3} \cdot \vec{a}$
+    correct: [F, A, D, B]
+    topic: AG 3.3
+    suggested: [topic]

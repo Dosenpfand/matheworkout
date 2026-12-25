@@ -1,0 +1,20 @@
+title: Potenzfunktion
+text: |
+  Gegeben ist eine Potenzfunktion $f\colon \mathbb{R} \setminus \{0\} \to \mathbb{R}$ mit $f(x) = a \cdot x^z$ mit $a \in \mathbb{R} \setminus \{0\}$ und $z \in \mathbb{Z}$.
+
+  Es gilt:
+
+  - Verdoppelt man den Wert des Arguments $x$, so verringert sich der zugehörige Funktionswert auf ein Viertel des ursprünglichen Funktionswerts.
+  - Der Punkt $(2 \mid 2)$ liegt auf dem Graphen von $f$.
+items:
+  - prompt: Geben Sie die Werte von $a$ und $z$ an.
+    type: number
+    sentence: |
+      $z =$ __1__
+      $a =$ __2__
+    correct: [-2, 8]
+    solution: |
+      $z = -2$
+      $a = 8$
+    topic: FA 3.2
+    suggested: [topic]

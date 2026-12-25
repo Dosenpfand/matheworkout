@@ -1,0 +1,25 @@
+title: Funktion und Stammfunktion
+text: |
+  In der unten stehenden Abbildung sind der Graph der Funktion $f$ und der Graph einer ihrer Stammfunktionen $F$ dargestellt.
+
+  Im Intervall $[x_1;\ x_2]$ ist unter dem Graphen der Funktion $f$ ein Flächenstück grau gekennzeichnet.
+
+  Unter dem Graphen von $F$ ist die Strecke mit der Länge $s$ gekennzeichnet.
+
+  ![Beide Graphen beginnen im Ursprung. Der Graph von f ist ein flacher Bogen oberhalb der x-Achse, der rechts von x₂ wieder auf die x-Achse trifft. Der Graph von F steigt bis zu einem Hochpunkt rechts von x₂. Zwischen x₁ und x₂ ist die Fläche zwischen dem Graphen von f und der x-Achse grau. Vom Punkt des Graphen von F an der Stelle x₁ führt eine waagrechte Linie bis zur Stelle x₂; die senkrechte Strecke s reicht dort von dieser Linie bis zum Graphen von F.](fig:graphen)
+figures:
+  graphen: {page: 18, box: [190, 226, 432, 434]}
+items:
+  - prompt: Kreuzen Sie diejenige Gleichung an, die den Zusammenhang zwischen $s$ und dem Inhalt des grau gekennzeichneten Flächenstücks richtig beschreibt.
+    type: choice
+    pick: 1
+    options:
+      - $s = F(x_1) - F(x_2)$
+      - $s = f(x_2) - f(x_1)$
+      - $s = \dfrac{F(x_1) + F(x_2)}{2}$
+      - $s = \displaystyle\int_{x_1}^{x_2} f(x)\,\mathrm{d}x$
+      - $s = \displaystyle\int_{x_2}^{x_1} f(x)\,\mathrm{d}x$
+      - $s = \displaystyle\int_{x_1}^{x_2} F(x)\,\mathrm{d}x$
+    correct: [4]
+    topic: AN 3.2
+    suggested: [topic]

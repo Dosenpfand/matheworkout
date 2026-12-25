@@ -1,0 +1,17 @@
+title: Eigenschaften von quadratischen Funktionen
+text: |
+  Gegeben sind zwei quadratische Funktionen $f$ und $h$.
+  Für alle $x \in \mathbb{R}$ gilt: $f'(x) = h'(x)$ und $f(x), h(x) > 0$
+items:
+  - prompt: Kreuzen Sie die beiden auf jeden Fall zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - "Für alle $x \\in \\mathbb{R}$ gilt: $h''(x) < 0$"
+      - $h'$ ist streng monoton fallend.
+      - "Es gibt eine Zahl $c \\in \\mathbb{R}$ so, dass für alle $x \\in \\mathbb{R}$ gilt: $f(x) - h(x) = c$"
+      - $h'$ ist eine lineare Funktion, deren Graph durch den Punkt $(0 \mid 0)$ verläuft.
+      - $f'$ hat eine Nullstelle.
+    correct: [3, 5]
+    topic: AN 3.1
+    suggested: [topic]
