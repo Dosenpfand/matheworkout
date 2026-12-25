@@ -1,5 +1,5 @@
 {# A table of assignments. `student` shows the own progress and links to practising. #}
-<div class="table-responsive"><table class="table align-middle">
+<div class="table-responsive"><table class="table align-middle mb-0">
   <thead><tr><th scope="col">Hausübung</th><th scope="col">Klasse</th><th scope="col">Von</th><th scope="col">Fällig am</th><th scope="col">{% if student %}Gelöst{% else %}Fragen{% endif %}</th></tr></thead>
   <tbody>{% for a in rows %}
     <tr>

@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Verwaltung</h1>
 {% set current = "questions" %}{% include "admin/nav.html" %}
+<div class="panel">
 
 <p>Ausgeblendete Fragen sieht niemand mehr; Antworten darauf bleiben gespeichert.</p>
 <form class="d-flex gap-2 mb-4 auth-form"><input class="form-control" name="key" value="{{ key }}" aria-label="Kennung" placeholder="ahs-2026-pt1-26"><button class="btn btn-primary">Suchen</button></form>
@@ -11,4 +12,5 @@
 <h2 class="h5 mt-4">Ausgeblendet</h2>
 {% if hidden | length == 0 %}<p>Keine.</p>{% endif %}
 {% for item in hidden %}<form class="d-flex gap-2 align-items-center mb-2" method="post" action="/admin/questions/{{ item.id }}"><code>{{ item.key }}</code><button class="btn btn-outline-secondary btn-sm" name="hidden" value="false">Wieder zeigen</button></form>{% endfor %}
+</div>
 {% endblock content %}

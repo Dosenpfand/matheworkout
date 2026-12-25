@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Neues Passwort – matheworkout{% endblock title %}
+{% block width %}container form-width{% endblock width %}
 {% block content %}
-<h1>Neues Passwort setzen</h1>
+<div class="panel">
+<h1 class="mb-4">Neues Passwort setzen</h1>
 {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
 <form class="auth-form" method="post">
   <label class="form-label w-100">Neues Passwort <input class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required></label>
   <label class="form-label w-100">Passwort wiederholen <input class="form-control" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label>
   <button class="btn btn-primary">Passwort speichern</button>
 </form>
+</div>
 {% endblock content %}

@@ -153,7 +153,7 @@ async fn answers_are_graded_and_counted_once() {
         assert!(correct.contains("Falsche Alarme"));
 
         let home = request.get("/").await.text();
-        assert!(home.contains("2 Fragen") && home.contains("50&nbsp;%"));
+        assert!(home.contains(">2</div>Fragen beantwortet") && home.contains("50&nbsp;%"));
         assert!(home.contains("Volksschule"));
         let names = user_achievements::Model::names(&ctx.db, user.id)
             .await

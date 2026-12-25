@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Registrieren – matheworkout{% endblock title %}
+{% block width %}container form-width{% endblock width %}
 {% block content %}
-<h1>Registrieren</h1>
+<div class="panel">
+<h1 class="mb-4">Registrieren</h1>
 <form class="auth-form" method="post" action="/register">
   <input type="hidden" name="return_to" value="{{ return_to }}">
   <label class="form-label w-100">Vorname <input class="form-control" name="first_name" value="{{ form.first_name | default(value='') }}" autocomplete="given-name" required></label>
@@ -23,4 +25,5 @@
   <p class="small">Es gelten unsere <a href="/data_protection">Datenschutzbestimmungen</a>.</p>
   <button class="btn btn-primary">Registrieren</button>
 </form>
+</div>
 {% endblock content %}

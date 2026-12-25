@@ -8,7 +8,7 @@
 </div>
 <h1 class="mb-4">{{ heading }}</h1>
 {% for task in tasks %}
-<article class="print-task exam-text">
+<article class="panel print-task exam-text">
   <h2 class="h4 mb-0">{{ task.title }}</h2>
   <p class="text-body-secondary small">{{ task.exam }}, Aufgabe {{ task.number }}</p>
   {% if task.text %}{{ task.text | safe }}{% endif %}

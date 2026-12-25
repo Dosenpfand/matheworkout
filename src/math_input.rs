@@ -6,7 +6,7 @@ const MAX_LENGTH: usize = 200;
 /// The value of the expression, or nothing when it cannot be read.
 #[must_use]
 pub fn evaluate(input: &str) -> Option<f64> {
-    let chars: Vec<char> = input
+    let chars: Vec<char> = without_thousands_points(input)
         .to_lowercase()
         .replace("**", "^")
         .chars()
@@ -25,6 +25,31 @@ pub fn evaluate(input: &str) -> Option<f64> {
     let mut parser = Parser { chars, at: 0 };
     let value = parser.sum()?;
     (parser.at == parser.chars.len() && value.is_finite()).then_some(value)
+}
+
+/// `2.430,50` becomes `2430,50`. A lone `2.430` stays: it may well mean 2,43.
+fn without_thousands_points(input: &str) -> String {
+    let is_number = |c: char| c.is_ascii_digit() || c == '.' || c == ',';
+    let mut result = String::new();
+    let mut rest = input;
+    while let Some(start) = rest.find(is_number) {
+        let (before, from) = rest.split_at(start);
+        let (number, after) = from.split_at(from.find(|c| !is_number(c)).unwrap_or(from.len()));
+        let (whole, decimals) = number.split_once(',').unwrap_or((number, ""));
+        let groups: Vec<&str> = whole.split('.').collect();
+        let grouped = (1..=3).contains(&groups[0].len())
+            && groups[1..].iter().all(|group| group.len() == 3)
+            && !decimals.contains(['.', ','])
+            && (groups.len() > 2 || (groups.len() == 2 && number.contains(',')));
+        result += before;
+        result += &if grouped {
+            number.replace('.', "")
+        } else {
+            number.to_string()
+        };
+        rest = after;
+    }
+    result + rest
 }
 
 struct Parser {

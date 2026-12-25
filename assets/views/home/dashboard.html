@@ -1,42 +1,45 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Hallo {{ user.first_name }}</h1>
-<div class="d-flex flex-wrap gap-2 my-4">
-  <a class="btn btn-primary" href="/random">Zufallsaufgabe</a>
-  <a class="btn btn-outline-primary" href="/exams">Maturaprüfungen</a>
-  <a class="btn btn-outline-primary" href="/topics">Themen</a>
+<h1 class="mb-4">Hallo {{ user.first_name }}</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><a class="panel action is-main" href="/random"><strong>Zufallsaufgabe</strong>Gleich loslegen</a></div>
+  <div class="col-md-4"><a class="panel action" href="/exams"><strong>Maturaprüfungen</strong>Eine ganze Prüfung durchgehen</a></div>
+  <div class="col-md-4"><a class="panel action" href="/topics"><strong>Themen</strong>Gezielt ein Gebiet üben</a></div>
 </div>
 {% if user.can_teach %}
-<section class="mb-4"><h2 class="h5">Unterrichten</h2>
-<ol><li>Erstelle eine <a href="/groups">Klasse</a> und schick den Beitrittslink an deine Schüler:innen.</li><li>Erstelle eine <a href="/assignments">Hausübung</a> für die Klasse.</li><li>Füge Fragen aus <a href="/exams">Prüfungen</a> und <a href="/topics">Themen</a> hinzu.</li></ol></section>
+<section class="panel"><h2>Unterrichten</h2>
+<ol class="mb-0"><li>Erstelle eine <a href="/groups">Klasse</a> und schick den Beitrittslink an deine Schüler:innen.</li><li>Erstelle eine <a href="/assignments">Hausübung</a> für die Klasse.</li><li>Füge Fragen aus <a href="/exams">Prüfungen</a> und <a href="/topics">Themen</a> hinzu.</li></ol></section>
 {% endif %}
 {% if assignments | length > 0 %}
-<section class="mb-4"><h2 class="h5">Aktuelle Hausübungen</h2>{% set rows = assignments %}{% set student = true %}{% include "assignments/list.html" %}</section>
+<section class="panel"><h2>Aktuelle Hausübungen</h2>{% set rows = assignments %}{% set student = true %}{% include "assignments/list.html" %}</section>
 {% endif %}
-{% if groups | length > 0 %}
-<section class="mb-4"><h2 class="h5">Bestenliste</h2>
-<ul class="list-unstyled">{% for group in groups %}<li>{{ group.name }}: <strong>Platz {{ group.position }}</strong> von {{ group.members }}, nach richtigen Antworten</li>{% endfor %}</ul></section>
-{% endif %}
-{% if total == 0 %}
-<p>Sobald du die erste Frage beantwortet hast, siehst du hier deine Statistik.</p>
-{% else %}
-<p class="lead">Du hast {% if total == 1 %}eine Frage{% else %}{{ total }} Fragen{% endif %} beantwortet, {{ percent }}&nbsp;% davon richtig.</p>
-<p><a href="/answered/wrong">Falsch beantwortete</a> · <a href="/answered/correct">Richtig beantwortete</a></p>
-<div class="row g-4">
-  <section class="col-lg-6">
-    <h2 class="h5">Letzte Wochen</h2>
-    {% set rows = weeks %}{% set first_column = "Woche ab" %}{% include "home/bars.html" %}
-  </section>
-  <section class="col-lg-6">
-    <h2 class="h5">Meistgeübte Themen</h2>
-    {% set rows = topics %}{% set first_column = "Thema" %}{% include "home/bars.html" %}
-  </section>
-</div>
-{% endif %}
-<section class="mt-4">
-  <h2 class="h5">Errungenschaften</h2>
+<section class="panel">
+  <h2>Dein Fortschritt</h2>
+  {% if total == 0 %}
+  <p>Sobald du die erste Frage beantwortet hast, siehst du hier deine Statistik.</p>
+  {% else %}
+  <div class="d-flex flex-wrap column-gap-5 row-gap-3 mb-4">
+    <div><div class="figure-large">{{ total }}</div>{% if total == 1 %}Frage{% else %}Fragen{% endif %} beantwortet</div>
+    <div><div class="figure-large">{{ percent }}&nbsp;%</div>davon richtig</div>
+    {% for group in groups %}<div><div class="figure-large">Platz {{ group.position }}</div>von {{ group.members }} in {{ group.name }}, nach richtigen Antworten</div>{% endfor %}
+  </div>
+  <div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-outline-secondary" href="/answered/wrong">Falsch beantwortete</a><a class="btn btn-outline-secondary" href="/answered/correct">Richtig beantwortete</a></div>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <h3 class="h6">Letzte Wochen</h3>
+      {% set rows = weeks %}{% set first_column = "Woche ab" %}{% include "home/bars.html" %}
+    </div>
+    <div class="col-lg-6">
+      <h3 class="h6">Meistgeübte Themen</h3>
+      {% set rows = topics %}{% set first_column = "Thema" %}{% include "home/bars.html" %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+<section class="panel">
+  <h2>Errungenschaften</h2>
   {% if achievements | length > 0 %}<ul class="list-unstyled d-flex flex-wrap gap-4">
-    {% for achievement in achievements %}<li class="d-flex align-items-center gap-2"><img class="achievement" src="/static/img/achievements/{{ achievement.name }}.png" alt=""><span><strong>{{ achievement.title }}</strong><br><span class="small">{{ achievement.description }}</span></span></li>{% endfor %}
+    {% for achievement in achievements %}<li class="d-flex align-items-center gap-3"><img class="achievement" src="/static/img/achievements/{{ achievement.name }}.png" alt=""><span><strong>{{ achievement.title }}</strong><br><span class="small">{{ achievement.description }}</span></span></li>{% endfor %}
   </ul>{% endif %}
   <a href="/achievements">Alle Errungenschaften</a>
 </section>

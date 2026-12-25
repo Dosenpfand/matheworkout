@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c6b4f">
   <title>{% block title %}matheworkout{% endblock title %}</title>
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/favicon.ico" sizes="32x32">
@@ -17,13 +18,13 @@
   <script defer src="/static/js/app.js"></script>
 </head>
 <body>
-<header class="navbar navbar-expand-lg border-bottom mb-4 d-print-none">
+<header class="site-header navbar navbar-expand-lg d-print-none">
   <div class="container">
-    <a class="navbar-brand" href="/">matheworkout</a>
+    <a class="navbar-brand" href="/"><img src="/static/wordmark.svg" alt="matheworkout" width="198" height="22"></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
     {% if user %}
-    <nav class="navbar-nav me-auto" aria-label="Hauptmenü">
+    <nav class="navbar-nav me-auto gap-lg-1" aria-label="Hauptmenü">
       <a class="nav-link" href="/exams">Prüfungen</a>
       <a class="nav-link" href="/topics">Themen</a>
       <a class="nav-link" href="/random">Zufallsaufgabe</a>
@@ -35,7 +36,7 @@
     {% else %}<span class="me-auto"></span>{% endif %}
     <div class="d-flex gap-2 align-items-center">
       {% if user %}
-      <a class="nav-link" href="/account">{{ user.first_name }}</a>
+      <a class="nav-link" href="/account" title="Mein Konto">{{ user.first_name }}</a>
       <form method="post" action="/logout"><button class="btn btn-outline-secondary btn-sm">Abmelden</button></form>
       {% else %}
       <a class="btn btn-outline-secondary btn-sm" href="/login">Anmelden</a>
@@ -49,7 +50,7 @@
   {% if flash %}<div class="alert alert-{{ flash.level }}" role="alert">{{ flash.text }}</div>{% endif %}
   {% block content %}{% endblock content %}
 </main>
-<footer class="border-top mt-5 py-4 small text-body-secondary d-print-none">
+<footer class="site-footer d-print-none">
   <div class="container d-flex flex-wrap column-gap-4 row-gap-2">
     <a href="/videos">Videos</a>
     <a href="/taschenrechner">Taschenrechner</a>
@@ -58,7 +59,7 @@
     <a href="/data_protection">Datenschutz</a>
     <a href="mailto:info@matheworkout.at">info@matheworkout.at</a>
     <a href="https://github.com/Dosenpfand/matheworkout">Quellcode</a>
-    <span>Aufgaben: <a href="https://www.matura.gv.at">matura.gv.at</a></span>
+    <span class="text-body-secondary">Aufgaben: <a href="https://www.matura.gv.at">matura.gv.at</a></span>
   </div>
 </footer>
 </body>

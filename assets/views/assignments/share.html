@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Hausübung übernehmen – matheworkout{% endblock title %}
+{% block width %}container form-width{% endblock width %}
 {% block content %}
-<h1>Hausübung übernehmen</h1>
+<div class="panel">
+<h1 class="mb-4">Hausübung übernehmen</h1>
 <p>„{{ name }}“ mit {% if count == 1 %}einer Frage{% else %}{{ count }} Fragen{% endif %}. Du bekommst eine eigene Kopie, die du ändern und einer Klasse geben kannst.</p>
 <form method="post"><button class="btn btn-primary">Kopieren</button></form>
+</div>
 {% endblock content %}

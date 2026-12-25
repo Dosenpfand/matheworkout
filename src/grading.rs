@@ -149,10 +149,24 @@ fn grade_numbers(sentence: &str, correct: &[Range], texts: &[String]) -> Verdict
             ));
         };
         if !range.contains(value) {
-            if !in_percent && range.max <= 1.0 && value > 1.0 && range.contains(value / 100.0) {
+            if !in_percent
+                && range.min >= -1.0
+                && range.max <= 1.0
+                && value.abs() > 1.0
+                && range.contains(value / 100.0)
+            {
                 return Verdict::Incomplete(format!(
                     "Meinst du {text} %? Dann gib bitte auch das Prozentzeichen ein."
                 ));
+            }
+            // `2.430` can be read both ways; `2430` and `2,43` cannot.
+            if text.contains('.') && !text.contains(',') && range.contains(value * 1000.0) {
+                let plain = text.replace('.', "");
+                if math_input::evaluate(&plain).is_some_and(|v| range.contains(v)) {
+                    return Verdict::Incomplete(format!(
+                        "Meinst du {plain}? Dann gib die Zahl bitte ohne Punkt ein."
+                    ));
+                }
             }
             all_correct = false;
         }
@@ -260,6 +274,7 @@ mod tests {
         assert_eq!(number("__1__", 0.0, 0.0, "0"), Verdict::Graded(true));
         // Right, but the percent sign is missing.
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, "24,48")));
+        assert!(is_incomplete(&number("__1__", -0.604, -0.6, "-60,3")));
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, "viel")));
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, " ")));
     }
@@ -275,6 +290,24 @@ mod tests {
         assert_eq!(range.to_string(), "0,38 bis 0,39 oder -45,1");
         assert!(range.contains(0.385) && range.contains(-45.1));
         assert!(!range.contains(0.4) && !range.contains(45.1));
+    }
+
+    #[test]
+    fn points_between_thousands() {
+        for text in ["2430", "2.430,00", "2 430"] {
+            assert_eq!(
+                number("__1__ €", 2430.0, 2430.0, text),
+                Verdict::Graded(true),
+                "{text}"
+            );
+        }
+        assert!(is_incomplete(&number("__1__ €", 2430.0, 2430.0, "2.430")));
+        assert_eq!(number("__1__", 2.43, 2.43, "2.430"), Verdict::Graded(true));
+        assert_eq!(
+            number("__1__", 1.5e6, 1.5e6, "1.500.000"),
+            Verdict::Graded(true)
+        );
+        assert_eq!(number("__1__", 3.0, 3.0, "2.4"), Verdict::Graded(false));
     }
 
     #[test]

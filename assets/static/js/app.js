@@ -22,7 +22,14 @@ function confetti() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => renderMath(document));
+document.addEventListener("DOMContentLoaded", () => {
+  renderMath(document);
+  // Marks the section of the site one is in.
+  for (const link of document.querySelectorAll(".site-header .nav-link")) {
+    const section = link.pathname.startsWith("/admin") ? "/admin" : link.pathname;
+    if (location.pathname === section || location.pathname.startsWith(`${section}/`)) link.setAttribute("aria-current", "page");
+  }
+});
 
 document.addEventListener("htmx:afterSettle", (event) => {
   const root = event.detail.elt;

@@ -17,7 +17,7 @@
     {% if pages %}{% for file in pages %}<img class="pdf-page" src="/review/{{ exam.school }}/{{ exam.name }}/pages/{{ file }}" alt="PDF {{ file }}">{% endfor %}
     {% else %}<p class="alert alert-info">Keine PDF-Seiten. Bitte <code>uv run tools/extract/prepare.py {{ exam.school }}-{{ exam.name }}</code> ausführen.</p>{% endif %}
   </div>
-  <div class="col-lg-6 review-column exam-text">
+  <div class="col-lg-6 review-column"><div class="panel exam-text">
     <h1 class="h3">{{ title }}</h1>
     {% if text %}{{ text | safe }}{% endif %}
     {% for item in items %}{% set question = item.question %}{% set solution = item.solution %}{% set name = "item" ~ loop.index %}
@@ -33,7 +33,7 @@
       </p>
     </section>
     {% endfor %}
-  </div>
+  </div></div>
 </div>
 <script defer src="/static/js/review.js"></script>
 {% endblock content %}

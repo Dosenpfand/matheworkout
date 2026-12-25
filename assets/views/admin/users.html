@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Verwaltung</h1>
 {% set current = "users" %}{% include "admin/nav.html" %}
+<div class="panel">
 
 <form class="d-flex gap-2 mb-3 auth-form"><input class="form-control" type="search" name="search" value="{{ search }}" aria-label="Name oder E-Mail-Adresse" placeholder="Name oder E-Mail-Adresse"><button class="btn btn-primary">Suchen</button></form>
 <p>{{ total }} gefunden</p>
@@ -14,4 +15,5 @@
   </tr>{% endfor %}</tbody>
 </table></div>
 <div class="d-flex gap-2">{% if page > 1 %}<a href="?search={{ search_encoded }}&amp;page={{ page - 1 }}">Zurück</a>{% endif %}{% if more %}<a href="?search={{ search_encoded }}&amp;page={{ page + 1 }}">Weiter</a>{% endif %}</div>
+</div>
 {% endblock content %}

@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Errungenschaften</h1>
 <p>Löse Aufgaben, um Errungenschaften freizuschalten. Was es dafür braucht, siehst du, sobald du sie hast.</p>
-<ul class="row list-unstyled g-3">
+<ul class="panel row list-unstyled g-4 m-0 pt-0">
   {% for achievement in achievements %}{% set has = achievement.name in earned %}
   <li class="col-md-6 col-lg-4 d-flex align-items-center gap-3">
     <img class="achievement{% if not has %} is-locked{% endif %}" src="/static/img/achievements/{{ achievement.name }}.png" alt="">

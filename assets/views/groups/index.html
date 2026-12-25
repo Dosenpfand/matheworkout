@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Klassen – matheworkout{% endblock title %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-start mb-3"><h1 class="mb-0">Klassen</h1><a class="btn btn-outline-primary" href="/groups/import">Schüler:innen importieren</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4"><h1 class="mb-0">Klassen</h1><a class="btn btn-outline-primary" href="/groups/import">Schüler:innen importieren</a></div>
 {% if groups | length == 0 %}<p>Erstelle eine Klasse und schick den Beitrittslink an deine Schüler:innen.</p>{% else %}
-<div class="list-group mb-4">{% for group in groups %}<a class="list-group-item list-group-item-action d-flex justify-content-between" href="/groups/{{ group.id }}"><strong>{{ group.name }}</strong><span class="text-body-secondary">{{ group.members }} Schüler:innen</span></a>{% endfor %}</div>{% endif %}
+<div class="panel rows">{% for group in groups %}<a class="row-link justify-content-between" href="/groups/{{ group.id }}"><strong>{{ group.name }}</strong><span class="text-body-secondary">{{ group.members }} Schüler:innen</span></a>{% endfor %}</div>{% endif %}
+<section class="panel"><h2>Neue Klasse</h2>
 <form class="auth-form" method="post" action="/groups">
-  <label class="form-label w-100">Neue Klasse <input class="form-control" name="name" maxlength="150" placeholder="7A 2026" required></label>
+  <label class="form-label w-100">Name <input class="form-control" name="name" maxlength="150" placeholder="7A 2026" required></label>
   <button class="btn btn-primary">Erstellen</button>
-</form>
+</form></section>
 {% endblock content %}
