@@ -243,13 +243,29 @@ main:not(:has(.question .btn-primary, .question [name=verdict])) .go-on { backgr
 .results th[scope=row] { white-space: nowrap; }
 @media (max-width: 575.98px) { .sample .results :is(th, td) { padding-inline: .25rem; } }
 
+.share-link { flex: 1 1 16rem; width: auto; }
+.is-included::after { content: "schon in der Hausübung"; font-size: .85rem; color: var(--bs-secondary-color); }
+.question-row > div { flex: 1 1 0; min-width: 0; }
+@media (max-width: 575.98px) { .question-row > div { flex-basis: 80%; } }
+.form-check-input[type=checkbox]:indeterminate { background-color: var(--brand); border-color: var(--brand); }
+.topic-area { padding-block: .75rem; border-top: 1px solid var(--bs-border-color); }
+.topic-area summary { width: fit-content; margin-top: .25rem; color: var(--brand); }
+.topic-list { display: grid; gap: .4rem; padding: .75rem 0 .25rem 1.5rem; }
+.topic-list label { padding-left: 1.5rem; text-indent: -1.5rem; }
+
+.print-name { display: none; }
 .print-task { margin-bottom: 3rem; }
 @media print {
   body { background: none; font-size: 11pt; }
+  .print-name { display: flex; gap: .5rem; align-items: end; margin-bottom: 1.5rem; }
+  .print-name span { flex: 1; border-bottom: 1px solid; }
+  .print-name span:first-of-type { flex: 3; }
   .choices { gap: 0; }
   .choices .form-check-label { padding-block: .25rem; }
   .choices .form-check-input { margin-top: .45rem; }
-  .print-task { break-inside: avoid; margin-bottom: 1.5rem; }
+  .print-task { margin-bottom: 1.5rem; }
+  .print-task :is(form, img, .choices, .solution) { break-inside: avoid; }
+  .print-task :is(h2, h2 + p, h3) { break-after: avoid; }
   .panel { border: 0; padding: 0; }
   .exam-text img { max-height: 7cm; }
   a { text-decoration: none; color: inherit; }

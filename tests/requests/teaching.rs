@@ -173,6 +173,7 @@ async fn teachers_cannot_touch_what_belongs_to_others() {
             format!("/assignments/{a_id}/delete"),
             format!("/assignments/{a_id}/duplicate"),
             format!("/assignments/{a_id}/items/{i_id}/remove"),
+            format!("/assignments/{a_id}/items/{i_id}/swap"),
             "/assignments/add".to_string(),
             // An own assignment for the class of someone else
             "/assignments".to_string(),
@@ -370,6 +371,177 @@ async fn class_rank_awards_achievements() {
             .unwrap();
         assert!(names.iter().any(|name| name == "first"), "{names:?}");
         assert!(visit(&request, "/").await.contains("Platz 1"));
+    })
+    .await;
+}
+
+/// The questions of an assignment.
+async fn contents(ctx: &AppContext, assignment_id: i64) -> Vec<items::Model> {
+    let ids: Vec<_> = assignment_items::Entity::find()
+        .filter(assignment_items::Column::AssignmentId.eq(assignment_id))
+        .all(&ctx.db)
+        .await
+        .unwrap()
+        .iter()
+        .map(|x| x.item_id)
+        .collect();
+    items::Entity::find()
+        .filter(items::Column::Id.is_in(ids))
+        .all(&ctx.db)
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn teachers_see_which_questions_an_assignment_has() {
+    with_app(|request, ctx| async move {
+        let (_, item) = setup(&request, &ctx).await;
+        let id = assignment(&ctx).await.id.to_string();
+        let page = visit(&request, "/exams/ahs/2026-pt1").await;
+        assert!(page.contains(&format!("data-items=\"{} \"", item.id)));
+
+        let other = items::Model::find_active_by_key(&ctx.db, "ahs-2026-pt1-21")
+            .await
+            .unwrap();
+        let (known, new) = (item.id.to_string(), other.id.to_string());
+        let mut form = vec![
+            ("assignment", id.as_str()),
+            ("item", &known),
+            ("item", &known),
+        ];
+        post(&request, "/assignments/add", &form).await;
+        assert!(visit(&request, "/assignments")
+            .await
+            .contains("schon alles in"));
+        form.push(("item", &new));
+        post(&request, "/assignments/add", &form).await;
+        let page = visit(&request, "/assignments").await;
+        assert!(page.contains("Eine Frage zu") && page.contains("Eine war schon enthalten"));
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn assignments_are_put_together_automatically() {
+    with_app(|request, ctx| async move {
+        let (_, first) = setup(&request, &ctx).await;
+        let group = group(&ctx).await;
+        let group_id = group.id.to_string();
+        visit(&request, &format!("/assignments/auto?group={group_id}")).await;
+        assert!(visit(&request, "/assignments/auto?school=bhs")
+            .await
+            .contains("BHS-Themen"));
+
+        let create = async |more: &[(&str, &str)]| {
+            let mut form = vec![
+                ("name", "Auto"),
+                ("starts_on", "2030-01-01"),
+                ("due_on", "2030-01-08"),
+                ("school", "ahs"),
+            ];
+            form.extend(more);
+            let res = request.post("/assignments/auto").form(&form).await;
+            if !res.status_code().is_redirection() {
+                return Err(res.text());
+            }
+            let newest = assignments::Entity::find().all(&ctx.db).await.unwrap();
+            let newest = newest.into_iter().max_by_key(|a| a.id).unwrap();
+            Ok((contents(&ctx, newest.id).await, newest))
+        };
+
+        // From all topics: as many different ones as there are questions.
+        let class = ("group", group_id.as_str());
+        let (picked, _) = create(&[class, ("count", "12"), ("graded_only", "1")])
+            .await
+            .unwrap();
+        assert_eq!(picked.len(), 12);
+        let topics: std::collections::HashSet<_> = picked.iter().map(|i| i.topic_id).collect();
+        assert_eq!(topics.len(), 12);
+        assert!(picked
+            .iter()
+            .all(|i| i.kind != "self_assessed" && i.id != first.id));
+
+        // A single topic runs out, and the class never gets a question twice.
+        let topic = first.topic_id.to_string();
+        let one_topic = [class, ("count", "50"), ("topic", topic.as_str())];
+        let (rest, _) = create(&one_topic).await.unwrap();
+        assert!(rest
+            .iter()
+            .all(|i| i.topic_id == first.topic_id && i.id != first.id));
+        assert!(!rest.iter().any(|i| picked.iter().any(|p| p.id == i.id)));
+        assert!(create(&one_topic)
+            .await
+            .unwrap_err()
+            .contains("noch nicht hatte"));
+
+        // Without a class nothing is left out, and questions can be exchanged.
+        let topic_only = [("count", "2"), ("topic", topic.as_str())];
+        let (two, auto) = create(&topic_only).await.unwrap();
+        let swap = format!("/assignments/{}/items/{}/swap", auto.id, two[0].id);
+        post(&request, &swap, &[]).await;
+        let after = contents(&ctx, auto.id).await;
+        assert_eq!(after.len(), 2);
+        assert!(after
+            .iter()
+            .all(|i| i.id != two[0].id && i.topic_id == first.topic_id));
+
+        // What the class gets wrong comes first.
+        let student = register_user(&ctx, "student@example.com", "student").await;
+        group.add_member(&ctx.db, student.id).await.unwrap();
+        let weak = items::Entity::find().filter(items::Column::Key.eq("ahs-2026-pt1-05"));
+        let weak = weak.one(&ctx.db).await.unwrap().unwrap();
+        answers::Model::record(&ctx.db, &student, &weak, false)
+            .await
+            .unwrap();
+        let (picked, _) = create(&[class, ("count", "1"), ("weak_first", "1")])
+            .await
+            .unwrap();
+        assert_eq!(picked[0].topic_id, weak.topic_id);
+
+        for (field, value) in [
+            ("count", "0"),
+            ("count", "51"),
+            ("weak_first", "1"),
+            ("name", ""),
+        ] {
+            assert!(create(&[(field, value)]).await.is_err(), "{field}={value}");
+        }
+
+        let student_page = async |path: &str| request.get(path).await.status_code();
+        sign_in_as(&request, &student).await;
+        assert_eq!(
+            student_page("/assignments/auto").await,
+            StatusCode::FORBIDDEN
+        );
+        assert_eq!(
+            request.post(&swap).await.status_code(),
+            StatusCode::FORBIDDEN
+        );
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn print_view_leaves_out_parts_that_were_not_chosen() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let id = assignment(&ctx).await.id;
+        let item = items::Entity::find()
+            .filter(items::Column::Key.like("ahs-2026-pt1-26-b%"))
+            .one(&ctx.db)
+            .await
+            .unwrap()
+            .unwrap();
+        let (a, i) = (id.to_string(), item.id.to_string());
+        post(
+            &request,
+            "/assignments/add",
+            &[("assignment", &a), ("item", &i)],
+        )
+        .await;
+        let page = visit(&request, &format!("/print?assignment={id}")).await;
+        assert!(page.contains(">b)</h3>"), "{page}");
+        assert!(!page.contains(">a)</h3>") && !page.contains(">c)</h3>"));
     })
     .await;
 }

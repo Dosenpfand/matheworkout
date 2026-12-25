@@ -2,7 +2,7 @@
 {% block title %}Hausübungen – matheworkout{% endblock title %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-start mb-4"><h1 class="mb-0">Hausübungen</h1>
-{% if user.can_teach %}<a class="btn btn-primary" href="/assignments/new">Neue Hausübung</a>{% endif %}</div>
+{% if user.can_teach %}<div class="d-flex flex-wrap justify-content-end gap-2"><a class="btn btn-outline-primary" href="/assignments/auto">Automatisch erstellen</a><a class="btn btn-primary" href="/assignments/new">Neue Hausübung</a></div>{% endif %}</div>
 {% if user.can_teach %}
 {% if own | length > 0 %}{% set rows = own %}{% set student = false %}<div class="panel">{% include "assignments/list.html" %}</div>{% else %}<p>Du hast noch keine Hausübung erstellt.</p>{% endif %}
 {% if received | length > 0 %}<h2 class="h4 mt-4">Aus Klassen, in denen du Mitglied bist</h2>{% endif %}

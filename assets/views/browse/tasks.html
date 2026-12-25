@@ -5,7 +5,7 @@
   <div><h1 class="mb-0">{{ heading }}</h1>{% if note %}<p class="text-body-secondary mb-0">{{ note }}</p>{% endif %}</div>
   <div class="d-flex flex-wrap gap-2">
     {% if manage %}<a class="btn btn-outline-secondary" href="{{ manage }}">Bearbeiten und auswerten</a>{% endif %}
-    {% if print %}<a class="btn btn-outline-secondary" href="{{ print }}">Druckansicht</a>{% endif %}
+    {% if print %}<a class="btn btn-outline-secondary" href="{{ print }}">Drucken / PDF</a>{% endif %}
     {% if random %}<a class="btn btn-outline-primary" href="{{ random }}">Zufallsaufgabe</a>{% endif %}
     {% if tasks | length > 0 %}<a class="btn btn-primary" href="/tasks/{{ tasks[0].key }}{{ query }}">Von vorne üben</a>{% endif %}
   </div>
@@ -16,7 +16,7 @@
   {% if assignments | length == 0 %}<span>Um Fragen zusammenzustellen, <a href="/assignments/new">erstelle zuerst eine Hausübung</a>.</span>{% else %}
   <label class="form-check-label"><input class="form-check-input me-1" type="checkbox" data-check-all> Alle</label>
   <label for="assignment">Angehakte Fragen zu</label>
-  <select class="form-select w-auto" name="assignment" id="assignment">{% for a in assignments %}<option value="{{ a.id }}">{{ a.name }}{% if a.group %} ({{ a.group }}){% endif %}</option>{% endfor %}</select>
+  <select class="form-select w-auto" name="assignment" id="assignment">{% for a in assignments %}<option value="{{ a.id }}" data-items="{% for id in a.items %}{{ id }} {% endfor %}">{{ a.name }}{% if a.group %} ({{ a.group }}){% endif %}</option>{% endfor %}</select>
   <button class="btn btn-outline-primary">hinzufügen</button>{% endif %}
 </div>{% endif %}
 <ul class="panel rows">

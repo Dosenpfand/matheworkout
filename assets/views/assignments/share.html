@@ -4,7 +4,8 @@
 {% block content %}
 <div class="panel">
 <h1 class="mb-4">Hausübung übernehmen</h1>
-<p>„{{ name }}“ mit {% if count == 1 %}einer Frage{% else %}{{ count }} Fragen{% endif %}. Du bekommst eine eigene Kopie, die du ändern und einer Klasse geben kannst.</p>
-<form method="post"><button class="btn btn-primary">Kopieren</button></form>
+<p>„{{ name }}“ mit {% if questions | length == 1 %}einer Frage{% else %}{{ questions | length }} Fragen{% endif %}. Du bekommst eine eigene Kopie, die du ändern und einer Klasse geben kannst.</p>
+<form method="post"><button class="btn btn-primary">Übernehmen</button></form>
+<ol class="mt-4 mb-0">{% for q in questions %}<li><a href="{{ q.url }}">{{ q.title }}</a> <span class="text-body-secondary">{{ q.name }}, {{ q.topic_name }}</span></li>{% endfor %}</ol>
 </div>
 {% endblock content %}

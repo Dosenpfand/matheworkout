@@ -3,7 +3,11 @@ use sea_orm::{FromQueryResult, TransactionTrait};
 use serde::Deserialize;
 
 pub use super::_entities::assignments::{ActiveModel, Column, Entity, Model};
-use super::{_entities::assignment_items, learning_groups, select, users};
+use super::{
+    assignment_items,
+    items::{self, Pick},
+    learning_groups, select, topics, users,
+};
 
 impl ActiveModelBehavior for ActiveModel {}
 
@@ -65,7 +69,10 @@ impl Params {
     }
 
     /// The chosen class, which has to belong to the teacher.
-    async fn group_id(
+    ///
+    /// # Errors
+    /// When the class belongs to someone else or the query fails.
+    pub async fn group_id(
         &self,
         db: &DatabaseConnection,
         owner: &users::Model,
@@ -186,6 +193,54 @@ impl Model {
             [self.id.into(), ids.join(",").into()],
         );
         Ok(db.execute_raw(statement).await?.rows_affected())
+    }
+
+    /// Which questions the assignments of a teacher have.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn contents(
+        db: &DatabaseConnection,
+        owner: &users::Model,
+    ) -> ModelResult<Vec<assignment_items::Model>> {
+        let sql = "SELECT x.* FROM assignment_items x JOIN assignments a ON a.id = x.assignment_id
+            WHERE a.user_id = $1";
+        select(db, sql, [owner.id.into()]).await
+    }
+
+    /// Exchanges a question for another one on the same topic. Returns false
+    /// when there is none left.
+    ///
+    /// # Errors
+    /// When the question is not in the assignment or a query fails.
+    pub async fn swap_item(&self, db: &DatabaseConnection, item_id: i64) -> ModelResult<bool> {
+        let entry = assignment_items::Entity::find()
+            .filter(assignment_items::Column::AssignmentId.eq(self.id))
+            .filter(assignment_items::Column::ItemId.eq(item_id))
+            .one(db)
+            .await?
+            .ok_or_else(|| ModelError::EntityNotFound)?;
+        let item = items::Entity::find_by_id(item_id)
+            .one(db)
+            .await?
+            .ok_or_else(|| ModelError::EntityNotFound)?;
+        let topic = topics::Model::find_by_id(db, item.topic_id).await?;
+        let pick = Pick {
+            school: topic.school,
+            topics: vec![topic.id],
+            group_id: self.learning_group_id,
+            assignment_id: Some(self.id),
+            graded_only: item.kind != "self_assessed",
+            count: 1,
+            ..Default::default()
+        };
+        let Some(new) = items::Model::pick(db, &pick).await?.pop() else {
+            return Ok(false);
+        };
+        let mut entry = entry.into_active_model();
+        entry.item_id = ActiveValue::set(new);
+        entry.update(db).await?;
+        Ok(true)
     }
 
     /// # Errors

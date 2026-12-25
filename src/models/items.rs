@@ -47,7 +47,73 @@ pub struct Listed {
     pub solved: Option<bool>,
 }
 
+/// What an automatic assignment is made of.
+#[derive(Debug, Clone, Default)]
+pub struct Pick {
+    pub school: String,
+    /// Empty for all
+    pub topics: Vec<i64>,
+    /// Leaves out what this class had in an assignment before
+    pub group_id: Option<i64>,
+    /// Leaves out what is in this assignment
+    pub assignment_id: Option<i64>,
+    /// Leaves out questions that students assess themselves
+    pub graded_only: bool,
+    /// Starts with the topics the class gets wrong most
+    pub weak_first: bool,
+    pub count: i64,
+}
+
+#[derive(Debug, FromQueryResult)]
+struct Picked {
+    id: i64,
+}
+
 impl Model {
+    /// Random questions, spread over as many topics as possible.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn pick(db: &DatabaseConnection, pick: &Pick) -> ModelResult<Vec<i64>> {
+        // A topic nobody tried counts like one with 20 % wrong answers.
+        let sql = "
+            WITH results AS (
+                SELECT a.user_id, i.topic_id, bool_or(a.correct) AS solved
+                FROM answers a JOIN items i ON i.id = a.item_id
+                JOIN group_members m ON m.user_id = a.user_id AND m.learning_group_id = $3
+                WHERE $6 GROUP BY a.user_id, a.item_id, i.topic_id
+            ), weakness AS (
+                SELECT topic_id,
+                    (count(*) FILTER (WHERE NOT solved) + 0.2) / (count(*) + 1) AS share
+                FROM results GROUP BY topic_id
+            ), candidates AS (
+                SELECT i.id, i.topic_id,
+                    row_number() OVER (PARTITION BY i.topic_id ORDER BY random()) AS nr
+                FROM items i JOIN topics p ON p.id = i.topic_id
+                WHERE i.active AND p.school = $1
+                    AND ($2 = '' OR p.id = ANY(string_to_array(nullif($2, ''), ',')::bigint[]))
+                    AND NOT ($5 AND i.kind = 'self_assessed')
+                    AND NOT EXISTS (SELECT FROM assignment_items x
+                        JOIN assignments a ON a.id = x.assignment_id
+                        WHERE x.item_id = i.id AND (a.id = $4 OR a.learning_group_id = $3))
+            )
+            SELECT c.id FROM candidates c LEFT JOIN weakness w ON w.topic_id = c.topic_id
+            ORDER BY c.nr, coalesce(w.share, 0.2) DESC, random()
+            LIMIT $7";
+        let topics: Vec<_> = pick.topics.iter().map(ToString::to_string).collect();
+        let values = [
+            pick.school.as_str().into(),
+            topics.join(",").into(),
+            pick.group_id.into(),
+            pick.assignment_id.into(),
+            pick.graded_only.into(),
+            pick.weak_first.into(),
+            pick.count.into(),
+        ];
+        let rows: Vec<Picked> = super::select(db, sql, values).await?;
+        Ok(rows.into_iter().map(|row| row.id).collect())
+    }
+
     /// # Errors
     /// When there is no such question (any more) or the query fails.
     pub async fn find_active_by_key(db: &DatabaseConnection, key: &str) -> ModelResult<Self> {

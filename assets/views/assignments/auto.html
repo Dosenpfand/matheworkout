@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Hausübung automatisch erstellen – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<a class="breadcrumb-link" href="/assignments">Hausübungen</a>
+<h1>Hausübung automatisch erstellen</h1>
+<p>Du legst fest, worum es geht, und bekommst zufällige Fragen aus möglichst vielen der Themen. Danach kannst du einzelne austauschen.</p>
+{% if problem %}<p class="alert alert-danger" role="alert">{{ problem }}</p>{% endif %}
+<form method="post" action="/assignments/auto">
+<section class="panel"><h2>Hausübung</h2><div class="auth-form">{% include "assignments/form.html" %}</div></section>
+<section class="panel"><h2>Fragen</h2>
+  <label class="form-label">Anzahl <input class="form-control" type="number" name="count" min="1" max="{{ max_count }}" value="{{ count }}" required></label>
+  <label class="d-block mb-2"><input class="form-check-input me-1" type="checkbox" name="graded_only" value="1"{% if graded_only %} checked{% endif %}> Nur Fragen, die automatisch ausgewertet werden</label>
+  <label class="d-block"><input class="form-check-input me-1" type="checkbox" name="weak_first" value="1"{% if weak_first %} checked{% endif %}> Zuerst Themen, bei denen die Klasse viel falsch hat</label>
+  <p class="small text-body-secondary mt-2 mb-0">Fragen, die die Klasse schon in einer deiner Hausübungen hatte, kommen nicht vor.</p>
+</section>
+<section class="panel"><h2>Themen</h2>
+  <input type="hidden" name="school" value="{{ school }}">
+  <p>{{ school | upper }}-Themen. <a href="/assignments/auto?school={% if school == "ahs" %}bhs{% else %}ahs{% endif %}{% if form.group %}&amp;group={{ form.group }}{% endif %}">Zu den {% if school == "ahs" %}BHS{% else %}AHS{% endif %}-Themen wechseln</a></p>
+  <p>Wenn du nichts anhakst, kommen alle Themen infrage.</p>
+  {% for area in areas %}<fieldset class="topic-area">
+    <legend class="visually-hidden">{{ area.name }}</legend>
+    <label class="topic-all"><input class="form-check-input me-1" type="checkbox" data-check-area> <strong>{{ area.name }}</strong></label>
+    <details{% if area.open %} open{% endif %}><summary>Einzelne Themen</summary>
+    <div class="topic-list">{% for t in area.topics %}<label><input class="form-check-input me-1" type="checkbox" name="topic" value="{{ t.id }}"{% if t.chosen %} checked{% endif %}> {{ t.name }} <span class="text-body-secondary small text-nowrap">{{ t.code }}, {{ t.total }} {% if t.total == 1 %}Frage{% else %}Fragen{% endif %}</span></label>{% endfor %}</div></details>
+  </fieldset>{% endfor %}
+</section>
+<button class="btn btn-primary btn-lg mt-4">Hausübung erstellen</button>
+</form>
+{% endblock content %}

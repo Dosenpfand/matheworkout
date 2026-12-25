@@ -77,6 +77,12 @@ document.addEventListener("click", (event) => {
     alert("Die Einwilligung ist widerrufen.");
   } else if (target.closest("[data-print]")) {
     print();
+  } else if (target.matches("[data-copy]")) {
+    const field = target.parentElement.querySelector("[data-select]");
+    field.select();
+    navigator.clipboard?.writeText(field.value).then(() => {
+      target.textContent = "Kopiert";
+    });
   } else if (target.matches("[data-select]")) {
     target.select();
   }
@@ -88,8 +94,41 @@ document.addEventListener("change", ({ target }) => {
     alert(`Diese Datei ist zu groß. Möglich sind ${maxMb} MB.`);
     target.value = "";
   }
-  if (!target.matches("[data-check-all]")) return;
-  for (const box of target.form.querySelectorAll("[name=item]")) box.checked = target.checked;
+  if (target.matches("[data-check-all]")) {
+    for (const box of target.form.querySelectorAll("[name=item]:enabled")) box.checked = target.checked;
+  } else if (target.id === "assignment") {
+    markIncluded(target);
+  } else if (target.matches("[data-check-area]")) {
+    for (const box of target.closest("fieldset").querySelectorAll("[name=topic]")) box.checked = target.checked;
+  } else if (target.name === "topic") {
+    showArea(target.closest("fieldset"));
+  }
+});
+
+// Questions the chosen assignment already has cannot be ticked again.
+function markIncluded(select) {
+  const included = new Set((select.selectedOptions[0]?.dataset.items ?? "").split(" "));
+  for (const box of select.form.querySelectorAll("[name=item]")) {
+    const has = included.has(box.value);
+    if (has || box.disabled) box.checked = false;
+    box.disabled = has;
+    box.closest("li").classList.toggle("is-included", has);
+  }
+}
+
+// The box of an area is ticked when all of its topics are.
+function showArea(fieldset) {
+  const boxes = [...fieldset.querySelectorAll("[name=topic]")];
+  const all = fieldset.querySelector("[data-check-area]");
+  all.checked = boxes.every((box) => box.checked);
+  all.indeterminate = !all.checked && boxes.some((box) => box.checked);
+}
+
+// Also after going back, when browsers restore what was chosen.
+addEventListener("pageshow", () => {
+  const select = document.querySelector("select#assignment");
+  if (select) markIncluded(select);
+  for (const box of document.querySelectorAll("[data-check-area]")) showArea(box.closest("fieldset"));
 });
 
 document.addEventListener("submit", (event) => {

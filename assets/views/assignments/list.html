@@ -1,12 +1,13 @@
 {# A table of assignments. `student` shows the own progress and links to practising. #}
 <div class="table-responsive"><table class="table align-middle mb-0">
-  <thead><tr><th scope="col">Hausübung</th><th scope="col" class="wide-only">Klasse</th><th scope="col" class="wide-only">Von</th><th scope="col">Fällig am</th><th scope="col">{% if student %}Gelöst{% else %}Fragen{% endif %}</th></tr></thead>
+  <thead><tr><th scope="col">Hausübung</th><th scope="col" class="wide-only">Klasse</th><th scope="col" class="wide-only">Von</th><th scope="col">Fällig am</th><th scope="col">{% if student %}Gelöst{% else %}Fragen{% endif %}</th>{% if not student %}<td class="wide-only"></td>{% endif %}</tr></thead>
   <tbody>{% for a in rows %}
     <tr>
       <td><a href="/assignments/{{ a.id }}{% if not student %}/edit{% endif %}">{{ a.name }}</a>{% if a.current %} <span class="badge text-bg-primary">aktuell</span>{% endif %}{% if a.group %}<span class="narrow-only small text-body-secondary">{{ a.group }}</span>{% endif %}</td>
       <td class="wide-only">{{ a.group | default(value="–", boolean=true) }}</td>
       <td class="wide-only">{{ a.starts_on }}</td><td>{{ a.due_on }}</td>
       <td>{% if student %}{{ a.solved }} von {% endif %}{{ a.total }}</td>
+      {% if not student %}<td class="wide-only text-end text-nowrap"><a class="btn btn-outline-secondary btn-sm" href="/print?assignment={{ a.id }}">Drucken / PDF</a> <a class="btn btn-outline-secondary btn-sm" href="/assignments/{{ a.id }}/edit#teilen">Teilen</a></td>{% endif %}
     </tr>{% endfor %}
   </tbody>
 </table></div>

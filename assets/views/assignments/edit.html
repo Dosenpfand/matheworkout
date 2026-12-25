@@ -6,7 +6,8 @@
   <h1 class="mb-0">{{ form.name }}</h1>
   <div class="d-flex flex-wrap gap-2">
     <a class="btn btn-outline-secondary" href="/assignments/{{ id }}">Ansicht für Schüler:innen</a>
-    <a class="btn btn-outline-secondary" href="/print?assignment={{ id }}">Druckansicht</a>
+    <a class="btn btn-outline-secondary" href="/print?assignment={{ id }}">Drucken / PDF</a>
+    <a class="btn btn-outline-secondary" href="#teilen">Teilen</a>
     <form method="post" action="/assignments/{{ id }}/duplicate"><button class="btn btn-outline-secondary">Duplizieren</button></form>
   </div>
 </div>
@@ -27,21 +28,25 @@
   {% endif %}
 </section>
 
-<section class="panel">
+<section class="panel" id="fragen">
   <h2>Fragen</h2>
   <p>Weitere Fragen: In einer <a href="/exams">Prüfung</a> oder einem <a href="/topics">Thema</a> anhaken und hinzufügen.</p>
   {% if questions | length > 0 %}<ol class="list-group list-group-numbered">
-    {% for q in questions %}<li class="list-group-item d-flex align-items-start gap-2">
+    {% for q in questions %}<li class="list-group-item d-flex flex-wrap flex-sm-nowrap align-items-start gap-2 question-row">
       <div class="flex-grow-1"><a href="{{ q.url }}">{{ q.title }}</a> <span class="text-body-secondary">{{ q.name }}</span><br><span class="small text-body-secondary">{{ q.topic_code }} {{ q.topic_name }}</span></div>
+      <form method="post" action="/assignments/{{ id }}/items/{{ q.id }}/swap"><button class="btn btn-outline-secondary btn-sm" title="Durch eine andere Frage zum selben Thema ersetzen">Austauschen</button></form>
       <form method="post" action="/assignments/{{ id }}/items/{{ q.id }}/remove"><button class="btn btn-outline-danger btn-sm">Entfernen</button></form>
     </li>{% endfor %}
   </ol>{% endif %}
 </section>
 
-<section class="panel">
+<section class="panel" id="teilen">
   <h2>Teilen</h2>
-  <label class="form-label w-100">Für Schüler:innen der Klasse <input class="form-control" readonly value="{{ student_url }}" data-select></label>
-  <label class="form-label w-100">Für Kolleg:innen, die eine eigene Kopie bekommen <input class="form-control" readonly value="{{ share_url }}" data-select></label>
+  <h3 class="h6">Mit Kolleg:innen</h3>
+  <p>Wer den Link öffnet und auf matheworkout als Lehrer:in angemeldet ist, sieht die Fragen und kann eine eigene Kopie übernehmen. Deine Klasse und die Ergebnisse bleiben bei dir.</p>
+  <div class="d-flex flex-wrap gap-2 mb-4"><input class="form-control share-link" readonly value="{{ share_url }}" aria-label="Link für Kolleg:innen" data-select><button class="btn btn-primary" type="button" data-copy>Link kopieren</button><a class="btn btn-outline-secondary" href="{{ share_mail }}">Per E-Mail senden</a></div>
+  <h3 class="h6">Mit den Schüler:innen der Klasse</h3>
+  <div class="d-flex flex-wrap gap-2"><input class="form-control share-link" readonly value="{{ student_url }}" aria-label="Link für Schüler:innen" data-select><button class="btn btn-outline-secondary" type="button" data-copy>Link kopieren</button></div>
 </section>
 
 <section class="panel">

@@ -6,7 +6,7 @@ use serde_json::json;
 
 use super::roles::Teacher;
 use crate::{
-    content::Renderer,
+    content::{Item, Renderer},
     models::{
         assignments, exams,
         items::{self, Scope},
@@ -63,9 +63,20 @@ async fn show(
         let render = Renderer::new(&first.school, &first.exam_name, task.number.unsigned_abs());
         let mut views = Vec::new();
         let mut previous = None;
+        let is_listed = |model: &items::Model| listed.iter().any(|l| l.id == model.id);
+        let mut contents = Vec::new();
         for model in &items {
-            let item = model.content()?;
-            let active = listed.iter().any(|l| l.id == model.id);
+            contents.push((is_listed(model), model.content()?));
+        }
+        // The parts a, b, c of a task do not build on each other, but b2 may on b1.
+        let letter = |item: &Item| item.id.as_ref().and_then(|id| id.chars().next());
+        let needed: Vec<_> = contents
+            .iter()
+            .filter(|(active, _)| *active)
+            .map(|(_, item)| letter(item))
+            .collect();
+        contents.retain(|(_, item)| needed.contains(&letter(item)));
+        for (active, item) in contents {
             views.push(json!({
                 "question": item.question(&render, previous.as_ref()),
                 "active": active,

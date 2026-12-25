@@ -6,7 +6,7 @@
 <section class="panel"><label class="form-label w-100">Beitrittslink für Schüler:innen <input class="form-control" readonly value="{{ join_url }}" data-select></label></section>
 
 <section class="panel">
-  <div class="d-flex justify-content-between align-items-start"><h2 class="panel-title">Hausübungen</h2><a class="btn btn-outline-primary btn-sm" href="/assignments/new?group={{ group.id }}">Neue Hausübung</a></div>
+  <div class="d-flex justify-content-between align-items-start"><h2 class="panel-title">Hausübungen</h2><div class="d-flex flex-wrap justify-content-end gap-2"><a class="btn btn-outline-primary btn-sm" href="/assignments/auto?group={{ group.id }}">Automatisch erstellen</a><a class="btn btn-outline-primary btn-sm" href="/assignments/new?group={{ group.id }}">Neue Hausübung</a></div></div>
   {% if assignments | length == 0 %}<p>Diese Klasse hat noch keine Hausübung.</p>{% else %}{% set rows = assignments %}{% set student = false %}{% include "assignments/list.html" %}{% endif %}
 </section>
 
