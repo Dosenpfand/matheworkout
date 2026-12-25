@@ -53,7 +53,7 @@ items:
 | `choice` | `options`, `correct: [2, 5]` (from 1), `pick: 2`; no `pick` when any number may be correct ("x aus 5") |
 | `gaps` | `sentence` with `__1__`, `__2__`; `options`: one list per gap; `correct: [2, 1]` |
 | `match` | `rows`, `options`, `correct: [E, B, F, D]` |
-| `number` | `sentence` with `__1__` …; `correct: [8]` or `[1.66..1.67]`, decimal point |
+| `number` | `sentence` with `__1__` …; `correct: [8]` or `[1.66..1.67]`, decimal point; a second accepted value: `[0.38..0.39 or 0.41..0.42]` |
 | `self_assessed` | drawings, reasons, formulas, equations; only `solution` |
 
 ## Rules

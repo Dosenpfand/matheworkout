@@ -62,8 +62,11 @@ fn incomplete(text: &str) -> Verdict {
 impl Range {
     fn contains(&self, value: f64) -> bool {
         // Room for floating point errors only: 0,1+0,2 is 0,3.
-        let slack = 1e-9 * self.min.abs().max(self.max.abs()).max(1e-3);
-        (self.min - slack..=self.max + slack).contains(&value)
+        let within = |(min, max): (f64, f64)| {
+            let slack = 1e-9 * min.abs().max(max.abs()).max(1e-3);
+            (min - slack..=max + slack).contains(&value)
+        };
+        within((self.min, self.max)) || self.or.is_some_and(within)
     }
 }
 
@@ -229,7 +232,7 @@ mod tests {
     fn number(sentence: &str, min: f64, max: f64, text: &str) -> Verdict {
         let answer = Answer::Number {
             sentence: sentence.to_string(),
-            correct: vec![Range { min, max }],
+            correct: vec![Range { min, max, or: None }],
         };
         grade(&answer, &[("1", text)])
     }
@@ -251,6 +254,18 @@ mod tests {
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, "24,48")));
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, "viel")));
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, " ")));
+    }
+
+    #[test]
+    fn numbers_with_two_right_values() {
+        let range = Range {
+            min: 0.38,
+            max: 0.39,
+            or: Some((-45.1, -45.1)),
+        };
+        assert_eq!(range.to_string(), "0,38 bis 0,39 oder -45,1");
+        assert!(range.contains(0.385) && range.contains(-45.1));
+        assert!(!range.contains(0.4) && !range.contains(45.1));
     }
 
     #[test]

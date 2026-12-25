@@ -86,6 +86,9 @@ pub enum Answer {
 pub struct Range {
     pub min: f64,
     pub max: f64,
+    /// A second range that is right as well, e.g. for the other standard deviation
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub or: Option<(f64, f64)>,
 }
 
 impl std::fmt::Display for Range {
@@ -94,6 +97,9 @@ impl std::fmt::Display for Range {
         f.write_str(&german(self.min))?;
         if self.max > self.min {
             write!(f, " bis {}", german(self.max))?;
+        }
+        if let Some((min, max)) = self.or {
+            write!(f, " oder {}", Self { min, max, or: None })?;
         }
         Ok(())
     }
@@ -190,16 +196,21 @@ impl Scalar {
         }
     }
 
-    /// `8` or `1.66..1.67`
+    /// `8`, `1.66..1.67` or two of them: `45.1 or -45.1`
     fn range(&self) -> Option<Range> {
-        let (min, max) = match self {
-            Self::Number(n) => (*n, *n),
-            Self::Text(t) => {
-                let (min, max) = t.split_once("..")?;
-                (min.parse().ok()?, max.parse().ok()?)
-            }
+        let one = |text: &str| -> Option<(f64, f64)> {
+            let (min, max) = text.split_once("..").unwrap_or((text, text));
+            let (min, max) = (min.trim().parse().ok()?, max.trim().parse().ok()?);
+            (min <= max).then_some((min, max))
         };
-        (min <= max).then_some(Range { min, max })
+        let ((min, max), or) = match self {
+            Self::Number(n) => ((*n, *n), None),
+            Self::Text(t) => match t.split_once(" or ") {
+                Some((first, second)) => (one(first)?, Some(one(second)?)),
+                None => (one(t)?, None),
+            },
+        };
+        Some(Range { min, max, or })
     }
 }
 
@@ -424,6 +435,9 @@ impl Task {
             item.solution.iter().for_each(|t| scan(t));
             if let Answer::Choice { options, .. } | Answer::Match { options, .. } = &item.answer {
                 options.iter().for_each(|t| scan(t));
+            }
+            if let Answer::Match { rows, .. } = &item.answer {
+                rows.iter().for_each(|t| scan(t));
             }
         }
         used
