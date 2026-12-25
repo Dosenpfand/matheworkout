@@ -1,0 +1,56 @@
+title: Gesundheitsberichte
+text: |
+  Wissenschaftler/innen zeigten in einer Studie, wie wenig faktenbasiert österreichische Medien zu Gesundheitsthemen berichten.
+
+  *Quelle: Kerschner, Bernd et al.: Wie evidenzbasiert berichten Print- und Online-Medien in Österreich? Eine quantitative Analyse. In: Zeitschrift für Evidenz, Fortbildung und Qualität im Gesundheitswesen 109 (2015), S. 341–349.*
+figures:
+  kreis: {page: 18, box: [145, 285, 395, 456]}
+  loesung-kreis: {from: LO, page: 16, box: [168, 131, 468, 320]}
+items:
+  - id: a1
+    text: |
+      Ein Ergebnis dieser Studie war: 60 % der untersuchten Berichte zu Gesundheitsthemen enthielten stark verzerrte Inhalte. Bei rund 11 % waren die Berichte angemessen. Der restliche Anteil der untersuchten Berichte enthielt leicht verzerrte Inhalte.
+    prompt: |
+      Vervollständigen Sie das nachstehende Kreisdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Kreisdiagramm, durch zwei Radien geteilt; einer führt waagrecht nach rechts, der andere schräg nach links unten. Der größere, obere Sektor ist mit „stark verzerrt“ beschriftet, der untere Sektor ist leer.](fig:kreis)
+    type: self_assessed
+    solution: "![Der untere Sektor ist durch einen weiteren Radius geteilt: Der kleinere Teil links (rund 40°) ist mit „angemessen“ beschriftet, der größere Teil rechts (rund 104°) mit „leicht verzerrt“.](fig:loesung-kreis)"
+    topic: "5.1"
+    suggested: [topic]
+  - id: a2
+    text: Insgesamt wurden 990 Berichte untersucht.
+    prompt: Berechnen Sie die Anzahl der untersuchten Berichte, die stark verzerrte Inhalte enthielten.
+    type: number
+    sentence: __1__ Berichte
+    correct: [594]
+    solution: |
+      $990 \cdot 0,6 = 594$
+      Insgesamt enthielten 594 untersuchte Berichte stark verzerrte Inhalte.
+    topic: "1.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein weiteres Ergebnis dieser Studie war: 97,6 % aller Berichte zu den Themen *Kosmetische Behandlungen* und *Gewichtsreduktion* geben den aktuellen Wissensstand stark verzerrt wieder.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass sich unter 10 zufällig ausgewählten Berichten zu diesen Themen mindestens 8 Berichte befinden, die den aktuellen Wissensstand stark verzerrt wiedergeben.
+    type: number
+    sentence: __1__
+    correct: [0.998..0.999]
+    solution: |
+      Binomialverteilung mit $n = 10$ und $p = 0,976$
+      $X$ … Anzahl der Berichte, die den aktuellen Wissensstand stark verzerrt wiedergeben
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 8) = 0,99853...$
+      Die Wahrscheinlichkeit beträgt rund 99,85 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Beschreiben Sie ein Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet wird.
+
+      $P(E) = \dbinom{10}{7} \cdot 0,976^7 \cdot 0,024^3$
+    type: self_assessed
+    solution: Unter 10 zufällig ausgewählten Berichten befinden sich genau 7 Berichte, die den aktuellen Wissensstand stark verzerrt wiedergeben.
+    topic: "5.5"
+    suggested: [topic]

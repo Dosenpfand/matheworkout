@@ -1,0 +1,83 @@
+title: Trinkwasser
+figures:
+  gefaelle-1: {page: 7, box: [209, 256, 395, 323]}
+  gefaelle-2: {page: 7, box: [209, 327, 395, 393]}
+  gefaelle-3: {page: 7, box: [209, 397, 395, 464]}
+  gefaelle-4: {page: 7, box: [209, 468, 395, 535]}
+  gefaelle-5: {page: 7, box: [209, 539, 395, 606]}
+  brunnen: {page: 8, box: [118, 428, 521, 638]}
+  loesung-wasserstrahl: {from: LO, page: 8, box: [121, 56, 523, 268]}
+items:
+  - id: a1
+    text: |
+      Ein Teil des Wiener Trinkwassers wird über die *II. Wiener Hochquellenleitung* aus dem Hochschwabgebiet nach Wien geleitet. Das Gefälle dieser Leitung beträgt durchschnittlich rund 2,1 ‰.
+
+      Eine der nachstehenden Abbildungen veranschaulicht ein Gefälle von 2,1 ‰.
+    prompt: Kreuzen Sie die zutreffende Abbildung an.
+    type: choice
+    pick: 1
+    options:
+      - "![Rechtwinkeliges Dreieck mit dem rechten Winkel links unten. Senkrechte Kathete: 210 m, waagrechte Kathete: 100 km.](fig:gefaelle-1)"
+      - "![Rechtwinkeliges Dreieck mit dem rechten Winkel links unten. Senkrechte Kathete: 2,1 cm, waagrechte Kathete: 100 m.](fig:gefaelle-2)"
+      - "![Rechtwinkeliges Dreieck mit dem rechten Winkel links unten. Waagrechte Kathete: 1 m, Hypotenuse: 1,021 m.](fig:gefaelle-3)"
+      - "![Rechtwinkeliges Dreieck mit dem rechten Winkel links unten. Senkrechte Kathete: 0,21 m, Hypotenuse: 1 m.](fig:gefaelle-4)"
+      - "![Rechtwinkeliges Dreieck mit dem rechten Winkel links unten. Der Winkel rechts unten zwischen der waagrechten Kathete und der Hypotenuse beträgt 0,21°.](fig:gefaelle-5)"
+    correct: [1]
+    topic: "1.5"
+    suggested: [topic]
+  - id: a2
+    text: Durch die II. Wiener Hochquellenleitung fließen pro Tag durchschnittlich 210 000 m³ Wasser.
+    prompt: Berechnen Sie, wie viele Kubikmeter Wasser durchschnittlich pro Sekunde durch die II. Wiener Hochquellenleitung fließen.
+    type: number
+    sentence: __1__ m³
+    correct: [2.4..2.44]
+    solution: |
+      1 Tag = 86 400 s
+
+      $\dfrac{210\,000}{86\,400} = 2,43...$
+
+      Durch die II. Wiener Hochquellenleitung fließen pro Sekunde durchschnittlich rund 2,4 m³ Wasser.
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der pH-Wert des Trinkwassers wird regelmäßig überprüft. Der pH-Wert ist folgendermaßen definiert:
+
+      $\text{pH} = -\log_{10}(a)$
+      $a$ … Wasserstoffionen-Aktivität ($a > 0$)
+
+      Der Ausdruck $-\log_{10}(a)$ soll umgeformt werden.
+    prompt: |
+      Vervollständigen Sie die nachstehende Umformung durch Eintragen in die beiden Kästchen.
+
+      $-\log_{10}(a) = \log_{10}\left(a^{\boxed{\phantom{mm}}}\right) = \log_{10}\left(\dfrac{1}{\boxed{\phantom{mm}}}\right)$
+    type: self_assessed
+    solution: $-\log_{10}(a) = \log_{10}\left(a^{\boxed{-1}}\right) = \log_{10}\left(\dfrac{1}{\boxed{a}}\right)$
+    topic: "2.3"
+    suggested: [topic]
+  - id: b2
+    text: |
+      Ein pH-Wert von 6,5 entspricht einer Wasserstoffionen-Aktivität von $10^{-6,5}$.
+      Die Zahl $10^{-6,5}$ kann auch in der Form $\sqrt{10^z}$ geschrieben werden, wobei $z$ eine ganze Zahl ist.
+    prompt: Geben Sie diese Zahl $z$ an.
+    type: number
+    sentence: $z =$ __1__
+    correct: [-13]
+    topic: "2.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Abbildung ist der Querschnitt eines Trinkbrunnens mit Wasserbecken schematisch dargestellt.
+
+      ![Koordinatensystem mit x von 0 bis 42 cm und y von 0 bis 20 cm, Gitterabstand 2 cm. Das grau markierte Wasserbecken reicht von x = 0 bis x = 36. Seine Oberkante liegt links bis x = 3 und rechts ab x = 33 in der Höhe 11; dazwischen ist sie muldenförmig mit dem tiefsten Punkt (18|6). Auf dem linken Rand sitzt ein kleiner Aufsatz mit dem Punkt P = (2|12).](fig:brunnen)
+
+      Der Wasserstrahl kann vom Austritt im Punkt $P$ bis zum Auftreffen auf das Wasserbecken näherungsweise durch den Graphen einer quadratischen Funktion $f$ beschrieben werden.
+    prompt: |
+      Skizzieren Sie den Graphen einer solchen Funktion $f$ vom Austritt bis zum Auftreffen auf das Wasserbecken, wenn gilt: $f'(10) = 0$ und $f''(10) < 0$.
+    type: self_assessed
+    solution: |
+      ![Nach unten geöffnete Parabel von P = (2|12) über den Hochpunkt (10|18) bis zum Auftreffen auf das Wasserbecken bei etwa (21|6).](fig:loesung-wasserstrahl)
+
+      *Der Graph der quadratischen Funktion muss durch den Punkt* $P$ *verlaufen und an der Stelle* $x = 10$ *ein lokales Maximum haben.*
+    topic: "4.4"
+    suggested: [topic]

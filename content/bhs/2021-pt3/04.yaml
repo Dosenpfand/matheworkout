@@ -1,0 +1,80 @@
+title: Infusion
+text: Wenn eine Medikamentenlösung als Infusion verabreicht wird, gelangt der Wirkstoff meist über einen Infusionsschlauch und eine Nadel in die Vene.
+figures:
+  volumen: {page: 10, box: [125, 161, 515, 320]}
+  loesung-volumen: {from: LO, page: 9, box: [130, 457, 517, 615]}
+  baum: {page: 10, box: [99, 572, 538, 722]}
+  loesung-baum: {from: LO, page: 10, box: [102, 59, 541, 208]}
+items:
+  - id: a1
+    text: Von einem Medikament sollen 3 mg Wirkstoff pro kg Körpermasse verabreicht werden. Für Herrn Wagner mit der Körpermasse $m$ werden 60 ml der Medikamentenlösung mit einer Wirkstoffkonzentration von 4 mg/ml vorbereitet.
+    prompt: Berechnen Sie die Körpermasse $m$ von Herrn Wagner.
+    type: number
+    sentence: $m =$ __1__ kg
+    correct: [80]
+    solution: |
+      4 mg/ml $\cdot$ 60 ml = 240 mg
+      $m = \dfrac{240}{3} = 80$
+      Die Körpermasse von Herrn Wagner beträgt 80 kg.
+    topic: "1.1"
+    suggested: [topic]
+  - id: a2
+    text: Die 60 ml Medikamentenlösung (Wirkstoffkonzentration 4 mg/ml) werden mit 450 ml Flüssigkeit (Wirkstoffkonzentration 0 mg/ml) verdünnt. Die Wirkstoffkonzentration der verdünnten Medikamentenlösung muss niedriger als 0,5 mg/ml sein.
+    prompt: Überprüfen Sie nachweislich, ob diese Forderung erfüllt wird.
+    type: self_assessed
+    solution: |
+      $\dfrac{240}{450 + 60} = 0,470...$
+      Die Forderung wird erfüllt, da die Wirkstoffkonzentration niedriger als 0,5 mg/ml ist.
+    topic: "1.1"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Modellhaft betrachtet, hat das Innere eines Infusionsschlauchs die Form eines Drehzylinders.
+      Ein 200 cm langer Schlauch hat einen Innendurchmesser von 3 mm.
+    prompt: Berechnen Sie das Innenvolumen des Schlauchs. Geben Sie das Ergebnis in Millilitern an.
+    type: number
+    sentence: __1__ ml
+    correct: [14..14.2]
+    solution: |
+      Innenvolumen in cm³:
+      $V = \pi \cdot r^2 \cdot h = \pi \cdot 0,15^2 \cdot 200 = 14,1...$
+      14,1... cm³ = 14,1... ml
+
+      Das Innenvolumen des Schlauchs beträgt rund 14 ml.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Durchflussrate einer Infusion gibt dasjenige Flüssigkeitsvolumen an, das pro Zeiteinheit aus dem Behälter fließt.
+
+      Eine Infusion wird zu Beginn auf eine konstante Durchflussrate eingestellt. Das im Behälter verbleibende Flüssigkeitsvolumen $V(t)$ wird in Abhängigkeit von der Zeit $t$ durch den in der nachstehenden Abbildung dargestellten Graphen beschrieben.
+
+      ![Koordinatensystem mit Gitter ohne Zahlenwerte; waagrechte Achse: Zeit t, senkrechte Achse: Flüssigkeitsvolumen V(t). Der Graph ist eine Strecke, die auf der senkrechten Achse 6 Kästchen über dem Ursprung beginnt und zur Zeit t₁, 6 Kästchen weiter rechts, in der Höhe von 3 Kästchen endet.](fig:volumen)
+
+      Ab dem Zeitpunkt $t_1$ ist die Infusion auf die doppelte Durchflussrate eingestellt.
+    prompt: Zeichnen Sie in der obigen Abbildung den Graphen für $t > t_1$ ein.
+    type: self_assessed
+    solution: "![An den gegebenen Graphen schließt bei t₁ eine doppelt so steil fallende Strecke an. Sie erreicht die waagrechte Achse 3 Kästchen rechts von t₁.](fig:loesung-volumen)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Im Rahmen einer Studie über die Wirksamkeit eines neuen Medikaments haben 50 % der Personen eine Infusion mit Wirkstoff und die übrigen 50 % der Personen eine Infusion ohne Wirkstoff bekommen.
+      65 % der Personen, die eine Infusion mit Wirkstoff bekommen haben, verspürten eine Besserung. 55 % der Personen, die eine Infusion ohne Wirkstoff bekommen haben, verspürten ebenfalls eine Besserung.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm mit zwei Ästen in der ersten Stufe und je zwei Ästen in der zweiten Stufe. An jedem der sechs Äste ist ein leeres Kästchen für die Wahrscheinlichkeit und am Ende jedes Astes ein leeres Kästchen für die Beschriftung.](fig:baum)
+    type: self_assessed
+    solution: "![Erste Stufe: mit Wirkstoff 50 %, ohne Wirkstoff 50 %. Nach mit Wirkstoff: Besserung 65 %, keine Besserung 35 %. Nach ohne Wirkstoff: Besserung 55 %, keine Besserung 45 %.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: d2
+    prompt: |
+      Beschreiben Sie ein Ereignis $A$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet wird.
+
+      $P(A) = 0,5 \cdot 0,65 + 0,5 \cdot 0,55$
+    type: self_assessed
+    solution: Eine zufällig ausgewählte Person verspürte eine Besserung.
+    topic: "5.4"
+    suggested: [topic]

@@ -1,0 +1,66 @@
+title: Zebraschnecken
+text: Um das Wanderverhalten von Zebraschnecken zu untersuchen, wird eine Versuchsfläche, auf der solche Schnecken leben, beobachtet.
+figures:
+  positionen: {page: 16, box: [120, 248, 520, 528]}
+  loesung-positionen: {from: LO, page: 15, box: [122, 214, 522, 495]}
+  viereck: {page: 17, box: [200, 120, 430, 399]}
+items:
+  - id: a1
+    text: |
+      Die unten stehende Abbildung zeigt die Positionen der Zebraschnecke $A$ an vier aufeinanderfolgenden Tagen in einem Koordinatensystem (Einheiten in Metern).
+      Die Punkte $A_1$, $A_2$, $A_3$ und $A_4$ sind dabei die Positionen der Zebraschnecke $A$ zu Beginn des 1., 2., 3. bzw. 4. Tages.
+
+      ![Koordinatensystem mit x von −1 bis 7 und y von 0 bis 6 in Metern. Eingezeichnet sind die Punkte A₁ = (1|2), A₂ = (3|5), A₃ = (5|3) und A₄ = (4|1).](fig:positionen)
+    prompt: Geben Sie den Vektor vom Punkt $A_2$ zum Punkt $A_3$ an.
+    type: number
+    sentence: |
+      $\overrightarrow{A_2A_3} = \begin{pmatrix} x \\ y \end{pmatrix}$ mit $x =$ __1__ und $y =$ __2__
+    correct: [2, -2]
+    solution: $\overrightarrow{A_2A_3} = \begin{pmatrix} 2 \\ -2 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Entfernung, die die Zebraschnecke zurückgelegt hat, wenn sie auf dem kürzesten Weg von $A_2$ nach $A_3$ gekrochen ist.
+    type: number
+    sentence: __1__ m
+    correct: [2.8..2.83]
+    solution: |
+      $\left|\overrightarrow{A_2A_3}\right| = \sqrt{2^2 + (-2)^2} = 2,82...$
+      Die Entfernung beträgt rund 2,8 m.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: a3
+    text: |
+      Zu Beginn des 5. Tages befindet sich die Zebraschnecke im Punkt $A_5$.
+      Es gilt: $\overrightarrow{A_4A_5} = \begin{pmatrix} -1 \\ 3 \end{pmatrix}$.
+    prompt: Zeichnen Sie in der obigen Abbildung den Punkt $A_5$ ein.
+    type: self_assessed
+    solution: "![Zusätzlich ist der Punkt A₅ = (3|4) eingezeichnet.](fig:loesung-positionen)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die nachstehende Abbildung zeigt die Position der Zebraschnecke $B$ an vier aufeinanderfolgenden Tagen. Die Punkte $B_1$, $B_2$, $B_3$ und $B_4$ sind dabei die Positionen der Zebraschnecke $B$ zu Beginn des 1., 2., 3. bzw. 4. Tages.
+
+      ![Viereck mit den Eckpunkten B₁ (links), B₂ (oben), B₃ (rechts) und B₄ (unten). Seitenlängen: von B₁ zu B₂ √5, von B₂ zu B₃ √5, von B₃ zu B₄ √8, von B₄ zu B₁ √10. Die strichlierte Diagonale von B₁ zu B₃ hat die Länge √10. Der Winkel α liegt bei B₂, der Winkel β bei B₄.](fig:viereck)
+    prompt: Überprüfen Sie rechnerisch, ob der Winkel $\alpha$ ein rechter Winkel ist.
+    type: self_assessed
+    solution: |
+      $\alpha$ ist ein rechter Winkel, weil im Dreieck $B_1B_2B_3$ der Lehrsatz von Pythagoras gilt:
+      $\overline{B_1B_2}^2 + \overline{B_2B_3}^2 = \overline{B_1B_3}^2$
+      $\left(\sqrt{5}\right)^2 + \left(\sqrt{5}\right)^2 = \left(\sqrt{10}\right)^2$
+
+      *Auch eine Überprüfung mithilfe trigonometrischer Beziehungen ist als richtig zu werten.*
+    topic: "2.5"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie den Winkel $\beta$.
+    type: number
+    sentence: $\beta =$ __1__ °
+    correct: [63..63.5]
+    solution: |
+      $\overline{B_1B_3}^2 = \overline{B_1B_4}^2 + \overline{B_3B_4}^2 - 2 \cdot \overline{B_1B_4} \cdot \overline{B_3B_4} \cdot \cos(\beta)$
+      $10 = 10 + 8 - 2 \cdot \sqrt{80} \cdot \cos(\beta)$
+      $\beta = \arccos\left(\dfrac{8}{2 \cdot \sqrt{80}}\right) = 63,4...°$
+    topic: B_P_2.2
+    suggested: [topic, range]

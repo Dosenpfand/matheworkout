@@ -1,0 +1,96 @@
+title: Körpermaße
+items:
+  - id: a1
+    text: Die Oberarmlänge von Burschen einer bestimmten Altersgruppe kann als annähernd normalverteilt angenommen werden. Der Erwartungswert $\mu$ beträgt 34,7 cm, die Standardabweichung $\sigma$ beträgt 0,4 cm.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Oberarmlänge eines zufällig ausgewählten Burschen dieser Altersgruppe mindestens 34,4 cm beträgt.
+    type: number
+    sentence: __1__
+    correct: [0.77..0.774]
+    solution: |
+      $X$ … Oberarmlänge in cm
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 34,4) = 0,773...$
+      Die Wahrscheinlichkeit beträgt rund 77 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Von 9 zufällig ausgewählten Mädchen einer anderen Altersgruppe wurden die Oberarmlänge und die Körpergröße gemessen:
+
+      | Körpergröße in cm | 165 | 164 | 166 | 159 | 163 | 170 | 158 | 168 | 172 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Oberarmlänge in cm | 34,5 | 34,7 | 34,6 | 34,0 | 34,5 | 35,0 | 33,8 | 34,9 | 34,9 |
+
+      Die Oberarmlänge soll in Abhängigkeit von der Körpergröße näherungsweise durch die lineare Funktion $g$ beschrieben werden.
+    prompt: Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $g$ auf.
+    type: self_assessed
+    solution: |
+      $g(x) = 0,082 \cdot x + 20,98$ *(Koeffizienten gerundet)*
+
+      $x$ … Körpergröße in cm
+      $g(x)$ … Oberarmlänge bei der Körpergröße $x$ in cm
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b2
+    prompt: Beurteilen Sie mithilfe des Korrelationskoeffizienten, ob die lineare Funktion $g$ ein geeignetes Modell zur Beschreibung dieser Abhängigkeit ist.
+    type: self_assessed
+    solution: Da der Korrelationskoeffizient $r = 0,935...$ nahe bei 1 liegt, kann ein starker positiver linearer Zusammenhang zwischen der Körpergröße und der Oberarmlänge bei Mädchen dieser Altersgruppe vermutet werden.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b3
+    prompt: Interpretieren Sie den Wert der Steigung der linearen Funktion $g$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Nimmt die Körpergröße um 1 cm zu, so nimmt die Oberarmlänge gemäß diesem Modell um 0,082 cm zu.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Der Median des Körperfettanteils von Burschen ist altersabhängig (siehe nachstehende Tabelle).
+
+      | Alter in Jahren | 10 | 12 | 14 | 16 |
+      |:---|:---:|:---:|:---:|:---:|
+      | Median des Körperfettanteils in Prozent | 18,9 | 17,8 | 14,1 | 15,7 |
+
+      Der Median des Körperfettanteils kann in Abhängigkeit vom Alter $t$ durch die Polynomfunktion 3. Grades $f$ mit $f(t) = a \cdot t^3 + b \cdot t^2 + c \cdot t + d$ modelliert werden.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten von $f$.
+    type: self_assessed
+    solution: |
+      I: $f(10) = 18,9$
+      II: $f(12) = 17,8$
+      III: $f(14) = 14,1$
+      IV: $f(16) = 15,7$
+
+      *oder:*
+
+      I: $a \cdot 10^3 + b \cdot 10^2 + c \cdot 10 + d = 18,9$
+      II: $a \cdot 12^3 + b \cdot 12^2 + c \cdot 12 + d = 17,8$
+      III: $a \cdot 14^3 + b \cdot 14^2 + c \cdot 14 + d = 14,1$
+      IV: $a \cdot 16^3 + b \cdot 16^2 + c \cdot 16 + d = 15,7$
+    topic: B_P_3.1
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie diese Koeffizienten.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+    correct: [0.164..0.165, -6.25, 77..77.1, -291.1]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = \dfrac{79}{480} = 0,1645...$
+      $b = -\dfrac{25}{4} = -6,25$
+      $c = \dfrac{1\,849}{24} = 77,04...$
+      $d = -\dfrac{2\,911}{10} = -291,1$
+    topic: B_P_3.1
+    suggested: [topic, range]
+  - id: c3
+    text: Eine Polynomfunktion 3. Grades $h$ mit $h(x) = a_1 \cdot x^3 + b_1 \cdot x^2 + c_1 \cdot x + d_1$ hat 2 lokale Extremstellen.
+    prompt: |
+      Geben Sie an, welches Vorzeichen die Diskriminante der Gleichung $h'(x) = 0$ haben muss. Begründen Sie Ihre Entscheidung.
+    type: self_assessed
+    solution: Das Vorzeichen der Diskriminante ist positiv, weil die quadratische Funktion $h'$ zwei Nullstellen hat.
+    topic: "2.9"
+    suggested: [topic]

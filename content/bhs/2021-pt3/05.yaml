@@ -1,0 +1,62 @@
+title: Schiffsfähre
+figures:
+  skizze: {page: 11, box: [148, 231, 490, 466]}
+  weg: {page: 12, box: [123, 96, 517, 294]}
+items:
+  - id: a1
+    text: |
+      Ein Radfahrer möchte mit einer Schiffsfähre einen Fluss mit der Breite $b$ überqueren.
+      In einer Entfernung von 250 m von der Anlegestelle sieht er die gegenüberliegende Anlegestelle unter einem Winkel von 76° zum Flussufer.
+      In einer Entfernung von 190 m von der Anlegestelle sieht er die gegenüberliegende Anlegestelle unter einem Winkel von 90° zum Flussufer.
+      (Siehe nachstehende nicht maßstabgetreue Skizze.)
+
+      ![Fluss mit zwei senkrecht verlaufenden, parallelen Ufern. Am linken Ufer liegt oben die Anlegestelle, 190 m darunter ein zweiter Punkt und 250 m unter der Anlegestelle ein dritter Punkt. Am rechten Ufer liegt auf der Höhe des zweiten Punkts die gegenüberliegende Anlegestelle. Von ihr führen drei Strecken zum linken Ufer: d zur Anlegestelle, b im rechten Winkel zum zweiten Punkt und eine Strecke zum dritten Punkt, die mit dem linken Ufer einen Winkel von 76° einschließt.](fig:skizze)
+    prompt: Berechnen Sie die Entfernung $d$ zwischen den beiden Anlegestellen.
+    type: number
+    sentence: $d =$ __1__ m
+    correct: [306.5..307]
+    solution: |
+      $b = 60 \cdot \tan(76°) = 240,6...$
+      $d = \sqrt{190^2 + b^2} = \sqrt{190^2 + 240,6...^2} = 306,6...$
+
+      Die Entfernung $d$ beträgt rund 307 m.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Das nachstehende Weg-Zeit-Diagramm beschreibt die Fahrt einer Schiffsfähre, die von einer Anlegestelle zur gegenüberliegenden Anlegestelle fährt.
+
+      ![Weg-Zeit-Diagramm. Waagrechte Achse: Fahrzeit von 0 bis 220 s, senkrechte Achse: zurückgelegter Weg von 0 bis 320 m. Der S-förmige Graph verläuft ungefähr durch die Punkte (0|0), (20|8), (40|30), (60|60), (80|97), (100|136), (120|177), (140|216), (160|254), (180|285), (200|310) und (220|320).](fig:weg)
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die mittlere Geschwindigkeit im Zeitintervall $[0;\ 220]$ beträgt rund 0,69 m/s.
+      - Die Geschwindigkeit ist im Zeitintervall $[0;\ 220]$ monoton steigend.
+      - Die Beschleunigung ist nach rund 110 s maximal.
+      - Die mittlere Geschwindigkeit im Zeitintervall $[0;\ 100]$ ist geringer als die momentane Geschwindigkeit bei 100 s Fahrzeit.
+      - Der zurückgelegte Weg im Zeitintervall $[20;\ 40]$ ist länger als der zurückgelegte Weg im Zeitintervall $[120;\ 140]$.
+    correct: [4]
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Auf einer Schiffsfähre gelten folgende Tarife:
+
+      | | einfache Fahrt |
+      |:---|:---:|
+      | PKW | € 5,00 |
+      | Erwachsener | € 2,00 |
+      | Kind | € 1,50 |
+
+      Bei einer bestimmten Fahrt befinden sich $a$ PKWs, $b$ Erwachsene und $c$ Kinder auf der Schiffsfähre.
+
+      - Bei dieser Fahrt erzielt der Betreiber einen Erlös von insgesamt € 26,50.
+      - Bei dieser Fahrt befinden sich doppelt so viele Erwachsene wie Kinder auf der Schiffsfähre.
+    prompt: Stellen Sie die zwei Gleichungen auf, die diesen Sachverhalt beschreiben.
+    type: self_assessed
+    solution: |
+      $5 \cdot a + 2 \cdot b + 1,5 \cdot c = 26,5$
+      $b = 2 \cdot c$
+    topic: "2.8"
+    suggested: [topic]

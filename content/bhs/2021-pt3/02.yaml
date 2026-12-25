@@ -1,0 +1,65 @@
+title: Erkältung
+figures:
+  koordinatensystem: {page: 5, box: [138, 324, 500, 557]}
+  loesung-graph: {from: LO, page: 6, box: [143, 128, 502, 363]}
+  boxplots: {page: 6, box: [146, 441, 503, 675]}
+items:
+  - id: a1
+    text: |
+      Die zeitliche Entwicklung der Gesamtanzahl der Personen in einer Stadt, die sich seit Beginn eines bestimmten Jahres eine Erkältung zugezogen haben, kann näherungsweise durch die Funktion $N$ beschrieben werden.
+
+      $N(t) = -72,5 \cdot t^3 + 1\,378 \cdot t^2 + 4\,646 \cdot t \quad$ mit $\quad 0 \leq t \leq 13$
+      $t$ … Zeit seit Beginn des Jahres in Wochen
+      $N(t)$ … Gesamtanzahl der Personen, die sich von Beginn des Jahres bis zur Zeit $t$ eine Erkältung zugezogen haben
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der Funktion $N$ im Intervall $[0;\ 13]$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter. Waagrechte Achse: t in Wochen von 0 bis 13 in Einerschritten. Senkrechte Achse: N(t) von 0 bis 140 000 in Schritten von 20 000.](fig:koordinatensystem)
+    type: self_assessed
+    solution: "![Der Graph von N beginnt im Ursprung und steigt durchgehend an, zunächst immer steiler, ab etwa t = 6 wieder flacher. Er verläuft ungefähr durch die Punkte (3|24 400), (6|61 800), (9|100 600) und endet bei (13|134 000).](fig:loesung-graph)"
+    topic: "3.4"
+    suggested: [topic]
+  - id: b1
+    text: 20 % der erkälteten Personen haben während der Erkältung auch Fieber.
+    prompt: Ordnen Sie den beiden Ereignissen jeweils die zutreffende Wahrscheinlichkeit aus A bis D zu.
+    type: match
+    rows:
+      - In einer Zufallsstichprobe von 10 erkälteten Personen hat mindestens 1 Person auch Fieber.
+      - In einer Zufallsstichprobe von 10 erkälteten Personen hat genau 1 Person auch Fieber.
+    options:
+      - $0,2 \cdot 0,8^9$
+      - $10 \cdot 0,2 \cdot 0,8^9$
+      - $1 - 0,2^{10}$
+      - $1 - 0,8^{10}$
+    correct: [D, B]
+    topic: "5.5"
+    suggested: [topic]
+  - id: b2
+    text: In einer bestimmten Stadt sind 700 Personen erkältet.
+    prompt: Berechnen Sie den Erwartungswert für die Anzahl derjenigen Personen, die während der Erkältung auch Fieber haben.
+    type: number
+    sentence: __1__
+    correct: [140]
+    solution: $700 \cdot 0,2 = 140$
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Rahmen einer Studie wurde die Körpertemperatur von erkälteten Personen am Morgen gemessen und dokumentiert. In der nachstehenden Abbildung ist die Verteilung der Körpertemperaturen für jeden der ersten 10 Tage nach dem Auftreten der ersten Symptome als Boxplot dargestellt.
+
+      ![Zehn senkrechte Boxplots für die Tage 1 bis 10; senkrechte Achse: Körpertemperatur in °C. Ungefähre Werte für Minimum, unteres Quartil, Median, oberes Quartil und Maximum. Tag 1: 36; 37,3; 37,6; 38,1; 39,3. Tag 2: 36; 37,05; 37,5; 38; 39,5. Tag 3: 35,6; 36,6; 37,05; 37,6; 39. Tag 4: 35,5; 36,4; 36,6; 37; 39. Tag 5: 35,6; 36,4; 36,5; 36,8; 38,9. Tag 6: 35,4; 36,3; 36,4; 36,7; 38,9. Tag 7: 35,6; 36,3; 36,4; 36,6; 38,2. Tag 8: 35,5; 36,3; 36,4; 36,6; 38,3. Tag 9: 35,5; 36,3; 36,4; 36,6; 39,1. Tag 10: 35,5; 36,3; 36,4; 36,6; 38,2.](fig:boxplots)
+    prompt: Lesen Sie aus der obigen Abbildung ab, an wie vielen Tagen bei mindestens der Hälfte der erkälteten Personen eine Körpertemperatur von mehr als 37 °C gemessen wurde.
+    type: number
+    sentence: an __1__ Tagen
+    correct: [3]
+    solution: An 3 Tagen wurde bei mindestens der Hälfte der erkälteten Personen eine Körpertemperatur von mehr als 37 °C gemessen.
+    topic: "5.2"
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Begründen Sie anhand der obigen Abbildung, warum die folgende Aussage richtig ist:
+      „Bei zumindest einer erkälteten Person wurde 9 Tage nach dem Auftreten der ersten Symptome eine höhere Körpertemperatur gemessen als 3 Tage nach dem Auftreten der ersten Symptome.“
+    type: self_assessed
+    solution: Die Aussage ist richtig, da das Maximum der gemessenen Körpertemperaturen am Tag 9 größer als am Tag 3 ist.
+    topic: "5.2"
+    suggested: [topic]

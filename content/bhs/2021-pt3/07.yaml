@@ -1,0 +1,81 @@
+title: Desinfektion
+text: Zur Abtötung von Krankheitserregern werden verschiedene Methoden eingesetzt. Diese werden unter dem Oberbegriff *Desinfektion* zusammengefasst.
+figures:
+  mengen: {page: 14, box: [228, 530, 397, 633]}
+  loesung-mengen: {from: LO, page: 14, box: [236, 528, 403, 631]}
+items:
+  - id: a1
+    text: |
+      Eine gängige Methode, bestimmte Krankheitserreger abzutöten, ist der Einsatz von heißem Wasser. Die benötigte Einwirkzeit hängt von der Temperatur des Wassers ab.
+
+      | Temperatur in °C | 70 | 80 | 90 |
+      |:---|:---:|:---:|:---:|
+      | benötigte Einwirkzeit in Sekunden | 30 000 | 3 000 | 300 |
+
+      In einem bestimmten Temperaturbereich kann die benötigte Einwirkzeit $f(x)$ in Abhängigkeit von der Temperatur $x$ näherungsweise durch die Exponentialfunktion $f$ mit $f(x) = c \cdot a^x$ beschrieben werden. $f$ soll dabei für die Temperaturen 70 °C und 80 °C die obigen Werte annehmen.
+    prompt: Stellen Sie eine Gleichung dieser Exponentialfunktion $f$ auf.
+    type: self_assessed
+    solution: |
+      $a = \sqrt[10]{\dfrac{3\,000}{30\,000}} = 0,7943...$
+
+      $30\,000 = c \cdot a^{70}$
+      $c = 3 \cdot 10^{11}$
+
+      $f(x) = 3 \cdot 10^{11} \cdot 0,7943...^x$
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Überprüfen Sie nachweislich, ob der Funktionswert dieser Exponentialfunktion $f$ bei 90 °C dem in der obigen Tabelle angegebenen Wert entspricht.
+    type: self_assessed
+    solution: |
+      $f(90) = 300$
+      Ja, der Funktionswert an der Stelle 90 entspricht dem in der Tabelle angegebenen Wert.
+    topic: "3.5"
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie mithilfe der Exponentialfunktion $f$ diejenige Temperatur, bei der die benötigte Einwirkzeit 10 Minuten beträgt.
+    type: number
+    sentence: __1__ °C
+    correct: [86.8..87]
+    solution: |
+      10 min = 600 s
+      $f(x) = 600$ *oder* $3 \cdot 10^{11} \cdot 0,7943...^x = 600$
+
+      Berechnung mittels Technologieeinsatz:
+      $x = 86,9...$
+      Bei einer Temperatur von rund 87 °C beträgt die benötigte Einwirkzeit 10 Minuten.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Gängige chemische Desinfektionsmittel sind Säuren und Alkohole.
+      Im nachstehenden Venn-Diagramm ist dargestellt, welche Krankheitserreger jeweils abgetötet werden können.
+
+      ![Venn-Diagramm mit zwei einander überlappenden Kreisen: links S, rechts A.](fig:mengen)
+
+      $S$ … Menge der Krankheitserreger, die mit Säuren abgetötet werden können
+      $A$ … Menge der Krankheitserreger, die mit Alkoholen abgetötet werden können
+    prompt: Kennzeichnen Sie im obigen Mengendiagramm diejenige Menge, die alle Krankheitserreger enthält, die mit Alkoholen, jedoch nicht mit Säuren abgetötet werden können.
+    type: self_assessed
+    solution: "![Grau markiert ist der Teil des rechten Kreises A, der außerhalb des linken Kreises S liegt.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie die Menge $S \cap A$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $S \cap A$ ist die Menge der Krankheitserreger, die sowohl mit Säuren als auch mit Alkoholen abgetötet werden können.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Eine Oberfläche wird mehrfach mit einem bestimmten Desinfektionsmittel gereinigt.
+      Die nachstehende Tabelle gibt an, wie viel Prozent der ursprünglich vorhandenen Bakterien nach dem jeweiligen Reinigungsdurchgang noch vorhanden sind.
+
+      | Reinigungsdurchgang | 1 | 2 | 3 | 4 |
+      |:---|:---:|:---:|:---:|:---:|
+      | Prozentsatz der noch vorhandenen Bakterien | 5 % | 0,25 % | 0,0125 % | 0,000625 % |
+    prompt: Zeigen Sie, dass die Prozentsätze der noch vorhandenen Bakterien eine geometrische Folge bilden.
+    type: self_assessed
+    solution: $\dfrac{0,25\ \%}{5\ \%} = \dfrac{0,0125\ \%}{0,25\ \%} = \dfrac{0,000625\ \%}{0,0125\ \%} = 0,05$
+    topic: B_P_3.2
+    suggested: [topic]
