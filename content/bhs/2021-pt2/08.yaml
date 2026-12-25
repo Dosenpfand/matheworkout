@@ -1,0 +1,118 @@
+title: Kino
+figures:
+  befragung: {page: 14, box: [248, 535, 390, 655]}
+  koordinatensystem: {page: 15, box: [176, 304, 466, 504]}
+  loesung-gerade: {from: LO, page: 14, box: [178, 149, 468, 349]}
+items:
+  - id: a1
+    text: |
+      Personen, die ein Kino besuchen, können Geld für 3 verschiedene Bereiche ausgeben:
+
+      $K$ … Menge der Personen, die für das Kinoticket Geld ausgeben
+      $P$ … Menge der Personen, die für das Parkticket Geld ausgeben
+      $V$ … Menge der Personen, die für die Verpflegung Geld ausgeben
+    prompt: Ordnen Sie den beiden Mengen jeweils die zutreffende Beschreibung aus A bis D zu.
+    type: match
+    rows:
+      - $K \backslash (P \cup V)$
+      - $K \cap P$
+    options:
+      - Menge der Personen, die nur für das Kinoticket Geld ausgeben
+      - Menge der Personen, die für das Kinoticket Geld ausgeben
+      - Menge der Personen, die sowohl für das Kinoticket als auch für das Parkticket Geld ausgeben
+      - Menge der Personen, die entweder für das Kinoticket oder für das Parkticket oder für beides Geld ausgeben
+    correct: [A, C]
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die Ergebnisse einer Befragung sind im nachstehenden Venn-Diagramm dargestellt.
+
+      ![Venn-Diagramm mit den drei Mengen K, P und V, die einander überschneiden. Nur in K: 12. Nur in P: 0. Nur in V: 0. In K und P, nicht in V: 22. In K und V, nicht in P: 13. In P und V, nicht in K: 0. In allen drei Mengen: 35.](fig:befragung)
+    prompt: Beschreiben Sie die Bedeutung der Zahl 12 im obigen Venn-Diagramm im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: 12 Personen geben nur für das Kinoticket Geld aus.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie, wie viel Prozent der befragten Personen in der Menge $K \cap P \cap V$ enthalten sind.
+    type: number
+    sentence: __1__ %
+    correct: [42.6..43]
+    solution: |
+      $\dfrac{35}{12 + 13 + 35 + 22} = \dfrac{35}{82} = 0,4268...$
+      Rund 42,7 % aller befragten Personen sind in der Menge $K \cap P \cap V$ enthalten.
+    topic: B_P_1.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die nachstehende Tabelle gibt die jährlichen Nettoeinnahmen aller Kinos in Österreich für einige Jahre an.
+
+      | Jahr | 2005 | 2006 | 2011 | 2012 | 2015 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | jährliche Nettoeinnahmen in Millionen Euro | 94,8 | 104,3 | 115,7 | 118,5 | 127,2 |
+
+      *Datenquelle: https://www.statistik.at/web\_de/statistiken/menschen\_und\_gesellschaft/kultur/kinos\_und\_filme/045075.html [04.08.2021].*
+
+      Die jährlichen Nettoeinnahmen in Millionen Euro sollen in Abhängigkeit von der Zeit $t$ durch die lineare Funktion $f$ beschrieben werden.
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $f$ auf.
+      Wählen Sie $t = 0$ für das Jahr 2005.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $f(t) = 2,96 \cdot t + 97,9$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie den Wert der Steigung von $f$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Gemäß diesem Modell steigen die jährlichen Nettoeinnahmen um rund 2,96 Millionen Euro pro Jahr.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b3
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen von $f$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter; waagrechte Achse: t in Jahren ab 2005 von 0 bis 10, senkrechte Achse: f(t) in Millionen Euro von 0 bis 140 in Schritten von 20.](fig:koordinatensystem)
+    type: self_assessed
+    solution: "![Der Graph von f ist eine steigende Gerade. Sie beginnt bei t = 0 knapp unter 100 und erreicht bei t = 10 etwa 127,5.](fig:loesung-gerade)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Kino zeigt einen bestimmten Film gleichzeitig in 3 Kinosälen.
+
+      Im Kinosaal $X$ wird der Film in der Standardversion gezeigt. Hier kostet ein Ticket € 14,80.
+      Im Kinosaal $Y$ wird der Film in 3D gezeigt. Hier kostet ein Ticket € 17.
+      Im Kinosaal $Z$ wird der Film im „Director’s Cut“ gezeigt. Hier kostet ein Ticket € 19,30.
+
+      Insgesamt wurden 120 Tickets verkauft und € 2.067 eingenommen.
+      Für Kinosaal $Z$ wurden 25 % mehr Tickets als für Kinosaal $X$ verkauft.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Anzahl der jeweils verkauften Tickets für die Kinosäle $X$, $Y$ und $Z$.
+    type: self_assessed
+    solution: |
+      $x$ … Anzahl der verkauften Tickets für Kinosaal $X$
+      $y$ … Anzahl der verkauften Tickets für Kinosaal $Y$
+      $z$ … Anzahl der verkauften Tickets für Kinosaal $Z$
+
+      I: $x + y + z = 120$
+      II: $14,8 \cdot x + 17 \cdot y + 19,3 \cdot z = 2\,067$
+      III: $1,25 \cdot x = z$
+    topic: "2.8"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie die Anzahl der jeweils verkauften Tickets für die Kinosäle $X$, $Y$ und $Z$.
+    type: number
+    sentence: |
+      Kinosaal $X$: __1__ Tickets
+      Kinosaal $Y$: __2__ Tickets
+      Kinosaal $Z$: __3__ Tickets
+    correct: [40, 30, 50]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $x = 40$
+      $y = 30$
+      $z = 50$
+    topic: "2.8"
+    suggested: [topic]

@@ -1,0 +1,106 @@
+title: Kartenhaus
+text: |
+  Aus Spielkarten kann man ein Kartenhaus bauen (siehe nachstehendes Foto).
+
+  ![Foto eines Kartenhauses aus Spielkarten mit mehreren Stockwerken, das nach oben hin schmäler wird.](fig:foto)
+  *Bildquelle: https://pixabay.com/de/kartenhaus-zerbrechlich-geduld-763246/ [02.10.2019].*
+
+  In der nachstehenden Abbildung sind Kartenhäuser, die aus einer unterschiedlichen Anzahl von Stockwerken bestehen, in der Ansicht von vorne skizziert.
+
+  ![Vier Kartenhäuser mit 1, 2, 3 und 4 Stockwerken. Jedes Stockwerk besteht aus nebeneinanderstehenden Paaren schräg aneinandergelehnter Karten: im obersten Stockwerk 1 Paar, in jedem Stockwerk darunter 1 Paar mehr. Zwischen zwei Stockwerken liegen waagrechte Karten, je eine unter jedem Paar des oberen Stockwerks. Das jeweils unterste Stockwerk samt den darauf liegenden Karten ist dicker gezeichnet.](fig:haeuser)
+figures:
+  foto: {page: 16, box: [429, 72, 535, 212]}
+  haeuser: {page: 16, box: [118, 257, 494, 374]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Tabelle gibt an, wie viele Karten für ein $n$-stöckiges Kartenhaus insgesamt benötigt werden und wie viele davon für das unterste Stockwerk benötigt werden.
+
+      | Anzahl der Stockwerke $n$ | insgesamt benötigte Karten | Karten für das unterste Stockwerk |
+      |:---:|:---:|:---:|
+      | 1 | 2 | 2 |
+      | 2 | 7 | 5 |
+      | 3 | 15 | 8 |
+      | 4 | 26 | 11 |
+      | 5 | $\boxed{\phantom{mm}}$ | $\boxed{\phantom{mm}}$ |
+    prompt: Tragen Sie in der obigen Tabelle die beiden fehlenden Zahlen in die leeren Kästchen ein.
+    type: number
+    sentence: |
+      insgesamt benötigte Karten für $n = 5$: __1__
+      Karten für das unterste Stockwerk für $n = 5$: __2__
+    correct: [40, 14]
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    text: Die Anzahl der Karten für das unterste Stockwerk kann durch die arithmetische Folge $z_n$ beschrieben werden.
+    prompt: Erstellen Sie ein explizites Bildungsgesetz für die arithmetische Folge $z_n$.
+    type: self_assessed
+    solution: |
+      $z_n = 2 + (n - 1) \cdot 3$
+
+      *oder:*
+
+      $z_n = 3 \cdot n - 1$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a3
+    text: Maria hat ein 24-stöckiges Kartenhaus errichtet und möchte es nun zu einem 25-stöckigen Kartenhaus erweitern.
+    prompt: Ermitteln Sie die Anzahl der zusätzlichen Karten, die Maria dafür benötigt.
+    type: number
+    sentence: __1__ Karten
+    correct: [74]
+    solution: |
+      $z_{25} = 74$
+      Um ein 25-stöckiges Kartenhaus zu errichten, benötigt Maria 74 zusätzliche Karten.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Gesamtanzahl $s_n$ der Karten für ein $n$-stöckiges Kartenhaus kann mit der nachstehenden Formel ermittelt werden.
+
+      $s_n = 3 \cdot \dfrac{n \cdot (n + 1)}{2} - n$
+    prompt: Berechnen Sie die Gesamtanzahl der Karten, die für ein 50-stöckiges Kartenhaus benötigt werden.
+    type: number
+    sentence: __1__ Karten
+    correct: [3775]
+    solution: |
+      $s_{50} = 3 \cdot \dfrac{50 \cdot 51}{2} - 50 = 3\,775$
+      Für ein 50-stöckiges Kartenhaus werden insgesamt 3 775 Karten benötigt.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    text: Alexander hat 3 vollständige Kartensets zu je 32 Karten zur Verfügung und möchte ein Kartenhaus mit möglichst vielen Stockwerken bauen.
+    prompt: Berechnen Sie die Anzahl der Stockwerke, die Alexanders Kartenhaus höchstens haben kann.
+    type: number
+    sentence: __1__ Stockwerke
+    correct: [7]
+    solution: |
+      $3 \cdot 32 = 96$
+      $96 = 3 \cdot \dfrac{n \cdot (n + 1)}{2} - n$
+
+      Berechnung mittels Technologieeinsatz:
+      $(n_1 = -8,16...); \quad n_2 = 7,83...$
+      Alexanders Kartenhaus kann höchstens 7 Stockwerke haben.
+    topic: "2.9"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei einem Glücksspiel wird ein Kartenspiel mit 32 Karten verwendet, das genau 4 Asse enthält. Bryan zieht zufällig und ohne hinzusehen 1 Karte. Ist die gezogene Karte ein Ass, so gewinnt er € 20. Ist die gezogene Karte kein Ass, so verliert er € 5.
+
+      Die Zufallsvariable $X$ gibt den Gewinn bei diesem Spiel in € an.
+    prompt: Erstellen Sie eine Wertetabelle für die Wahrscheinlichkeitsverteilung von $X$.
+    type: self_assessed
+    solution: |
+      | $x_i$ | $-5$ | $20$ |
+      |:---|:---:|:---:|
+      | $P(X = x_i)$ | $\dfrac{7}{8}$ | $\dfrac{1}{8}$ |
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [-1.875]
+    solution: $E(X) = -5 \cdot \dfrac{7}{8} + 20 \cdot \dfrac{1}{8} = -\dfrac{15}{8} = -1,875$
+    topic: B_P_5.2
+    suggested: [topic]

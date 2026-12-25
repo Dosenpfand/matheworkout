@@ -1,0 +1,54 @@
+title: Kartenspiel
+figures:
+  baum: {page: 5, box: [118, 437, 532, 594]}
+  loesung-baum: {from: LO, page: 5, box: [108, 302, 540, 456]}
+items:
+  - id: a1
+    text: Ein Kartenstapel besteht aus 20 *Diener*-Karten und 10 *Zauber*-Karten. Sabine zieht zufällig ohne Zurücklegen 3 Karten aus diesem Kartenstapel.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Sabine dabei genau 1 *Zauber*-Karte zieht.
+    type: number
+    sentence: __1__
+    correct: [0.467..0.47]
+    solution: |
+      $X$ … Anzahl der gezogenen *Zauber*-Karten
+      $P(X = 1) = 3 \cdot \dfrac{10}{30} \cdot \dfrac{20}{29} \cdot \dfrac{19}{28} = 0,4679...$
+      Die Wahrscheinlichkeit, dass Sabine genau 1 *Zauber*-Karte zieht, beträgt rund 46,8 %.
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: a2
+    prompt: |
+      Beschreiben Sie ein Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet wird.
+
+      $P(E) = 1 - \dfrac{20}{30} \cdot \dfrac{19}{29} \cdot \dfrac{18}{28} = 0,719...$
+    type: self_assessed
+    solution: $E$ … „Sabine zieht mindestens 1 *Zauber*-Karte“
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Lukas wählt für 40 % seiner Spiele eine aggressive Strategie, für die restlichen Spiele wählt er eine defensive Strategie.
+      Spiele, für die er eine aggressive Strategie wählt, gewinnt er mit der Wahrscheinlichkeit $p$.
+      Spiele, für die er eine defensive Strategie wählt, gewinnt er mit einer Wahrscheinlichkeit von 54 %.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm mit zwei Ästen in der ersten Stufe und je zwei Ästen in der zweiten Stufe. An jedem der sechs Äste ist ein leeres Kästchen für die Wahrscheinlichkeit und am Ende jedes Astes ein leeres Kästchen für die Beschriftung.](fig:baum)
+    type: self_assessed
+    solution: |
+      ![Erste Stufe: aggressiv 0,4, defensiv 0,6. Nach aggressiv: gewinnt p, gewinnt nicht 1 − p. Nach defensiv: gewinnt 0,54, gewinnt nicht 0,46.](fig:loesung-baum)
+
+      *Der Punkt ist auch zu vergeben, wenn im Baumdiagramm für $p = 0,52$ und für $1 - p = 0,48$ angegeben wird (vgl. Lösung zu b2).*
+      *Der Punkt ist auch zu vergeben, wenn im Baumdiagramm „verliert“ anstelle von „gewinnt nicht“ geschrieben wird.*
+    topic: "5.4"
+    suggested: [topic]
+  - id: b2
+    text: Die Wahrscheinlichkeit, dass Lukas ein zufällig ausgewähltes Spiel gewinnt, beträgt 53,2 %.
+    prompt: Berechnen Sie die Wahrscheinlichkeit $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.52]
+    solution: |
+      $0,4 \cdot p + 0,6 \cdot 0,54 = 0,532$
+      $p = 0,52$
+    topic: "5.4"
+    suggested: [topic]

@@ -1,0 +1,44 @@
+title: Bordcomputer
+text: |
+  Ein Bordcomputer hat 12 min lang die Geschwindigkeit eines PKW aufgezeichnet. Der Graph der so ermittelten Geschwindigkeit-Zeit-Funktion $v$ ist im nachstehenden Diagramm modellhaft dargestellt.
+
+  ![Graph von v; waagrechte Achse: Zeit von 0 bis 12 min, senkrechte Achse: Geschwindigkeit von 0 bis 2,5 km/min. Der Graph beginnt bei (0|1,5), verläuft durch den Hochpunkt bei etwa (3|1,9) und danach durch die Punkte (8|1,5) und (12|1). Diese beiden Punkte sowie die Punkte (8|0) und (12|0) auf der Zeitachse sind gekennzeichnet.](fig:geschwindigkeit)
+figures:
+  geschwindigkeit: {page: 12, box: [195, 183, 428, 344]}
+  loesung-motorrad: {from: LO, page: 10, box: [209, 276, 436, 436]}
+items:
+  - id: a1
+    text: Der Flächeninhalt zwischen dem Graphen von $v$ und der Zeitachse im Intervall [8 min; 12 min] kann durch den Flächeninhalt eines Vierecks angenähert werden. Die gekennzeichneten Gitterpunkte sind die Eckpunkte dieses Vierecks.
+    prompt: Berechnen Sie den Flächeninhalt dieses Vierecks.
+    type: number
+    sentence: __1__
+    correct: [5]
+    solution: $\dfrac{(1,5 + 1) \cdot 4}{2} = 5$
+    topic: "2.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie diesen Flächeninhalt im gegebenen Sachzusammenhang. Geben Sie dabei auch die zugehörige Einheit an.
+    type: self_assessed
+    solution: Im Intervall [8 min; 12 min] hat der PKW (rund) 5 km zurückgelegt.
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: Ein Motorrad ist in diesen 12 min mit einer konstanten Geschwindigkeit von 1,75 km/min gefahren.
+    prompt: Zeichnen Sie im obigen Diagramm den Graphen der Geschwindigkeit-Zeit-Funktion dieses Motorrads ein.
+    type: self_assessed
+    solution: "![Der Graph ist die waagrechte Strecke in der Höhe 1,75 km/min von 0 bis 12 min.](fig:loesung-motorrad)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Der vom PKW zurückgelegte Weg nimmt im Intervall [4 min; 8 min] ab.
+      - Die Geschwindigkeit des PKW nimmt im Intervall [4 min; 8 min] zu.
+      - Die Beschleunigung des PKW ist im Intervall [4 min; 8 min] negativ.
+      - Die mittlere Geschwindigkeit des PKW ist im Intervall [4 min; 8 min] geringer als 1,5 km/min.
+      - Es gibt einen Zeitpunkt im Intervall [4 min; 8 min], zu dem der PKW mit 75 km/h fährt.
+    correct: [3]
+    topic: "4.5"
+    suggested: [topic]

@@ -1,0 +1,68 @@
+title: Leuchtdioden
+text: Leuchtdioden (LEDs) werden häufig als Beleuchtungsmittel verwendet.
+figures:
+  lebensdauer: {page: 6, box: [157, 426, 480, 580]}
+items:
+  - id: a1
+    text: |
+      LEDs haben einen begrenzten Öffnungswinkel. Für eine sogenannte *Rundum-Beleuchtung* werden daher mehrere LEDs benötigt. Die Anzahl der LEDs gleicher Bauart, die für eine Rundum-Beleuchtung benötigt werden, kann gemäß der nachstehenden Vorschrift berechnet werden.
+
+      *Dividiere 1 durch den Sinus von einem Viertel des Öffnungswinkels.*
+      *Quadriere die erhaltene Zahl.*
+      *Ist das nun erhaltene Ergebnis nicht ganzzahlig, dann runde es auf die nächstgrößere ganze Zahl auf.*
+    prompt: Berechnen Sie die Anzahl der LEDs mit einem Öffnungswinkel von 40°, die man gemäß der obigen Vorschrift für eine Rundum-Beleuchtung benötigt.
+    type: number
+    sentence: __1__ LEDs
+    correct: [34]
+    solution: |
+      $\left(\dfrac{1}{\sin\left(\dfrac{40°}{4}\right)}\right)^2 = 33,1...$
+      Für eine Rundum-Beleuchtung benötigt man 34 LEDs.
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Lebensdauer von LEDs ist abhängig von der Temperatur am LED-Chip. Auf einer Website ist dieser Zusammenhang grafisch dargestellt (siehe nachstehende Abbildung).
+
+      ![Kurve; waagrechte Achse: Temperatur am LED-Chip von 80 bis 220 °C, senkrechte Achse: Lebensdauer von 0 bis 70 000 Betriebsstunden. Die Kurve verläuft von 80 °C bis etwa 145 °C waagrecht bei 60 000, fällt dann zuerst steil und danach flacher, liegt bei 160 °C knapp unter 30 000 und erreicht bei 180 °C den Wert 10 000. Von dort führt sie senkrecht hinunter bis 0.](fig:lebensdauer)
+      *Quelle: https://www.led-studien.de/wp-content/uploads/2015/10/Lebensdauer-nach-LED-Temperatur.png [16.08.2019] (adaptiert).*
+    prompt: Ermitteln Sie die mittlere Änderungsrate der Lebensdauer bei Erhöhung der Temperatur von 140 °C auf 160 °C.
+    type: number
+    sentence: __1__ Betriebsstunden pro °C
+    correct: [-1600..-1500]
+    solution: |
+      $\dfrac{29\,000 - 60\,000}{160 - 140} = -1\,550$
+      *Toleranzbereich: $[-1\,600; -1\,500]$*
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Begründen Sie, warum es sich bei der in der obigen Abbildung dargestellten Kurve nicht um den Graphen einer Funktion handeln kann.
+    type: self_assessed
+    solution: Bei der dargestellten Kurve handelt es sich nicht um den Graphen einer Funktion, da nicht jedem Argument genau ein Funktionswert zugeordnet wird. (Hier sind der Temperatur 180 °C mehrere Lebensdauer-Werte zugeordnet.)
+    topic: "3.1"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Maß für die Helligkeit einer Lichtquelle ist der sogenannte *Lichtstrom*. Dieser wird in der Einheit Lumen angegeben.
+      Man geht davon aus, dass der maximale Lichtstrom von LEDs durch technische Weiterentwicklung exponentiell ansteigen wird.
+      Dabei gilt: Alle 10 Jahre steigt der maximale Lichtstrom von LEDs auf das 20-Fache.
+
+      Diese Entwicklung kann durch eine Exponentialfunktion $L$ modelliert werden.
+
+      $L(t) = L_0 \cdot a^t$
+      $t$ … Zeit in Jahren
+      $L(t)$ … maximaler Lichtstrom zur Zeit $t$ in Lumen
+      $L_0$ … maximaler Lichtstrom zur Zeit $t = 0$ in Lumen
+      $a$ … positiver Parameter
+    prompt: Berechnen Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.34..1.35]
+    solution: $20 = a^{10} \quad \Rightarrow \quad a = \sqrt[10]{20} = 1,349...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: c2
+    prompt: Interpretieren Sie den Wert des Parameters $a$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der maximale Lichtstrom von LEDs nimmt laut diesem Modell pro Jahr um rund 35 % (bezogen auf den Wert des jeweiligen Vorjahrs) zu.
+    topic: "3.5"
+    suggested: [topic]

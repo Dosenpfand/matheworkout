@@ -1,0 +1,65 @@
+title: Kosmetikartikel
+figures:
+  verteilung: {page: 8, box: [178, 182, 460, 370]}
+  loesung-verteilung: {from: LO, page: 7, box: [178, 366, 460, 553]}
+  boxplots: {page: 9, box: [126, 140, 516, 276]}
+items:
+  - id: a1
+    text: |
+      Ein Parfum wird in bestimmte Fläschchen abgefüllt. Das Füllvolumen wird dabei als annähernd normalverteilt mit der Standardabweichung $\sigma = 1,5$ ml angenommen.
+      In der nachstehenden Abbildung ist der Graph der zugehörigen Verteilungsfunktion dargestellt.
+
+      ![S-förmiger Graph; waagrechte Achse: Füllvolumen von 70 bis 79 ml, senkrechte Achse: Wahrscheinlichkeit von 0 bis 1. Der Graph steigt von 0 bei etwa 71 ml über rund 0,1 bei 73 ml, 0,25 bei 74 ml, 0,5 bei 75 ml, 0,75 bei 76 ml und rund 0,9 bei 77 ml auf 1 bei etwa 79 ml.](fig:verteilung)
+    prompt: Lesen Sie aus der obigen Abbildung den Erwartungswert $\mu$ des Füllvolumens ab.
+    type: number
+    sentence: $\mu =$ __1__ ml
+    correct: [75]
+    topic: "5.6"
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie dasjenige um $\mu$ symmetrische Intervall, in dem das Füllvolumen eines zufällig ausgewählten Fläschchens mit einer Wahrscheinlichkeit von 80 % liegt.
+    type: number
+    sentence: |
+      untere Intervallgrenze: __1__ ml
+      obere Intervallgrenze: __2__ ml
+    correct: [73..73.2, 76.8..77]
+    solution: |
+      $X$ … Füllvolumen in ml
+
+      $P(X \leq a) = 0,1$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 73,077...$
+
+      Intervall: $[73,077...; 76,922...]$
+      *Auch ein Ermitteln mithilfe der Abbildung ist als richtig zu werten.*
+
+      *Toleranzbereich für die untere Intervallgrenze: $[73; 73,2]$*
+      *Toleranzbereich für die obere Intervallgrenze: $[76,8; 77]$*
+    topic: "5.6"
+    suggested: [topic]
+  - id: a3
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass das Füllvolumen eines zufällig ausgewählten Fläschchens höchstens 76 ml beträgt.
+    type: self_assessed
+    solution: "![Eingezeichnet ist die senkrechte Strecke bei 76 ml von der waagrechten Achse bis zum Graphen in der Höhe von etwa 0,75.](fig:loesung-verteilung)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein bestimmter Kosmetikartikel wurde sowohl von männlichen als auch von weiblichen Kunden gekauft.
+
+      Eine Erhebung zum Alter aller Kunden, die diesen Kosmetikartikel gekauft haben, ist in der nachstehenden Abbildung in Form zweier Boxplots zusammengefasst.
+
+      ![Zwei Boxplots über der Achse Alter in Jahren. Männliche Kunden: linkes Ende bei 59, Box von 61 bis 72 mit Strich bei 65, rechtes Ende bei 79. Weibliche Kunden: linkes Ende bei 55, Box von 57 bis 71 mit Strich bei 64, rechtes Ende bei 82.](fig:boxplots)
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die Spannweite des Alters der weiblichen Kunden ist kleiner als diejenige der männlichen Kunden.
+      - Die jüngste Person, die den Kosmetikartikel gekauft hat, ist männlich.
+      - Der Median des Alters der männlichen Kunden ist größer als derjenige der weiblichen Kunden.
+      - Mehr als die Hälfte der weiblichen Kunden ist älter als 65 Jahre.
+      - Das 3. Quartil des Alters der weiblichen Kunden ist größer als dasjenige der männlichen Kunden.
+    correct: [3]
+    topic: "5.2"
+    suggested: [topic]

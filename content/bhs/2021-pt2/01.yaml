@@ -1,0 +1,72 @@
+title: Speerwurf
+figures:
+  wurfbereich: {page: 3, box: [143, 166, 498, 334]}
+  hoehe: {page: 4, box: [165, 94, 478, 234]}
+items:
+  - id: a1
+    text: |
+      Der Wurfbereich beim Speerwurf hat die Form eines Kreissektors (siehe nachstehende nicht maßstabgetreue Abbildung in der Ansicht von oben).
+
+      ![Kreissektor mit dem Mittelpunkt M, dem Radius r, dem Öffnungswinkel α und dem Bogen b. Die waagrechte Symmetrieachse geht durch M und halbiert den Sektor. Der Punkt L liegt auf dem oberen begrenzenden Radius in der Entfernung w von M. Von L führt eine strichlierte Strecke normal zur Symmetrieachse und trifft sie im Punkt P.](fig:wurfbereich)
+
+      $z$ ist die Differenz aus der tatsächlichen Wurfweite $w = \overline{ML}$ und der Streckenlänge $\overline{MP}$.
+    prompt: |
+      Stellen Sie unter Verwendung von $w$ und $\alpha$ eine Formel zur Berechnung von $z$ auf.
+
+      $z =$ ?
+    type: self_assessed
+    solution: $z = w - w \cdot \cos\left(\dfrac{\alpha}{2}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Für die Bogenlänge $b$ des Kreissektors und den Öffnungswinkel $\alpha$ des Kreissektors gilt:
+      $b = 48,08$ m
+      $\alpha = 29°$
+    prompt: Berechnen Sie den Radius $r$ des Kreissektors.
+    type: number
+    sentence: $r =$ __1__ m
+    correct: [94.9..95]
+    solution: |
+      $b = \pi \cdot r \cdot \dfrac{\alpha}{180°}$
+      $r = \dfrac{b \cdot 180°}{\pi \cdot \alpha} = \dfrac{48,08 \cdot 180°}{\pi \cdot 29°} = 94,9...$
+      Der Radius $r$ beträgt rund 95 m.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein Teil des Graphen der Funktion $f$ beschreibt die Flugbahn der Speerspitze bei einem bestimmten Wurf.
+
+      $f(x) = -0,01 \cdot x^2 + 0,7 \cdot x + 1,8 \quad$ mit $\quad x \geq 0$
+      $x$ … horizontale Entfernung vom Abwurfpunkt in m
+      $f(x)$ … Höhe über dem Boden bei der horizontalen Entfernung $x$ in m
+    prompt: Berechnen Sie die horizontale Entfernung vom Abwurfpunkt, in der die Speerspitze bei diesem Wurf auf dem Boden auftrifft.
+    type: number
+    sentence: __1__ m
+    correct: [72.4..72.5]
+    solution: |
+      $f(x) = 0$ *oder* $-0,01 \cdot x^2 + 0,7 \cdot x + 1,8 = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $(x_1 = -2,48\dot{3})$, $x_2 = 72,48\dot{3}$
+      Die Speerspitze trifft in einer horizontalen Entfernung von rund 72,48 m auf dem Boden auf.
+    topic: "2.9"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die quadratische Funktion $h$ beschreibt die Höhe der Speerspitze während eines bestimmten Wurfes in Abhängigkeit von der Zeit $t$ (siehe nachstehende Abbildung).
+
+      ![Nach unten offene Parabel h; waagrechte Achse: Zeit t in s, senkrechte Achse: Höhe h(t) in m. Der Graph beginnt bei t = 0 etwas oberhalb der Zeitachse und endet auf der Zeitachse. Eine strichlierte senkrechte Linie führt vom Scheitelpunkt zur Stelle t₁ auf der Zeitachse.](fig:hoehe)
+    prompt: Ordnen Sie den beiden Satzanfängen jeweils eine Fortsetzung aus A bis D so zu, dass zutreffende Aussagen entstehen.
+    type: match
+    rows:
+      - Die momentane Änderungsrate von $h$ zur Zeit $t$ ist negativ für
+      - Die momentane Änderungsrate von $h$ zur Zeit $t$ ist null für
+    options:
+      - $t = 0$
+      - $t = t_1$
+      - $t < t_1$
+      - $t > t_1$
+    correct: [D, B]
+    topic: "4.2"
+    suggested: [topic]

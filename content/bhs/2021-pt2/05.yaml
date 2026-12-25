@@ -1,0 +1,85 @@
+title: Holzfeuchte und Holztrocknung
+figures:
+  quader: {page: 10, box: [228, 154, 414, 247]}
+  wassergehalt: {page: 11, box: [90, 110, 546, 276]}
+  loesung-punkt: {from: LO, page: 9, box: [93, 54, 549, 222]}
+items:
+  - id: a1
+    text: |
+      Beim Trocknen verkürzen sich die Seitenlängen eines feuchten quaderförmigen Holzstücks.
+
+      ![Schrägbild eines langen, schmalen Quaders mit den Seitenlängen a (Länge), b (Breite) und c (Höhe).](fig:quader)
+
+      $a, b, c$ … Seitenlängen des quaderförmigen Holzstücks in feuchtem Zustand
+
+      In trockenem Zustand ist die Seitenlänge $a$ um 0,5 %, die Seitenlänge $b$ um 10 % und die Seitenlänge $c$ um 5 % kürzer als in feuchtem Zustand.
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Volumens $V$ des quaderförmigen Holzstücks in trockenem Zustand auf. Verwenden Sie dabei die Seitenlängen $a$, $b$ und $c$.
+
+      $V =$ ?
+    type: self_assessed
+    solution: $V = 0,995 \cdot 0,9 \cdot 0,95 \cdot a \cdot b \cdot c = 0,850725 \cdot a \cdot b \cdot c$
+    topic: "1.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie, um wie viel Prozent das Volumen des quaderförmigen Holzstücks in trockenem Zustand kleiner als in feuchtem Zustand ist.
+    type: number
+    sentence: um __1__ %
+    correct: [14.9..15]
+    solution: |
+      $1 - 0,850725 = 0,149275$
+      Das Volumen des Holzstücks ist in trockenem Zustand um rund 14,9 % kleiner als in feuchtem Zustand.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Holzbretter der gleichen Holzsorte mit verschiedenen Dicken trocknen unterschiedlich schnell. Dieser Zusammenhang kann näherungsweise durch die nachstehende Formel beschrieben werden.
+
+      $\dfrac{T}{t} = \left(\dfrac{D}{d}\right)^{1,5}$
+
+      | | Dicke | Trockenzeit |
+      |:---|:---:|:---:|
+      | Holzbrett 1 | $d$ | $t$ |
+      | Holzbrett 2 | $D$ | $T$ |
+    prompt: Kreuzen Sie denjenigen Ausdruck an, der **nicht** dem obigen Zusammenhang entspricht.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{T}{t} = \left(\dfrac{D}{d}\right)^{\frac{3}{2}}$
+      - $\dfrac{T}{t} = \left(\dfrac{d}{D}\right)^{-1,5}$
+      - $\dfrac{T}{t} = \sqrt{\left(\dfrac{D}{d}\right)^3}$
+      - $\dfrac{t}{T} = \left(\dfrac{d}{D}\right)^{-\frac{3}{2}}$
+      - $\dfrac{t}{T} = \left(\dfrac{d}{D}\right)^{1,5}$
+    correct: [4]
+    topic: "2.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im nachstehenden Diagramm ist der Zusammenhang zwischen der relativen Luftfeuchtigkeit $x$ (in Prozent) und dem Wassergehalt $w(x)$ (in Prozent) einer bestimmten Holzsorte bei der Lagerung dargestellt.
+
+      ![Steigender Graph von w; waagrechte Achse: x von 0 bis 100 %, senkrechte Achse: w(x) von 0 bis 30 %. Der Graph beginnt im Ursprung und verläuft durch etwa (25|5), (60|10), (80|15), (90|18) und (95|22). Knapp vor x = 100 verläuft er fast senkrecht über 30 hinaus.](fig:wassergehalt)
+    prompt: |
+      Kennzeichnen Sie im obigen Diagramm denjenigen Punkt $P = (x_0 \mid w(x_0))$, für den gilt:
+
+      $w'(x_0) = 1$
+    type: self_assessed
+    solution: |
+      ![Der Punkt P liegt bei x = 95 auf dem Graphen von w. Die strichlierte Tangente in P hat die Steigung 1, das sind 5 Einheiten nach rechts und 5 Einheiten nach oben.](fig:loesung-punkt)
+
+      *Toleranzbereich für $x_0$: $[92; 97]$*
+    topic: "4.2"
+    suggested: [topic]
+  - id: c2
+    text: Der im obigen Diagramm dargestellte Zusammenhang soll im Intervall $[45; 55]$ mithilfe der Punkte $A = (45 \mid 7,8)$ und $B = (55 \mid 9,4)$ durch eine lineare Funktion modelliert werden.
+    prompt: Stellen Sie eine Gleichung dieser linearen Funktion auf.
+    type: self_assessed
+    solution: |
+      $f(x) = k \cdot x + d$
+      $x$ … relative Luftfeuchtigkeit in %
+      $f(x)$ … Wassergehalt von Holz dieser Holzsorte bei der relativen Luftfeuchtigkeit $x$ in %
+
+      $k = \dfrac{9,4 - 7,8}{55 - 45} = 0,16$
+      $d = 7,8 - 0,16 \cdot 45 = 0,6$
+      $f(x) = 0,16 \cdot x + 0,6$
+    topic: "3.2"
+    suggested: [topic]

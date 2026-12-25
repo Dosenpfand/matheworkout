@@ -1,0 +1,99 @@
+title: Grundstücke
+figures:
+  dreieck: {page: 13, box: [396, 127, 560, 229]}
+  grenze: {page: 13, box: [196, 440, 440, 640]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist ein dreieckiges Grundstück dargestellt.
+
+      ![Dreieck mit den Seitenlängen 16,49 m, 18,44 m und 25,06 m. Der Winkel α liegt zwischen den Seiten mit 16,49 m und 18,44 m.](fig:dreieck)
+    prompt: Begründen Sie mithilfe der gegebenen Seitenlängen, warum der Winkel $\alpha$ der größte Winkel des Dreiecks ist.
+    type: self_assessed
+    solution: Da der Winkel $\alpha$ der längsten Seite des Dreiecks gegenüberliegt, ist er der größte Winkel des Dreiecks.
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a2
+    prompt: Zeigen Sie mithilfe des Satzes von Pythagoras, dass $\alpha$ kein rechter Winkel ist.
+    type: self_assessed
+    solution: |
+      Wäre $\alpha$ ein rechter Winkel, dann müsste der Satz des Pythagoras gelten:
+
+      $16,49^2 + 18,44^2 = 611,9537$
+      $25,06^2 = 628,0036$
+      $611,9537 \neq 628,0036$
+
+      Daher ist $\alpha$ kein rechter Winkel.
+    topic: "2.5"
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie den Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [91.5..92]
+    solution: |
+      $25,06^2 = 18,44^2 + 16,49^2 - 2 \cdot 18,44 \cdot 16,49 \cdot \cos(\alpha)$
+      $\alpha = 91,51...°$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: a4
+    prompt: Berechnen Sie den Flächeninhalt dieses Grundstücks.
+    type: number
+    sentence: $A =$ __1__ m²
+    correct: [151.9..152]
+    solution: |
+      $A = \dfrac{18,44 \cdot 16,49}{2} \cdot \sin(\alpha) = 151,984...$
+      Der Flächeninhalt dieses Grundstücks beträgt rund 151,98 m².
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein anderes dreieckiges Grundstück wird erweitert.
+      Die neue Grenze soll nun nicht mehr direkt vom Koordinatenursprung zum Punkt $C$ verlaufen, sondern über die beiden markierten Punkte $P_1$ und $P_2$ (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x und y in m. Das graue Dreieck hat die Eckpunkte (0|0), (4|16) und C = (22|12). Die Seite von (0|0) nach C ist strichliert und mit „alte Grenze“ beschriftet. Unterhalb davon sind die Punkte P₁ = (12|2) und P₂ = (18|6) markiert.](fig:grenze)
+
+      Der Verlauf dieser neuen Grenze soll durch den Graphen einer Polynomfunktion $f$ mit $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ beschrieben werden.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten von $f$.
+    type: self_assessed
+    solution: |
+      I: $f(0) = 0$
+      II: $f(12) = 2$
+      III: $f(18) = 6$
+      IV: $f(22) = 12$
+
+      *oder:*
+
+      I: $a \cdot 0^3 + b \cdot 0^2 + c \cdot 0 + d = 0$
+      II: $a \cdot 12^3 + b \cdot 12^2 + c \cdot 12 + d = 2$
+      III: $a \cdot 18^3 + b \cdot 18^2 + c \cdot 18 + d = 6$
+      IV: $a \cdot 22^3 + b \cdot 22^2 + c \cdot 22 + d = 12$
+    topic: B_P_3.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie die Koeffizienten von $f$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+    correct: [0.0025..0.00253, -0.048..-0.0479, 0.378..0.38, 0]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = \dfrac{1}{396} = 0,00252...$
+      $b = -\dfrac{19}{396} = -0,0479...$
+      $c = \dfrac{25}{66} = 0,378...$
+      $d = 0$
+    topic: B_P_3.1
+    suggested: [topic, range]
+  - id: b3
+    prompt: Berechnen Sie, um wie viele Quadratmeter der Flächeninhalt des Grundstücks durch die Erweiterung zunimmt.
+    type: number
+    sentence: um __1__ m²
+    correct: [62.7..63]
+    solution: |
+      $A = \dfrac{22 \cdot 12}{2} - \displaystyle\int_0^{22} f(x)\,\mathrm{d}x = 62,7...$
+      Der Flächeninhalt des Grundstücks nimmt durch die Erweiterung um rund 63 m² zu.
+    topic: "4.8"
+    suggested: [topic, range]
