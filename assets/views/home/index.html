@@ -102,12 +102,4 @@
     <span class="more-achievements" aria-hidden="true">{% for name in more_achievements %}<img class="achievement is-locked" src="/static/img/achievements/{{ name }}.png" alt="" loading="lazy">{% endfor %}</span>
   </div>
 </div></section>
-<section class="band is-white"><div class="container">
-  <h2 class="mb-4">Videos zum Kennenlernen</h2>
-  <div class="row g-4">
-    <div class="col-lg-4"><h3 class="h5">Was ist matheworkout?</h3>{% set embed = "S8RLHKugo1I" %}{% include "pages/video.html" %}</div>
-    <div class="col-lg-4"><h3 class="h5">Für Schüler:innen</h3>{% set embed = "mJFkMYANFfM" %}{% include "pages/video.html" %}</div>
-    <div class="col-lg-4"><h3 class="h5">Für Lehrer:innen</h3>{% set embed = "dI8IrB1BaEk" %}{% include "pages/video.html" %}</div>
-  </div>
-</div></section>
 {% endblock content %}
