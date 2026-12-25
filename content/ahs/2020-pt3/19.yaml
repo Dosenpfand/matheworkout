@@ -1,0 +1,15 @@
+title: Boxplot und statistische Kennzahlen
+text: Aus einem Boxplot (Kastenschaubild) können bestimmte statistische Kennzahlen ermittelt werden.
+items:
+  - prompt: Kreuzen Sie die beiden statistischen Kennzahlen an, die aus einem Boxplot im Allgemeinen **nicht** ermittelt werden können.
+    type: choice
+    pick: 2
+    options:
+      - Median
+      - arithmetisches Mittel
+      - Modus
+      - Spannweite
+      - Maximum
+    correct: [2, 3]
+    topic: WS 1.1
+    suggested: [topic]

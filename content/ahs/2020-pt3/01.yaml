@@ -1,0 +1,17 @@
+title: Dreieck verschieben
+text: |
+  In der nachstehenden Abbildung sind ein Dreieck mit den Eckpunkten $A$, $B$ und $C$ sowie der Punkt $A_1$ dargestellt. Die gekennzeichneten Punkte haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von 0 bis 8, senkrecht y von 0 bis 6. Eingezeichnet sind das Dreieck mit den Eckpunkten A = (2|1), B = (6|2) und C = (3|5) sowie der Punkt A₁ = (4|2).](fig:dreieck)
+
+  Das Dreieck soll so um den Vektor $\overrightarrow{AA_1}$ verschoben werden, dass die Punkte $A$, $B$ und $C$ in die Punkte $A_1$, $B_1$ und $C_1$ übergehen.
+figures:
+  dreieck: {page: 3, box: [170, 180, 450, 385]}
+items:
+  - prompt: Ermitteln Sie die Koordinaten des Punktes $C_1$.
+    type: number
+    sentence: $C_1 = ($ __1__ $|$ __2__ $)$
+    correct: [5, 6]
+    solution: $C_1 = (5\,|\,6)$
+    topic: AG 3.3
+    suggested: [topic]

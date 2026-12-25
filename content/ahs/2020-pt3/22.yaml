@@ -1,0 +1,12 @@
+title: Defekte Geräte
+text: "Erfahrungsgemäß sind 2,5 % der Geräte, die von einem bestimmten Unternehmen geliefert werden, defekt. Die binomialverteilte Zufallsvariable $X$ gibt die Anzahl der defekten Geräte in einer Zufallsstichprobe vom Umfang $n$ an. Für den Erwartungswert gilt: $E(X) = 20$."
+items:
+  - prompt: Berechnen Sie den Umfang $n$ der Zufallsstichprobe.
+    type: number
+    sentence: $n =$ __1__
+    correct: [800]
+    solution: |
+      $20 = n \cdot 0,025$
+      $n = 800$
+    topic: WS 3.2
+    suggested: [topic]

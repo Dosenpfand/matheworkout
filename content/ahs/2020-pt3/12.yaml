@@ -1,0 +1,22 @@
+title: Winkelfunktion
+text: Gegeben ist die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = 3 \cdot \cos(x)$. Diese Funktion soll in der Form $x \mapsto a \cdot \sin(x + b)$ dargestellt werden ($a, b \in \mathbb{R}$).
+items:
+  - prompt: |
+      Geben Sie für $a$ und $b$ jeweils einen passenden Wert an.
+
+      $a =$ ?
+      $b =$ ?
+    type: self_assessed
+    solution: |
+      $a = 3$
+      $b = \dfrac{\pi}{2}$
+
+      *oder:*
+
+      $a = -3$
+      $b = -\dfrac{\pi}{2}$
+
+      *Bei der Angabe $a = 3$ sind für die Angabe von $b$ alle Werte $\dfrac{\pi}{2} + 2 \cdot k \cdot \pi$ mit $k \in \mathbb{Z}$ und auch alle Werte $90° + k \cdot 360°$ mit $k \in \mathbb{Z}$ als richtig zu werten.*
+      *Bei der Angabe $a = -3$ sind für die Angabe von $b$ alle Werte $\dfrac{3 \cdot \pi}{2} + 2 \cdot k \cdot \pi$ mit $k \in \mathbb{Z}$ und auch alle Werte $270° + k \cdot 360°$ mit $k \in \mathbb{Z}$ als richtig zu werten.*
+    topic: FA 6.5
+    suggested: [topic]

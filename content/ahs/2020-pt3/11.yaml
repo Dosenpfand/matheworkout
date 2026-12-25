@@ -1,0 +1,20 @@
+title: Halbwertszeit
+text: |
+  Das radioaktive Isotop ¹³⁷Cs (Cäsium) hat eine Halbwertszeit von etwa 30 Jahren.
+
+  Die Funktion $f$ gibt in Abhängigkeit von der Zeit $t$ an, wie viel Prozent der Ausgangsmenge an ¹³⁷Cs noch vorhanden sind ($t$ in Jahren, $f(t)$ in % der Ausgangsmenge).
+  Die zum Zeitpunkt $t = 0$ vorhandene Menge an ¹³⁷Cs wird als *Ausgangsmenge* bezeichnet.
+figures:
+  koordinatensystem: {page: 13, box: [215, 288, 410, 550]}
+  loesung: {from: LO, page: 14, box: [215, 165, 410, 430]}
+items:
+  - prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem im Zeitintervall $[0;\ 60]$ den Graphen von $f$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter, waagrecht t in Jahren von 0 bis 60 in Zehnerschritten, senkrecht f(t) in % der Ausgangsmenge von 0 bis 100 in Zehnerschritten.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f fällt immer flacher werdend und verläuft durch die Punkte (0|100), (30|50) und (60|25).](fig:loesung)
+
+      *Der Graph muss eine Exponentialfunktion darstellen und durch die Punkte $(0\,|\,100)$, $(30\,|\,50)$ und $(60\,|\,25)$ verlaufen.*
+    topic: FA 5.5

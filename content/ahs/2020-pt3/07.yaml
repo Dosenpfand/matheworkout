@@ -1,0 +1,19 @@
+title: Geografische Breite
+text: |
+  Die Erde hat annähernd die Gestalt einer Kugel mit dem Radius $6\,370$ km.
+  In der unten stehenden Abbildung ist die Nordhalbkugel der Erde grau markiert. Auf der Nordhalbkugel wird die geografische Breite $\varphi$ vom Äquator nach Norden gemessen, wobei $0° \leq \varphi \leq 90°$ gilt.
+
+  ![Erdkugel mit Nordpol oben und Südpol unten, die obere Hälfte ist grau. Waagrecht um die Kugel verlaufen der mit 0° beschriftete Äquator und mehrere Breitenkreise, die zu den Polen hin kleiner werden. Der Winkel φ liegt im Kugelmittelpunkt zwischen dem Radius zum Äquator und dem Radius zu einem Punkt eines nördlichen Breitenkreises.](fig:erde)
+
+  Für den Radius $r$ (in km) eines Breitenkreises (zur geografischen Breite $\varphi$) gilt:
+  $r = 6\,370 \cdot \cos(\varphi)$
+figures:
+  erde: {page: 9, box: [170, 213, 410, 395]}
+items:
+  - prompt: Geben Sie das kleinstmögliche Intervall $W$ an, das alle Werte von $r$ enthält.
+    type: number
+    sentence: $W = [$ __1__ ; __2__ $]$
+    correct: [0, 6370]
+    solution: $W = [0;\ 6\,370]$
+    topic: AG 4.2
+    suggested: [topic]

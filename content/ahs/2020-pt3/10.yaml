@@ -1,0 +1,16 @@
+title: Polynomfunktion
+text: Zwischen dem Grad einer Polynomfunktion und der Anzahl der reellen Nullstellen, der lokalen Extremstellen und der Wendestellen besteht ein Zusammenhang.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Jede Polynomfunktion __1__ hat __2__.
+    options:
+      - - 4\. Grades
+        - 5\. Grades
+        - 6\. Grades
+      - - mindestens zwei verschiedene lokale Extremstellen
+        - mindestens zwei verschiedene reelle Nullstellen
+        - mindestens eine Wendestelle
+    correct: [2, 3]
+    topic: FA 4.4
+    suggested: [topic]

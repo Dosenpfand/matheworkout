@@ -1,0 +1,17 @@
+title: Wahrscheinlichkeiten
+text: |
+  Die Zufallsvariable $X$ kann ausschließlich die Werte 0, 1, 2 und 3 annehmen.
+  Es gilt: $P(X = 1) = 0,1$ und $P(X > 1) = 0,6$.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $P(X \leq 2) = 0,3$
+      - $P(X < 2) = 0,4$
+      - $P(X = 0) = 0$
+      - $P(X \geq 0) = 0,9$
+      - $P(X \geq 1) = 0,7$
+    correct: [2, 5]
+    topic: WS 3.1
+    suggested: [topic]

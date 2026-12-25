@@ -1,0 +1,9 @@
+title: Parameterdarstellung
+text: "Gegeben ist eine Gerade $g$ mit der Parameterdarstellung $g\\colon X = A + t \\cdot \\overrightarrow{AB}$ mit $t \\in \\mathbb{R}$."
+items:
+  - prompt: Bestimmen Sie $t$ so, dass $X = B$ gilt.
+    type: number
+    sentence: $t =$ __1__
+    correct: [1]
+    solution: $t = 1$
+    topic: AG 3.4

@@ -1,0 +1,103 @@
+title: Tee
+text: Tee ist weltweit eines der meistkonsumierten Getränke.
+items:
+  - id: a1
+    text: |
+      Modellhaft wird angenommen, dass der Pro-Kopf-Verbrauch von Tee in Österreich jedes Jahr im Vergleich zum jeweiligen Vorjahr um den gleichen Prozentsatz steigt.
+
+      Unter dieser Annahme gibt die Funktion $f$ den jährlichen Pro-Kopf-Verbrauch von Tee in Österreich ab 2016 in Abhängigkeit von der Zeit $t$ an ($t$ in Jahren, $f(t)$ in Litern).
+    prompt: Geben Sie an, um welchen Funktionstyp es sich bei $f$ handelt.
+    type: self_assessed
+    solution: Exponentialfunktion
+    topic: FA 1.9
+  - id: a2
+    text: |
+      Der jährliche Pro-Kopf-Verbrauch von Tee lag in Österreich im Jahr 2016 bei 33 L. Der Anteil des Tees, der in Österreich im Jahr 2016 mittels Teebeuteln zubereitet wurde, beträgt 95 %.
+
+      Es werden folgende Annahmen getroffen:
+
+      - Der Pro-Kopf-Verbrauch von Tee in Österreich steigt seit dem Jahr 2016 jedes Jahr im Vergleich zum jeweiligen Vorjahr um 2 %.
+      - Der Anteil des Tees, der in Österreich jedes Jahr mittels Teebeuteln zubereitet wird, bleibt gleich.
+    prompt: Geben Sie an, wie viele Liter Tee im Jahr 2026 unter den oben angeführten Annahmen pro Kopf in Österreich mittels Teebeuteln zubereitet werden.
+    type: number
+    sentence: __1__ L
+    correct: [38..38.3]
+    solution: |
+      $33 \cdot 1,02^{10} \cdot 0,95 = 38,21...$
+
+      In Österreich werden im Jahr 2026 pro Kopf ca. 38,2 L Tee mittels Teebeuteln zubereitet.
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der weltweit größte Teeproduzent ist China. Die nachstehende Tabelle gibt die Menge des in China produzierten Tees in Millionen Tonnen für einige Jahre im Zeitraum von 2011 bis 2017 an.
+
+      | Jahr | 2011 | 2013 | 2015 | 2017 |
+      |:---|:---:|:---:|:---:|:---:|
+      | Menge des in China produzierten Tees in Millionen Tonnen | 1,55 | 1,85 | 2,23 | 2,55 |
+
+      *Quelle: https://de.statista.com/statistik/daten/studie/29847/umfrage/produktion-von-tee-nach-erzeugerlaendern-seit-2006/ [28.08.2018].*
+
+      Die Menge des in China produzierten Tees soll in Abhängigkeit von der Zeit $t$ ab dem Jahr 2011 näherungsweise durch eine lineare Funktion $g$ beschrieben werden ($t$ in Jahren ab dem Jahr 2011, $g(t)$ in Millionen Tonnen).
+    prompt: |
+      Geben Sie unter Verwendung der Daten aus den Jahren 2011 und 2017 eine Funktionsgleichung für $g$ an.
+
+      $g(t) =$ ?
+    type: self_assessed
+    solution: |
+      $g(0) = 1,55$, $g(6) = 2,55$
+
+      $g(t) = \dfrac{1}{6} \cdot t + 1,55$
+
+      *Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    text: In den Jahren 2013 und 2015 gibt es jeweils eine Abweichung zwischen den Funktionswerten von $g$ und den Werten aus der obigen Tabelle.
+    prompt: Geben Sie an, in welchem der Jahre 2013 und 2015 der Betrag der absoluten Abweichung zwischen dem Funktionswert von $g$ und dem zugehörigen Wert aus der obigen Tabelle größer ist. Ermitteln Sie für das angegebene Jahr ebenso den Betrag der absoluten Abweichung.
+    type: number
+    sentence: |
+      Jahr: __1__
+      Betrag der absoluten Abweichung: __2__ Millionen Tonnen
+    correct: [2013, 0.03..0.034]
+    solution: |
+      Jahr: 2013
+      Betrag der absoluten Abweichung: $0,0\dot{3}$ Millionen Tonnen
+    topic: FA 2.5
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Heißer Tee kühlt bei niedrigerer Umgebungstemperatur ab.
+
+      Die Temperatur $T(t)$ des Tees $t$ Minuten nach Beginn des Abkühlungsprozesses kann bei einer Anfangstemperatur $T_0$ und einer konstanten Umgebungstemperatur $T_U$ durch die nachstehende Funktionsgleichung näherungsweise beschrieben werden.
+
+      $T(t) = (T_0 - T_U) \cdot e^{-k \cdot t} + T_U$ mit $k \in \mathbb{R}^+$ ($t$ in Minuten, $T_U$ in °C, $T_0$ in °C, $T(t)$ in °C)
+
+      Eine Tasse mit Tee mit der Anfangstemperatur $T_0 = 90$ °C wird in einen Raum mit einer konstanten Umgebungstemperatur von $T_U = 20$ °C gestellt. Der Tee ist nach 10 Minuten auf eine Temperatur von 65 °C abgekühlt.
+    prompt: Ermitteln Sie $k$.
+    type: number
+    sentence: $k =$ __1__ min⁻¹
+    correct: [0.044..0.0442]
+    solution: |
+      $65 = 70 \cdot e^{-k \cdot 10} + 20$
+
+      $k = \dfrac{\ln\left(\frac{45}{70}\right)}{-10} = 0,0441...$
+
+      $k \approx 0,044$ min⁻¹
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: c2
+    text: Nehmen Sie an, dass der ermittelte Wert von $k$ sowohl für den Abkühlungsprozess eines Tees mit einer Anfangstemperatur von 90 °C als auch für den Abkühlungsprozess eines anderen Tees mit einer Anfangstemperatur von 70 °C gilt.
+    prompt: Geben Sie an, bei welcher Umgebungstemperatur $T_U$ beide Tees in der gleichen Zeit auf die Hälfte des Wertes ihrer jeweiligen Anfangstemperatur (in °C) abkühlen.
+    type: number
+    sentence: $T_U =$ __1__ °C
+    correct: [0]
+    solution: |
+      $45 = (90 - T_U) \cdot e^{-k \cdot t} + T_U$
+      $35 = (70 - T_U) \cdot e^{-k \cdot t} + T_U$
+
+      $\Rightarrow \dfrac{45 - T_U}{90 - T_U} = \dfrac{35 - T_U}{70 - T_U}$
+
+      $\Rightarrow T_U = 0$ °C
+    topic: FA 5.5
+    suggested: [topic]

@@ -1,0 +1,13 @@
+title: Wahlprognose
+text: Vor einer bestimmten Wahl nahmen 500 Personen, die zufällig und unabhängig voneinander ausgewählt worden waren, an einer Umfrage teil. Von diesen Personen gaben 35 % an, dass sie Partei $A$ wählen werden. Als Ergebnis der Umfrage wurde das um diesen relativen Anteil symmetrische $\gamma$-Konfidenzintervall $[0,315;\ 0,385]$ für den unbekannten Anteil der Partei-$A$-Wähler/innen angegeben. Für die Berechnung dieses Konfidenzintervalls wurde eine die Binomialverteilung approximierende Normalverteilung verwendet.
+items:
+  - prompt: Ermitteln Sie $\gamma$.
+    type: number
+    sentence: $\gamma =$ __1__
+    correct: [0.898..0.9]
+    solution: |
+      $0,35 + z \cdot \sqrt{\dfrac{0,35 \cdot 0,65}{500}} = 0,385$
+
+      $z = 1,640... \Rightarrow \gamma \approx 90\,\%$
+    topic: WS 4.1
+    suggested: [range]

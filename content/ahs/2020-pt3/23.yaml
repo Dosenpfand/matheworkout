@@ -1,0 +1,16 @@
+title: Schokoladefiguren
+text: |
+  Erfahrungsgemäß ist 1 % der in einer bestimmten Schokoladefabrik produzierten Schokoladefiguren fehlerhaft.
+  Bei einer bestimmten Qualitätskontrolle werden 500 Schokoladefiguren zufällig ausgewählt, wobei jede Schokoladefigur – unabhängig von den anderen Schokoladefiguren – mit der gleichen Wahrscheinlichkeit (von 1 %) fehlerhaft ist.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit dafür, dass bei dieser Qualitätskontrolle höchstens 2 Schokoladefiguren fehlerhaft sind.
+    type: number
+    sentence: __1__
+    correct: [0.12..0.124]
+    solution: |
+      $X$ … Anzahl der fehlerhaften Schokoladefiguren
+
+      Die Zufallsvariable $X$ ist binomialverteilt mit den Parametern $n = 500$ und $p = 0,01$:
+      $P(X \leq 2) = P(X = 0) + P(X = 1) + P(X = 2) = 0,1233...$
+    topic: WS 3.2
+    suggested: [range]

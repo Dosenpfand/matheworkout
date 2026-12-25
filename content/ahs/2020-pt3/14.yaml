@@ -1,0 +1,16 @@
+title: Experiment
+text: |
+  Bei einem Experiment wurde die Temperatur einer bestimmten Flüssigkeit (in °C) zu verschiedenen Zeitpunkten gemessen.
+  Die nachstehende Abbildung zeigt das jeweilige Messergebnis 20 min bzw. 30 min nach Beobachtungsbeginn.
+
+  ![Koordinatensystem mit Gitter, waagrecht die Zeit nach Beobachtungsbeginn in min von 0 bis 45 in Fünferschritten, senkrecht die Temperatur der Flüssigkeit in °C von 0 bis 80 in Zehnerschritten. Eingezeichnet sind die Punkte (20|62) und (30|73).](fig:messwerte)
+figures:
+  messwerte: {page: 16, box: [155, 211, 470, 516]}
+items:
+  - prompt: Berechnen Sie die mittlere Änderungsrate der Temperatur der Flüssigkeit im Zeitintervall [20 min; 30 min].
+    type: number
+    sentence: "mittlere Änderungsrate: __1__ °C/min"
+    correct: [1.1]
+    solution: "mittlere Änderungsrate: 1,1 °C/min"
+    topic: AN 1.3
+    suggested: [topic]

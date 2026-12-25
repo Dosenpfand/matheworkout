@@ -1,0 +1,19 @@
+title: Leiter
+text: |
+  Eine Leiter lehnt an einer senkrechten Mauer.
+  Die Leiter liegt in 6 m Höhe an der Mauer an und schließt mit der Mauer einen Winkel von 20° ein. Dieser Sachverhalt wird durch die nachstehende (nicht maßstabgetreue) Abbildung veranschaulicht.
+
+  ![Rechtwinkeliges Dreieck: Der Boden ist waagrecht, rechts steht senkrecht dazu die Mauer, zwischen Boden und Mauer ist ein rechter Winkel eingezeichnet. Die Leiter führt schräg vom Boden nach rechts oben zur Mauer.](fig:leiter)
+figures:
+  leiter: {page: 8, box: [460, 120, 570, 235]}
+items:
+  - prompt: Berechnen Sie die Länge der Leiter.
+    type: number
+    sentence: __1__ m
+    correct: [6.38..6.4]
+    solution: |
+      $\dfrac{6}{\cos(20°)} = 6,385...$
+
+      Die Länge der Leiter beträgt ca. 6,39 m.
+    topic: AG 4.1
+    suggested: [range]

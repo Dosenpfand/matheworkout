@@ -1,0 +1,88 @@
+title: Müsliriegel
+text: |
+  Ein neuer Müsliriegel steht vor der Markteinführung. Der Hersteller dieses Müsliriegels produziert $100\,000$ Stück davon.
+
+  Auf allen Verpackungen der Müsliriegel wird die Möglichkeit von Sofortgewinnen angekündigt. Die jeweilige Höhe des Sofortgewinns kann man nach dem Öffnen der Verpackung auf deren Innenseite ablesen. Der Hersteller des Müsliriegels gibt an:
+
+  Es werden
+
+  - $9\,000$ Sofortgewinne zu je € 2
+  - 900 Sofortgewinne zu je € 5
+  - 100 Sofortgewinne zu je € 65
+
+  ausgezahlt.
+
+  Alle produzierten Müsliriegel werden an Geschäfte geliefert. Die Verteilung der Müsliriegel erfolgt nach dem Zufallsprinzip.
+items:
+  - id: a1
+    text: |
+      Unter Berücksichtigung aller Produktionskosten kostet jeder der $100\,000$ Müsliriegel in der Produktion durchschnittlich € 1.
+
+      Der Verkaufspreis eines Müsliriegels soll so festgelegt werden, dass für den Hersteller ein Gewinn von mindestens € 80.000 erzielt wird, wenn nach dem Verkauf aller Müsliriegel alle Sofortgewinne ausgezahlt werden müssen.
+      Alle Müsliriegel haben den gleichen Verkaufspreis.
+    prompt: Ermitteln Sie den unter diesen Voraussetzungen kleinstmöglichen Verkaufspreis $p$ des Müsliriegels.
+    type: number
+    sentence: $p =$ € __1__
+    correct: [2.09]
+    solution: |
+      $G(x)$ … Gewinn bei einer Produktion von $x$ Müsliriegeln
+
+      $G(100\,000) = p \cdot 100\,000 - 100\,000 - (9\,000 \cdot 2 + 900 \cdot 5 + 100 \cdot 65)$
+      $G(100\,000) = 80\,000 \Rightarrow p =$ € 2,09
+    topic: AG 2.2
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie an, um wie viel Prozent der kleinstmögliche Verkaufspreis $p$ gesenkt werden kann, wenn man die Müsliriegel ohne Gewinnspiel verkauft und der Gewinn trotzdem mindestens € 80.000 ausmachen soll.
+    type: number
+    sentence: um __1__ %
+    correct: [13.8..14]
+    solution: |
+      $p_1 \cdot 100\,000 - 100\,000 = 80\,000 \Rightarrow p_1 =$ € 1,80
+
+      $\dfrac{0,29}{2,09} = 0,1387... \approx 13,9\,\%$
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: b1
+    text: Die Zufallsvariable $X$ beschreibt die Höhe des ausgezahlten Sofortgewinns pro gekauften Müsliriegel.
+    prompt: Ermitteln Sie den Erwartungswert $E(X)$.
+    type: number
+    sentence: $E(X) =$ € __1__
+    correct: [0.29]
+    solution: |
+      $E(X) = 0,09 \cdot 2 + 0,009 \cdot 5 + 0,001 \cdot 65$
+      $E(X) =$ € 0,29
+    topic: WS 3.1
+    suggested: [topic]
+  - id: b2
+    text: Ein Kunde kauft 4 Müsliriegel.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, mit der der Kunde mindestens einen Sofortgewinn erzielt.
+    type: number
+    sentence: __1__
+    correct: [0.34..0.344]
+    solution: |
+      $1 - \dfrac{90\,000}{100\,000} \cdot \dfrac{89\,999}{99\,999} \cdot \dfrac{89\,998}{99\,998} \cdot \dfrac{89\,997}{99\,997} = 0,3439...$
+
+      *Die näherungsweise Berechnung mit $1 - 0,9^4$ ist ebenfalls als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Aus Erfahrung weiß man, dass 95 % der Müsliriegel eine vorgegebene Mindestmasse haben.
+
+      Eine Zufallsstichprobe von $1\,000$ Müsliriegeln wird ausgewählt. Die binomialverteilte Zufallsvariable $Y$ beschreibt dabei die Anzahl der Müsliriegel in dieser Zufallsstichprobe, die die vorgegebene Mindestmasse haben.
+    prompt: Ermitteln Sie die Standardabweichung $\sigma(Y)$ der Zufallsvariablen $Y$.
+    type: number
+    sentence: $\sigma(Y) =$ __1__
+    correct: [6.89..6.9]
+    solution: $\sigma(Y) = \sqrt{1\,000 \cdot 0,95 \cdot (1 - 0,95)} = 6,892...$
+    topic: WS 3.2
+    suggested: [topic, range]
+  - id: c2
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung im gegebenen Kontext.
+
+      $P(Y \geq 933) \approx 0,99$
+    type: self_assessed
+    solution: Die Wahrscheinlichkeit, dass mindestens 933 Müsliriegel die vorgegebene Mindestmasse haben, beträgt ca. 99 %.
+    topic: WS 3.2
+    suggested: [topic]

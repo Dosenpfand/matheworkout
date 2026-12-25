@@ -1,0 +1,10 @@
+title: Quadratische Gleichung
+text: Für $a \in \mathbb{R} \setminus \{0\}$ ist die quadratische Gleichung $(a \cdot x + 7)^2 = 25$ in $x \in \mathbb{R}$ gegeben.
+items:
+  - prompt: Geben Sie alle $a \in \mathbb{R} \setminus \{0\}$ an, für die $x = -4$ eine Lösung der gegebenen quadratischen Gleichung ist.
+    type: self_assessed
+    solution: |
+      $(-4 \cdot a + 7)^2 = 25 \Rightarrow -4 \cdot a + 7 = \pm 5 \Rightarrow a_{1,2} = \dfrac{\pm 5 - 7}{-4}$
+
+      $\Rightarrow a_1 = \dfrac{1}{2}$, $a_2 = 3$
+    topic: AG 2.3

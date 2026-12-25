@@ -1,0 +1,17 @@
+title: Stammfunktionen
+text: Gegeben ist eine Stammfunktion $F$ einer Polynomfunktion $f\colon \mathbb{R} \to \mathbb{R}$.
+items:
+  - prompt: |
+      Zwei der nachstehenden Funktionen $G_1$ bis $G_5$ sind für alle $c \in \mathbb{R} \setminus \{0\}$ jedenfalls auch Stammfunktionen von $f$.
+      Kreuzen Sie die beiden zutreffenden Funktionen an.
+    type: choice
+    pick: 2
+    options:
+      - $G_1 = c \cdot F$
+      - $G_2 = c + F$
+      - $G_3 = F - c$
+      - $G_4 = c - F$
+      - $G_5 = \dfrac{F}{c}$
+    correct: [2, 3]
+    topic: AN 3.1
+    suggested: [topic]

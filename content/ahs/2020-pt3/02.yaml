@@ -1,0 +1,19 @@
+title: Lösung einer Gleichung
+text: |
+  Nachstehend ist eine Gleichung in $x \in \mathbb{R}$ gegeben.
+
+  $\sqrt{2 \cdot x - 6} = a$ mit $a \in \mathbb{R}_0^+$
+items:
+  - prompt: Kreuzen Sie dasjenige Intervall an, das für alle Werte von $a \in \mathbb{R}_0^+$ die Lösung der gegebenen Gleichung enthält.
+    type: choice
+    pick: 1
+    options:
+      - $(-\infty;\ -3]$
+      - $[3;\ \infty)$
+      - $[-3;\ 0)$
+      - $[0;\ 3)$
+      - $[-6;\ -3)$
+      - $[3;\ 6]$
+    correct: [2]
+    topic: AG 2.1
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Arbeit bei der Dehnung einer Schraubenfeder
+text: |
+  Eine Schraubenfeder mit der Federkonstanten $k = 40$ N/m wird aus der Gleichgewichtslage $s_0 = 0$ m um $h = 0,08$ m gedehnt.
+  Die dabei verrichtete Arbeit $W$ (in Joule) wird mithilfe des nachstehenden Ausdrucks berechnet.
+
+  $W = \displaystyle\int_{s_0}^{s_0 + h} k \cdot s\,\mathrm{d}s$
+items:
+  - prompt: Berechnen Sie die bei der oben beschriebenen Dehnung verrichtete Arbeit.
+    type: number
+    sentence: $W =$ __1__ Joule
+    correct: [0.128]
+    solution: |
+      $W = \displaystyle\int_0^{0,08} 40 \cdot s\,\mathrm{d}s = 20 \cdot s^2\,\Big|_0^{0,08} = 0,128$
+
+      $\Rightarrow W = 0,128$ Joule
+    topic: AN 4.2

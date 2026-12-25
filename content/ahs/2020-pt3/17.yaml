@@ -1,0 +1,25 @@
+title: Fläche zwischen Graph und $x$-Achse
+text: |
+  Gegeben ist eine Potenzfunktion $f\colon [0;\ 15] \to \mathbb{R}^+$.
+  Der Inhalt $A$ derjenigen Fläche, die vom Graphen von $f$, von der $x$-Achse und von den beiden Geraden $x = 0$ und $x = 15$ begrenzt wird, kann durch den nachstehenden Ausdruck $U$ näherungsweise berechnet werden.
+
+  $U = 5 \cdot (f(0) + f(5) + f(10))$
+
+  In der nachstehenden Abbildung sind der Graph von $f$ und – grau markiert – die Fläche, deren Inhalt durch den Ausdruck $U$ berechnet wird, dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von 0 bis 15, senkrecht f(x) von 0 bis 7. Der Graph von f steigt immer flacher werdend und verläuft ungefähr durch die Punkte (0|2), (5|4,2), (10|5,2) und (15|5,9). Grau markiert sind drei Rechtecke, die auf der x-Achse stehen: von 0 bis 5 mit der Höhe 2, von 5 bis 10 mit der Höhe 4,2 und von 10 bis 15 mit der Höhe 5,2.](fig:flaeche)
+figures:
+  flaeche: {page: 19, box: [130, 285, 495, 480]}
+items:
+  - prompt: Kreuzen Sie die beiden Ausdrücke an, mit denen der Flächeninhalt $A$ besser als mit dem Ausdruck $U$ angenähert werden kann.
+    type: choice
+    pick: 2
+    options:
+      - $5 \cdot (f(0) + f(5) + f(10) + f(15))$
+      - $2,5 \cdot (f(0) + f(2,5) + f(5) + f(7,5) + f(10) + f(12,5))$
+      - $\displaystyle\int_0^{15} f(x)\,\mathrm{d}x$
+      - $f(0) \cdot 15$
+      - $f(15) \cdot 5$
+    correct: [2, 3]
+    topic: AN 4.1
+    suggested: [topic]

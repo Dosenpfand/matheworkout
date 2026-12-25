@@ -1,0 +1,38 @@
+title: Eigenschaften von Funktionen
+text: Gegeben sind vier Funktionsgleichungen der reellen Funktionen $f_1$ bis $f_4$ (mit $a, b \in \mathbb{R}^+$ und $b < 1$) und sechs Listen mit Eigenschaften von Funktionen.
+items:
+  - prompt: Ordnen Sie den vier Funktionsgleichungen jeweils die zugehörige Liste (aus A bis F) zu.
+    type: match
+    rows:
+      - $f_1(x) = a \cdot b^x$
+      - $f_2(x) = a \cdot x + b$
+      - $f_3(x) = a \cdot \sin(b \cdot x)$
+      - $f_4(x) = a \cdot x^3 + b$
+    options:
+      - |
+        – kein Monotoniewechsel
+        – konstante Steigung
+        – kein Krümmungswechsel
+      - |
+        – genau eine lokale Extremstelle $x_0$
+        – symmetrisch zur Geraden $x = x_0$
+        – maximal zwei Nullstellen
+      - |
+        – unendlich viele lokale Extremstellen
+        – unendlich viele Wendestellen
+        – keine Asymptote
+      - |
+        – nur für $x \in [0;\ \infty)$ definierbar
+        – überall rechtsgekrümmt (negativ gekrümmt)
+        – keine lokalen Extrem- oder Wendestellen
+      - |
+        – keine lokale Extremstelle
+        – genau eine Nullstelle
+        – genau eine Wendestelle
+      - |
+        – kein Monotoniewechsel
+        – die $x$-Achse ist Asymptote
+        – kein Krümmungswechsel
+    correct: [F, A, C, E]
+    topic: FA 1.9
+    suggested: [topic]

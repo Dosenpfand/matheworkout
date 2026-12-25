@@ -1,0 +1,93 @@
+title: Erderwärmung
+text: |
+  Unter *globaler Mitteltemperatur* versteht man die über die gesamte Erdoberfläche gemittelte Temperatur in einem bestimmten Zeitraum unter bestimmten Bedingungen.
+
+  Die Entwicklung der globalen Mitteltemperatur kann mithilfe von Klimamodellen prognostiziert werden.
+
+  Nachstehend sind für einzelne Jahre die globalen Mitteltemperaturen angeführt.
+
+  | Jahr | 1900 | 1950 | 1955 | 1960 | 1965 | 1970 | 1975 | 1980 |
+  |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+  | globale Mitteltemperatur (in °C) | 13,80 | 13,87 | 13,89 | 14,01 | 13,90 | 14,02 | 13,94 | 14,16 |
+
+  | Jahr | 1985 | 1990 | 1995 | 2000 | 2005 | 2010 | 2015 |
+  |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+  | globale Mitteltemperatur (in °C) | 14,03 | 14,37 | 14,37 | 14,31 | 14,51 | 14,55 | 14,72 |
+
+  Die Funktion $T$ beschreibt modellhaft die globale Mitteltemperatur in Abhängigkeit von der Zeit $t$ ($t$ in Jahren ab dem Jahr 1900, $T(t)$ in °C). Es gilt:
+
+  $T(t) = a \cdot e^{0,008 \cdot t} - 0,03 \cdot t + 11,1$ mit $a \in \mathbb{R}^+$
+items:
+  - id: a1
+    text: |
+      Bei einem bestimmten Klimamodell wird $a = 2,7$ angenommen.
+      Die Funktion $T$ hat an der Stelle $t = t_0$ eine lokale Extremstelle.
+    prompt: Ermitteln Sie $t_0$.
+    type: number
+    sentence: $t_0 =$ __1__
+    correct: [41..41.1]
+    solution: |
+      $T'(t_0) = 0 \Rightarrow t_0 = 41,06...$
+      ($T''(t_0) > 0$)
+
+      *Ein Nachweis, dass $t_0$ eine lokale Minimumstelle ist, muss nicht erbracht werden.*
+    topic: AN 3.3
+    suggested: [range]
+  - id: a2
+    prompt: Begründen Sie mathematisch, warum gemäß diesem Modell die globale Mitteltemperatur ab der Stelle $t_0$ immer schneller ansteigt.
+    type: self_assessed
+    solution: Die globale Mitteltemperatur steigt ab $t_0$ immer schneller an, weil für alle $t > t_0$ der Graph von $T$ linksgekrümmt ist.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: Verschiedene Studien nehmen an, dass die globale Mitteltemperatur im Jahr 2100 im Vergleich zur globalen Mitteltemperatur im Jahr 2000 (also 14,31 °C) um mindestens 1,5 °C, aber um höchstens 4,5 °C höher sein wird.
+    prompt: Weisen Sie nach, dass die Funktion $T$ mit $a = 2,7$ diese Studien mit der Annahme für das Jahr 2100 bestätigt.
+    type: self_assessed
+    solution: |
+      $T(200) = 18,473... \approx 18,47$
+
+      $14,31 + 1,5 \leq 18,47 \leq 14,31 + 4,5$
+
+      Die Funktion $T$ mit $a = 2,7$ bestätigt diese Studien.
+    topic: FA 1.4
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie den kleinstmöglichen Wert $a_\text{min}$ und den größtmöglichen Wert $a_\text{max}$ so an, dass die Funktion $T$ diese Studien bestätigt.
+    type: number
+    sentence: |
+      $a_\text{min} =$ __1__
+      $a_\text{max} =$ __2__
+    correct: [2.16..2.17, 2.76..2.77]
+    solution: |
+      Zunahme um 1,5 °C: $T(200) = 15,81$
+      Zunahme um 4,5 °C: $T(200) = 18,81$
+
+      $a_\text{min} = 2,162...$
+      $a_\text{max} = 2,768...$
+    topic: FA 1.4
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Bei der UN-Klimakonferenz in Paris im Jahr 2015 wurde eine neue internationale Klimaschutz-Vereinbarung getroffen, die die Begrenzung der Zunahme der globalen Mitteltemperatur vorsieht. Demnach dürfte die globale Mitteltemperatur im Jahr 2100 höchstens 15,3 °C betragen.
+
+      Um diese Klimaschutz-Vereinbarung zu erfüllen, darf ab dem Jahr 2015 die mittlere Änderungsrate der globalen Mitteltemperatur pro Jahr höchstens einen bestimmten Wert $k$ betragen ($k$ in °C pro Jahr).
+    prompt: Ermitteln Sie $k$.
+    type: number
+    sentence: $k =$ __1__ °C pro Jahr
+    correct: [0.0068..0.007]
+    solution: |
+      $k = \dfrac{15,3 - 14,72}{2100 - 2015} = 0,00682...$
+
+      $k \approx 0,0068$ °C/Jahr
+    topic: AN 1.3
+    suggested: [topic, range]
+  - id: c2
+    text: Es wird angenommen, dass die globale Mitteltemperatur ab dem Jahr 2015 linear zunimmt und die mittlere Änderungsrate der globalen Mitteltemperatur pro Jahr tatsächlich $k$ entspricht.
+    prompt: Geben Sie unter dieser Annahme eine Gleichung derjenigen linearen Funktion $M$ an, die die jährliche globale Mitteltemperatur (in °C) $t$ Jahre nach 2015 modellhaft beschreibt.
+    type: self_assessed
+    solution: |
+      $M(t) = 0,0068 \cdot t + 14,72$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]

@@ -1,0 +1,30 @@
+title: Verlauf des Graphen einer linearen Funktion
+text: |
+  Gegeben ist eine lineare Funktion $f$ mit $f(x) = k \cdot x + d$ mit $k, d \in \mathbb{R}$ und $d \neq 0$.
+
+  Die Ebene wird von den beiden Koordinatenachsen in vier Quadranten unterteilt (siehe nachstehende Skizze).
+
+  ![Koordinatensystem mit den Achsen x und f(x) ohne Graph. Der 1. Quadrant liegt rechts oben, der 2. Quadrant links oben, der 3. Quadrant links unten und der 4. Quadrant rechts unten.](fig:quadranten)
+
+  Für den Graphen von $f$ gilt:
+
+  - Er verläuft **nicht** durch den 1. Quadranten.
+  - Er verläuft durch den 2., 3. und 4. Quadranten.
+
+  Dafür müssen bestimmte Bedingungen für $k$ und $d$ gelten.
+figures:
+  quadranten: {page: 11, box: [190, 208, 430, 425]}
+items:
+  - prompt: Kreuzen Sie die Aussage mit den entsprechenden Bedingungen an.
+    type: choice
+    pick: 1
+    options:
+      - $k < 0$ und $d < 0$
+      - $k < 0$ und $d > 0$
+      - $k > 0$ und $d < 0$
+      - $k > 0$ und $d > 0$
+      - $k = 0$ und $d < 0$
+      - $k = 0$ und $d > 0$
+    correct: [1]
+    topic: FA 2.3
+    suggested: [topic]

@@ -1,0 +1,14 @@
+title: Schätzwert
+text: |
+  Bei einem bestimmten Zufallsversuch tritt das Ereignis $E$ mit der Wahrscheinlichkeit $P(E)$ auf.
+  Im Rahmen einer Versuchsreihe wird dieser Zufallsversuch $a$-mal durchgeführt ($a \in \mathbb{N}$ und $a > 1$). Dabei tritt das Ereignis $E$ insgesamt $b$-mal auf ($b \in \mathbb{N}$).
+  Für die unbekannte Wahrscheinlichkeit $P(E)$ soll ein Schätzwert $p$ bestimmt werden.
+items:
+  - prompt: |
+      Geben Sie eine Formel an, mit der $p$ unter Verwendung von $a$ und $b$ berechnet werden kann.
+
+      $p =$ ?
+    type: self_assessed
+    solution: $p = \dfrac{b}{a}$
+    topic: WS 2.2
+    suggested: [topic]

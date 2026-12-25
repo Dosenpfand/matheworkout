@@ -1,0 +1,102 @@
+title: Elektromobilität
+text: |
+  Der Bestand an Elektroautos nahm in Österreich in den letzten Jahren zu. Die Gründe dafür liegen unter anderem an technischen Verbesserungen, wie zum Beispiel den steigenden Batteriekapazitäten und kürzeren Ladezeiten.
+  Unter *Batteriekapazität* versteht man die in der Batterie des Elektroautos maximal speicherbare Energie $E$ (in Kilowattstunden, kWh). Diese Energie wird während des Fahrens in eine andere Energieform umgewandelt und beim Ladevorgang wieder der Batterie zugeführt.
+  Unter *Ladezeit* versteht man diejenige Zeit, die für das vollständige Laden einer (annähernd) leeren Batterie benötigt wird.
+figures:
+  bestand: {page: 31, box: [190, 369, 455, 526]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Grafik zeigt den Bestand an Elektroautos in Österreich für den Zeitraum vom 31. Dezember 2015 bis 31. August 2018. Für die Jahre 2015 bis 2017 wird der Bestand jeweils am Ende des Jahres dargestellt, für das Jahr 2018 der Bestand Ende August.
+
+      ![Säulendiagramm „Bestand an Elektroautos in Österreich“: 2015: 5 032, 2016: 9 073, 2017: 14 618, 2018 (Ende August): 18 459.](fig:bestand)
+
+      *Datenquelle: Statistik Austria, https://www.statistik.at/web_de/statistiken/energie_umwelt_innovation_mobilitaet/verkehr/strasse/kraftfahrzeuge_-_bestand/index.html [23.03.2020].*
+
+      Die Differenzengleichung $B_{n+1} = B_n \cdot a + b$ beschreibt die Entwicklung des Bestands an Elektroautos in Österreich ausgehend vom Jahr 2015 für die Jahre 2016 und 2017.
+      Dabei gilt:
+
+      - $B_0$ ist der Bestand am Ende des Jahres 2015.
+      - $B_1$ ist der Bestand am Ende des Jahres 2016.
+      - $B_2$ ist der Bestand am Ende des Jahres 2017.
+    prompt: Geben Sie $a$ und $b$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [1.37..1.38, 2168..2170]
+    solution: |
+      $a = 1,37...$
+      $b = 2\,168,1...$
+    topic: AN 1.4
+    suggested: [topic, range]
+  - id: a2
+    text: Damit die angegebene Differenzengleichung auch für das Ende des Jahres 2018 zutrifft, hätte der Bestand an Elektroautos im Rest des Jahres 2018 noch um eine bestimmte Anzahl erhöht werden müssen.
+    prompt: Berechnen Sie diese Anzahl.
+    type: number
+    sentence: __1__ Elektroautos
+    correct: [3764..3768]
+    solution: |
+      $B_3 = 14\,618 \cdot 1,37... + 2\,168,1... = 22\,226,7...$
+      $22\,226,7... - 18\,459 = 3\,767,7...$
+
+      Der Bestand an Elektroautos hätte im Jahr 2018 noch um ca. $3\,768$ Elektroautos erhöht werden müssen, damit die angegebene Differenzengleichung auch für das Jahr 2018 zutreffend wäre.
+    topic: AN 1.4
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Batteriekapazität (in kWh) ist das Produkt von Ladeleistung (in kW) und Ladezeit (in h). Um beispielsweise eine (annähernd) leere Batterie mit einer Batteriekapazität von 22 kWh mit einer Ladeleistung von 11 kW zu laden, benötigt man eine Ladezeit von 2 h.
+
+      Die Funktion $f$ beschreibt die Ladezeit $f(P)$ einer Batterie mit einer Batteriekapazität von 22 kWh in Abhängigkeit von der Ladeleistung $P$ ($P$ in kW, $f(P)$ in h).
+    prompt: |
+      Geben Sie $f(P)$ an.
+
+      $f(P) =$ ?
+    type: self_assessed
+    solution: |
+      $f(P) = \dfrac{22}{P}$
+
+      *Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+    topic: FA 3.4
+    suggested: [topic]
+  - id: b2
+    text: Die typische Ladeleistung einer privaten Ladestation liegt im Leistungsintervall [2,3 kW; 3,7 kW].
+    prompt: Geben Sie für eine Batterie mit einer Batteriekapazität von 22 kWh dasjenige Zeitintervall der Ladezeit an, das diesem Leistungsintervall entspricht.
+    type: number
+    sentence: "[ __1__ h; __2__ h]"
+    correct: [5.9..6, 9.5..9.6]
+    solution: "Zeitintervall: [5,94... h; 9,56... h]"
+    topic: FA 3.4
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Für die Fahrt eines Elektroautos auf einer bestimmten Teststrecke wird modellhaft angenommen:
+
+      - Die gesamte Teststrecke wird mit einer konstanten Geschwindigkeit durchfahren.
+      - Es besteht ein linearer Zusammenhang zwischen dem Energiebedarf dieses Elektroautos und der jeweiligen konstanten Geschwindigkeit.
+
+      Dieses Elektroauto hat bei einer konstanten Geschwindigkeit von 70 km/h einen Energiebedarf von 12,9 kWh für das Durchfahren dieser Teststrecke.
+      Bei einer konstanten Geschwindigkeit von 110 km/h hat es einen Energiebedarf von 20,9 kWh für das Durchfahren dieser Teststrecke.
+
+      Die Funktion $E$ beschreibt den Energiebedarf $E(v)$ in Abhängigkeit von der Geschwindigkeit $v$ mit $50 \leq v \leq 130$ ($v$ in km/h, $E(v)$ in kWh).
+    prompt: |
+      Geben Sie $E(v)$ an.
+
+      $E(v) =$ ?
+    type: self_assessed
+    solution: |
+      $E(v) = 0,2 \cdot v - 1,1$
+
+      *Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: c2
+    text: Die Batterie dieses Elektroautos hat eine Batteriekapazität von 41 kWh und ist vor dem Durchfahren der Teststrecke vollständig geladen. Nach dem Durchfahren der Teststrecke sind in der Batterie noch 30,22 kWh gespeichert.
+    prompt: Ermitteln Sie die (konstante) Geschwindigkeit $v_1$, mit der die Teststrecke durchfahren worden ist.
+    type: number
+    sentence: $v_1 =$ __1__ km/h
+    correct: [59.4]
+    solution: $E(v_1) = 41 - 30,22 = 10,78 \Rightarrow v_1 = 59,4$ km/h
+    topic: FA 2.2
+    suggested: [topic]
