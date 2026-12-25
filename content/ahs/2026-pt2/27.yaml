@@ -1,0 +1,83 @@
+title: Zielscheibe
+text: |
+  Ein Glücksspielunternehmen entwirft ein neues Spiel, bei dem durch einen Wurfmechanismus Pfeile nach dem Zufallsprinzip auf eine Zielscheibe geworfen werden. Dabei trifft jeder Pfeil die Zielscheibe.
+
+  Die Zielscheibe ist ein Quadrat mit der Seitenlänge 6 dm, das durch den Graphen der Polynomfunktion 2. Grades $r$ in eine graue Fläche (oben) und eine weiße Fläche (unten) unterteilt wird (siehe unten stehende Abbildung).
+
+  Der Graph von $r$ schneidet die senkrechte Achse im Punkt $(0 \mid 2)$.
+
+  ![Quadrat im Koordinatensystem von (0|0) bis (6|6), Achsen in dm. Der Graph von r ist eine nach unten offene Parabel von (0|2) über den höchsten Punkt bei x = 3 etwas über der Höhe 4 bis (6|2). Die Fläche darüber ist grau, die Fläche darunter weiß.](fig:zielscheibe)
+figures:
+  zielscheibe: {page: 31, box: [186, 274, 438, 508]}
+items:
+  - id: a1
+    text: Mit $A$ wird der Inhalt der grauen Fläche in der obigen Abbildung bezeichnet.
+    prompt: |
+      Stellen Sie mithilfe von $r$ eine Formel zur Berechnung von $A$ auf.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = 6 \cdot 6 - \displaystyle\int_0^6 r(x)\,\mathrm{d}x$
+    topic: AN 4.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die Wahrscheinlichkeit, einen Bereich mit dem Flächeninhalt $F$ zu treffen, entspricht dem Verhältnis von $F$ zum Flächeninhalt der gesamten quadratischen Zielscheibe. Der Inhalt der grauen Fläche beträgt 15 dm².
+
+      Es wird 2-mal geworfen, wobei das Ergebnis des 2. Wurfes unabhängig vom Ergebnis des 1. Wurfes ist.
+      $E_1$ bezeichnet das Ereignis, dass 2-mal die weiße Fläche getroffen wird.
+      $E_2$ bezeichnet das Ereignis, dass beim 1. Wurf die graue Fläche getroffen wird.
+    prompt: Zeigen Sie, dass $P(E_1) < P(E_2)$ gilt.
+    type: self_assessed
+    solution: |
+      $P(E_1) = \left(1 - \dfrac{15}{36}\right)^2 = 0,3402...$
+
+      $P(E_2) = \dfrac{15}{36} = 0,4166...$
+
+      (Also ist $P(E_1) < P(E_2)$.)
+    topic: WS 2.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Unterteilung der Zielscheibe wird derart verändert, dass sie nun durch den Graphen der Funktion $r_1$ in eine graue Fläche (oben) und eine weiße Fläche (unten) unterteilt ist.
+
+      Es gilt: $r_1(x) = r(x) + a$ mit $a \in \mathbb{R}$
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für alle __1__ ist der Inhalt der weißen Fläche der Zielscheibe, die durch den Graphen der Funktion $r_1$ unterteilt ist, __2__ der Inhalt der weißen Fläche der Zielscheibe, die durch den Graphen der Funktion $r$ unterteilt ist.
+    options:
+      - - $a \in (-2;\ 0)$
+        - $a \in (0;\ 0,5)$
+        - $a \in (0,5;\ 1)$
+      - - kleiner als
+        - gleich groß wie
+        - mehr als doppelt so groß wie
+    correct: [1, 1]
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für die Produktion von blauen und grünen Pfeilen werden verschiedene Bauteile benötigt.
+
+      Der Materialbedarf und die Kosten für einen blauen bzw. grünen Pfeil sind in der unten stehenden Tabelle angegeben. Dabei entsprechen den Spalten der Tabelle jeweils Vektoren in $\mathbb{R}^3$.
+
+      - Der Vektor $A_1$ gibt die Anzahlen der Bauteile für die Produktion eines blauen Pfeiles an.
+      - Der Vektor $A_2$ gibt die Anzahlen der Bauteile für die Produktion eines grünen Pfeiles an.
+      - Der Vektor $K$ gibt die jeweiligen Kosten eines Bauteils an.
+
+      | | Anzahl der Bauteile für einen blauen Pfeil | Anzahl der Bauteile für einen grünen Pfeil | Kosten eines Bauteils in € |
+      |:---|:---:|:---:|:---:|
+      | Bauteil X | 3 | 4 | 0,50 |
+      | Bauteil Y | 1 | 1 | 2,20 |
+      | Bauteil Z | 0 | 2 | $a$ |
+
+      Es gilt: $(A_1 + A_2) \cdot K = 8,70$
+    prompt: Ermitteln Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.4]
+    solution: |
+      $7 \cdot 0,5 + 2 \cdot 2,2 + 2 \cdot a = 8,70$
+      $a = 0,4$
+    topic: AG 3.3
+    suggested: [topic]

@@ -1,0 +1,25 @@
+title: Spiegeln
+text: |
+  In der nachstehenden Abbildung sind ein Dreieck mit den Eckpunkten $A$, $B$ und $C$ sowie die Gerade $g$ dargestellt. Die gekennzeichneten Punkte haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit dem Dreieck A = (6|4), B = (10|2), C = (10|6) und der fallenden Geraden g, die durch die Gitterpunkte (5|12), (10|7) und (17|0) verläuft.](fig:dreieck)
+
+  Es gilt:
+
+  Der Punkt $A_1$ ist symmetrisch zum Punkt $A$ bezüglich $g$,
+  der Punkt $B_1$ ist symmetrisch zum Punkt $B$ bezüglich $g$,
+  der Punkt $C_1$ ist symmetrisch zum Punkt $C$ bezüglich $g$.
+figures:
+  dreieck: {page: 4, box: [178, 166, 446, 370]}
+items:
+  - prompt: Tragen Sie die fehlenden Koordinaten in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      $A_1 = \big($ __1__ $\,\big|\,$ __2__ $\big)$
+      $\overrightarrow{BB_1}$: obere Koordinate __3__, untere Koordinate __4__
+    correct: [13, 11, 5, 5]
+    solution: |
+      $A_1 = (13 \mid 11)$
+      $\overrightarrow{BB_1} = \begin{pmatrix} 5 \\ 5 \end{pmatrix}$
+    topic: AG 3.2
+    suggested: [topic]

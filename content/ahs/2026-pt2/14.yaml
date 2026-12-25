@@ -1,0 +1,10 @@
+title: Wassertemperatur
+text: Während eines Sommertags wird die Wassertemperatur eines Sees an einer bestimmten Stelle gemessen. Die Funktion $T\colon [0;\ 24] \to \mathbb{R}$ gibt modellhaft die Wassertemperatur des Sees an dieser Stelle in Abhängigkeit von der Zeit $t$ an ($t$ in h mit $t = 0$ für 0:00 Uhr, $T(t)$ in °C).
+items:
+  - prompt: Stellen Sie einen Term zur Berechnung der mittleren Änderungsrate der Wassertemperatur (in °C/h) im Zeitraum von 12:00 Uhr bis 15:30 Uhr auf.
+    type: self_assessed
+    solution: |
+      $\dfrac{T(15,5) - T(12)}{3,5}$
+
+      *Die Angabe von* $\dfrac{T(15{:}30) - T(12{:}00)}{3,5}$ *ist nicht als richtig zu werten.*
+    topic: AN 1.3

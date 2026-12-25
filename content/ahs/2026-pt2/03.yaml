@@ -1,0 +1,15 @@
+title: Vektoren im Raum
+text: Gegeben ist der Vektor $\vec{a} = \begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix}$.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Der Vektor $\begin{pmatrix} 2 \\ -4 \\ 6 \end{pmatrix}$ ist parallel zum Vektor $\vec{a}$.
+      - Der Vektor $\begin{pmatrix} -2 \\ -4 \\ -6 \end{pmatrix}$ ist parallel zum Vektor $\vec{a}$.
+      - Der Vektor $\begin{pmatrix} 1 \\ -4 \\ 9 \end{pmatrix}$ ist parallel zum Vektor $\vec{a}$.
+      - Der Vektor $\begin{pmatrix} -1 \\ -2 \\ -3 \end{pmatrix}$ ist gleich lang wie der Vektor $\vec{a}$.
+      - Der Vektor $\begin{pmatrix} 2 \\ -2 \\ 6 \end{pmatrix}$ ist doppelt so lang wie der Vektor $\vec{a}$.
+    correct: [1, 4]
+    topic: AG 3.3
+    suggested: [topic]

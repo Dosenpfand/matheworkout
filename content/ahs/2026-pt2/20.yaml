@@ -1,0 +1,26 @@
+title: Statistische Kennzahlen
+text: |
+  Gegeben ist eine geordnete Datenliste bestehend aus 10 Werten mit $a, b \in \mathbb{R}$.
+
+  | $a$ | 10 | 17 | 17 | 19 | 19 | $b$ | 25 | 29 | 33 |
+  |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+
+  Es gilt:
+
+  - Die Spannweite ist genauso groß wie das Maximum.
+  - Das arithmetische Mittel ist genauso groß wie der Median.
+items:
+  - prompt: Ermitteln Sie $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [0, 21]
+    solution: |
+      Spannweite: $33 - a = 33$
+      $a = 0$
+
+      Median: 19
+      $19 = \dfrac{0 + 10 + 17 + 17 + 19 + 19 + b + 25 + 29 + 33}{10}$
+      $b = 21$
+    topic: WS 1.3

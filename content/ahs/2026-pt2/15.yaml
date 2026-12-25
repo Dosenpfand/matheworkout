@@ -1,0 +1,17 @@
+title: Wert einer Stammfunktion
+text: |
+  Gegeben ist die Polynomfunktion $f$. Die Funktion $F$ ist eine Stammfunktion von $f$.
+
+  Es gilt:
+
+  - $\displaystyle\int_1^5 f(x)\,\mathrm{d}x = -4$
+  - $F(5) = b$ mit $b \in \mathbb{R}$
+items:
+  - prompt: |
+      Geben Sie mithilfe von $b$ den Wert von $F(1)$ an.
+
+      $F(1) =$ ?
+    type: self_assessed
+    solution: $F(1) = b + 4$
+    topic: AN 3.1
+    suggested: [topic]

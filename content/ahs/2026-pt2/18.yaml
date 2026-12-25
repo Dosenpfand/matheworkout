@@ -1,0 +1,11 @@
+title: Baumwachstum
+text: Die Funktion $w$ gibt die Wachstumsgeschwindigkeit (= momentane Änderungsrate der Höhe) eines bestimmten Baumes in Abhängigkeit von der Zeit $t$ an ($t$ in Jahren, $w(t)$ in Metern pro Jahr).
+items:
+  - prompt: |
+      Geben Sie unter Verwendung von $w$ einen Ausdruck zur Berechnung der Höhenzunahme des Baumes $h$ (in m) im Zeitintervall $[10;\ 20]$ an.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = \displaystyle\int_{10}^{20} w(t)\,\mathrm{d}t$
+    topic: AN 4.3
+    suggested: [topic]

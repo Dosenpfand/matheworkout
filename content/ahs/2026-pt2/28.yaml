@@ -1,0 +1,88 @@
+title: Neusiedler See
+figures:
+  schilf: {page: 34, box: [175, 106, 464, 254]}
+items:
+  - id: a1
+    text: |
+      Der Wasserstand des Neusiedler Sees wird seit vielen Jahren täglich aufgezeichnet. Aus diesen Daten wird für jeden einzelnen Tag der Wasserstand im sogenannten *langjährigen Mittel* berechnet.
+
+      Gemessen wird der Wasserstand in der Einheit Meter über Adria (müA).
+
+      Die Funktion $h\colon [0;\ 365) \to \mathbb{R}$ beschreibt modellhaft den Wasserstand im langjährigen Mittel in Abhängigkeit von der Zeit $t$.
+
+      Es gilt: $h(t) = 115,5 + 0,096 \cdot \sin(0,0172 \cdot t - 0,17)$
+      $t$ … Zeit in Tagen mit $t = 0$ für den 1. Jänner
+      $h(t)$ … Wasserstand im langjährigen Mittel zur Zeit $t$ in müA
+    prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem der Wasserstand im langjährigen Mittel am stärksten sinkt.
+    type: number
+    sentence: $t =$ __1__
+    correct: [192.5..193]
+    solution: |
+      $h''(t) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 192,5...$ mit $h'(192,5...) < 0$
+      ($t_2 = 9,8...$ mit $h'(9,8...) > 0$)
+      Zum Zeitpunkt 192,5... sinkt der Wasserstand im langjährigen Mittel am stärksten.
+    topic: AN 3.3
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Gemäß der langjährigen Aufzeichnung wurde am 18. Juli 2022 der niedrigste jemals gemessene Wasserstand mit 115,04 müA festgestellt.
+
+      Der 18. Juli entspricht $t = 198$ im obigen Modell.
+    prompt: Berechnen Sie, um wie viel cm der Wasserstand im langjährigen Mittel für den 18. Juli von diesem Wert abweicht.
+    type: number
+    sentence: __1__ cm
+    correct: [45..45.1 or -45.1..-45]
+    solution: |
+      $h(198) - 115,04 = 0,4509...$
+      45,09... cm
+
+      *Auch die Angabe von* rund –45,1 cm *ist als richtig zu werten.*
+      *Die Angabe von* 0,4509... *ist nicht als richtig zu werten.*
+    topic: FA 6.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein bestimmtes 75 km² großes Gebiet des Neusiedler Sees ist mit Schilf bewachsen. Das Alter des Schilfs wird in Klassen eingeteilt. Die nachstehende Abbildung zeigt den relativen Anteil der jeweiligen Altersklasse in % an der Gesamtfläche von 75 km².
+
+      ![Kreisdiagramm: diesjährig 8 %, 1–4 Jahre 19 %, 5–9 Jahre 8 %, 10–14 Jahre 20 %; der Sektor „mindestens 15 Jahre“ hat keine Prozentangabe.](fig:schilf)
+
+      Das sogenannte *Bruchschilf* kommt nur in der Altersklasse „mindestens 15 Jahre“ vor. Das Gebiet, das mit mindestens 15 Jahre altem Schilf bewachsen ist, wird zu 50 % von Bruchschilf bedeckt.
+    prompt: Berechnen Sie den Flächeninhalt desjenigen Gebiets, das von Bruchschilf bedeckt ist.
+    type: number
+    sentence: __1__ km²
+    correct: [16.8..17]
+    solution: |
+      $1 - (0,08 + 0,19 + 0,08 + 0,2) = 0,45$
+      $75 \cdot 0,45 \cdot 0,5 = 16,875$
+      Der Flächeninhalt desjenigen Gebiets, das von Bruchschilf bedeckt ist, beträgt rund 16,9 km².
+    topic: WS 1.1
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Ein Teil des Schilfs wird jährlich im Winter geschnitten.
+      In der nachstehenden Tabelle ist für zwei Winter der Flächeninhalt desjenigen Gebiets, in dem das Schilf geschnitten worden ist, angegeben.
+
+      | Winter | Flächeninhalt in km² |
+      |:---:|:---:|
+      | 2006/07 | 14,9 |
+      | 2013/14 | 11,1 |
+
+      Für den Zeitraum vom Winter 2006/07 bis zum Winter 2013/14 wird der Flächeninhalt desjenigen Gebiets, in dem das Schilf geschnitten worden ist, in Abhängigkeit von der Zeit $j$ durch die lineare Funktion $A$ modelliert.
+
+      $A(j) = k \cdot j + d$
+      $j$ … Zeit in Jahren mit $j = 0$ für den Winter 2006/07
+      $A(j)$ … Flächeninhalt desjenigen Gebiets, in dem das Schilf geschnitten worden ist, zum Zeitpunkt $j$ in km²
+    prompt: Ermitteln Sie $k$ und $d$ mithilfe der Daten aus der obigen Tabelle.
+    type: number
+    sentence: |
+      $k =$ __1__
+      $d =$ __2__
+    correct: [-0.55..-0.54, 14.9]
+    solution: |
+      $k = \dfrac{-3,8}{7} = -0,542...$
+      $d = 14,9$
+    topic: FA 2.2
+    suggested: [topic, range]

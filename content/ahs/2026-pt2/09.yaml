@@ -1,0 +1,26 @@
+title: Potenzfunktionen
+text: |
+  In der unten stehenden Abbildung sind die Graphen der Potenzfunktionen $f$ und $g$ dargestellt.
+
+  Es gilt:
+
+  $f(x) = a \cdot x^4 + b$ mit $a \in \mathbb{Z} \backslash \{0\}$ und $b \in \mathbb{Z}$
+  $g(x) = c \cdot x^3 + d$ mit $c \in \mathbb{Z} \backslash \{0\}$ und $d \in \mathbb{Z}$
+
+  ![Koordinatensystem: Der Graph von f verläuft durch (−1|−1), (0|1) und (1|−1), der Graph von g durch (−1|−1), (0|0) und (1|1).](fig:graphen)
+figures:
+  graphen: {page: 11, box: [184, 218, 438, 455]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für die Parameter der Funktionen $f$ und $g$ gilt __1__ und __2__.
+    options:
+      - - $a = -2 \cdot c$
+        - $a = 2 \cdot c$
+        - $a = -c$
+      - - $b = d$
+        - $b = d + 1$
+        - $b = d - 1$
+    correct: [1, 2]
+    topic: FA 3.2
+    suggested: [topic]

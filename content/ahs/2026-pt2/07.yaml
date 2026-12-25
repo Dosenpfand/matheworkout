@@ -1,0 +1,32 @@
+title: Eigenschaften von Funktionen
+text: Gegeben sind vier Eigenschaften von Funktionstypen und Funktionsgleichungen mit Parametern der sechs Funktionen $f_1, f_2, f_3, f_4, f_5, f_6$.
+items:
+  - prompt: Ordnen Sie den vier Eigenschaften jeweils die zugehörige Funktionsgleichung aus A bis F zu.
+    type: match
+    rows:
+      - Alle Funktionen dieses Typs weisen bei Zunahme des Arguments um 1 jeweils eine konstante absolute Änderung der zugehörigen Funktionswerte auf.
+      - Alle Funktionen dieses Typs weisen bei Zunahme des Arguments um 1 jeweils eine konstante relative Änderung der zugehörigen Funktionswerte auf.
+      - Alle Funktionen dieses Typs sind periodisch.
+      - Die Graphen aller Funktionen dieses Typs sind symmetrisch bezüglich der senkrechten Achse.
+    options:
+      - |
+        $f_1\colon \mathbb{R} \to \mathbb{R}$
+        $f_1(x) = a \cdot \sin(x)$ mit $a \neq 0$
+      - |
+        $f_2\colon \mathbb{R} \to \mathbb{R}$
+        $f_2(x) = a \cdot x^3 + c$ mit $a \neq 0$ und $c \in \mathbb{R}$
+      - |
+        $f_3\colon \mathbb{R} \to \mathbb{R}$
+        $f_3(x) = a \cdot x^2 + c$ mit $a \neq 0$ und $c \in \mathbb{R}$
+      - |
+        $f_4\colon \mathbb{R} \to \mathbb{R}^+$
+        $f_4(x) = a \cdot b^x$ mit $a > 0$ und $b > 1$
+      - |
+        $f_5\colon \mathbb{R} \to \mathbb{R}$
+        $f_5(x) = k \cdot x + d$ mit $k \neq 0$ und $d \in \mathbb{R}$
+      - |
+        $f_6\colon \mathbb{R} \backslash \{0\} \to \mathbb{R}$
+        $f_6(x) = \dfrac{a}{x}$ mit $a \neq 0$
+    correct: [E, D, A, C]
+    topic: FA 1.9
+    suggested: [topic]

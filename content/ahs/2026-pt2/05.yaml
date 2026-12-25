@@ -1,0 +1,16 @@
+title: Dreiecke
+text: |
+  Die nachstehende Abbildung zeigt zwei rechtwinkelige Dreiecke. Die beiden Dreiecke haben die Seite $y$ gemeinsam.
+
+  ![Linkes Dreieck: waagrechte Seite x unten, senkrechte Seite y rechts, rechter Winkel zwischen x und y, Winkel α zwischen x und der schrägen Seite. Rechtes Dreieck: waagrechte Seite z oben, senkrechte Seite y links, rechter Winkel zwischen y und z, Winkel β zwischen z und der schrägen Seite.](fig:dreiecke)
+figures:
+  dreiecke: {page: 7, box: [245, 164, 375, 290]}
+items:
+  - prompt: |
+      Stellen Sie eine Formel zur Berechnung der Seitenlänge $x$ auf. Verwenden Sie dabei die Winkel $\alpha$ und $\beta$ und die Seitenlänge $z$.
+
+      $x =$ ?
+    type: self_assessed
+    solution: $x = \dfrac{z \cdot \tan(\beta)}{\tan(\alpha)}$
+    topic: AG 4.1
+    suggested: [topic]

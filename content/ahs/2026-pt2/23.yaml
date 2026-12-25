@@ -1,0 +1,24 @@
+title: Glücksspiel
+text: |
+  Um an einem bestimmten Glücksspiel teilnehmen zu dürfen, muss ein Einsatz von $a$ Euro bezahlt werden.
+
+  Charlie nimmt an diesem Glücksspiel teil.
+
+  Die Zufallsvariable $X$ gibt den Auszahlungsbetrag in Euro an. Die nachstehende Tabelle zeigt die Wahrscheinlichkeitsverteilung von $X$.
+
+  | $k$ in Euro | 0 | 5 | 25 |
+  |:---|:---:|:---:|:---:|
+  | $P(X = k)$ | 0,5 | 0,4 | 0,1 |
+
+  Zieht man vom Auszahlungsbetrag den Einsatz ab, erhält man den sogenannten Reingewinn von Charlie.
+  Der Erwartungswert für den Reingewinn von Charlie beträgt –0,5 Euro.
+items:
+  - prompt: Ermitteln Sie den Einsatz $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [5]
+    solution: |
+      $E(X) = 0 \cdot 0,5 + 5 \cdot 0,4 + 25 \cdot 0,1 = 4,5$
+      $4,5 - a = -0,5$
+      $a = 5$
+    topic: WS 3.1

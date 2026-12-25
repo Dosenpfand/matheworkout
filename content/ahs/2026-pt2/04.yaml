@@ -1,0 +1,13 @@
+title: Normalvektor
+text: |
+  Gegeben sind die zwei Vektoren $\vec{a} = \begin{pmatrix} 4 \\ 2 \end{pmatrix}$ und $\vec{b} = \begin{pmatrix} -4 \\ b_2 \end{pmatrix}$ mit $b_2 \in \mathbb{R}$.
+
+  Die beiden Vektoren $\vec{a}$ und $\vec{b}$ stehen normal aufeinander.
+items:
+  - prompt: Geben Sie $b_2$ an.
+    type: number
+    sentence: $b_2 =$ __1__
+    correct: [8]
+    solution: $b_2 = 8$
+    topic: AG 3.5
+    suggested: [topic]

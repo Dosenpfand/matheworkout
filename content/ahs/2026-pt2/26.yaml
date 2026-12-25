@@ -1,0 +1,80 @@
+title: Gitarre
+text: |
+  Bei einer Gitarre sind Saiten zwischen dem Steg und dem Sattel gespannt. Wenn eine Saite gezupft wird, schwingt sie. Am Griffbrett einer Gitarre befinden sich Bünde aus Metall.
+
+  ![Gitarre mit den Beschriftungen Sattel (am Ende des Halses), 1. Bund (nahe beim Sattel), 12. Bund (am Hals nahe beim Korpus) und Steg (auf dem Korpus). Die Strecke vom Sattel bis zum Steg hat die Länge ℓ₀.](fig:gitarre)
+
+  *Bildquelle: JJuni, https://pixabay.com/de/vectors/sonstiges-akustische-gitarre-musik-1380831/ [01.09.2023] (adaptiert).*
+figures:
+  gitarre: {page: 29, box: [194, 197, 434, 312]}
+  koerper: {page: 30, box: [236, 91, 408, 242]}
+items:
+  - id: a1
+    text: |
+      Durch Niederdrücken einer Saite kann die Länge der schwingenden Saite verkürzt werden, wodurch beim Zupfen ein höherer Ton erklingt. Die Länge der schwingenden Saite $L$ kann näherungsweise mithilfe der nachstehenden Formel berechnet werden.
+
+      $L = \ell_0 \cdot a^x$
+      $x$ … Nummer des Bundes, wobei der Bund mit $x = 0$ Sattel genannt wird, mit $x \in \{0, 1, \ldots, 18\}$
+      $L$ … Länge der schwingenden Saite vom Bund mit der Nummer $x$ bis zum Steg in mm
+      $\ell_0$ … Länge der schwingenden Saite vom Sattel bis zum Steg in mm
+      $a$ … positiver Parameter
+
+      Für $x = 12$ ist die Länge der schwingenden Saite $L$ halb so groß wie $\ell_0$.
+    prompt: Berechnen Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.94..0.944]
+    solution: |
+      $0,5 = a^{12}$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 0,94387...$
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: a2
+    prompt: Berechnen Sie, um wie viel Prozent die Länge der schwingenden Saite für $x = 4$ kürzer als $\ell_0$ ist.
+    type: number
+    sentence: __1__ %
+    correct: [20.6..21]
+    solution: |
+      $\ell_0 \cdot a^4 = \ell_0 \cdot 0,793...$
+      Die Länge der schwingenden Saite ist für $x = 4$ um rund 21 % kürzer als $\ell_0$.
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein Unternehmen produziert Saiten für Gitarren. Aus Erfahrung weiß man, dass eine nach dem Zufallsprinzip ausgewählte Saite mit einer Wahrscheinlichkeit von 3 % fehlerhaft ist.
+
+      Im Rahmen der Qualitätssicherung wird bei einer bestimmten Überprüfung eine Zufallsstichprobe von $n$ Saiten ($n > 2$) untersucht.
+    prompt: |
+      Vervollständigen Sie die nachstehende Formel zur Berechnung der gesuchten Wahrscheinlichkeit.
+
+      $P($„genau 2 Saiten sind fehlerhaft“$) = \dbinom{n}{\boxed{\phantom{n}}} \cdot 0,03^{\boxed{\phantom{mm}}} \cdot \boxed{\phantom{mm}}^{\,\boxed{\phantom{mm}}}$
+    type: self_assessed
+    solution: $P($„genau 2 Saiten sind fehlerhaft“$) = \dbinom{n}{\boxed{2}} \cdot 0,03^{\boxed{2}} \cdot \boxed{0,97}^{\,\boxed{n-2}}$
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Abbildung ist ein Teil einer Gitarre modellhaft in der Ansicht von oben in einem Koordinatensystem dargestellt.
+
+      ![Grau markierter Gitarrenkörper von x = 0 bis x = a. Die obere Begrenzungslinie ist der Graph von g oberhalb der x-Achse, die untere der strichlierte Graph von h unterhalb der x-Achse. Auf der x-Achse liegt im linken Teil eine schwarze Kreisfläche.](fig:koerper)
+
+      Die obere Begrenzungslinie im Intervall $[0;\ a]$ wird durch den Graphen der integrierbaren Funktion $g$ modelliert.
+      Die untere Begrenzungslinie im Intervall $[0;\ a]$ wird durch den Graphen der integrierbaren Funktion $h$ modelliert.
+
+      Es gilt: $h(x) = -g(x)$
+
+      Die schwarz markierte kreisförmige Fläche hat den Radius $r$ und wird als Schallloch bezeichnet. Es soll der Flächeninhalt $A$ der grau markierten Fläche berechnet werden.
+    prompt: Kreuzen Sie die beiden zutreffenden Formeln an.
+    type: choice
+    pick: 2
+    options:
+      - $A = \displaystyle\int_0^a (g(x) - h(x))\,\mathrm{d}x - \pi \cdot r^2$
+      - $A = 2 \cdot \displaystyle\int_0^a g(x)\,\mathrm{d}x - \pi \cdot r^2$
+      - $A = \displaystyle\int_0^a (g(x) + h(x))\,\mathrm{d}x - \pi \cdot r^2$
+      - $A = 2 \cdot \displaystyle\int_0^a h(x)\,\mathrm{d}x - \pi \cdot r^2$
+      - $A = 2 \cdot \left(\displaystyle\int_0^a g(x)\,\mathrm{d}x - \pi \cdot r^2\right)$
+    correct: [1, 2]
+    topic: AN 4.3
+    suggested: [topic]

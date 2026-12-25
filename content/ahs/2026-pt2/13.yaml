@@ -1,0 +1,24 @@
+title: Absolute und relative Änderung
+text: |
+  In der nachstehenden Abbildung ist der Graph der Funktion $f\colon \mathbb{R} \to \mathbb{R}$ dargestellt.
+
+  ![Graph von f mit den Stellen a und rechts davon b; f(b) liegt höher als f(a). Links an der senkrechten Achse steht je ein leeres Kästchen in der Höhe von f(b) (oben) und von f(a) (unten). Rechts steht ein leeres Kästchen neben einem senkrechten Pfeil zwischen diesen beiden Höhen.](fig:graph)
+
+  Es gilt:
+
+  - Die absolute Änderung von $f$ im Intervall $[a;\ b]$ ist 2.
+  - Die relative Änderung von $f$ im Intervall $[a;\ b]$ ist 0,5.
+figures:
+  graph: {page: 15, box: [200, 149, 422, 292]}
+  loesung: {from: LO, page: 16, box: [200, 122, 422, 270]}
+items:
+  - prompt: Tragen Sie die drei in der obigen Abbildung fehlenden Zahlen ein.
+    type: number
+    sentence: |
+      links oben: __1__
+      links unten: __2__
+      rechts: __3__
+    correct: [6, 4, 2]
+    solution: "![In den Kästchen steht links oben 6, links unten 4 und rechts 2.](fig:loesung)"
+    topic: AN 1.1
+    suggested: [topic]

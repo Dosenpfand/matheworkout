@@ -1,0 +1,21 @@
+title: Verlauf von Graphen
+text: In den unten stehenden Abbildungen sind die Graphen der reellen Funktionen $f_1, f_2, \ldots, f_5$ dargestellt.
+figures:
+  graph-1: {page: 19, box: [61, 253, 263, 434]}
+  graph-2: {page: 19, box: [322, 253, 523, 434]}
+  graph-3: {page: 19, box: [61, 439, 263, 620]}
+  graph-4: {page: 19, box: [322, 439, 523, 620]}
+  graph-5: {page: 19, box: [61, 625, 263, 806]}
+items:
+  - prompt: Kreuzen Sie die beiden Graphen an, die im gesamten dargestellten Bereich positiv gekrümmt sind.
+    type: choice
+    pick: 2
+    options:
+      - "![Der Graph von f₁ verläuft durch (−4|16), (−2|4), (0|0), (2|4) und (4|16).](fig:graph-1)"
+      - "![Der Graph von f₂ fällt und verläuft ungefähr durch (−3|14), (−2|9,3), (−1|6,3), (0|4,4), (2|2,2) und (5|1,2).](fig:graph-2)"
+      - "![Der Graph von f₃ steigt und verläuft ungefähr durch (−3|0), (−2|5), (−1|8), (0|10), (2|12) und (5|13).](fig:graph-3)"
+      - "![Der Graph von f₄ schneidet die x-Achse ungefähr bei −4, −2, 2 und 4, hat einen Hochpunkt bei (0|7) und je einen Tiefpunkt nahe (−3|−3) und (3|−3).](fig:graph-4)"
+      - "![Der Graph von f₅ verläuft ungefähr durch (−4|3), (−2|9), (0|11), (2|9) und (4|3).](fig:graph-5)"
+    correct: [1, 2]
+    topic: AN 3.3
+    suggested: [topic]

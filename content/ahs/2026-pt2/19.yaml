@@ -1,0 +1,22 @@
+title: Wahl
+text: |
+  Vier Personen, A, B, C und D, sind zu einer Wahl angetreten. Insgesamt wurden bei dieser Wahl 250 gültige Stimmen abgegeben.
+
+  Der nachstehende Prozentstreifen zeigt die Anteile der gültigen Stimmen.
+
+  ![Prozentstreifen mit Teilstrichen alle 2 %: A von 0 % bis 22 %, B von 22 % bis 52 %, C von 52 % bis 88 %, D von 88 % bis 100 %.](fig:prozentstreifen)
+
+  Die Ergebnisse dieser Wahl sollen als Säulendiagramm mit den absoluten Häufigkeiten der gültigen Stimmen dargestellt werden.
+figures:
+  prozentstreifen: {page: 21, box: [150, 196, 472, 284]}
+  saeulen: {page: 21, box: [130, 402, 495, 596]}
+  loesung: {from: LO, page: 22, box: [130, 130, 495, 325]}
+items:
+  - prompt: |
+      Erstellen Sie dieses Säulendiagramm in der nachstehenden Abbildung.
+
+      ![Leeres Säulendiagramm: waagrecht die Plätze für die Säulen A, B, C und D, senkrecht die Anzahl der gültigen Stimmen von 0 bis 90 mit Linien alle 5 Stimmen.](fig:saeulen)
+    type: self_assessed
+    solution: "![Säulendiagramm mit den Höhen A 55, B 75, C 90 und D 30.](fig:loesung)"
+    topic: WS 1.2
+    suggested: [topic]

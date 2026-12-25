@@ -1,0 +1,17 @@
+title: Sinus im Einheitskreis
+text: |
+  Im unten stehenden Einheitskreis ist ein Winkel von 73° eingezeichnet.
+
+  Für den Winkel $\alpha$ mit $90° < \alpha < 360°$ gilt: $\sin(\alpha) = \sin(73°)$
+figures:
+  einheitskreis: {page: 8, box: [182, 244, 440, 502]}
+  loesung: {from: LO, page: 9, box: [182, 122, 440, 385]}
+items:
+  - prompt: |
+      Zeichnen Sie im nachstehenden Einheitskreis den Winkel $\alpha$ ein.
+
+      ![Einheitskreis mit einem Winkel von 73°, gemessen von der positiven x-Achse aus. Vom zugehörigen Punkt auf dem Kreis im 1. Quadranten führt eine senkrechte Strecke zur x-Achse.](fig:einheitskreis)
+    type: self_assessed
+    solution: "![Der Winkel α führt von der positiven x-Achse zum Punkt auf dem Kreis im 2. Quadranten, der gleich hoch liegt wie der Punkt zum Winkel 73°.](fig:loesung)"
+    topic: AG 4.2
+    suggested: [topic]

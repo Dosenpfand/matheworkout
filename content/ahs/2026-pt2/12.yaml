@@ -1,0 +1,10 @@
+title: Halbwertszeit
+text: Die Menge einer radioaktiven Substanz nimmt mit der Zeit modellhaft exponentiell ab.
+items:
+  - prompt: Berechnen Sie den Zeitpunkt $t_1$, an dem die Menge der radioaktiven Substanz auf 6,25 % der ursprünglichen Menge sinkt, und geben Sie diesen Zeitpunkt als Vielfaches der Halbwertszeit an.
+    type: number
+    sentence: $t_1 =$ __1__ Halbwertszeiten
+    correct: [4]
+    solution: $t_1 = 4$ Halbwertszeiten
+    topic: FA 5.5
+    suggested: [topic]

@@ -1,0 +1,19 @@
+title: Lotterie
+text: |
+  Im Rahmen einer Lotterie werden nach dem Zufallsprinzip aus den natürlichen Zahlen 1 bis 45 nacheinander 6 verschiedene Zahlen ohne Zurücklegen gezogen. Die Reihenfolge, in der die Zahlen gezogen werden, spielt dabei keine Rolle.
+
+  Sofija wettet darauf, dass bei einer bestimmten Ziehung die Zahlen 5, 11, 16, 22, 25 und 27 gezogen werden.
+
+  Bei dieser Ziehung wurden bereits die vier Zahlen 11, 16, 22 und 25 gezogen.
+  Die letzten beiden Zahlen wurden noch nicht gezogen.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei dieser Ziehung noch die Zahlen 5 und 27 gezogen werden.
+    type: number
+    sentence: __1__
+    correct: [0.0012..0.00122]
+    solution: |
+      $\dfrac{2}{41} \cdot \dfrac{1}{40} = \dfrac{1}{820} = 0,00121...$
+
+      Die Wahrscheinlichkeit beträgt rund 0,12 %.
+    topic: WS 2.3
+    suggested: [range]

@@ -1,0 +1,25 @@
+title: Ereignis und Gegenereignis
+text: |
+  Bei einem Kartenspiel mit mehreren roten und mehreren schwarzen Karten werden nacheinander zwei Karten nach dem Zufallsprinzip gezogen.
+
+  Die Buchstaben $r$ und $s$ haben folgende Bedeutung:
+  $r$ … Ziehen einer roten Karte
+  $s$ … Ziehen einer schwarzen Karte
+
+  Die Schreibweise $(r, s)$ bedeutet beispielsweise, dass die erste gezogene Karte rot und die zweite gezogene Karte schwarz ist.
+
+  Das Ereignis, dass höchstens 1 der beiden gezogenen Karten rot ist, wird mit $E$ bezeichnet.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Das Ereignis $E$ wird beschrieben durch __1__; das Gegenereignis von $E$ lautet: __2__ der beiden gezogenen Karten ist schwarz."
+    options:
+      - - $E = \{(r, s), (s, r), (s, s)\}$
+        - $E = \{(s, r), (r, s)\}$
+        - $E = \{(r, s), (s, s)\}$
+      - - Mindestens 1
+        - Keine
+        - Höchstens 1
+    correct: [1, 2]
+    topic: WS 2.1
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Orangensaft
+text: Marc mischt $a$ Liter Orangensaft mit einem Zuckergehalt von 54 g/L und $b$ Liter Orangensaft mit einem Zuckergehalt von 136 g/L. Er erhält $c$ Liter dieser Mischung, deren Zuckergehalt 87 g/L beträgt ($a, b, c \in \mathbb{R}^+$).
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine in jedem Fall richtige Aussage entsteht.
+    type: gaps
+    sentence: Zur Berechnung von $a$ und $b$ bei gegebenem $c$ können die Gleichungen __1__ und __2__ verwendet werden.
+    options:
+      - - $b = 87 + a$
+        - $b = c - a$
+        - $b = a + c$
+      - - $\dfrac{1}{54} \cdot a + \dfrac{1}{136} \cdot b = \dfrac{1}{87} \cdot c$
+        - $54 \cdot a + 136 \cdot b = c$
+        - $54 \cdot a + 136 \cdot b = 87 \cdot c$
+    correct: [2, 3]
+    topic: AG 2.5
+    suggested: [topic]

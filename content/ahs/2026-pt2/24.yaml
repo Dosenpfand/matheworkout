@@ -1,0 +1,18 @@
+title: Farbfehlsichtigkeit
+text: |
+  Rund 8 % aller Männer weisen eine angeborene Farbfehlsichtigkeit auf.
+
+  Es wird die Wahrscheinlichkeit, dass bei einer Zufallsstichprobe von 6 Männern mehr als 3 Männer eine angeborene Farbfehlsichtigkeit aufweisen, berechnet.
+items:
+  - prompt: Kreuzen Sie die beiden richtigen Terme zur Berechnung dieser Wahrscheinlichkeit an.
+    type: choice
+    pick: 2
+    options:
+      - $\dbinom{6}{4} \cdot 0,08^4 \cdot 0,92^2 + \dbinom{6}{5} \cdot 0,08^5 \cdot 0,92 + 0,08^6$
+      - $0,08^4 \cdot 0,92^2 + 0,08^5 \cdot 0,92 + 0,08^6$
+      - $\dbinom{4}{6} \cdot 0,08^4 \cdot 0,92^2 + \dbinom{5}{6} \cdot 0,08^5 \cdot 0,92 + 0,08^6$
+      - $\dbinom{6}{4} \cdot 0,08^2 \cdot 0,92^4 + \dbinom{6}{5} \cdot 0,08 \cdot 0,92^5 + 0,92^6$
+      - $15 \cdot 0,08^4 \cdot 0,92^2 + 6 \cdot 0,08^5 \cdot 0,92 + 0,92^0 \cdot 0,08^6$
+    correct: [1, 5]
+    topic: WS 3.2
+    suggested: [topic]

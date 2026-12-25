@@ -1,0 +1,76 @@
+title: Eier und Hühner
+figures:
+  stall: {page: 28, box: [260, 92, 378, 208]}
+items:
+  - id: a1
+    text: |
+      Ein bestimmtes Ei, das zuvor im Kühlschrank gelagert war, wird bei 100 °C gekocht. Für dieses Ei kann die Kochzeit $t$ durch die nachstehende Formel modellhaft beschrieben werden.
+
+      $t = 0,0016 \cdot d^2 \cdot \ln\left(\dfrac{192}{100 - T}\right)$
+      $t$ … Kochzeit des Eies in min
+      $d$ … Durchmesser des Eies an dessen dickster Stelle in mm
+      $T$ … gewünschte Innentemperatur des Eies in °C
+
+      Die gewünschte Innentemperatur des Eies beträgt 70 °C.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Wäre der Durchmesser dieses Eies um __1__ größer, so würde sich die Kochzeit um __2__ verlängern.
+    options:
+      - - 10 %
+        - 20 %
+        - 21 %
+      - - 10 %
+        - 20 %
+        - 21 %
+    correct: [1, 3]
+    topic: FA 1.2
+    suggested: [topic]
+  - id: a2
+    text: Dieses Ei erreicht die gewünschte Innentemperatur von 70 °C nach einer Kochzeit von 5 Minuten.
+    prompt: Berechnen Sie den Durchmesser $d$ dieses Eies.
+    type: number
+    sentence: $d =$ __1__ mm
+    correct: [41..41.1]
+    solution: |
+      $5 = 0,0016 \cdot d^2 \cdot \ln\left(\dfrac{192}{100 - 70}\right)$
+      $d_1 = 41,0...\ \text{mm} \quad (d_2 = -41,0...)$
+    topic: AG 2.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein bestimmter Stall für Hühner hat in der Ansicht von vorne modellhaft die Form eines gleichschenkeligen Dreiecks (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Dreieck mit der waagrechten Basis AB der Länge c und der Spitze C. Die Seiten AC und BC haben die Länge x, die Winkel bei A und B sind mit α beschriftet, die Höhe h führt von C senkrecht auf die Basis.](fig:stall)
+
+      Es gilt:
+      $x = 1,2\ \text{m}$
+      $\alpha = 60°$
+    prompt: Ermitteln Sie $h$ und $c$.
+    type: number
+    sentence: |
+      $h =$ __1__ m
+      $c =$ __2__ m
+    correct: [1.03..1.04, 1.2]
+    solution: |
+      $h = 1,039...\ \text{m}$
+      $c = 1,2\ \text{m}$
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Funktion $f\colon [10;\ 20] \to \mathbb{R}^+$ beschreibt modellhaft die Entwicklung der Masse eines bestimmten Kükens in einem Ei in Abhängigkeit von der Zeit $t$.
+
+      $f(t) = 0,14 \cdot t^2 - 1,4 \cdot t + 2,4$
+      $t$ … Zeit in Tagen
+      $f(t)$ … Masse des Kükens im Ei zum Zeitpunkt $t$ in g
+
+      Zum Zeitpunkt $t_1$ nimmt die Masse des Kükens im Ei um 1,96 g/Tag zu.
+    prompt: Berechnen Sie $t_1$.
+    type: number
+    sentence: $t_1 =$ __1__ Tage
+    correct: [12]
+    solution: |
+      $f'(t_1) = 1,96$
+      $t_1 = 12$ Tage
+    topic: AN 1.3
+    suggested: [topic]

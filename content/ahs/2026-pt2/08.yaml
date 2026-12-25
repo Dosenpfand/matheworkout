@@ -1,0 +1,14 @@
+title: Lineare Funktion
+text: |
+  Gegeben ist eine lineare Funktion $f$ mit $f(x) = k \cdot x + d$ mit $k \neq 0$ und $d \in \mathbb{R}$. Der Graph von $f$ verläuft durch den Punkt $B = (b \mid f(b))$ mit $b \in \mathbb{R}$.
+
+  Es gilt: $f(b) - f(-6) = 4 \cdot k$
+items:
+  - prompt: Ermitteln Sie $b$.
+    type: number
+    sentence: $b =$ __1__
+    correct: [-2]
+    solution: |
+      $k \cdot b + d - (k \cdot (-6) + d) = 4 \cdot k$
+      $b = -2$
+    topic: FA 2.2

@@ -1,0 +1,23 @@
+title: Zusammenhang zwischen Funktion und Ableitungsfunktion
+text: |
+  Gegeben ist die Polynomfunktion 3. Grades $f$ mit den zwei Nullstellen $a$ und $b$.
+
+  In der nachstehenden Abbildung ist der Graph von $f$ dargestellt.
+
+  ![Der Graph von f schneidet die x-Achse von unten kommend an der Stelle a links vom Ursprung, erreicht knapp rechts der senkrechten Achse einen Hochpunkt, fällt bis zur Stelle b, berührt dort die x-Achse von oben und steigt danach steil an.](fig:graph)
+figures:
+  graph: {page: 18, box: [226, 182, 395, 338]}
+items:
+  - prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $f''(0) > 0$
+      - $f''(b) = 0$
+      - $f(a) = f'(a)$
+      - $f(b) = f'(b)$
+      - $f'(b + 1) < 0$
+      - $f'\left(\dfrac{a + b}{2}\right) > 0$
+    correct: [4]
+    topic: AN 3.2
+    suggested: [topic]
