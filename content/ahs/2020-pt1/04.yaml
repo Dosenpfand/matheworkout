@@ -1,0 +1,21 @@
+title: Himmelsrichtungen
+text: |
+  Nachstehend ist eine symmetrische Windrose abgebildet, die Himmelsrichtungen zeigt.
+
+  ![Windrose mit acht Zacken im Ursprung eines Koordinatensystems ohne Skalierung. Norden (N) liegt auf der positiven y-Achse, Osten (O) auf der positiven x-Achse, Süden (S) auf der negativen y-Achse und Westen (W) auf der negativen x-Achse. Die Zacken NO, SO, SW und NW liegen jeweils genau in der Mitte zwischen den benachbarten Achsen.](fig:windrose)
+
+  Die Geschwindigkeit eines Schiffes, das in Richtung Nordwest (NW) fährt, wird durch den Vektor $\vec{u} = \begin{pmatrix} -a \\ a \end{pmatrix}$ mit $a \in \mathbb{R}^+$ beschrieben.
+figures:
+  windrose: {page: 6, box: [205, 163, 415, 372]}
+items:
+  - prompt: |
+      Geben Sie einen Vektor $\vec{v}$ an, der die Geschwindigkeit eines Schiffes beschreibt, das in Richtung Nordost (NO) fährt.
+
+      $\vec{v} =$ ?
+    type: self_assessed
+    solution: |
+      $\vec{v} = \begin{pmatrix} a \\ a \end{pmatrix}$
+
+      *Jeder Vektor $\vec{v} = r \cdot \begin{pmatrix} a \\ a \end{pmatrix}$ mit $r \in \mathbb{R}^+$ ist als richtig zu werten.*
+    topic: AG 3.2
+    suggested: [topic]

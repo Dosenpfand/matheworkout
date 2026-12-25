@@ -1,0 +1,25 @@
+title: Bewegung auf einem Kreis
+text: |
+  Ein Punkt $P$ bewegt sich auf einem Kreis mit dem Mittelpunkt $M = (0 \mid 0)$ mit konstanter Geschwindigkeit gegen den Uhrzeigersinn.
+  Zu Beginn der Bewegung (zum Zeitpunkt $t = 0$) liegt der Punkt $P$ auf der positiven $x$-Achse wie in der nachstehenden Abbildung dargestellt.
+
+  ![Koordinatensystem ohne Skalierung mit einem Kreis um den Mittelpunkt M im Ursprung. Der Punkt P liegt dort, wo der Kreis die positive x-Achse schneidet.](fig:kreis)
+
+  Die Funktion $f$ ordnet der Zeit $t$ die zweite Koordinate $f(t) = a \cdot \sin(b \cdot t)$ des Punktes $P$ zur Zeit $t$ zu ($t$ in s, $f(t)$ in dm, $a, b \in \mathbb{R}^+$). Der in der nachstehenden Abbildung dargestellte Graph von $f$ verläuft durch den Punkt $H$, wobei gilt: $f'(1,5) = 0$.
+
+  ![Koordinatensystem ohne Skalierung, waagrecht t, senkrecht f(t). Der Graph von f beginnt im Ursprung, steigt zum ersten Hochpunkt H = (1,5|4) und schwankt danach gleichmäßig um die waagrechte Achse. Zu sehen sind drei Hochpunkte und drei Tiefpunkte.](fig:graph)
+figures:
+  kreis: {page: 14, box: [212, 208, 408, 392]}
+  graph: {page: 14, box: [160, 445, 460, 638]}
+items:
+  - prompt: Ermitteln Sie den Radius des Kreises und die Umlaufzeit des Punktes $P$ (für eine Umrundung).
+    type: number
+    sentence: |
+      Radius des Kreises: __1__ dm
+      Umlaufzeit: __2__ s
+    correct: [4, 6]
+    solution: |
+      Radius des Kreises: 4 dm
+      Umlaufzeit: 6 s
+    topic: FA 6.3
+    suggested: [topic]

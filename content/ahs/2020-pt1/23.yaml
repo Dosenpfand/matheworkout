@@ -1,0 +1,18 @@
+title: Zimmerbuchung
+text: Ein Hotelmanager geht aufgrund langjähriger Erfahrung davon aus, dass jede Zimmerbuchung, die unabhängig von anderen Zimmerbuchungen erfolgte, mit 10%iger Wahrscheinlichkeit storniert wird. Er nimmt für einen bestimmten Termin 40 voneinander unabhängige Zimmerbuchungen an.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit dafür, dass an diesem Termin von den 40 Zimmerbuchungen höchstens 5 % storniert werden.
+    type: number
+    sentence: __1__
+    correct: [0.22..0.223]
+    solution: |
+      mögliche Vorgehensweise:
+      $X$ … Anzahl der Zimmerbuchungen (von den 40 Zimmerbuchungen), die storniert werden
+
+      Die Zufallsvariable $X$ ist binomialverteilt mit den Parametern $n = 40$ und $p = 0,1$.
+
+      $P(X \leq 2) = 0,2228... \approx 22,3\,\%$
+
+      Die Wahrscheinlichkeit, dass an diesem Termin von den 40 Zimmerbuchungen höchstens 5 % storniert werden, beträgt ca. 22,3 %.
+    topic: WS 3.2
+    suggested: [range]

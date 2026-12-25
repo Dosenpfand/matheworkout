@@ -1,0 +1,10 @@
+title: Bahntrasse
+text: Die Steigung einer geradlinigen Bahntrasse wird in Promille (‰) angegeben. Beispielsweise ist bei einem Höhenunterschied von 1 m pro $1\,000$ m zurückgelegter Distanz in horizontaler Richtung die Steigung 1 ‰.
+items:
+  - prompt: Geben Sie eine Gleichung an, mit der für eine geradlinige Bahntrasse mit der Steigung 30 ‰ der Steigungswinkel $\alpha$ exakt berechnet werden kann ($\alpha > 0$).
+    type: self_assessed
+    solution: |
+      $\tan(\alpha) = \dfrac{30}{1\,000}$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AG 4.1

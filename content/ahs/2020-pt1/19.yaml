@@ -1,0 +1,23 @@
+title: BIP 2018
+text: |
+  Im Jahr 2018 betrug das Bruttoinlandsprodukt (BIP) von Österreich rund 385,71 Milliarden Euro.
+  *Datenquelle: https://de.statista.com/statistik/daten/studie/14390/umfrage/bruttoinlandsprodukt-in-oesterreich/ [21.11.2019].*
+
+  Übersteigen die Einnahmen aus Exporten die Ausgaben aus Importen, so spricht man von einem Leistungsbilanzüberschuss, andernfalls von einem Leistungsbilanzdefizit. In der nachstehenden Abbildung sind für einige Länder diese Überschüsse bzw. Defizite als Leistungsbilanzsalden in Prozent des jeweiligen BIP für das Jahr 2018 angeführt.
+
+  ![Balkendiagramm „Leistungsbilanzsalden 2018 in % des BIP“. Überschüsse: Niederlande 11,2, Deutschland 7,7, Italien 2,6, Österreich 2,5. Defizite: Tschechien −0,2, Ungarn −0,3, Polen −0,4, Frankreich −0,6, Slowakei −1,6.](fig:salden)
+
+  *Datenquelle: https://www.oenb.at/isaweb/report.do?report=10.18 [21.11.2019].*
+figures:
+  salden: {page: 21, box: [80, 266, 540, 430]}
+items:
+  - prompt: Berechnen Sie den Leistungsbilanzüberschuss (in Milliarden Euro) von Österreich im Jahr 2018.
+    type: number
+    sentence: "Leistungsbilanzüberschuss: __1__ Milliarden Euro"
+    correct: [9.6..9.65]
+    solution: |
+      $385,71 \cdot 0,025 = 9,642... \approx 9,64$
+
+      Leistungsbilanzüberschuss: 9,64 Milliarden Euro
+    topic: WS 1.1
+    suggested: [topic, range]

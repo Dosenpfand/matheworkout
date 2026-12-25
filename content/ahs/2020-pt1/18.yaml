@@ -1,0 +1,21 @@
+title: Vergleich bestimmter Integrale
+text: Gegeben sind fünf Abbildungen mit Graphen von Polynomfunktionen.
+figures:
+  graph-1: {page: 20, box: [62, 237, 265, 378]}
+  graph-2: {page: 20, box: [319, 237, 522, 378]}
+  graph-3: {page: 20, box: [62, 382, 265, 522]}
+  graph-4: {page: 20, box: [319, 382, 522, 522]}
+  graph-5: {page: 20, box: [62, 526, 265, 667]}
+items:
+  - prompt: "Kreuzen Sie die beiden Abbildungen an, für die gilt: $\\displaystyle\\int_{-5}^{-1} f(x)\\,\\mathrm{d}x > \\int_{-5}^{+1} f(x)\\,\\mathrm{d}x$."
+    type: choice
+    pick: 2
+    options:
+      - "![Der Graph von f kommt von links unten, schneidet die x-Achse bei −5, hat einen Hochpunkt ungefähr bei (−3,4|3,4), schneidet die x-Achse bei −1, hat einen Tiefpunkt ungefähr bei (0|−1), schneidet die x-Achse bei 1 und steigt weiter.](fig:graph-1)"
+      - "![Der Graph von f kommt von links oben, schneidet die x-Achse bei −5, hat einen Tiefpunkt ungefähr bei (−3,4|−3,4), schneidet die x-Achse bei −1, hat einen Hochpunkt ungefähr bei (0|1), schneidet die x-Achse bei 1 und fällt weiter.](fig:graph-2)"
+      - "![Der Graph von f kommt von links oben, berührt die x-Achse bei −5 von oben, hat einen Hochpunkt ungefähr bei (−3,2|3,3), berührt die x-Achse bei −1 von oben, hat einen Hochpunkt ungefähr bei (0,4|1,7), schneidet die x-Achse bei 1 und fällt weiter.](fig:graph-3)"
+      - "![Der Graph von f kommt von links unten, berührt die x-Achse bei −5 von unten, hat einen Tiefpunkt ungefähr bei (−3,2|−3,3), berührt die x-Achse bei −1 von unten, hat einen Tiefpunkt ungefähr bei (0,4|−1,7), schneidet die x-Achse bei 1 und steigt weiter.](fig:graph-4)"
+      - "![Der Graph von f ist eine nach unten geöffnete Parabel. Sie schneidet die x-Achse bei −5 und 1, hat den Hochpunkt ungefähr bei (−2|1,8) und verläuft durch den Punkt (0|1).](fig:graph-5)"
+    correct: [1, 4]
+    topic: AN 4.3
+    suggested: [topic]

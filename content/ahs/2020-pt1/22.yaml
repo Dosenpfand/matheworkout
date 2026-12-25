@@ -1,0 +1,22 @@
+title: Wahrscheinlichkeitsverteilung
+text: |
+  In einer Urne befinden sich ausschließlich weiße und schwarze Kugeln. Drei Kugeln werden ohne Zurücklegen gezogen. Die Zufallsvariable $X$ gibt die Anzahl der gezogenen weißen Kugeln an.
+
+  Durch die nachstehende Tabelle ist die Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$ gegeben.
+
+  | $x$ | $1$ | $2$ | $3$ |
+  |:---:|:---:|:---:|:---:|
+  | $P(X = x)$ | $0,3$ | $0,6$ | $0,1$ |
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Die Wahrscheinlichkeit, höchstens zwei weiße Kugeln zu ziehen, ist $0,9$.
+      - Die Wahrscheinlichkeit, mindestens eine weiße Kugel zu ziehen, ist $0,3$.
+      - Die Wahrscheinlichkeit, mehr als eine weiße Kugel zu ziehen, ist $0,6$.
+      - Die Wahrscheinlichkeit, genau zwei schwarze Kugeln und eine weiße Kugel zu ziehen, ist $0,1$.
+      - Die Wahrscheinlichkeit, mindestens eine schwarze Kugel zu ziehen, ist $0,9$.
+    correct: [1, 5]
+    topic: WS 3.1
+    suggested: [topic]

@@ -1,0 +1,25 @@
+title: Kurvenverlauf
+text: Die unten stehenden Abbildungen zeigen jeweils die Tangente $t$ in einem Punkt $P = (x_P \mid f(x_P))$ des Graphen einer Polynomfunktion $f$. Dabei ist $P$ der einzige gemeinsame Punkt des Graphen von $f$ und der Tangente $t$. In der unten stehenden Tabelle sind Aussagen über $f'(x_P)$ und $f''(x_P)$ gegeben.
+figures:
+  graph-1: {page: 19, box: [125, 281, 230, 383]}
+  graph-2: {page: 19, box: [125, 387, 230, 489]}
+  graph-3: {page: 19, box: [125, 494, 230, 596]}
+  graph-4: {page: 19, box: [125, 600, 230, 702]}
+items:
+  - prompt: Ordnen Sie den vier Abbildungen jeweils die zutreffende Aussage (aus A bis F) zu.
+    type: match
+    rows:
+      - "![Die Tangente t steigt. Der Graph von f verläuft links von P unterhalb und rechts von P oberhalb der Tangente.](fig:graph-1)"
+      - "![Die Tangente t fällt. Der Graph von f verläuft links und rechts von P unterhalb der Tangente.](fig:graph-2)"
+      - "![Die Tangente t steigt. Der Graph von f verläuft links und rechts von P unterhalb der Tangente.](fig:graph-3)"
+      - "![Die Tangente t fällt. Der Graph von f verläuft links von P oberhalb und rechts von P unterhalb der Tangente.](fig:graph-4)"
+    options:
+      - $f'(x_P) > 0$ und $f''(x_P) > 0$
+      - $f'(x_P) > 0$ und $f''(x_P) < 0$
+      - $f'(x_P) < 0$ und $f''(x_P) > 0$
+      - $f'(x_P) < 0$ und $f''(x_P) < 0$
+      - $f'(x_P) > 0$ und $f''(x_P) = 0$
+      - $f'(x_P) < 0$ und $f''(x_P) = 0$
+    correct: [E, D, B, F]
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,20 @@
+title: Ölpreis
+text: |
+  Die nachstehende Grafik zeigt die Preisentwicklung für Rohöl im Zeitraum vom 8.6.2012 bis 8.9.2012.
+
+  ![Liniendiagramm, waagrecht die Zeit mit den Markierungen 8.6., 1.7., 1.9. und 8.9., senkrecht der Preis in Euro pro Barrel Rohöl von 70 bis 100. Ungefähre Werte: 80 am 8.6., Tiefststand 71 um den 20.6., 77,5 am 1.7., 87,5 Mitte Juli, Höchststand 95 Mitte August, 91 am 1.9. und 89,5 am 8.9.](fig:preis)
+
+  *Datenquelle: http://www.heizoel24.at/charts/rohoel [14.12.2012] (adaptiert).*
+figures:
+  preis: {page: 16, box: [160, 180, 465, 357]}
+items:
+  - prompt: Ermitteln Sie die mittlere Änderungsrate für den Preis pro Barrel Rohöl pro Monat im Zeitraum vom 1.7.2012 bis 1.9.2012.
+    type: number
+    sentence: "mittlere Änderungsrate: __1__ Euro pro Barrel Rohöl pro Monat"
+    correct: [6..8]
+    solution: |
+      mittlere Änderungsrate: 7 Euro pro Barrel Rohöl pro Monat
+
+      *Toleranzintervall: [6; 8]*
+    topic: AN 1.3
+    suggested: [topic]

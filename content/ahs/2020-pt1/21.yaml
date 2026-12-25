@@ -1,0 +1,22 @@
+title: Lieblingsfach
+text: |
+  Alle Schulkinder der 1. und der 2. Klassen einer Schule wurden nach ihrem Lieblingsfach befragt. Bei dieser Befragung war genau ein Lieblingsfach anzugeben. Die nachstehende Tabelle fasst die erhobenen Daten zusammen.
+
+  | | Lieblingsfach Mathematik | anderes Lieblingsfach |
+  |:---|:---:|:---:|
+  | Schulkinder der 1. Klassen | 47 | 241 |
+  | Schulkinder der 2. Klassen | 33 | 287 |
+  | gesamt | 80 | 528 |
+
+  Ein Schulkind der 1. Klassen wird zufällig ausgewählt. (Dabei haben alle Schulkinder der 1. Klassen die gleiche Wahrscheinlichkeit, ausgewählt zu werden.)
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass dieses Schulkind Mathematik als Lieblingsfach angegeben hat.
+    type: number
+    sentence: __1__
+    correct: [0.16..0.164]
+    solution: |
+      $\dfrac{47}{47 + 241} = \dfrac{47}{288} = 0,1631... \approx 0,163$
+
+      Die Wahrscheinlichkeit, dass dieses Schulkind Mathematik als Lieblingsfach angegeben hat, beträgt ca. 16,3 %.
+    topic: WS 2.3
+    suggested: [range]

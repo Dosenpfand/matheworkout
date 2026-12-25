@@ -1,0 +1,19 @@
+title: Wachstum einer Pflanze
+text: |
+  Zu Beginn eines dreiwöchigen Beobachtungszeitraums ist eine bestimmte Pflanze 15 cm hoch. Die momentane Änderungsrate der Höhe dieser Pflanze wird durch die Funktion $v$ in Abhängigkeit von der Zeit $t$ beschrieben.
+  Dabei gilt:
+  $v(t) = 3 - 0,3 \cdot t^2$ mit $t \in [0;\ 3]$ in Wochen und $v(t)$ in cm/Woche
+
+  Die Funktion $h$ ordnet jedem Zeitpunkt $t \in [0;\ 3]$ die Höhe $h(t)$ der Pflanze zu ($t$ in Wochen, $h(t)$ in cm).
+items:
+  - prompt: |
+      Geben Sie $h(t)$ an.
+
+      $h(t) =$ ?
+    type: self_assessed
+    solution: |
+      $h(t) = -0,1 \cdot t^3 + 3 \cdot t + 15$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+    topic: AN 3.1
+    suggested: [topic]

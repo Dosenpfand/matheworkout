@@ -1,0 +1,10 @@
+title: Absolute und relative Änderung einer Funktion
+text: "Die absolute Änderung einer Funktion $f\\colon \\mathbb{R} \\to \\mathbb{R}$ in einem Intervall $[a;\\ b]$ wird mit $A$ bezeichnet, die relative Änderung von $f$ im Intervall $[a;\\ b]$ wird mit $R$ bezeichnet. Dabei gilt: $f(a) \\neq 0$ und $a < b$."
+items:
+  - prompt: Geben Sie eine Gleichung an, die den Zusammenhang zwischen $A$ und $R$ beschreibt.
+    type: self_assessed
+    solution: |
+      $A = R \cdot f(a)$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AN 1.1

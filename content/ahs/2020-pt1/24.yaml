@@ -1,0 +1,18 @@
+title: Konditionierungsexperiment
+text: |
+  Bei einem Konditionierungsexperiment lernen Schäferhunde die Bedienung eines Mechanismus, um Futter zu erhalten. Nach einer Trainingsphase, an der 50 Schäferhunde teilnehmen, können 40 von ihnen den Mechanismus bedienen.
+
+  Der relative Anteil dieser Schäferhunde, die nach der Trainingsphase den Mechanismus bedienen können, wird mit $h$ bezeichnet.
+
+  Aus diesen Daten wird ein um $h$ symmetrisches Konfidenzintervall $[a;\ 0,91]$ mit $a \in \mathbb{R}$ für den unbekannten Anteil $p$ aller Schäferhunde ermittelt, die nach einer solchen Trainingsphase den Mechanismus bedienen können.
+items:
+  - prompt: Ermitteln Sie die untere Grenze $a$ des Konfidenzintervalls.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.69]
+    solution: |
+      mögliche Vorgehensweise:
+      $h = \dfrac{40}{50} = 0,8$
+      $0,91 - 0,8 = 0,11$
+      $a = 0,8 - 0,11 = 0,69$
+    topic: WS 4.1

@@ -1,0 +1,29 @@
+title: Kostenfunktion
+text: |
+  Die Gesamtkosten, die bei der Herstellung eines Produkts anfallen, können mithilfe einer differenzierbaren Kostenfunktion $K$ modelliert werden. Dabei ordnet $K$ der Produktionsmenge $x$ die Kosten $K(x)$ zu ($x$ in Mengeneinheiten (ME), $K(x)$ in Geldeinheiten (GE)).
+
+  Für eine Kostenfunktion $K\colon [0;\ x_2] \to \mathbb{R}$ und $x_1$ mit $0 < x_1 < x_2$ gelten nachstehende Bedingungen:
+
+  - $K$ ist im Intervall $[0;\ x_2]$ streng monoton steigend.
+  - Die Fixkosten betragen 10 GE.
+  - Die Kostenfunktion hat im Intervall $[0;\ x_1)$ einen degressiven Verlauf, d. h., die Kosten steigen bei zunehmender Produktionsmenge immer schwächer.
+  - Bei der Produktionsmenge $x_1$ liegt die Kostenkehre. Die Kostenkehre von $K$ ist diejenige Stelle, ab der die Kosten immer stärker steigen.
+figures:
+  achsen: {page: 9, box: [180, 398, 440, 605]}
+  loesung: {from: LO, page: 10, box: [180, 163, 440, 372]}
+items:
+  - prompt: |
+      Skizzieren Sie im nachstehenden Koordinatensystem den Verlauf des Graphen einer solchen Kostenfunktion $K$.
+
+      ![Leeres Koordinatensystem mit Gitter, waagrecht x in ME ohne Zahlen, senkrecht K(x) in GE von 0 bis 30 in Schritten von 5. Auf der waagrechten Achse ist x₁ vier Kästchen und x₂ sieben Kästchen rechts vom Ursprung markiert.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von K beginnt im Punkt (0|10), steigt zuerst steil und dann immer flacher bis zur Stelle x₁ in der Höhe 20, danach steigt er immer steiler bis zur Stelle x₂ in der Höhe 25.](fig:loesung)
+
+      Der Graph muss folgende Bedingungen erfüllen:
+
+      - Er muss im Punkt $(0 \mid 10)$ beginnen.
+      - Er muss im Intervall $[0;\ x_2]$ streng monoton steigend sein.
+      - Er muss an der Stelle $x_1$ eine Wendestelle aufweisen.
+      - Er muss im Intervall $(0;\ x_1)$ rechtsgekrümmt und im Intervall $(x_1;\ x_2)$ linksgekrümmt sein.
+    topic: FA 1.5

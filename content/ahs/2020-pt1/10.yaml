@@ -1,0 +1,14 @@
+title: Weinlese
+text: Die sogenannte *Weinlese* (Ernte der Weintrauben) in einem Weingarten erfolgt umso schneller, je mehr Personen daran beteiligt sind. Die Funktion $f$ modelliert den indirekt proportionalen Zusammenhang zwischen der für die Weinlese benötigten Zeit und der Anzahl der beteiligten Personen. Dabei ist $f(n)$ die benötigte Zeit für die Weinlese, wenn $n$ Personen beteiligt sind ($n \in \mathbb{N} \setminus \{0\}$, $f(n)$ in Stunden).
+items:
+  - prompt: |
+      Geben Sie $f(n)$ an, wenn bekannt ist, dass die benötigte Zeit für die Weinlese bei einer Anzahl von 8 beteiligten Personen 6 Stunden beträgt.
+
+      $f(n) =$ ? mit $n \in \mathbb{N} \setminus \{0\}$
+    type: self_assessed
+    solution: |
+      $f(n) = \dfrac{48}{n}$ mit $n \in \mathbb{N} \setminus \{0\}$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+    topic: FA 3.4
+    suggested: [topic]

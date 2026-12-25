@@ -1,0 +1,15 @@
+title: Zahlen und Zahlenmengen
+text: Gegeben sind fünf Aussagen zu Zahlen und Zahlenmengen.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $\sqrt{\dfrac{9}{2}}$ ist eine rationale Zahl.
+      - $-\sqrt{100}$ ist eine ganze Zahl.
+      - $\sqrt{15}$ hat eine endliche Dezimaldarstellung.
+      - $\sqrt{2}$ ist eine rationale Zahl.
+      - $-4$ ist kein Quadrat einer reellen Zahl.
+    correct: [2, 5]
+    topic: AG 1.1
+    suggested: [topic]

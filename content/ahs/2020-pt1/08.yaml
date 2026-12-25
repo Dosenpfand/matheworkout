@@ -1,0 +1,19 @@
+title: Zug
+text: |
+  Ein Zug bewegt sich bis zum Zeitpunkt $t = 0$ mit konstanter Geschwindigkeit vorwärts. Ab dem Zeitpunkt $t = 0$ erhöht der Zug seine Geschwindigkeit.
+
+  Die Funktion $v$ ordnet dem Zeitpunkt $t$ mit $0 \leq t \leq 60$ die Geschwindigkeit $v(t) = a \cdot t + b$ zu ($t$ in s, $v(t)$ in m/s, $a, b \in \mathbb{R}$).
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen des jeweils richtigen Satzteils so, dass eine korrekte Aussage entsteht.
+    type: gaps
+    sentence: Für den Parameter $a$ gilt __1__ und für den Parameter $b$ gilt __2__.
+    options:
+      - - $a < 0$
+        - $a = 0$
+        - $a > 0$
+      - - $b < 0$
+        - $b = 0$
+        - $b > 0$
+    correct: [3, 3]
+    topic: FA 2.3
+    suggested: [topic]

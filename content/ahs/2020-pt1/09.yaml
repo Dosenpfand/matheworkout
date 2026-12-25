@@ -1,0 +1,13 @@
+title: Lineare Funktion
+text: |
+  Gegeben ist eine lineare Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = k \cdot x + d$ mit $k, d \in \mathbb{R}$ und $k \neq 0$.
+
+  Es gilt: $\dfrac{f(5) - f(a)}{2} = k$ für ein $a \in \mathbb{R}$.
+items:
+  - prompt: Geben Sie $a$ an.
+    type: number
+    sentence: $a =$ __1__
+    correct: [3]
+    solution: $a = 3$
+    topic: FA 2.4
+    suggested: [topic]

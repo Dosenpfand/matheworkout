@@ -1,0 +1,13 @@
+title: Gewinnaufteilung
+text: |
+  Eine Spielgemeinschaft bestehend aus 3 Spielerinnen gewinnt € 10.000. Dieser Gewinn wird wie folgt aufgeteilt: Spielerin $B$ erhält um 50 % mehr als Spielerin $A$, Spielerin $C$ erhält um 20 % weniger als Spielerin $B$.
+
+  Mit $x$ wird der Betrag bezeichnet, den Spielerin $A$ erhält ($x$ in €).
+items:
+  - prompt: Geben Sie eine Gleichung an, mit der $x$ berechnet werden kann.
+    type: self_assessed
+    solution: |
+      $x + 1,5 \cdot x + 1,5 \cdot x \cdot 0,8 = 10\,000$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AG 2.2

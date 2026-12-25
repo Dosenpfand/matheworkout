@@ -1,0 +1,16 @@
+title: Zahlenliste
+text: Gegeben ist eine Liste der Zahlen $x_1, x_2, x_3, \ldots, x_{40}$, für die $x_1 < x_2 < \ldots < x_{40}$ gilt.
+items:
+  - prompt: Kreuzen Sie diejenige Zahl an, die zu obiger Liste jedenfalls hinzugefügt werden kann, ohne dass sich der Median der Liste ändert.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{x_1 + x_{20}}{2}$
+      - $\dfrac{x_1 + x_{40}}{2}$
+      - $\dfrac{x_{20} + x_{21}}{2}$
+      - $\dfrac{x_{20} + x_{40}}{2}$
+      - $x_{20}$
+      - $x_{21}$
+    correct: [3]
+    topic: WS 1.4
+    suggested: [topic]

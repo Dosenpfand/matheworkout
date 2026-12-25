@@ -1,0 +1,20 @@
+title: Skalierung der Koordinatenachsen
+text: |
+  Im nachstehenden Koordinatensystem, dessen Achsen unterschiedlich skaliert sind, ist eine Gerade $g$ dargestellt. Auf der $x$-Achse ist $a$ und auf der $y$-Achse ist $b$ markiert. Dabei sind $a$ und $b$ ganzzahlig.
+  Die Gerade $g$ wird durch $y = -2 \cdot x + 4$ beschrieben.
+
+  ![Koordinatensystem mit Gitter ohne Zahlen; Angaben in Kästchen vom Ursprung aus. Auf der x-Achse ist a zwei Kästchen rechts markiert, auf der y-Achse b ein Kästchen oben. Die Gerade g fällt; sie schneidet die y-Achse zwei Kästchen oberhalb und die x-Achse vier Kästchen rechts vom Ursprung.](fig:gerade)
+figures:
+  gerade: {page: 7, box: [205, 206, 415, 390]}
+items:
+  - prompt: Geben Sie $a$ und $b$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [1, 2]
+    solution: |
+      $a = 1$
+      $b = 2$
+    topic: AG 3.4
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Anzahl von Tieren
+text: Man nimmt an, dass sich die Anzahl der Tiere einer bestimmten Tierart auf der Erde um 1,8 % pro Jahr erhöht.
+items:
+  - prompt: Bestimmen Sie diejenige Zeitdauer in Jahren, innerhalb der sich die Anzahl der Tiere dieser Tierart auf der Erde verdoppelt.
+    type: number
+    sentence: "Zeitdauer: ca. __1__ Jahre"
+    correct: [38.8..39]
+    solution: |
+      mögliche Vorgehensweise:
+      $1,018^n = 2$
+      $n = 38,8... \approx 39$
+
+      Zeitdauer: ca. 39 Jahre
+    topic: FA 5.5
+    suggested: [topic, range]
