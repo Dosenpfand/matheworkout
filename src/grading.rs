@@ -311,6 +311,24 @@ mod tests {
     }
 
     #[test]
+    fn huge_numbers() {
+        let range = Range {
+            min: 1e26,
+            max: 1e26,
+            or: None,
+            not: None,
+        };
+        assert_eq!(range.to_string(), "1 · 10^26");
+        for text in ["10^26", "1 · 10^26", "1*10^26"] {
+            assert_eq!(
+                number("__1__", 1e26, 1e26, text),
+                Verdict::Graded(true),
+                "{text}"
+            );
+        }
+    }
+
+    #[test]
     fn any_number_but_one() {
         let range = Range {
             min: -1e12,

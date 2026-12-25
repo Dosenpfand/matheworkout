@@ -96,7 +96,15 @@ pub struct Range {
 
 impl std::fmt::Display for Range {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let german = |n: f64| n.to_string().replace('.', ",");
+        let german = |n: f64| {
+            // 10^26 instead of a row of zeros
+            let text = if n.abs() >= 1e15 {
+                format!("{n:e}").replace('e', " · 10^")
+            } else {
+                n.to_string()
+            };
+            text.replace('.', ",")
+        };
         if let Some(not) = self.not {
             return write!(f, "jede Zahl außer {}", german(not));
         }
