@@ -1,0 +1,117 @@
+title: Biologieunterricht
+text: Im Biologieunterricht werden verschiedene Tierarten und ihre Lebensweisen betrachtet.
+figures:
+  mengen: {page: 16, box: [72, 196, 242, 345]}
+  loesung-mengen: {from: LO, page: 15, box: [236, 408, 406, 562]}
+items:
+  - id: a1
+    text: |
+      Mit dem nachstehenden Venn-Diagramm können verschiedene Tierarten nach bestimmten Merkmalen eingeteilt werden.
+
+      ![Venn-Diagramm aus drei einander überlappenden Ellipsen E (oben), S (links unten) und F (rechts unten). Grau markiert ist der Bereich unten in der Mitte: die Überlappung von S und F ohne den Teil, der auch in E liegt.](fig:mengen)
+
+      $S$ … Menge der Tierarten, die Säugetiere sind
+      $E$ … Menge der Tierarten, die Eier legen können
+      $F$ … Menge der Tierarten, die (selbstständig) fliegen können
+
+      Der grau markierte Bereich entspricht der Menge der Tierarten, die Fledertiere sind.
+    prompt: Geben Sie für jede der drei Mengen $S$, $E$ und $F$ an, ob die Menge der Tierarten, die Fledertiere sind, eine Teilmenge der jeweiligen Menge ist.
+    type: self_assessed
+    solution: Die Menge der Tierarten, die Fledertiere sind, ist eine Teilmenge von $S$ und von $F$, aber nicht von $E$.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    text: Die Menge der Tierarten, die Vögel sind, wird mit $V$ bezeichnet.
+    prompt: Beschreiben Sie die Bedeutung von $V \setminus F \neq \{\,\}$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Nur ein Teil der Vögel kann fliegen.
+
+      *oder:*
+
+      Es gibt auch Vögel, die nicht fliegen können.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    text: Es gibt eine Menge von Tierarten, die sowohl Säugetiere sind als auch Eier legen können, aber nicht fliegen können.
+    prompt: Kreuzen Sie denjenigen Ausdruck an, der dieser Menge entspricht.
+    type: choice
+    pick: 1
+    options:
+      - $F \setminus (S \cap E)$
+      - $S \setminus (F \cap E)$
+      - $(S \cup E) \setminus F$
+      - $(E \setminus F) \cap S$
+      - $E \cup (S \setminus F)$
+    correct: [4]
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a4
+    text: Es gibt keine Tierarten, die Säugetiere sind und sowohl Eier legen als auch fliegen können.
+    prompt: Tragen Sie die Zahl 0 in den entsprechenden Bereich im obigen Venn-Diagramm ein.
+    type: self_assessed
+    solution: "![Die Zahl 0 steht in der Mitte, im gemeinsamen Bereich aller drei Ellipsen S, E und F.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Auf einem Arbeitsblatt sind die Körperlängen verschiedener Säugetiere sowie deren Sprungweiten angegeben (siehe nachstehende Tabelle).
+
+      | | Körperlänge in m | Sprungweite in m |
+      |:---|:---:|:---:|
+      | Fuchs | 0,7 | 2,8 |
+      | Känguru | 1,4 | 10 |
+      | Löwe | 1,8 | 4,5 |
+      | Mauswiesel | 0,2 | 1,2 |
+      | Mensch (Weltrekord) | 1,8 | 8,9 |
+      | Tiger | 2 | 5 |
+
+      *Datenquelle: https://www.zoo.ch/sites/default/files/media/file/Weitspringen.pdf [03.08.2022].*
+
+      Die Sprungweite soll in Abhängigkeit von der Körperlänge betrachtet werden.
+      Mathias behauptet, dass die obige Tabelle die Wertetabelle einer entsprechenden Funktion ist.
+    prompt: Begründen Sie, warum die Behauptung von Mathias falsch ist.
+    type: self_assessed
+    solution: Da der Löwe und der Mensch bei gleicher Körperlänge unterschiedliche Sprungweiten haben, handelt es sich nicht um eine eindeutige Zuordnung. Daher kann die angegebene Tabelle nicht die Wertetabelle einer Funktion sein.
+    topic: "3.1"
+    suggested: [topic]
+  - id: b2
+    text: Susanne vermutet, dass die Sprungweite in Abhängigkeit von der Körperlänge näherungsweise durch die quadratische Funktion $f$ beschrieben werden kann.
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der quadratischen Funktion $f$ auf.
+
+      $f(x) =$ ?
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $f(x) = -5,399 \cdot x^2 + 14,93 \cdot x - 2,582$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Mäuse vermehren sich unter bestimmten Bedingungen sehr schnell. Die Anzahl der Jungtiere, die in einer Generation geboren werden, kann näherungsweise durch das nachstehende rekursive Bildungsgesetz beschrieben werden.
+
+      $a_n = a_{n-1} \cdot 5$ und $a_1 = 20$
+
+      $a_n$ … Anzahl der Jungtiere in der $n$-ten Generation
+    prompt: |
+      Erstellen Sie ein explizites Bildungsgesetz für die Folge $(a_n)$.
+
+      $a_n =$ ?
+    type: self_assessed
+    solution: $a_n = 20 \cdot 5^{n-1}$ *oder* $a_n = 4 \cdot 5^n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie, in der wievielten Generation erstmals 500 Jungtiere geboren werden.
+    type: number
+    sentence: in der __1__. Generation
+    correct: [3]
+    solution: |
+      $500 = 20 \cdot 5^{n-1}$
+
+      Berechnung mittels Technologieeinsatz:
+      $n = 3$
+      In der 3. Generation werden erstmals 500 Jungtiere geboren.
+    topic: B_P_3.2
+    suggested: [topic]

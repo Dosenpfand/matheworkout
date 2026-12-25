@@ -1,0 +1,79 @@
+title: Gartensauna
+figures:
+  grundflaeche: {page: 9, box: [208, 172, 428, 460]}
+  querschnitt: {page: 10, box: [164, 511, 475, 664]}
+  loesung-strecke: {from: LO, page: 9, box: [210, 218, 430, 522]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist die Grundfläche einer Gartensauna in der Ansicht von oben modellhaft dargestellt.
+
+      ![Fünfeck mit waagrechter oberer Seite, zwei senkrechten Seiten und rechten Winkeln an den beiden oberen Ecken. Die linke Seite reicht weiter hinunter als die rechte. Vom unteren Ende der linken Seite führt eine 0,75 m lange Seite, vom unteren Ende der rechten Seite eine 1,8 m lange Seite zur untersten Ecke mit dem Winkel γ. Die unteren Enden der beiden senkrechten Seiten sind durch eine 1,95 m lange strichlierte Strecke verbunden; sie schließt mit der linken Seite den Winkel α ein.](fig:grundflaeche)
+    prompt: Weisen Sie rechnerisch nach, dass der Winkel $\gamma$ ein rechter Winkel ist.
+    type: self_assessed
+    solution: |
+      Da der Lehrsatz des Pythagoras für dieses Dreieck gilt, ist es rechtwinkelig:
+      $\sqrt{1,8^2 + 0,75^2} = 1,95 \quad \Rightarrow \quad \gamma = 90°$
+
+      *Auch ein richtiger Nachweis mithilfe von trigonometrischen Beziehungen ist als richtig zu werten.*
+    topic: "2.5"
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Zeichnen Sie in der obigen Abbildung die Strecke $a$ ein, deren Länge mit dem nachstehenden Ausdruck berechnet werden kann.
+
+      $a = 1,95 \cdot \sin(\alpha)$
+    type: self_assessed
+    solution: |
+      ![a ist die waagrechte Strecke vom unteren Ende der rechten Seite zur linken Seite; sie steht normal auf die linke Seite. Auch die gleich lange obere Seite ist mit a beschriftet.](fig:loesung-strecke)
+
+      *Für die Punktevergabe ist ein Kennzeichnen des rechten Winkels beim Einzeichnen von* $a$ *nicht relevant.*
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die zeitliche Entwicklung der Lufttemperatur beim Aufheizen einer bestimmten Gartensauna kann modellhaft durch die Funktion $T$ beschrieben werden.
+
+      $T(t) = 85 - 75 \cdot 0,95^t$
+
+      $t$ … Zeit ab dem Beginn des Aufheizens in min
+      $T(t)$ … Lufttemperatur in der Gartensauna zur Zeit $t$ in °C
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Lufttemperatur in der Gartensauna beträgt zu Beginn des Aufheizens __1__ und nähert sich einer maximalen Lufttemperatur von __2__ an.
+    options:
+      - - 0 °C
+        - 1 °C
+        - 10 °C
+      - - 75 °C
+        - 85 °C
+        - 95 °C
+    correct: [3, 2]
+    topic: "3.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der unten stehenden Abbildung ist der Querschnitt einer Gartensauna dargestellt. Die obere Begrenzungslinie des Daches wird durch den Graphen der Funktion $h$ beschrieben.
+
+      $h(x) = -0,0207 \cdot x^4 + 0,265 \cdot x^3 - 1,14 \cdot x^2 + 1,8 \cdot x + 1,54 \quad$ mit $\quad 0 \leq x \leq 6,2$
+
+      $x$ … horizontale Entfernung vom linken Dachrand in m
+      $h(x)$ … Höhe über dem waagrechten Boden an der Stelle $x$ in m
+
+      ![Querschnitt der Sauna im Koordinatensystem mit x und h(x) in m, ohne Zahlen außer 0. Der Graph von h beginnt auf der senkrechten Achse, steigt zu einem Hochpunkt, fällt etwas ab, steigt leicht zu einem zweiten, niedrigeren Hochpunkt und fällt dann bis zum rechten Dachrand.](fig:querschnitt)
+
+      An der Stelle $x_P$ gilt: $h'(x_P) = 0$ und $h''(x_P) > 0$
+    prompt: Berechnen Sie die Stelle $x_P$.
+    type: number
+    sentence: $x_P =$ __1__
+    correct: [3.46..3.5]
+    solution: |
+      $h'(x) = 0$ *oder* $-0,0828 \cdot x^3 + 0,795 \cdot x^2 - 2,28 \cdot x + 1,8 = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_1 = 1,29... \quad x_2 = 3,46... \quad x_3 = 4,84...$
+
+      Wegen $h''(x_P) > 0$ handelt es sich bei $x_P$ um eine lokale Minimumstelle.
+      Aus der Abbildung ist daher ersichtlich: $x_P = x_2 = 3,46...$
+    topic: "4.4"
+    suggested: [topic, range]

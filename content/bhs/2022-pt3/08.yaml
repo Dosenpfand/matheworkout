@@ -1,0 +1,108 @@
+title: Spielshow
+figures:
+  gluecksrad: {page: 18, box: [415, 126, 556, 262]}
+  dichte: {page: 19, box: [172, 140, 468, 354]}
+  kartenhaus: {page: 19, box: [176, 484, 464, 616]}
+  loesung-dichte: {from: LO, page: 17, box: [163, 380, 460, 596]}
+items:
+  - id: a1
+    text: |
+      Ein Glücksrad ist in die Sektoren A, B, C, D und E unterteilt.
+      In der Mitte des Glücksrads ist ein drehbarer Zeiger montiert, der im Rahmen einer Spielshow gedreht wird.
+      (Siehe nachstehende Abbildung.)
+
+      ![Glücksrad mit den Sektoren A mit dem Winkel 30°, B mit 40°, C mit 80°, D mit 100° und E ohne Winkelangabe. In der Mitte ist ein Zeiger montiert, der gerade auf E zeigt.](fig:gluecksrad)
+
+      Die Wahrscheinlichkeit, dass der Zeiger des Glücksrads nach einer Drehung auf einen bestimmten Sektor zeigt, ist direkt proportional zum Winkel des jeweiligen Sektors.
+
+      Zeigt der Zeiger auf den Sektor A, so werden 10 Punkte gewonnen.
+      Zeigt der Zeiger auf den Sektor B, so werden 16 Punkte gewonnen.
+      Zeigt der Zeiger auf den Sektor C, so werden 20 Punkte gewonnen.
+      Zeigt der Zeiger auf den Sektor D, so werden 25 Punkte gewonnen.
+      Zeigt der Zeiger auf den Sektor E, so werden 31 Punkte **verloren**.
+
+      Die Zufallsvariable $X$ beschreibt die Anzahl derjenigen Punkte, die nach einmaligem Drehen des Zeigers gewonnen bzw. verloren werden.
+    prompt: |
+      Vervollständigen Sie die nachstehende Tabelle durch Eintragen der fehlenden Wahrscheinlichkeiten.
+
+      | Sektor | A | B | C | D | E |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | $x_i$ | $10$ | $16$ | $20$ | $25$ | $-31$ |
+      | $P(X = x_i)$ | | | | | |
+    type: number
+    sentence: |
+      Sektor A: __1__
+      Sektor B: __2__
+      Sektor C: __3__
+      Sektor D: __4__
+      Sektor E: __5__
+    correct: [0.08..0.084, 0.11..0.112, 0.22..0.223, 0.27..0.28, 0.3..0.31]
+    solution: |
+      | Sektor | A | B | C | D | E |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | $x_i$ | $10$ | $16$ | $20$ | $25$ | $-31$ |
+      | $P(X = x_i)$ | $\dfrac{30}{360} = 0,083...$ | $\dfrac{40}{360} = 0,111...$ | $\dfrac{80}{360} = 0,222...$ | $\dfrac{100}{360} = 0,277...$ | $\dfrac{110}{360} = 0,305...$ |
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: a2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [4.5..4.53]
+    solution: $E(X) = 10 \cdot \dfrac{30}{360} + 16 \cdot \dfrac{40}{360} + 20 \cdot \dfrac{80}{360} + 25 \cdot \dfrac{100}{360} - 31 \cdot \dfrac{110}{360} = 4,52...$
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: a3
+    prompt: Interpretieren Sie den Erwartungswert von $X$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Erwartungswert gibt an, dass im Mittel rund 4,5 Punkte pro Spiel gewonnen werden (wenn das Spiel sehr oft durchgeführt wird).
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im Rahmen einer Spielshow sollen die teilnehmenden Personen von einer Holzlatte ein 10 cm langes Stück Holz absägen. Dabei darf kein Messgerät verwendet werden.
+      Die Länge der abgesägten Holzstücke ist annähernd normalverteilt mit dem Erwartungswert $\mu = 10$ cm. In der nachstehenden Abbildung ist der Graph der zugehörigen Dichtefunktion dargestellt.
+
+      ![Glockenförmiger Graph über einer Achse mit der Länge in cm von 2 bis 20. Der Hochpunkt liegt bei 10; bei etwa 4 und etwa 16 ist der Graph schon nahe an der Achse.](fig:dichte)
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass ein zufällig ausgewähltes abgesägtes Holzstück um mindestens 3 cm zu lang ist.
+    type: self_assessed
+    solution: "![Markiert ist die Fläche unter dem Graphen rechts von 13 cm.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Rahmen einer Spielshow müssen die teilnehmenden Personen aus Spielkarten Kartenhäuser bauen. Dabei muss das jeweilige Kartenhaus in jeder Runde um ein Stockwerk höher gebaut werden.
+
+      ![Drei Kartenhäuser aus Dreiecken, jede Dreiecksseite ist eine Spielkarte. Bei n = 1 (1 Stockwerk) gibt es ein fettes Dreieck. Bei n = 2 (2 Stockwerke) stehen unten zwei fette Dreiecke nebeneinander, darüber ein strichliertes. Bei n = 3 (3 Stockwerke) stehen unten drei fette Dreiecke nebeneinander, darüber zwei und ganz oben ein strichliertes.](fig:kartenhaus)
+
+      In der obigen Abbildung sind die Spielkarten im jeweils untersten Stockwerk fett dargestellt.
+      Die Anzahl der Spielkarten im jeweils untersten Stockwerk bildet die arithmetische Folge $(a_n)$ mit $a_1 = 3$.
+    prompt: Geben Sie die Folgenglieder $a_2$ und $a_3$ an.
+    type: number
+    sentence: |
+      $a_2 =$ __1__
+      $a_3 =$ __2__
+    correct: [6, 9]
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Erstellen Sie ein explizites Bildungsgesetz für diese Folge.
+
+      $a_n =$ ?
+    type: self_assessed
+    solution: |
+      $a_n = 3 + 3 \cdot (n - 1)$
+
+      *oder:*
+
+      $a_n = 3 \cdot n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c3
+    prompt: Ermitteln Sie das Folgenglied $a_{10}$.
+    type: number
+    sentence: $a_{10} =$ __1__
+    correct: [30]
+    topic: B_P_3.2
+    suggested: [topic]

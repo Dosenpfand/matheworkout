@@ -1,0 +1,88 @@
+title: Sonnenblumen
+figures:
+  hoehe: {page: 11, box: [138, 304, 502, 492]}
+  loesung-hoehe: {from: LO, page: 11, box: [140, 126, 505, 318]}
+items:
+  - id: a1
+    text: |
+      Die Höhe einer bestimmten Sonnenblume lässt sich in Abhängigkeit von der Zeit $t$ näherungsweise durch die zwei quadratischen Funktionen $f$ und $g$ beschreiben. Die Graphen dieser beiden Funktionen gehen im Punkt $P$ mit gleicher Steigung ineinander über. (Siehe unten stehende Abbildung.)
+
+      $f(t) = \dfrac{1}{15} \cdot t^2 + 0,2 \cdot t + 5 \quad$ mit $\quad 0 \leq t \leq 21$
+      $g(t) = a \cdot t^2 + b \cdot t + c \quad$ mit $\quad 21 \leq t \leq 42$
+
+      $t \in [0;\ 42]$ … Zeit ab dem Beobachtungsbeginn in Tagen
+      $f(t)$ … Höhe der Sonnenblume zur Zeit $t$ in cm
+      $g(t)$ … Höhe der Sonnenblume zur Zeit $t$ in cm
+
+      ![Koordinatensystem mit t in Tagen und f(t), g(t) in cm. Der Graph von f beginnt auf der senkrechten Achse in einer Höhe, die mit einem leeren Kästchen beschriftet ist, und steigt immer steiler bis P = (21|38,6). Dort schließt der Graph von g an, der immer flacher bis (42|72,2) steigt.](fig:hoehe)
+    prompt: Tragen Sie in der obigen Abbildung den fehlenden Wert der Achsenbeschriftung in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [5]
+    solution: "![Im Kästchen auf der senkrechten Achse steht 5.](fig:loesung-hoehe)"
+    topic: "3.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$ der Funktion $g$.
+    type: self_assessed
+    solution: |
+      $f'(t) = \dfrac{2}{15} \cdot t + 0,2$
+      $g'(t) = 2 \cdot a \cdot t + b$
+
+      I: $g(21) = 38,6$
+      II: $g(42) = 72,2$
+      III: $g'(21) = f'(21)$
+
+      *oder:*
+
+      I: $21^2 \cdot a + 21 \cdot b + c = 38,6$
+      II: $42^2 \cdot a + 42 \cdot b + c = 72,2$
+      III: $42 \cdot a + b = 3$
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Höhe einer anderen Sonnenblume lässt sich in Abhängigkeit von der Zeit $t$ in einem bestimmten Zeitintervall näherungsweise durch die Funktion $h$ beschreiben.
+
+      $h(t) = 6,2 \cdot a^t$
+
+      $t$ … Zeit ab dem Beobachtungsbeginn in Tagen
+      $h(t)$ … Höhe der Sonnenblume zur Zeit $t$ in cm
+
+      Zur Zeit $t = 17$ beträgt die Höhe der Sonnenblume 38,6 cm.
+    prompt: Berechnen Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.11..1.114]
+    solution: |
+      $38,6 = 6,2 \cdot a^{17}$
+      $a = \sqrt[17]{\dfrac{38,6}{6,2}} = 1,1135...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie die Anzahl der Tage, in denen sich die Höhe dieser Sonnenblume jeweils vervierfacht.
+    type: number
+    sentence: __1__ Tage
+    correct: [12.8..13]
+    solution: |
+      $4 = 1,1135...^t$
+      $t = \dfrac{\ln(4)}{\ln(1,1135...)}$
+      $t = 12,88...$
+      Die Höhe der Sonnenblume vervierfacht sich jeweils in rund 12,9 Tagen.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: c1
+    text: In einer Gärtnerei werden Kerne von Sonnenblumen in mit Erde befüllte Kisten eingesetzt. In jede Kiste werden 10 Kerne eingesetzt. Aus Erfahrung weiß man, dass jeder Kern unabhängig von den anderen Kernen mit einer Wahrscheinlichkeit $p$ keimt.
+    prompt: Ordnen Sie den beiden Wahrscheinlichkeiten jeweils den zutreffenden Ausdruck aus A bis D zu.
+    type: match
+    rows:
+      - Wahrscheinlichkeit, dass in einer zufällig ausgewählten Kiste höchstens 1 Kern keimt
+      - Wahrscheinlichkeit, dass in einer zufällig ausgewählten Kiste genau 9 Kerne keimen
+    options:
+      - $1 - \dbinom{10}{9} \cdot p^9 \cdot (1 - p)^1$
+      - $\dbinom{10}{9} \cdot p^9 \cdot (1 - p)^1$
+      - $\dbinom{10}{1} \cdot p^1 \cdot (1 - p)^9 + (1 - p)^{10}$
+      - $\dbinom{10}{1} \cdot p^1 \cdot (1 - p)^9$
+    correct: [C, B]
+    topic: "5.5"
+    suggested: [topic]

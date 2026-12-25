@@ -1,0 +1,115 @@
+title: Piratenschiff
+text: |
+  *Piratenschiff* ist ein Spiel im Turnunterricht.
+  Für dieses Spiel wird ein Parcours mit Turngeräten als Hindernissen aufgebaut, in dem Fangen gespielt wird.
+figures:
+  matte: {page: 13, box: [196, 239, 446, 398]}
+  baenke: {page: 14, box: [130, 96, 508, 198]}
+  plan: {page: 15, box: [190, 94, 448, 348]}
+  loesung-plan: {from: LO, page: 14, box: [193, 140, 450, 396]}
+items:
+  - id: a1
+    text: |
+      An einen Kasten (Turngerät) wird eine Matte gelegt. In der nachstehenden Abbildung ist der Verlauf der Matte zwischen den Punkten $A$ und $B$ durch den Graphen der Funktion $f$ modellhaft dargestellt.
+
+      ![Koordinatensystem mit x und f(x) in m; die senkrechte Achse ist die Wand, die waagrechte Achse der Boden. Der Kasten ist ein Rechteck an der Wand mit der rechten oberen Ecke A = (0,5|1,2). Von A fällt der Graph von f immer flacher bis zum Punkt B = (x_B|0) auf dem Boden.](fig:matte)
+
+      Es gilt:
+
+      $f(x) = a - 1,209 \cdot \ln(x + 0,5)$
+
+      $x$ … horizontale Entfernung von der Wand in m
+      $f(x)$ … Höhe über dem Boden bei der horizontalen Entfernung $x$ in m
+      $a$ … Parameter
+    prompt: Ermitteln Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.2]
+    solution: |
+      $f(0,5) = 1,2$ *oder* $a - 1,209 \cdot \ln(0,5 + 0,5) = 1,2$
+      $a = 1,2$
+    topic: B_P_3.3
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Stelle $x_B$.
+    type: number
+    sentence: $x_B =$ __1__ m
+    correct: [2.19..2.2]
+    solution: |
+      $f(x) = 0$ *oder* $1,2 - 1,209 \cdot \ln(x + 0,5) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_B = 2,198...$ m
+    topic: B_P_3.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Auf einer Reckstange, die in der Höhe $r$ montiert ist, werden zwei Langbänke mit den Längen $b_1$ und $b_2$ eingehängt (siehe nachstehende modellhafte Skizze in der Ansicht von der Seite).
+
+      ![Dreieck mit waagrechter Grundseite d auf dem Boden. Die linke Seite b₁ und die rechte Seite b₂ treffen einander an der Spitze im Winkel α. Von der Spitze führt die strichlierte Strecke r senkrecht zur Grundseite und teilt α in zwei Teile.](fig:baenke)
+    prompt: |
+      Vervollständigen Sie die nachstehende Formel zur Berechnung des Winkels $\alpha$. Verwenden Sie dabei $r$, $b_1$ und $b_2$.
+
+      $\alpha = \arccos\left(\boxed{\phantom{mm}}\right) + \arccos\left(\boxed{\phantom{mm}}\right)$
+    type: self_assessed
+    solution: $\alpha = \arccos\left(\dfrac{r}{b_1}\right) + \arccos\left(\dfrac{r}{b_2}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b2
+    text: |
+      Es gilt:
+      $b_1 = 4,5$ m, $b_2 = 3$ m und $\alpha = 131°$
+    prompt: Berechnen Sie die Länge $d$.
+    type: number
+    sentence: $d =$ __1__ m
+    correct: [6.85..6.9]
+    solution: |
+      $d = \sqrt{4,5^2 + 3^2 - 2 \cdot 4,5 \cdot 3 \cdot \cos(131°)}$
+      $d = 6,85...$ m
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Tim und Angela skizzieren einen Plan, um ihre Strategie beim Spiel *Piratenschiff* festzulegen (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x und y in m, jeweils von 0 bis 10. Der Pfeil u führt vom Punkt S = (3|2) zum Punkt K = (4|9).](fig:plan)
+
+      Beide starten im Punkt $S$.
+      Tim möchte vom Punkt $S$ geradlinig zum Punkt $K$ laufen.
+    prompt: |
+      Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+
+      $\vec{u} = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [1, 7]
+    solution: $\vec{u} = \begin{pmatrix} 1 \\ 7 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie die Länge des Vektors $\vec{u}$.
+    type: number
+    sentence: __1__ m
+    correct: [7.07..7.1]
+    solution: |
+      $|\vec{u}| = \sqrt{1^2 + 7^2}$
+      $|\vec{u}| = 7,071...$ m
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c3
+    text: Angela folgt vom Punkt $S$ aus dem Vektor $\vec{w} = \begin{pmatrix} 5 \\ 3 \end{pmatrix}$.
+    prompt: Zeichnen Sie in der obigen Abbildung den Vektor $\vec{w}$ als Pfeil ausgehend vom Punkt $S$ ein.
+    type: self_assessed
+    solution: "![Der Pfeil w führt vom Punkt S = (3|2) zum Punkt (8|5).](fig:loesung-plan)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c4
+    prompt: Berechnen Sie den Winkel zwischen den Vektoren $\vec{u}$ und $\vec{w}$.
+    type: number
+    sentence: __1__ °
+    correct: [50.9..51]
+    solution: $\arccos\left(\dfrac{\begin{pmatrix} 1 \\ 7 \end{pmatrix} \cdot \begin{pmatrix} 5 \\ 3 \end{pmatrix}}{\sqrt{1^2 + 7^2} \cdot \sqrt{5^2 + 3^2}}\right) = 50,9...°$
+    topic: B_P_2.1
+    suggested: [topic, range]

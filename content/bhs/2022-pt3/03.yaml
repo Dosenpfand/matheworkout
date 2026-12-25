@@ -1,0 +1,85 @@
+title: Feinstaub
+text: Feinstaub in der Atemluft stellt ein Gesundheitsrisiko dar.
+figures:
+  kreis: {page: 7, box: [232, 470, 406, 642]}
+  boxplot: {page: 8, box: [120, 172, 518, 316]}
+  loesung-kreis: {from: LO, page: 7, box: [224, 346, 397, 520]}
+  loesung-boxplot: {from: LO, page: 8, box: [122, 52, 522, 198]}
+items:
+  - id: a1
+    text: |
+      An einer Messstelle in Graz wurde an einem bestimmten Tag von 5:00 Uhr bis 13:00 Uhr die Feinstaubbelastung gemessen. Die Funktion $f$ beschreibt näherungsweise die Feinstaubbelastung in Abhängigkeit von der Zeit.
+
+      $f(t) = -1,4 \cdot t^2 + 11 \cdot t + 47 \quad$ mit $\quad 0 \leq t \leq 8$
+
+      $t$ … Zeit in h mit $t = 0$ für 5:00 Uhr
+      $f(t)$ … Feinstaubbelastung zur Zeit $t$ in µg/m³
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung im gegebenen Sachzusammenhang.
+
+      Es gilt: $t_1 = 0$ h, $t_2 = 4$ h
+
+      $\dfrac{f(t_2) - f(t_1)}{t_2 - t_1} = 5,4$
+    type: self_assessed
+    solution: |
+      Im Zeitintervall $[0;\ 4]$ steigt die Feinstaubbelastung um durchschnittlich 5,4 µg/m³ pro Stunde an.
+
+      *oder:*
+
+      Das Ergebnis gibt die mittlere Änderungsrate der Feinstaubbelastung im Zeitintervall $[0;\ 4]$ an.
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie diejenige Uhrzeit, zu der $f'(t) = -10$ gilt.
+    type: number
+    sentence: "Uhrzeit: __1__ : __2__ Uhr"
+    correct: [12, 30]
+    solution: |
+      $f'(t) = -10$ *oder* $-2,8 \cdot t + 11 = -10$
+      $t = 7,5$
+      Uhrzeit: 12:30 Uhr
+    topic: "4.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Feinstaubbelastung durch den Straßenverkehr wird in 3 Kategorien von Verursachern unterteilt: PKW-Verkehr, LKW-Transitverkehr und sonstiger LKW-Verkehr. Das nachstehende Kreisdiagramm soll die Feinstaubbelastung durch den Straßenverkehr darstellen.
+
+      ![Kreisdiagramm, durch zwei Radien geteilt; einer führt waagrecht nach links, der andere schräg nach rechts oben. Der untere Sektor mit dem Winkel 225° ist mit „PKW-Verkehr“ beschriftet, der obere Sektor ist leer.](fig:kreis)
+
+      Die Feinstaubbelastung durch den LKW-Transitverkehr ist doppelt so hoch wie die Feinstaubbelastung durch den sonstigen LKW-Verkehr.
+    prompt: Vervollständigen Sie das obige Kreisdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+    type: self_assessed
+    solution: |
+      ![Der obere Sektor ist durch einen Radius senkrecht nach oben geteilt: links liegt der LKW-Transitverkehr mit 90°, rechts der sonstige LKW-Verkehr mit 45°.](fig:loesung-kreis)
+
+      *Im Hinblick auf die Punktevergabe ist es nicht notwendig, die Winkel der beiden ergänzten Sektoren (90° bzw. 45°) anzugeben.*
+    topic: "5.1"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Es wurden Messwerte der Feinstaubbelastung für einige Messstationen ausgewertet.
+      Diese Messwerte sollen im unten stehenden Diagramm als Boxplot veranschaulicht werden.
+      Das Minimum und der Median der Messwerte sind bereits eingezeichnet.
+      Weiters gilt:
+
+      - 3\. Quartil ($q_3$): 59 µg/m³
+      - Spannweite: 49 µg/m³
+      - Interquartilsabstand: 26 µg/m³
+
+      ![Diagramm über einer Achse mit der Feinstaubbelastung in µg/m³ von 20 bis 75. Eingezeichnet sind nur zwei senkrechte Striche: das Minimum bei 23 und der Median bei 44.](fig:boxplot)
+    prompt: Vervollständigen Sie den Boxplot im obigen Diagramm.
+    type: self_assessed
+    solution: "![Boxplot mit dem Minimum 23, der Box von 33 bis 59, dem Median 44 und dem Maximum 72.](fig:loesung-boxplot)"
+    topic: "5.2"
+    suggested: [topic]
+  - id: c2
+    text: Der Messwert einer bestimmten Messstation mit einer besonders hohen Feinstaubbelastung wurde bei der Erstellung des Boxplots nicht berücksichtigt. Dieser Messwert ist um 134 % größer als der im obigen Diagramm eingezeichnete Median.
+    prompt: Ermitteln Sie diesen Messwert.
+    type: number
+    sentence: __1__ µg/m³
+    correct: [102.9..103]
+    solution: |
+      $44 \cdot 2,34 = 102,96$
+      Der Messwert beträgt rund 103 µg/m³.
+    topic: "1.5"
+    suggested: [topic, range]

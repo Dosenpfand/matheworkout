@@ -1,0 +1,89 @@
+title: Kaffeekapseln
+figures:
+  baum: {page: 3, box: [110, 600, 530, 758]}
+  loesung-baum: {from: LO, page: 4, box: [102, 360, 516, 518]}
+items:
+  - id: a1
+    text: |
+      Der Kaffeevollautomat *Divo* kostet € 800. Die verwendeten Kaffeebohnen kosten 18 €/kg. Für eine Tasse Kaffee werden 10 g Kaffeebohnen benötigt.
+
+      Die Kosten für $x$ Tassen Kaffee setzen sich aus den Kosten für den Kaffeevollautomaten und den Kosten für die Kaffeebohnen zusammen und können durch die Funktion $K_1$ beschrieben werden.
+
+      $x$ … Anzahl der Tassen Kaffee
+      $K_1(x)$ … Kosten für $x$ Tassen Kaffee in Euro
+    prompt: |
+      Stellen Sie eine Gleichung der Funktion $K_1$ auf.
+
+      $K_1(x) =$ ?
+    type: self_assessed
+    solution: |
+      $\dfrac{18}{1\,000} \cdot 10 = 0,18$
+      $K_1(x) = 0,18 \cdot x + 800$
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    text: |
+      In einem kleinen Büro wird die Kaffeemaschine *Kapsello* verwendet. Die Kosten für $x$ Tassen Kaffee können durch die Funktion $K_2$ beschrieben werden.
+
+      $K_2(x) = 0,38 \cdot x + 160$
+
+      $x$ … Anzahl der Tassen Kaffee
+      $K_2(x)$ … Kosten für $x$ Tassen Kaffee in Euro
+    prompt: Berechnen Sie diejenige Anzahl an Tassen Kaffee, ab der die Verwendung des Kaffeevollautomaten *Divo* günstiger als die Verwendung der Kaffeemaschine *Kapsello* wäre.
+    type: number
+    sentence: ab __1__ Tassen
+    correct: [3200 or 3201]
+    solution: |
+      $K_1(x) = K_2(x)$ *oder* $0,18 \cdot x + 800 = 0,38 \cdot x + 160$
+      $x = 3\,200$
+      Die Verwendung des Kaffeevollautomaten *Divo* ist ab einer Anzahl von 3 201 Tassen günstiger.
+
+      *Die Antwort „Die Verwendung des Kaffeevollautomaten* Divo *ist ab einer Anzahl von 3 200 Tassen günstiger“ ist ebenfalls als richtig zu werten.*
+    topic: "3.8"
+    suggested: [topic]
+  - id: b1
+    text: In einer Dose liegen insgesamt 12 Kaffeekapseln. Es gibt nur grüne Kaffeekapseln (G) und lilafarbene Kaffeekapseln (L). Peter nimmt zufällig und ohne Zurücklegen 2 Kaffeekapseln aus dieser Dose.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm. Erste Stufe: G und L, jeweils mit leerem Kästchen. Zweite Stufe nach G: G mit 6/11 und L mit leerem Kästchen. Zweite Stufe nach L: G und L, jeweils mit leerem Kästchen.](fig:baum)
+    type: number
+    sentence: |
+      Erste Stufe, Kästchen zu G: __1__
+      Erste Stufe, Kästchen zu L: __2__
+      Zweite Stufe, Kästchen von G zu L: __3__
+      Zweite Stufe, Kästchen von L zu G: __4__
+      Zweite Stufe, Kästchen von L zu L: __5__
+    correct: [0.58..0.584, 0.41..0.42, 0.45..0.46, 0.63..0.64, 0.36..0.37]
+    solution: "![Baumdiagramm mit den Wahrscheinlichkeiten: erste Stufe G 7/12 und L 5/12; nach G: G 6/11 und L 5/11; nach L: G 7/11 und L 4/11.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Peter mindestens 1 grüne Kaffeekapsel aus der Dose nimmt.
+    type: number
+    sentence: __1__
+    correct: [0.84..0.85]
+    solution: |
+      $1 - \dfrac{5}{12} \cdot \dfrac{4}{11} = \dfrac{28}{33} = 0,8484...$
+      Die Wahrscheinlichkeit, dass Peter mindestens 1 grüne Kaffeekapsel aus der Dose nimmt, beträgt rund 84,8 %.
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Ein großer Betrieb produziert jährlich 2 Milliarden Kaffeekapseln. Für die Produktion einer Kaffeekapsel wird 1 g Aluminium benötigt.
+
+      Die Dichte von Aluminium beträgt 2,7 g/cm³. Die Masse $m$ ist das Produkt aus Dichte $\varrho$ und Volumen $V$, also $m = \varrho \cdot V$.
+
+      Stellen Sie sich vor, dass die jährlich benötigte Menge Aluminium in einen Würfel gegossen wird.
+    prompt: Berechnen Sie die Kantenlänge dieses Würfels in Zentimetern.
+    type: number
+    sentence: __1__ cm
+    correct: [904..905]
+    solution: |
+      Volumen in cm³:
+      $V = \dfrac{2 \cdot 10^9}{2,7} = 7,4... \cdot 10^8$
+
+      Kantenlänge $a$ des Würfels in cm:
+      $a = \sqrt[3]{V} = 904,8...$
+    topic: "2.5"
+    suggested: [topic, range]

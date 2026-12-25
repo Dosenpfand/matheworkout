@@ -1,0 +1,79 @@
+title: Testfahrten
+text: Auf drei Teststrecken werden Testfahrten mit Autos durchgeführt.
+figures:
+  weg: {page: 5, box: [175, 194, 462, 386]}
+  achsen-1: {page: 5, box: [175, 628, 462, 832]}
+  achsen-2: {page: 6, box: [128, 188, 514, 382]}
+  loesung-1: {from: LO, page: 5, box: [180, 182, 466, 384]}
+  loesung-2: {from: LO, page: 5, box: [118, 510, 505, 704]}
+items:
+  - id: a1
+    text: |
+      Eine bestimmte Testfahrt auf der ersten Teststrecke kann modellhaft durch die nachstehend dargestellte Weg-Zeit-Funktion $s_1$ beschrieben werden.
+
+      ![Graph von s₁ im Koordinatensystem mit t in s und s₁(t) in m. Er verläuft von (0|0) geradlinig über (4|80) bis (5|100), dann gekrümmt bis (10|150).](fig:weg)
+
+      $t$ … Zeit in s
+      $s_1(t)$ … zurückgelegter Weg zur Zeit $t$ in m
+    prompt: Ermitteln Sie die mittlere Geschwindigkeit des Autos auf den letzten 70 m der Testfahrt.
+    type: number
+    sentence: __1__ m/s
+    correct: [11.6..11.7]
+    solution: |
+      $\dfrac{150 - 80}{10 - 4} = \dfrac{70}{6} = 11,66...$
+      Die mittlere Geschwindigkeit beträgt rund 11,7 m/s.
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Die Weg-Zeit-Funktion $s_1$ setzt sich aus einer linearen Funktion (im Zeitintervall $[0;\ 5]$) und einer quadratischen Funktion (im Zeitintervall $[5;\ 10]$) zusammen (siehe obige Abbildung).
+      An der Stelle $t = 5$ haben die lineare Funktion und die quadratische Funktion die gleiche Steigung.
+      An der Stelle $t = 10$ hat die quadratische Funktion die Steigung 0.
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der zugehörigen Geschwindigkeit-Zeit-Funktion $v_1$ ein.
+
+      ![Leeres Koordinatensystem mit t in s von 0 bis etwa 12 und v₁(t) in m/s von 0 bis etwa 35.](fig:achsen-1)
+    type: self_assessed
+    solution: |
+      ![Der Graph von v₁ verläuft waagrecht von (0|20) bis (5|20) und dann geradlinig fallend bis (10|0).](fig:loesung-1)
+
+      *Der Punkt ist nur dann zu vergeben, wenn beide Graphen als Strecken, die jeweils durch die richtigen Endpunkte verlaufen, zu erkennen sind.*
+    topic: "4.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für eine bestimmte 30 s lange Testfahrt auf der zweiten Teststrecke gilt:
+
+      Zu Beginn ($t = 0$) steht das Auto still.
+      Im Zeitintervall $[0;\ 10]$ nimmt die Geschwindigkeit bis 25 m/s mit konstanter Beschleunigung zu.
+      Im Zeitintervall $[10;\ 30]$ nimmt die Geschwindigkeit mit konstanter Beschleunigung ab.
+      Am Ende ($t = 30$) steht das Auto wieder still.
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der zugehörigen Geschwindigkeit-Zeit-Funktion $v_2$ im Zeitintervall $[0;\ 30]$ ein.
+
+      ![Leeres Koordinatensystem mit t in s von 0 bis etwa 34 und v₂(t) in m/s von 0 bis etwa 40.](fig:achsen-2)
+    type: self_assessed
+    solution: |
+      ![Der Graph von v₂ steigt geradlinig von (0|0) bis (10|25) und fällt dann geradlinig bis (30|0).](fig:loesung-2)
+
+      *Der Punkt ist nur dann zu vergeben, wenn zu erkennen ist, dass die beiden Strecken jeweils durch die richtigen Endpunkte verlaufen.*
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Auf der dritten Teststrecke wurden unter anderem folgende Geschwindigkeiten in m/s gemessen:
+
+      $18 \quad 22 \quad 24 \quad 30$
+    prompt: Ordnen Sie den beiden Aussagen jeweils die zutreffende Auswirkung auf diese Datenliste aus A bis D zu.
+    type: match
+    rows:
+      - Zu dieser Datenliste wird der Wert 32 hinzugefügt.
+      - Zu dieser Datenliste wird der Wert 23 hinzugefügt.
+    options:
+      - Das arithmetische Mittel wird größer.
+      - Der Median wird kleiner.
+      - Der Median bleibt unverändert.
+      - Die Spannweite wird kleiner.
+    correct: [A, C]
+    topic: "5.2"
+    suggested: [topic]
