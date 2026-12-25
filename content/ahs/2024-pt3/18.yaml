@@ -1,0 +1,26 @@
+title: Zeichnen eines Funktionsgraphen
+text: |
+  Die abschnittsweise lineare Funktion $f$ ist auf dem Intervall $[-4;\ 4]$ definiert.
+  Im unten stehenden Koordinatensystem ist im Intervall $[-4;\ 0]$ der Graph von $f$ eingezeichnet.
+
+  Es gilt: $\displaystyle\int_{-4}^{4} f(x)\,\mathrm{d}x = 2,5$
+figures:
+  graph: {page: 20, box: [178, 260, 443, 522]}
+  loesung-1: {from: LO, page: 21, box: [178, 137, 443, 396]}
+  loesung-2: {from: LO, page: 21, box: [178, 434, 443, 694]}
+items:
+  - prompt: |
+      Vervollständigen Sie im Intervall $[0;\ 4]$ einen möglichen Graphen von $f$.
+
+      ![Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht von −4 bis 4. Der Graph von f verläuft waagrecht von (−4|−1) bis (−1|−1) und dann geradlinig steigend bis (0|0).](fig:graph)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f verläuft weiter geradlinig von (0|0) bis (2|2) und dann waagrecht bis (4|2).](fig:loesung-1)
+
+      *oder:*
+
+      ![Der Graph von f verläuft waagrecht in der Höhe 3 von x = 0 bis x = 2 und dann auf der x-Achse bis x = 4.](fig:loesung-2)
+
+      *Jeder Graph einer abschnittsweise linearen Funktion, bei dem das bestimmte Integral im Intervall $[0;\ 4]$ den Wert 6 ergibt, ist als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]

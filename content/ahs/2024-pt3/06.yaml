@@ -1,0 +1,24 @@
+title: Hochstein
+text: |
+  Die Skipiste am Hochstein in Lienz führt von der Talstation $T$ des Hochsteinlifts (Meereshöhe 673 m) bis zur Hochsteinhütte $H$ (Meereshöhe $2\,023$ m).
+
+  Die $4\,000$ m lange, geradlinige Skipiste ist in der nachstehenden (nicht maßstabgetreuen) Abbildung modellhaft als Strecke dargestellt.
+
+  ![Dreieck TFH: Die Strecke TF verläuft waagrecht, H liegt senkrecht über F, bei F ist ein rechter Winkel eingezeichnet. Die Strecke TH steigt von links unten nach rechts oben an.](fig:skipiste)
+figures:
+  skipiste: {page: 8, box: [168, 216, 455, 310]}
+items:
+  - prompt: Berechnen Sie denjenigen Steigungswinkel der Skipiste, der sich aus diesem Modell ergibt.
+    type: number
+    sentence: __1__ °
+    correct: [19.7..20]
+    solution: |
+      $\alpha$ … Steigungswinkel der Skipiste
+
+      $\sin(\alpha) = \dfrac{\overline{FH}}{4\,000}$
+      $\alpha = \arcsin\left(\dfrac{2\,023 - 673}{4\,000}\right)$
+      $\alpha = 19,72...°$
+
+      Der Steigungswinkel beträgt rund 19,7°.
+    topic: AG 4.1
+    suggested: [range]

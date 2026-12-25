@@ -1,0 +1,24 @@
+title: Statistische Kennzahlen
+text: |
+  Gegeben ist eine geordnete Datenliste mit 11 Werten mit $a, b \in \mathbb{R}^+$ und $b > a + 3$.
+
+  | $a$ | $a$ | $a + 3$ | $a + 3$ | $a + 3$ | $b$ | $b$ | $b + 1$ | $b + 2$ | $b + 2$ | $b + 6$ |
+  |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+items:
+  - prompt: Ordnen Sie den vier Kennzahlen jeweils den in jedem Fall zugehörigen Term aus A bis F zu.
+    type: match
+    rows:
+      - Median
+      - Modus
+      - Spannweite
+      - arithmetisches Mittel
+    options:
+      - $a$
+      - $b$
+      - $a + 3$
+      - $\dfrac{5 \cdot a + 6 \cdot b + 20}{11}$
+      - $b + 6 - a$
+      - $\dfrac{a + b + 6}{2}$
+    correct: [B, C, E, D]
+    topic: WS 1.3
+    suggested: [topic]

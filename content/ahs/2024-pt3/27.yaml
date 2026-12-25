@@ -1,0 +1,93 @@
+title: Bauernhöfe in Österreich
+text: Auf österreichischen Bauernhöfen werden verschiedene Nutztiere gehalten.
+figures:
+  stall: {page: 33, box: [248, 550, 392, 728]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle ist der durchschnittliche Geflügelbestand pro Bauernhof mit Geflügelhaltung für die Jahre 1999, 2010 und 2020 angegeben.
+
+      | Jahr | durchschnittlicher Geflügelbestand pro Bauernhof mit Geflügelhaltung |
+      |:---:|:---:|
+      | 1999 | 171 |
+      | 2010 | 258 |
+      | 2020 | 389 |
+
+      Der durchschnittliche Geflügelbestand pro Bauernhof mit Geflügelhaltung in Abhängigkeit von der Zeit $t$ kann durch die Exponentialfunktion $f$ modelliert werden.
+
+      Es gilt:
+
+      $f(t) = a \cdot e^{\lambda \cdot t}$
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1999
+      $f(t)$ … durchschnittlicher Geflügelbestand pro Bauernhof mit Geflügelhaltung zum Zeitpunkt $t$
+      $a, \lambda$ … positive Parameter
+    prompt: Stellen Sie eine Funktionsgleichung von $f$ auf. Verwenden Sie dabei die Werte für die Jahre 1999 und 2020.
+    type: self_assessed
+    solution: |
+      $f(0) = 171$
+      $f(21) = 389$
+
+      Berechnung mittels Technologieeinsatz:
+      $f(t) = 171 \cdot e^{0,039... \cdot t}$
+    topic: FA 5.1
+    suggested: [topic]
+  - id: a2
+    text: Sandra behauptet, dass der mithilfe von $f$ errechnete Wert für das Jahr 2010 um weniger als 3 % vom in der obigen Tabelle angegebenen Wert abweicht.
+    prompt: Weisen Sie rechnerisch nach, dass Sandras Behauptung richtig ist.
+    type: self_assessed
+    solution: |
+      $\dfrac{f(11) - 258}{258} = \dfrac{263,009... - 258}{258} = 0,019...$
+      $1,9\,\% < 3\,\%$
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle ist der durchschnittliche Rinderbestand pro Bauernhof mit Rinderhaltung für die Jahre 1999, 2010 und 2020 angegeben.
+
+      | Jahr | durchschnittlicher Rinderbestand pro Bauernhof mit Rinderhaltung |
+      |:---:|:---:|
+      | 1999 | 21 |
+      | 2010 | 28 |
+      | 2020 | 34 |
+
+      Für den Zeitraum von 2010 bis 2020 gilt:
+
+      - Die Anzahl der Bauernhöfe mit Rinderhaltung hat sich in diesem Zeitraum um $17\,331$ vermindert.
+      - Der gesamte Rinderbestand auf Bauernhöfen mit Rinderhaltung ist in diesem Zeitraum um 7,8 % zurückgegangen.
+
+      Mithilfe dieser Informationen und der Daten aus der obigen Tabelle soll ein Gleichungssystem mit 2 Gleichungen in den Variablen $b$ und $r$ erstellt werden.
+
+      $b$ … Anzahl der Bauernhöfe mit Rinderhaltung im Jahr 2010
+      $r$ … gesamter Rinderbestand auf Bauernhöfen mit Rinderhaltung im Jahr 2010
+    prompt: Vervollständigen Sie die nachstehenden Gleichungen durch Eintragen der fehlenden Werte in die dafür vorgesehenen Kästchen.
+    type: number
+    sentence: |
+      $\text{I:}\quad r =$ __1__ $\cdot\, b$
+      $\text{II:}\quad r \,\cdot$ __2__ $= 34 \cdot \big(b \,-$ __3__ $\big)$
+    correct: [28, 0.922, 17331]
+    solution: |
+      $\text{I:}\quad r = 28 \cdot b$
+      $\text{II:}\quad r \cdot 0,922 = 34 \cdot (b - 17\,331)$
+    topic: AG 2.5
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden nicht maßstabgetreuen Abbildung ist die trapezförmige Grundfläche des Stalles eines bestimmten Bio-Bauernhofs dargestellt (Abmessungen in m).
+
+      ![Trapez mit zwei waagrechten parallelen Seiten: oben mit der Länge c, unten mit der Länge 2 · c. Die rechte Seite steht senkrecht und ist 15 lang, rechts unten ist ein rechter Winkel eingezeichnet. Die linke Seite ist schräg, links unten liegt innen der Winkel α.](fig:stall)
+
+      Es gilt: $\tan(\alpha) = 2,5$
+    prompt: Berechnen Sie den Inhalt der Grundfläche dieses Stalles in m².
+    type: number
+    sentence: __1__ m²
+    correct: [135]
+    solution: |
+      $2,5 = \dfrac{15}{2 \cdot c - c}$
+      $c = 6$
+
+      $\dfrac{(6 + 12) \cdot 15}{2} = 135$
+
+      Der Inhalt der Grundfläche des Stalles beträgt 135 m².
+    topic: AG 4.1
+    suggested: [topic]

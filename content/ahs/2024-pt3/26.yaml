@@ -1,0 +1,69 @@
+title: E-Bikes
+text: Ein E-Bike ist ein Fahrrad, das mit einem elektrischen Antrieb ausgestattet ist.
+figures:
+  geschwindigkeit: {page: 31, box: [168, 126, 474, 328]}
+items:
+  - id: a1
+    text: |
+      Im Jahr 2018 betrug der weltweite Umsatz aus dem Verkauf von E-Bikes 7,68 Milliarden US-Dollar (USD). Es wird prognostiziert, dass dieser weltweite Umsatz im Zeitraum von 2018 bis 2026 um jährlich 24,5 % steigen wird.
+
+      Die Funktion $u$ beschreibt modellhaft den jährlichen weltweiten Umsatz aus dem Verkauf von E-Bikes in Abhängigkeit von der Zeit $t$ ($t$ ab 2018 in Jahren, $u(t)$ in Milliarden USD).
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $u$ auf.
+
+      $u(t) =$ ? mit $0 \leq t \leq 8$
+    type: self_assessed
+    solution: $u(t) = 7,68 \cdot 1,245^t$
+    topic: FA 5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie mithilfe von $u$, wie viele Jahre nach 2018 der Umsatz doppelt so hoch wie im Jahr 2018 ist.
+    type: number
+    sentence: __1__ Jahre nach 2018
+    correct: [3.16..3.2]
+    solution: |
+      $15,36 = 7,68 \cdot 1,245^t$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 3,16...$ Jahre
+    topic: FA 5.5
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Durch Fahrten auf einer Teststrecke werden 2 E-Bikes mit unterschiedlicher Leistung verglichen.
+      Die Funktionen $v_1$ und $v_2$ ordnen der Zeit $t$ modellhaft die jeweilige Geschwindigkeit $v_1(t)$ bzw. $v_2(t)$ des betreffenden E-Bikes zu ($t$ nach dem Start in s, $v_1(t)$ und $v_2(t)$ in m/s).
+      Die nachstehende Abbildung zeigt die Graphen von $v_1$ und $v_2$.
+
+      ![Koordinatensystem mit Gitter, t in s von 0 bis 20, senkrecht die Geschwindigkeit in m/s von 0 bis 12, Linien jeweils alle 2 Einheiten. Beide Graphen beginnen im Ursprung und steigen immer flacher an. v₁ verläuft ungefähr durch (2|3,1), (4|5,4), (6|7,1), (8|8,4), (10|9,3), (12|10), (16|10,9) und (20|11,4). v₂ verläuft ungefähr durch (2|1,3), (4|2,3), (6|3,1), (8|3,8), (10|4,3), (12|4,7), (16|5,3) und (20|5,7).](fig:geschwindigkeit)
+
+      Aufgrund der unterschiedlichen Geschwindigkeiten der beiden E-Bikes in den ersten 20 s werden Strecken unterschiedlicher Länge zurückgelegt. Die Differenz der Längen dieser beiden Strecken soll ermittelt werden.
+    prompt: Schätzen Sie diese Differenz mithilfe der obigen Abbildung ab.
+    type: number
+    sentence: __1__ m
+    correct: [72..96]
+    solution: |
+      Der Flächeninhalt eines Kästchens in der Abbildung entspricht der Länge einer zurückgelegten Strecke von 4 m.
+      Das Abschätzen des Flächeninhalts erfolgt durch Abzählen der Kästchen zwischen den Graphen der beiden Funktionen.
+      Die Differenz der Längen der beiden Strecken beträgt rund 87 m.
+
+      *Toleranzbereich:* [72 m; 96 m]
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    text: |
+      Für die Funktion $v_1\colon \mathbb{R}_0^+ \to \mathbb{R}$ gilt: $v_1(t) = r \cdot (1 - e^{-k \cdot t})$
+
+      $t$ … Zeit in s
+      $v_1(t)$ … Geschwindigkeit zur Zeit $t$ in m/s
+      $r, k$ … positive reelle Parameter
+
+      Die Funktion $s_1$ ist die zu $v_1$ zugehörige Zeit-Weg-Funktion ($t$ in s, $s_1(t)$ in m).
+      Es gilt: $s_1(0) = 0$
+    prompt: |
+      Ergänzen Sie die fehlenden Ausdrücke in der nachstehenden Funktionsgleichung.
+
+      $s_1(t) = \boxed{\phantom{mm}} \cdot t + \boxed{\phantom{mm}} \cdot e^{-k \cdot t} - \boxed{\phantom{mm}}$
+    type: self_assessed
+    solution: $s_1(t) = r \cdot t + \dfrac{r}{k} \cdot e^{-k \cdot t} - \dfrac{r}{k}$
+    topic: AN 4.2
+    suggested: [topic]

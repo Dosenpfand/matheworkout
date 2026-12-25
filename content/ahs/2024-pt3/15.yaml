@@ -1,0 +1,19 @@
+title: Differenzieren
+text: |
+  Gegeben sind die Polynomfunktionen $f$, $g$ und $h$.
+
+  Es gilt für alle $x \in \mathbb{R}$:
+  $h(x) = f(x) + 2 \cdot g(x)$
+
+  $f(2) = 1$, $f'(2) = 3$
+  $g(2) = 1$, $g'(2) = -2$
+items:
+  - prompt: Ermitteln Sie $h'(2)$.
+    type: number
+    sentence: $h'(2) =$ __1__
+    correct: [-1]
+    solution: |
+      $h'(x) = f'(x) + 2 \cdot g'(x)$
+      $h'(2) = 3 + 2 \cdot (-2)$
+      $h'(2) = -1$
+    topic: AN 2.1

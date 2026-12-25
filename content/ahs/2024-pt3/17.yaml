@@ -1,0 +1,20 @@
+title: Ableitungsfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Ableitungsfunktion $f'$ einer Polynomfunktion $f$.
+
+  ![Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht von −5 bis 3. Der Graph von f' fällt von links oben durch (−4|0) zu einem Tiefpunkt bei etwa (−2,9|−5,4), steigt durch (−2|−4) bis zum Hochpunkt (0|0), fällt durch (1|−1) zu einem Tiefpunkt bei etwa (2,1|−2,4) und steigt durch (3|0) nach rechts oben.](fig:graph)
+figures:
+  graph: {page: 19, box: [190, 152, 430, 389]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Die Funktion $f$ hat im Intervall $[-4;\ 3]$ mindestens 3 lokale Extremstellen.
+      - Die Funktion $f$ ist im Intervall $(-4;\ 0)$ streng monoton fallend.
+      - Die Funktion $f$ hat mindestens 3 Wendestellen.
+      - Die Funktion $f$ hat im Intervall $[-4;\ 3]$ mindestens 3 Nullstellen.
+      - Die Funktion $f$ hat an der Stelle $x = 0$ eine lokale Maximumstelle.
+    correct: [2, 3]
+    topic: AN 3.3
+    suggested: [topic]

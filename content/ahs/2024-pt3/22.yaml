@@ -1,0 +1,16 @@
+title: Lieblingslied
+text: |
+  Taylor hat 20 verschiedene Lieder auf ihrem Smartphone gespeichert. Eines dieser Lieder ist ihr Lieblingslied.
+
+  Aus allen 20 Liedern wird 1 Lied nach dem Zufallsprinzip ausgewählt und abgespielt. Wenn ein Lied endet, wird mit jeweils gleicher Wahrscheinlichkeit von diesen 20 Liedern wieder 1 Lied nach dem Zufallsprinzip ausgewählt und abgespielt.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass Taylors Lieblingslied genau als 5. Lied erstmals abgespielt wird.
+    type: number
+    sentence: __1__
+    correct: [0.04..0.041]
+    solution: |
+      $\left(\dfrac{19}{20}\right)^4 \cdot \dfrac{1}{20} = 0,0407...$
+
+      Die Wahrscheinlichkeit, dass Taylors Lieblingslied genau als 5. Lied erstmals abgespielt wird, beträgt rund 4,1 %.
+    topic: WS 2.3
+    suggested: [range]

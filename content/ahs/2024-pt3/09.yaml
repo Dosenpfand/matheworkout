@@ -1,0 +1,20 @@
+title: Eigenschaften linearer Funktionen
+text: |
+  Im nachstehenden Koordinatensystem ist der Graph der linearen Funktion $f$ dargestellt.
+  Für eine lineare Funktion $g$ soll folgender Zusammenhang mit $f$ gelten:
+
+  $g(x + 1) - g(x) > 2 \cdot [f(x + 1) - f(x)]$ für alle $x \in \mathbb{R}$
+
+  ![Koordinatensystem mit Gitter, x von −7 bis 7, senkrecht von −5 bis 5. Der Graph von f ist eine steigende Gerade durch die Punkte (−6|−4), (0|−1), (2|0) und (6|2).](fig:graph)
+figures:
+  graph: {page: 11, box: [148, 187, 472, 445]}
+  loesung: {from: LO, page: 12, box: [148, 137, 472, 394]}
+items:
+  - prompt: Zeichnen Sie im obigen Koordinatensystem den Graphen einer solchen Funktion $g$ ein.
+    type: self_assessed
+    solution: |
+      ![Zusätzlich ist als mögliche Lösung der Graph von g eingezeichnet, eine Gerade durch die Punkte (0|−3), (3|1) und (6|5).](fig:loesung)
+
+      *Jede Gerade, deren Steigung größer als 1 ist, ist als richtig zu werten.*
+    topic: FA 2.4
+    suggested: [topic]

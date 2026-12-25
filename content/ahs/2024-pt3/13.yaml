@@ -1,0 +1,15 @@
+title: Kontostand
+text: |
+  Der Kontostand eines bestimmten Kontos beträgt € 187,50.
+
+  Von diesem Konto wird eine Rechnung in der Höhe von € 37,50 bezahlt.
+items:
+  - prompt: Berechnen Sie, um wie viel Prozent sich der Kontostand dieses Kontos durch Bezahlung der Rechnung vermindert.
+    type: number
+    sentence: __1__ %
+    correct: [20]
+    solution: |
+      $\dfrac{150 - 187,5}{187,5} = -0,2$
+
+      Der Kontostand vermindert sich um 20 %.
+    topic: AN 1.1

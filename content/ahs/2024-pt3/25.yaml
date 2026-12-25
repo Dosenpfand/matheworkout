@@ -1,0 +1,88 @@
+title: Heizen mit Erdgas
+text: Erdgas ist ein weit verbreiteter Energieträger für Heizungen.
+figures:
+  verbrauch: {page: 28, box: [174, 147, 468, 380]}
+  baum: {page: 29, box: [102, 347, 536, 500]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind die durchschnittlichen Erdgaspreise beim Import in Cent pro Kilowattstunde (Cent/kWh) für einige Monate aus dem Zeitraum von September 2020 bis August 2021 angeführt.
+
+      | Monat | Erdgaspreis (Cent/kWh) |
+      |:---|:---:|
+      | September 2020 | 1,085 |
+      | Dezember 2020 | 1,364 |
+      | April 2021 | 1,707 |
+      | Juni 2021 | 2,247 |
+      | August 2021 | 3,243 |
+
+      Für den Zeitraum von September 2020 bis April 2021 kann der Erdgaspreis in Abhängigkeit von der Zeit $t$ durch eine lineare Funktion $f\colon [0;\ 7] \to \mathbb{R}^+$ modelliert werden ($t$ in Monaten mit $t = 0$ für September 2020, $f(t)$ in Cent/kWh).
+    prompt: Stellen Sie eine Gleichung der linearen Funktion $f$ auf. Verwenden Sie dabei die Werte für September 2020 und April 2021.
+    type: self_assessed
+    solution: |
+      $f(0) = 1,085$
+      $f(7) = 1,707$
+
+      $\dfrac{f(7) - f(0)}{7 - 0} = 0,088...$
+
+      $f(t) = 0,088... \cdot t + 1,085$
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Funktion $r\colon [0;\ 12] \to \mathbb{R}_0^+$ beschreibt modellhaft die Energieverbrauchsrate des Heizbedarfs eines bestimmten Haushalts in Abhängigkeit von der Zeit $t$ für ein bestimmtes Kalenderjahr (siehe nachstehende Abbildung).
+
+      $t$ … Zeit ab Jahresbeginn in Monaten
+      $r(t)$ … Energieverbrauchsrate des Heizbedarfs zum Zeitpunkt $t$ in kWh/Monat
+
+      ![Koordinatensystem mit Gitter, t in Monaten von 0 bis 12, senkrecht r(t) in kWh/Monat von 0 bis 2 600. Der Graph von r verläuft ungefähr durch (0|2 300), (1|2 200), (2|1 800), (3|1 300), (4|800), (5|420), (6|220), (7|230), (8|450), (9|850), (10|1 350), (11|1 850) und (12|2 200).](fig:verbrauch)
+
+      Die im Monat Mai benötigte Energie kann durch $\displaystyle\int_4^5 r(t)\,\mathrm{d}t$ berechnet werden.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für die benötigte Energie gilt __1__ und __2__.
+    options:
+      - - $\displaystyle\int_4^5 r(t)\,\mathrm{d}t < \int_7^8 r(t)\,\mathrm{d}t$
+        - $\displaystyle\int_4^5 r(t)\,\mathrm{d}t > \int_9^{10} r(t)\,\mathrm{d}t$
+        - $\displaystyle\int_4^5 r(t)\,\mathrm{d}t > \int_6^7 r(t)\,\mathrm{d}t$
+      - - $\displaystyle\int_4^5 r(t)\,\mathrm{d}t > \dfrac{\displaystyle\int_0^{12} r(t)\,\mathrm{d}t}{12}$
+        - $\displaystyle\int_4^5 r(t)\,\mathrm{d}t < \dfrac{\displaystyle\int_0^6 r(t)\,\mathrm{d}t}{6}$
+        - $\displaystyle\int_4^5 r(t)\,\mathrm{d}t < \dfrac{\displaystyle\int_4^7 r(t)\,\mathrm{d}t}{3}$
+    correct: [3, 2]
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Lieferant von Erdgas möchte bestehende Lieferverträge umstellen. Sophie führt Telefongespräche durch, um Personen mit bestehenden Lieferverträgen von der Vertragsumstellung zu überzeugen.
+
+      Erfahrungsgemäß gelingt ihr das bei jedem Telefongespräch unabhängig von den anderen Telefongesprächen mit einer Wahrscheinlichkeit von 35 %.
+
+      Sophie führt pro Woche 200 solche Telefongespräche. Sie erhält pro Vertragsumstellung eine Prämie von € 4.
+    prompt: Berechnen Sie die pro Woche zu erwartende Prämie.
+    type: number
+    sentence: € __1__
+    correct: [280]
+    solution: |
+      $200 \cdot 0,35 \cdot 4 = 280$
+
+      Die pro Woche zu erwartende Prämie beträgt € 280.
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c2
+    text: |
+      Erfahrungsgemäß haben Medienberichte Einfluss auf die Anzahl der bei Telefongesprächen erreichten Vertragsumstellungen.
+
+      Die Wahrscheinlichkeit, dass eine nach dem Zufallsprinzip ausgewählte und angerufene Person Medienberichte verfolgt, beträgt $p$.
+
+      ![Zweistufiges Baumdiagramm. Erste Stufe: Person verfolgt Medienberichte mit der Wahrscheinlichkeit p, Person verfolgt keine Medienberichte mit 1 − p. Nach „Person verfolgt Medienberichte“: Vertragsumstellung 22 %, keine Vertragsumstellung 78 %. Nach „Person verfolgt keine Medienberichte“: Vertragsumstellung 64 %, keine Vertragsumstellung 36 %.](fig:baum)
+
+      Insgesamt beträgt die Wahrscheinlichkeit, dass eine Vertragsumstellung erreicht wird, 35 %.
+    prompt: Berechnen Sie $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.69..0.691]
+    solution: |
+      $p \cdot 0,22 + (1 - p) \cdot 0,64 = 0,35$
+      $p = 0,69...$
+    topic: WS 2.3
+    suggested: [topic, range]

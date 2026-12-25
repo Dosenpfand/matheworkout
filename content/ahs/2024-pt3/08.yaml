@@ -1,0 +1,20 @@
+title: Eigenschaften von Funktionen
+text: Gegeben sind eine Zahl $a > 1$ und vier Funktionsgleichungen.
+items:
+  - prompt: Ordnen Sie den vier Funktionsgleichungen jeweils die für alle $x, h \in \mathbb{R}$ geltende Gleichung aus A bis F zu.
+    type: match
+    rows:
+      - $f(x) = x + a$
+      - $f(x) = a^x$
+      - $f(x) = a \cdot x$
+      - $f(x) = a$
+    options:
+      - $f(x + h) = f(x)$
+      - $f(x + h) = f(x) + h$
+      - $f(x + h) = f(x) \cdot h$
+      - $f(x + h) = f(x) + a$
+      - $f(x + h) = f(x) + a \cdot h$
+      - $f(x + h) = f(x) \cdot a^h$
+    correct: [B, F, E, A]
+    topic: FA 1.9
+    suggested: [topic]

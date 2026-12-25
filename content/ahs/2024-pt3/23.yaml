@@ -1,0 +1,12 @@
+title: Wahrscheinlichkeitsverteilung
+text: |
+  Mika behauptet, dass die nachstehende Abbildung die Wahrscheinlichkeitsverteilung einer Zufallsvariablen $Y$ darstellt.
+
+  ![Stabdiagramm mit P(Y = y_i) auf der senkrechten Achse. Höhen der Stäbe: 0,1 bei y₁, 0,2 bei y₂, 0,4 bei y₃, 0,3 bei y₄ und 0,1 bei y₅.](fig:verteilung)
+figures:
+  verteilung: {page: 25, box: [250, 169, 373, 298]}
+items:
+  - prompt: Begründen Sie, warum Mikas Behauptung **nicht** richtig ist.
+    type: self_assessed
+    solution: Die Abbildung kann keine Wahrscheinlichkeitsverteilung von $Y$ darstellen, weil die Summe aller angegebenen Werte gleich 1,1 ist.
+    topic: WS 3.1

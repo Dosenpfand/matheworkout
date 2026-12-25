@@ -1,0 +1,23 @@
+title: Ableitungsfunktion und Stammfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der differenzierbaren Funktion $f\colon \mathbb{R} \to \mathbb{R}$, den Graphen ihrer Ableitungsfunktion $f'$ und den Graphen einer Stammfunktion $F$ von $f$.
+
+  ![Drei Graphen mit je einem leeren Kästchen. Strichpunktierter Graph, Kästchen links oben: fällt von links oben, schneidet links vom Ursprung die x-Achse, hat dort unterhalb der x-Achse einen Tiefpunkt, steigt rechts vom Ursprung über die x-Achse, verläuft dann kurz waagrecht und steigt weiter. Strichlierter Graph, Kästchen rechts: steigt von links unten, schneidet links vom Ursprung die x-Achse, hat knapp rechts der senkrechten Achse einen Hochpunkt, berührt weiter rechts die x-Achse in einem Tiefpunkt und steigt wieder. Durchgezogener Graph, Kästchen unten: nach oben offene Parabel, die rechts vom Ursprung zweimal die x-Achse schneidet, das zweite Mal dort, wo der strichlierte Graph die x-Achse berührt.](fig:graphen)
+figures:
+  graphen: {page: 18, box: [190, 168, 430, 372]}
+  loesung: {from: LO, page: 19, box: [190, 136, 430, 345]}
+items:
+  - prompt: Tragen Sie in der obigen Abbildung $f$, $f'$ und $F$ in die dafür vorgesehenen Kästchen ein.
+    type: match
+    rows:
+      - Kästchen links oben (strichpunktierter Graph)
+      - Kästchen rechts (strichlierter Graph)
+      - Kästchen unten (durchgezogener Graph)
+    options:
+      - $f$
+      - $f'$
+      - $F$
+    correct: [C, A, B]
+    solution: "![Im Kästchen links oben beim strichpunktierten Graphen steht F, im Kästchen rechts beim strichlierten Graphen steht f, im Kästchen unten beim durchgezogenen Graphen steht f'.](fig:loesung)"
+    topic: AN 3.2
+    suggested: [topic]

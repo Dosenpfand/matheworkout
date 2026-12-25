@@ -1,0 +1,21 @@
+title: Parameter einer Winkelfunktion
+text: |
+  Nachstehend ist der Graph der Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot \sin(b \cdot x)$ und $a \in \mathbb{R}, b \in \mathbb{R}^+$ abgebildet.
+
+  ![Der wellenförmige Graph von f verläuft durch den Ursprung. Hochpunkte liegen bei (−5π|2), (−π|2) und (3π|2), Tiefpunkte bei (−3π|−2), (π|−2) und (5π|−2).](fig:graph)
+figures:
+  graph: {page: 14, box: [108, 166, 513, 446]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für den Parameter $a$ gilt __1__; für den Parameter $b$ gilt __2__.
+    options:
+      - - $a < 0$
+        - $a \in [0;\ 1]$
+        - $a > 1$
+      - - $b < 1$
+        - $b = 1$
+        - $b > 1$
+    correct: [1, 1]
+    topic: FA 6.3
+    suggested: [topic]

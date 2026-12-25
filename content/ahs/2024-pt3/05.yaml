@@ -1,0 +1,21 @@
+title: Geradengleichungen
+text: |
+  Gegeben sind die zwei Geraden $g$ und $h$ in $\mathbb{R}^3$.
+
+  $g\colon X = \begin{pmatrix} 2 \\ 5 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 6 \\ 0 \\ -4 \end{pmatrix}$ mit $t \in \mathbb{R}$
+
+  $h\colon X = B + u \cdot \vec{h}$ mit $u \in \mathbb{R}$
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für __1__ und __2__ sind $g$ und $h$ ident.
+    options:
+      - - $B = \begin{pmatrix} 8 \\ 6 \\ -3 \end{pmatrix}$
+        - $B = \begin{pmatrix} 3 \\ 0 \\ -2 \end{pmatrix}$
+        - $B = \begin{pmatrix} -10 \\ 5 \\ 9 \end{pmatrix}$
+      - - $\vec{h} = \begin{pmatrix} -9 \\ 0 \\ 6 \end{pmatrix}$
+        - $\vec{h} = \begin{pmatrix} 3 \\ 1 \\ -2 \end{pmatrix}$
+        - $\vec{h} = \begin{pmatrix} 4 \\ 0 \\ 6 \end{pmatrix}$
+    correct: [3, 1]
+    topic: AG 3.4
+    suggested: [topic]

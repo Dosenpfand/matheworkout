@@ -1,0 +1,18 @@
+title: Medikament
+text: |
+  Erfahrungsgemäß treten bei 75 % aller Personen, die ein bestimmtes Medikament eingenommen haben, Nebenwirkungen auf.
+
+  10 Personen, die dieses Medikament eingenommen haben, werden nach dem Zufallsprinzip ausgewählt.
+items:
+  - prompt: |
+      Beschreiben Sie ein Ereignis $E$ im gegebenen Sachzusammenhang, für dessen Wahrscheinlichkeit gilt:
+
+      $P(E) = 1 - (0,25 \cdot 0,75^9 \cdot 10 + 0,75^{10})$
+    type: self_assessed
+    solution: |
+      Bei höchstens 8 dieser 10 Personen treten Nebenwirkungen auf.
+
+      *oder:*
+
+      Bei mindestens 2 dieser 10 Personen treten keine Nebenwirkungen auf.
+    topic: WS 3.2

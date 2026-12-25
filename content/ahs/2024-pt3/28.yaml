@@ -1,0 +1,82 @@
+title: Hotel
+text: In einem bestimmten Hotel gibt es insgesamt 120 Gästezimmer.
+items:
+  - id: a1
+    text: In diesem Hotel gibt es zu Silvester jedes Jahr 120 Reservierungen. Aus Erfahrung weiß die Hotelleitung, dass im langjährigen Mittel 4 % der Reservierungen storniert werden. Es wird angenommen, dass die Anzahl der stornierten Reservierungen binomialverteilt ist.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass zu Silvester höchstens 1 Reservierung storniert wird.
+    type: number
+    sentence: __1__
+    correct: [0.044..0.045]
+    solution: |
+      $X$ … Anzahl der stornierten Reservierungen
+      $X$ ist binomialverteilt mit $n = 120$ und $p = 0,04$
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 1) = 0,0447...$
+    topic: WS 3.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In einem bestimmten Jahr gab es in diesem Hotel durchschnittlich $4\,100$ Nächtigungen pro Monat.
+
+      In den ersten 6 Monaten dieses Jahres (Jänner bis Juni) gab es durchschnittlich $4\,000$ Nächtigungen pro Monat.
+
+      Die nachstehende Tabelle gibt die Anzahl der Nächtigungen für die restlichen Monate dieses Jahres an ($n, d \in \mathbb{N}$).
+
+      | Monat | Anzahl der Nächtigungen |
+      |:---|:---:|
+      | Juli | $4\,870$ |
+      | August | $4\,915$ |
+      | September | $3\,680$ |
+      | Oktober | $3\,600$ |
+      | November | $n$ |
+      | Dezember | $d$ |
+    prompt: Berechnen Sie $n + d$.
+    type: number
+    sentence: $n + d =$ __1__
+    correct: [8135]
+    solution: |
+      $\dfrac{4\,000 \cdot 6 + 4\,870 + 4\,915 + 3\,680 + 3\,600 + n + d}{12} = 4\,100$
+
+      $n + d = 8\,135$
+    topic: WS 1.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Wellnessbereich des Hotels befindet sich eine Sauna.
+
+      Bei einem sogenannten *Aufguss* wird Wasser mit einem bestimmten Duftöl vermischt und auf heiße Steine gegossen. Die Konzentration des Duftöls in der Luft in Abhängigkeit von der Zeit $t$ nach dem Aufguss kann modellhaft durch die Funktion $K\colon \mathbb{R}_0^+ \to \mathbb{R}_0^+$ mit $K(t) = 0,5 \cdot t \cdot e^{-0,8 \cdot t}$ beschrieben werden ($t$ nach dem Aufguss in min, $K(t)$ in ml/m³).
+
+      Der Duft ist wahrnehmbar, wenn die Konzentration des Duftöls in der Luft mindestens 0,09 ml/m³ beträgt.
+    prompt: Berechnen Sie, wie viele Minuten lang der Duft gemäß diesem Modell wahrnehmbar ist.
+    type: number
+    sentence: __1__ min
+    correct: [3.6..3.61]
+    solution: |
+      $K(t) = 0,09$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 0,2135... \quad t_2 = 3,8182...$
+      $t_2 - t_1 = 3,60...$
+
+      Der Duft ist rund 3,6 Minuten lang wahrnehmbar.
+    topic: FA 1.4
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Die Temperatur in der Sauna in Abhängigkeit von der Zeit $t$ kann durch die Funktion $T\colon [0;\ 15] \to \mathbb{R}^+, t \mapsto T(t)$ modelliert werden ($t$ in min, $T(t)$ in °C).
+
+      Für die zwei Zeitpunkte $t_A, t_B \in (0;\ 15)$ mit $t_A < t_B$ gilt: $T(t_A) > T(t_B)$
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Der Differenzenquotient der Funktion $T$ im Intervall $[t_A;\ t_B]$ gibt in jedem Fall __1__ in diesem Intervall an; dieser Differenzenquotient ist in jedem Fall __2__.
+    options:
+      - - die mittlere Änderungsrate der Temperatur in °C/min
+        - die momentane Änderungsrate der Temperatur in °C/min
+        - die mittlere Temperatur in °C
+      - - negativ
+        - positiv
+        - gleich null
+    correct: [1, 1]
+    topic: AN 1.3
+    suggested: [topic]

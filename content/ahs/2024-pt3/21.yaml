@@ -1,0 +1,21 @@
+title: Pizzatemperatur
+text: |
+  Ein Pizzalieferant hat die Temperaturen seiner zugestellten Pizzen gemessen.
+
+  - Mindestens 75 % der zugestellten Pizzen hatten eine Temperatur von 50 °C oder mehr.
+  - Mindestens 25 % der zugestellten Pizzen hatten eine Temperatur von 50 °C oder weniger.
+  - Der Median liegt bei 60 °C.
+  - Das Temperaturminimum beträgt 40 °C.
+  - Das Temperaturmaximum beträgt 90 °C und ist gleich dem 3. Quartil $q_3$.
+figures:
+  achse: {page: 23, box: [188, 309, 433, 415]}
+  loesung: {from: LO, page: 24, box: [188, 138, 433, 244]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den zugehörigen Boxplot ein.
+
+      ![Leeres Diagramm mit einer waagrechten Achse für die Temperatur in °C von 30 bis 90, mit senkrechten Hilfslinien alle 10 °C.](fig:achse)
+    type: self_assessed
+    solution: "![Boxplot: linkes Ende bei 40, Box von 50 bis 90, Strich in der Box bei 60. Rechts von der Box ist keine Linie.](fig:loesung)"
+    topic: WS 1.2
+    suggested: [topic]

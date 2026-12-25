@@ -1,0 +1,18 @@
+title: Leistung von Windkraftanlagen
+text: |
+  Die Leistung $P$ von Windkraftanlagen hängt von der Dichte $\varrho$ der Luft, vom Radius $r$ der Rotorblätter und von der Windgeschwindigkeit $v$ ab. Es gilt:
+
+  $P = \dfrac{\varrho \cdot r^2 \cdot \pi \cdot v^3}{2}$ mit $\varrho, r, v \in \mathbb{R}^+$
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Bei einer Zunahme der Windgeschwindigkeit von 6 m/s auf 18 m/s wird die Leistung bei gleichem Radius und gleicher Dichte 27-mal so hoch.
+      - Bei einer Zunahme der Dichte nimmt die Leistung bei gleichem Radius und gleicher Windgeschwindigkeit ab.
+      - Bei doppeltem Radius und doppelter Windgeschwindigkeit ist die Leistung bei gleicher Dichte 6-mal so hoch.
+      - Bei einer um 25 % geringeren Dichte und doppelt so hoher Windgeschwindigkeit ist die Leistung bei gleichem Radius 6-mal so hoch.
+      - Bei halb so hoher Windgeschwindigkeit und 3-fachem Radius ist die Leistung bei gleicher Dichte gleich hoch.
+    correct: [1, 4]
+    topic: FA 1.8
+    suggested: [topic]

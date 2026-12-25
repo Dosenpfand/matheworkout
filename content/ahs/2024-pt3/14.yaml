@@ -1,0 +1,19 @@
+title: Differenzenquotient
+text: |
+  In der unten stehenden Abbildung sind der Graph der Funktion $f$ und der Punkt $P = (0 \mid 1)$ dargestellt. Für den Punkt $Q = (x_1 \mid y_1)$ auf dem Graphen von $f$ gilt:
+  Der Differenzenquotient von $f$ im Intervall $[0;\ x_1]$ hat den Wert 2.
+figures:
+  graph: {page: 16, box: [188, 244, 433, 458]}
+  loesung: {from: LO, page: 17, box: [188, 137, 433, 350]}
+items:
+  - prompt: |
+      Zeichnen Sie auf dem Graphen von $f$ den Punkt $Q$ ein.
+
+      ![Koordinatensystem mit Gitter, x von 0 bis 3 mit Linien alle 0,5, senkrecht von 0 bis 5 mit Linien alle 1. Der Graph von f beginnt im Punkt P = (0|1), verläuft ungefähr durch (0,5|2,7), (1|4), (1,5|4,8), (2|5) und (2,5|4,4) und endet bei etwa (3|2,7).](fig:graph)
+    type: self_assessed
+    solution: |
+      ![Der Punkt Q ist auf dem Graphen von f bei (2|5) eingezeichnet.](fig:loesung)
+
+      *Die Beschriftung des Punktes mit „$Q$“ ist für die Punktevergabe nicht erforderlich.*
+    topic: AN 1.3
+    suggested: [topic]

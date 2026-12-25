@@ -1,0 +1,14 @@
+title: Koordinaten zweier Punkte
+text: Gegeben sind die zwei Punkte $A = (x \mid 3)$ und $B = (-2 \mid y)$ mit $x, y \in \mathbb{R}$ sowie der Vektor $\overrightarrow{AB} = \begin{pmatrix} 5 \\ 6 \end{pmatrix}$.
+items:
+  - prompt: Berechnen Sie $x$ und $y$.
+    type: number
+    sentence: |
+      $x =$ __1__
+      $y =$ __2__
+    correct: [-7, 9]
+    solution: |
+      $x = -7$
+      $y = 9$
+    topic: AG 3.3
+    suggested: [topic]

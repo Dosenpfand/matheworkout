@@ -1,0 +1,21 @@
+title: Vektoren im Drehzylinder
+text: |
+  Gegeben ist ein 6 cm hoher Drehzylinder. Der Durchmesser der Grundfläche dieses Drehzylinders beträgt 4 cm, der Mittelpunkt dieser Grundfläche liegt im Koordinatenursprung. Die Grundfläche liegt in der $xy$-Ebene.
+
+  Die nachstehende Abbildung zeigt diesen Drehzylinder und den Vektor $\overrightarrow{AB}$.
+
+  ![Drehzylinder im räumlichen Koordinatensystem mit Achsen in cm, der Ursprung O ist der Mittelpunkt der Grundfläche. Der Punkt A liegt auf der positiven y-Achse am Rand der Grundfläche. Der Punkt B liegt am Rand der Deckfläche, senkrecht über dem Schnittpunkt der positiven x-Achse mit dem Rand der Grundfläche. Der Vektor AB ist als Pfeil von A nach B eingezeichnet.](fig:zylinder)
+figures:
+  zylinder: {page: 5, box: [175, 213, 445, 530]}
+items:
+  - prompt: Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      $\overrightarrow{AB}$:
+      oberes Kästchen: __1__
+      mittleres Kästchen: __2__
+      unteres Kästchen: __3__
+    correct: [2, -2, 6]
+    solution: $\overrightarrow{AB} = \begin{pmatrix} 2 \\ -2 \\ 6 \end{pmatrix}$
+    topic: AG 3.2
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Nullstellen und Extremstellen von Polynomfunktionen
+text: Die mögliche Anzahl der Nullstellen und die mögliche Anzahl der Extremstellen einer reellen Polynomfunktion hängen vom Grad dieser Polynomfunktion ab.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Eine Polynomfunktion 3. Grades kann __1__ haben, eine Polynomfunktion 4. Grades kann __2__ haben.
+    options:
+      - - genau 3 verschiedene Nullstellen und 0 Extremstellen
+        - genau 2 verschiedene Nullstellen und genau 1 Extremstelle
+        - genau 1 Nullstelle und genau 2 Extremstellen
+      - - genau 3 verschiedene Nullstellen und 0 Extremstellen
+        - genau 2 verschiedene Nullstellen und genau 1 Extremstelle
+        - genau 1 Nullstelle und genau 2 Extremstellen
+    correct: [3, 2]
+    topic: FA 4.4
+    suggested: [topic]

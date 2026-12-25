@@ -1,0 +1,24 @@
+title: Anzahl an Brutpaaren
+text: |
+  In einem Naturschutzgebiet wird eine bestimmte Vogelart beobachtet. Im Verlauf von 15 Jahren hat sich die Anzahl an Brutpaaren dieser Vogelart von ursprünglich 3 auf 24 erhöht.
+  Es wird angenommen, dass die Anzahl an Brutpaaren mit den Jahren exponentiell zunimmt.
+items:
+  - prompt: Ermitteln Sie die Anzahl der Jahre, in denen sich die Anzahl an Brutpaaren verdoppelt.
+    type: number
+    sentence: __1__ Jahre
+    correct: [5]
+    solution: |
+      Die Anzahl der Brutpaare hat sich in 15 Jahren verachtfacht, das entspricht 3 Verdoppelungen.
+      Die Anzahl der Brutpaare verdoppelt sich alle 5 Jahre.
+
+      *oder:*
+
+      $a$ … Wachstumsfaktor
+      $T$ … Verdoppelungszeit
+
+      $a = \sqrt[15]{8}$
+      $2 = \left(\sqrt[15]{8}\right)^T$
+      $T = 5$
+
+      Die Anzahl der Brutpaare verdoppelt sich alle 5 Jahre.
+    topic: FA 5.5

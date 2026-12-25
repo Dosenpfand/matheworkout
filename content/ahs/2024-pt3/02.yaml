@@ -1,0 +1,18 @@
+title: Kasten kippen
+text: |
+  Ein Kasten mit der Höhe $h$ (in cm) und einer Tiefe von 50 cm soll in einem Zimmer mit der Raumhöhe $H$ (in cm) durch Hochkippen aufgestellt werden (siehe unten stehende Abbildung).
+
+  Beim Kippen des Kastens soll ein Abstand zur Zimmerdecke von 2 cm eingehalten werden.
+
+  ![Zwei waagrechte Linien für Boden und Zimmerdecke im Abstand H. Dazwischen steht ein Rechteck mit den Seitenlängen 50 cm und h schräg auf einer Ecke am Boden. Die lange Seite h ist nach links oben geneigt, die gegenüberliegende Ecke liegt knapp unterhalb der Zimmerdecke. Ein gebogener Pfeil an der kurzen unteren Seite zeigt nach unten zum Boden.](fig:kasten)
+figures:
+  kasten: {page: 4, box: [210, 203, 415, 350]}
+items:
+  - prompt: |
+      Ermitteln Sie einen Term, mit dem die maximale Höhe $h$ des Kastens für jede Raumhöhe $H$ mit $H \geq 52$ cm berechnet werden kann.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = \sqrt{(H - 2)^2 - 50^2}$
+    topic: AG 2.1
+    suggested: [topic]

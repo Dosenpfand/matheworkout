@@ -1,0 +1,15 @@
+title: Zahlenmengen
+text: Gegeben sind die Mengen $A = \{x \in \mathbb{R} \mid -1 < x < 0\}$ und $B = \{y \in \mathbb{Q} \mid -1 < y < 0\}$.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $A$ und $B$ enthalten jeweils ganze Zahlen.
+      - Die Summe zweier Elemente aus $B$ liegt in jedem Fall in $A$.
+      - Jedes Element von $B$ ist auch Element von $A$.
+      - Das Produkt zweier Elemente aus $B$ liegt in jedem Fall in $A$.
+      - $A$ und $B$ sind jeweils eine Teilmenge der komplexen Zahlen.
+    correct: [3, 5]
+    topic: AG 1.1
+    suggested: [topic]
