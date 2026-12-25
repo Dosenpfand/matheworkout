@@ -1,0 +1,76 @@
+title: Garten
+figures:
+  blumenbeet: {page: 27, box: [361, 161, 565, 315]}
+  rechteck: {page: 27, box: [218, 588, 426, 742]}
+  gartenhaus: {page: 28, box: [220, 368, 422, 526]}
+  loesung: {from: LO, page: 28, box: [220, 454, 418, 612]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden nicht maßstabgetreuen Abbildung ist ein Blumenbeet modellhaft in der Ansicht von oben dargestellt.
+
+      ![Koordinatensystem, Achsen in m. Das Blumenbeet liegt oberhalb der x-Achse zwischen x = −3 und x = 3. Links und rechts ist es durch gleich lange senkrechte Strecken begrenzt, unten durch die x-Achse und oben durch den bogenförmigen Graphen von f, dessen höchster Punkt auf der senkrechten Achse liegt.](fig:blumenbeet)
+
+      Das Blumenbeet wird durch drei geradlinige Seiten und den Graphen der Funktion $f\colon [-3;\ 3] \to \mathbb{R}$ begrenzt.
+
+      Es gilt: $f(x) = a \cdot x^2 + b$ mit $a, b \in \mathbb{R}$
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für den Parameter $a$ gilt __1__; für den Parameter $b$ gilt __2__.
+    options:
+      - - $a < 0$
+        - $0 < a < 1$
+        - $a > 1$
+      - - $b < 0$
+        - $b = 0$
+        - $b > 0$
+    correct: [1, 3]
+    topic: FA 3.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Dieses Blumenbeet soll so umgestaltet werden, dass es die Form eines Rechtecks mit der Länge 6 m und der Breite $c$ (in m) hat (siehe nachstehende Abbildung). Der Flächeninhalt des Blumenbeets soll durch die Umgestaltung nicht verändert werden.
+
+      ![Graues Rechteck über der x-Achse von x = −3 bis x = 3 mit der Höhe c. Der Graph von f verläuft in der Mitte oberhalb und am linken und rechten Rand unterhalb der oberen Rechteckseite.](fig:rechteck)
+    prompt: |
+      Stellen Sie mithilfe von $f$ eine Formel zur Berechnung von $c$ auf.
+
+      $c =$ ?
+    type: self_assessed
+    solution: $c = \dfrac{1}{6} \cdot \displaystyle\int_{-3}^{3} f(x)\,\mathrm{d}x$
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einem Garten wurde eine Fichte gepflanzt. Die Höhe dieser Fichte in Abhängigkeit von der Zeit $t$ kann durch die Funktion $h$ modelliert werden.
+
+      $h(t) = \dfrac{35}{1 + 7 \cdot e^{-0,06 \cdot t}} - 4$
+      $t$ … Zeit in Jahren mit $t = 0$ für den Zeitpunkt der Pflanzung
+      $h(t)$ … Höhe der Fichte zum Zeitpunkt $t$ in m
+
+      Die Höhe der Fichte nähert sich gemäß diesem Modell für unbeschränkt größer werdende $t$ beliebig nahe dem Wert $G$ an.
+
+      Es gilt: $G = \displaystyle\lim_{t \to \infty} h(t)$
+    prompt: Geben Sie $G$ an.
+    type: number
+    sentence: $G =$ __1__ m
+    correct: [31]
+    solution: $G = 31\ \text{m}$
+    topic: FA 1.5
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einem Garten soll ein Gartenhaus errichtet werden. In der nachstehenden Abbildung ist ein Plan für dieses Gartenhaus in der Ansicht von der Seite dargestellt.
+
+      ![Viereck mit der waagrechten Grundseite ℓ, der linken senkrechten Wand h₁ und der längeren rechten senkrechten Wand h₂. Unten sind zwei rechte Winkel markiert. Das Dach ist eine nach rechts ansteigende Strecke über die oberen Enden der Wände, die links und rechts übersteht.](fig:gartenhaus)
+    prompt: |
+      Zeichnen Sie in der obigen Abbildung den Winkel $\alpha$, der mit der nachstehenden Formel berechnet werden kann, ein.
+
+      $\alpha = \arctan\left(\dfrac{h_2 - h_1}{\ell}\right)$
+    type: self_assessed
+    solution: |
+      ![Vom oberen Ende der Wand h₁ führt eine waagrechte Strecke zur Wand h₂. Der Winkel α liegt am oberen Ende der Wand h₁ zwischen dieser Strecke und dem Dach.](fig:loesung)
+
+      *Das Markieren des rechten Winkels ist im Hinblick auf die Punktevergabe nicht erforderlich.*
+    topic: AG 4.1
+    suggested: [topic]

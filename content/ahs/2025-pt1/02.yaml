@@ -1,0 +1,19 @@
+title: Definitionsmenge
+text: |
+  Gegeben sind sechs Terme über der Grundmenge $\mathbb{R}$.
+
+  Für einen dieser Terme ist die Menge $D = \mathbb{R} \backslash \{1\}$ die größtmögliche Definitionsmenge.
+items:
+  - prompt: Kreuzen Sie den zutreffenden Term an.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{1}{x + 1}$
+      - $\sqrt{x^{-1}}$
+      - $\sqrt{x - 1}$
+      - $\dfrac{1}{x - 1}$
+      - $x - 1$
+      - $\dfrac{1}{x}$
+    correct: [4]
+    topic: AG 1.2
+    suggested: [topic]

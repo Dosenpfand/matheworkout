@@ -1,0 +1,17 @@
+title: Beschleunigungsphase
+text: |
+  Ein fahrendes Auto hat zum Zeitpunkt $t = 0$ eine Geschwindigkeit von 15 m/s.
+
+  Für die Beschleunigung $a$ des Autos zum Zeitpunkt $t$ gilt: $a(t) = -0,1 \cdot t^2 + t$
+  ($t$ in s, $a(t)$ in m/s²)
+items:
+  - prompt: Berechnen Sie die Geschwindigkeit des Autos (in m/s) zum Zeitpunkt $t = 5$ s.
+    type: number
+    sentence: __1__ m/s
+    correct: [23.3..23.34]
+    solution: |
+      $v(5) = 15 + \displaystyle\int_0^5 a(t)\,\mathrm{d}t = 15 + \displaystyle\int_0^5 (-0,1 \cdot t^2 + t)\,\mathrm{d}t = 23,\dot{3}$
+      $v(5) = 23,\dot{3}\ \text{m/s}$
+      Die Geschwindigkeit des Autos zum Zeitpunkt $t = 5$ s beträgt $23,\dot{3}$ m/s.
+    topic: AN 4.3
+    suggested: [range]

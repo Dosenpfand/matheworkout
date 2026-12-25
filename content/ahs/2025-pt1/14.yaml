@@ -1,0 +1,31 @@
+title: Geschwindigkeit und Beschleunigung
+text: In den unten stehenden Abbildungen sind vier Graphen von Beschleunigungsfunktionen und sechs Graphen von Geschwindigkeitsfunktionen in Abhängigkeit von der Zeit $t$ dargestellt (jeweils im gleichen Zeitraum).
+figures:
+  a-1: {page: 16, box: [130, 269, 251, 369]}
+  a-2: {page: 16, box: [130, 375, 251, 476]}
+  a-3: {page: 16, box: [130, 482, 251, 582]}
+  a-4: {page: 16, box: [130, 588, 251, 688]}
+  v-a: {page: 16, box: [380, 269, 489, 352]}
+  v-b: {page: 16, box: [380, 358, 489, 440]}
+  v-c: {page: 16, box: [380, 446, 489, 529]}
+  v-d: {page: 16, box: [380, 535, 489, 618]}
+  v-e: {page: 16, box: [380, 624, 489, 706]}
+  v-f: {page: 16, box: [380, 712, 489, 795]}
+items:
+  - prompt: Ordnen Sie den vier Graphen von Beschleunigungsfunktionen jeweils den zugehörigen Graphen der Geschwindigkeitsfunktion aus A bis F zu.
+    type: match
+    rows:
+      - "![Der Graph von a ist eine Strecke, die im Ursprung beginnt und oberhalb der t-Achse steigt.](fig:a-1)"
+      - "![Der Graph von a ist eine Strecke, die oben auf der senkrechten Achse beginnt und bis zur t-Achse fällt.](fig:a-2)"
+      - "![Der Graph von a ist eine Strecke, die unterhalb des Ursprungs auf der senkrechten Achse beginnt und bis zur t-Achse steigt.](fig:a-3)"
+      - "![Der Graph von a ist eine waagrechte Strecke unterhalb der t-Achse.](fig:a-4)"
+    options:
+      - "![Der Graph von v beginnt im Ursprung und steigt bogenförmig, zuerst steil und dann immer flacher, bis er am Ende waagrecht verläuft.](fig:v-a)"
+      - "![Der Graph von v ist eine waagrechte Strecke oberhalb der t-Achse.](fig:v-b)"
+      - "![Der Graph von v beginnt oben auf der senkrechten Achse und fällt bogenförmig, zuerst steil und dann immer flacher, bis er am Ende die t-Achse erreicht.](fig:v-c)"
+      - "![Der Graph von v beginnt im Ursprung waagrecht und steigt bogenförmig immer steiler.](fig:v-d)"
+      - "![Der Graph von v ist eine Strecke, die im Ursprung beginnt und steigt.](fig:v-e)"
+      - "![Der Graph von v ist eine Strecke, die oben auf der senkrechten Achse beginnt und bis zur t-Achse fällt.](fig:v-f)"
+    correct: [D, A, C, F]
+    topic: AN 3.2
+    suggested: [topic]

@@ -1,0 +1,33 @@
+title: Lohnsteuer
+text: |
+  Erwerbstätige Personen in Österreich müssen einen Teil ihres Jahreseinkommens $E$ in Form einer Lohnsteuer $L$ an den Staat zahlen ($E, L$ in €).
+  Die nachstehende Tabelle gibt für das Jahr 2022 an, wie für jedes Jahreseinkommen $E$ von € 0 bis € 31.000 die zugehörige Lohnsteuer $L$ ermittelt wird.
+
+  | Jahreseinkommen $E$ in € | Lohnsteuer $L$ in € |
+  |:---|:---|
+  | $E \leq 11\,000$ | 0 |
+  | $11\,000 < E \leq 18\,000$ | 20 % von $(E - 11\,000)$ |
+  | $18\,000 < E \leq 31\,000$ | $1\,400$ + [30 % von $(E - 18\,000)$] |
+
+  In einer der nachstehenden Abbildungen wird jedem Jahreseinkommen $E$ von € 0 bis € 31.000 die zugehörige Lohnsteuer $L$ richtig zugeordnet.
+figures:
+  graph-1: {page: 9, box: [62, 402, 254, 515]}
+  graph-2: {page: 9, box: [62, 519, 254, 633]}
+  graph-3: {page: 9, box: [62, 638, 254, 751]}
+  graph-4: {page: 9, box: [330, 402, 522, 515]}
+  graph-5: {page: 9, box: [330, 519, 522, 633]}
+  graph-6: {page: 9, box: [330, 638, 522, 751]}
+items:
+  - prompt: Kreuzen Sie die richtige Abbildung an.
+    type: choice
+    pick: 1
+    options:
+      - "![Streckenzug durch die Punkte (0|0), (11 000|0), (18 000|1 400) und (31 000|4 000).](fig:graph-1)"
+      - "![Streckenzug durch die Punkte (0|0), (18 000|1 400) und (31 000|5 300).](fig:graph-2)"
+      - "![Streckenzug durch die Punkte (0|0), (11 000|0), (18 000|1 400) und (31 000|5 300).](fig:graph-3)"
+      - "![Streckenzug durch die Punkte (0|0), (11 000|0), (18 000|4 000) und (31 000|5 300).](fig:graph-4)"
+      - "![Drei waagrechte Strecken: in der Höhe 0 von 0 bis einschließlich 11 000, in der Höhe 1 400 von 11 000 (ausgeschlossen) bis einschließlich 18 000, in der Höhe 5 300 von 18 000 (ausgeschlossen) bis einschließlich 31 000.](fig:graph-5)"
+      - "![Drei Strecken: waagrecht in der Höhe 0 von 0 bis einschließlich 11 000, steigend von (11 000|1 400) bis (18 000|4 000) ohne die beiden Endpunkte, waagrecht in der Höhe 5 300 von einschließlich 18 000 bis einschließlich 31 000.](fig:graph-6)"
+    correct: [3]
+    topic: FA 1.3
+    suggested: [topic]

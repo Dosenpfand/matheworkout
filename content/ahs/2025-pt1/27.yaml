@@ -1,0 +1,114 @@
+title: Mount-Everest-Marathon
+text: Der 42,195 km lange Mount-Everest-Marathon zählt zu den anstrengendsten Marathons der Welt. Dessen Startpunkt ist das Basislager des Mount Everest.
+figures:
+  landebahn: {page: 31, box: [192, 296, 446, 372]}
+items:
+  - id: a1
+    text: |
+      Der Weg zum Basislager beginnt beim Flughafen Lukla in Nepal.
+
+      Modellhaft wird angenommen, dass die Landebahn des Flughafens Lukla eine konstante Steigung von 11,7 % hat. Die Landebahn überwindet einen Höhenunterschied von 61 m (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Rechtwinkeliges Dreieck mit waagrechter Seite unten und senkrechter Seite rechts mit der Länge 61 m. Die ansteigende schräge Seite ist mit „Länge der Landebahn“ beschriftet.](fig:landebahn)
+    prompt: Berechnen Sie die Länge der Landebahn.
+    type: number
+    sentence: __1__ m
+    correct: [524.9..525]
+    solution: |
+      $\alpha$ … Steigungswinkel der Landebahn in °
+      $x$ … Länge der Landebahn in m
+
+      $\tan(\alpha) = 0,117$
+      $\alpha = 6,673...°$
+
+      $\sin(6,673...°) = \dfrac{61}{x}$
+      $x = 524,9...$
+
+      *oder:*
+
+      $h$ … horizontale Entfernung zwischen Anfang und Ende der Landebahn in m
+
+      $\dfrac{61}{h} = 0,117$
+      $h = 521,367...$
+
+      $x = \sqrt{h^2 + 61^2} = 524,9...$
+
+      Die Landebahn hat eine Länge von rund 525 m.
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Der sogenannte *Mount Everest Trek* führt vom Flughafen Lukla zum Basislager und wird zu Fuß zurückgelegt. Der vor Ort vorherrschende niedrige Luftdruck macht diesen Trek besonders anstrengend.
+
+      Der Flughafen Lukla liegt $2\,860$ m über dem Meeresspiegel.
+      Das Basislager liegt $5\,364$ m über dem Meeresspiegel.
+
+      Es wird angenommen, dass der Luftdruck mit zunehmender Höhe über dem Meeresspiegel exponentiell abnimmt.
+
+      Es gilt: Bei einer Zunahme der Höhe über dem Meeresspiegel um 80 m nimmt der Luftdruck um 1 % ab.
+
+      An einem bestimmten Tag beträgt der Luftdruck am Flughafen Lukla 708 Hektopascal (hPa).
+    prompt: Berechnen Sie unter dieser Annahme den Luftdruck im Basislager an diesem Tag.
+    type: number
+    sentence: __1__ hPa
+    correct: [516.9..517]
+    solution: |
+      $\dfrac{5\,364 - 2\,860}{80} = 31,3$
+      $708 \cdot 0,99^{31,3} = 516,9...$
+
+      Der Luftdruck im Basislager an diesem Tag beträgt rund 517 hPa.
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Marathonstrecke führt vom Startpunkt im Basislager bis zum Endpunkt in Namche. An bestimmten Streckenpunkten werden die bis dahin benötigten Laufzeiten einer bestimmten Läuferin ermittelt (siehe nachstehende Tabelle).
+
+      | Name des Streckenpunkts | bis dahin zurückgelegte Strecke in km | bis dahin benötigte Laufzeit in h |
+      |:---|:---:|:---:|
+      | Basislager | 0 | 0 |
+      | Dingboche | 17,3 | $t_1$ |
+      | Tengboche | 32,6 | $t_2$ |
+      | Namche | 42,195 | $t_3$ |
+
+      Unter Verwendung der nachstehenden Formel kann mithilfe der Zeit $t_1$ die zu erwartende Laufzeit $t_3$ für den gesamten Marathon näherungsweise berechnet werden. Es gilt:
+
+      $t_3 = t_1 \cdot \left(\dfrac{42,195}{17,3}\right)^k$
+      $t_3$ … zu erwartende Laufzeit für den gesamten Marathon in h
+      $t_1$ … Laufzeit bis zum Streckenpunkt Dingboche in h
+      $k > 0$ … Ermüdungsfaktor
+
+      Für diese Läuferin gilt: $k = 1,073$
+
+      Die Läuferin startet um 7 Uhr (07:00:00) im Basislager. Um 8:30 Uhr (08:30:00) erreicht sie den Streckenpunkt Dingboche. Gemäß dem obigen Modell erreicht die Läuferin das Ziel in Namche um eine bestimmte Uhrzeit.
+    prompt: Tragen Sie für diese Uhrzeit die Stunden und Minuten in den nachstehenden Kästchen ein.
+    type: number
+    sentence: "Uhrzeit: __1__ : __2__ : 16"
+    correct: [10, 54]
+    solution: |
+      $t_3 = 1,5 \cdot \left(\dfrac{42,195}{17,3}\right)^{1,073} = 3,904...$
+      $0,904... \cdot 60 = 54,27...$
+
+      Uhrzeit: 10 : 54 : 16
+    topic: AG 2.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Nach Absolvierung des Marathons werden zur Analyse für alle Läuferinnen und Läufer jeweils folgende zwei Größen berechnet:
+
+      - die Durchschnittsgeschwindigkeit $\overline{v}$ (in km/h)
+      - die sogenannte *Pace* $c$ (in min/km)
+
+      Die Pace gibt an, wie viele Minuten im Durchschnitt pro gelaufenem Kilometer benötigt worden sind.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Pace $c$ kann mithilfe der Gleichung __1__ berechnet werden und wird bei doppelter Durchschnittsgeschwindigkeit $\overline{v}$ __2__.
+    options:
+      - - $c = \dfrac{60}{\overline{v}}$
+        - $c = \dfrac{1}{\overline{v}}$
+        - $c = \dfrac{3,6}{\overline{v}}$
+      - - halbiert
+        - verdoppelt
+        - vervierfacht
+    correct: [1, 1]
+    topic: FA 3.4
+    suggested: [topic]

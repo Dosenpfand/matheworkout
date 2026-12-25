@@ -1,0 +1,18 @@
+title: Regeln des Differenzierens
+text: |
+  Gegeben ist die Potenzfunktion $f$ mit $f(x) = a \cdot x^b$ mit $a, b \in \mathbb{N}$ und $a > 1$ sowie $b > 1$.
+  Für $f'$ gilt: $f'(x) = c \cdot x^d$ mit $c, d \in \mathbb{N}$
+items:
+  - prompt: Kreuzen Sie die auf jeden Fall zutreffende Gleichung an.
+    type: choice
+    pick: 1
+    options:
+      - $b = c$
+      - $a \cdot b = c$
+      - $a \cdot (b - 1) = c$
+      - $c - 1 = d$
+      - $d - 1 = b$
+      - $d - 1 = c$
+    correct: [2]
+    topic: AN 2.1
+    suggested: [topic]

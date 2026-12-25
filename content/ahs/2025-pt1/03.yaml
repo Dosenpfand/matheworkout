@@ -1,0 +1,16 @@
+title: Gleichung mit Parameter
+text: Gegeben ist die Gleichung $a \cdot x - 5 = 10$ in $x \in \mathbb{R}$ mit dem Parameter $a \in \mathbb{R}$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Wenn __1__ ist, dann hat die Gleichung __2__.
+    options:
+      - - $a > 0$
+        - $a = 0$
+        - $a < 0$
+      - - keine reelle Lösung
+        - zwei reelle Lösungen
+        - unendlich viele Lösungen
+    correct: [2, 1]
+    topic: AG 2.2
+    suggested: [topic]

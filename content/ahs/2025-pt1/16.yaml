@@ -1,0 +1,21 @@
+title: Abschätzung eines bestimmten Integrals
+text: |
+  Gegeben ist die stetige Funktion $f\colon [0;\ 2] \to \mathbb{R}^+$.
+
+  Die Funktion $f$ ist im Intervall $[0;\ 1]$ streng monoton steigend und im Intervall $[1;\ 2]$ streng monoton fallend.
+
+  Das bestimmte Integral $\displaystyle\int_0^2 f(x)\,\mathrm{d}x$ wird mithilfe der Funktionswerte $f(0)$, $f(1)$ und $f(2)$ abgeschätzt.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Es gilt in jedem Fall __1__ und __2__.
+    options:
+      - - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x \geq 1 \cdot f(0) + 1 \cdot f(1)$
+        - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x \geq 1 \cdot f(1) + 1 \cdot f(2)$
+        - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x \geq 1 \cdot f(0) + 1 \cdot f(2)$
+      - - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x \leq 2 \cdot f(0)$
+        - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x \leq 2 \cdot f(1)$
+        - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x \leq 2 \cdot f(2)$
+    correct: [3, 2]
+    topic: AN 4.1
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Bestimmtes Integral
+text: Gegeben sind eine Polynomfunktion $f$ und eine Stammfunktion $F$ von $f$.
+items:
+  - prompt: Kreuzen Sie die auf jeden Fall zutreffende Gleichung an.
+    type: choice
+    pick: 1
+    options:
+      - $\displaystyle\int_a^b (f(x) + x)\,\mathrm{d}x = F(b) + b - (F(a) + a)$
+      - $\displaystyle\int_a^b f(b \cdot x)\,\mathrm{d}x = F(b \cdot b) - F(b \cdot a)$
+      - $\displaystyle\int_a^b (f(x) + b - a)\,\mathrm{d}x = F(b) - F(a) + \dfrac{b^2}{2} - \dfrac{a^2}{2}$
+      - $\displaystyle\int_a^b b \cdot f(x)\,\mathrm{d}x = b \cdot F(b) - b \cdot F(a)$
+      - $\displaystyle\int_a^b x \cdot f(x)\,\mathrm{d}x = b \cdot F(b) - a \cdot F(a)$
+      - $\displaystyle\int_b^a f(x)\,\mathrm{d}x = \dfrac{1}{F(b)} - \dfrac{1}{F(a)}$
+    correct: [4]
+    topic: AN 4.2
+    suggested: [topic]

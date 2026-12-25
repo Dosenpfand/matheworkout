@@ -1,0 +1,100 @@
+title: Schokolade
+text: Ein Betrieb stellt verschiedene Schokoladesorten her.
+figures:
+  gruppe-a: {page: 35, box: [184, 150, 456, 296]}
+  gruppe-b: {page: 35, box: [184, 306, 456, 452]}
+items:
+  - id: a1
+    text: |
+      Eine neue Schokoladesorte besteht aus Vollmilchschokolade und weißer Schokolade.
+
+      Die Zutaten von je 100 g Vollmilchschokolade und weißer Schokolade sind in der nachstehenden Tabelle angegeben.
+
+      | | Zucker | Kakao | Milchpulver | Sonstiges |
+      |:---|:---:|:---:|:---:|:---:|
+      | Vollmilchschokolade | 35 g | 42 g | 21 g | 2 g |
+      | weiße Schokolade | 38 g | 30 g | 30 g | 2 g |
+
+      Der Anteil an Kakao in der neuen Schokoladesorte beträgt 35 %.
+
+      Für die Herstellung einer 300-g-Tafel der neuen Schokoladesorte benötigt man $v$ Gramm Vollmilchschokolade und $w$ Gramm weiße Schokolade.
+    prompt: Berechnen Sie $v$ und $w$.
+    type: number
+    sentence: |
+      $v =$ __1__
+      $w =$ __2__
+    correct: [125, 175]
+    solution: |
+      $v + w = 300$
+      $0,42 \cdot v + 0,3 \cdot w = 0,35 \cdot 300$
+
+      Berechnung mittels Technologieeinsatz:
+      $v = 125$
+      $w = 175$
+    topic: AG 2.5
+    suggested: [topic]
+  - id: a2
+    text: Für die Herstellung von 1 kg Milchpulver werden 7 Liter Milch benötigt.
+    prompt: Berechnen Sie, wie viele Liter Milch für die Herstellung des Milchpulvers für eine 300-g-Tafel der neuen Schokoladesorte benötigt werden.
+    type: number
+    sentence: __1__ Liter
+    correct: [0.55..0.552]
+    solution: |
+      $\dfrac{0,21 \cdot 125 + 0,3 \cdot 175}{1\,000} \cdot 7 = 0,55125$
+
+      Für die Herstellung des Milchpulvers für eine 300-g-Tafel der neuen Schokoladesorte werden rund 0,55 Liter Milch benötigt.
+    topic: AG 2.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Geschmolzene Schokolade wird in einer Maschine für die Weiterverarbeitung auf die richtige Temperatur gebracht.
+      Die Funktion $T\colon [0;\ 1,5] \to \mathbb{R}^+$ beschreibt dabei modellhaft die Temperatur der Schokolade in Abhängigkeit von der Zeit.
+
+      Es gilt:
+
+      $T(t) = -\dfrac{304}{27} \cdot t^5 + \dfrac{392}{27} \cdot t^4 + \dfrac{1\,100}{27} \cdot t^3 - 62 \cdot t^2 + 45$
+      $t$ … Zeit in h
+      $T(t)$ … Temperatur der Schokolade zum Zeitpunkt $t$ in °C
+
+      Bis zum Zeitpunkt $t_1$ nimmt die Temperatur der Schokolade in der Maschine ab. Ab diesem Zeitpunkt nimmt die Temperatur wieder zu.
+    prompt: Berechnen Sie die mittlere Änderungsrate der Temperatur der Schokolade im Zeitintervall $[0;\ t_1]$. Geben Sie das Ergebnis in °C/min an.
+    type: number
+    sentence: __1__ °C/min
+    correct: [-0.3]
+    solution: |
+      $T'(t) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 1 \quad (t_2 = 0,\ t_3 = 1,5,\ t_4 = -1,468...)$
+
+      $\dfrac{T(t_1) - T(0)}{t_1 - 0} = -18\ \text{°C/h} = -0,3\ \text{°C/min}$
+
+      Die mittlere Änderungsrate der Temperatur der Schokolade im Zeitintervall $[0;\ t_1]$ beträgt $-0,3$ °C/min.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Vor der Markteinführung wird die neue Schokoladesorte von Testpersonen verkostet. Die Testpersonen werden in die zwei unterschiedlich großen Gruppen A und B eingeteilt. Jede Testperson bewertet die neue Schokoladesorte mit 0 bis 4 Punkten.
+
+      Die absoluten Häufigkeiten der Ergebnisse sind in den nachstehenden Abbildungen dargestellt.
+
+      Gruppe A
+
+      ![Säulendiagramm für die Gruppe A, absolute Häufigkeiten: 0 Punkte 4, 1 Punkt 2, 2 Punkte 15, 3 Punkte 12, 4 Punkte 5.](fig:gruppe-a)
+
+      Gruppe B
+
+      ![Säulendiagramm für die Gruppe B, absolute Häufigkeiten: 0 Punkte 3, 1 Punkt 6, 2 Punkte 10, 3 Punkte 16, 4 Punkte 5.](fig:gruppe-b)
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die relative Häufigkeit der Bewertung mit 4 Punkten ist in der Gruppe A __1__ in der Gruppe B; der Median der Ergebnisse ist in der Gruppe A __2__ in der Gruppe B.
+    options:
+      - - größer als
+        - kleiner als
+        - gleich groß wie
+      - - größer als
+        - kleiner als
+        - gleich groß wie
+    correct: [1, 2]
+    topic: WS 1.3
+    suggested: [topic]

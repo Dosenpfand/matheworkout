@@ -1,0 +1,16 @@
+title: Exponentialfunktion
+text: |
+  In der nachstehenden Abbildung ist der Graph einer Exponentialfunktion $f$ mit $f(x) = a \cdot b^x$ mit $a, b \in \mathbb{R}^+$ dargestellt. Der Punkt $P = (3 \mid c)$ mit $c \in \mathbb{R}^+$ liegt auf dem Graphen von $f$.
+
+  ![Der Graph von f schneidet die senkrechte Achse oberhalb von c, fällt immer flacher werdend und verläuft durch den Punkt P = (3|c).](fig:graph)
+figures:
+  graph: {page: 13, box: [176, 166, 450, 372]}
+items:
+  - prompt: |
+      Vervollständigen Sie unter Verwendung von $a$ und $c$ die nachstehende Gleichung der Funktion $f$.
+
+      $f(x) = a \cdot \left(\boxed{\phantom{mm}}\right)^x$
+    type: self_assessed
+    solution: $f(x) = a \cdot \left(\sqrt[3]{\dfrac{c}{a}}\right)^x$
+    topic: FA 5.2
+    suggested: [topic]

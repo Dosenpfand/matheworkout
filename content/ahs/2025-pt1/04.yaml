@@ -1,0 +1,16 @@
+title: Punkte auf einer Geraden
+text: |
+  Die Gerade $g$ in $\mathbb{R}^3$ verläuft durch die Punkte $P = (-1 \mid 0 \mid 3)$ und $Q = (3 \mid -1 \mid 2)$.
+  Der Punkt $A$ ist ein von $P$ und von $Q$ verschiedener Punkt auf $g$.
+items:
+  - prompt: |
+      Geben Sie mögliche Koordinaten von $A$ an.
+
+      $A =$ ?
+    type: self_assessed
+    solution: |
+      $A = (7 \mid -2 \mid 1)$
+
+      *Jeder andere Punkt* $A$ *mit* $A = P + t \cdot \overrightarrow{PQ}$ *und* $t \in \mathbb{R} \backslash \{0;\ 1\}$ *ist ebenfalls als richtig zu werten.*
+    topic: AG 3.4
+    suggested: [topic]

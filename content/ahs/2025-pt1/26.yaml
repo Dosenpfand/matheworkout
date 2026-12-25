@@ -1,0 +1,73 @@
+title: Wirkstoffe
+text: Wirkstoffe werden im menschlichen Körper unterschiedlich schnell abgebaut.
+figures:
+  wirkstoff: {page: 29, box: [76, 276, 562, 487]}
+items:
+  - id: a1
+    text: |
+      Herr Winter bekommt den Wirkstoff A insgesamt 3-mal verabreicht. Um 7:00 Uhr bekommt Herr Winter den Wirkstoff A zum ersten Mal verabreicht.
+
+      In der nachstehenden Abbildung ist die Menge des Wirkstoffs A in Herrn Winters Körper in Abhängigkeit von der Uhrzeit modellhaft dargestellt.
+
+      ![Menge des Wirkstoffs A in mg in Abhängigkeit von der Uhrzeit, drei fallende Kurvenstücke. 1. Verabreichung: ab 07:00 mit 20 (Punkt ausgefüllt), 08:00 rund 14, 09:00 10, 10:00 rund 7, 11:00 5, bis 13:00 mit 2,5 (Punkt leer). 2. Verabreichung: ab 13:00 mit 22,5 (Punkt ausgefüllt), 14:00 rund 16, 16:00 rund 8, bis 19:00 mit rund 2,8 (Punkt leer). 3. Verabreichung: ab 19:00 mit rund 22,8 (Punkt ausgefüllt), 20:00 rund 16, 22:00 rund 8.](fig:wirkstoff)
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Menge des Wirkstoffs A in Herrn Winters Körper um 13:00 Uhr ist __1__ die Menge des Wirkstoffs A in Herrn Winters Körper um 7:00 Uhr; in Herrn Winters Körper beträgt die Halbwertszeit des Wirkstoffs A __2__.
+    options:
+      - - gleich groß wie
+        - kleiner als
+        - größer als
+      - - 2 h
+        - 3 h
+        - 6 h
+    correct: [3, 1]
+    topic: FA 5.5
+    suggested: [topic]
+  - id: b1
+    text: |
+      Frau Egger bekommt zum Zeitpunkt $t = 0$ den Wirkstoff B verabreicht.
+      Die reelle Funktion $m_\text{B}$ mit $m_\text{B}(t) = 1,019 \cdot t \cdot e^{-0,025 \cdot t}$ beschreibt modellhaft die Menge des Wirkstoffs B in Frau Eggers Körper in Abhängigkeit von der Zeit ($t$ in min, $m_\text{B}(t)$ in mg).
+
+      Ab dem Zeitpunkt $t = 240$ min kann die Menge des Wirkstoffs B in Frau Eggers Körper in Abhängigkeit von der Zeit $t$ modellhaft durch die lineare Funktion $f$ beschrieben werden ($t$ in min, $f(t)$ in mg).
+
+      Die Funktionen $m_\text{B}$ und $f$ haben an der Stelle $t = 240$ min den gleichen Funktionswert und die gleiche Steigung.
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: |
+      $f(t) = k \cdot t + d$
+      $m_\text{B}(240) = f(240) = 0,6062...$
+      $m_\text{B}'(240) = f'(240) = -0,0126...$
+
+      Berechnung mittels Technologieeinsatz:
+      $f(t) = -0,0126... \cdot t + 3,6372...$
+    topic: FA 2.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Wahrscheinlichkeit, dass nach der Einnahme des Wirkstoffs C Übelkeit als Nebenwirkung auftritt, beträgt 14 %.
+
+      Es werden $n$ Personen, die den Wirkstoff C eingenommen haben, nach dem Zufallsprinzip ausgewählt. Die Anzahl derjenigen Personen, bei denen Übelkeit als Nebenwirkung auftritt, wird als binomialverteilt angenommen.
+    prompt: |
+      Interpretieren Sie die nachstehende Ungleichung im gegebenen Sachzusammenhang.
+
+      $1 - 0,86^n \geq 0,90$
+    type: self_assessed
+    solution: Die Wahrscheinlichkeit, dass bei mindestens 1 der $n$ ausgewählten Personen Übelkeit als Nebenwirkung auftritt, beträgt mindestens 90 %.
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c2
+    text: |
+      Die Wahrscheinlichkeit, dass nach der Einnahme des Wirkstoffs C Müdigkeit als Nebenwirkung auftritt, beträgt $a$.
+      Die Nebenwirkungen Müdigkeit und Übelkeit treten unabhängig voneinander auf.
+
+      Die Wahrscheinlichkeit, dass sowohl Müdigkeit als auch Übelkeit als Nebenwirkung auftreten, beträgt 0,0126.
+    prompt: Berechnen Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.09]
+    solution: $a = 0,09$
+    topic: WS 2.3
+    suggested: [topic]

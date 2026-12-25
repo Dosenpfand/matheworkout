@@ -1,0 +1,30 @@
+title: Allgemeine Sinusfunktionen
+text: |
+  Für zwei Sinusfunktionen $f$ und $g$ gilt:
+  $f(x) = a \cdot \sin(b \cdot x)$ mit $a, b \in \mathbb{R}^+$
+  $g(x) = c \cdot \sin(d \cdot x)$ mit $c, d \in \mathbb{R}^+$
+
+  In den unten stehenden Abbildungen sind Graphen von $f$ und $g$ für bestimmte Werte von $a$, $b$, $c$ und $d$ dargestellt. Auf den $x$-Achsen sind jeweils die gemeinsamen Nullstellen im dargestellten Bereich markiert.
+figures:
+  graphen-1: {page: 14, box: [81, 321, 340, 430]}
+  graphen-2: {page: 14, box: [81, 436, 340, 546]}
+  graphen-3: {page: 14, box: [81, 552, 340, 661]}
+  graphen-4: {page: 14, box: [81, 667, 340, 776]}
+items:
+  - prompt: Ordnen Sie den vier Graphenpaaren jeweils die zutreffenden Bedingungen aus A bis F zu.
+    type: match
+    rows:
+      - "![Beide Graphen steigen im Ursprung. Zwischen dem Ursprung und der nächsten markierten Nullstelle rechts davon haben f und g je einen Hochpunkt und keinen Tiefpunkt. Der Hochpunkt von g liegt ungefähr 1,5-mal so hoch wie jener von f.](fig:graphen-1)"
+      - "![Beide Graphen steigen im Ursprung. Zwischen dem Ursprung und der nächsten markierten Nullstelle rechts davon hat f einen Hoch- und einen Tiefpunkt, g nur einen Hochpunkt. Der Hochpunkt von f liegt ungefähr 1,5-mal so hoch wie jener von g.](fig:graphen-2)"
+      - "![Beide Graphen steigen im Ursprung. Zwischen dem Ursprung und der nächsten markierten Nullstelle rechts davon hat f einen Hoch- und einen Tiefpunkt, g zwei Hochpunkte und einen Tiefpunkt. Die Hochpunkte von f liegen ungefähr 2-mal so hoch wie jene von g.](fig:graphen-3)"
+      - "![Beide Graphen steigen im Ursprung. Zwischen dem Ursprung und der nächsten markierten Nullstelle rechts davon hat f einen Hoch- und einen Tiefpunkt, g zwei Hochpunkte und einen Tiefpunkt. Die Hochpunkte von g liegen ungefähr 1,5-mal so hoch wie jene von f.](fig:graphen-4)"
+    options:
+      - $a > c,\ b < d$
+      - $a < c,\ b = d$
+      - $a < c,\ b < d$
+      - $a = c,\ b > d$
+      - $a > c,\ b > d$
+      - $a < c,\ b > d$
+    correct: [B, E, A, C]
+    topic: FA 6.3
+    suggested: [topic]

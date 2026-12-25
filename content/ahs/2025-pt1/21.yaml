@@ -1,0 +1,14 @@
+title: Arithmetisches Mittel
+text: |
+  Gegeben ist eine Datenliste $x_1, x_2, \ldots, x_6$ mit dem arithmetischen Mittel $a$.
+
+  Diese Datenliste wird um 4 Werte erweitert, sodass eine neue Datenliste $x_1, x_2, \ldots, x_6, x_7, x_8, x_9, x_{10}$ mit dem arithmetischen Mittel $b$ entsteht.
+items:
+  - prompt: |
+      Geben Sie mithilfe von $a$ und $b$ eine in jedem Fall gültige Formel zur Berechnung der nachstehenden Summe an.
+
+      $x_7 + x_8 + x_9 + x_{10} =$ ?
+    type: self_assessed
+    solution: $x_7 + x_8 + x_9 + x_{10} = 10 \cdot b - 6 \cdot a$
+    topic: WS 1.4
+    suggested: [topic]

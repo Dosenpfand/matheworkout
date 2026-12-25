@@ -1,0 +1,23 @@
+title: Tageshöchsttemperaturen
+text: |
+  An einem bestimmten Ort wurde an 30 aufeinanderfolgenden Tagen jeweils die Tageshöchsttemperatur gemessen. In der nachstehenden Tabelle sind die Ergebnisse dieser Messungen zusammengefasst.
+
+  | Tageshöchsttemperatur $T$ in °C | Anzahl der Tage |
+  |:---:|:---:|
+  | $15 \leq T < 25$ | 9 |
+  | $25 \leq T < 30$ | 12 |
+  | $30 \leq T < 35$ | 9 |
+
+  Der Flächeninhalt eines Rechtecks im unten stehenden Histogramm entspricht der relativen Häufigkeit der Tageshöchsttemperaturen in der jeweiligen Klasse.
+figures:
+  histogramm: {page: 22, box: [115, 408, 502, 612]}
+  loesung: {from: LO, page: 23, box: [115, 127, 502, 332]}
+items:
+  - prompt: |
+      Ergänzen Sie im nachstehenden Histogramm die fehlenden Rechtecke so, dass die Daten der obigen Tabelle richtig dargestellt sind.
+
+      ![Histogramm: waagrechte Achse T in °C von 15 bis 35 mit Gitterlinien alle 1 °C, senkrechte Achse von 0 bis 0,09 mit Gitterlinien alle 0,01. Eingezeichnet ist nur das Rechteck von 25 bis 30 mit der Höhe 0,08.](fig:histogramm)
+    type: self_assessed
+    solution: "![Histogramm mit drei Rechtecken: von 15 bis 25 mit der Höhe 0,03, von 25 bis 30 mit der Höhe 0,08 und von 30 bis 35 mit der Höhe 0,06.](fig:loesung)"
+    topic: WS 1.2
+    suggested: [topic]

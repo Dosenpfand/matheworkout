@@ -1,0 +1,25 @@
+title: Argument einer quadratischen Funktion
+text: |
+  Gegeben ist die quadratische Funktion $f$ mit $f(x) = \dfrac{2}{3} \cdot x^2 + b \cdot x + c$ mit $b, c \in \mathbb{R}$.
+
+  In der nachstehenden Tabelle sind Wertepaare von $f$ angegeben, wobei $r > 0$ ist.
+
+  | $x$ | $-1$ | $0$ | $r$ |
+  |:---:|:---:|:---:|:---:|
+  | $f(x)$ | $5$ | $1$ | $1$ |
+items:
+  - prompt: Ermitteln Sie $r$.
+    type: number
+    sentence: $r =$ __1__
+    correct: [5]
+    solution: |
+      $f(-1) = 5$
+      $f(0) = 1$
+
+      Berechnung mittels Technologieeinsatz:
+      $b = -\dfrac{10}{3}, c = 1$
+      $f(x) = \dfrac{2}{3} \cdot x^2 - \dfrac{10}{3} \cdot x + 1$
+
+      $f(r) = 1$
+      $r_1 = 5 \quad (r_2 = 0)$
+    topic: FA 4.3

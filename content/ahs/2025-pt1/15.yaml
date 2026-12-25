@@ -1,0 +1,27 @@
+title: Polynomfunktion dritten Grades
+text: |
+  Gegeben ist eine Polynomfunktion 3. Grades $f$, für die gilt:
+
+  - $f(1) = 2$
+  - $f'(1) = 0$
+  - $f''(1) = 0$
+figures:
+  koordinatensystem: {page: 17, box: [168, 284, 450, 560]}
+  loesung-1: {from: LO, page: 18, box: [168, 130, 450, 404]}
+  loesung-2: {from: LO, page: 18, box: [168, 427, 450, 702]}
+items:
+  - prompt: |
+      Skizzieren Sie im nachstehenden Koordinatensystem den Funktionsgraphen einer solchen Polynomfunktion 3. Grades.
+
+      ![Leeres Koordinatensystem mit Gitterlinien im Abstand 1, beide Achsen von −5 bis 5, waagrecht x, senkrecht f(x).](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f steigt, verläuft durch (0|1), hat im Punkt (1|2) eine waagrechte Tangente und steigt danach weiter durch (2|3).](fig:loesung-1)
+
+      *oder:*
+
+      ![Der Graph von f fällt, verläuft durch (−1|3), hat im Punkt (1|2) eine waagrechte Tangente und fällt danach weiter durch (3|1).](fig:loesung-2)
+
+      *Im Hinblick auf die Punktevergabe ist es erforderlich, dass der Punkt* $(1 \mid 2)$ *als Sattelpunkt von* $f$ *und dass die Form einer Polynomfunktion 3. Grades erkennbar ist.*
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Wahrscheinlichkeitsverteilung einer Zufallsvariablen
+text: |
+  In der nachstehenden Tabelle ist die Wahrscheinlichkeitsverteilung einer Zufallsvariablen $X$ angegeben, die nur 0, 1, 2, 3 oder 4 als Wert annehmen kann.
+
+  | $k$ | 0 | 1 | 2 | 3 | 4 |
+  |:---|:---:|:---:|:---:|:---:|:---:|
+  | $P(X = k)$ | $\dfrac{1}{16}$ | $\dfrac{4}{16}$ | $\boxed{\phantom{mm}}$ | $\dfrac{4}{16}$ | $\dfrac{1}{16}$ |
+items:
+  - prompt: Tragen Sie in der obigen Tabelle den fehlenden Wert ein.
+    type: number
+    sentence: $P(X = 2) =$ __1__
+    correct: [0.375]
+    solution: $P(X = 2) = \dfrac{6}{16}$
+    topic: WS 3.1
+    suggested: [topic]

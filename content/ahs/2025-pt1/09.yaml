@@ -1,0 +1,37 @@
+title: Zuordnungen
+text: |
+  Durch die unten stehenden Tabellen werden Zuordnungen beschrieben. Zwei dieser Tabellen beschreiben jeweils eine Zuordnung, die sich durch eine Funktion der Form $f(x) = \dfrac{a}{x}$ darstellen lässt.
+  Dabei gilt: $a, x \in \mathbb{R} \backslash \{0\}$
+items:
+  - prompt: Kreuzen Sie die beiden Tabellen an, die jeweils eine solche Zuordnung beschreiben.
+    type: choice
+    pick: 2
+    options:
+      - |
+        | $x$ | $f(x)$ |
+        |:---:|:---:|
+        | $-2$ | $30$ |
+        | $-4$ | $15$ |
+      - |
+        | $x$ | $f(x)$ |
+        |:---:|:---:|
+        | $-2$ | $-20$ |
+        | $-4$ | $-30$ |
+      - |
+        | $x$ | $f(x)$ |
+        |:---:|:---:|
+        | $-2$ | $-10$ |
+        | $-4$ | $-30$ |
+      - |
+        | $x$ | $f(x)$ |
+        |:---:|:---:|
+        | $-2$ | $18$ |
+        | $-4$ | $-9$ |
+      - |
+        | $x$ | $f(x)$ |
+        |:---:|:---:|
+        | $-2$ | $-24$ |
+        | $-4$ | $-12$ |
+    correct: [1, 5]
+    topic: FA 3.4
+    suggested: [topic]

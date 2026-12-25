@@ -1,0 +1,15 @@
+title: Terme
+text: "Für die von null verschiedenen ganzen Zahlen $a$ und $b$ gilt: $a = -4 \\cdot b$"
+items:
+  - prompt: Kreuzen Sie die beiden Terme an, die in jedem Fall eine natürliche Zahl ergeben.
+    type: choice
+    pick: 2
+    options:
+      - $a - b$
+      - $\sqrt{-\dfrac{a}{b}}$
+      - $a + b$
+      - $(-a - b)^2$
+      - $a \cdot b$
+    correct: [2, 4]
+    topic: AG 1.1
+    suggested: [topic]

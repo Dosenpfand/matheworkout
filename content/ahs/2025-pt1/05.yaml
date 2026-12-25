@@ -1,0 +1,19 @@
+title: Normalvektor einer Geraden
+text: |
+  Die nachstehende Abbildung zeigt die Gerade $g$ und zwei Punkte von $g$, die ganzzahlige Koordinaten haben.
+
+  ![Koordinatensystem mit der fallenden Geraden g, auf der die Punkte (−3|1) und (3|−3) markiert sind.](fig:gerade)
+figures:
+  gerade: {page: 7, box: [173, 168, 448, 400]}
+items:
+  - prompt: |
+      Geben Sie einen Normalvektor $\vec{n}$ der Geraden $g$ an.
+
+      $\vec{n} =$ ?
+    type: self_assessed
+    solution: |
+      $\vec{n} = \begin{pmatrix} 2 \\ 3 \end{pmatrix}$
+
+      *Jeder andere Vektor* $\vec{n}$ *mit* $\vec{n} = c \cdot \begin{pmatrix} 2 \\ 3 \end{pmatrix}$ *und* $c \in \mathbb{R} \backslash \{0\}$ *ist ebenfalls als richtig zu werten.*
+    topic: AG 3.5
+    suggested: [topic]

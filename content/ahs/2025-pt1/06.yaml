@@ -1,0 +1,18 @@
+title: Gang
+text: |
+  Die nachstehende (nicht maßstabgetreue) Abbildung zeigt einen Gang in einem Gebäude. Der Gang hat eine Breite von 3 m bzw. 2 m.
+
+  Die Strecke $AB$ verläuft durch den Eckpunkt $E$.
+
+  ![Gang mit rechtwinkeligem Knick: Ein waagrechter Teil mit der Breite 3 m geht rechts in einen nach unten führenden, senkrechten Teil mit der Breite 2 m über. E ist die innere Ecke des Knicks. Der Punkt A liegt auf der oberen Wand des waagrechten Teils, der Punkt B auf der rechten Wand des senkrechten Teils. Der Winkel α liegt bei E zwischen der unteren Wand des waagrechten Teils und der Strecke AB.](fig:gang)
+figures:
+  gang: {page: 8, box: [210, 204, 412, 362]}
+items:
+  - prompt: |
+      Stellen Sie unter Verwendung des Winkels $\alpha$ eine Formel zur Berechnung der Länge der Strecke $AB$ auf.
+
+      $\overline{AB} =$ ?
+    type: self_assessed
+    solution: $\overline{AB} = \dfrac{3}{\sin(\alpha)} + \dfrac{2}{\cos(\alpha)}$
+    topic: AG 4.1
+    suggested: [topic]
