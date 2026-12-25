@@ -1,0 +1,86 @@
+title: Teesalon
+text: Für einen Teesalon wurde ein Logo entworfen, das in verschiedenen Größen verwendet wird.
+figures:
+  schaufenster: {page: 8, box: [205, 184, 435, 405]}
+  teebecher: {page: 9, box: [222, 138, 425, 364]}
+items:
+  - id: a1
+    text: |
+      Das Logo soll auf ein Schaufenster gemalt werden.
+
+      ![Logo in Form eines T im Koordinatensystem mit Achsen in m. Der obere Teil liegt zwischen x = −w und x = w über der x-Achse: Oben verläuft der Graph von f, darunter der Graph von g; bei −w und bei w treffen sie einander. Die Fläche A dazwischen ist grau. Beide Graphen steigen von links zu einem Hochpunkt, fallen über die y-Achse zu einem Tiefpunkt und steigen bis w. Der geschwungene Stiel des T reicht unter die x-Achse.](fig:schaufenster)
+
+      Die grau markierte Fläche wird durch die Graphen der Polynomfunktionen $f$ und $g$ begrenzt.
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Flächeninhalts $A$ der grau markierten Fläche auf. Verwenden Sie dabei $f$, $g$ und $w$.
+
+      $A =$ ?
+    type: self_assessed
+    solution: |
+      $A = \displaystyle\int_{-w}^{w} (f(x) - g(x)) \, \mathrm{d}x$
+
+      *Auch die folgende Schreibweise ohne Klammer im Integrand ist als richtig zu werten:*
+
+      $A = \displaystyle\int_{-w}^{w} f(x) - g(x) \, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Es gilt:
+      $f(x) = a \cdot x^3 + b \cdot x + c$
+      $g(x) = p \cdot x^3 + q \cdot x^2 + r \cdot x + s$
+    prompt: Tragen Sie die fehlenden Zeichen („<“, „=“ oder „>“) in die dafür vorgesehenen Kästchen ein.
+    type: gaps
+    sentence: |
+      $c$ __1__ $s$
+      $p$ __2__ $0$
+    options:
+      - - $<$
+        - $=$
+        - $>$
+      - - $<$
+        - $=$
+        - $>$
+    correct: [3, 3]
+    topic: "3.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Das Logo soll auf Teebecher gedruckt werden.
+
+      Es gilt:
+      $f(x) = \dfrac{1}{12} \cdot (x^3 - 7 \cdot x + 30)$ mit $-3 \leq x \leq 3$
+
+      ![Dasselbe Logo im Koordinatensystem mit Achsen in cm. Die Höhe H ist der senkrechte Abstand zwischen dem untersten Punkt P = (0|−4) und der waagrechten Linie, die den Graphen von f links oben berührt; das rechte Ende des Graphen liegt knapp unter dieser Linie.](fig:teebecher)
+    prompt: Berechnen Sie die gesamte Höhe $H$ des Logos.
+    type: number
+    sentence: $H =$ __1__ cm
+    correct: [7.09..7.1]
+    solution: |
+      $f'(x) = 0$ *oder* $\dfrac{1}{12} \cdot (3 \cdot x^2 - 7) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_1 = -1,52... \quad (x_2 = 1,52...)$
+      $H = f(-1,52...) + 4 = 7,09...$
+      Die gesamte Höhe beträgt rund 7,1 cm.
+
+      *Eine Verwendung des Funktionswerts $f(3)$ anstelle des Funktionswerts im Hochpunkt für die Berechnung von $H$ ist als falsch zu werten.*
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Im Teesalon werden zylinderförmige Teebecher in zwei verschiedenen Größen – klein und groß – verwendet. Ein kleiner Teebecher hat den Radius $r$ und die Höhe $h$.
+
+      Der Radius eines großen Teebechers ist um 20 % größer als der Radius $r$ eines kleinen Teebechers.
+      Die Höhe eines großen Teebechers ist um 10 % größer als die Höhe $h$ eines kleinen Teebechers.
+    prompt: Ermitteln Sie, um wie viel Prozent das Volumen eines großen Teebechers größer ist als das Volumen eines kleinen Teebechers.
+    type: number
+    sentence: __1__ %
+    correct: [58.4]
+    solution: |
+      $V_{\text{klein}} = \pi \cdot r^2 \cdot h$
+      $V_{\text{groß}} = \pi \cdot (1,2 \cdot r)^2 \cdot (1,1 \cdot h) = \pi \cdot r^2 \cdot h \cdot 1,584$
+
+      Das Volumen eines großen Teebechers ist um 58,4 % größer als das Volumen eines kleinen Teebechers.
+    topic: "1.5"
+    suggested: [topic]

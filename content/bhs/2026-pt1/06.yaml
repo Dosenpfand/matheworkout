@@ -1,0 +1,67 @@
+title: Autobus
+figures:
+  geschwindigkeit: {page: 14, box: [193, 253, 446, 450]}
+  seitenwand: {page: 15, box: [170, 95, 472, 424]}
+items:
+  - id: a1
+    text: |
+      Ein bestimmter Autobus bremst ab und verringert dabei seine Geschwindigkeit bis zum Stillstand.
+
+      Die Geschwindigkeit bei diesem Bremsvorgang in Abhängigkeit von der Zeit kann durch die lineare Funktion $v$ modelliert werden (siehe nachstehende Abbildung).
+
+      $t$ … Zeit in s mit $t = 0$ für den Beginn des Bremsvorgangs
+      $v(t)$ … Geschwindigkeit zum Zeitpunkt $t$ in m/s
+
+      ![Der Graph von v ist eine Strecke von (0|15) nach (20|0); waagrecht t in s, senkrecht v(t) in m/s.](fig:geschwindigkeit)
+    prompt: Kreuzen Sie die auf diesen Bremsvorgang **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die Beschleunigung ist während des gesamten Bremsvorgangs negativ.
+      - Die Geschwindigkeit nimmt alle 5 s um den gleichen Wert ab.
+      - Die Beschleunigung-Zeit-Funktion ist eine konstante Funktion.
+      - Der Autobus legt alle 5 s eine gleich lange Strecke zurück.
+      - Der Graph der zugehörigen Weg-Zeit-Funktion ist Teil einer nach unten geöffneten Parabel.
+    correct: [4]
+    topic: "4.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Länge desjenigen Weges, den der Autobus vom Beginn des Bremsvorgangs bis zum Stillstand zurücklegt.
+    type: number
+    sentence: __1__ m
+    correct: [150]
+    solution: |
+      $\dfrac{15 \cdot 20}{2} = 150$
+
+      Der Autobus legt vom Beginn des Bremsvorgangs bis zum Stillstand 150 m zurück.
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist die Seitenwand eines bestimmten Wartehäuschens bei einer Bushaltestelle modellhaft dargestellt.
+
+      ![Seitenwand als graue Fläche über dem Boden von x = 0 (Rückwand) bis x = 150, Achsen in cm. Die obere Begrenzungslinie f verläuft geradlinig von (0|250) nach (150|300). Darunter verläuft parallel dazu die Strecke ℓ von der Rückwand bis zum rechten Rand der Seitenwand.](fig:seitenwand)
+
+      Die obere Begrenzungslinie kann durch den Graphen der linearen Funktion $f$ beschrieben werden.
+      $x$ … Entfernung von der Rückwand in cm
+      $f(x)$ … Höhe über dem Boden in der Entfernung $x$ in cm
+    prompt: |
+      Stellen Sie eine Gleichung der Funktion $f$ auf.
+
+      $f(x) =$ ?
+    type: self_assessed
+    solution: $f(x) = \dfrac{1}{3} \cdot x + 250$
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    text: Eine Strebe wird zur zusätzlichen Stabilisierung montiert. Die Strebe $\ell$ verläuft parallel zur oberen Begrenzungslinie.
+    prompt: Berechnen Sie die Länge der Strebe $\ell$.
+    type: number
+    sentence: $\ell =$ __1__ cm
+    correct: [158..158.2]
+    solution: |
+      $\sqrt{150^2 + 50^2} = 158,1...$
+
+      Die Länge der Strebe $\ell$ beträgt rund 158 cm.
+    topic: "2.12"
+    suggested: [topic, range]

@@ -1,0 +1,77 @@
+title: Mikroplastik
+text: Als *Mikroplastik* werden kleine Kunststoffteilchen bezeichnet, die unter anderem in der Nahrung und im Meer zu finden sind.
+figures:
+  bereich-1: {page: 19, box: [105, 219, 237, 321]}
+  bereich-2: {page: 19, box: [105, 325, 237, 427]}
+items:
+  - id: a1
+    text: |
+      Die zeitliche Entwicklung der jährlich weltweit produzierten Menge an Plastik kann durch die Logarithmusfunktion $f$ modelliert werden.
+
+      $f(t) = a + b \cdot \ln(t + 1)$
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2017
+      $f(t)$ … jährlich weltweit produzierte Menge an Plastik zur Zeit $t$ in Millionen Tonnen
+      $a, b$ … Parameter
+
+      Laut einer Schätzung der World Health Organization (WHO) sind im Jahr 2017 weltweit rund 348 Millionen Tonnen Plastik produziert worden. Diese Menge soll sich bis zum Jahr 2050 verdreifacht haben.
+    prompt: Ermitteln Sie die Parameter $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [348, 197..197.4]
+    solution: |
+      $f(0) = 348$
+      $f(33) = 3 \cdot 348$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 348$
+      $b = 197,370...$
+    topic: B_P_3.3
+    suggested: [topic, range]
+  - id: a2
+    text: Die WHO schätzt, dass sich die jährlich weltweit produzierte Menge an Plastik ausgehend vom Jahr 2017 bis zum Jahr 2024 verdoppelt hat.
+    prompt: Zeigen Sie, dass der Wert für das Jahr 2024 gemäß der Funktion $f$ um weniger als 10 % von dieser Schätzung abweicht.
+    type: self_assessed
+    solution: |
+      $\dfrac{f(7) - 2 \cdot 348}{2 \cdot 348} = 0,0896... = 8,96...\ \% < 10\ \%$
+
+      *Eine Berechnung des Prozentsatzes mit dem Grundwert $f(7)$ anstelle von* $2 \cdot 348$ *ist als falsch zu werten.*
+    topic: B_P_3.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Jeder Mensch nimmt über die Nahrung Mikroplastik zu sich.
+
+      Bei einer bestimmten Person gelangen durchschnittlich 5 g Mikroplastik pro Woche in den Magen-Darm-Trakt.
+    prompt: Berechnen Sie, nach wie vielen Jahren bei dieser Person insgesamt eine Menge von 1 kg Mikroplastik in den Magen-Darm-Trakt gelangt ist. (Dabei wird 1 Jahr mit 52 Wochen angenommen.)
+    type: number
+    sentence: __1__ Jahre
+    correct: [3.8..3.85]
+    solution: |
+      $5 \cdot 52 \cdot x = 1\,000$
+      $x = 3,84...$
+      Nach rund 3,8 Jahren ist eine Menge von 1 kg Mikroplastik in den Magen-Darm-Trakt gelangt.
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In einer Studie wurden Proben von Meerwasser auf die folgenden 3 Plastiksorten hin untersucht: Polyethylen, Polypropylen und Polystyrol.
+
+      $G$ … Menge aller untersuchten Proben
+      $E$ … Menge der Proben, die Polyethylen enthalten
+      $P$ … Menge der Proben, die Polypropylen enthalten
+      $S$ … Menge der Proben, die Polystyrol enthalten
+    prompt: Ordnen Sie den beiden grau markierten Bereichen jeweils die richtige Beschreibung aus A bis D zu.
+    type: match
+    rows:
+      - "![Venn-Diagramm mit der Grundmenge G und den einander überschneidenden Mengen E, P und S. Grau ist die Fläche von G außerhalb der drei Kreise; die Kreise sind weiß.](fig:bereich-1)"
+      - "![Venn-Diagramm mit der Grundmenge G und den einander überschneidenden Mengen E, P und S. Grau sind die Flächen der drei Kreise samt allen Überschneidungen; der Rest von G ist weiß.](fig:bereich-2)"
+    options:
+      - Menge der Proben, die keine einzige dieser 3 Plastiksorten enthalten
+      - Menge der Proben, die genau 1 dieser 3 Plastiksorten enthalten
+      - Menge der Proben, die mindestens 1 dieser 3 Plastiksorten enthalten
+      - Menge der Proben, die alle 3 dieser Plastiksorten enthalten
+    correct: [A, C]
+    topic: B_P_1.1
+    suggested: [topic]

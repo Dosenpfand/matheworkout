@@ -1,0 +1,126 @@
+title: Stricktuch
+text: Beim Stricken von Stricktüchern kommen verschiedene Muster, Formen und Wollarten zur Anwendung.
+figures:
+  mengen: {page: 17, box: [76, 161, 272, 321]}
+  loesung-mengen: {from: LO, page: 11, box: [222, 558, 420, 720]}
+items:
+  - id: a1
+    text: |
+      Beim Stricken eines bestimmten Schultertuchs wird die Anzahl der Maschen in den Reihen immer größer.
+
+      Die 1. Reihe besteht aus 9 Maschen.
+      Die 10. Reihe besteht aus 27 Maschen.
+
+      Die Anzahl der Maschen pro Reihe kann durch die arithmetische Folge $(a_n)$ beschrieben werden.
+      $a_n$ … Anzahl der Maschen in der $n$-ten Reihe
+    prompt: Erstellen Sie ein explizites Bildungsgesetz für $(a_n)$.
+    type: self_assessed
+    solution: |
+      $a_{10} = a_1 + (10 - 1) \cdot d$
+      $27 = 9 + 9 \cdot d$
+      $d = 2$
+
+      $a_n = 9 + (n - 1) \cdot 2$
+
+      *oder:*
+
+      $a_n = 7 + 2 \cdot n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    text: Die letzte Reihe besteht aus 491 Maschen.
+    prompt: Berechnen Sie die Anzahl der Reihen, aus denen das Schultertuch besteht.
+    type: number
+    sentence: __1__ Reihen
+    correct: [242]
+    solution: |
+      $491 = 9 + (n - 1) \cdot 2$
+      $n = 242$
+      Das Schultertuch besteht aus 242 Reihen.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a3
+    text: |
+      Die Gesamtanzahl $s_n$ der Maschen, die bis zur $n$-ten Reihe gestrickt werden müssen, kann mithilfe der nachstehenden Formel berechnet werden.
+
+      $s_n = 8 \cdot n + n^2$
+
+      Lena beginnt bei der 1. Reihe zu stricken und strickt 2 Stunden lang. Sie strickt 50 Maschen pro Minute.
+    prompt: Berechnen Sie die Anzahl der vollständigen Reihen, die Lena in diesen 2 Stunden stricken kann.
+    type: number
+    sentence: __1__ Reihen
+    correct: [73]
+    solution: |
+      Anzahl der Maschen, die Lena in 2 Stunden stricken kann: $50 \cdot 60 \cdot 2 = 6\,000$
+
+      $6\,000 = 8 \cdot n + n^2$
+
+      Berechnung mittels Technologieeinsatz:
+      $n_1 = 73,56... \quad (n_2 = -81,56...)$
+      Lena kann 73 vollständige Reihen stricken.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Lena kauft für das Stricken von Stricktüchern vier Wollknäuel aus unterschiedlichen Materialien.
+
+      Wollknäuel $w_1$: Polyacryl, Baumwolle, Viskose
+      Wollknäuel $w_2$: Baumwolle, Viskose
+      Wollknäuel $w_3$: Baumwolle
+      Wollknäuel $w_4$: Schurwolle
+
+      ![Venn-Diagramm: In der Grundmenge W liegen die drei Mengen B (oben), P (links unten) und V (rechts unten), die einander alle überschneiden. Es sind keine Elemente eingetragen.](fig:mengen)
+
+      $W$ … Menge aller Wollknäuel, die Lena gekauft hat
+      $P$ … Menge der Wollknäuel, die Polyacryl enthalten
+      $B$ … Menge der Wollknäuel, die Baumwolle enthalten
+      $V$ … Menge der Wollknäuel, die Viskose enthalten
+    prompt: Tragen Sie im obigen Venn-Diagramm die Elemente $w_1$, $w_2$, $w_3$ und $w_4$ ein.
+    type: self_assessed
+    solution: |
+      ![w₁ liegt im gemeinsamen Bereich von B, P und V, w₂ im gemeinsamen Bereich von B und V außerhalb von P, w₃ nur in B, w₄ außerhalb der drei Mengen.](fig:loesung-mengen)
+
+      Die Markierung gehört zur Teilaufgabe b2.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Kennzeichnen Sie im obigen Venn-Diagramm die Menge $(B \cap P) \backslash V$.
+    type: self_assessed
+    solution: |
+      ![Markiert ist der gemeinsame Bereich von B und P, der außerhalb von V liegt.](fig:loesung-mengen)
+
+      Die Elemente $w_1$ bis $w_4$ gehören zur Teilaufgabe b1.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die nachstehende Zufallsvariable $X$ ist normalverteilt mit dem Erwartungswert $\mu_X = 150\ \text{m}$ und der Standardabweichung $\sigma_X = 3\ \text{m}$.
+      $X$ … Gesamtlänge des Wollfadens eines Knäuels der Wolle *Sunny*
+    prompt: Berechnen Sie dasjenige um den Erwartungswert symmetrische Intervall, in dem die Gesamtlänge des Wollfadens eines Knäuels der Wolle *Sunny* mit einer Wahrscheinlichkeit von 90 % liegt.
+    type: number
+    sentence: "[ __1__ ; __2__ ] (in m)"
+    correct: [145..145.1, 154.9..155]
+    solution: |
+      $P(\mu - a \leq X \leq \mu + a) = 0,9$
+
+      Berechnung mittels Technologieeinsatz:
+      $\mu - a = 145,0...$
+      $\mu + a = 154,9...$
+
+      $[145,0...;\ 154,9...]$ (in m)
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Die nachstehende Zufallsvariable $Y$ ist normalverteilt mit dem Erwartungswert $\mu_Y = 145\ \text{m}$ und der Standardabweichung $\sigma_Y = 2\ \text{m}$.
+      $Y$ … Gesamtlänge des Wollfadens eines Knäuels der Wolle *Cloudy*
+    prompt: "Weisen Sie rechnerisch nach, dass gilt: $P(X \\leq 147) = P(Y \\geq 147)$"
+    type: self_assessed
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 147) = 0,1586...$
+      $P(Y \geq 147) = 0,1586...$
+
+      *Auch ein rechnerischer Nachweis über die $\sigma$-Umgebungen ist als richtig zu werten.*
+    topic: "5.6"
+    suggested: [topic]

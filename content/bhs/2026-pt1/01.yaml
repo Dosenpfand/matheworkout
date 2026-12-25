@@ -1,0 +1,112 @@
+title: Pilze
+figures:
+  koordinatensystem: {page: 3, box: [178, 322, 470, 548]}
+  loesung-graph: {from: LO, page: 4, box: [178, 130, 475, 350]}
+  graph-f: {page: 4, box: [146, 166, 254, 263]}
+  graph-g: {page: 4, box: [146, 267, 254, 363]}
+  ableitung-a: {page: 4, box: [384, 166, 492, 263]}
+  ableitung-b: {page: 4, box: [384, 267, 492, 363]}
+  ableitung-c: {page: 4, box: [384, 367, 492, 464]}
+  ableitung-d: {page: 4, box: [384, 468, 492, 564]}
+items:
+  - id: a1
+    text: |
+      In einem Labor wird das Wachstum von Schimmelpilzen untersucht.
+      Bei einem bestimmten Experiment wächst die Masse eines bestimmten Schimmelpilzes mit einer konstanten Verdoppelungszeit von 2 h.
+      Die zeitliche Entwicklung der Masse dieses Schimmelpilzes kann durch die Funktion $m$ beschrieben werden.
+
+      $t$ … Zeit in h mit $t = 0$ für den Beginn der Beobachtung
+      $m(t)$ … Masse des Schimmelpilzes zur Zeit $t$ in mg
+
+      6 h nach dem Beginn der Beobachtung beträgt die Masse dieses Schimmelpilzes 240 mg.
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der Funktion $m$ im Intervall $[0;\ 6]$ ein.
+
+      ![Leeres Koordinatensystem: waagrecht t in h von 0 bis 6 in Schritten von 1, senkrecht m(t) in mg von 0 bis 260 in Schritten von 20.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der Graph von m ist eine steigende, linksgekrümmte Kurve durch die Punkte (0|30), (2|60), (4|120) und (6|240).](fig:loesung-graph)
+
+      *Im Hinblick auf die Punktevergabe ist es erforderlich, dass der Graph der Exponentialfunktion $m$ durch die Punkte* $(0 \mid 30)$, $(2 \mid 60)$, $(4 \mid 120)$ *und* $(6 \mid 240)$ *verläuft.*
+    topic: "3.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Schleimpilze wachsen unter anderem auf abgestorbenem Holz.
+
+      In einem Labor wird das Wachstum eines bestimmten Schleimpilzes untersucht. Die zeitliche Entwicklung der von diesem Schleimpilz bedeckten Fläche kann durch die Funktion $A$ beschrieben werden.
+
+      $A(t) = 408 - 211 \cdot e^{-0,38 \cdot t}$
+      $t$ … Zeit in h mit $t = 0$ für den Beginn der Beobachtung
+      $A(t)$ … von diesem Schleimpilz bedeckte Fläche zur Zeit $t$ in cm²
+    prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem dieser Schleimpilz erstmals eine Fläche von 350 cm² bedeckt.
+    type: number
+    sentence: $t =$ __1__ h
+    correct: [3.39..3.4]
+    solution: |
+      $A(t) = 350$ *oder* $408 - 211 \cdot e^{-0,38 \cdot t} = 350$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 3,39...$
+      Nach rund 3,4 h bedeckt der Schleimpilz erstmals eine Fläche von 350 cm².
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: c1
+    text: Die zeitliche Entwicklung der Masse von zwei bestimmten Pilzen unterschiedlicher Art kann durch die Funktionen $f$ und $g$ modelliert werden. In den unten stehenden Abbildungen sind die Funktionsgraphen jeweils im gleichen Intervall $[0;\ t_1]$ dargestellt.
+    prompt: Ordnen Sie den Graphen von $f$ und $g$ jeweils den Graphen der zugehörigen Ableitungsfunktion $f'$ bzw. $g'$ aus A bis D zu.
+    type: match
+    rows:
+      - "![Graph von f: beginnt bei t = 0 knapp über der t-Achse, liegt in der Mitte des Intervalls bei etwa einem Drittel des Endwerts und erreicht bei t₁ den höchsten Punkt.](fig:graph-f)"
+      - "![Graph von g: beginnt bei t = 0 bei etwa einem Drittel des Endwerts, liegt in der Mitte des Intervalls bei etwa neun Zehnteln des Endwerts und erreicht bei t₁ den höchsten Punkt.](fig:graph-g)"
+    options:
+      - "![Kurve, die bei t = 0 im Positiven beginnt, zuerst rasch und dann immer langsamer fällt und bei t₁ fast die t-Achse erreicht.](fig:ableitung-a)"
+      - "![Fallende Gerade, die im gesamten Intervall über der t-Achse liegt.](fig:ableitung-b)"
+      - "![Kurve, die bei t = 0 im Negativen beginnt, bald die t-Achse schneidet und dann immer langsamer bis t₁ steigt.](fig:ableitung-c)"
+      - "![Kurve, die bei t = 0 knapp über der t-Achse beginnt und bis t₁ immer rascher steigt.](fig:ableitung-d)"
+    correct: [D, A]
+    topic: "4.5"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Pilzarten, die durch Aktivitäten des Menschen in ein Gebiet gelangt sind, in dem sie zuvor nicht heimisch waren, werden als *Neomyceten* bezeichnet.
+
+      Für die Schweiz wurden folgende Daten erhoben:
+
+      | Jahr | 1910 | 2021 |
+      |:---|:---:|:---:|
+      | Anzahl der in der Schweiz bisher nachgewiesenen Neomyceten | 50 | 298 |
+
+      Die Anzahl der in der Schweiz bisher nachgewiesenen Neomyceten kann näherungsweise durch die Funktion $N$ beschrieben werden.
+
+      $N(t) = N_0 \cdot a^t$
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1910
+      $N(t)$ … Anzahl der in der Schweiz bis zum Zeitpunkt $t$ nachgewiesenen Neomyceten
+      $N_0$ … Anzahl der in der Schweiz bis zum Zeitpunkt $t = 0$ nachgewiesenen Neomyceten
+      $a$ … Parameter
+    prompt: Ermitteln Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.016..1.0163]
+    solution: |
+      $2021 - 1910 = 111$
+      $a = \sqrt[111]{\dfrac{298}{50}} = 1,0162...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: d2
+    text: |
+      Für einen anderen Zeitraum kann die Anzahl der bisher nachgewiesenen Neomyceten durch die Funktion $f$ modelliert werden.
+
+      $f(t) = f_0 \cdot 1,025^t$
+      $t$ … Zeit in Jahren
+      $f(t)$ … Anzahl der bis zum Zeitpunkt $t$ nachgewiesenen Neomyceten
+      $f_0$ … Anzahl der bis zum Zeitpunkt $t = 0$ nachgewiesenen Neomyceten ($f_0 > 0$)
+    prompt: Interpretieren Sie die Zahl 1,025 im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Die Anzahl der bisher nachgewiesenen Neomyceten nimmt um 2,5 % pro Jahr (im Vergleich zum jeweiligen Vorjahr) zu.
+
+      *oder:*
+
+      1,025 ist derjenige Faktor, um den die Anzahl der bisher nachgewiesenen Neomyceten pro Jahr (im Vergleich zum jeweiligen Vorjahr) zunimmt.
+    topic: "3.5"
+    suggested: [topic]

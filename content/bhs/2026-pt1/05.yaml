@@ -1,0 +1,70 @@
+title: Fußball-WM der Frauen
+figures:
+  tore: {page: 13, box: [74, 141, 566, 308]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind die Zuschauerzahlen in den Stadien für jede Fußball-WM der Frauen von 1999 bis 2023 (gerundet auf Tausender) angegeben.
+
+      | Jahr | 1999 | 2003 | 2007 | 2011 | 2015 | 2019 | 2023 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Zuschauerzahl in Millionen | 1,214 | 0,680 | 1,191 | 0,846 | 1,354 | 1,131 | 1,978 |
+    prompt: Berechnen Sie die Standardabweichung der Zuschauerzahlen der obigen Tabelle.
+    type: number
+    sentence: "Standardabweichung: __1__ Millionen"
+    correct: [0.38..0.39 or 0.41..0.42]
+    solution: |
+      Standardabweichung: 0,3835... Millionen
+
+      *Auch die Angabe von* $s_{n-1} = 0,4142...$ Millionen *ist als richtig zu werten.*
+    topic: "5.2"
+    suggested: [topic, range]
+  - id: a2
+    prompt: Kreuzen Sie die auf diese Zuschauerzahlen **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Das arithmetische Mittel beträgt mehr als 1 Million.
+      - Der Median beträgt 1,191 Millionen.
+      - Wird die Zuschauerzahl des Jahres 1999 weggelassen, vergrößert sich der Median.
+      - Die Spannweite beträgt mehr als 1 Million.
+      - Wird die Zuschauerzahl des Jahres 2023 weggelassen, verkleinert sich die Spannweite.
+    correct: [3]
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: Die Preisgelder für die ersten drei Plätze bei der Fußball-WM der Frauen 2023 betrugen insgesamt 24,75 Millionen US-Dollar. Das Preisgeld $x$ für den 1. Platz war um 40 % höher als das Preisgeld $y$ für den 2. Platz. Das Preisgeld $y$ für den 2. Platz war um 750.000 US-Dollar höher als das Preisgeld $z$ für den 3. Platz.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Preisgelder für die ersten drei Plätze.
+    type: self_assessed
+    solution: |
+      I: $x + y + z = 24\,750\,000$
+      II: $x = 1,40 \cdot y$
+      III: $y = z + 750\,000$
+
+      *oder:*
+
+      I: $x + y + z = 24,75$
+      II: $x = 1,40 \cdot y$
+      III: $y = z + 0,75$
+    topic: "2.8"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Seit dem Jahr 2015 besteht die Finalrunde einer Fußball-WM der Frauen aus 16 Spielen.
+
+      In den nachstehenden Säulendiagrammen ist für die Finalrunden der Fußball-WM der Frauen der Jahre 2015, 2019 und 2023 die jeweilige Anzahl der erzielten Tore pro Spiel (ohne Elfmeterschießen) dargestellt.
+
+      ![Drei Säulendiagramme, Anzahl der Spiele je Anzahl der Tore pro Spiel. 2015: 1 Tor 6 Spiele, 2 Tore 3, 3 Tore 5, 5 Tore 1, 7 Tore 1. 2019: 1 Tor 2 Spiele, 2 Tore 4, 3 Tore 10. 2023: 0 Tore 3 Spiele, 1 Tor 2, 2 Tore 3, 3 Tore 4, 4 Tore 3, 6 Tore 1.](fig:tore)
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Für die Finalrunde der Fußball-WM der Frauen des Jahres __1__ gilt: __2__"
+    options:
+      - - "2015"
+        - "2019"
+        - "2023"
+      - - Das 1. Quartil beträgt 2 Tore pro Spiel.
+        - Bei weniger als 25 % der Spiele sind genau 3 Tore pro Spiel gefallen.
+        - Die relative Häufigkeit der Spiele mit höchstens 1 Tor beträgt $\dfrac{5}{8}$.
+    correct: [2, 1]
+    topic: "5.2"
+    suggested: [topic]

@@ -1,0 +1,71 @@
+title: Deepfakes
+text: Deepfakes sind realistisch wirkende Fotos oder Videos, die mittels künstlicher Intelligenz erstellt worden sind. Im Rahmen verschiedener Experimente wird überprüft, ob Testpersonen reale Fotos bzw. Videos von Deepfakes unterscheiden und richtig einstufen können.
+figures:
+  baum: {page: 6, box: [105, 608, 535, 765]}
+  loesung-baum: {from: LO, page: 6, box: [105, 353, 540, 510]}
+items:
+  - id: a1
+    text: |
+      Beim ersten Experiment wird angenommen, dass die Testperson A die vorgelegten Fotos unabhängig voneinander mit einer Wahrscheinlichkeit von jeweils 48 % richtig einstufen kann.
+
+      Der Testperson A werden 10 Fotos zum Einstufen vorgelegt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Testperson A von diesen 10 vorgelegten Fotos mindestens die Hälfte richtig einstuft.
+    type: number
+    sentence: __1__
+    correct: [0.57..0.574]
+    solution: |
+      Binomialverteilung mit $n = 10$ und $p = 0,48$
+      $Y$ … Anzahl der richtig eingestuften Fotos
+
+      Berechnung mittels Technologieeinsatz:
+      $P(Y \geq 5) = 0,5729...$
+      Die Wahrscheinlichkeit beträgt rund 57,3 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: a2
+    text: Insgesamt werden der Testperson A 125 Fotos vorgelegt. Die Anzahl der dabei richtig eingestuften Fotos kann durch die Zufallsvariable $X$ modelliert werden.
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [60]
+    solution: $E(X) = 125 \cdot 0,48 = 60$
+    topic: "5.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Beim zweiten Experiment werden 400 Fotos realer Gesichter und 400 Fotos von Gesichtern, die mittels künstlicher Intelligenz erzeugt worden sind, verwendet.
+
+      Der Testperson B wird aus diesen insgesamt 800 Fotos 1 nach dem Zufallsprinzip ausgewähltes Foto vorgelegt. Im Anschluss daran wird dieses Foto eingestuft.
+
+      Die Testperson B kann jedes vorgelegte Foto mit einer Wahrscheinlichkeit von 59 % richtig einstufen.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm mit den entsprechenden Wahrscheinlichkeiten so, dass es den oben beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm. Erste Stufe: reales Gesicht oder mittels künstlicher Intelligenz erzeugtes Gesicht. Zweite Stufe jeweils: richtig eingestuft oder nicht richtig eingestuft. Die sechs Wahrscheinlichkeiten fehlen.](fig:baum)
+    type: self_assessed
+    solution: |
+      ![Erste Stufe: reales Gesicht 0,5, mittels künstlicher Intelligenz erzeugtes Gesicht 0,5. Zweite Stufe in beiden Fällen: richtig eingestuft 0,59, nicht richtig eingestuft 0,41.](fig:loesung-baum)
+
+      *Das Eintragen von absoluten Häufigkeiten anstelle von Wahrscheinlichkeiten ist als falsch zu werten.*
+    topic: "5.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Beim dritten Experiment werden der Testperson C hintereinander zuerst 1 reales Video und danach 1 Deepfake-Video gezeigt. Die Testperson C stuft die gezeigten Videos danach als reales Video oder als Deepfake-Video ein.
+
+      Die Wahrscheinlichkeit, dass das gezeigte reale Video richtig eingestuft wird, beträgt 59,4 %.
+
+      Die Wahrscheinlichkeit, dass das gezeigte Deepfake-Video richtig eingestuft wird, beträgt 54,6 %.
+    prompt: Ordnen Sie den beiden Ereignissen jeweils die passende Wahrscheinlichkeit aus A bis D zu.
+    type: match
+    rows:
+      - Beide gezeigten Videos werden richtig eingestuft.
+      - Beide gezeigten Videos werden als reale Videos eingestuft.
+    options:
+      - $0,594 \cdot 0,546$
+      - $0,454 \cdot 0,406$
+      - $0,594 \cdot 0,454$
+      - $0,546 \cdot 0,406$
+    correct: [A, C]
+    topic: "5.4"
+    suggested: [topic]

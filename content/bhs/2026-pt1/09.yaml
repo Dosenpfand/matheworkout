@@ -1,0 +1,110 @@
+title: Unterwegs mit der Eisenbahn
+figures:
+  lokomotive: {page: 20, box: [287, 127, 566, 346]}
+  zug: {page: 21, box: [103, 112, 542, 365]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden nicht maßstabgetreuen Abbildung ist eine Lokomotive auf einem ansteigenden Teilstück einer bestimmten Bahnstrecke modellhaft dargestellt.
+
+      ![Koordinatensystem mit einer Geraden, die vom Ursprung O unter dem Winkel α zur x-Achse nach rechts ansteigt; darauf steht eine Lokomotive. Vom selben Punkt der Lokomotive gehen zwei Pfeile aus: F_G senkrecht nach unten und a parallel zur Geraden hangabwärts. Der Pfeil b beginnt an der Spitze von a, steht im rechten Winkel zu a und endet an der Spitze von F_G. Dort schließen b und F_G den Winkel α ein.](fig:lokomotive)
+
+      Die Steigung auf diesem Teilstück beträgt 5 Promille.
+    prompt: Berechnen Sie den Steigungswinkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [0.28..0.29]
+    solution: $\alpha = \arctan(0,005) = 0,286...°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Die senkrecht wirkende Gewichtskraft $\vec{F}_\text{G}$ der Lokomotive kann in die Kräfte $\vec{a}$ und $\vec{b}$ zerlegt werden.
+
+      Es gilt: $|\vec{F}_\text{G}| = 260$ Kilonewton (kN)
+    prompt: Tragen Sie die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      $\vec{F}_\text{G} = \begin{pmatrix} x \\ y \end{pmatrix}$ mit $x =$ __1__ und $y =$ __2__
+    correct: [0, -260]
+    solution: $\vec{F}_\text{G} = \begin{pmatrix} 0 \\ -260 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a3
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $\vec{a} \cdot \vec{b} = 0$
+      - $\vec{a} + \vec{b} = \vec{F}_\text{G}$
+      - $|\vec{F}_\text{G}| = |\vec{a}| + |\vec{b}|$
+      - $|\vec{a}| = |\vec{b}| \cdot \tan(\alpha)$
+      - $|\vec{b}| = \sqrt{|\vec{F}_\text{G}|^2 - |\vec{a}|^2}$
+    correct: [3]
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Von einem fahrenden Zug aus wird der Winkel $\alpha$ zum Punkt $P$ gemessen. Einige Zeit später wird der Winkel $\beta$ zu diesem Punkt $P$ gemessen. (Siehe nachstehende nicht maßstabgetreue Abbildung.)
+
+      ![Dreieck aus dem Punkt P links oben und zwei Positionen des Zuges auf einer geraden Bahnstrecke, die nach rechts oben verläuft. Die Seite zwischen den beiden Positionen ist s. Bei der ersten, unteren Position liegt der Winkel α, bei der zweiten, oberen Position der Winkel β, jeweils im Dreieck. Die Seite von P zur zweiten Position ist x.](fig:zug)
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung von $x$ auf. Verwenden Sie dabei $s$, $\alpha$ und $\beta$.
+
+      $x =$ ?
+    type: self_assessed
+    solution: $x = \dfrac{s \cdot \sin(\alpha)}{\sin(180° - \alpha - \beta)}$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b2
+    text: Die zwei Winkel $\alpha = 100°$ und $\beta = 45°$ werden in einem zeitlichen Abstand von 5 min gemessen. Der Zug fährt währenddessen mit einer konstanten Geschwindigkeit von 80 km/h.
+    prompt: Berechnen Sie die Entfernung $x$.
+    type: number
+    sentence: $x =$ __1__ km
+    correct: [11.4..11.5]
+    solution: |
+      zurückgelegter Weg $s$ zwischen den Messungen in km:
+      $s = 80 \cdot \dfrac{5}{60} = 6,66...$
+
+      Entfernung $x$ in km:
+      $x = \dfrac{6,66... \cdot \sin(100°)}{\sin(35°)} = 11,44...$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In der nachstehenden Tabelle ist die weltweite Gesamtlänge an Eisenbahnstrecken für einige ausgewählte Jahre im Zeitraum von 1850 bis 1880 angegeben.
+
+      | Beginn des Jahres | weltweite Gesamtlänge an Eisenbahnstrecken in km |
+      |:---:|:---:|
+      | 1850 | 38 022 |
+      | 1860 | 106 886 |
+      | 1870 | 221 980 |
+      | 1880 | 367 235 |
+
+      Die zeitliche Entwicklung der weltweiten Gesamtlänge an Eisenbahnstrecken soll durch die quadratische Funktion $f$ modelliert werden.
+      $t$ … Zeit in Jahren mit $t = 0$ für den Beginn des Jahres 1850
+      $f(t)$ … weltweite Gesamtlänge an Eisenbahnstrecken zur Zeit $t$ in km
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der quadratischen Funktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: $f(t) = 190,9775 \cdot t^2 + 5\,298,005 \cdot t + 37\,218,55$
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: c2
+    text: Der Äquator der Erde kann als annähernd kreisförmig mit dem Radius $r = 6\,378\ \text{km}$ angenommen werden.
+    prompt: Berechnen Sie mithilfe der Funktion $f$ denjenigen Zeitpunkt, zu dem die weltweite Gesamtlänge an Eisenbahnstrecken erstmals dem 10-fachen Umfang der Erde am Äquator entsprochen hat.
+    type: number
+    sentence: $t =$ __1__
+    correct: [31.9..32]
+    solution: |
+      10-facher Umfang der Erde am Äquator in km:
+      $10 \cdot 2 \cdot \pi \cdot 6\,378 = 400\,741,55...$
+
+      $f(t) = 400\,741,55...$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 31,9...$
+    topic: B_P_5.1
+    suggested: [topic, range]

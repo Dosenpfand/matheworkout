@@ -1,0 +1,63 @@
+title: Haunold
+text: Das *Riesenreich Haunold* in Innichen (Südtirol) bietet zahlreiche Attraktionen für Familien mit Kindern.
+figures:
+  foto: {page: 10, box: [450, 168, 565, 253]}
+  fass: {page: 10, box: [163, 263, 557, 422]}
+  koordinatensystem: {page: 11, box: [145, 323, 497, 522]}
+  loesung-wege: {from: LO, page: 8, box: [146, 363, 500, 566]}
+items:
+  - id: a1
+    text: |
+      Der Sage nach hat der Riese Haunold jeden Tag ein Fass Wein getrunken. In der nachstehenden Abbildung ist dieses Fass in der Ansicht von der Seite dargestellt.
+
+      ![Foto eines großen Holzfasses auf einem Wagen mit vier Rädern.](fig:foto)
+
+      *Bildquelle: BMB*
+
+      ![Seitenansicht des Fasses mit waagrechter Symmetrieachse. Links ein graues Rechteck, 2,5 m breit und 2,5 m hoch. Daran schließt ein 0,8 m breites Trapez an, dessen Höhe von 2,5 m auf 1,7 m abnimmt, und rechts ein schmales Rechteck mit 1,7 m Höhe ohne Angabe der Breite. Der Winkel α liegt im Trapez links oben zwischen der senkrechten Seite und der schrägen Kante.](fig:fass)
+    prompt: Berechnen Sie den in der obigen Abbildung eingezeichneten Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [63..63.5]
+    solution: $\alpha = \arctan\left(\dfrac{2 \cdot 0,8}{2,5 - 1,7}\right) = 63,43...°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: a2
+    text: Mithilfe der Abmessungen des in der obigen Abbildung grau markierten Bereichs kann das Volumen eines Teils des Fasses berechnet werden. Dieser Teil des Fasses entspricht einem Drehzylinder mit einem Volumen von rund 12,3 m³.
+    prompt: Kreuzen Sie den besten Schätzwert für das Volumen des gesamten Fasses an.
+    type: choice
+    pick: 1
+    options:
+      - 16,5 L
+      - 16 500 m³
+      - $16,5 \cdot 10^{-3}$ m³
+      - 16,5 hl
+      - 16 500 L
+    correct: [5]
+    topic: "1.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Zum Spaziergang, der durch das Riesenreich führt, sind folgende Informationen auf einem Hinweisschild angegeben:
+
+      | Länge des Spaziergangs | 2 km |
+      |:---|:---:|
+      | Gehzeit mit Pausen | 90 min |
+
+      Luca und Florin starten den Spaziergang um 9:00 Uhr. Für die erste Hälfte des Weges benötigen sie 30 min. Dann machen sie eine 30-minütige Pause. Anschließend gehen sie ohne Pause weiter. Insgesamt benötigen sie die vorgesehenen 90 min für den Spaziergang.
+      Es wird modellhaft angenommen, dass Luca und Florin mit konstanter Geschwindigkeit gehen.
+
+      Andrea und Chris starten den Spaziergang um 9:30 Uhr. Sie machen keine Pause und gehen mit einer konstanten Geschwindigkeit von 3 km/h.
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem die Graphen der beiden zugehörigen Weg-Zeit-Funktionen ein.
+
+      ![Leeres Koordinatensystem mit Gitterabstand 0,1: waagrecht die Zeit nach 9:00 Uhr in Stunden, beschriftet von 0 bis 1,8, senkrecht der zurückgelegte Weg in km, beschriftet von 0 bis 2.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Luca und Florin: Streckenzug von (0|0) über (0,5|1) und (1|1) nach (1,5|2). Andrea und Chris: Strecke von (0,5|0) über (1|1,5) bis zur Höhe 2 km.](fig:loesung-wege)
+
+      *Folgende Punkte sind beim Einzeichnen der Graphen der (stückweise) linearen Funktionen im Hinblick auf die Punktevergabe relevant:*
+      *Luca und Florin:* $(0 \mid 0)$, $(0,5 \mid 1)$, $(1 \mid 1)$, $(1,5 \mid 2)$
+      *Andrea und Chris:* $(0,5 \mid 0)$, $(1 \mid 1,5)$
+    topic: "3.2"
+    suggested: [topic]
