@@ -1,0 +1,60 @@
+title: Wiener U-Bahn
+items:
+  - id: a1
+    text: "Für die Linie U1 gilt: 67,187 % der Fahrstrecke verlaufen unterirdisch, das sind 12,9 km. Die restliche Fahrstrecke verläuft oberirdisch."
+    prompt: Berechnen Sie die Länge der gesamten Fahrstrecke der Linie U1.
+    type: number
+    sentence: __1__ km
+    correct: [19.2..19.21]
+    solution: |
+      $\dfrac{12,9}{0,67187} = 19,20...$
+      Die Länge der gesamten Fahrstrecke der Linie U1 beträgt rund 19,2 km.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Länge der Fahrstrecke der U4 zwischen den Stationen Heiligenstadt und Spittelau beträgt 1 590 m.
+      Die durchschnittliche Fahrgeschwindigkeit der U4 zwischen diesen Stationen beträgt 32,5 km/h.
+
+      Eine U-Bahn-Garnitur steht zur Zeit $t_0$ in der Station Heiligenstadt, fährt dann los und bleibt erst wieder zur Zeit $t_1$ in der Station Spittelau stehen. Der zurückgelegte Weg kann dabei modellhaft durch die Polynomfunktion 3. Grades $s$ beschrieben werden.
+
+      $t$ … Zeit in h
+      $s(t)$ … zurückgelegter Weg zur Zeit $t$ in km
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $s'(t) = 32,5\ \text{km/h}$ für alle Zeitpunkte $t \in [t_0;\ t_1]$
+      - Die Fahrzeit beträgt rund 3 min.
+      - $\dfrac{s(t_1) - s(t_0)}{t_1 - t_0} = 32,5\ \text{km/h}$
+      - Es gibt mindestens einen Zeitpunkt $t \in [t_0;\ t_1]$ mit $s''(t) = 0$.
+      - $s(t_1) - s(t_0) = 1,59\ \text{km}$
+    correct: [1]
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die längste Rolltreppe aller Wiener U-Bahn-Stationen befindet sich in der Station Zippererstraße. Diese Rolltreppe wird mithilfe eines rechtwinkeligen Dreiecks modelliert. Die Länge der Hypotenuse dieses rechtwinkeligen Dreiecks entspricht der Länge der Rolltreppe.
+      Auf einer Seite im Internet findet man folgende Information zu dieser Rolltreppe:
+
+      Neigungswinkel: 24,5°
+    prompt: Berechnen Sie die Steigung der Rolltreppe, die diesem Neigungswinkel entspricht, in Prozent.
+    type: number
+    sentence: __1__ %
+    correct: [45.5..45.6]
+    solution: |
+      $\tan(24,5°) = 0,4557...$
+      Die Steigung beträgt rund 45,6 %.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Auf einer anderen Seite im Internet findet man folgende Angaben zu dieser Rolltreppe:
+
+      Länge der Rolltreppe: 53 m
+      Höhendifferenz: 17,7 m
+    prompt: Zeigen Sie, dass sich mit diesen Angaben ein anderer Neigungswinkel ergibt.
+    type: self_assessed
+    solution: $\arcsin\left(\dfrac{17,7}{53}\right) = 19,5...° \neq 24,5°$
+    topic: "2.12"
+    suggested: [topic]

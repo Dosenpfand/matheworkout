@@ -1,0 +1,67 @@
+title: Heißer Draht
+text: |
+  *Heißer Draht* ist ein Spiel, bei dem man eine Schlaufe einen Draht entlang führen muss, ohne diesen Draht zu berühren.
+  Im Werkunterricht basteln Kinder ein solches Spiel.
+  Dabei biegen die Kinder ihren Draht in verschiedene Formen (siehe nachstehende Abbildung).
+
+  ![Foto des Spiels: Auf einem Holzbrett mit Batterie, Lämpchen und Summer steht ein eckig gebogener Draht. An einem Kabel hängt ein Griff mit einer Schlaufe.](fig:foto)
+
+  *Bildquelle: https://www.winklerschulbedarf.com/at/i/einfache-rennstrecke-100517 [28.11.2020].*
+figures:
+  foto: {page: 17, box: [403, 128, 563, 310]}
+  vektoren: {page: 17, box: [136, 406, 503, 650]}
+  loesung-vektoren: {from: LO, page: 15, box: [140, 129, 505, 370]}
+  halbkreise: {page: 18, box: [163, 110, 477, 328]}
+items:
+  - id: a1
+    text: |
+      Timon hat seinen Draht in eine eckige Form gebogen.
+
+      Die Form dieses Drahtes wird durch Aneinanderreihen der Vektoren $\vec{t}_1, \vec{t}_2, \ldots, \vec{t}_9$ (in dieser Reihenfolge) beschrieben. Die Vektoren $\vec{t}_1$ bis $\vec{t}_6$ sowie $\vec{t}_9$ sind in der nachstehenden Abbildung bereits dargestellt.
+
+      ![Koordinatensystem mit Achsen in cm, x von 0 bis 19, y von 0 bis 12. Pfeile: t₁ von (1|0) nach (1|7), t₂ von (1|7) nach (4|7), t₃ von (4|7) nach (7|2), t₄ von (7|2) nach (7|10), t₅ von (7|10) nach (11|10), t₆ von (11|10) nach A = (11|4), t₉ von (16|9) nach B = (16|0).](fig:vektoren)
+
+      Es gilt: $\vec{t}_7 = \begin{pmatrix} 3 \\ 5 \end{pmatrix}$, $\vec{t}_8 = \begin{pmatrix} 2 \\ 0 \end{pmatrix}$
+    prompt: Zeichnen Sie in der obigen Abbildung die Vektoren $\vec{t}_7$ und $\vec{t}_8$ so ein, dass die Lücke im Draht geschlossen wird.
+    type: self_assessed
+    solution: |
+      ![Ergänzt sind die Pfeile t₇ von A = (11|4) nach (14|9) und t₈ von (14|9) nach (16|9).](fig:loesung-vektoren)
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Länge des Drahtstücks zwischen den Punkten $A$ und $B$.
+    type: number
+    sentence: __1__ cm
+    correct: [16.8..16.84]
+    solution: |
+      $\sqrt{3^2 + 5^2} + 2 + 9 = 16,83...$
+      Das Drahtstück zwischen den Punkten $A$ und $B$ hat eine Länge von rund 16,8 cm.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: a3
+    prompt: Geben Sie diejenigen Vektoren aus $\vec{t}_1$ bis $\vec{t}_6$ an, deren Skalarprodukt mit dem Vektor $\vec{t}_6$ gleich 0 ist.
+    type: self_assessed
+    solution: $\vec{t}_2, \vec{t}_5$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Form von Sabines Draht setzt sich aus 4 geradlinigen Stücken und 2 halbkreisförmigen Stücken zusammen. In der nachstehenden Abbildung sind nur 2 der 4 geradlinigen Stücke dargestellt.
+
+      ![Koordinatensystem mit Achsen in cm, x von 0 bis 19, y von 0 bis 12. Ein nach oben gewölbter Halbkreis führt von (0|7) über (3|10) nach P = (6|7), ein zweiter von Q = (10|7) über (13|10) nach (16|7). Vom Punkt (0|7) und vom Punkt (16|7) führt je eine senkrechte Strecke zur x-Achse. Zwischen P und Q ist nichts eingezeichnet.](fig:halbkreise)
+
+      Vom Punkt $P$ führt der Draht geradlinig zuerst zu einem Punkt $S$ und dann weiter zum Punkt $Q$.
+
+      Es gilt: $\vec{s}_1 = \overrightarrow{PS}, \ \vec{s}_2 = \overrightarrow{SQ}$
+    prompt: Kreuzen Sie diejenige Aussage an, die auf jeden Fall auf diese beiden Vektoren zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - $\vec{s}_1 + \vec{s}_2 = \begin{pmatrix} 4 \\ 0 \end{pmatrix}$
+      - $|\vec{s}_1| + |\vec{s}_2| < 4$
+      - $\vec{s}_1 + \vec{s}_2 = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+      - $\vec{s}_1 - \vec{s}_2 = \begin{pmatrix} 4 \\ 0 \end{pmatrix}$
+      - $|\vec{s}_1| = |\vec{s}_2| = 1$
+    correct: [1]
+    topic: B_P_2.1
+    suggested: [topic]

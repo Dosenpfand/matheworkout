@@ -1,0 +1,108 @@
+title: Märchenbücher
+figures:
+  mengen: {page: 13, box: [86, 230, 284, 404]}
+  loesung-mengen: {from: LO, page: 11, box: [230, 127, 427, 301]}
+items:
+  - id: a1
+    text: |
+      Susis Märchenbuch enthält 20 Märchen. Viele dieser Märchen handeln von Prinzessinnen, Hexen oder Tieren.
+
+      - 3 Märchen handeln nur von Tieren.
+      - 1 Märchen handelt sowohl von Hexen als auch von Tieren, aber nicht von Prinzessinnen.
+      - 8 Märchen handeln von Prinzessinnen, aber nicht von Tieren.
+
+      ![Venn-Diagramm: Im Rechteck M liegen drei einander überlappende Ellipsen H (oben), P (links unten) und T (rechts unten). Eingetragen sind: nur in H 4, in H und P ohne T 3, in allen drei Ellipsen 1, in P und T ohne H 1. Vier leere Kästchen: links oben im Rechteck außerhalb der Ellipsen, in der Überlappung von H und T ohne P, im Bereich nur in P und im Bereich nur in T.](fig:mengen)
+
+      $M$ … Menge aller Märchen im Märchenbuch
+      $P$ … Menge der Märchen, die von Prinzessinnen handeln
+      $H$ … Menge der Märchen, die von Hexen handeln
+      $T$ … Menge der Märchen, die von Tieren handeln
+    prompt: Vervollständigen Sie das obige Venn-Diagramm durch Eintragen der fehlenden Zahlen in die dafür vorgesehenen Kästchen.
+    type: number
+    sentence: |
+      Kästchen links oben im Rechteck: __1__
+      oberes Kästchen in den Ellipsen: __2__
+      linkes unteres Kästchen in den Ellipsen: __3__
+      rechtes unteres Kästchen in den Ellipsen: __4__
+    correct: [2, 1, 5, 3]
+    solution: "![Im Kästchen außerhalb der Ellipsen steht 2, im Kästchen in H und T ohne P 1, im Kästchen nur in P 5 und im Kästchen nur in T 3.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    text: Die Menge $S$ enthält alle Märchen, die von Tieren oder Prinzessinnen, aber nicht von Hexen handeln.
+    prompt: |
+      Geben Sie die Menge $S$ in Mengensymbolik an. Verwenden Sie dabei $P$, $H$ und $T$.
+
+      $S =$ ?
+    type: self_assessed
+    solution: $S = (T \cup P) \backslash H$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: Interpretieren Sie die Menge $M \backslash (P \cup T)$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $M \backslash (P \cup T)$ ist die Menge der Märchen, die weder von Prinzessinnen noch von Tieren handeln.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein bestimmtes Märchenbuch für Leseanfänger/innen enthält Märchen mit aufsteigender Zeilenanzahl.
+
+      Das erste Märchen hat eine Zeilenanzahl von 10. Jedes weitere Märchen hat eine um 3 größere Zeilenanzahl als das jeweils davorstehende Märchen.
+
+      $a_n$ … Zeilenanzahl des $n$-ten Märchens
+    prompt: Erstellen Sie ein explizites Bildungsgesetz für die Folge $(a_n)$.
+    type: self_assessed
+    solution: $a_n = 10 + (n - 1) \cdot 3$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    prompt: Überprüfen Sie nachweislich, ob es in diesem Märchenbuch ein Märchen gibt, das eine Zeilenanzahl von genau 27 hat.
+    type: self_assessed
+    solution: |
+      $27 = 10 + (n - 1) \cdot 3$
+      $n = \dfrac{20}{3}$
+      Da $\dfrac{20}{3} \notin \mathbb{N}$ gilt, gibt es in diesem Märchenbuch kein Märchen mit einer Zeilenanzahl von 27.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b3
+    text: |
+      Die gesamte Anzahl der Zeilen $s_n$ für die ersten $n$ Märchen kann mit der nachstehenden Formel berechnet werden.
+
+      $s_n = \dfrac{n}{2} \cdot (a_1 + a_n)$
+    prompt: Berechnen Sie die gesamte Anzahl der Zeilen der ersten 17 Märchen in diesem Märchenbuch.
+    type: number
+    sentence: __1__ Zeilen
+    correct: [578]
+    solution: |
+      $a_1 = 10, \ a_{17} = 10 + (17 - 1) \cdot 3 = 58$
+      $s_{17} = \dfrac{17}{2} \cdot (10 + 58) = 578$
+      Die ersten 17 Märchen dieses Märchenbuchs haben zusammen 578 Zeilen.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Jedes der 24 Kinder einer bestimmten Klasse liest im Laufe des Schuljahres 1, 2 oder 3 Märchenbücher.
+
+      | Anzahl $N$ der gelesenen Märchenbücher | 1 | 2 | 3 |
+      |:---|:---:|:---:|:---:|
+      | Anzahl der Kinder, die genau $N$ Märchenbücher gelesen haben | 15 | 6 | 3 |
+
+      Ein Kind dieser Klasse wird nach dem Zufallsprinzip ausgewählt. Die Zufallsvariable $X$ beschreibt die Anzahl der Märchenbücher, die dieses Kind gelesen hat.
+    prompt: Ermitteln Sie die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Kind dieser Klasse mindestens 2 Märchenbücher gelesen hat.
+    type: number
+    sentence: __1__
+    correct: [0.375]
+    solution: |
+      $\dfrac{9}{24} = 0,375$
+      Die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Kind dieser Klasse mindestens 2 Märchenbücher gelesen hat, beträgt 37,5 %.
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [1.5]
+    solution: $E(X) = 1 \cdot \dfrac{15}{24} + 2 \cdot \dfrac{6}{24} + 3 \cdot \dfrac{3}{24} = 1,5$
+    topic: B_P_5.2
+    suggested: [topic]

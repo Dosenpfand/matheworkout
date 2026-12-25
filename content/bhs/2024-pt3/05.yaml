@@ -1,0 +1,79 @@
+title: Wasser
+figures:
+  durchfluss: {page: 10, box: [197, 542, 447, 696]}
+  kosten: {page: 11, box: [138, 82, 503, 216]}
+items:
+  - id: a1
+    text: In Österreich verbraucht jede Person durchschnittlich 130 L Wasser pro Tag.
+    prompt: Berechnen Sie den gesamten Wasserverbrauch von 4 Personen mit durchschnittlichem Wasserverbrauch in einem Jahr (mit 365 Tagen). Geben Sie das Ergebnis in m³ an.
+    type: number
+    sentence: __1__ m³
+    correct: [189.8]
+    solution: |
+      $\dfrac{130 \cdot 4 \cdot 365}{1\,000} = 189,8$
+      Der durchschnittliche Wasserverbrauch beträgt 189,8 m³.
+    topic: "1.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Diejenige Temperatur, bei der Wasser zu sieden beginnt, bezeichnet man als *Siedetemperatur*. Diese Temperatur ist abhängig von der Höhe über dem Meeresspiegel. Die Funktion $s$ beschreibt näherungsweise diesen Zusammenhang in einem bestimmten Bereich.
+
+      $s(h) = 100 - 0,003354 \cdot h$
+
+      $h$ … Höhe über dem Meeresspiegel in m
+      $s(h)$ … Siedetemperatur von Wasser in der Höhe $h$ in °C
+    prompt: Interpretieren Sie die Zahl $-0,003354$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Nimmt die Höhe über dem Meeresspiegel um 1 m zu, so sinkt die Siedetemperatur des Wassers um 0,003354 °C.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie diejenige Höhe über dem Meeresspiegel, in der die Siedetemperatur von Wasser 90 °C beträgt.
+    type: number
+    sentence: __1__ m
+    correct: [2980..2982]
+    solution: |
+      $s(h) = 90$ *oder* $100 - 0,003354 \cdot h = 90$
+      $h = 2\,981,5...$
+      In einer Höhe über dem Meeresspiegel von rund 2 982 m beträgt die Siedetemperatur von Wasser 90 °C.
+    topic: "3.2"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In einem Kraftwerk fließt Wasser durch ein Rohr.
+      Die Funktion $f$ beschreibt die Durchflussrate in Abhängigkeit von der Zeit. Die Durchflussrate ist die momentane durch das Rohr fließende Wassermenge pro Zeiteinheit.
+
+      $t$ … Zeit in s
+      $f(t)$ … Durchflussrate zur Zeit $t$ in m³/s
+
+      ![Graph von f für t von 0 bis 60 s; die senkrechte Achse, f(t) in m³/s, hat keine Skala. Die rechtsgekrümmte Kurve beginnt bei t = 0 im Positiven, steigt bis zum Hochpunkt bei etwa t = 40 und fällt dann leicht bis t = 60. Sie liegt überall über der t-Achse.](fig:durchfluss)
+
+      Die gesamte Wassermenge in m³, die im Zeitintervall $[0;\ 60]$ durch das Rohr fließt, wird mit $V$ bezeichnet.
+    prompt: |
+      Stellen Sie mithilfe von $f$ eine Formel zur Berechnung von $V$ auf.
+
+      $V =$ ?
+    type: self_assessed
+    solution: $V = \displaystyle\int_{0}^{60} f(t) \, \mathrm{d}t$
+    topic: "4.8"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die nachstehende Abbildung zeigt die Kosten für 1 000 L Trinkwasser in einigen Ländern.
+
+      ![Säulendiagramm der Kosten für 1 000 L Trinkwasser in €, ungefähre Werte: Deutschland 1,9, Großbritannien 1,5, Frankreich 1,25, Italien 1,0, Kanada 0,65, USA 0,45.](fig:kosten)
+
+      Man betrachtet die Spannweite und den Median dieser Werte.
+    prompt: Ordnen Sie den beiden Satzteilen auf der linken Seite jeweils die richtige Fortsetzung aus A bis D zu.
+    type: match
+    rows:
+      - Lässt man den Wert von Deutschland weg,
+      - Lässt man den Wert von Kanada weg,
+    options:
+      - so steigt der Median und die Spannweite ändert sich.
+      - so sinkt der Median und die Spannweite ändert sich.
+      - so steigt der Median und die Spannweite bleibt gleich.
+      - so sinkt der Median und die Spannweite bleibt gleich.
+    correct: [B, C]
+    topic: "5.2"
+    suggested: [topic]

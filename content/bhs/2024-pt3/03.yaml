@@ -1,0 +1,46 @@
+title: Straßenbeleuchtung
+text: In einer Gemeinde soll die Straßenbeleuchtung durch den Einsatz von LED-Lampen verbessert werden.
+figures:
+  schutzweg: {page: 6, box: [247, 246, 390, 438]}
+items:
+  - id: a1
+    text: |
+      Ein Schutzweg soll ausgeleuchtet werden.
+
+      Die Ausleuchtung des Schutzwegs ist in der nachstehenden Abbildung schematisch dargestellt.
+
+      ![Die LED-Lampe befindet sich in der Höhe h senkrecht über einem Punkt am Boden; dort ist ein rechter Winkel eingezeichnet. Der Schutzweg liegt am Boden links davon: Er beginnt 2 m neben diesem Punkt und ist 3 m lang. Von der Lampe führt je eine Strecke zum näheren und zum entfernteren Ende des Schutzwegs; die Strecke zum entfernteren Ende hat die Länge d. Der Winkel zwischen diesen beiden Strecken ist α.](fig:schutzweg)
+    prompt: |
+      Stellen Sie mithilfe von $h$ eine Formel zur Berechnung von $\alpha$ auf.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = \arctan\left(\dfrac{5}{h}\right) - \arctan\left(\dfrac{2}{h}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: Für eine optimale Ausleuchtung des Schutzwegs soll die Distanz $d$ laut Lampenhersteller 8 m betragen.
+    prompt: Berechnen Sie die entsprechende Höhe $h$.
+    type: number
+    sentence: $h =$ __1__ m
+    correct: [6.2..6.25]
+    solution: |
+      $h = \sqrt{8^2 - 5^2} = 6,244...$
+      Die Höhe $h$ beträgt rund 6,24 m.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: Die Wahrscheinlichkeit, dass eine LED-Lampe innerhalb des ersten Jahres der Verwendung ausfällt, beträgt laut Lampenhersteller 0,2 %. Eine Gemeinde verwendet $n$ LED-Lampen für die Straßenbeleuchtung. Die Ausfälle der LED-Lampen werden als unabhängig voneinander angenommen.
+    prompt: Ordnen Sie den beiden Ereignissen jeweils die zutreffende Wahrscheinlichkeit aus A bis D zu.
+    type: match
+    rows:
+      - Mindestens 3 LED-Lampen fallen aus.
+      - Mindestens 3 LED-Lampen fallen nicht aus.
+    options:
+      - $1 - \displaystyle\sum_{a=0}^{2} \binom{n}{a} \cdot 0,002^a \cdot 0,998^{n-a}$
+      - $\dbinom{n}{3} \cdot 0,2^3 \cdot 0,8^{n-3}$
+      - $\displaystyle\sum_{a=0}^{2} \binom{n}{a} \cdot 0,998^a \cdot 0,002^{2-a}$
+      - $\displaystyle\sum_{a=0}^{n-3} \binom{n}{a} \cdot 0,002^a \cdot 0,998^{n-a}$
+    correct: [A, D]
+    topic: "5.5"
+    suggested: [topic]

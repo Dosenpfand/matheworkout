@@ -1,0 +1,63 @@
+title: Marmelade
+figures:
+  saeulen: {page: 3, box: [83, 403, 558, 613]}
+  loesung-saeulen: {from: LO, page: 4, box: [88, 243, 558, 453]}
+items:
+  - id: a1
+    text: |
+      Bei der Abfüllung von Brombeermarmelade in Gläser wurden im Zuge einer Qualitätsprüfung die in der unten stehenden Tabelle angegebenen Füllmengen erhoben.
+      Beim Erstellen dieser Tabelle wurde die Anzahl der Gläser mit einer Füllmenge von 252 g irrtümlich nicht eingetragen.
+
+      | Füllmenge in g | 248 | 249 | 250 | 251 | 252 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Gläser | 2 | 1 | 3 | 4 | ? |
+    prompt: Tragen Sie im leeren Kästchen in der obigen Tabelle diejenige Zahl ein, mit der der Median der Füllmenge 250,5 g beträgt.
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [2]
+    solution: |
+      | Füllmenge in g | 248 | 249 | 250 | 251 | 252 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Gläser | 2 | 1 | 3 | 4 | **2** |
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im Zuge der Qualitätsprüfung wurde von 30 Gläsern mit Himbeermarmelade jeweils die Füllmenge erhoben und auf Gramm (g) gerundet. Die Ergebnisse dieser Qualitätsprüfung sind im nachstehenden Säulendiagramm dargestellt.
+
+      ![Säulendiagramm: waagrecht die Füllmenge in g, senkrecht die Anzahl der Gläser von 0 bis 14 in Schritten von 2. 248 g: 1 Glas, 250 g: 12 Gläser, 251 g: 8 Gläser, 252 g: 3 Gläser. Bei 249 g ist keine Säule eingezeichnet.](fig:saeulen)
+    prompt: Zeichnen Sie im obigen Diagramm die fehlende Säule ein.
+    type: self_assessed
+    solution: |
+      ![Dasselbe Säulendiagramm, ergänzt um eine Säule der Höhe 6 bei 249 g.](fig:loesung-saeulen)
+    topic: "5.1"
+    suggested: [topic]
+  - id: c1
+    text: Bei Gläsern mit Marillenmarmelade kann die Füllmenge durch die normalverteilte Zufallsvariable $X$ mit dem Erwartungswert $\mu = 251\ \text{g}$ und der Standardabweichung $\sigma = 0,6\ \text{g}$ modelliert werden. Die Nennfüllmenge beträgt 250 g.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Glas höchstens die Nennfüllmenge enthält.
+    type: number
+    sentence: __1__
+    correct: [0.0477..0.048]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 250) = 0,04779...$
+      Die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Glas höchstens die Nennfüllmenge enthält, beträgt rund 4,78 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    prompt: Berechnen Sie dasjenige um den Erwartungswert symmetrische Intervall, in dem die Füllmenge eines zufällig ausgewählten Glases mit einer Wahrscheinlichkeit von 90 % liegt.
+    type: number
+    sentence: "[ __1__ ; __2__ ] (in g)"
+    correct: [250..250.02, 251.98..252]
+    solution: |
+      $P(X < a) = 0,05$
+      Berechnung mittels Technologieeinsatz:
+      $a = 250,013...$
+
+      $P(X < b) = 0,95$
+      Berechnung mittels Technologieeinsatz:
+      $b = 251,986...$
+
+      symmetrisches Intervall (in g): $[250,013...;\ 251,986...]$
+    topic: "5.6"
+    suggested: [topic, range]

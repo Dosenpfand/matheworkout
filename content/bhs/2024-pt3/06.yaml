@@ -1,0 +1,50 @@
+title: Beryllium
+text: Beryllium ist ein chemisches Element, das auf der Erde selten vorkommt.
+items:
+  - id: a1
+    text: |
+      Der radioaktive Zerfall von Beryllium-7 kann mithilfe der Funktion $N$ modelliert werden.
+
+      $N(t) = N_0 \cdot e^{-\lambda \cdot t}$ mit $\lambda > 0$
+
+      $t$ … Zeit in Tagen
+      $N(t)$ … Anzahl der Beryllium-7-Atome zur Zeit $t$
+      $N_0$ … Anzahl der Beryllium-7-Atome zur Zeit $t = 0$
+
+      Es gilt: $N(53) = \dfrac{N_0}{2}$
+    prompt: Interpretieren Sie die Zahl 53 im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Die Halbwertszeit von Beryllium-7 beträgt 53 Tage.
+
+      *oder:*
+
+      Nach 53 Tagen ist noch die Hälfte der Beryllium-7-Atome vorhanden.
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie den Parameter $\lambda$.
+    type: number
+    sentence: $\lambda =$ __1__
+    correct: [0.013..0.0131]
+    solution: |
+      $\dfrac{N_0}{2} = N_0 \cdot e^{-\lambda \cdot 53}$
+      $\dfrac{1}{2} = e^{-\lambda \cdot 53}$
+      $\lambda = \dfrac{\ln(2)}{53} = 0,01307...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle ist der jeweilige Berylliumgehalt von Kohlenasche und Kidneybohnen angegeben.
+
+      | Stoff | Berylliumgehalt |
+      |:---|:---|
+      | Kohlenasche | 46,2 mg/kg |
+      | Kidneybohnen | 2 200 µg/kg |
+    prompt: Tragen Sie die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: 1 kg Kohlenasche enthält __1__-mal so viel Beryllium wie 1 kg Kidneybohnen.
+    correct: [21]
+    solution: 1 kg Kohlenasche enthält 21-mal so viel Beryllium wie 1 kg Kidneybohnen.
+    topic: "1.3"
+    suggested: [topic]

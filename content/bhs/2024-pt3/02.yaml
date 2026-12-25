@@ -1,0 +1,106 @@
+title: Kinderfreundliches Restaurant
+text: Ein bestimmtes Restaurant hat bei seiner Einrichtung auf Kinderfreundlichkeit geachtet.
+figures:
+  kindertuer: {page: 4, box: [240, 200, 397, 398]}
+  tor: {page: 5, box: [408, 56, 566, 248]}
+  rutsche: {page: 5, box: [173, 342, 466, 496]}
+items:
+  - id: a1
+    text: |
+      In der Tür zu den Toiletten des Restaurants gibt es eine zusätzliche Kindertür (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Koordinatensystem mit Achsen in cm. Die Tür ist ein graues Rechteck von x = 0 bis x = 100 und von y = 0 bis y = 200. Darin ist unten die Kindertür als weiße Fläche ausgespart: Sie hat senkrechte Seiten und oben einen Bogen, den Graphen von f. Der Punkt P liegt am linken Ende des Bogens, der Punkt H ist die höchste Stelle.](fig:kindertuer)
+
+      Die obere Begrenzungslinie der Kindertür im Intervall $[20;\ 80]$ kann näherungsweise durch den Graphen der quadratischen Funktion $f$ mit dem Hochpunkt $H = (50 \mid 120)$ beschrieben werden.
+
+      Es werden 2 verschiedene Punkte $A = (x_A \mid y_A)$ und $B = (x_B \mid y_B)$ auf dem Graphen betrachtet, die sich auf gleicher Höhe befinden.
+    prompt: Kreuzen Sie die zutreffende Gleichung an.
+    type: choice
+    pick: 1
+    options:
+      - $x_B = -x_A$
+      - $x_B = 120 + x_A$
+      - $x_B = 200 - x_A$
+      - $x_B = x_A$
+      - $x_B = 100 - x_A$
+    correct: [5]
+    topic: "3.4"
+    suggested: [topic]
+  - id: a2
+    text: Der Graph der Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x + c$ verläuft auch durch den Punkt $P = (20 \mid 90)$.
+    prompt: Erstellen Sie mithilfe von $P$ und $H$ ein Gleichungssystem zur Berechnung der Koeffizienten von $f$.
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot x^2 + b \cdot x + c$
+      $f'(x) = 2 \cdot a \cdot x + b$
+
+      I: $f(20) = 90$
+      II: $f(50) = 120$
+      III: $f'(50) = 0$
+
+      *oder:*
+
+      I: $20^2 \cdot a + 20 \cdot b + c = 90$
+      II: $50^2 \cdot a + 50 \cdot b + c = 120$
+      III: $100 \cdot a + b = 0$
+
+      *Im Hinblick auf die Punktevergabe ist es auch als richtig zu werten, wenn anstelle der Gleichung mithilfe der Ableitung die Symmetrieeigenschaft verwendet wird, also* $f(80) = 90$.
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für den Zugang zur Spielecke des Restaurants wurde aus einer rechteckigen Platte ein Tor ausgeschnitten.
+
+      Die obere Begrenzungslinie des Tores kann näherungsweise durch den Graphen der Polynomfunktion $g$ beschrieben werden (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Koordinatensystem mit Achsen in cm. Die Platte ist ein Rechteck von x = 0 bis x = 100 und von y = 0 bis y = 200. Der Graph von g steigt von der x-Achse bei x = a steil an, verläuft oben flach und fällt bei x = b wieder auf die x-Achse. Die Fläche zwischen dem Graphen und der x-Achse ist weiß, der Rest des Rechtecks ist grau und mit A_T beschriftet.](fig:tor)
+
+      Der Inhalt der grau markierten Fläche wird mit $A_\text{T}$ bezeichnet.
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung von $A_\text{T}$ auf. Verwenden Sie dabei $a$, $b$ und die Funktion $g$.
+
+      $A_\text{T} =$ ?
+    type: self_assessed
+    solution: $A_\text{T} = 20\,000 - \displaystyle\int_{a}^{b} g(x) \, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Über einem Teil einer Treppe des Restaurants verläuft eine Rutsche (siehe nachstehende nicht maßstabgetreue Abbildung in der Ansicht von der Seite).
+
+      ![Koordinatensystem mit Achsen in dm und Ursprung O. Eine Treppe mit fünf gleich tiefen Stufen führt von der y-Achse nach rechts hinunter zur x-Achse; die Tiefe einer Stufe ist t. Darüber fällt der Graph von h von der y-Achse, wo er waagrecht beginnt, bis zum Punkt N auf der x-Achse. Der waagrechte Abstand vom Ende der untersten Stufe bis N ist d.](fig:rutsche)
+
+      Das seitliche Profil der Rutsche wird näherungsweise durch den Graphen der Funktion $h$ beschrieben.
+
+      $h(x) = \dfrac{7}{4\,000} \cdot x^3 - \dfrac{21}{400} \cdot x^2 + 7$
+
+      $x$ … horizontale Entfernung in dm
+      $h(x)$ … Höhe über dem Boden an der Stelle $x$ in dm
+
+      Der Punkt, in dem die Rutsche am steilsten ist, wird mit $M$ bezeichnet.
+    prompt: Berechnen Sie die Koordinaten des Punktes $M$.
+    type: number
+    sentence: $M = \big($ __1__ $\,\big|\,$ __2__ $\big)$
+    correct: [10, 3.5]
+    solution: |
+      $h''(x) = 0$ *oder* $\dfrac{21}{2\,000} \cdot x - \dfrac{21}{200} = 0$
+      $x = 10$
+      $h(10) = 3,5$
+      $M = (10 \mid 3,5)$
+    topic: "4.4"
+    suggested: [topic]
+  - id: c2
+    text: Die Rutsche erreicht den Boden im Punkt $N$ mit einem Abstand $d$ zur Treppe. Alle Stufen haben die gleiche Tiefe $t = 25\ \text{cm}$. (Siehe obige Abbildung.)
+    prompt: Berechnen Sie $d$.
+    type: number
+    sentence: $d =$ __1__ dm
+    correct: [7.5]
+    solution: |
+      $h(x) = 0$ *oder* $\dfrac{7}{4\,000} \cdot x^3 - \dfrac{21}{400} \cdot x^2 + 7 = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_1 = 20 \quad (x_2 = -10)$
+      $d = x_1 - 2,5 \cdot 5 = 7,5$
+      Der Abstand $d$ zur Treppe beträgt 7,5 dm.
+    topic: "3.7"
+    suggested: [topic]
