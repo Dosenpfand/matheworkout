@@ -1,0 +1,21 @@
+title: Kostenfunktion
+text: |
+  Gegeben ist die Kostenfunktion $K\colon [0;\ a] \to \mathbb{R}^+$ mit $K(x) = K_\text{v}(x) + F$.
+
+  $x$ … produzierte Menge in ME
+  $K(x)$ … Gesamtkosten für die produzierte Menge $x$ in GE
+  $K_\text{v}(x)$ … variable Kosten für die produzierte Menge $x$ in GE
+  $F$ … Fixkosten in GE
+
+  In der nachstehenden Abbildung sind $F$ und der Graph von $K_\text{v}$ dargestellt.
+
+  ![Koordinatensystem mit Gitter ohne Zahlen, waagrecht x in ME, senkrecht die Kosten in GE. F liegt 2 Kästchen über dem Ursprung, a 6 Kästchen rechts davon. Der Graph von K_v beginnt im Ursprung und verläuft ungefähr durch die Punkte 2 Kästchen rechts und 1 hoch, 4 rechts und gut 1,5 hoch, 5 rechts und 3 hoch; er endet 6 rechts und 6 hoch.](fig:kosten)
+figures:
+  kosten: {page: 10, box: [212, 248, 412, 504]}
+  loesung: {from: LO, page: 11, box: [212, 120, 412, 376]}
+items:
+  - prompt: Skizzieren Sie in der obigen Abbildung den Graphen der Kostenfunktion $K$ im Intervall $[0;\ a]$.
+    type: self_assessed
+    solution: "![Der Graph von K ist der um 2 Kästchen nach oben verschobene Graph von K_v. Er beginnt auf der senkrechten Achse bei F und endet an der Stelle a in 8 Kästchen Höhe.](fig:loesung)"
+    topic: FA 1.7
+    suggested: [topic]

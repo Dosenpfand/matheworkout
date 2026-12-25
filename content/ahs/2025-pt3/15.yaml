@@ -1,0 +1,23 @@
+title: Stammfunktion
+text: |
+  In der nachstehenden Abbildung ist der Graph einer quadratischen Funktion $f$ dargestellt.
+
+  ![Der Graph von f ist eine nach oben offene, zur senkrechten Achse symmetrische Parabel. Sie schneidet die x-Achse an den Stellen −a und a, ihr Scheitel liegt auf der senkrechten Achse unterhalb der x-Achse.](fig:graph)
+
+  Die Funktion $F$ ist eine Stammfunktion von $f$.
+
+  Im dargestellten Bereich liegen genau eine Maximumstelle $x_\text{max}$ und genau eine Wendestelle $x_\text{W}$ der Funktion $F$.
+figures:
+  graph: {page: 17, box: [216, 150, 405, 308]}
+items:
+  - prompt: |
+      Geben Sie $x_\text{max}$ und $x_\text{W}$ an.
+
+      $x_\text{max} =$ ?
+      $x_\text{W} =$ ?
+    type: self_assessed
+    solution: |
+      $x_\text{max} = -a$
+      $x_\text{W} = 0$
+    topic: AN 3.2
+    suggested: [topic]

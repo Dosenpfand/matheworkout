@@ -1,0 +1,75 @@
+title: Hallenbad
+text: Ein neues Hallenbad wurde eröffnet.
+figures:
+  becken: {page: 28, box: [145, 90, 498, 238]}
+  whirlpool: {page: 29, box: [200, 90, 445, 262]}
+items:
+  - id: a1
+    text: |
+      In diesem Hallenbad werden nur Tageskarten und Abendkarten für Erwachsene sowie Kinder verkauft.
+
+      Die Tageskarte für Erwachsene kostet $p$ Euro.
+      Die Abendkarte für Erwachsene kostet um 30 % weniger als die Tageskarte für Erwachsene.
+
+      Die Tages- bzw. Abendkarte für Kinder kostet jeweils nur 60 % der Tages- bzw. Abendkarte für Erwachsene.
+
+      In der nachstehenden Tabelle sind die Anzahlen der an einem bestimmten Tag verkauften Tageskarten und Abendkarten angegeben.
+
+      | | Anzahl der Tageskarten | Anzahl der Abendkarten |
+      |:---|:---:|:---:|
+      | Erwachsene | $e_1$ | $e_2$ |
+      | Kinder | $k_1$ | $k_2$ |
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung der Einnahmen $E$ des Hallenbads an diesem Tag auf. Verwenden Sie dabei $e_1$, $e_2$, $k_1$, $k_2$ und $p$.
+
+      $E =$ ?
+    type: self_assessed
+    solution: $E = p \cdot e_1 + p \cdot 0,7 \cdot e_2 + p \cdot 0,6 \cdot k_1 + p \cdot 0,7 \cdot 0,6 \cdot k_2$
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist der Querschnitt des Schwimmbeckens im neuen Hallenbad modellhaft dargestellt.
+
+      ![Querschnitt mit waagrechter Oberkante der Länge a, senkrechter linker Wand der Höhe h₁ und senkrechter rechter Wand der Höhe h₂, die länger ist als h₁. Der Boden verläuft von links zuerst waagrecht auf der Länge x, dann geradlinig schräg nach unten und zuletzt wieder waagrecht auf der Länge x bis zur rechten Wand. α ist der Winkel zwischen der Waagrechten und dem schrägen Teil des Bodens.](fig:becken)
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Winkels $\alpha$ auf.
+      Verwenden Sie dabei $a$, $x$, $h_1$ und $h_2$.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = \arctan\left(\dfrac{h_2 - h_1}{a - 2 \cdot x}\right)$
+    topic: AG 4.1
+    suggested: [topic]
+  - id: b2
+    text: Das leere Schwimmbecken wird mit Wasser befüllt. Der Wasserstand nach 3 Stunden beträgt $W_3$, der Wasserstand nach 7 Stunden beträgt $W_7$ ($W_3, W_7$ in cm).
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass in jedem Fall eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Der Term __1__ gibt die relative Änderung des Wasserstands im Zeitintervall [3 h; 7 h] an; der Term __2__ gibt die absolute Änderung des Wasserstands im Zeitintervall [3 h; 7 h] an.
+    options:
+      - - $\dfrac{W_7}{W_3}$
+        - $\dfrac{W_7}{W_3} - 1$
+        - $1 - \dfrac{W_3}{W_7}$
+      - - $\dfrac{W_3}{W_7}$
+        - $\dfrac{W_7 - W_3}{4}$
+        - $W_7 - W_3$
+    correct: [2, 3]
+    topic: AN 1.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      In diesem Hallenbad gibt es auch einen Whirlpool. In der nachstehenden Abbildung ist die Grundfläche dieses Whirlpools als grau markierte Fläche modellhaft dargestellt.
+
+      ![Koordinatensystem mit Achsen in m. Die graue Fläche wird oben von der waagrechten Strecke in der Höhe 4 von x = 0 bis x = 6 begrenzt, rechts von der senkrechten Strecke bei x = 6 und links unten vom Graphen von f. Dieser fällt von (0|4) steil ab, schneidet die x-Achse bei x = 1, erreicht einen Tiefpunkt nahe x = 2 knapp unterhalb der x-Achse und nähert sich bis x = 6 wieder der x-Achse.](fig:whirlpool)
+
+      Die grau markierte Fläche wird durch zwei achsenparallele Seiten und durch den Graphen der Funktion $f\colon [0;\ 6] \to \mathbb{R}$ mit $f(x) = -4 \cdot (x - 1) \cdot e^{-x}$ begrenzt ($x$ in m, $f(x)$ in m).
+    prompt: Berechnen Sie den Flächeninhalt der grau markierten Fläche.
+    type: number
+    sentence: __1__ m²
+    correct: [23.9..23.95]
+    solution: |
+      $\displaystyle\int_0^6 (4 - f(x))\,\mathrm{d}x = 23,94...$
+
+      Der Flächeninhalt beträgt rund 23,9 m².
+    topic: AN 4.3
+    suggested: [topic, range]

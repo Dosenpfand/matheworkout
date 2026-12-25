@@ -1,0 +1,30 @@
+title: Wahrscheinlichkeitsverteilungen
+text: |
+  Gegeben sind die zwei binomialverteilten Zufallsvariablen $X$ und $Y$.
+
+  Die unten stehenden Abbildungen zeigen die Wahrscheinlichkeitsverteilungen von $X$ und $Y$. Zu jedem Wert von $X$ gibt es einen Wert von $Y$, der die gleiche Wahrscheinlichkeit hat wie $X$, und umgekehrt.
+
+  Es gilt:
+
+  $P(X = k) = P(Y = 12 - k)$ für alle $k = 0, 1, 2, \ldots, 12$
+
+  ![Zwei Stabdiagramme, waagrecht k von 0 bis 12, senkrecht die Wahrscheinlichkeit von 0 % bis 25 %. Links P(X = k), ungefähre Höhen: 3 % bei 0, 13 % bei 1, 23 % bei 2, 26 % bei 3, 20 % bei 4, 11 % bei 5, 4 % bei 6, 1 % bei 7, darüber fast 0 %. Rechts P(Y = k), ungefähre Höhen: bis 4 fast 0 %, 1 % bei 5, 4 % bei 6, 11 % bei 7, 20 % bei 8, 26 % bei 9, 23 % bei 10, 13 % bei 11, 3 % bei 12.](fig:verteilungen)
+
+  Der Erwartungswert von $X$ wird mit $E(X)$ und die Standardabweichung von $X$ mit $\sigma(X)$ bezeichnet.
+  Der Erwartungswert von $Y$ wird mit $E(Y)$ und die Standardabweichung von $Y$ mit $\sigma(Y)$ bezeichnet.
+figures:
+  verteilungen: {page: 26, box: [130, 272, 492, 424]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Bei den beiden binomialverteilten Zufallsvariablen gilt für die Erwartungswerte __1__ und für die Standardabweichungen __2__.
+    options:
+      - - $E(X) < E(Y)$
+        - $E(X) = E(Y)$
+        - $E(X) > E(Y)$
+      - - $\sigma(X) < \sigma(Y)$
+        - $\sigma(X) = \sigma(Y)$
+        - $\sigma(X) > \sigma(Y)$
+    correct: [1, 2]
+    topic: WS 3.2
+    suggested: [topic]

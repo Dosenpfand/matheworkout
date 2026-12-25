@@ -1,0 +1,17 @@
+title: Vektoren in der Ebene
+text: |
+  In der unten stehenden Abbildung sind die Vektoren $\vec{u}$ und $\vec{v}$ mit $\vec{u}, \vec{v} \in \mathbb{R}^2$ sowie der Punkt $A$ dargestellt.
+
+  Es gilt: $\vec{w} = 3 \cdot \vec{u} - 2 \cdot \vec{v}$
+figures:
+  vektoren: {page: 6, box: [105, 258, 520, 574]}
+  loesung: {from: LO, page: 7, box: [105, 131, 520, 446]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den Vektor $\vec{w}$ ausgehend vom Punkt $A$ ein.
+
+      ![Koordinatensystem mit Gitter, x von 0 bis 15 und y von 0 bis 11. Der Vektor u zeigt vom Ursprung zum Punkt (1|3), der Vektor v vom Ursprung zum Punkt (3|2). Der Punkt A liegt bei (6|2).](fig:vektoren)
+    type: self_assessed
+    solution: "![Der Vektor w zeigt vom Punkt A = (6|2) zum Punkt (3|7), also drei Einheiten nach links und fünf nach oben.](fig:loesung)"
+    topic: AG 3.3
+    suggested: [topic]

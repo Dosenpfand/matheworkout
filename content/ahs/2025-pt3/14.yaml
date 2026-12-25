@@ -1,0 +1,19 @@
+title: Temperaturverlauf
+text: |
+  An einem bestimmten Tag wurde bei einer Messstation von 0 Uhr bis 24 Uhr die Temperatur der Luft gemessen.
+
+  Der Temperaturverlauf im Zeitraum von 0 Uhr bis 24 Uhr kann durch die Funktion $T$ modelliert werden.
+
+  $t$ … Zeit in h mit $t = 0$ für 0 Uhr
+  $T(t)$ … Temperatur zum Zeitpunkt $t$ in °C
+
+  Um 12 Uhr war die Temperatur um 9 °C höher als um 0 Uhr.
+  Der Differenzenquotient von $T$ im gesamten Zeitintervall [0 h; 24 h] betrug 0,1 °C/h.
+items:
+  - prompt: Berechnen Sie den Differenzenquotienten von $T$ für das Zeitintervall [12 h; 24 h].
+    type: number
+    sentence: __1__ °C/h
+    correct: [-0.55]
+    solution: $-0,55$ °C/h
+    topic: AN 1.3
+    suggested: [topic]

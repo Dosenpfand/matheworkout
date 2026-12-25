@@ -1,0 +1,26 @@
+title: Wirkstoff
+text: |
+  Lisa nimmt eine Tablette mit einem bestimmten Wirkstoff ein. Es wird angenommen, dass der Wirkstoff in Lisas Körper ab Beobachtungsbeginn exponentiell abgebaut wird.
+
+  Die Menge dieses Wirkstoffs in Lisas Körper in Abhängigkeit von der Zeit $t$ kann modellhaft durch die Funktion $d$ beschrieben werden.
+
+  Es gilt:
+
+  $d(t) = a \cdot e^{\lambda \cdot t}$ mit $a \in \mathbb{R}$ und $\lambda \in \mathbb{R} \setminus \{0\}$
+
+  $t$ … Zeit in h mit $t = 0$ für den Beobachtungsbeginn
+  $d(t)$ … Menge des Wirkstoffs in Lisas Körper zum Zeitpunkt $t$ in Mikrogramm
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Es gilt __1__ und __2__.
+    options:
+      - - $a < 0$
+        - $a = 0$
+        - $a > 0$
+      - - $\lambda < 0$
+        - $\lambda \in (0;\ 1)$
+        - $\lambda > 1$
+    correct: [3, 1]
+    topic: FA 5.3
+    suggested: [topic]

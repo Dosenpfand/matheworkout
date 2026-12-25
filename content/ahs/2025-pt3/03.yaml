@@ -1,0 +1,20 @@
+title: Lineares Gleichungssystem mit unendlich vielen Lösungen
+text: |
+  Gegeben ist das nachstehende lineare Gleichungssystem in den Variablen $x$ und $y$ mit $a, c \in \mathbb{R}$.
+
+  $a \cdot x + 4 \cdot y = 8$
+  $7 \cdot x - 2 \cdot y = c$
+
+  Das Gleichungssystem hat unendlich viele reelle Lösungen.
+items:
+  - prompt: Geben Sie $a$ und $c$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $c =$ __2__
+    correct: [-14, -4]
+    solution: |
+      $a = -14$
+      $c = -4$
+    topic: AG 2.5
+    suggested: [topic]

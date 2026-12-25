@@ -1,0 +1,29 @@
+title: Glücksrad
+text: |
+  In der Mitte des unten abgebildeten Glücksrads ist ein drehbarer Zeiger montiert. Für jede Drehung des Zeigers gilt:
+
+  - Der Zeiger bleibt in jedem Sektor mit der Wahrscheinlichkeit $\dfrac{1}{6}$ stehen.
+  - Man gewinnt € 1, wenn der Zeiger nach dem Drehen in einem weißen Sektor stehen bleibt.
+  - Man verliert € 5, wenn der Zeiger nach dem Drehen im grauen Sektor stehen bleibt.
+
+  Die möglichen Gewinne bei 1-maligem Drehen sind im nachstehend abgebildeten Glücksrad dargestellt.
+
+  ![Glücksrad mit sechs gleich großen Sektoren und einem Zeiger in der Mitte. Fünf Sektoren sind weiß und mit „€ 1“ beschriftet, ein Sektor ist grau und mit „€ −5“ beschriftet.](fig:gluecksrad)
+
+  Der Zeiger wird 2-mal gedreht. Die beiden Drehungen sind unabhängig voneinander. Die Zufallsvariable $X$ gibt den gesamten Gewinn bei diesen beiden Drehungen an.
+figures:
+  gluecksrad: {page: 25, box: [232, 270, 390, 430]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Die Menge __1__ besteht ausschließlich aus allen möglichen Werten, die die Zufallsvariable $X$ annehmen kann; für den Erwartungswert $E(X)$ gilt: __2__."
+    options:
+      - - $\{-10;\ -4;\ 2\}$
+        - $\{-10;\ -5;\ -4;\ 1;\ 2\}$
+        - $\{-10;\ 2\}$
+      - - $E(X) = 0$
+        - $E(X) < 0$
+        - $E(X) > 0$
+    correct: [1, 1]
+    topic: WS 3.1
+    suggested: [topic]

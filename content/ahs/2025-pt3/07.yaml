@@ -1,0 +1,21 @@
+title: Längenausdehnung
+text: |
+  Stäbe aus verschiedenen Materialien, die bei einer Temperatur von 0 °C jeweils eine Länge von 1 m haben, werden von 0 °C auf 100 °C erwärmt. Dabei vergrößert sich die Länge der Stäbe (Längenausdehnung).
+  Die nachstehende Abbildung zeigt modellhaft diese Längenausdehnung $\Delta l$ in mm.
+
+  ![Koordinatensystem, waagrecht die Temperatur in °C von 0 bis 100, senkrecht Δl in mm von 0 bis 2,5 mit Linien alle 0,1 mm. Drei Strecken beginnen im Ursprung und enden bei 100 °C: Aluminium bei 2,4 mm, Kupfer bei 1,7 mm und Eisen bei 1,2 mm.](fig:ausdehnung)
+figures:
+  ausdehnung: {page: 9, box: [135, 196, 500, 402]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Der Stab aus Aluminium dehnt sich bei einer Erwärmung von 20 °C auf 100 °C um rund 1,9 mm aus.
+      - Der Stab aus Eisen dehnt sich bei einer Erwärmung von 0 °C auf 100 °C auf eine Länge von rund 1,2 m aus.
+      - Werden der Stab aus Kupfer und der Stab aus Eisen von 0 °C auf 40 °C erwärmt, so ist bei dieser Erwärmung die Längenausdehnung des Stabs aus Kupfer doppelt so groß wie die Längenausdehnung des Stabs aus Eisen.
+      - Der Stab aus Aluminium dehnt sich bei einer Erwärmung um 10 °C um rund 0,24 mm aus.
+      - Werden der Stab aus Aluminium und der Stab aus Eisen von 0 °C auf 100 °C erwärmt, so ist der Stab aus Aluminium nach der Erwärmung doppelt so lang wie der Stab aus Eisen.
+    correct: [1, 4]
+    topic: FA 2.2
+    suggested: [topic]

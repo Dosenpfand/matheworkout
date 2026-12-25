@@ -1,0 +1,20 @@
+title: Statistische Kennzahlen
+text: |
+  Gegeben ist eine geordnete Datenliste mit 6 Zahlen ($n > 3$).
+
+  | $n$ | $n + 1$ | $n + 2$ | $n + 3$ | $2 \cdot n$ | $3 \cdot n$ |
+  |:---:|:---:|:---:|:---:|:---:|:---:|
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen der jeweils zutreffenden Satzteile so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Das arithmetische Mittel der Datenliste beträgt __1__; die Spannweite der Datenliste beträgt __2__.
+    options:
+      - - $9 \cdot n + 6$
+        - $\dfrac{9 \cdot n}{6}$
+        - $\dfrac{9 \cdot n + 6}{6}$
+      - - $n$
+        - $2 \cdot n$
+        - $3 \cdot n$
+    correct: [3, 2]
+    topic: WS 1.3
+    suggested: [topic]

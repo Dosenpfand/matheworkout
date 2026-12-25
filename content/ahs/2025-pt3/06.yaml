@@ -1,0 +1,18 @@
+title: Sendemast
+text: |
+  Die Punkte $A$, $B$ und $T$ liegen in einer horizontalen Ebene auf einer Geraden. Im Punkt $T$ steht ein Sendemast mit der Spitze $S$. Die Spitze $S$ ist unter anderem durch straff gespannte Seile mit den Punkten $A$ und $B$ verbunden. Die Seile werden durch die Strecken $AS$ und $BS$ modelliert. (Siehe nachstehende nicht maßstabgetreue Abbildung.)
+
+  ![Auf einer waagrechten Geraden liegen von links nach rechts die Punkte A, B und T. Senkrecht über T liegt S, bei T ist ein rechter Winkel eingezeichnet. S ist mit A, B und T verbunden. Der Winkel bei A zwischen der Waagrechten und AS beträgt 55°, der Winkel bei S zwischen BS und TS beträgt 23°.](fig:sendemast)
+
+  Die Strecke mit der Länge $x$ kann mithilfe der nachstehenden Formel berechnet werden.
+
+  $\overline{AT} \cdot \tan(55°) = x \cdot \cos(23°)$
+figures:
+  sendemast: {page: 8, box: [215, 198, 405, 412]}
+  loesung: {from: LO, page: 9, box: [215, 118, 405, 335]}
+items:
+  - prompt: Markieren Sie die Strecke $x$ in der obigen Abbildung.
+    type: self_assessed
+    solution: "![Die Strecke BS vom Punkt B zur Spitze S ist fett markiert und mit x beschriftet.](fig:loesung)"
+    topic: AG 4.1
+    suggested: [topic]

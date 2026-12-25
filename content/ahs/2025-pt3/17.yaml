@@ -1,0 +1,27 @@
+title: Abschätzung eines bestimmten Integrals
+text: |
+  Nachstehend ist eine Wertetabelle der Polynomfunktion $f$ gegeben.
+
+  | $x$ | $f(x)$ |
+  |:---:|:---:|
+  | 0 | 1 |
+  | 1 | 3 |
+  | 2 | 5 |
+  | 3 | 8 |
+  | 4 | 9 |
+  | 5 | 11 |
+
+  Im Intervall $[0;\ 5]$ ist $f$ streng monoton steigend.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $0 < \displaystyle\int_0^5 f(x)\,\mathrm{d}x < 5$
+      - $\displaystyle\int_0^5 f(x)\,\mathrm{d}x < 5 \cdot f(5)$
+      - $3 \cdot f(3) + 2 \cdot f(5) < \displaystyle\int_0^5 f(x)\,\mathrm{d}x$
+      - $1 < \displaystyle\int_0^5 f(x)\,\mathrm{d}x < 11$
+      - $1 \cdot \big(f(0) + f(1) + f(2) + f(3) + f(4)\big) < \displaystyle\int_0^5 f(x)\,\mathrm{d}x$
+    correct: [2, 5]
+    topic: AN 4.1
+    suggested: [topic]

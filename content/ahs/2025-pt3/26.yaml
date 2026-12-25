@@ -1,0 +1,71 @@
+title: Polynomfunktionen dritten Grades
+text: |
+  Gegeben ist eine Polynomfunktion 3. Grades $f$ mit $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ mit $a, b, c, d \in \mathbb{R}$ und $a \neq 0$.
+
+  Der Graph der Funktion $f$ hat den Wendepunkt $W$. Die Tangente an den Graphen von $f$ im Wendepunkt $W$ wird mit $t_W$ bezeichnet.
+
+  Es gilt:
+
+  $t_W\colon 7 \cdot x + y = 2$
+items:
+  - id: a1
+    text: Die Tangente $t_W$ schließt mit der $x$-Achse den Winkel $\alpha$ mit $0° < \alpha < 90°$ ein.
+    prompt: Berechnen Sie $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [81.8..82]
+    solution: |
+      $y = 2 - 7 \cdot x$
+      $\arctan(-7) = -81,86...°$
+      $\alpha = 81,86...°$
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Die Tangente an den Graphen von $f$ im Punkt $P$ wird mit $t_P$ bezeichnet.
+
+      Das Skalarprodukt eines Richtungsvektors der Tangente $t_P$ mit einem Richtungsvektor der Tangente $t_W$ ergibt 0.
+    prompt: |
+      Tragen Sie in der nachstehenden Parameterdarstellung die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+
+      $t_P\colon X = P + \lambda \cdot \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$ mit $\lambda \in \mathbb{R}$
+    type: self_assessed
+    solution: |
+      $t_P\colon X = P + \lambda \cdot \begin{pmatrix} 7 \\ 1 \end{pmatrix}$ mit $\lambda \in \mathbb{R}$
+
+      *Das $k$-Fache des hier angeführten Richtungsvektors ($k \neq 0$) ist ebenfalls als richtig zu werten.*
+    topic: AG 3.5
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für die 2. Ableitungsfunktion $f''$ der Funktion $f$ gilt:
+
+      $f''(x) = 18 \cdot x - 18$
+    prompt: Ermitteln Sie die Koordinaten des Wendepunkts $W$ des Graphen von $f$.
+    type: number
+    sentence: $W = ($ __1__ $\mid$ __2__ $)$
+    correct: [1, -5]
+    solution: |
+      $f''(x) = 0$
+      $x = 1$
+
+      $W \in t_W\colon 7 \cdot 1 + y = 2$
+      $y = -5$
+      $W = (1 \mid -5)$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c1
+    text: Gegeben ist eine Polynomfunktion 3. Grades $g$ mit $g(x) = a_1 \cdot x^3 + b_1 \cdot x^2 + c_1 \cdot x + d_1$ mit $a_1, b_1, c_1, d_1 \in \mathbb{R}$ und $a_1 \neq 0$.
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Polynomfunktion 3. Grades $g$ hat __1__; das Krümmungsverhalten des Graphen von $g$ ist unabhängig von der Wahl der Parameter __2__.
+    options:
+      - - entweder keine oder genau eine Extremstelle
+        - entweder keine oder genau zwei Extremstellen
+        - in jedem Fall genau zwei Extremstellen
+      - - $a_1$ und $c_1$
+        - $b_1$ und $c_1$
+        - $c_1$ und $d_1$
+    correct: [2, 3]
+    topic: FA 4.4
+    suggested: [topic]

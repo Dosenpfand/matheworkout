@@ -1,0 +1,22 @@
+title: Erdgas
+text: |
+  Die Kosten eines Haushalts für den Verbrauch von Erdgas setzen sich aus einer Grundgebühr und einem Geldbetrag für die Anzahl der verbrauchten Kilowattstunden (kWh) zusammen. Pro verbrauchter kWh ist jeweils der gleiche Geldbetrag zu zahlen.
+
+  In der nachstehenden Tabelle sind die jährlichen Kosten für zwei verschiedene Verbrauchswerte angegeben.
+
+  | Verbrauch (in kWh) | jährliche Kosten (in Euro) |
+  |:---:|:---:|
+  | $12\,500$ | 598 |
+  | $15\,000$ | 708 |
+items:
+  - prompt: Geben Sie die Grundgebühr (in Euro) und den Geldbetrag pro verbrauchter kWh (in Cent) an.
+    type: number
+    sentence: |
+      Grundgebühr: __1__ Euro
+      Geldbetrag pro verbrauchter kWh: __2__ Cent
+    correct: [48, 4.4]
+    solution: |
+      Grundgebühr: 48 Euro
+      Geldbetrag pro verbrauchter kWh: 4,4 Cent
+    topic: FA 2.2
+    suggested: [topic]

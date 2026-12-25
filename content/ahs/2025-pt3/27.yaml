@@ -1,0 +1,91 @@
+title: Siebenkampf der Frauen
+text: |
+  Beim *Siebenkampf der Frauen* müssen Sportlerinnen die sieben Disziplinen Kugelstoßen, Speerwurf, Hochsprung, Weitsprung, 100-m-Hürdenlauf, 200-m-Lauf und 800-m-Lauf absolvieren.
+
+  Die Leistung einer Sportlerin wird in jeder Disziplin mit Punkten bewertet. Diese Punkte werden mit einer für die jeweilige Disziplin entwickelten Formel berechnet und auf ganze Zahlen abgerundet.
+
+  Die Gesamtpunktzahl für eine Sportlerin ergibt sich als Summe der auf ganze Zahlen abgerundeten erhaltenen Punkte aus allen sieben Disziplinen.
+figures:
+  boxplot: {page: 32, box: [118, 352, 525, 484]}
+  geschwindigkeit: {page: 33, box: [394, 238, 570, 340]}
+  laufbahn: {page: 33, box: [178, 470, 470, 644]}
+items:
+  - id: a1
+    text: |
+      Die Verteilung der Gesamtpunktzahlen der Sportlerinnen im Finale des Siebenkampfs der Frauen bei den Leichtathletik-Weltmeisterschaften 2022 ist im nachstehenden Boxplot dargestellt.
+
+      ![Boxplot der Gesamtpunktzahl mit beschrifteten Werten: linkes Ende 5 959, Box von 6 143,5 bis 6 713,5, Strich in der Box bei 6 452, rechtes Ende 6 947.](fig:boxplot)
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Die Gesamtpunktzahl der Sportlerin mit den wenigsten Punkten ist um 20 % niedriger als die Gesamtpunktzahl der Sportlerin mit den meisten Punkten.
+      - Die Spannweite der Gesamtpunktzahlen beträgt mehr als $1\,000$.
+      - Es gibt zumindest eine Sportlerin, die eine Gesamtpunktzahl von $6\,947$ erreicht hat.
+      - Mehr als 50 % der Sportlerinnen haben eine Gesamtpunktzahl von mehr als $6\,713,5$ erreicht.
+      - Mindestens 75 % der Sportlerinnen haben eine Gesamtpunktzahl von mindestens $6\,143,5$ erreicht.
+    correct: [3, 5]
+    topic: WS 1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Punkte, die eine Sportlerin beim Speerwurf erhält, hängen von der Wurfweite $x$ (in m) ab. Um die Punkte zu ermitteln, wird die Wurfweite $x$ in die nachstehende Funktion $S$ eingesetzt und der Funktionswert $S(x)$ auf eine ganze Zahl abgerundet.
+
+      $S(x) = 15,9803 \cdot (x - 3,8)^b$ mit $x \geq 3,8$ und $b \in \mathbb{R}^+$
+
+      Für die Wurfweite 58,29 m ergibt sich der Funktionswert $S(58,29) = 1\,021,77$.
+    prompt: Berechnen Sie mithilfe des obigen Verfahrens die Punkte für die Wurfweite 43,80 m.
+    type: number
+    sentence: __1__ Punkte
+    correct: [740]
+    solution: |
+      $1\,021,77 = 15,9803 \cdot (58,29 - 3,8)^b$
+
+      Berechnung mittels Technologieeinsatz:
+      $b = 1,0399...$
+      $S(43,8) = 15,9803 \cdot (43,8 - 3,8)^{1,0399...} = 740,8...$
+      Für die Wurfweite 43,80 m erhält die Sportlerin 740 Punkte.
+
+      *Die Angabe von 741 Punkten ist als falsch zu werten.*
+    topic: FA 3.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      Die Geschwindigkeit eines Speers beim Abwurf kann durch den Vektor $\vec{v} = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$ mit $v_x, v_y > 0$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Rechtwinkeliges Dreieck mit der waagrechten Kathete v_x und der senkrechten Kathete v_y rechts. Der Vektor v ist die Hypotenuse und zeigt von links unten nach rechts oben. Der Winkel α liegt links unten zwischen v_x und v.](fig:geschwindigkeit)
+    prompt: |
+      Stellen Sie mithilfe von $v_x$ und $v_y$ eine Formel zur Berechnung von $\alpha$ auf.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = \arctan\left(\dfrac{v_y}{v_x}\right)$
+    topic: AG 4.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Laufbewerbe werden auf einer sogenannten *400-m-Bahn* ausgetragen, die aus mehreren nebeneinander liegenden und unterschiedlich langen Laufbahnen besteht (siehe nachstehende Abbildung).
+
+      ![Innere Laufbahn strichliert: zwei waagrechte Geraden im Abstand von 73,60 m, links und rechts durch Halbkreise verbunden. Rechts führt der innere Halbkreis von A₁ unten nach B₁ oben, von dort eine waagrechte Strecke der Länge 84,39 m nach links zu C. Die äußere Laufbahn verläuft im Abstand von 1,12 m außerhalb: Ihr Halbkreis beginnt senkrecht unter A₁ und endet in B₂ senkrecht über B₁; von B₂ führt eine gerade Strecke zu C. Der Punkt A₂ liegt auf dem äußeren Halbkreis, z ist der Kreisbogen von dessen Beginn unter A₁ bis A₂.](fig:laufbahn)
+
+      Um die unterschiedlichen Längen der Laufbahnen auszugleichen, starten die Sportlerinnen an verschiedenen Stellen.
+
+      Sportlerin 1 startet im Punkt $A_1$ und läuft entlang des inneren Halbkreises nach $B_1$ und weiter zu $C$.
+      Sportlerin 2 startet im Punkt $A_2$ und läuft entlang des benachbarten Halbkreises nach $B_2$ und weiter zu $C$.
+
+      Die dabei von den beiden Sportlerinnen zurückgelegten Wege sind gleich lang.
+    prompt: Berechnen Sie mithilfe der obigen Abbildung die Länge des Kreisbogens $z$.
+    type: number
+    sentence: $z =$ __1__ m
+    correct: [3.5..3.53]
+    solution: |
+      zurückgelegte Strecke der Sportlerin 1:
+      $36,80 \cdot \pi + 84,39 = 200,00...$
+
+      zurückgelegte Strecke der Sportlerin 2:
+      $(36,80 + 1,12) \cdot \pi + \sqrt{1,12^2 + 84,39^2} = 203,52...$
+      $z = 3,52...$
+
+      Die Länge des Kreisbogens $z$ beträgt rund 3,5 m.
+    topic: AG 2.1
+    suggested: [topic, range]

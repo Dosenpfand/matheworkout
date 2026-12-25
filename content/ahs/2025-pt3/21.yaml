@@ -1,0 +1,21 @@
+title: Vogelzählung
+text: |
+  In einem bestimmten Gebiet wird von einer Tierschutzorganisation eine Vogelzählung durchgeführt.
+
+  Die bis zu einem bestimmten Zeitpunkt erhobenen Ergebnisse dieser Vogelzählung sind in der nachstehenden Tabelle angegeben.
+
+  | Vogelart | Anzahl |
+  |:---|---:|
+  | Kohlmeise | $17\,427$ |
+  | Amsel | $9\,958$ |
+  | sonstige Vögel | $83\,580$ |
+
+  Mithilfe der in der obigen Tabelle angegebenen Werte wird der Schätzwert $p$ für die Wahrscheinlichkeit ermittelt, dass der nächste gesichtete Vogel eine Kohlmeise ist.
+items:
+  - prompt: Ermitteln Sie $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.157..0.16]
+    solution: $p = \dfrac{17\,427}{110\,965} = 0,157...$
+    topic: WS 2.2
+    suggested: [topic, range]

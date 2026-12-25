@@ -1,0 +1,23 @@
+title: Zurückgelegter Weg
+text: |
+  Die Geschwindigkeit eines bestimmten Fahrzeugs wird durch die Funktion $v$ modelliert.
+
+  Es gilt:
+
+  $v(t) = 0,0008 \cdot t^3 - 0,108 \cdot t^2 + 2,7 \cdot t$ mit $0 \leq t \leq 33$
+
+  $t$ … Zeit in s
+  $v(t)$ … Geschwindigkeit zum Zeitpunkt $t$ in m/s
+
+  Nach 15 s erreicht das Fahrzeug seine Höchstgeschwindigkeit.
+items:
+  - prompt: Berechnen Sie die Länge des Weges, den das Fahrzeug bis zum Erreichen der Höchstgeschwindigkeit zurückgelegt hat, in Metern.
+    type: number
+    sentence: __1__ m
+    correct: [192..192.4]
+    solution: |
+      $\displaystyle\int_0^{15} v(t)\,\mathrm{d}t = 192,375$
+
+      Das Fahrzeug hat rund 192 m zurückgelegt.
+    topic: AN 4.3
+    suggested: [range]

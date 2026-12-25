@@ -1,0 +1,22 @@
+title: Ableitungen
+text: |
+  Nachstehend ist ein Ausschnitt des Graphen der Polynomfunktion $f$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, x von −5 bis 3, senkrecht von −3 bis 2. Der Graph von f verläuft ungefähr durch die Punkte (−5|−0,7), (−4|−0,3), (−3|−0,7), (−2|−1,4), (−1|−2,2), (0|−2,5), (1|−2) und (2|0).](fig:graph)
+
+  Die unten angeführten Aussagen betreffen Werte der 1. und 2. Ableitung von $f$.
+figures:
+  graph: {page: 18, box: [190, 150, 430, 330]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Für alle $x$ aus dem Intervall $[-5;\ -3]$ ist $f'(x)$ negativ.
+      - Für alle $x$ aus dem Intervall $[-5;\ -3]$ ist $f''(x)$ negativ.
+      - Es gibt ein $x$ aus dem Intervall $[-1;\ 1]$, für das $f'(x) = 0$ gilt.
+      - Es gibt ein $x$ aus dem Intervall $[-1;\ 1]$, für das $f''(x) = 0$ gilt.
+      - $f'(1)$ ist negativ.
+    correct: [2, 3]
+    topic: AN 3.3
+    suggested: [topic]

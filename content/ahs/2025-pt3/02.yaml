@@ -1,0 +1,13 @@
+title: Küchenaktion
+text: |
+  Im Rahmen einer Küchenaktion verringert ein Möbelhaus den Nettopreis $N$ einer bestimmten Einbauküche um 25 %.
+  Der Verkaufspreis $P$ setzt sich aus dem verringerten Nettopreis und einer Mehrwertsteuer von 20 % auf diesen verringerten Nettopreis zusammen.
+items:
+  - prompt: |
+      Stellen Sie mithilfe von $P$ eine Formel zur Berechnung von $N$ auf.
+
+      $N =$ ?
+    type: self_assessed
+    solution: $N = \dfrac{P}{0,75 \cdot 1,2} = \dfrac{P}{0,9}$
+    topic: AG 2.1
+    suggested: [topic]

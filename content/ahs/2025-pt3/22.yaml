@@ -1,0 +1,23 @@
+title: Brettspiel
+text: |
+  Lisa spielt gegen Peter ein bestimmtes Brettspiel, bei dem man entweder gewinnt oder verliert. Erfahrungsgemäß gewinnt Lisa jede Partie unabhängig von den anderen Partien mit einer Wahrscheinlichkeit von 60 %.
+
+  An einem bestimmten Tag spielt Lisa $n$ Partien dieses Brettspiels gegen Peter ($n > 2$).
+items:
+  - prompt: Ordnen Sie den vier Wahrscheinlichkeiten jeweils das mit dieser Wahrscheinlichkeit eintretende Ereignis aus A bis F zu.
+    type: match
+    rows:
+      - $1 - 0,6^n$
+      - $1 - 0,4^n$
+      - $n \cdot 0,6^{n-1} \cdot 0,4 + 0,6^n$
+      - $0,4^n$
+    options:
+      - Lisa gewinnt alle Partien.
+      - Lisa verliert alle Partien.
+      - Lisa gewinnt mindestens 1 Partie.
+      - Lisa verliert höchstens 1 Partie.
+      - Lisa gewinnt höchstens 1 Partie.
+      - Lisa verliert mindestens 1 Partie.
+    correct: [F, C, D, B]
+    topic: WS 3.2
+    suggested: [topic]

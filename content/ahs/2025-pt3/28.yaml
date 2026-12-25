@@ -1,0 +1,72 @@
+title: Bevölkerungsentwicklung der USA
+text: |
+  Die nachstehende Tabelle beschreibt die Bevölkerungsentwicklung der USA im Zeitraum von 1900 bis 2000.
+
+  | Jahr | Einwohnerzahl der USA in Mio. |
+  |:---:|:---:|
+  | 1900 | 76 |
+  | 1920 | 106 |
+  | 1940 | 132 |
+  | 1960 | 179 |
+  | 1980 | 227 |
+  | 2000 | 281 |
+items:
+  - id: a1
+    text: |
+      Für den Zeitraum von 1900 bis 2000 soll die Bevölkerungsentwicklung der USA durch eine Exponentialfunktion $f$ mit $f(t) = a \cdot b^t$ in Abhängigkeit von der Zeit $t$ modelliert werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1900
+      $f(t)$ … Einwohnerzahl der USA zur Zeit $t$ in Mio.
+      $a, b \in \mathbb{R}^+$
+    prompt: Stellen Sie eine Funktionsgleichung von $f$ auf. Verwenden Sie dafür die in der obigen Tabelle angegebenen Werte für 1900 und 1940.
+    type: self_assessed
+    solution: |
+      $a = f(0) = 76$
+      $b = \sqrt[40]{\dfrac{132}{76}} = 1,0138...$
+      $f(t) = 76 \cdot 1,0138...^t$
+    topic: FA 5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, um wie viel Prozent $f(100)$ von dem zugehörigen Wert in der Tabelle abweicht.
+    type: number
+    sentence: __1__ %
+    correct: [7.5..7.6]
+    solution: |
+      $f(100) = 302,144...$
+      $\dfrac{302,144... - 281}{281} = 0,0752...$
+
+      Der Wert $f(100)$ weicht um rund 7,5 % von dem zugehörigen Wert in der Tabelle ab.
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der belgische Mathematiker Pierre-François Verhulst hat im Jahr 1845 ein Modell zur Berechnung der Bevölkerungsentwicklung der USA erstellt.
+      Nach diesem Modell gilt:
+
+      $B(t) = \dfrac{3,9}{0,01977 + 0,98023 \cdot e^{-0,03134 \cdot t}}$
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1790
+      $B(t)$ … Einwohnerzahl der USA zur Zeit $t$ in Mio.
+    prompt: Ermitteln Sie, wie viele Jahre nach 1790 die momentane Änderungsrate der Einwohnerzahl in diesem Modell am größten war.
+    type: number
+    sentence: __1__ Jahre nach 1790
+    correct: [124.5..125]
+    solution: |
+      $B''(t) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 124,5...$
+    topic: AN 3.3
+    suggested: [topic, range]
+  - id: b2
+    prompt: Ermitteln Sie, wie viele Jahre nach 1790 erstmals die momentane Änderungsrate der Einwohnerzahl in diesem Modell halb so groß wie jene im Jahr 1910 war.
+    type: number
+    sentence: __1__ Jahre nach 1790
+    correct: [68..68.1]
+    solution: |
+      $B'(t) = \dfrac{B'(120)}{2} = \dfrac{1,537...}{2}$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 68,0... \quad (t_2 = 181,0...)$
+    topic: AN 1.3
+    suggested: [topic, range]

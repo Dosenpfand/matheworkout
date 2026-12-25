@@ -1,0 +1,20 @@
+title: Körpergröße
+text: |
+  Von 200 Kindern wurden die Körpergrößen auf Zentimeter genau ermittelt. Die ermittelten Messdaten sind im nachstehenden Boxplot dargestellt.
+
+  ![Boxplot der Körpergröße in cm über einer Achse von 117 bis 135. Die Box reicht von 118 bis 127, der Strich in der Box liegt bei 120. Nach rechts führt eine Linie von der Box bis 135, links von der Box ist keine Linie.](fig:boxplot)
+figures:
+  boxplot: {page: 21, box: [100, 162, 525, 304]}
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf jeden Fall zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - Mindestens 25 % der Kinder haben eine ermittelte Körpergröße von genau 118 cm.
+      - Mindestens 75 % der Kinder haben eine ermittelte Körpergröße von höchstens 127 cm.
+      - Mindestens 75 % der Kinder haben eine ermittelte Körpergröße von mindestens 120 cm.
+      - Es gibt genau ein Kind, das eine ermittelte Körpergröße von 135 cm hat.
+      - Es gibt Kinder, die eine ermittelte Körpergröße von genau 125 cm haben.
+    correct: [1, 2]
+    topic: WS 1.1
+    suggested: [topic]

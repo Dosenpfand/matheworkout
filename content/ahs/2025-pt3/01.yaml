@@ -1,0 +1,20 @@
+title: Zahlenmengen
+text: Im Folgenden sind vier Zahlenmengen und sechs Zahlen angegeben.
+items:
+  - prompt: Ordnen Sie den vier Zahlenmengen jeweils diejenige Zahl aus A bis F zu, die in dieser Zahlenmenge enthalten ist.
+    type: match
+    rows:
+      - $\mathbb{N}$
+      - $\mathbb{Z} \setminus \mathbb{N}$
+      - $\mathbb{Q} \setminus \mathbb{Z}$
+      - $\mathbb{C} \setminus \mathbb{R}$
+    options:
+      - $\sqrt{7}$
+      - $\dfrac{\pi}{4}$
+      - $\dfrac{20}{5}$
+      - $-\sqrt{169}$
+      - $2 \cdot \mathrm{i}$
+      - $1,\dot{4}$
+    correct: [C, D, F, E]
+    topic: AG 1.1
+    suggested: [topic]

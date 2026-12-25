@@ -1,0 +1,10 @@
+title: Sinusfunktion
+text: Gegeben ist eine Sinusfunktion $f$ mit $f(x) = 5 \cdot \sin(b \cdot x)$ mit $b \in \mathbb{R}^+$. Die (kleinste) Periodenlänge von $f$ wird mit $T$ bezeichnet.
+items:
+  - prompt: Ermitteln Sie den Funktionswert $f\left(\dfrac{3 \cdot T}{4}\right)$.
+    type: number
+    sentence: $f\left(\dfrac{3 \cdot T}{4}\right) =$ __1__
+    correct: [-5]
+    solution: $f\left(\dfrac{3 \cdot T}{4}\right) = -5$
+    topic: FA 6.4
+    suggested: [topic]

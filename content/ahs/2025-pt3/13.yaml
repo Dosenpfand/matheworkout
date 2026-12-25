@@ -1,0 +1,19 @@
+title: Differenzen- und Differenzialquotient
+text: |
+  Gegeben sind der Graph einer Polynomfunktion $f$ sowie die Punkte $A = (x_A \mid f(x_A))$ und $B = (x_B \mid f(x_B))$.
+
+  ![Der Graph von f steigt von links unten, schneidet die x-Achse, verläuft durch den Punkt A knapp über der x-Achse links vom Ursprung, erreicht rechts der senkrechten Achse einen Hochpunkt, fällt durch den Punkt B, der etwas tiefer als der Hochpunkt liegt, und schneidet weiter rechts wieder die x-Achse. Die Stellen x_A und x_B sind auf der x-Achse markiert.](fig:graph)
+
+  Für den Punkt $P = (x_P \mid f(x_P))$ gilt: $f'(x_P) = \dfrac{f(x_B) - f(x_A)}{x_B - x_A}$
+figures:
+  graph: {page: 15, box: [158, 163, 465, 336]}
+  loesung: {from: LO, page: 16, box: [158, 122, 465, 300]}
+items:
+  - prompt: Markieren Sie in der obigen Abbildung den Punkt $P$.
+    type: self_assessed
+    solution: |
+      ![Eingezeichnet sind die Sekante durch A und B und die dazu parallele Tangente an den Graphen von f. Ihr Berührpunkt P liegt zwischen der senkrechten Achse und dem Hochpunkt, ungefähr so hoch wie B.](fig:loesung)
+
+      *Das Einzeichnen der Sekante und der Tangente ist im Hinblick auf die Punktevergabe nicht erforderlich.*
+    topic: AN 1.2
+    suggested: [topic]

@@ -1,0 +1,21 @@
+title: Weintank
+text: |
+  Ein bestimmter Weintank wird ausgepumpt.
+
+  Die Funktion $D\colon \mathbb{R}^+ \to \mathbb{R}^+$ ordnet der konstanten Auspumprate $v$ die Dauer $D(v)$, die für das vollständige Auspumpen dieses Weintanks benötigt wird, zu ($v$ in L/h, $D(v)$ in h).
+
+  Bei der Auspumprate $v = 200$ L/h werden 10 h für das vollständige Auspumpen dieses Weintanks benötigt.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Die Funktion $D$ beschreibt __1__ Proportionalität und es gilt: __2__."
+    options:
+      - - eine direkte
+        - keine
+        - eine indirekte
+      - - $D(v) = \dfrac{2\,000}{v}$
+        - $D(v) = \dfrac{1}{2\,000 + v}$
+        - $D(v) = 2\,000 \cdot v$
+    correct: [3, 1]
+    topic: FA 3.4
+    suggested: [topic]
