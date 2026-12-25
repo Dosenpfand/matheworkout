@@ -1,0 +1,19 @@
+title: Futterbedarf
+text: |
+  In einem Reitstall werden Pferde für $t$ Tage eingestellt. Der tägliche Futterbedarf jedes dieser Pferde wird als konstant angenommen und mit $c$ bezeichnet.
+
+  Die Funktion $f$ beschreibt den gesamten Futterbedarf $f(p)$ für $t$ Tage in Abhängigkeit von der Anzahl $p$ der Pferde in diesem Reitstall.
+items:
+  - prompt: Kreuzen Sie die zutreffende Gleichung an.
+    type: choice
+    pick: 1
+    options:
+      - $f(p) = p + t + c$
+      - $f(p) = c + p \cdot t$
+      - $f(p) = c \cdot \dfrac{t}{p}$
+      - $f(p) = \dfrac{c}{p \cdot t}$
+      - $f(p) = c \cdot p \cdot t$
+      - $f(p) = \dfrac{p \cdot t}{c}$
+    correct: [5]
+    topic: FA 2.6
+    suggested: [topic]

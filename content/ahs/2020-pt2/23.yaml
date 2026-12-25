@@ -1,0 +1,15 @@
+title: Wurf einer Münze
+text: Eine Münze zeigt nach einem Wurf entweder *Kopf* oder *Zahl*. Die Wahrscheinlichkeit, dass die Münze *Kopf* zeigt, ist bei jedem Wurf genauso groß wie die Wahrscheinlichkeit, dass sie *Zahl* zeigt. Die Ergebnisse der Würfe sind voneinander unabhängig. Die Münze wird 20-mal geworfen.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei diesen 20 Würfen die Münze genau 12-mal *Kopf* zeigt.
+    type: number
+    sentence: __1__
+    correct: [0.12..0.1202]
+    solution: |
+      Die mit den Parametern $n$ und $p$ binomialverteilte Zufallsvariable $X$ beschreibt die Anzahl der Würfe der Münze, bei denen *Kopf* geworfen wird.
+
+      $n = 20$
+      $p = 0,5$
+      $P(X = 12) = \dbinom{20}{12} \cdot 0,5^{12} \cdot 0,5^8 = 0,120... \approx 0,12$
+    topic: WS 3.2
+    suggested: [range]

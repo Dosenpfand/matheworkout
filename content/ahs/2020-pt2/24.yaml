@@ -1,0 +1,10 @@
+title: Konfidenzintervall
+text: |
+  Anhand der relativen Stichprobenhäufigkeit $h$ bei einer repräsentativen Befragung von 500 Personen wurde für den unbekannten relativen Anteil der Befürworter/innen einer Umfahrungsstraße das 95-%-Konfidenzintervall $[h - 0,04;\ h + 0,04]$ ermittelt.
+
+  Eine zweite repräsentative Befragung von $2\,000$ Personen ergibt die gleiche relative Stichprobenhäufigkeit $h$.
+items:
+  - prompt: Geben Sie für diese zweite Befragung das um $h$ symmetrische 95-%-Konfidenzintervall für den unbekannten relativen Anteil der Befürworter/innen der Umfahrungsstraße an.
+    type: self_assessed
+    solution: $[h - 0,02;\ h + 0,02]$
+    topic: WS 4.1

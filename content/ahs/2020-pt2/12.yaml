@@ -1,0 +1,17 @@
+title: Wechselstrom
+text: |
+  Bei sinusförmigem Wechselstrom ändert sich der Wert der Stromstärke periodisch.
+  In der nachstehenden Abbildung ist die Stromstärke $I(t)$ in Abhängigkeit von der Zeit $t$ für einen sinusförmigen Wechselstrom dargestellt ($t$ in s, $I(t)$ in A).
+
+  ![Koordinatensystem mit Gitter, waagrecht t in s mit den Markierungen 0,01 bis 0,05, senkrecht I(t) in A von −2 bis 2. Der Graph von I ist eine Sinuskurve. Sie beginnt in (0|0), steigt bis (0,005|2), fällt durch (0,01|0) bis (0,015|−2), steigt durch (0,02|0) bis (0,025|2), fällt durch (0,03|0) bis (0,035|−2), steigt durch (0,04|0) bis (0,045|2) und fällt durch (0,05|0) bis (0,055|−2).](fig:stromstaerke)
+figures:
+  stromstaerke: {page: 14, box: [122, 192, 500, 380]}
+items:
+  - prompt: Geben Sie den Maximalwert der Stromstärke und die (kleinste) Periodenlänge dieses sinusförmigen Wechselstroms an.
+    type: number
+    sentence: |
+      Maximalwert: __1__ A
+      (kleinste) Periodenlänge: __2__ s
+    correct: [2, 0.02]
+    topic: FA 6.2
+    suggested: [topic]

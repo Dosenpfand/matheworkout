@@ -1,0 +1,15 @@
+title: Rechenoperationen
+text: "Gegeben sind zwei natürliche Zahlen $a$ und $b$, wobei gilt: $b \\neq 0$."
+items:
+  - prompt: Kreuzen Sie die beiden Ausdrücke an, die auf jeden Fall eine natürliche Zahl als Ergebnis liefern.
+    type: choice
+    pick: 2
+    options:
+      - $a + b$
+      - $a - b$
+      - $\dfrac{a}{b}$
+      - $a \cdot b$
+      - $\sqrt[a]{b}$
+    correct: [1, 4]
+    topic: AG 1.1
+    suggested: [topic]

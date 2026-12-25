@@ -1,0 +1,16 @@
+title: Binomialkoeffizient
+text: Eine Gruppe besteht aus 12 Schülerinnen.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen des jeweils richtigen Satzteils so, dass eine korrekte Aussage entsteht.
+    type: gaps
+    sentence: Der Binomialkoeffizient $\dbinom{12}{2}$ hat den Wert __1__; er kann dazu verwendet werden, die Anzahl der verschiedenen Möglichkeiten, __2__, zu berechnen.
+    options:
+      - - "24"
+        - "66"
+        - "144"
+      - - 2 Schülerinnen dieser Gruppe auszuwählen, die gemeinsam ein Referat halten sollen
+        - 2 Schülerinnen dieser Gruppe 2 unterschiedliche Preise zu verleihen
+        - die Schülerinnen in 2 Gruppen zu je 6 Schülerinnen einzuteilen
+    correct: [2, 1]
+    topic: WS 2.4
+    suggested: [topic]

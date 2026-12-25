@@ -1,0 +1,26 @@
+title: Differenzenquotient und Differenzialquotient
+text: |
+  In der nachstehenden Abbildung ist der Graph einer Polynomfunktion 3. Grades $f$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von −1 bis 10, senkrecht f(x) von −6 bis 3. Der Graph von f verläuft ungefähr durch die Punkte (−1|2), (0|1), (1|0,7), (2|0,9), (3|1,4), (4|1,8), (5|2), (6|1,7), (7|0,7), (7,4|0), (8|−1,4) und (9|−4,7).](fig:graph)
+figures:
+  graph: {page: 15, box: [155, 161, 466, 404]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - |
+        Im Intervall $(0;\ 2)$ gibt es eine Stelle $a$, sodass gilt:
+        $\dfrac{f(a) - f(0)}{a - 0} = f'(0)$
+      - |
+        Im Intervall $(4;\ 6)$ gibt es eine Stelle $a$, sodass gilt:
+        $\dfrac{f(a) - f(0)}{a - 0} = f'(0)$
+      - "Für alle $a \\in (0;\\ 1)$ gilt: Je kleiner $a$ ist, desto weniger unterscheidet sich $\\dfrac{f(a) - f(0)}{a - 0}$ von $f'(0)$."
+      - "Für alle $a \\in (2;\\ 5)$ gilt: Je größer $a$ ist, desto weniger unterscheidet sich $\\dfrac{f(a) - f(0)}{a - 0}$ von $f'(0)$."
+      - |
+        Für alle $a \in (2;\ 3)$ gilt:
+        $\dfrac{f(a) - f(0)}{a - 0} > f'(0)$
+    correct: [3, 5]
+    topic: AN 1.2
+    suggested: [topic]

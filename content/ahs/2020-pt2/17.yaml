@@ -1,0 +1,20 @@
+title: Polynomfunktion
+text: |
+  In der nachstehenden Abbildung ist der Graph einer Polynomfunktion 4. Grades $f\colon x \mapsto f(x)$ dargestellt. Die $x$-Achse ist nicht eingezeichnet.
+
+  ![Gitter mit senkrechter Achse f(x), ohne waagrechte Achse und ohne Zahlen. Der Graph von f ist m-förmig: Er steigt vom unteren Bildrand steil bis zu einem Hochpunkt ungefähr 2 Kästchen rechts der senkrechten Achse, fällt um ungefähr 5 Kästchen bis zu einem Tiefpunkt 4 Kästchen rechts der Achse, steigt zu einem gleich hohen Hochpunkt ungefähr 6 Kästchen rechts der Achse und fällt dann steil bis zum unteren Bildrand.](fig:graph)
+figures:
+  graph: {page: 19, box: [218, 178, 404, 352]}
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die für die dargestellte Polynomfunktion $f$ bei jeder Lage der $x$-Achse zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - Es gibt genau zwei Stellen $x_1$ und $x_2$ mit $f(x_1) = 0$ und $f(x_2) = 0$.
+      - Es gibt genau zwei Stellen $x_1$ und $x_2$ mit $f'(x_1) = 0$ und $f'(x_2) = 0$.
+      - Es gibt genau eine Stelle $x_1$ mit $f''(x_1) = 0$.
+      - Es gibt genau eine Stelle $x_1$ mit $f'(x_1) = 0$ und $f''(x_1) > 0$.
+      - Es gibt genau eine Stelle $x_1$ mit $f'(x_1) > 0$ und $f''(x_1) = 0$.
+    correct: [4, 5]
+    topic: AN 3.3
+    suggested: [topic]

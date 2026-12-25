@@ -1,0 +1,10 @@
+title: Halbwertszeit
+text: |
+  Die Funktion $f$ mit $f(t) = 80 \cdot b^t$ mit $b \in \mathbb{R}^+$ beschreibt die Masse $f(t)$ einer radioaktiven Substanz in Abhängigkeit von der Zeit $t$ ($t$ in h, $f(t)$ in mg). Die Halbwertszeit der radioaktiven Substanz beträgt 4 h.
+  Eine Messung beginnt zum Zeitpunkt $t = 0$.
+items:
+  - prompt: Berechnen Sie diejenige Masse (in mg) der radioaktiven Substanz, die nach den ersten 3 Halbwertszeiten vorhanden ist.
+    type: number
+    sentence: __1__ mg
+    correct: [10]
+    topic: FA 5.5

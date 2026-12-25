@@ -1,0 +1,95 @@
+title: Benzinverbrauch
+text: |
+  Der Benzinverbrauch eines bestimmten Kleinwagens kann in Abhängigkeit von der Geschwindigkeit modellhaft durch die Funktion $B$ beschrieben werden.
+
+  $B(v) = 0,000483 \cdot v^2 - 0,0326 \cdot v + 2,1714 + \dfrac{66}{v}$ mit $20 < v < 150$
+
+  $v$ … Geschwindigkeit in km/h
+  $B(v)$ … Benzinverbrauch in Litern pro 100 km (L/100 km) bei der Geschwindigkeit $v$
+items:
+  - id: a1
+    prompt: Berechnen Sie, um wie viel Prozent der Benzinverbrauch bei einer Geschwindigkeit von 90 km/h höher als bei einer Geschwindigkeit von 70 km/h ist.
+    type: number
+    sentence: __1__ %
+    correct: [21.3..21.4]
+    solution: $\dfrac{B(90) - B(70)}{B(70)} = 0,2138... \approx 21,4$ %
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: a2
+    text: Der Benzinverbrauch bei einer Geschwindigkeit von 40 km/h ist um 25 % geringer als der Benzinverbrauch bei einer Geschwindigkeit $v_1$ mit $20 < v_1 < 40$.
+    prompt: Ermitteln Sie die Geschwindigkeit $v_1$.
+    type: number
+    sentence: $v_1 =$ __1__ km/h
+    correct: [24.2..24.3]
+    solution: |
+      $B(v_1) \cdot 0,75 = B(40)$
+      $v_1 = 24,24...$ km/h
+    topic: FA 1.4
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für hohe Geschwindigkeiten soll die Funktion $B$ durch eine lineare Funktion $f$ mit $f(v) = k \cdot v + d$ mit $k, d \in \mathbb{R}$ angenähert werden, sodass gilt:
+      $f(100) = B(100)$
+      $f(130) = B(130)$
+    prompt: |
+      Ermitteln Sie einen Funktionsterm der Funktion $f$.
+
+      $f(v) =$ ?
+    type: self_assessed
+    solution: |
+      mögliche Vorgehensweise:
+      $f(100) = B(100) = 4,40...$
+      $f(130) = B(130) = 6,60...$
+      $f(v) = 0,0734... \cdot v - 2,9399...$
+
+      *Äquivalente Funktionsterme sind als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    text: Diese Näherung kann verwendet werden, wenn die Abweichung zwischen den Funktionswerten von $f$ und $B$ höchstens 0,3 L/100 km beträgt.
+    prompt: Geben Sie das größtmögliche Intervall für die Geschwindigkeit an, in dem die Funktion $f$ als Näherung verwendet werden kann.
+    type: number
+    sentence: "[ __1__ km/h ; __2__ km/h ]"
+    correct: [87..87.2, 143..143.4]
+    solution: |
+      mögliche Vorgehensweise:
+      $D(v) = B(v) - f(v)$
+      $D(v) = 0,3$
+      ($v_1 = -10,94...$)
+      $v_2 = 87,08...$
+      $v_3 = 143,34...$
+
+      Da die Funktion $D$ an der Stelle $v = 114,91...$ km/h eine Minimumstelle mit dem Funktionswert $-0,1 > -0,3$ hat, erhält man das Intervall [87,1 km/h; 143,3 km/h].
+    topic: FA 1.6
+    suggested: [topic, range]
+  - id: c1
+    prompt: Ermitteln Sie mithilfe der Funktion $B$ diejenige Geschwindigkeit $v_{\text{min}}$, bei der der Benzinverbrauch am geringsten ist, sowie den zugehörigen Benzinverbrauch $B_{\text{min}}$.
+    type: number
+    sentence: |
+      $v_{\text{min}} =$ __1__ km/h
+      $B_{\text{min}} =$ __2__ L/100 km
+    correct: [55.7..56, 3..3.04]
+    solution: |
+      $v_{\text{min}} = 55,73...$ km/h
+      $B_{\text{min}} = 3,03...$ L/100 km
+    topic: FA 1.5
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Der Benzinverbrauch hängt auch vom Reifendruck ab.
+      Die Funktion $g$ beschreibt den Benzinverbrauch in Abhängigkeit von der Geschwindigkeit $v$ bei einem etwas zu niedrigen Reifendruck.
+      Dabei gilt: $g(v) = 1,02 \cdot B(v)$
+    prompt: Berechnen Sie mithilfe der Funktion $g$, bei welchen beiden Geschwindigkeiten der Benzinverbrauch bei einem etwas zu niedrigen Reifendruck um 2 L/100 km höher als $B_{\text{min}}$ ist.
+    type: number
+    sentence: |
+      kleinere Geschwindigkeit: __1__ km/h
+      größere Geschwindigkeit: __2__ km/h
+    correct: [20.4..20.5, 108.5..108.7]
+    solution: |
+      $g(v) = B_{\text{min}} + 2$
+      $v_1 = 20,41...$ km/h
+      $v_2 = 108,67...$ km/h
+
+      Bei Geschwindigkeiten von ca. 20,4 km/h und ca. 108,7 km/h ist der Benzinverbrauch bei einem etwas zu niedrigen Reifendruck um 2 L/100 km höher als $B_{\text{min}}$.
+    topic: FA 1.4
+    suggested: [topic, range]

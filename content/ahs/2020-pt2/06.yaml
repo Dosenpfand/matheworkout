@@ -1,0 +1,23 @@
+title: Leiter
+text: |
+  Eine 4 m lange Leiter wird auf einem waagrechten Boden aufgestellt und an eine senkrechte Hauswand angelegt.
+
+  Die Leiter muss mit dem Boden einen Winkel zwischen 65° und 75° einschließen, um einerseits ein Wegkippen und andererseits ein Wegrutschen zu vermeiden.
+items:
+  - prompt: Berechnen Sie den Mindestabstand und den Höchstabstand des unteren Endes der Leiter von der Hauswand.
+    type: number
+    sentence: |
+      Mindestabstand von der Hauswand: __1__ m
+      Höchstabstand von der Hauswand: __2__ m
+    correct: [1.03..1.04, 1.69..1.7]
+    solution: |
+      mögliche Vorgehensweise:
+      $\cos(\alpha) = \dfrac{d}{4} \;\Rightarrow\; d = 4 \cdot \cos(\alpha)$
+
+      $\alpha$ … Winkel zwischen der Leiter und dem Boden
+      $d$ … Abstand des unteren Endes der Leiter von der Hauswand
+
+      Mindestabstand von der Hauswand: ca. 1,04 m
+      Höchstabstand von der Hauswand: ca. 1,69 m
+    topic: AG 4.1
+    suggested: [topic, range]

@@ -1,0 +1,15 @@
+title: Potenzfunktion
+text: Gegeben ist eine Potenzfunktion $f\colon \mathbb{R} \setminus \{0\} \to \mathbb{R}$ mit $f(x) = \dfrac{a}{x^2}$ mit $a \in \mathbb{R} \setminus \{0\}$.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf die Funktion $f$ auf jeden Fall zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $f\left(\dfrac{1}{a}\right) = 1$
+      - $f(x + 1) = \dfrac{a}{x^2 - 2 \cdot x + 1}$
+      - $f(2 \cdot x) = \dfrac{a}{4 \cdot x^2}$
+      - $f(2 \cdot a) = \dfrac{1}{2 \cdot a}$
+      - $f(-x) = f(x)$
+    correct: [3, 5]
+    topic: FA 3.2
+    suggested: [topic]

@@ -1,0 +1,11 @@
+title: Testaufgaben
+text: Für eine internationale Vergleichsstudie wird eine große Anzahl an Testaufgaben erstellt. Erfahrungsgemäß werden in einem ersten Begutachtungsverfahren aus formalen Gründen 20 % der Aufgaben verworfen. Die restlichen Aufgaben durchlaufen ein zweites Begutachtungsverfahren. Erfahrungsgemäß werden dabei aus inhaltlichen Gründen 10 % der Aufgaben verworfen.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass eine erstellte Aufgabe verworfen wird.
+    type: number
+    sentence: __1__
+    correct: [0.28]
+    solution: |
+      mögliche Vorgehensweise:
+      $0,2 + 0,8 \cdot 0,1 = 0,28$
+    topic: WS 2.3

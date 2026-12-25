@@ -1,0 +1,25 @@
+title: Vektoren
+text: |
+  In der nachstehenden Abbildung sind die vier Punkte $P$, $Q$, $R$ und $S$ sowie die zwei Vektoren $\vec{u}$ und $\vec{v}$ dargestellt.
+
+  ![Gitter ohne Achsen mit vier Punkten und zwei Pfeilen, Lage in Kästchen von P aus gemessen: Q liegt 6 rechts und 4 oberhalb, R liegt 1 rechts und 5 oberhalb, S liegt 13 rechts auf gleicher Höhe. Der Pfeil u beginnt 4 rechts und 1 unterhalb von P und endet 7 rechts und 1 oberhalb von P. Der Pfeil v beginnt 3 oberhalb von P und endet 5 rechts und 2 oberhalb von P.](fig:vektoren)
+figures:
+  vektoren: {page: 6, box: [112, 180, 508, 402]}
+items:
+  - prompt: Ordnen Sie den vier Vektoren jeweils den entsprechenden Ausdruck (aus A bis F) zu.
+    type: match
+    rows:
+      - $\overrightarrow{PQ}$
+      - $\overrightarrow{PR}$
+      - $\overrightarrow{QR}$
+      - $\overrightarrow{PS}$
+    options:
+      - $2 \cdot \vec{u} - \vec{v}$
+      - $2 \cdot \vec{v} - \vec{u}$
+      - $-\vec{v}$
+      - $2 \cdot \vec{v} + \vec{u}$
+      - $2 \cdot \vec{u}$
+      - $2 \cdot \vec{u} + 2 \cdot \vec{v}$
+    correct: [E, A, C, D]
+    topic: AG 3.3
+    suggested: [topic]

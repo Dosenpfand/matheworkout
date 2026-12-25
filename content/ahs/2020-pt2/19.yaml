@@ -1,0 +1,20 @@
+title: Boxplots von Körpergrößen
+text: |
+  Die nachstehenden Boxplots (Kastenschaubilder) stellen für zwei Klassen (4A und 4B) die Verteilung der Körpergröße der Schulkinder der jeweiligen Klasse dar. Beide Klassen werden von gleich vielen Schulkindern besucht.
+
+  ![Zwei Boxplots, Körpergröße in cm, Achsen von 135 bis 175. Ungefähre Werte für 4A: Minimum 140, erstes Quartil 145, Median 152, drittes Quartil 160, Maximum 172. Ungefähre Werte für 4B: Minimum 145, erstes Quartil 150, Median zwischen 160 und 161, drittes Quartil 165, Maximum 169.](fig:boxplots)
+figures:
+  boxplots: {page: 21, box: [98, 194, 518, 405]}
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf jeden Fall zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - In der 4A ist mehr als die Hälfte der Schulkinder kleiner als 150 cm.
+      - In der 4B sind mehr Schulkinder größer als 160 cm als in der 4A.
+      - Die Spannweite der Körpergröße ist in der 4A größer als in der 4B.
+      - Das größte Schulkind der beiden Klassen besucht die 4B.
+      - In der 4A ist 160 cm die häufigste Körpergröße.
+    correct: [2, 3]
+    topic: WS 1.1
+    suggested: [topic]

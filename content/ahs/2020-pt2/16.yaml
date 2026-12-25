@@ -1,0 +1,18 @@
+title: Stammfunktion
+text: |
+  Gegeben ist eine Funktion $f\colon \mathbb{R} \to \mathbb{R},\ x \mapsto f(x)$.
+  Die Funktion $g\colon \mathbb{R} \to \mathbb{R},\ x \mapsto g(x)$ ist eine Stammfunktion von $f$.
+  Für eine Funktion $h\colon \mathbb{R} \to \mathbb{R},\ x \mapsto h(x)$ und $c \in \mathbb{R} \setminus \{0\}$ gilt: $h(x) = g(x) + c$.
+items:
+  - prompt: Geben Sie an, ob $h$ ebenfalls eine Stammfunktion von $f$ ist, und begründen Sie Ihre Entscheidung.
+    type: self_assessed
+    solution: |
+      Ja, $h$ ist ebenfalls eine Stammfunktion von $f$.
+
+      mögliche Begründungen:
+      Zwei differenzierbare Funktionen, die sich nur um eine additive Konstante unterscheiden, haben die gleiche Ableitung.
+
+      *oder:*
+
+      Für alle $x \in \mathbb{R}$ gilt: $h'(x) = g'(x) = f(x)$
+    topic: AN 3.1

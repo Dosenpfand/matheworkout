@@ -1,0 +1,14 @@
+title: Druck und Volumen eines idealen Gases
+text: Bei gleichbleibender Temperatur sind der Druck und das Volumen eines idealen Gases zueinander indirekt proportional. Die Funktion $p$ ordnet dem Volumen $V$ den Druck $p(V)$ zu ($V$ in m³, $p(V)$ in Pascal).
+items:
+  - prompt: |
+      Geben Sie $p(V)$ mit $V \in \mathbb{R}^+$ an, wenn bei einem Volumen von 4 m³ der Druck $50\,000$ Pascal beträgt.
+
+      $p(V) =$ ?
+    type: self_assessed
+    solution: |
+      $p(V) = \dfrac{200\,000}{V}$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+    topic: FA 3.4
+    suggested: [topic]

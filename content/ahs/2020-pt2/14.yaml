@@ -1,0 +1,16 @@
+title: Änderungsraten
+text: |
+  In der nachstehenden Abbildung ist der Graph einer Funktion $f$ im Intervall $[1;\ 7]$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von 0 bis 7, senkrecht f(x) von 0 bis 8. Der Graph von f beginnt in (1|1), verläuft ungefähr durch (2|0,6), (2,5|0,5), (3|0,6), (4|1), (5|1,9) und (6|3,2) und endet in (7|5).](fig:graph)
+figures:
+  graph: {page: 16, box: [198, 161, 420, 398]}
+  loesung: {from: LO, page: 17, box: [198, 160, 420, 400]}
+items:
+  - prompt: Zeichnen Sie in der obigen Abbildung denjenigen Punkt $P$ des Graphen von $f$ ein, in dem für die Funktion $f$ der Differenzialquotient dem Differenzenquotienten im Intervall $[1;\ 7]$ entspricht.
+    type: self_assessed
+    solution: |
+      ![Der Punkt P = (4|1) liegt auf dem Graphen von f. Die Tangente in P ist parallel zur ebenfalls eingezeichneten Strecke von (1|1) nach (7|5).](fig:loesung)
+
+      *$P$ muss ein Punkt auf dem Graphen von $f$ sein und die $x$-Koordinate von $P$ muss im Intervall $[3,5;\ 4,5]$ liegen.*
+    topic: AN 1.3

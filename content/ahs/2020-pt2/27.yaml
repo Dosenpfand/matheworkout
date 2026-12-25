@@ -1,0 +1,140 @@
+title: Bevölkerungswachstum in Afrika
+text: Afrika hatte Ende 2018 eine Bevölkerung von ca. 1,3 Milliarden Menschen und verzeichnet derzeit das stärkste Bevölkerungswachstum aller Kontinente.
+figures:
+  alterspyramide: {page: 31, box: [160, 318, 475, 584]}
+  prognose: {page: 32, box: [82, 93, 560, 294]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Abbildung zeigt die Alterspyramide der afrikanischen Bevölkerung im Kalenderjahr 2018.
+      Der Alterspyramide ist z. B. zu entnehmen, dass im Kalenderjahr 2018 galt: 4,5 % der afrikanischen Bevölkerung sind Männer mit einem Lebensalter von 20 bis 24 Jahren und 4,4 % der afrikanischen Bevölkerung sind Frauen mit einem Lebensalter von 20 bis 24 Jahren. Unter *Lebensalter* versteht man die Anzahl vollendeter Lebensjahre.
+
+      ![Alterspyramide mit Balken für Männer (links) und Frauen (rechts), Anteile an der Bevölkerung in % für Männer und Frauen: 0–4 Jahre: 7,7 und 7,5; 5–9: 6,9 und 6,7; 10–14: 6,0 und 5,8; 15–19: 5,2 und 5,1; 20–24: 4,5 und 4,4; 25–29: 4,0 und 3,9; 30–34: 3,5 und 3,5; 35–39: 2,9 und 2,9; 40–44: 2,3 und 2,3; 45–49: 1,9 und 1,9; 50–54: 1,5 und 1,6; 55–59: 1,2 und 1,3; 60–64: 0,9 und 1,0; 65–69: 0,7 und 0,8; 70–74: 0,4 und 0,5; 75–79: 0,3 und 0,3; 80–84: 0,1 und 0,2; 85–89: 0,1 und 0,1; 90–94, 95–99 und 100+: jeweils 0,0 und 0,0.](fig:alterspyramide)
+
+      *Datenquelle: https://www.populationpyramid.net/de/afrika/2018 [10.05.2019].*
+
+      Nehmen Sie modellhaft an, dass in jeder Altersklasse die einzelnen Lebensalter gleich häufig auftreten.
+    prompt: Bestimmen Sie anhand der Alterspyramide den Median $m$ des Lebensalters der afrikanischen Bevölkerung im Kalenderjahr 2018.
+    type: number
+    sentence: $m =$ __1__ Jahre
+    correct: [19]
+    topic: WS 1.3
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie die Anzahl an Afrikanerinnen und Afrikanern an, die im Kalenderjahr 2018 jünger als $m$ Jahre waren.
+    type: number
+    sentence: __1__ Millionen Menschen
+    correct: [634..637]
+    solution: |
+      Aufgrund der Annahme, dass in jeder Altersklasse die einzelnen Lebensalter gleich häufig auftreten, sind 4,16 % der afrikanischen Bevölkerung im Kalenderjahr 2018 Männer im Alter von 15 bis 18 Jahren und 4,08 % der afrikanischen Bevölkerung im Kalenderjahr 2018 Frauen im Alter von 15 bis 18 Jahren.
+
+      7,7 % + 7,5 % + 6,9 % + 6,7 % + 6,0 % + 5,8 % + 4,16 % + 4,08 % = 48,84 %
+
+      $1,3 \cdot 10^9 \cdot 0,4884 = 6,3492 \cdot 10^8 \approx 635$ Millionen Menschen
+    topic: WS 1.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die nachstehende Abbildung zeigt die prognostizierte Bevölkerungsentwicklung (Angaben in Millionen) im Zeitraum von 2010 bis 2050 in ausgewählten afrikanischen Ländern.
+
+      ![Säulendiagramm, senkrecht die Bevölkerung in Millionen, je Land eine Säule für 2010 und eine für 2050. Beschriftete Werte für 2010 und 2050: Ägypten 84,5 und 129,5; Tansania 45 und 109,5; Uganda 33,8 und 91,3; Sudan 43,2 und 75,9; Niger 15,9 und 58,2; Südafrika 50,5 und 56,8; Algerien 35,4 und 49,6; Marokko 32,4 und 42,6; Burkina Faso 16,3 und 40,8; Malawi 15,7 und 36,6.](fig:prognose)
+
+      *Datenquelle: https://de.statista.com/statistik/daten/studie/159204/umfrage/prognose-zur-bevoelkerungsentwicklung-in-afrika-bis-2050/ [10.05.2019].*
+    prompt: Geben Sie von den zehn angeführten Ländern dasjenige Land an, das laut Prognose im Zeitraum von 2010 bis 2050 am stärksten zum absoluten Bevölkerungswachstum in Afrika beitragen wird.
+    type: self_assessed
+    solution: Tansania
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie von den zehn angeführten Ländern dasjenige Land an, in dem laut Prognose im Zeitraum von 2010 bis 2050 das stärkste relative Bevölkerungswachstum erfolgt.
+    type: self_assessed
+    solution: Niger
+    topic: AN 1.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die nachstehende Tabelle zeigt die Bevölkerungsentwicklung in Nigeria im Zeitraum von 1980 bis 2010.
+
+      | Kalenderjahr | 1980 | 1990 | 2000 | 2010 |
+      |:---|:---:|:---:|:---:|:---:|
+      | Bevölkerungszahl in Millionen | 73,5 | 95,3 | 122,4 | 158,6 |
+    prompt: Zeigen Sie anhand der Tabelle, dass die Bevölkerungszahl im Zeitraum von 1980 bis 2010 annähernd exponentiell zugenommen hat.
+    type: self_assessed
+    solution: |
+      mögliche Begründungen:
+
+      Die (mittleren) jährlichen Wachstumsraten sind im Zeitraum von 1980 bis 2010 annähernd konstant:
+      1980 bis 1990: ca. 2,6 %
+      1990 bis 2000: ca. 2,5 %
+      2000 bis 2010: ca. 2,6 %
+
+      *oder:*
+
+      Die prozentuellen Wachstumsraten sind in den 10-Jahres-Zeiträumen von 1980 bis 2010 annähernd konstant:
+      1980 bis 1990: ca. 30 %
+      1990 bis 2000: ca. 28 %
+      2000 bis 2010: ca. 30 %
+
+      *oder:*
+
+      Die gegebenen Daten können gut mit einer Exponentialfunktion $N$ mit der Gleichung $N(t) = N_0 \cdot 1,026^t$ beschrieben werden. Die Funktionswerte weichen nur geringfügig von den Tabellenwerten ab.
+    topic: FA 5.1
+    suggested: [topic]
+  - id: c2
+    text: Nehmen Sie an, dass die Bevölkerungszahl von Nigeria weiterhin in dieser Art exponentiell wachsen wird.
+    prompt: Geben Sie unter Verwendung der Daten aus den beiden Kalenderjahren 2000 und 2010 an, in welchem Kalenderjahr die Bevölkerungszahl Nigerias erstmals mehr als 360 Millionen betragen wird.
+    type: number
+    sentence: "Kalenderjahr: __1__"
+    correct: [2041..2042]
+    solution: |
+      $360 = 122,4 \cdot 1,0262...^t \;\Rightarrow\; t = 41,6... \approx 42$
+
+      Unter dieser Annahme wird im Kalenderjahr 2042 die Bevölkerungszahl Nigerias erstmals mehr als 360 Millionen betragen.
+
+      *Auch das Kalenderjahr 2041 ist als richtig zu werten.*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die nachstehende Tabelle zeigt, wie sich die durchschnittliche Lebenserwartung der afrikanischen Bevölkerung seit 1953 entwickelt hat.
+
+      | Kalenderjahr | durchschnittliche Lebenserwartung in Jahren |
+      |:---:|:---:|
+      | 1953 | 37,5 |
+      | 1958 | 40,0 |
+      | 1963 | 42,3 |
+      | 1968 | 44,4 |
+      | 1973 | 46,6 |
+      | 1978 | 48,7 |
+      | 1983 | 50,5 |
+      | 1988 | 51,7 |
+      | 1993 | 51,7 |
+      | 1998 | 52,3 |
+      | 2003 | 53,7 |
+      | 2008 | 57,0 |
+      | 2013 | 60,2 |
+      | 2018 | 62,4 |
+    prompt: Berechnen Sie die mittlere jährliche Zunahme $k$ der durchschnittlichen Lebenserwartung im Zeitraum von 1953 bis 2018.
+    type: number
+    sentence: $k =$ __1__ Lebensjahre pro Kalenderjahr
+    correct: [0.38..0.384]
+    solution: $k = \dfrac{62,4 - 37,5}{65} = 0,3830... \;\Rightarrow\; k \approx 0,383$ Lebensjahre pro Kalenderjahr
+    topic: AN 1.3
+    suggested: [topic, range]
+  - id: d2
+    text: |
+      Es wird angenommen, dass die durchschnittliche Lebenserwartung in Afrika nach dem Kalenderjahr 2018 konstant pro Jahr um den berechneten Wert $k$ zunimmt.
+      Im Kalenderjahr 2018 betrug die durchschnittliche Lebenserwartung in Europa 78,5 Jahre.
+    prompt: Geben Sie an, in welchem Kalenderjahr die durchschnittliche Lebenserwartung in Afrika unter dieser Annahme den Wert für Europa im Kalenderjahr 2018 erreichen würde.
+    type: number
+    sentence: "Kalenderjahr: __1__"
+    correct: [2058..2061]
+    solution: |
+      $62,4 + t \cdot 0,3830... = 78,5$
+      $t = 42,028... \approx 42,03$
+
+      Unter dieser Annahme wird im Kalenderjahr 2060 in Afrika die durchschnittliche Lebenserwartung den Wert 78,5 Jahre erreichen.
+
+      *Auch die Kalenderjahre 2058, 2059 und 2061 sind als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]

@@ -1,0 +1,17 @@
+title: Bakterienkultur
+text: |
+  Es wird die Anzahl der Bakterien in einer Bakterienkultur in Abhängigkeit von der Zeit $t$ untersucht. Die Anzahl der Bakterien in dieser Bakterienkultur nimmt jede Minute um den gleichen Prozentsatz zu.
+  In den unten stehenden Gleichungen ist $N(t)$ die Anzahl der Bakterien in dieser Bakterienkultur zum Zeitpunkt $t$ (in Minuten) und $k \in (0;\ 1)$ eine reelle Zahl.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Gleichungen an.
+    type: choice
+    pick: 2
+    options:
+      - $N(t + 1) - N(t) = -k \cdot N(t)$
+      - $N(t + 1) - N(t) = k$
+      - $N(t + 1) - N(t) = k \cdot N(t)$
+      - $N(t + 1) = k \cdot N(t)$
+      - $N(t + 1) = N(t) \cdot (1 + k)$
+    correct: [3, 5]
+    topic: AN 1.4
+    suggested: [topic]

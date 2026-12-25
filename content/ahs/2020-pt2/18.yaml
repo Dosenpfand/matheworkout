@@ -1,0 +1,16 @@
+title: Geschwindigkeitsfunktion
+text: |
+  Die Funktion $v$ mit $v(t) = 0,5 \cdot t + 2$ ordnet für einen Körper jedem Zeitpunkt $t$ die Geschwindigkeit $v(t)$ zu ($t$ in s, $v(t)$ in m/s).
+
+  Folgende Berechnung wird durchgeführt:
+
+  $\displaystyle\int_1^5 (0,5 \cdot t + 2)\,\mathrm{d}t = 14$
+items:
+  - prompt: Formulieren Sie mit Bezug auf die Bewegung des Körpers eine Fragestellung, die mit der durchgeführten Berechnung beantwortet werden kann.
+    type: self_assessed
+    solution: |
+      mögliche Fragestellung:
+      Welche Wegstrecke legt der Körper im Zeitintervall von $t_1 = 1$ s bis $t_2 = 5$ s zurück?
+
+      *Der Bezug auf die Bewegung des Körpers muss gegeben sein.*
+    topic: AN 4.3

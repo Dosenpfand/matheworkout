@@ -1,0 +1,16 @@
+title: Schätzwert für eine Wahrscheinlichkeit
+text: |
+  Bei einem Würfel mit den Augenzahlen 1, 2, 3, 4, 5 und 6 ist eine Ecke beschädigt. Deswegen wird angenommen, dass die Wahrscheinlichkeit, eine bestimmte Augenzahl zu werfen, nicht für alle Augenzahlen gleich hoch ist.
+  Jemand hat mit dem Würfel zwei Wurfserien mit jeweils 50 Würfen durchgeführt und die absoluten Häufigkeiten der auftretenden Augenzahlen aufgezeichnet. In der nachstehenden Tabelle sind diese Aufzeichnungen zusammengefasst.
+
+  | Augenzahl | 1 | 2 | 3 | 4 | 5 | 6 |
+  |:---|:---:|:---:|:---:|:---:|:---:|:---:|
+  | Häufigkeit in Wurfserie 1 | 7 | 8 | 7 | 10 | 8 | 10 |
+  | Häufigkeit in Wurfserie 2 | 6 | 9 | 7 | 9 | 10 | 9 |
+items:
+  - prompt: Geben Sie anhand der Ergebnisse der beiden Wurfserien einen Schätzwert für die Wahrscheinlichkeit $p$ (in %) an, mit diesem Würfel die Augenzahl 6 zu werfen.
+    type: number
+    sentence: $p =$ __1__ %
+    correct: [19]
+    topic: WS 2.2
+    suggested: [topic]

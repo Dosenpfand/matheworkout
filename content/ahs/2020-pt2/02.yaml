@@ -1,0 +1,9 @@
+title: Wirkstoff
+text: Ein bestimmtes Medikament wird in flüssiger Form eingenommen. Es beinhaltet pro Milliliter Flüssigkeit 30 Milligramm eines Wirkstoffs. Martin nimmt 85 Milliliter dieses Medikaments ein. Vom Wirkstoff gelangen 10 % in seinen Blutkreislauf.
+items:
+  - prompt: Geben Sie an, wie viel Milligramm dieses Wirkstoffs in Martins Blutkreislauf gelangen.
+    type: number
+    sentence: Es gelangen __1__ Milligramm des Wirkstoffs in Martins Blutkreislauf.
+    correct: [255]
+    topic: AG 2.1
+    suggested: [topic]

@@ -1,0 +1,67 @@
+title: Solarthermie-Anlagen
+text: Bei Solarthermie-Anlagen wird die Sonnenstrahlung von sogenannten *Solarmodulen* in Wärme umgewandelt. Diese Wärme kann beispielsweise zur Warmwassererzeugung oder zur Heizung von Gebäuden verwendet werden.
+figures:
+  solarmodul: {page: 27, box: [180, 348, 460, 505]}
+items:
+  - id: a1
+    text: |
+      Ein Solarmodul einer Solarthermie-Anlage mit der Länge $l$ schließt mit dem waagrechten Erdboden den Winkel $\varphi$ ein. Dieser Winkel $\varphi$ wird durch eine Stütze mit variabler Länge $s$ so verändert, dass das Solarmodul mit den Sonnenstrahlen einen rechten Winkel einschließt.
+
+      Die Sonnenstrahlen treffen unter dem Winkel $\varepsilon$ auf den Erdboden auf.
+
+      Die Situation ist in der nachstehenden Abbildung modellhaft dargestellt.
+
+      ![Dreieck auf dem waagrechten Erdboden. Die untere Seite auf dem Boden hat die Länge l. Vom rechten Eckpunkt führt das Solarmodul, ebenfalls mit der Länge l, schräg nach links oben. Die Stütze s verbindet das obere Ende des Solarmoduls mit dem linken Eckpunkt am Boden. Am rechten Eckpunkt liegen von links nach rechts drei Winkel nebeneinander: φ zwischen Erdboden und Solarmodul, ein rechter Winkel zwischen Solarmodul und Sonnenstrahl und ε zwischen Sonnenstrahl und Erdboden. Die Sonnenstrahlen sind parallele Pfeile von rechts oben nach links unten.](fig:solarmodul)
+    prompt: |
+      Geben Sie eine Formel an, mit der $s$ unter Verwendung von $l$ und $\varepsilon$ berechnet werden kann.
+
+      $s =$ ?
+    type: self_assessed
+    solution: |
+      $s = 2 \cdot l \cdot \sin\left(\dfrac{90° - \varepsilon}{2}\right)$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]
+  - id: a2
+    text: Das oben abgebildete Solarmodul hat die Länge $l = 1\,666$ mm. Bei diesem Solarmodul nimmt der Winkel $\varepsilon$ im Laufe eines bestimmten Tages Werte von 14° bis 65° an.
+    prompt: Geben Sie den maximalen Wert von $s$ an.
+    type: number
+    sentence: "maximaler Wert von $s$: __1__ mm"
+    correct: [2050..2052]
+    solution: |
+      $2 \cdot 1\,666 \cdot \sin\left(\dfrac{90° - 14°}{2}\right) = 2\,051,3... \approx 2\,051$
+
+      maximaler Wert von $s$: ca. $2\,051$ mm
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Leistung einer bestimmten Solarthermie-Anlage an einem wolkenfreien Tag wird durch die Funktion $P$ modelliert. Dabei gilt:
+
+      $P(t) = 0,0136 \cdot a^3 \cdot t^4 - 0,272 \cdot a^2 \cdot t^3 + 1,36 \cdot a \cdot t^2$
+
+      $t$ … Zeit in h, die seit dem Sonnenaufgang ($t = 0$) vergangen ist
+      $P(t)$ … Leistung in kW zur Zeit $t$
+      $a$ … Parameter
+
+      Beim Sonnenaufgang und beim Sonnenuntergang beträgt die Leistung der Solarthermie-Anlage 0 kW. Zwischen Sonnenaufgang und Sonnenuntergang nimmt die Funktion $P$ positive Werte an.
+    prompt: Ermitteln Sie für diese Solarthermie-Anlage den Wert des Parameters $a$ für einen bestimmten wolkenfreien Tag, an dem die Sonne um 7:08 Uhr aufgeht und um 18:38 Uhr untergeht.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.86..0.87]
+    solution: Mit $P(11,5) = 0$ erhält man den Parameter $a = \dfrac{20}{23}$.
+    topic: FA 4.4
+    suggested: [topic, range]
+  - id: b2
+    text: Die Arbeit, die von der Solarthermie-Anlage zwischen den zwei Zeitpunkten $t_1$ und $t_2$ verrichtet wird, ist $\displaystyle\int_{t_1}^{t_2} P(t)\,\mathrm{d}t$.
+    prompt: Berechnen Sie die an diesem Tag von der Solarthermie-Anlage verrichtete Arbeit (in kWh).
+    type: number
+    sentence: __1__ kWh
+    correct: [59.8..60.1]
+    solution: |
+      $\displaystyle\int_0^{11,5} P(t)\,\mathrm{d}t = 59,9... \approx 60$
+
+      Die an diesem Tag von der Solarthermie-Anlage verrichtete Arbeit beträgt ca. 60 kWh.
+    topic: AN 4.3
+    suggested: [topic, range]

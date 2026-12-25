@@ -1,0 +1,11 @@
+title: Bewegung eines Körpers
+text: Ein Körper bewegt sich geradlinig mit einer konstanten Geschwindigkeit von 8 m/s und legt dabei 100 m zurück.
+items:
+  - prompt: Interpretieren Sie die Lösung der Gleichung $8 \cdot x - 100 = 0$ im gegebenen Kontext.
+    type: self_assessed
+    solution: |
+      mögliche Interpretation:
+      Die Lösung der Gleichung gibt die Zeit (in s) an, die der Körper für diese Bewegung benötigt.
+
+      *Die Einheit „s“ muss nicht angeführt sein.*
+    topic: AG 2.2

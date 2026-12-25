@@ -1,0 +1,20 @@
+title: Geraden in ℝ²
+text: |
+  Für die zwei Geraden $g$ und $h$ in $\mathbb{R}^2$ gilt:
+
+  - Die Gerade $g$ mit dem Richtungsvektor $\vec{g}$ hat den Normalvektor $\overrightarrow{n_g}$.
+  - Die Gerade $h$ mit dem Richtungsvektor $\vec{h}$ hat den Normalvektor $\overrightarrow{n_h}$.
+  - Die Geraden $g$ und $h$ stehen normal aufeinander.
+items:
+  - prompt: Kreuzen Sie die beiden Bedingungen an, die auf jeden Fall gelten.
+    type: choice
+    pick: 2
+    options:
+      - $\overrightarrow{n_g} \cdot \vec{h} = 0$
+      - $\overrightarrow{n_g} \cdot \overrightarrow{n_h} = 0$
+      - $\vec{g} = r \cdot \vec{h}$ mit $r \in \mathbb{R} \setminus \{0\}$
+      - $\vec{g} = r \cdot \overrightarrow{n_h}$ mit $r \in \mathbb{R} \setminus \{0\}$
+      - $\vec{g} \cdot \overrightarrow{n_h} = 0$
+    correct: [2, 4]
+    topic: AG 3.5
+    suggested: [topic]

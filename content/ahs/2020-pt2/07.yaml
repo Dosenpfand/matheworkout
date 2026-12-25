@@ -1,0 +1,23 @@
+title: Graph einer Polynomfunktion
+text: |
+  Eine Polynomfunktion $f\colon [-3;\ 3] \to \mathbb{R},\ x \mapsto f(x)$ hat folgende Eigenschaften:
+
+  - Der Graph von $f$ ist symmetrisch bezüglich der senkrechten Achse.
+  - Die Funktion $f$ hat im Punkt $(2 \mid 1)$ ein lokales Minimum.
+  - Der Graph von $f$ schneidet die senkrechte Achse im Punkt $(0 \mid 3)$.
+figures:
+  achsen: {page: 9, box: [215, 302, 405, 582]}
+  loesung: {from: LO, page: 10, box: [215, 194, 405, 475]}
+items:
+  - prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen einer solchen Funktion $f$ im Intervall $[-3;\ 3]$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter, waagrecht x von −3 bis 3, senkrecht f(x) von −5 bis 5.](fig:achsen)
+    type: self_assessed
+    solution: |
+      möglicher Graph:
+
+      ![Der Graph von f ist w-förmig und symmetrisch zur senkrechten Achse. Er beginnt ungefähr bei (−3|4), fällt bis zum Tiefpunkt (−2|1), steigt bis zum Hochpunkt (0|3), fällt bis zum Tiefpunkt (2|1) und steigt bis ungefähr (3|4).](fig:loesung)
+
+      *Die in der Angabe angeführten Eigenschaften müssen klar erkennbar sein.*
+    topic: FA 1.5

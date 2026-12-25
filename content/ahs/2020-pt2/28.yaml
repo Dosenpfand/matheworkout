@@ -1,0 +1,80 @@
+title: Sicherheitskontrolle
+text: |
+  Beim Einlass in ein bestimmtes Stadion findet bei einer Veranstaltung eine maximal dreistufige Sicherheitskontrolle bei Personen statt, um mitgeführte Gegenstände zu kontrollieren und unzulässige Gegenstände zu erfassen. Liefert die erste Stufe dieser Sicherheitskontrolle kein eindeutiges Ergebnis, dann wird die zweite Stufe der Sicherheitskontrolle durchgeführt. Liegt dann noch immer kein eindeutiges Ergebnis vor, kommt die dritte Stufe der Sicherheitskontrolle zum Einsatz.
+
+  Die erste und die zweite Stufe der Sicherheitskontrolle dauern jeweils 15 s, die dritte Stufe dauert 300 s. Ein eindeutiges Ergebnis liefert dabei die erste Stufe mit einer Wahrscheinlichkeit von 90 %, die zweite Stufe mit einer Wahrscheinlichkeit von 60 %.
+items:
+  - id: a1
+    text: Die Zufallsvariable $X$ beschreibt die Dauer $d$ (in s) der Sicherheitskontrolle bei einer Person. Wartezeiten, die eventuell auftreten können, werden nicht berücksichtigt.
+    prompt: |
+      Ergänzen Sie in der nachstehenden Tabelle die Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$.
+
+      | $d$ (aufsteigend) | $d_1$ | $d_2$ | $d_3$ |
+      |:---|:---:|:---:|:---:|
+      | $P(X = d)$ | $P(X = d_1)$ | $P(X = d_2)$ | $P(X = d_3)$ |
+    type: number
+    sentence: |
+      $d_1 =$ __1__ und $P(X = d_1) =$ __2__
+      $d_2 =$ __3__ und $P(X = d_2) =$ __4__
+      $d_3 =$ __5__ und $P(X = d_3) =$ __6__
+    correct: [15, 0.9, 30, 0.06, 330, 0.04]
+    solution: |
+      | $d$ | 15 | 30 | 330 |
+      |:---|:---:|:---:|:---:|
+      | $P(X = d)$ | $0,9$ | $0,1 \cdot 0,6 = 0,06$ | $0,1 \cdot 0,4 = 0,04$ |
+    topic: WS 3.1
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie den Erwartungswert $E(X)$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [28.5]
+    solution: $E(X) = 15 \cdot 0,9 + 30 \cdot 0,06 + 330 \cdot 0,04 = 28,5$
+    topic: WS 3.1
+    suggested: [topic]
+  - id: b1
+    text: Der Wert $p$ gibt die Wahrscheinlichkeit an, dass eine Person einen unzulässigen Gegenstand mit sich führt. Die Wahrscheinlichkeit, dass von 2 zufällig und unabhängig voneinander ausgewählten Personen beide einen unzulässigen Gegenstand mit sich führen, beträgt 10 %.
+    prompt: Berechnen Sie die Wahrscheinlichkeit $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.31..0.32]
+    solution: $p^2 = 0,1 \;\Rightarrow\; p = 0,31622... \approx 0,3162$
+    topic: WS 2.3
+    suggested: [range]
+  - id: b2
+    prompt: Ermitteln Sie die Wahrscheinlichkeit, dass von 10 zufällig und unabhängig voneinander ausgewählten Personen mindestens 5 Personen einen unzulässigen Gegenstand mit sich führen.
+    type: number
+    sentence: __1__
+    correct: [0.179..0.18]
+    solution: |
+      $Y$ … Anzahl der Personen, die einen unzulässigen Gegenstand mit sich führen
+      $Y$ ist binomialverteilt mit $n = 10$, $p = 0,31622...$
+      $P(Y \geq 5) = 0,1794... \approx 0,179$
+    topic: WS 3.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die momentane Änderungsrate der Anzahl der Personen im Stadion kann mithilfe der Funktion $A$ mit $A(t) = a \cdot t^2 + b \cdot t + c$ mit $a, b, c \in \mathbb{R}$ und $0 \leq t \leq 90$ in Abhängigkeit von der Zeit $t$ beschrieben werden, wobei zum Zeitpunkt $t = 0$ der Einlass ins Stadion beginnt ($t$ in Minuten, $A(t)$ in Personen pro Minute).
+
+      Zum Zeitpunkt $t = 0$ kommt keine Person ins Stadion, 45 min nach Einlassbeginn kommen 15 Personen pro Minute ins Stadion. Zu diesem Zeitpunkt ist die momentane Änderungsrate der Anzahl der ins Stadion kommenden Personen pro Minute am größten.
+    prompt: Berechnen Sie die Werte von $a$, $b$ und $c$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [-0.0075..-0.0074, 0.66..0.67, 0]
+    solution: |
+      $A(0) = 0,\ A(45) = 15,\ A'(45) = 0$
+
+      $a = -\dfrac{1}{135},\ b = \dfrac{2}{3},\ c = 0$
+    topic: AN 3.3
+    suggested: [topic, range]
+  - id: c2
+    prompt: Geben Sie die Anzahl der Personen an, die insgesamt bis zum Zeitpunkt $t = 90$ ins Stadion gekommen sind.
+    type: number
+    sentence: __1__ Personen
+    correct: [900]
+    solution: $\displaystyle\int_0^{90} A(t)\,\mathrm{d}t = 900$
+    topic: AN 4.3
+    suggested: [topic]
