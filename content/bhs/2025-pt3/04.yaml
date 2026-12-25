@@ -1,0 +1,53 @@
+title: Kleingarten
+figures:
+  grundstueck: {page: 10, box: [195, 178, 450, 352]}
+  haus: {page: 11, box: [155, 92, 485, 315]}
+items:
+  - id: a1
+    text: |
+      Das Grundstück eines Kleingartens ist durch drei gerade Strecken begrenzt. Die vierte Seite kann durch den Graphen der Funktion $f$ beschrieben werden.
+      (Siehe nachstehende nicht maßstabgetreue Abbildung in der Ansicht von oben.)
+
+      ![Koordinatensystem mit x und y in m. Das Grundstück hat die Eckpunkte P = (2|2), Q = (26|9), R = (26|19) und S = (2|17). Die Seiten PS, SR und QR sind gerade; unten verbindet der gekrümmte Graph von f die Punkte P und Q.](fig:grundstueck)
+
+      Es soll der Flächeninhalt des Grundstücks berechnet werden.
+    prompt: Kreuzen Sie denjenigen Ausdruck an, mit dem der Flächeninhalt des Grundstücks berechnet werden kann.
+    type: choice
+    pick: 1
+    options:
+      - $\displaystyle\int_2^{26} f(x)\, \mathrm{d}x + \dfrac{17 \cdot 24}{2}$
+      - $15 \cdot 24 + \dfrac{2 \cdot 24}{2} - \displaystyle\int_2^{17} f(x)\, \mathrm{d}x$
+      - $16 \cdot 24 - \displaystyle\int_2^{26} f(x)\, \mathrm{d}x$
+      - $17 \cdot 24 + \dfrac{2 \cdot 24}{2} - \displaystyle\int_2^{26} f(x)\, \mathrm{d}x$
+      - $18 \cdot 24 - \displaystyle\int_2^9 f(x)\, \mathrm{d}x - \dfrac{2 \cdot 24}{2}$
+    correct: [4]
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Es wird ein Haus für eine Kleingartensiedlung geplant. In der nachstehenden nicht maßstabgetreuen Abbildung ist das Haus modellhaft in der Ansicht von vorne dargestellt.
+
+      ![Symmetrische Hausfront aus drei Teilen übereinander: unten ein Rechteck mit der Höhe 2,5 m; darüber ein Trapez mit den Schenkeln 2,47 m, den unteren Innenwinkeln α und waagrechter, strichlierter Ober- und Unterseite; ganz oben ein Dreieck mit den Dachseiten 2,54 m, die mit der Waagrechten den Winkel γ einschließen. Der Winkel β liegt an den oberen Ecken des Trapezes innen zwischen dem Schenkel und der Dachseite. Die Höhe des ganzen Hauses ist h.](fig:haus)
+
+      Es gilt: $\alpha = 65°$ und $\beta = 130°$
+    prompt: "Zeigen Sie, dass für den Winkel $\\gamma$ gilt: $\\gamma = 15°$"
+    type: self_assessed
+    solution: |
+      $\gamma = \beta - 90° - (90° - \alpha) = 15°$
+
+      *oder:*
+
+      $2 \cdot \alpha + 2 \cdot (\beta - \gamma) = 360°$
+      $\gamma = 15°$
+    topic: "2.5"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie die Höhe $h$ des Hauses.
+    type: number
+    sentence: $h =$ __1__ m
+    correct: [5.39..5.4]
+    solution: |
+      $h = 2,5 + 2,47 \cdot \sin(65°) + 2,54 \cdot \sin(15°) = 5,39...$
+      Die Höhe $h$ beträgt rund 5,4 m.
+    topic: "2.12"
+    suggested: [topic, range]

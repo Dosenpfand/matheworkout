@@ -1,0 +1,71 @@
+title: Grafikkarte
+text: Grafikkarten sind Bestandteile von Computern, deren Leistungsfähigkeit besonders bei Computerspielen sehr wichtig ist.
+figures:
+  dichte: {page: 12, box: [195, 256, 445, 392]}
+  flaeche: {page: 12, box: [104, 614, 298, 695]}
+  strecke: {page: 12, box: [104, 700, 298, 824]}
+items:
+  - id: a1
+    text: |
+      Die Bildfrequenz mit der Einheit *frames per second* (FPS) gibt an, wie oft eine Grafikkarte pro Sekunde ein neues Bild erzeugen kann.
+      Die Bildfrequenz einer bestimmten Grafikkarte bei einer bestimmten Anwendung wird durch die normalverteilte Zufallsvariable $X$ modelliert.
+      Der Graph der zugehörigen Dichtefunktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![Glockenförmiger Graph über der Bildfrequenz von 50 bis 130 FPS. Eingezeichnet sind der Hochpunkt bei 90 FPS und ein Wendepunkt bei 80 FPS.](fig:dichte)
+    prompt: Lesen Sie aus der obigen Abbildung den Erwartungswert $\mu$ und die Standardabweichung $\sigma$ ab.
+    type: number
+    sentence: |
+      $\mu =$ __1__ FPS
+      $\sigma =$ __2__ FPS
+    correct: [90, 10]
+    topic: "5.6"
+    suggested: [topic]
+  - id: a2
+    text: Eine wichtige Kenngröße von Grafikkarten ist das sogenannte *0,1 % low*, das ist die Bildfrequenz, die in 0,1 % der Fälle unterschritten wird.
+    prompt: Berechnen Sie für diese Grafikkarte das *0,1 % low* bei dieser Anwendung.
+    type: number
+    sentence: __1__ FPS
+    correct: [59..59.1]
+    solution: |
+      $P(X < a) = 0,001$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 59,09...$
+      Das *0,1 % low* beträgt rund 59,1 FPS.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: a3
+    prompt: Ordnen Sie der markierten Fläche bzw. Strecke jeweils die richtige Beschreibung aus A bis D zu.
+    type: match
+    rows:
+      - "![Glockenförmiger Graph über der Bildfrequenz mit dem Hochpunkt bei 90 FPS. Grau markiert ist die Fläche unter dem Graphen links von 80 FPS.](fig:flaeche)"
+      - "![S-förmiger Graph über der Bildfrequenz; die senkrechte Achse zeigt die Wahrscheinlichkeit von 0 bis 1. Bei 80 FPS ist die senkrechte Strecke vom Graphen (etwa 0,16) hinauf bis zum Wert 1 markiert.](fig:strecke)"
+    options:
+      - Wahrscheinlichkeit, dass die Bildfrequenz größer als 80 FPS ist
+      - Wahrscheinlichkeit, dass die Bildfrequenz kleiner als 80 FPS ist
+      - Wahrscheinlichkeit, dass die Bildfrequenz gleich 80 FPS ist
+      - Wahrscheinlichkeit, dass die Bildfrequenz nicht gleich 80 FPS ist
+    correct: [B, A]
+    topic: "5.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei starker Beanspruchung erwärmen sich Grafikkarten schnell.
+
+      Die Temperatur einer bestimmten Grafikkarte in Abhängigkeit von der Zeit kann näherungsweise durch die Funktion $T$ beschrieben werden.
+
+      $T(t) = -28 \cdot 0,94^t + 75 \quad$ mit $\quad t \geq 0$
+      $t$ … Zeit in s mit $t = 0$ für den Beginn der Erwärmung
+      $T(t)$ … Temperatur der Grafikkarte zur Zeit $t$ in °C
+    prompt: Berechnen Sie, nach welcher Zeit die Grafikkarte eine Temperatur von 70 °C erreicht.
+    type: number
+    sentence: __1__ s
+    correct: [27.8..28]
+    solution: |
+      $T(t) = 70$ *oder* $-28 \cdot 0,94^t + 75 = 70$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 27,8...$
+      Die Grafikkarte erreicht eine Temperatur von 70 °C nach rund 28 s.
+    topic: "2.10"
+    suggested: [topic, range]

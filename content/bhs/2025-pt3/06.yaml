@@ -1,0 +1,106 @@
+title: Island
+figures:
+  bank: {page: 16, box: [230, 92, 410, 324]}
+  verlauf: {page: 16, box: [170, 388, 468, 485]}
+items:
+  - id: a1
+    text: |
+      Am Strand von Dritvík findet man sogenannte *Kraftsteine*. Sie wurden zum Kräftemessen verwendet und hatten besondere Namen.
+
+      | Name des Kraftsteins | *Brauchbarer* | *Halbstarker* | *Ganzstarker* |
+      |:---|:---:|:---:|:---:|
+      | Masse | 54 kg | 100 kg | 154 kg |
+
+      Wollte man sich früher um einen Platz als Fischer auf einem Boot bewerben, so musste man zumindest den Kraftstein *Brauchbarer* um etwa 80 cm anheben können.
+
+      Die dabei verrichtete Arbeit kann mit der nachstehenden Formel berechnet werden.
+
+      $W = m \cdot g \cdot h \quad$ mit $\quad g = 9,81\ \text{m/s}^2$
+      $W$ … verrichtete Arbeit in Joule (J)
+      $m$ … Masse des Kraftsteins in kg
+      $h$ … Höhe, um die der Kraftstein angehoben wird, in m
+
+      Der Kraftstein *Brauchbarer* wird um 80 cm angehoben.
+    prompt: Berechnen Sie die dabei verrichtete Arbeit.
+    type: number
+    sentence: $W =$ __1__ J
+    correct: [423.7..424]
+    solution: |
+      $W = 54 \cdot 9,81 \cdot 0,8 = 423,792$
+      Die dabei verrichtete Arbeit beträgt rund 423,8 J.
+    topic: "2.6"
+    suggested: [topic, range]
+  - id: a2
+    text: Die Kraftsteine werden modellhaft als kugelförmig angenommen und haben alle die gleiche Dichte $\varrho$.
+    prompt: |
+      Stellen Sie mithilfe von $m$ und $\varrho$ eine Formel zur Berechnung des Radius $r$ eines Kraftsteins auf.
+
+      $r =$ ?
+    type: self_assessed
+    solution: $r = \sqrt[3]{\dfrac{3 \cdot m}{4 \cdot \pi \cdot \varrho}}$
+    topic: "2.6"
+    suggested: [topic]
+  - id: a3
+    prompt: Zeigen Sie, dass der Kraftstein *Ganzstarker* einen um rund 15 % größeren Radius als der Kraftstein *Halbstarker* hat.
+    type: self_assessed
+    solution: |
+      Radius des Kraftsteins *Ganzstarker*: $r_\text{G} = \sqrt[3]{\dfrac{3 \cdot 154}{4 \cdot \pi \cdot \varrho}} = 5,36... \cdot \sqrt[3]{\dfrac{3}{4 \cdot \pi \cdot \varrho}}$
+
+      Radius des Kraftsteins *Halbstarker*: $r_\text{H} = \sqrt[3]{\dfrac{3 \cdot 100}{4 \cdot \pi \cdot \varrho}} = 4,64... \cdot \sqrt[3]{\dfrac{3}{4 \cdot \pi \cdot \varrho}}$
+
+      $\dfrac{5,36... - 4,64...}{4,64...} = 0,154...$
+      Der Radius des Kraftsteins *Ganzstarker* ist also um rund 15 % größer als der Radius des Kraftsteins *Halbstarker*.
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Zum höchsten Baum Islands gibt es eine Informationstafel. Darauf ist zu lesen, dass der Baum im Jahr 1949 gepflanzt worden ist.
+
+      Die Höhe dieses Baumes in Abhängigkeit von der Zeit kann näherungsweise durch die lineare Funktion $f$ beschrieben werden.
+
+      $f(t) = 0,4 \cdot t + 0,5$
+      $t$ … Zeit in Jahren mit $t = 0$ für den Beginn des Jahres 1949
+      $f(t)$ … Höhe des Baumes zur Zeit $t$ in m
+    prompt: Interpretieren Sie die Zahl 0,5 im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Zu Beginn des Jahres 1949 hatte der Baum eine Höhe von 0,5 m.
+
+      *oder:*
+
+      Beim Einpflanzen hatte der Baum eine Höhe von 0,5 m.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    text: Auf einer Internetseite ist zu lesen, dass dieser Baum zu Beginn des Jahres 2019 bereits eine Höhe von 28,7 m erreicht hatte.
+    prompt: Zeigen Sie, dass die mithilfe der linearen Funktion $f$ ermittelte Höhe des Baumes zu Beginn des Jahres 2019 um weniger als 1 % von 28,7 m abweicht.
+    type: self_assessed
+    solution: |
+      $f(70) = 28,5$
+      $1 - \dfrac{28,5}{28,7} = 0,0069... < 0,01$
+      Der mithilfe der linearen Funktion $f$ berechnete Wert weicht somit um weniger als 1 % vom tatsächlichen Wert ab.
+    topic: "1.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der Innenstadt von Akureyri befinden sich kreativ gestaltete Sitzbänke (siehe nachstehende Abbildung).
+
+      ![Foto einer langen, geschwungenen Sitzbank, die sich in Kurven um die Bäume auf einem gepflasterten Platz zieht.](fig:bank)
+      *Bildquelle: BMB*
+
+      In der nachstehenden Abbildung ist der Verlauf dieser Sitzbank in der Ansicht von oben durch den Graphen der Polynomfunktion 4. Grades $f$ modellhaft dargestellt.
+
+      ![Wellenförmiger Graph von f. Er beginnt knapp links der senkrechten Achse oberhalb der x-Achse, fällt unter die x-Achse, steigt wieder über die x-Achse, fällt danach erneut unter die x-Achse und steigt am rechten Rand noch einmal darüber.](fig:verlauf)
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Funktion $f$ hat im dargestellten Bereich __1__ mit $f'(x) = 0$ und __2__ mit $f'(x) = 0$ und $f''(x) > 0$.
+    options:
+      - - 2 Stellen
+        - 3 Stellen
+        - 4 Stellen
+      - - 1 Stelle
+        - 2 Stellen
+        - 3 Stellen
+    correct: [2, 2]
+    topic: "4.4"
+    suggested: [topic]

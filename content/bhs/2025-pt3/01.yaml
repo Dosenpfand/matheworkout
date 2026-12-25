@@ -1,0 +1,75 @@
+title: Hitzeindex
+text: Der sogenannte *Hitzeindex* gibt die gefühlte Temperatur an. Er wird mit der gemessenen Temperatur und der gemessenen Luftfeuchtigkeit berechnet.
+items:
+  - id: a1
+    text: |
+      Für eine bestimmte gemessene Temperatur kann der Hitzeindex in Abhängigkeit von der gemessenen Luftfeuchtigkeit durch die lineare Funktion $H_1$ modelliert werden.
+
+      $H_1(x) = k \cdot x + d$
+      $x$ … Luftfeuchtigkeit in %
+      $H_1(x)$ … Hitzeindex bei der Luftfeuchtigkeit $x$ in °C
+
+      Bei einer Luftfeuchtigkeit von 55 % beträgt der Hitzeindex 29 °C.
+      Bei einer Luftfeuchtigkeit von 77 % beträgt der Hitzeindex 32 °C.
+    prompt: Ermitteln Sie die Parameter $k$ und $d$.
+    type: number
+    sentence: |
+      $k =$ __1__ °C pro %
+      $d =$ __2__ °C
+    correct: [0.136..0.14, 21.5]
+    solution: |
+      $k = \dfrac{3}{22}$ °C pro % $= 0,136...$ °C pro %
+      $d = \dfrac{43}{2}$ °C $= 21,5$ °C
+    topic: "3.2"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für eine andere gemessene Temperatur kann der Hitzeindex in Abhängigkeit von der gemessenen Luftfeuchtigkeit durch die quadratische Funktion $H_2$ modelliert werden.
+
+      $H_2(x) = 0,0021 \cdot x^2 - 0,054 \cdot x + 28,5 \quad$ mit $\quad 40 \leq x \leq 100$
+      $x$ … Luftfeuchtigkeit in %
+      $H_2(x)$ … Hitzeindex bei der Luftfeuchtigkeit $x$ in °C
+    prompt: Berechnen Sie diejenige Luftfeuchtigkeit, bei der der Hitzeindex 35 °C beträgt.
+    type: number
+    sentence: __1__ %
+    correct: [69.9..70]
+    solution: |
+      $H_2(x) = 35$ *oder* $0,0021 \cdot x^2 - 0,054 \cdot x + 28,5 = 35$
+
+      Berechnung mittels Technologieeinsatz:
+      $(x_1 = -44,2...) \quad x_2 = 69,9...$
+      Bei einer Luftfeuchtigkeit von rund 70 % beträgt der Hitzeindex 35 °C.
+    topic: "2.9"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Tragen Sie die fehlenden Zeichen („<“, „=“ oder „>“) in die dafür vorgesehenen Kästchen ein.
+    type: gaps
+    sentence: |
+      Für alle $x \in [40;\ 100]$ gilt:
+      $H_2'(x)$ __1__ $0$
+      $H_2''(x)$ __2__ $0$
+    options:
+      - - $<$
+        - $=$
+        - $>$
+      - - $<$
+        - $=$
+        - $>$
+    correct: [3, 3]
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einer bestimmten Woche im Sommer wurde für jeden Tag der Hitzeindex um 12 Uhr mittags ermittelt.
+
+      | Wochentag | Mo | Di | Mi | Do | Fr | Sa | So |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Hitzeindex in °C | 34 | 37 | $a$ | 31 | 40 | $b$ | 39 |
+
+      Der Wert $a$ ist der kleinste Hitzeindex in dieser Woche, der Wert $b$ ist der größte.
+    prompt: Geben Sie den Median der 7 Werte in der obigen Tabelle an.
+    type: number
+    sentence: __1__ °C
+    correct: [37]
+    topic: "5.2"
+    suggested: [topic]

@@ -1,0 +1,60 @@
+title: Teesalon
+text: Ein Teesalon verfügt über einen Gastronomiebereich, einen Verkaufsbereich und eine Theke für *Tea to go*.
+figures:
+  umsatz: {page: 8, box: [215, 215, 425, 425]}
+items:
+  - id: a1
+    text: |
+      Im nachstehenden Kreisdiagramm sind die jeweiligen Anteile am gesamten Umsatz des Teesalons in einem bestimmten Zeitraum dargestellt.
+
+      ![Kreisdiagramm mit drei Sektoren: Gastronomiebereich, Verkaufsbereich mit einem Winkel von etwa 169° und Theke für Tea to go mit einem Winkel von etwa 54°.](fig:umsatz)
+
+      Der Umsatz des Gastronomiebereichs in diesem Zeitraum betrug € 14.500.
+    prompt: Ermitteln Sie mithilfe des obigen Kreisdiagramms den gesamten Umsatz des Teesalons in diesem Zeitraum.
+    type: number
+    sentence: € __1__
+    correct: [37100..38800]
+    solution: |
+      Ablesen des Winkels: $137°$
+      $\dfrac{14\,500}{137°} \cdot 360° = 38\,102,1...$
+      Der gesamte Umsatz des Teesalons beträgt rund € 38.100.
+
+      *Toleranzbereich:* $[37\,100;\ 38\,800]$
+    topic: "5.1"
+    suggested: [topic]
+  - id: b1
+    text: |
+      An der Theke für *Tea to go* werden verschiedene Teesorten angeboten. Aus Erfahrung ist für jede dieser Teesorten die jeweilige Wahrscheinlichkeit für die Bestellung eines Bechers bekannt.
+
+      $p_\text{s}$ … Wahrscheinlichkeit für die Bestellung von schwarzem Tee
+      $p_\text{g}$ … Wahrscheinlichkeit für die Bestellung von grünem Tee
+      $p_\text{w}$ … Wahrscheinlichkeit für die Bestellung von weißem Tee
+
+      Es werden ausschließlich schwarzer Tee, grüner Tee und weißer Tee angeboten.
+
+      Die Wahrscheinlichkeit für die Bestellung von schwarzem Tee ist doppelt so groß wie jene für weißen Tee.
+
+      Die Wahrscheinlichkeit für die Bestellung von grünem Tee ist gleich groß wie jene für schwarzen und weißen Tee zusammen.
+    prompt: Erstellen Sie ein Gleichungssystem mit 3 Gleichungen zur Berechnung der Wahrscheinlichkeiten $p_\text{s}$, $p_\text{g}$ und $p_\text{w}$.
+    type: self_assessed
+    solution: |
+      I: $p_\text{s} + p_\text{g} + p_\text{w} = 1$
+      II: $p_\text{s} = 2 \cdot p_\text{w}$
+      III: $p_\text{g} = p_\text{s} + p_\text{w}$
+    topic: "2.8"
+    suggested: [topic]
+  - id: c1
+    text: Aus Erfahrung weiß man, dass im Gastronomiebereich 54 % der Gäste, die Tee bestellen, auch Kuchen bestellen.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei 12 unabhängigen Bestellungen von Tee höchstens 5-mal auch Kuchen bestellt wird.
+    type: number
+    sentence: __1__
+    correct: [0.28..0.285]
+    solution: |
+      Binomialverteilung mit $n = 12$, $p = 0,54$
+      $X$ … Anzahl der Bestellungen von Tee, bei denen auch Kuchen bestellt wird
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 5) = 0,2843...$
+      Die Wahrscheinlichkeit beträgt rund 28,4 %.
+    topic: "5.5"
+    suggested: [topic, range]

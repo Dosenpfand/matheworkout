@@ -1,0 +1,106 @@
+title: Musikschule
+figures:
+  instrumente: {page: 19, box: [70, 98, 222, 240]}
+  loesung-vincent: {from: LO, page: 10, box: [250, 575, 410, 716]}
+  jimmy: {page: 19, box: [242, 418, 400, 562]}
+items:
+  - id: a1
+    text: |
+      In einem Gitarrenkurs für Kinder werden Notenblätter ausgeteilt, die jedes Kind in einer Mappe sammelt.
+
+      Am Ende des 1. Monats sind 3 Notenblätter in der Mappe.
+
+      Am Ende jedes weiteren Monats kommen 5 zusätzliche Notenblätter in die Mappe.
+
+      Die Anzahl der Notenblätter, die am Ende des $n$-ten Monats in der Mappe sind, kann durch die Folge $(a_n)$ beschrieben werden.
+    prompt: Erstellen Sie ein explizites Bildungsgesetz für die Folge $(a_n)$.
+    type: self_assessed
+    solution: $a_n = 3 + 5 \cdot (n - 1)$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    text: Mika hat am Ende des Gitarrenkurses 43 Notenblätter in der Mappe gesammelt.
+    prompt: Berechnen Sie, wie viele Monate Mika den Gitarrenkurs besucht hat.
+    type: number
+    sentence: __1__ Monate
+    correct: [9]
+    solution: |
+      $a_n = 43$ oder $3 + 5 \cdot (n - 1) = 43$
+      $n = 9$
+      Mika hat den Gitarrenkurs 9 Monate lang besucht.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einem Gitarrenkurs für Jugendliche werden Akkorde geübt.
+
+      In der 1. Woche üben die Jugendlichen 45 min.
+      In der 2. Woche üben die Jugendlichen 60 min.
+
+      Die Zeit für das Üben soll durch eine Folge beschrieben werden.
+    prompt: Ordnen Sie den beiden Satzanfängen jeweils die richtige Fortsetzung aus A bis D zu.
+    type: match
+    rows:
+      - Handelt es sich um eine arithmetische Folge, so üben die Jugendlichen in der 3. Woche
+      - Handelt es sich um eine geometrische Folge, so üben die Jugendlichen in der 3. Woche
+    options:
+      - 75 min.
+      - 80 min.
+      - 85 min.
+      - 90 min.
+    correct: [A, B]
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      In einem 10-wöchigen Gitarrenkurs für Erwachsene kann die Übungszeit in der $n$-ten Woche durch die Folge $(b_n)$ beschrieben werden.
+
+      $b_n = 20 \cdot 1,25^{n-1}$
+      $b_n$ … Übungszeit in der $n$-ten Woche in min
+    prompt: Berechnen Sie, ab welcher Woche die Übungszeit gemäß der Folge $(b_n)$ erstmals mehr als 60 min beträgt.
+    type: number
+    sentence: ab der __1__. Woche
+    correct: [6]
+    solution: |
+      $b_n = 60$ *oder* $20 \cdot 1,25^{n-1} = 60$
+
+      Berechnung mittels Technologieeinsatz:
+      $n = 5,9...$
+      In der 6. Woche beträgt die Übungszeit gemäß der Folge $(b_n)$ erstmals mehr als 60 min.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      An einem bestimmten Musikabend nehmen Personen teil, die verschiedene Instrumente spielen können.
+
+      ![Venn-Diagramm mit den drei Mengen K, B und G, die einander überschneiden.](fig:instrumente)
+
+      $B$ … Menge der Personen, die Blockflöte spielen können
+      $K$ … Menge der Personen, die Klavier spielen können
+      $G$ … Menge der Personen, die Geige spielen können
+
+      Vincent kann Klavier, aber weder Blöckflöte noch Geige spielen.
+    prompt: Markieren Sie im obigen Venn-Diagramm denjenigen Bereich, in dem Vincent liegt.
+    type: self_assessed
+    solution: "![Markiert ist die Menge K ohne die Bereiche, in denen sie sich mit B oder G überschneidet.](fig:loesung-vincent)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c2
+    text: Jennifer liegt in der Menge $(K \cap B) \backslash G$.
+    prompt: Geben Sie an, welche der oben genannten Instrumente Jennifer spielen kann.
+    type: self_assessed
+    solution: |
+      Klavier
+      Blockflöte
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c3
+    text: |
+      Im nachstehenden Venn-Diagramm ist diejenige Menge markiert, in der Jimmy liegt.
+
+      ![Venn-Diagramm mit den drei Mengen K, B und G, die einander überschneiden. Grau markiert ist nur der Bereich in der Mitte, der innerhalb aller drei Ellipsen liegt.](fig:jimmy)
+    prompt: Geben Sie diese Menge in Mengensymbolik an.
+    type: self_assessed
+    solution: $K \cap B \cap G$
+    topic: B_P_1.1
+    suggested: [topic]

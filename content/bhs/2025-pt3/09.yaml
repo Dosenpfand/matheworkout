@@ -1,0 +1,77 @@
+title: Schafbergbahn
+text: Die Schafbergbahn ist die steilste Zahnradbahn Österreichs.
+figures:
+  entfernungen: {page: 23, box: [245, 243, 378, 412]}
+  bergfahrt: {page: 24, box: [195, 90, 450, 203]}
+  kraefte-1: {page: 24, box: [91, 356, 249, 509]}
+  kraefte-2: {page: 24, box: [91, 513, 249, 665]}
+  kraefte-3: {page: 24, box: [91, 669, 249, 822]}
+  kraefte-4: {page: 24, box: [348, 356, 505, 509]}
+  kraefte-5: {page: 24, box: [348, 513, 505, 665]}
+  normalkraft: {page: 25, box: [150, 124, 492, 376]}
+  loesung-kraft: {from: LO, page: 13, box: [158, 410, 492, 655]}
+items:
+  - id: a1
+    text: |
+      Von der Bergstation der Schafbergbahn aus sind unter anderem der Attersee und der Mondsee zu sehen.
+
+      Mithilfe eines Plans wurden die in der nachstehenden Abbildung übertragenen Entfernungen geschätzt.
+
+      ![Dreieck mit den Eckpunkten S, M und A. S ist von M 3,25 km und von A 4,5 km entfernt, M und A sind 2,5 km voneinander entfernt. Der Winkel α liegt bei S.](fig:entfernungen)
+    prompt: Berechnen Sie den Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [32.8..33]
+    solution: $\alpha = \arccos\left(\dfrac{2,5^2 - 3,25^2 - 4,5^2}{-2 \cdot 3,25 \cdot 4,5}\right) = 32,88...°$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist die Schafbergbahn bei einer Bergfahrt dargestellt. Die auf einen Waggon senkrecht nach unten wirkende Gewichtskraft ist als Vektor $\vec{F}$ dargestellt.
+
+      ![Foto der Bahn in einem Koordinatensystem. Die Schienen steigen als Gerade nach rechts an. Vom Waggon führt der Pfeil F senkrecht nach unten.](fig:bergfahrt)
+      *Bildquelle: https://www.sn.at/wiki/Datei:Schafbergbahn\_Schafbergalm.jpg [12.08.2021] (adaptiert).*
+
+      Die nach unten wirkende Gewichtskraft soll so in die zwei Kräfte $\vec{F}_1$ und $\vec{F}_2$ zerlegt werden, dass gilt:
+
+      $\vec{F} = \vec{F}_1 + \vec{F}_2$
+    prompt: Kreuzen Sie diejenige Abbildung an, in der $\vec{F}_1$ und $\vec{F}_2$ richtig eingezeichnet sind.
+    type: choice
+    pick: 1
+    options:
+      - "![F führt vom Punkt am Waggon senkrecht nach unten. F₁ beginnt rechts oberhalb des Punkts und endet im Punkt. F₂ beginnt dort, wo F₁ beginnt, und endet an der Spitze von F.](fig:kraefte-1)"
+      - "![F führt vom Punkt am Waggon senkrecht nach unten. F₁ beginnt links unterhalb des Punkts und endet im Punkt. F₂ beginnt dort, wo F₁ beginnt, und endet an der Spitze von F.](fig:kraefte-2)"
+      - "![F führt vom Punkt am Waggon senkrecht nach unten. F₁ beginnt im Punkt und endet rechts oberhalb davon. F₂ beginnt an der Spitze von F und endet an der Spitze von F₁.](fig:kraefte-3)"
+      - "![F führt vom Punkt am Waggon senkrecht nach unten. F₁ beginnt im Punkt und endet links unterhalb davon. F₂ beginnt an der Spitze von F und endet an der Spitze von F₁.](fig:kraefte-4)"
+      - "![F führt vom Punkt am Waggon senkrecht nach unten. F₁ beginnt im Punkt und endet links unterhalb davon. F₂ beginnt an der Spitze von F₁ und endet an der Spitze von F.](fig:kraefte-5)"
+    correct: [5]
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b2
+    text: |
+      Ein Teil der Gewichtskraft eines Waggons wirkt in eine Richtung, die normal auf die Schienen steht.
+
+      In der nachstehenden Abbildung ist diese Kraft $\vec{F}_\text{N}$ für einen Waggon eingezeichnet.
+
+      ![Foto der Bahn mit Koordinatengitter. Der Pfeil F_N führt von einem Punkt 10 Kästchen rechts und 5 Kästchen über dem Ursprung 1 Kästchen nach rechts und 4 Kästchen nach unten. Der Punkt S liegt 13 Kästchen rechts und 5 Kästchen über dem Ursprung.](fig:normalkraft)
+
+      Die Kraft $\vec{F}_3$ hat die gleiche Richtung und Orientierung wie der Gegenvektor zu $\vec{F}_\text{N}$ und hat die doppelte Länge von $\vec{F}_\text{N}$.
+    prompt: Zeichnen Sie in der obigen Abbildung ausgehend vom Punkt $S$ die Kraft $\vec{F}_3$ ein.
+    type: self_assessed
+    solution: "![Der Pfeil F₃ führt von S aus 2 Kästchen nach links und 8 Kästchen nach oben.](fig:loesung-kraft)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b3
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Ist der Vektor $\\vec{F}_4$ __1__, so gilt: __2__."
+    options:
+      - - der Gegenvektor zu $\vec{F}_\text{N}$
+        - ein Vektor, der im rechten Winkel auf $\vec{F}_\text{N}$ steht
+        - der Nullvektor
+      - - Das Skalarprodukt von $\vec{F}_4$ mit $\vec{F}_\text{N}$ ist ungleich 0
+        - Die Summe von $\vec{F}_4$ und $\vec{F}_\text{N}$ ergibt genau $-\vec{F}_\text{N}$
+        - Die Differenz von $\vec{F}_4$ und $\vec{F}_\text{N}$ ergibt genau den Nullvektor
+    correct: [1, 1]
+    topic: B_P_2.1
+    suggested: [topic]

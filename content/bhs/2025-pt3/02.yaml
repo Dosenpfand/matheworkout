@@ -1,0 +1,74 @@
+title: Türen
+figures:
+  tuer: {page: 5, box: [235, 182, 405, 400]}
+  fenster: {page: 6, box: [165, 76, 475, 305]}
+  baum: {page: 7, box: [80, 155, 302, 314]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist eine Tür modellhaft in der Ansicht von vorne dargestellt.
+      Die obere Begrenzungslinie ist ein Kreisbogen $b$ mit dem Mittelpunkt $M$, dem Radius $r$ und dem Winkel $\alpha$.
+
+      ![Tür mit senkrechten Seiten und waagrechter Unterkante. Oben wird sie vom Kreisbogen b begrenzt. Der Mittelpunkt M liegt in der Mitte der Tür; von M führen zwei Radien r zu den beiden Enden des Bogens und schließen den Winkel α ein.](fig:tuer)
+
+      Es gilt:
+      $b = 129$ cm, $r = 73$ cm
+    prompt: Berechnen Sie den Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [101..101.3]
+    solution: |
+      $129 = \pi \cdot 73 \cdot \dfrac{\alpha}{180°}$
+      $\alpha = 101,2...°$
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In einer rechteckigen Tür befindet sich ein Fenster (siehe nachstehende modellhafte Abbildung).
+
+      ![Koordinatensystem mit dem Ursprung in der Mitte der Türunterkante. Die Tür ist ein Rechteck von −b bis b mit der Höhe h₁. Das weiße Fenster reicht von −a bis a; es wird unten von der waagrechten Linie in der Höhe h₂ und oben vom Graphen von f begrenzt. Der Rest der Tür ist grau.](fig:fenster)
+
+      Die obere Begrenzungslinie des Fensters wird durch den Graphen der Funktion $f$ beschrieben.
+
+      Zur Berechnung des Inhalts der grau markierten Fläche soll eine Formel aufgestellt werden.
+    prompt: |
+      Tragen Sie die fehlenden Ausdrücke in die dafür vorgesehenen Kästchen ein.
+
+      $A = 2 \cdot b \cdot h_1 - \displaystyle\int_{\boxed{\phantom{mm}}}^{\boxed{\phantom{mm}}} \left(f(x) - \boxed{\phantom{mm}}\right) \mathrm{d}x$
+    type: self_assessed
+    solution: $A = 2 \cdot b \cdot h_1 - \displaystyle\int_{\boxed{-a}}^{\boxed{a}} \left(f(x) - \boxed{h_2}\right) \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In einem bestimmten Hotel wird am Ende der Sommersaison und am Ende der Wintersaison bei allen Hotelzimmern überprüft, ob die Zimmertür repariert werden muss.
+
+      Eine Zimmertür des Hotels soll nach dem Zufallsprinzip ausgewählt werden.
+      Im nachstehenden Baumdiagramm sind alle möglichen Fälle dargestellt und die zugehörigen Wahrscheinlichkeiten angegeben.
+
+      ![Baumdiagramm mit zwei Stufen. Erste Stufe: S mit 0,2 und S quer mit 0,8. Zweite Stufe nach S: W mit p₁ und W quer mit 1 − p₁. Zweite Stufe nach S quer: W mit p₂ und W quer mit 1 − p₂.](fig:baum)
+
+      $S$ … Zimmertür wird nach der Sommersaison repariert
+      $\overline{S}$ … Zimmertür wird nach der Sommersaison nicht repariert
+      $W$ … Zimmertür wird nach der Wintersaison repariert
+      $\overline{W}$ … Zimmertür wird nach der Wintersaison nicht repariert
+
+      Die Wahrscheinlichkeit, dass eine nach dem Zufallsprinzip ausgewählte Zimmertür sowohl nach der Sommersaison als auch nach der Wintersaison repariert wird, beträgt 3 %.
+    prompt: Berechnen Sie die Wahrscheinlichkeit $p_1$.
+    type: number
+    sentence: $p_1 =$ __1__
+    correct: [0.15]
+    solution: |
+      $0,2 \cdot p_1 = 0,03$
+      $p_1 = 0,15$
+    topic: "5.4"
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Beschreiben Sie ein Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet werden kann.
+
+      $P(E) = 1 - 0,8 \cdot (1 - p_2)$
+    type: self_assessed
+    solution: $E$ … „Zimmertür wird mindestens 1-mal (nach der Sommersaison oder nach der Wintersaison oder beide Male) repariert“
+    topic: "5.4"
+    suggested: [topic]

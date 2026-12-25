@@ -1,0 +1,129 @@
+title: Kinderspielhaus
+text: |
+  Die nachstehende Abbildung zeigt den Entwurf eines Kinderspielhauses in der Ansicht von vorne.
+
+  ![Fünfeckiges Haus mit einer Tür und zwei Fenstern auf einem Podest. Links vom Podest führt eine gerade Schräge zum Boden, rechts eine geschwungene Rutsche.](fig:entwurf)
+figures:
+  entwurf: {page: 20, box: [215, 148, 408, 322]}
+  fuenfeck: {page: 20, box: [245, 380, 390, 572]}
+  loesung-strecke: {from: LO, page: 11, box: [250, 206, 396, 401]}
+  rutsche: {page: 21, box: [168, 90, 475, 325]}
+  teile: {page: 22, box: [232, 90, 408, 305]}
+items:
+  - id: a1
+    text: |
+      Die Vorderseite des Kinderspielhauses hat die Form eines allgemeinen Fünfecks (siehe nachstehende Abbildung).
+
+      ![Fünfeck mit senkrechter linker Seite und rechtem Winkel links unten. Von der linken oberen Ecke führt die Seite d zur Spitze, von dort die Seite c zur rechten Ecke; an der Spitze liegt der Winkel δ. Die Strecke z verbindet die linke obere Ecke mit der rechten Ecke. An der linken oberen Ecke liegen der Winkel φ zwischen der linken Seite und d sowie der Winkel φ₁ zwischen z und d.](fig:fuenfeck)
+
+      Es gilt:
+
+      $c = 116$ cm, $d = 78$ cm, $\delta = 80°$
+    prompt: Berechnen Sie den Winkel $\varphi_1$.
+    type: number
+    sentence: $\varphi_1 =$ __1__ °
+    correct: [63..63.2]
+    solution: |
+      $z = \sqrt{116^2 + 78^2 - 2 \cdot 116 \cdot 78 \cdot \cos(80°)} = 128,05...$
+      $\dfrac{c}{\sin(\varphi_1)} = \dfrac{z}{\sin(\delta)}$
+      $\varphi_1 = \arcsin\left(\dfrac{\sin(80°) \cdot 116}{128,05...}\right) = 63,13...°$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: a2
+    prompt: |
+      Zeichnen Sie in der obigen Abbildung die Strecke $x$ ein, deren Länge durch den nachstehenden Ausdruck berechnet werden kann.
+
+      $x = z \cdot \sin(\varphi - \varphi_1)$
+    type: self_assessed
+    solution: "![x ist die waagrechte Strecke von der rechten Ecke des Fünfecks zur linken Seite; sie steht normal auf die linke Seite.](fig:loesung-strecke)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Rutsche neben dem Kinderspielhaus kann modellhaft durch den Graphen der Funktion $f$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x und f(x) in cm; der Ursprung liegt an der linken unteren Ecke des Hauses. Der Graph von f fällt von H = (95|0) über W = (130|f(130)) bis T = (193|−70).](fig:rutsche)
+
+      Der Graph der Funktion $f$ hat in $W$ einen Wendepunkt. Im Punkt $H$ und im Punkt $T$ verläuft die Tangente an den Graphen von $f$ jeweils waagrecht.
+
+      Die Funktion $f$ ist eine Polynomfunktion 4. Grades.
+
+      $f(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2 + d \cdot x + e$
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der Funktion $f$.
+    type: self_assessed
+    solution: |
+      $f'(x) = 4 \cdot a \cdot x^3 + 3 \cdot b \cdot x^2 + 2 \cdot c \cdot x + d$
+      $f''(x) = 12 \cdot a \cdot x^2 + 6 \cdot b \cdot x + 2 \cdot c$
+
+      I: $f(95) = 0$
+      II: $f(193) = -70$
+      III: $f'(95) = 0$
+      IV: $f'(193) = 0$
+      V: $f''(130) = 0$
+
+      *oder:*
+
+      I: $a \cdot 95^4 + b \cdot 95^3 + c \cdot 95^2 + d \cdot 95 + e = 0$
+      II: $a \cdot 193^4 + b \cdot 193^3 + c \cdot 193^2 + d \cdot 193 + e = -70$
+      III: $4 \cdot a \cdot 95^3 + 3 \cdot b \cdot 95^2 + 2 \cdot c \cdot 95 + d = 0$
+      IV: $4 \cdot a \cdot 193^3 + 3 \cdot b \cdot 193^2 + 2 \cdot c \cdot 193 + d = 0$
+      V: $12 \cdot a \cdot 130^2 + 6 \cdot b \cdot 130 + 2 \cdot c = 0$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Vorderseite des Kinderspielhauses hat die Form eines Fünfecks. Um den Flächeninhalt der Vorderseite zu berechnen, wird sie in 3 Teile unterteilt (siehe nachstehende Abbildung).
+
+      ![Fünfeck, durch eine senkrechte Strecke von der Spitze zur Unterkante und eine Strecke von deren Fußpunkt zur rechten Ecke geteilt. Links liegt das Viereck A₁ mit der Unterkante a₁, der linken Seite e, zwei rechten Winkeln unten und dem Winkel ω an der Spitze. Rechts unten liegt das Dreieck A₂ mit der Unterkante a₂, der rechten Seite b und dem Winkel γ dazwischen.](fig:teile)
+    prompt: |
+      Vervollständigen Sie mithilfe von $a_1$ und $\omega$ die nachstehende Formel zur Berechnung des Flächeninhalts $A_1$.
+
+      $A_1 = a_1 \cdot e +$ ?
+    type: self_assessed
+    solution: $A_1 = a_1 \cdot e + \dfrac{1}{2} \cdot a_1 \cdot \dfrac{a_1}{\tan(\omega)}$
+    topic: "2.12"
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Flächeninhalts $A_2$ auf.
+      Verwenden Sie dabei $a_2$, $b$ und $\gamma$.
+
+      $A_2 =$ ?
+    type: self_assessed
+    solution: $A_2 = \dfrac{1}{2} \cdot a_2 \cdot b \cdot \sin(\gamma)$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die Anzahl der in den ersten 8 Wochen nach Verkaufsbeginn insgesamt verkauften Kinderspielhäuser ist in der nachstehenden Tabelle angegeben.
+
+      | Zeit in Wochen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der insgesamt verkauften Kinderspielhäuser | 34 | 69 | 110 | 149 | 157 | 192 | 226 | 271 |
+
+      Die Anzahl der insgesamt verkauften Kinderspielhäuser in Abhängigkeit von der Zeit soll näherungsweise durch die lineare Funktion $g$ beschrieben werden.
+
+      $t$ … Zeit in Wochen mit $t = 0$ für den Verkaufsbeginn
+      $g(t)$ … Anzahl der bis zur Zeit $t$ insgesamt verkauften Kinderspielhäuser
+    prompt: |
+      Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der linearen Funktion $g$ auf.
+
+      $g(t) =$ ?
+    type: self_assessed
+    solution: $g(t) = 32,1 \cdot t + 6,5$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: d2
+    text: Es stehen insgesamt 1 420 Kinderspielhäuser zum Verkauf.
+    prompt: Berechnen Sie mithilfe der Funktion $g$, nach wie vielen Wochen nach Verkaufsbeginn alle Kinderspielhäuser voraussichtlich verkauft sein werden.
+    type: number
+    sentence: nach __1__ Wochen
+    correct: [44..44.1]
+    solution: |
+      $g(t) = 1\,420$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 44,0...$
+      Gemäß der Funktion $g$ werden rund 44 Wochen nach Verkaufsbeginn alle Kinderspielhäuser verkauft sein.
+    topic: B_P_5.1
+    suggested: [topic, range]
