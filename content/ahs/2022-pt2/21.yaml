@@ -1,0 +1,15 @@
+title: Median und arithmetisches Mittel
+text: "Für eine bestimmte Gruppe von 11 Personen gilt: Das arithmetische Mittel ihrer Bruttoeinkommen beträgt € 5.690, der Median ihrer Bruttoeinkommen beträgt € 3.200."
+items:
+  - prompt: Kreuzen Sie die beiden auf jeden Fall zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Mindestens 1 Person dieser Gruppe hat ein Bruttoeinkommen von genau € 3.200.
+      - Mindestens 1 Person dieser Gruppe hat ein Bruttoeinkommen von genau € 5.690.
+      - Mindestens 6 Personen dieser Gruppe haben ein Bruttoeinkommen von höchstens € 3.200.
+      - Höchstens 1 Person dieser Gruppe hat ein Bruttoeinkommen von mehr als € 5.690.
+      - Mindestens 5 Personen dieser Gruppe haben ein Bruttoeinkommen von mehr als € 5.690.
+    correct: [1, 3]
+    topic: WS 1.4
+    suggested: [topic]

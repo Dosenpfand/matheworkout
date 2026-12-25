@@ -1,0 +1,17 @@
+title: Ableitungsfunktion einer Polynomfunktion dritten Grades
+text: |
+  Eine Polynomfunktion 3. Grades $f$ hat an der Stelle $x_1 = -2$ ein lokales Maximum und an der Stelle $x_2 = 2$ ein lokales Minimum.
+  Die Funktion hat die 1. Ableitungsfunktion $f'$.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $f'$ ist im gesamten Intervall $(-2;\ 2)$ positiv.
+      - $f'$ hat an der Stelle $x_1$ den gleichen Wert wie an der Stelle $x_2$.
+      - $f'$ ist im gesamten Intervall $(-3;\ -2)$ negativ.
+      - $f'$ hat an der Stelle $x = 4$ einen positiven Wert.
+      - $f'$ hat an der Stelle $x = 0$ den Wert 0.
+    correct: [2, 4]
+    topic: AN 3.3
+    suggested: [topic]

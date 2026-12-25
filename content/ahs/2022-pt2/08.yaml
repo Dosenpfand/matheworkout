@@ -1,0 +1,27 @@
+title: Funktionsgraphen
+text: Unten stehend sind vier Funktionstypen angegeben sowie charakteristische Ausschnitte von sechs Funktionsgraphen abgebildet.
+figures:
+  graph-a: {page: 10, box: [362, 237, 499, 348]}
+  graph-b: {page: 10, box: [362, 352, 499, 463]}
+  graph-c: {page: 10, box: [362, 467, 499, 578]}
+  graph-d: {page: 10, box: [362, 582, 499, 655]}
+  graph-e: {page: 10, box: [362, 659, 499, 732]}
+  graph-f: {page: 10, box: [362, 736, 499, 809]}
+items:
+  - prompt: Ordnen Sie den vier Funktionstypen jeweils den zugehörigen Funktionsgraphen aus A bis F zu.
+    type: match
+    rows:
+      - Exponentialfunktion
+      - lineare Funktion
+      - Polynomfunktion vom Grad 2
+      - Sinusfunktion
+    options:
+      - "![Der Graph von f fällt von links oben steil zum Ursprung, verläuft dort kurz waagrecht und fällt dann rechts unterhalb der x-Achse wieder steil.](fig:graph-a)"
+      - "![Der Graph von f steigt von links unten, schneidet die x-Achse, hat auf der senkrechten Achse seinen höchsten Punkt, fällt symmetrisch dazu wieder und schneidet die x-Achse ein zweites Mal.](fig:graph-b)"
+      - "![Der Graph von f verläuft durch den Ursprung und schwankt gleichmäßig zwischen gleich hohen Hochpunkten oberhalb und gleich tiefen Tiefpunkten unterhalb der x-Achse.](fig:graph-c)"
+      - "![Der Graph von f fällt von links nach rechts ohne Krümmung und schneidet die senkrechte Achse oberhalb des Ursprungs.](fig:graph-d)"
+      - "![Der Graph von f besteht aus zwei Ästen oberhalb der x-Achse, symmetrisch zur senkrechten Achse. Beide steigen zur senkrechten Achse hin immer steiler an, ohne sie zu schneiden, und nähern sich nach außen der x-Achse.](fig:graph-e)"
+      - "![Der Graph von f fällt von links oben zuerst steil, dann immer flacher, schneidet die senkrechte Achse oberhalb des Ursprungs und nähert sich nach rechts der x-Achse.](fig:graph-f)"
+    correct: [F, D, B, C]
+    topic: FA 1.9
+    suggested: [topic]

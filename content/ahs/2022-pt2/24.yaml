@@ -1,0 +1,24 @@
+title: Erwartungswerte und Standardabweichungen
+text: |
+  Gegeben sind die zwei Zufallsvariablen $X$ und $Y$, die jeweils genau 7 ganzzahlige Werte mit positiver Wahrscheinlichkeit annehmen. Nachstehend sind die Wahrscheinlichkeitsverteilungen für $X$ und $Y$ dargestellt.
+
+  ![Stabdiagramm, waagrecht k von 1 bis 8, senkrecht P(X = k) von 0 bis 0,4. Ungefähre Höhen der Stäbe: 0,17 bei 1; 0,15 bei 2; 0,13 bei 3; 0,10 bei 4; 0,13 bei 5; 0,15 bei 6; 0,17 bei 7; kein Stab bei 8.](fig:verteilung-x)
+
+  ![Stabdiagramm, waagrecht k von 1 bis 8, senkrecht P(Y = k) von 0 bis 0,4. Ungefähre Höhen der Stäbe: kein Stab bei 1; 0,04 bei 2; 0,08 bei 3; 0,23 bei 4; 0,30 bei 5; 0,23 bei 6; 0,08 bei 7; 0,04 bei 8.](fig:verteilung-y)
+figures:
+  verteilung-x: {page: 26, box: [130, 185, 485, 350]}
+  verteilung-y: {page: 26, box: [130, 370, 485, 535]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Für die Erwartungswerte $E(X)$ und $E(Y)$ gilt __1__; für die Standardabweichungen $\sigma(X)$ und $\sigma(Y)$ gilt __2__.
+    options:
+      - - $E(X) < E(Y)$
+        - $E(X) = E(Y)$
+        - $E(X) > E(Y)$
+      - - $\sigma(X) < \sigma(Y)$
+        - $\sigma(X) = \sigma(Y)$
+        - $\sigma(X) > \sigma(Y)$
+    correct: [1, 3]
+    topic: WS 3.1
+    suggested: [topic]

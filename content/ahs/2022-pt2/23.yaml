@@ -1,0 +1,16 @@
+title: Binomialkoeffizienten
+text: |
+  Gegeben sind die zwei natürlichen Zahlen $a$ und $b$ mit $0 \leq a < b \leq 9$.
+
+  Für zwei Binomialkoeffizienten gilt:
+
+  $\dbinom{9}{a} = \dbinom{9}{b}$
+items:
+  - prompt: |
+      Geben Sie $a$ in Abhängigkeit von $b$ an.
+
+      $a =$ ?
+    type: self_assessed
+    solution: $a = 9 - b$
+    topic: WS 2.4
+    suggested: [topic]

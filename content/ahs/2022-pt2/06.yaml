@@ -1,0 +1,22 @@
+title: Normale Geraden
+text: |
+  Gegeben ist die Parameterdarstellung der Geraden $g$:
+
+  $g\colon X = \begin{pmatrix} -2 \\ 0 \\ 7 \end{pmatrix} + s \cdot \begin{pmatrix} 4 \\ -4 \\ 2 \end{pmatrix}$ mit $s \in \mathbb{R}$
+
+  Für eine Gerade $n$ gilt:
+
+  - $n$ steht normal auf $g$.
+  - $n$ schneidet $g$ im Punkt $P = (2 \mid -4 \mid 9)$.
+items:
+  - prompt: |
+      Stellen Sie eine Gleichung einer solchen Geraden $n$ in Parameterdarstellung auf.
+
+      $n\colon X =$ ?
+    type: self_assessed
+    solution: |
+      z. B. $n\colon X = \begin{pmatrix} 2 \\ -4 \\ 9 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ mit $t \in \mathbb{R}$
+
+      *Die Gerade $n$ muss den Punkt $P$ enthalten und ihr Richtungsvektor muss normal auf den Vektor $\begin{pmatrix} 4 \\ -4 \\ 2 \end{pmatrix}$ stehen. Der Punkt ist auch dann zu geben, wenn „mit $t \in \mathbb{R}$“ nicht angegeben ist.*
+    topic: AG 3.4
+    suggested: [topic]

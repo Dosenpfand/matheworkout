@@ -1,0 +1,20 @@
+title: Erste Ableitung
+text: |
+  Gegeben ist die differenzierbare Funktion $f\colon \mathbb{R} \to \mathbb{R}$, $x \mapsto f(x)$.
+  Es gilt: $f'(0) = 2$
+
+  Für die zwei Zahlen $a, k \in \mathbb{R}$ ist die Funktion $g\colon \mathbb{R} \to \mathbb{R}$ mit $g(x) = a \cdot f(k \cdot x)$ gegeben.
+items:
+  - prompt: |
+      Stellen Sie mithilfe von $a$ und $k$ eine Formel zur Berechnung von $g'(0)$ auf.
+
+      $g'(0) =$ ?
+    type: self_assessed
+    solution: |
+      $g'(0) = 2 \cdot a \cdot k$
+
+      *oder:*
+
+      $g'(0) = f'(0) \cdot a \cdot k$
+    topic: AN 2.1
+    suggested: [topic]

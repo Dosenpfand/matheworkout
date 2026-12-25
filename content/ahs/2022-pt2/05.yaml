@@ -1,0 +1,20 @@
+title: Vektoren im Rechteck
+text: |
+  Nachstehend ist ein Rechteck mit den Eckpunkten $A$, $B$, $C$ und $D$ dargestellt. Der Schnittpunkt der beiden Diagonalen ist mit $M$ bezeichnet.
+
+  ![Rechteck mit den Eckpunkten A links unten, B rechts unten, C rechts oben und D links oben. Die Diagonalen AC und BD schneiden einander im Punkt M.](fig:rechteck)
+figures:
+  rechteck: {page: 7, box: [190, 168, 430, 296]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $\overrightarrow{AD} = \dfrac{1}{2} \cdot \overrightarrow{AC} + \dfrac{1}{2} \cdot \overrightarrow{BD}$
+      - $\overrightarrow{MA} = \dfrac{1}{2} \cdot \overrightarrow{CM}$
+      - $\dfrac{3}{5} \cdot \overrightarrow{CD} = -\dfrac{2}{5} \cdot \overrightarrow{AB}$
+      - $\overrightarrow{DC} = \overrightarrow{BD} - \overrightarrow{AD}$
+      - $\dfrac{1}{2} \cdot \overrightarrow{AD} = -\dfrac{1}{2} \cdot \overrightarrow{CB}$
+    correct: [1, 5]
+    topic: AG 3.3
+    suggested: [topic]

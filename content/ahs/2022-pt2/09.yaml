@@ -1,0 +1,22 @@
+title: Erlös und Gewinn
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der linearen Erlösfunktion $E\colon x \mapsto E(x)$ und den Graphen der linearen Gewinnfunktion $G\colon x \mapsto G(x)$ ($x$ in kg, $E(x)$ und $G(x)$ in €).
+
+  ![Koordinatensystem mit feinem Gitter, waagrecht x in kg von 0 bis über 2 200 mit Linien alle 40 kg, senkrecht E(x), G(x) in € von −4 000 bis über 4 000 mit Linien alle 200 €. Beide Graphen sind steigende Geraden. E verläuft durch die Punkte (0|0) und (2 000|4 000). G beginnt auf der senkrechten Achse unterhalb von 0 und verläuft durch die Punkte (1 200|0) und (2 000|1 200).](fig:graphen)
+figures:
+  graphen: {page: 11, box: [60, 168, 565, 448]}
+items:
+  - prompt: Geben Sie den Verkaufspreis und die Fixkosten an.
+    type: number
+    sentence: |
+      Verkaufspreis: __1__ €/kg
+      Fixkosten: __2__ €
+    correct: [1.95..2.05, 1750..1850]
+    solution: |
+      Verkaufspreis: 2 €/kg
+      Fixkosten: 1.800 €
+
+      *Toleranzintervall für den Verkaufspreis in €/kg:* $[1,95;\ 2,05]$
+      *Toleranzintervall für die Fixkosten in €:* $[1\,750;\ 1\,850]$
+    topic: FA 2.2
+    suggested: [topic]

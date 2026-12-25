@@ -1,0 +1,15 @@
+title: Pilzsporen
+text: |
+  Pilze vermehren sich mithilfe von Sporen.
+
+  Bei einem Experiment bedecken zum Zeitpunkt $t = 0$ die Sporen eines bestimmten Pilzes eine Fläche mit einem Inhalt von 5 µm².
+
+  Die Funktion $f$ modelliert die Geschwindigkeit, mit der sich die bedeckte Fläche vergrößert, in Abhängigkeit von der Zeit $t$.
+
+  $t$ … Zeit in h
+  $f(t)$ … Geschwindigkeit, mit der sich die bedeckte Fläche vergrößert, zum Zeitpunkt $t$ in µm²/h
+items:
+  - prompt: Interpretieren Sie $5 + \displaystyle\int_0^3 f(t)\,\mathrm{d}t$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Ausdruck beschreibt den Inhalt der Fläche, die von den Sporen dieses Pilzes 3 h nach Beginn der Beobachtung bedeckt wird (in µm²).
+    topic: AN 4.3

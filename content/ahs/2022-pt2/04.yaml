@@ -1,0 +1,21 @@
+title: Punkte und Vektoren
+text: |
+  Im nachstehenden Koordinatensystem sind die drei Punkte $A$, $B$ und $C$ sowie die drei Vektoren $\vec{r}$, $\vec{v}$ und $\vec{w}$ eingezeichnet.
+  Die Koordinaten der Punkte und die Komponenten der Vektoren sind ganzzahlig.
+
+  ![Koordinatensystem mit Gitter, x von −1 bis 14, y von −2 bis 6. Eingezeichnet sind die Punkte A = (1|4), B = (5|5) und C = (7|1). Der Pfeil r verläuft von (8|6) nach (8|3), der Pfeil v von (1|2) nach (3|1) und der Pfeil w von (6|−1) nach (5|1).](fig:vektoren)
+figures:
+  vektoren: {page: 6, box: [135, 180, 485, 385]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $A = B + t \cdot \vec{r}$ für ein $t \in \mathbb{R}$
+      - $B = C + t \cdot \vec{v}$ für ein $t \in \mathbb{R}$
+      - $C = B + t \cdot \vec{w}$ für ein $t \in \mathbb{R}$
+      - $B = A + t \cdot \vec{w}$ für ein $t \in \mathbb{R}$
+      - $C = A + t \cdot \vec{v}$ für ein $t \in \mathbb{R}$
+    correct: [3, 5]
+    topic: AG 3.3
+    suggested: [topic]

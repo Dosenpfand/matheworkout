@@ -1,0 +1,14 @@
+title: Abfüllmaschinen
+text: |
+  Werden vier gleich schnell arbeitende Abfüllmaschinen gleichzeitig eingesetzt, so benötigen sie 24 Minuten zum Befüllen von 6 000 Flaschen Mineralwasser.
+
+  Die Funktion $f$ ordnet einer Anzahl $n$ solcher gleichzeitig arbeitender Abfüllmaschinen die Dauer $f(n)$ zu, die für die Befüllung der 6 000 Flaschen benötigt wird ($n \in \mathbb{N} \setminus \{0\}$ und $f(n)$ in Minuten).
+items:
+  - prompt: |
+      Stellen Sie eine Gleichung der Funktion $f$ auf.
+
+      $f(n) =$ ?
+    type: self_assessed
+    solution: $f(n) = \dfrac{96}{n}$
+    topic: FA 3.4
+    suggested: [topic]

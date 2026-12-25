@@ -1,0 +1,15 @@
+title: Zahlenmengen
+text: Nachstehend sind Aussagen über Zahlenmengen angeführt.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Die Menge der ganzen Zahlen ist eine Teilmenge der Menge der natürlichen Zahlen.
+      - Die Menge der rationalen Zahlen enthält alle ganzen Zahlen.
+      - Die Menge der rationalen Zahlen enthält alle reellen Zahlen.
+      - Die Menge der komplexen Zahlen ist eine Teilmenge der Menge der reellen Zahlen.
+      - Alle irrationalen Zahlen sind in der Menge der reellen Zahlen enthalten.
+    correct: [2, 5]
+    topic: AG 1.1
+    suggested: [topic]

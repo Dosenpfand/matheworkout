@@ -1,0 +1,16 @@
+title: Rückgang einer Population
+text: Die Anzahl $f(t)$ der Individuen einer Population wird während eines Beobachtungszeitraums von 100 Wochen durch eine Funktion $f$ modelliert. Die Zeit $t$ wird dabei in Wochen angegeben.
+items:
+  - prompt: Kreuzen Sie diejenige Aussage an, die die Beziehung $\dfrac{f(100) - f(0)}{100} = -35$ im gegebenen Sachzusammenhang auf jeden Fall richtig beschreibt.
+    type: choice
+    pick: 1
+    options:
+      - Die Anzahl der Individuen ist im Beobachtungszeitraum pro Woche um 35 gesunken.
+      - Zu Beginn des Beobachtungszeitraums waren um 35 % mehr Individuen als am Ende dieses Zeitraums vorhanden.
+      - Die Anzahl der Individuen ist im Beobachtungszeitraum pro Woche um durchschnittlich 35 gesunken.
+      - Die Anzahl der Individuen ist im Beobachtungszeitraum auf 35 % des Anfangsbestands gesunken.
+      - Die Anzahl der Individuen ist im Beobachtungszeitraum pro Woche um 35 % gesunken.
+      - Die Anzahl der Individuen ist im Beobachtungszeitraum um insgesamt 35 gesunken.
+    correct: [3]
+    topic: AN 1.3
+    suggested: [topic]

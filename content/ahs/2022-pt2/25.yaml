@@ -1,0 +1,78 @@
+title: Firmenlogos
+figures:
+  firmenlogo: {page: 27, box: [150, 180, 490, 340]}
+  fuenfeck: {page: 28, box: [195, 98, 445, 345]}
+  fisch: {page: 28, box: [160, 456, 480, 632]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Abbildung ist ein Firmenlogo grau markiert dargestellt.
+
+      ![Koordinatensystem, x in cm von −5 bis 5, senkrecht f(x), g(x) in cm von −2 bis 2. Die graue Fläche liegt zwischen x = −4 und x = 4. Oben wird sie vom Graphen von g begrenzt, der von (−4|0) bis zu einem Hochpunkt bei etwa (−2,3|0,8) steigt, durch (0|0) fällt, bei etwa (2,3|−0,8) einen Tiefpunkt hat und bis (4|0) steigt. Unten wird sie vom Graphen von f begrenzt, einer nach oben offenen Parabel durch (−4|0), (0|−2) und (4|0). Außerhalb dieses Bereichs sind beide Graphen strichliert fortgesetzt.](fig:firmenlogo)
+
+      Die untere Begrenzungslinie wird durch einen Teil des Graphen der Funktion $f$ beschrieben:
+      $f(x) = \dfrac{1}{8} \cdot x^2 - 2$
+
+      Die obere Begrenzungslinie wird durch einen Teil des Graphen der Funktion $g$ beschrieben:
+      $g(x) = a \cdot (x^3 - 16 \cdot x)$ mit $a \in \mathbb{R}$
+
+      An der Stelle $x = 4$ haben $f$ und $g$ die gleiche Steigung.
+    prompt: Berechnen Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [0.031..0.0313]
+    solution: |
+      $f'(x) = \dfrac{x}{4}$
+      $f'(4) = 1$
+      $g'(x) = a \cdot (3 \cdot x^2 - 16)$
+      $g'(4) = 32 \cdot a$
+      $32 \cdot a = 1$
+      $a = \dfrac{1}{32}$
+    topic: AN 3.3
+    suggested: [topic, range]
+  - id: a2
+    text: Der Punkt $(0 \mid 0)$ ist ein Wendepunkt des Graphen von $g$.
+    prompt: Begründen Sie, warum der Graph der Funktion $g$ keinen weiteren Wendepunkt haben kann.
+    type: self_assessed
+    solution: |
+      Die Funktion $g$ ist eine Polynomfunktion 3. Grades.
+
+      *oder:*
+
+      Die Funktion $g''$ ist linear und hat nur 1 Nullstelle.
+      (Die Funktion $g$ kann also nur 1 Wendepunkt haben.)
+    topic: FA 4.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      Das Logo eines Autoherstellers hat die Form eines regelmäßigen Fünfecks (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Graues regelmäßiges Fünfeck mit der Seitenlänge s, dessen Ecken auf einem Kreis liegen. Vom Mittelpunkt führen Strecken zu allen Ecken; die beiden zu den unteren Ecken sind mit r beschriftet und schließen einen Winkel von 72° ein. Vom Mittelpunkt führt außerdem eine Strecke im rechten Winkel zur unteren Seite.](fig:fuenfeck)
+    prompt: Berechnen Sie für $r = 3$ cm den Umfang $u$ dieses regelmäßigen Fünfecks.
+    type: number
+    sentence: $u =$ __1__ cm
+    correct: [17.6..17.64]
+    solution: |
+      $u = 5 \cdot 2 \cdot 3 \cdot \sin(36°) = 17,63...$
+      $u = 17,6$ cm
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Im nachstehenden Koordinatensystem ist das Logo eines Fischrestaurants grau markiert dargestellt.
+
+      ![Koordinatensystem ohne Zahlen außer 0. Der Graph von f ist eine nach oben offene Parabel mit dem Tiefpunkt im Ursprung, der Graph von g eine nach unten offene Parabel mit dem Hochpunkt auf der senkrechten Achse. Sie schneiden einander links und rechts der senkrechten Achse auf der strichpunktierten waagrechten Geraden h, die im Abstand b oberhalb der x-Achse verläuft. Grau sind der Fischkörper zwischen den beiden Schnittpunkten, oben von g und unten von f begrenzt, und die Schwanzflosse links vom linken Schnittpunkt, oben von f, unten von g und links von einer senkrechten Strecke begrenzt.](fig:fisch)
+
+      Das Logo ist symmetrisch bezüglich des Graphen der konstanten Funktion $h$ mit $h(x) = b$ mit $b \in \mathbb{R}^+$. Die Begrenzungslinien des Logos sind Teile der Graphen der Funktionen $f$ und $g$ (siehe obige Abbildung).
+
+      Für die Funktion $f$ gilt:
+
+      $f(x) = a \cdot x^2$ mit $a \in \mathbb{R}^+$
+    prompt: |
+      Stellen Sie unter Verwendung von $a$ und $b$ eine Funktionsgleichung von $g$ auf.
+
+      $g(x) =$ ?
+    type: self_assessed
+    solution: $g(x) = -a \cdot x^2 + 2 \cdot b$
+    topic: FA 3.3
+    suggested: [topic]

@@ -1,0 +1,13 @@
+title: Grippeerkrankungen
+text: Am Abend des 10. Februar 2019 waren in einem bestimmten Land 2 000 Personen an Grippe erkrankt, am Abend des 21. Februar 2019 waren es 4 000 Personen. Modellhaft wird angenommen, dass in diesem Land im Februar 2019 die Anzahl der an Grippe erkrankten Personen von Tag zu Tag um den gleichen Prozentsatz gestiegen ist.
+items:
+  - prompt: Berechnen Sie diesen Prozentsatz.
+    type: number
+    sentence: __1__ %
+    correct: [6.5..6.51]
+    solution: |
+      $\sqrt[11]{2} = 1,0650...$
+
+      Prozentsatz: rund 6,5 %
+    topic: FA 5.1
+    suggested: [range]

@@ -1,0 +1,17 @@
+title: Relative Änderung einer Polynomfunktion
+text: |
+  Gegeben ist der Graph der Polynomfunktion $f$.
+
+  ![Koordinatensystem mit Gitter, x von −4 bis 6, senkrecht f(x) von −4 bis 6. Der Graph von f steigt von links unten durch (−2|0) bis etwa (−1,4|0,6), fällt bis (0|0), steigt durch (2|3) bis etwa (2,9|4,2) und fällt dann steil durch (4|0).](fig:graph)
+figures:
+  graph: {page: 15, box: [190, 153, 430, 392]}
+items:
+  - prompt: Berechnen Sie die relative Änderung von $f$ im Intervall $[2;\ 4]$.
+    type: number
+    sentence: __1__
+    correct: [-1.1..-0.9]
+    solution: |
+      $\dfrac{-3}{3} = -1$
+
+      *Toleranzintervall:* $[-1,1;\ -0,9]$
+    topic: AN 1.1

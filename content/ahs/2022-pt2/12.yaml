@@ -1,0 +1,15 @@
+title: Eigenschaften einer Sinusfunktion
+text: Gegeben ist eine Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot \sin(b \cdot x)$ mit $a, b \in \mathbb{R}^+$.
+items:
+  - prompt: Kreuzen Sie die beiden auf die Funktion $f$ zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Wenn $b$ größer wird, dann wird die (kürzeste) Periodenlänge größer.
+      - Wenn $a$ kleiner wird, dann wird die (kürzeste) Periodenlänge größer.
+      - Wenn $a$ kleiner wird, dann wird die Anzahl der Nullstellen im Intervall $[0;\ 2 \cdot \pi]$ kleiner.
+      - Wenn $a$ größer wird, dann wird die Differenz zwischen dem größten und dem kleinsten Funktionswert größer.
+      - Wenn $b$ größer wird, dann wird der Abstand zwischen zwei aufeinanderfolgenden Nullstellen kleiner.
+    correct: [4, 5]
+    topic: FA 6.3
+    suggested: [topic]

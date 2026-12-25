@@ -1,0 +1,77 @@
+title: Beschleunigungstest
+text: |
+  Bei einem Beschleunigungstest wird ein Fahrzeug aus dem Stillstand (Anfangsgeschwindigkeit = 0 km/h) beschleunigt.
+
+  In der nachstehenden Abbildung ist der Graph der Zeit-Geschwindigkeit-Funktion $v$ für einen Beschleunigungstest mit einem Sportwagen dargestellt. Dabei bewegt sich der Sportwagen $t$ Sekunden nach Beginn des Beschleunigungsvorgangs mit der Geschwindigkeit $v(t)$ in km/h.
+
+  ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 38 mit Linien alle 2 s, senkrecht v(t) in km/h von 0 bis über 200 mit Linien alle 10 km/h. Der Graph von v steigt vom Ursprung durch den markierten Punkt (2|50) und weiter ungefähr durch (4|100), (6|125), (8|143), (10|157), (14|173), (20|187) und (28|197) und endet bei etwa (35|200).](fig:geschwindigkeit)
+figures:
+  geschwindigkeit: {page: 31, box: [85, 228, 540, 475]}
+items:
+  - id: a1
+    text: Es wird angenommen, dass die Geschwindigkeit $v_1$ des Sportwagens im Zeitintervall $[0;\ 2]$ direkt proportional zur Zeit $t$ ist ($t$ in s, $v_1(t)$ in km/h).
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $v_1$ auf.
+
+      $v_1(t) =$ ?
+    type: self_assessed
+    solution: $v_1(t) = 25 \cdot t$
+    topic: FA 2.6
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei einer anderen Modellierung kann die Geschwindigkeit des Sportwagens im Zeitintervall $[0;\ 20]$ in Abhängigkeit von der Zeit $t$ durch die Funktion $v_2$ beschrieben werden.
+
+      $v_2(t) = -0,001 \cdot t^4 + 0,078 \cdot t^3 - 2,23 \cdot t^2 + 32 \cdot t$
+
+      $t$ … Zeit in s
+      $v_2(t)$ … Geschwindigkeit zur Zeit $t$ in km/h
+    prompt: Berechnen Sie mithilfe von $v_2$ den Zeitpunkt $t_2 \in [0;\ 20]$, zu dem die Geschwindigkeit des Sportwagens 130 km/h beträgt.
+    type: number
+    sentence: $t_2 =$ __1__ s
+    correct: [6.2..6.22]
+    solution: |
+      $v_2(t_2) = 130$
+      $t_2 = 6,21...$ s
+    topic: FA 4.3
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Geschwindigkeit-Beschleunigung-Funktion $a$ ordnet jeder Geschwindigkeit $v \in [80;\ 160]$ des Sportwagens näherungsweise die entsprechende Beschleunigung $a(v)$ zu.
+
+      $a(v) = 0,0003 \cdot v^2 + b \cdot v + c$ mit $b, c \in \mathbb{R}$
+
+      $v$ … Geschwindigkeit in km/h
+      $a(v)$ … Beschleunigung bei der Geschwindigkeit $v$ in m/s²
+
+      In der nachstehenden Tabelle sind zwei Beschleunigungswerte angeführt.
+
+      | $v$ in km/h | 80 | 160 |
+      |:---|:---:|:---:|
+      | $a(v)$ in m/s² | 6,7 | 1,4 |
+    prompt: Ermitteln Sie $b$ und $c$.
+    type: number
+    sentence: |
+      $b =$ __1__
+      $c =$ __2__
+    correct: [-0.1383..-0.138, 15.8..15.84]
+    solution: |
+      $a(80) = 6,7$
+      $a(160) = 1,4$
+      $b = -0,13825$ und $c = 15,84$
+    topic: FA 4.3
+    suggested: [topic, range]
+  - id: c2
+    prompt: Ermitteln Sie mithilfe der Funktion $a$ und der Abbildung im Einleitungstext den Zeitpunkt $t_3$, zu dem die Beschleunigung 3,7 m/s² beträgt.
+    type: number
+    sentence: $t_3 =$ __1__ s
+    correct: [4..6]
+    solution: |
+      $a(v_3) = 3,7$
+      $v_3 = 118,054...$
+
+      Aus der Abbildung folgt: $t_3 \approx 5,5$ s.
+
+      *Toleranzintervall für $t_3$:* $[4;\ 6]$
+    topic: FA 1.4
+    suggested: [topic]

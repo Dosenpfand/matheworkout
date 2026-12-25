@@ -1,0 +1,16 @@
+title: Museumsbesuche
+text: |
+  Die Eintrittspreise eines bestimmten Museums sind folgendermaßen festgelegt:
+  Der Eintrittspreis für einen Erwachsenen beträgt $x$ Euro. Für Studierende ist dieser Eintrittspreis um $p$ % ermäßigt. Kinder und Jugendliche bezahlen nichts für den Eintritt.
+
+  An einem bestimmten Wochenende bezahlen $E$ Personen den Eintrittspreis für Erwachsene und $S$ Personen den Eintrittspreis für Studierende. Außerdem besuchen $K$ Kinder und $J$ Jugendliche an diesem Wochenende das Museum.
+  Die Gesamteinnahmen des Museums aus Eintritten an diesem Wochenende werden mit $G$ bezeichnet.
+items:
+  - prompt: |
+      Stellen Sie eine Formel zur Berechnung von $G$ auf.
+
+      $G =$ ?
+    type: self_assessed
+    solution: $G = E \cdot x + S \cdot x \cdot \left(1 - \dfrac{p}{100}\right)$
+    topic: AG 2.1
+    suggested: [topic]

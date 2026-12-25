@@ -1,0 +1,20 @@
+title: Schulwechsel
+text: |
+  An einer bestimmten allgemeinbildenden höheren Schule (AHS) beschließen gegen Ende der 8. Schulstufe $k$ Schüler/innen, an dieser Schule die Oberstufe zu besuchen. Alle übrigen $m$ Schüler/innen beschließen, an eine berufsbildende höhere Schule (BHS) zu wechseln.
+  Dabei gilt:
+
+  - Ein Drittel der Schüler/innen dieser 8. Schulstufe wechselt an eine BHS.
+  - Die Anzahl derjenigen Schüler/innen, die an dieser Schule die Oberstufe besuchen, ist um 47 größer als die Anzahl derer, die an eine BHS wechseln.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Gleichungen an.
+    type: choice
+    pick: 2
+    options:
+      - $k + m = 3 \cdot m$
+      - $k = 2 \cdot m - 47$
+      - $m = k - 47$
+      - $k = 3 \cdot m$
+      - $3 \cdot k - m = 47$
+    correct: [1, 3]
+    topic: AG 2.2
+    suggested: [topic]

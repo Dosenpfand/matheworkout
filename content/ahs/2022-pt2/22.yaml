@@ -1,0 +1,16 @@
+title: Weihnachtsgeschenke
+text: |
+  Laut einer Umfrage kaufen 87 % der österreichischen Bevölkerung Weihnachtsgeschenke.
+  In dieser Bevölkerungsgruppe sind 3 % „Last-Minute-Shopper“, die erst wenige Tage vor Weihnachten mit dem Kauf beginnen.
+
+  *Datenquelle: https://ooe.orf.at/stories/3020487/ [07.11.2019].*
+items:
+  - prompt: Berechnen Sie mithilfe der Daten aus dieser Umfrage den Anteil $p$ der „Last-Minute-Shopper“ an der österreichischen Bevölkerung in Prozent.
+    type: number
+    sentence: $p =$ __1__ %
+    correct: [2.6..2.61]
+    solution: |
+      $0,87 \cdot 0,03 = 0,0261$
+      $p = 2,61$ %
+    topic: WS 2.3
+    suggested: [topic, range]

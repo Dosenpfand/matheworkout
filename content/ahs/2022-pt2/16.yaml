@@ -1,0 +1,21 @@
+title: Ableitungs- und Stammfunktion
+text: |
+  In der nachstehenden Abbildung ist der Graph der Polynomfunktion 3. Grades $f$ dargestellt. Alle lokalen Extremstellen und die Wendestelle von $f$ sind ganzzahlig.
+
+  ![Koordinatensystem mit Gitter, x von 0 bis 9, senkrecht f(x) von −1 bis 4. Der Graph von f verläuft durch die Punkte (0|0), (2|2), (4|1), (6|0) und (8|2) sowie ungefähr durch (1|1,6), (3|1,7), (5|0,3) und (7|0,4). Bei (6|0) berührt er die x-Achse.](fig:graph)
+figures:
+  graph: {page: 18, box: [183, 168, 440, 325]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Der Graph der 1. Ableitung von $f$ __1__ und die Graphen aller Stammfunktionen von $f$ __2__.
+    options:
+      - - schneidet die $x$-Achse an der Stelle $x = 4$
+        - ist im Intervall $(-\infty;\ 4)$ streng monoton fallend
+        - ist im Intervall $(-\infty;\ 4)$ rechtsgekrümmt (negativ gekrümmt)
+      - - haben an der Stelle $x = 6$ eine Wendestelle mit waagrechter Tangente
+        - schneiden die $x$-Achse an der Stelle $x = 6$
+        - sind im Intervall $(2;\ 6)$ streng monoton fallend
+    correct: [2, 1]
+    topic: AN 3.2
+    suggested: [topic]

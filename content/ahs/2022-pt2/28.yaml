@@ -1,0 +1,69 @@
+title: Würfelspiel
+text: |
+  Bei einem Würfelspiel werden fünf sechsflächige Würfel gleichzeitig geworfen. Bei jedem der Würfel treten die Augenzahlen 1, 2, 3, 4, 5 und 6 mit gleicher Wahrscheinlichkeit auf. Die fünf Würfel werden unabhängig voneinander geworfen. Die Ergebnisse der Würfe sind voneinander unabhängig.
+
+  Nachstehend sind drei mögliche Ereignisse beschrieben.
+
+  | | |
+  |:---|:---|
+  | *Grande* | Eine beliebige Augenzahl tritt fünfmal auf, z. B. 4, 4, 4, 4, 4. |
+  | *Full House* | Eine beliebige Augenzahl tritt genau dreimal auf. Eine andere beliebige Augenzahl tritt genau zweimal auf, z. B. 1, 1, 1, 4, 4. |
+  | *Straße* | Die Augenzahlen 1, 2, 3, 4, 5 oder 2, 3, 4, 5, 6 treten jeweils genau einmal auf. |
+items:
+  - id: a1
+    prompt: Ermitteln Sie die Wahrscheinlichkeit für ein *Grande*, wenn die fünf Würfel einmal geworfen werden.
+    type: number
+    sentence: __1__
+    correct: [0.0007..0.0008]
+    solution: |
+      $1 \cdot \left(\dfrac{1}{6}\right)^4 = \dfrac{1}{1\,296} = 0,0007...$
+
+      *oder:*
+
+      $6 \cdot \left(\dfrac{1}{6}\right)^5 = \dfrac{1}{1\,296} = 0,0007...$
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Es wurden die Augenzahlen 2, 2, 2, 4 und 5 geworfen. Bei einem zweiten Wurf werden nur die beiden Würfel mit den Augenzahlen 4 und 5 erneut geworfen, die anderen drei Würfel bleiben liegen.
+      Die Wahrscheinlichkeit, mit diesem zweiten Wurf ein *Grande* zu erhalten, beträgt $p_1$.
+      Die Wahrscheinlichkeit, mit diesem zweiten Wurf ein *Full House* zu erhalten, beträgt $p_2$.
+    prompt: Ermitteln Sie die zwei Wahrscheinlichkeiten $p_1$ und $p_2$.
+    type: number
+    sentence: |
+      $p_1 =$ __1__
+      $p_2 =$ __2__
+    correct: [0.027..0.028, 0.138..0.14]
+    solution: |
+      $p_1 = \dfrac{1}{6} \cdot \dfrac{1}{6} = \dfrac{1}{36} = 0,0277...$
+
+      $p_2 = \dfrac{5}{6} \cdot \dfrac{1}{6} = \dfrac{5}{36} = 0,1388...$
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für die Wahrscheinlichkeit für ein Ereignis $E$ bei einem Wurf mit fünf Würfeln gilt:
+
+      $P(E) = 6 \cdot \left[\dbinom{5}{4} \cdot \left(\dfrac{1}{6}\right)^4 \cdot \dfrac{5}{6}\right]$
+    prompt: Beschreiben Sie ein mögliches Ereignis $E$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $E$ … „beim Wurf der fünf Würfel tritt eine (beliebige) Augenzahl genau viermal auf“
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Wahrscheinlichkeit für eine *Straße* liegt bei einem Wurf mit den fünf Würfeln bei rund 3,09 %.
+      Die Wahrscheinlichkeit für ein *Full House* liegt bei einem Wurf mit den fünf Würfeln bei rund 3,86 %.
+
+      Franz würfelt einmal mit allen fünf Würfeln. Anna gibt Franz 40 Euro, wenn er eine *Straße* oder ein *Full House* erhält. In allen anderen Fällen bekommt Anna von Franz $x$ Euro.
+    prompt: Ermitteln Sie $x$ so, dass die zu erwartenden Beträge, die Anna und Franz einander auszahlen, annähernd gleich sind.
+    type: number
+    sentence: $x =$ __1__ Euro
+    correct: [2.98..3]
+    solution: |
+      $P($„Franz bekommt 40 Euro“$) = 0,0309 + 0,0386 = 0,0695$
+      $P($„Anna bekommt $x$ Euro“$) = 1 - P($„Franz bekommt 40 Euro“$) = 0,9305$
+      $40 \cdot P($„Franz bekommt 40 Euro“$) = x \cdot P($„Anna bekommt $x$ Euro“$)$
+      $x = 2,987...$ Euro
+    topic: WS 3.1
+    suggested: [topic, range]

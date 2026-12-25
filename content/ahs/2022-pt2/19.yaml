@@ -1,0 +1,14 @@
+title: Geschwindigkeitskontrolle
+text: |
+  Auf einem Autobahnabschnitt wurden die Geschwindigkeiten von Fahrzeugen gemessen und anschließend wurde das nachstehende Histogramm erstellt. Der Flächeninhalt eines Rechtecks entspricht dabei der absoluten Häufigkeit der Geschwindigkeiten in der jeweiligen Klasse.
+
+  ![Histogramm, waagrecht die Geschwindigkeit in km/h, senkrecht eine Skala von 0 bis 8. Das Rechteck von 90 bis 100 km/h hat die Höhe 5, das Rechteck von 100 bis 110 km/h die Höhe 8 und das Rechteck von 110 bis 130 km/h die Höhe 3.](fig:histogramm)
+figures:
+  histogramm: {page: 21, box: [200, 185, 420, 465]}
+items:
+  - prompt: Ermitteln Sie die Anzahl derjenigen Fahrzeuge, die für die Erstellung des Histogramms herangezogen wurden.
+    type: number
+    sentence: __1__ Fahrzeuge
+    correct: [190]
+    solution: $50 + 80 + 60 = 190$
+    topic: WS 1.1

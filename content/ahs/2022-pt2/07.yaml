@@ -1,0 +1,20 @@
+title: Zentripetalkraft
+text: |
+  Bei der Bewegung eines Körpers auf einer Kreisbahn mit dem Radius $r$ mit konstanter Geschwindigkeit $v$ ist der Betrag der Zentripetalkraft $F$ eine Funktion in Abhängigkeit von der Masse $m$ dieses Körpers.
+
+  Es gilt: $F(m) = \dfrac{m \cdot v^2}{r}$
+figures:
+  graph: {page: 9, box: [195, 290, 425, 500]}
+  loesung: {from: LO, page: 10, box: [195, 135, 425, 345]}
+items:
+  - prompt: |
+      Skizzieren Sie in der nachstehenden Abbildung den Graphen von $F$ so, dass er durch den Punkt $A$ verläuft.
+
+      ![Koordinatensystem mit Gitter, waagrecht m, senkrecht F(m), beide Achsen beginnen bei 0 und haben keine weiteren Zahlen. Der Punkt A liegt 5 Kästchen rechts vom Ursprung und 3 Kästchen darüber.](fig:graph)
+    type: self_assessed
+    solution: |
+      ![Der Graph von F ist eine Gerade, die im Ursprung beginnt und durch den Punkt A verläuft.](fig:loesung)
+
+      *Der Punkt ist auch dann zu geben, wenn nur eine Strecke vom Ursprung bis zum Punkt $A$ eingezeichnet ist.*
+    topic: FA 1.2
+    suggested: [topic]
