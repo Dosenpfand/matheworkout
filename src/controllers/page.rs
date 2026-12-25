@@ -8,7 +8,7 @@ use crate::{
     models::{
         answers, assignments, exams,
         items::{self, Scope},
-        learning_groups, topics,
+        learning_groups, simulations, topics,
         user_achievements::{self, ACHIEVEMENTS},
         users,
         videos::{self, CATEGORIES},
@@ -45,6 +45,10 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
         .filter(|a| names.iter().any(|name| name == a.name))
         .collect();
     let memberships = learning_groups::Model::memberships(db, user.id).await?;
+    let running = simulations::Model::list(db, user.id)
+        .await?
+        .into_iter()
+        .find(|s| s.finished_at.is_none());
     let current: Vec<_> = assignments::Model::for_student(db, user)
         .await?
         .into_iter()
@@ -60,6 +64,7 @@ async fn dashboard(ctx: &AppContext, user: &users::Model) -> Result<Value> {
             "number": u.number,
             "tasks": u.tasks,
         })),
+        "running": running.map(|s| json!({ "id": s.id, "exam": exams::title(&s.exam_name) })),
         "goal": statistics::goal(&days, user.matura_on, user.weekly_goal),
         "matura_on": user.matura_on,
         "today": days.last().map(|d| d.date),

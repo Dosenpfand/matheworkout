@@ -45,6 +45,10 @@ pub struct ItemResult {
     pub solved: bool,
 }
 
+/// For SQL; the school day ends at midnight in Austria, not in UTC.
+const TODAY: &str = "(now() AT TIME ZONE 'Europe/Vienna')::date";
+
+/// `solved` counts until the due date.
 const LIST: &str = "
     SELECT a.id, a.name, g.id AS group_id, g.name AS group_name, a.starts_on, a.due_on,
         (now() AT TIME ZONE 'Europe/Vienna')::date BETWEEN a.starts_on AND a.due_on AS current,
@@ -52,7 +56,8 @@ const LIST: &str = "
             WHERE x.assignment_id = a.id) AS total,
         (SELECT count(*) FROM assignment_items x JOIN items i ON i.id = x.item_id AND i.active
             WHERE x.assignment_id = a.id AND EXISTS (SELECT FROM answers
-                WHERE item_id = i.id AND user_id = $1 AND correct)) AS solved
+                WHERE item_id = i.id AND user_id = $1 AND correct
+                    AND (created_at AT TIME ZONE 'Europe/Vienna')::date <= a.due_on)) AS solved
     FROM assignments a LEFT JOIN learning_groups g ON g.id = a.learning_group_id";
 
 impl Params {
@@ -123,8 +128,8 @@ impl Model {
             .ok_or_else(|| ModelError::EntityNotFound)
     }
 
-    /// An assignment the user may practise: their class has it, or it is
-    /// their own. Others count as not found.
+    /// An assignment the user may see: their class has it and it has begun, or
+    /// it is their own. Others count as not found.
     ///
     /// # Errors
     /// When there is no such assignment or the query fails.
@@ -133,12 +138,25 @@ impl Model {
         user: &users::Model,
         id: i64,
     ) -> ModelResult<Self> {
-        let sql = "SELECT a.* FROM assignments a WHERE a.id = $1 AND (a.user_id = $2
-            OR a.learning_group_id IN (SELECT learning_group_id FROM group_members WHERE user_id = $2))";
-        select::<Self>(db, sql, [id.into(), user.id.into()])
+        let sql = format!(
+            "SELECT a.* FROM assignments a WHERE a.id = $1 AND (a.user_id = $2
+            OR a.starts_on <= {TODAY} AND a.learning_group_id IN
+                (SELECT learning_group_id FROM group_members WHERE user_id = $2))"
+        );
+        select::<Self>(db, &sql, [id.into(), user.id.into()])
             .await?
             .pop()
             .ok_or_else(|| ModelError::EntityNotFound)
+    }
+
+    /// Whether it is too late for this user; teachers can always try their own.
+    ///
+    /// # Errors
+    /// When the query fails.
+    pub async fn is_over(&self, db: &DatabaseConnection, user: &users::Model) -> ModelResult<bool> {
+        let sql = format!("SELECT * FROM assignments WHERE id = $1 AND due_on < {TODAY}");
+        let over: Vec<Self> = select(db, &sql, [self.id.into()]).await?;
+        Ok(!over.is_empty() && self.user_id != user.id)
     }
 
     /// # Errors
@@ -151,7 +169,7 @@ impl Model {
             .ok_or_else(|| ModelError::EntityNotFound)
     }
 
-    /// Assignments of the classes a student is in, the latest due date first.
+    /// Assignments that have begun, of the classes a student is in, the latest due date first.
     ///
     /// # Errors
     /// When the query fails.
@@ -160,7 +178,7 @@ impl Model {
         user: &users::Model,
     ) -> ModelResult<Vec<Listed>> {
         let sql = format!(
-            "{LIST} WHERE a.learning_group_id IN
+            "{LIST} WHERE a.starts_on <= {TODAY} AND a.learning_group_id IN
                 (SELECT learning_group_id FROM group_members WHERE user_id = $1)
             ORDER BY a.due_on DESC, a.id DESC"
         );
@@ -290,7 +308,8 @@ impl Model {
         Ok(copy)
     }
 
-    /// Results of everyone in the class for the questions of the assignment.
+    /// Results of everyone in the class for the questions of the assignment,
+    /// from answers until the due date.
     ///
     /// # Errors
     /// When the query fails.
@@ -300,8 +319,14 @@ impl Model {
             FROM answers a
             JOIN assignment_items x ON x.item_id = a.item_id AND x.assignment_id = $1
             JOIN group_members m ON m.user_id = a.user_id AND m.learning_group_id = $2
+            WHERE (a.created_at AT TIME ZONE 'Europe/Vienna')::date <= $3
             GROUP BY a.user_id, a.item_id";
-        select(db, sql, [self.id.into(), self.learning_group_id.into()]).await
+        let values = [
+            self.id.into(),
+            self.learning_group_id.into(),
+            self.due_on.into(),
+        ];
+        select(db, sql, values).await
     }
 }
 

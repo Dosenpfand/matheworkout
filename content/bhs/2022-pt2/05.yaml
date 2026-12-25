@@ -8,6 +8,7 @@ figures:
   loesung-verteilung: {from: LO, page: 10, box: [150, 190, 497, 358]}
 items:
   - id: a1
+    points: 2
     text: |
       Die dafür verwendeten Baumstämme sind annähernd zylinderförmig.
       Ein bestimmter Baumstamm aus Lärchenholz hat eine Länge von 19 Fuß 6 Zoll und einen Durchmesser von 6 Zoll.

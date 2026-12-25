@@ -2,9 +2,11 @@
 {% block content %}
 <h1 class="mb-4">Hallo {{ user.first_name }}</h1>
 <div class="actions mb-4">
-  {% if resume %}<a class="panel action is-main" href="{{ resume.url }}"><strong>Weiterüben</strong>{{ resume.exam }}, Aufgabe {{ resume.number }} von {{ resume.tasks }}</a>{% endif %}
-  <a class="panel action{% if not resume %} is-main{% endif %}" href="/random"><strong>Zufallsaufgabe</strong>Gleich loslegen</a>
-  <a class="panel action" href="/exams"><strong>Maturaprüfungen</strong>Eine ganze Prüfung durchgehen</a>
+  {% if running %}<a class="panel action is-main" href="/simulations/{{ running.id }}"><strong>Matura fortsetzen</strong>{{ running.exam }}, noch nicht abgegeben</a>{% endif %}
+  {% if resume %}<a class="panel action{% if not running %} is-main{% endif %}" href="{{ resume.url }}"><strong>Weiterüben</strong>{{ resume.exam }}, Aufgabe {{ resume.number }} von {{ resume.tasks }}</a>{% endif %}
+  <a class="panel action{% if not resume and not running %} is-main{% endif %}" href="/random"><strong>Zufallsaufgabe</strong>Gleich loslegen</a>
+  <a class="panel action" href="/exams"><strong>Maturaprüfungen</strong>Aufgaben nach Prüfung üben</a>
+  {% if not running %}<a class="panel action" href="/simulations"><strong>Matura-Modus</strong>Eine ganze Prüfung mit Zeit und Note</a>{% endif %}
   <a class="panel action" href="/topics"><strong>Themen</strong>Gezielt ein Gebiet üben</a>
 </div>
 {% set has_goal = goal.days_left is not none or goal.weekly %}

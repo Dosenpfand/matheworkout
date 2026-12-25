@@ -6,10 +6,12 @@
   <div class="d-flex flex-wrap gap-2">
     {% if manage %}<a class="btn btn-outline-secondary" href="{{ manage }}">Bearbeiten und auswerten</a>{% endif %}
     {% if print %}<a class="btn btn-outline-secondary" href="{{ print }}">Drucken / PDF</a>{% endif %}
+    {% if simulation %}<a class="btn btn-outline-primary" href="{{ simulation }}">Matura-Modus</a>{% endif %}
     {% if random %}<a class="btn btn-outline-primary" href="{{ random }}">Zufallsaufgabe</a>{% endif %}
-    {% if tasks | length > 0 %}<a class="btn btn-primary" href="/tasks/{{ tasks[0].key }}{{ query }}">Von vorne üben</a>{% endif %}
+    {% if tasks | length > 0 and not over %}<a class="btn btn-primary" href="/tasks/{{ tasks[0].key }}{{ query }}">Von vorne üben</a>{% endif %}
   </div>
 </div>
+{% if over %}<p class="alert alert-info">Diese Hausübung war bis {{ over }} fällig. Du kannst die Aufgaben weiter üben, für die Hausübung zählt das aber nicht mehr.</p>{% endif %}
 {% if tasks | length == 0 %}<p>Hier gibt es keine Aufgaben.</p>{% else %}
 {% if assignments %}<form method="post" action="/assignments/add">
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">

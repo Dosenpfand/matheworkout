@@ -3,4 +3,5 @@
   <label class="form-label col-sm">Von <input class="form-control" type="date" name="starts_on" value="{{ form.starts_on }}" required></label>
   <label class="form-label col-sm">Fällig am <input class="form-control" type="date" name="due_on" value="{{ form.due_on }}" required></label>
 </div>
+<p class="small text-body-secondary">Schüler:innen sehen die Hausübung ab dem ersten Tag. Antworten zählen bis zum Ende des Tages, an dem sie fällig ist.</p>
 <label class="form-label w-100">Klasse <select class="form-select" name="group"><option value="">noch keine</option>{% for group in groups %}<option value="{{ group.id }}"{% if group.id == form.group %} selected{% endif %}>{{ group.name }}</option>{% endfor %}</select></label>

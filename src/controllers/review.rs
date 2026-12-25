@@ -65,11 +65,13 @@ async fn index(
     session: Session,
     State(_ctx): State<AppContext>,
 ) -> Result<Response> {
-    let exams = content::exam_names()?
+    // A malformed exam is among the problems.
+    let exams: Vec<_> = content::exam_names()?
         .iter()
-        .map(|(school, name)| overview(&Exam::load(school, name)?))
-        .collect::<Result<Vec<_>>>()?;
-    let data = json!({ "exams": exams });
+        .filter_map(|(school, name)| Exam::load(school, name).ok())
+        .map(|exam| overview(&exam))
+        .collect::<Result<_>>()?;
+    let data = json!({ "exams": exams, "problems": content::check()? });
     page(&v, session, user.as_ref(), "review/index.html", data)
 }
 

@@ -15,6 +15,7 @@ figures:
   ruder: {page: 10, box: [113, 346, 525, 563]}
 items:
   - id: a1
+    points: 2
     text: |
       Im Punkt $N = (1 \mid 0)$ haben die Funktionen $f$ und $g$ die gleiche Steigung.
       Der Graph von $g$ verläuft durch den Punkt $A = (1,05 \mid 0,35)$.

@@ -4,6 +4,7 @@ figures:
   gartenhaus: {page: 11, box: [80, 92, 560, 306]}
 items:
   - id: a1
+    points: 2
     text: |
       In einem Plan ist ein Grundstück durch 3 gerade Seiten und durch den Graphen der Funktion $f$ begrenzt (siehe unten stehende Abbildung).
 

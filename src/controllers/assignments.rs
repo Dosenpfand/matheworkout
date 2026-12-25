@@ -87,18 +87,20 @@ async fn show(
         Ok(assignment) => assignment,
         Err(ModelError::EntityNotFound) => {
             let text =
-                "Diese Hausübung kannst du nicht sehen. Bist du der Klasse schon beigetreten?";
+                "Diese Hausübung kannst du nicht sehen. Entweder hat sie noch nicht begonnen, oder du bist der Klasse noch nicht beigetreten.";
             let session = flash(session, "danger", text)?;
             return Ok((session, format::redirect("/assignments")?).into_response());
         }
         Err(err) => return Err(err.into()),
     };
     let listed = items::Model::list(&ctx.db, user.id, Scope::Assignment(id)).await?;
+    let over = assignment.is_over(&ctx.db, &user).await?;
     let data = json!({
         "heading": assignment.name,
+        "over": over.then(|| date(assignment.due_on)),
         "note": format!("{} bis {}", date(assignment.starts_on), date(assignment.due_on)),
         "tasks": task_list(&listed),
-        "query": format!("?set=assignment-{id}"),
+        "query": if over { String::new() } else { format!("?set=assignment-{id}") },
         "manage": (assignment.user_id == user.id).then(|| format!("/assignments/{id}/edit")),
         "show_exam": true,
     });

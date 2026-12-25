@@ -6,6 +6,7 @@ figures:
   fahrzeuge: {page: 11, box: [155, 165, 487, 324]}
 items:
   - id: a1
+    points: 2
     text: |
       In der nachstehenden Abbildung ist das Höhenprofil einer bestimmten Straße modellhaft durch den Graphen der quadratischen Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x$ dargestellt.
 

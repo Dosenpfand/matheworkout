@@ -69,6 +69,7 @@ items:
     topic: "5.4"
     suggested: [topic, range]
   - id: c1
+    points: 2
     text: |
       Ein großer Betrieb produziert jährlich 2 Milliarden Kaffeekapseln. Für die Produktion einer Kaffeekapsel wird 1 g Aluminium benötigt.
 

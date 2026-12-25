@@ -41,6 +41,7 @@ items:
     topic: "4.4"
     suggested: [topic]
   - id: b1
+    points: 2
     text: |
       Barbaras Stand-up-Paddling-Trainingsstrecke verläuft um 3 Bojen herum (siehe nachstehende Abbildung).
 

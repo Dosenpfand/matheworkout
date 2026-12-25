@@ -55,6 +55,18 @@ pub enum Verdict {
     Graded(bool),
 }
 
+/// How far an answer is, without a word on whether it is right.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Progress {
+    Open,
+    /// Something is missing or cannot be read
+    Partial,
+    Done,
+    /// Solved on paper
+    Paper,
+}
+
 fn incomplete(text: &str) -> Verdict {
     Verdict::Incomplete(text.to_string())
 }
@@ -126,6 +138,36 @@ impl Answer {
             },
         };
         (given, verdict)
+    }
+}
+
+impl Answer {
+    #[must_use]
+    pub fn progress(&self, given: &Given) -> Progress {
+        let (filled, complete) = match self {
+            Self::SelfAssessed => return Progress::Paper,
+            Self::Choice { pick, .. } => (
+                !given.chosen.is_empty(),
+                pick.is_none_or(|pick| pick == given.chosen.len()),
+            ),
+            Self::Gaps { .. } | Self::Match { .. } => (
+                given.chosen.iter().any(|n| *n > 0),
+                !given.chosen.contains(&0),
+            ),
+            Self::Number { .. } => {
+                let readable =
+                    |text: &String| math_input::evaluate(text.trim_end_matches('%')).is_some();
+                (
+                    given.numbers.iter().any(|n| !n.is_empty()),
+                    given.numbers.iter().all(readable),
+                )
+            }
+        };
+        match (filled, complete) {
+            (false, _) => Progress::Open,
+            (true, false) => Progress::Partial,
+            (true, true) => Progress::Done,
+        }
     }
 }
 

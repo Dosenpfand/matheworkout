@@ -1,8 +1,9 @@
 use axum::http::StatusCode;
-use loco_rs::{app::AppContext, TestServer};
+use loco_rs::{app::AppContext, prelude::IntoActiveModel, TestServer};
 use matheworkout::{
     models::{
-        answers, assignment_items, assignments, group_members, items, learning_groups, users,
+        answers, assignment_items, assignments, attempts, group_members, items, learning_groups,
+        users,
     },
     tasks::content_import::import,
 };
@@ -542,6 +543,127 @@ async fn print_view_leaves_out_parts_that_were_not_chosen() {
         let page = visit(&request, &format!("/print?assignment={id}")).await;
         assert!(page.contains(">b)</h3>"), "{page}");
         assert!(!page.contains(">a)</h3>") && !page.contains(">c)</h3>"));
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn assignments_open_and_close_on_their_dates() {
+    with_app(|request, ctx| async move {
+        let (teacher, _) = setup(&request, &ctx).await;
+        let id = assignment(&ctx).await.id;
+        let student = register_user(&ctx, "student@example.com", "student").await;
+        let group = group(&ctx).await;
+        group.add_member(&ctx.db, student.id).await.unwrap();
+        let dates = async |starts: i32, due: i32| {
+            let today = "(now() AT TIME ZONE 'Europe/Vienna')::date";
+            let sql = format!(
+                "UPDATE assignments SET starts_on = {today} + {starts}, due_on = {today} + {due}"
+            );
+            ctx.db.execute_unprepared(&sql).await.unwrap();
+        };
+        let page = format!("/assignments/{id}");
+        let task = format!("/tasks/{QUESTION}?set=assignment-{id}");
+        let answer = format!("/items/{QUESTION}/answer?set=assignment-{id}");
+        let send = || request.post(&answer).form(&[("1", "0,2448")]);
+        let solved = async || {
+            let results = assignment(&ctx).await.results(&ctx.db).await.unwrap();
+            results.iter().filter(|r| r.solved).count()
+        };
+
+        // Not yet: nothing to be seen anywhere.
+        dates(1, 2).await;
+        visit(&request, &task).await; // the teacher can
+        sign_in_as(&request, &student).await;
+        assert!(!visit(&request, "/assignments").await.contains("Übung"));
+        assert!(!visit(&request, "/").await.contains("Aktuelle Hausübungen"));
+        assert!(request.get(&page).await.status_code().is_redirection());
+        assert_eq!(
+            request.get(&task).await.status_code(),
+            StatusCode::NOT_FOUND
+        );
+        assert_eq!(send().await.status_code(), StatusCode::NOT_FOUND);
+
+        // Over: still to be seen, but answers do not count any more.
+        dates(-2, -1).await;
+        let over = visit(&request, &page).await;
+        assert!(over.contains("fällig") && !over.contains("?set=assignment"));
+        assert_eq!(request.get(&task).await.header("location"), page);
+        let late = send().await;
+        assert_eq!(late.status_code(), StatusCode::UNPROCESSABLE_ENTITY);
+        assert!(
+            late.text().contains("nicht mehr offen") && !late.text().contains("<strong>Lösung")
+        );
+        assert_eq!(answers::Entity::find().count(&ctx.db).await.unwrap(), 0);
+        let practice = format!("/items/{QUESTION}/answer");
+        request.post(&practice).form(&[("1", "0,2448")]).await;
+        assert_eq!(answers::Entity::find().count(&ctx.db).await.unwrap(), 1);
+        assert_eq!(solved().await, 0);
+        assert!(visit(&request, "/assignments").await.contains("0 von 1"));
+
+        // The first and the last day belong to it.
+        dates(0, 0).await;
+        assert_eq!(request.get(&task).await.status_code(), StatusCode::OK);
+        assert_eq!(solved().await, 1);
+        dates(-2, -1).await;
+        sign_in_as(&request, &teacher).await;
+        visit(&request, &task).await;
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn teachers_delete_only_students_who_never_signed_in() {
+    with_app(|request, ctx| async move {
+        let (teacher, _) = setup(&request, &ctx).await;
+        ctx.db
+            .execute_unprepared("UPDATE users SET email_verified_at = now()")
+            .await
+            .unwrap();
+        let rows = "Vorname;Nachname;E-Mail-Adresse;Klasse\nZoë;Neu;zoe@example.com;7A\nMax;Alt;max@example.com;7A\n";
+        upload(&request, rows.to_string()).await;
+        let find = async |email: &str| users::Model::find_by_email(&ctx.db, email).await;
+        let (zoe, max) = (
+            find("zoe@example.com").await.unwrap(),
+            find("max@example.com").await.unwrap(),
+        );
+        // One has chosen a password, a third one registered without the teacher.
+        let max = max.into_active_model();
+        let max = max.reset_password(&ctx.db, "sehr-geheim-1").await.unwrap();
+        let eva = register_user(&ctx, "eva@example.com", "student").await;
+        let group = group(&ctx).await;
+        group.add_member(&ctx.db, eva.id).await.unwrap();
+
+        let path = format!("/groups/{}", group.id);
+        let page = visit(&request, &path).await;
+        for email in ["zoe@example.com", "max@example.com", "eva@example.com"] {
+            assert!(page.contains(email), "{email}");
+        }
+        let delete = |id: i64| format!("/students/{id}/delete");
+        assert!(page.contains(&delete(zoe.id)));
+        assert!(!page.contains(&delete(max.id)) && !page.contains(&delete(eva.id)));
+        assert!(visit(&request, "/groups/import").await.contains(&delete(zoe.id)));
+
+        let other = register_user(&ctx, "other@example.com", "teacher").await;
+        sign_in_as(&request, &other).await;
+        post(&request, &delete(zoe.id), &[]).await;
+        sign_in_as(&request, &eva).await;
+        let status = request.post(&delete(zoe.id)).await.status_code();
+        assert_eq!(status, StatusCode::FORBIDDEN);
+        sign_in_as(&request, &teacher).await;
+        for id in [max.id, eva.id, teacher.id] {
+            post(&request, &delete(id), &[]).await;
+        }
+        assert_eq!(users::Entity::find().count(&ctx.db).await.unwrap(), 5);
+
+        let group_id = group.id.to_string();
+        post(&request, &delete(zoe.id), &[("group", &group_id)]).await;
+        assert!(find("zoe@example.com").await.is_err());
+        assert_eq!(group.members(&ctx.db).await.unwrap().len(), 2);
+        // Deleting does not make room for more mails.
+        let key = teacher.id.to_string();
+        let count = attempts::Model::count(&ctx.db, attempts::IMPORT, &key);
+        assert_eq!(count.await.unwrap(), 2);
     })
     .await;
 }

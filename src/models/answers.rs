@@ -1,6 +1,8 @@
 use chrono::{Duration, Utc};
 use loco_rs::prelude::*;
-use sea_orm::{DbBackend, FromQueryResult, QuerySelect, Statement, TransactionTrait};
+use sea_orm::{
+    DatabaseTransaction, DbBackend, FromQueryResult, QuerySelect, Statement, TransactionTrait,
+};
 
 pub use super::_entities::answers::{ActiveModel, Column, Entity, Model};
 use super::{
@@ -74,16 +76,31 @@ impl Model {
         correct: bool,
     ) -> ModelResult<Recorded> {
         let txn = db.begin().await?;
+        let recorded = Self::store(&txn, user, item, correct).await?;
+        txn.commit().await?;
+        Ok(recorded)
+    }
+
+    /// Like [`Self::record`], as part of something larger.
+    ///
+    /// # Errors
+    /// When a query fails.
+    pub async fn store(
+        txn: &DatabaseTransaction,
+        user: &users::Model,
+        item: &items::Model,
+        correct: bool,
+    ) -> ModelResult<Recorded> {
         // One answer at a time per student, or a double click counts twice.
         users::Entity::find_by_id(user.id)
             .lock_exclusive()
-            .one(&txn)
+            .one(txn)
             .await?;
         let recent = Entity::find()
             .filter(Column::UserId.eq(user.id))
             .filter(Column::ItemId.eq(item.id))
             .filter(Column::CreatedAt.gt(Utc::now() - Duration::minutes(RETRY_MINUTES)))
-            .one(&txn)
+            .one(txn)
             .await?;
         if recent.is_some() {
             return Ok(Recorded::TooSoon);
@@ -94,10 +111,9 @@ impl Model {
             correct: ActiveValue::set(correct),
             ..Default::default()
         }
-        .insert(&txn)
+        .insert(txn)
         .await?;
-        let earned = user_achievements::Model::award(&txn, user, item).await?;
-        txn.commit().await?;
+        let earned = user_achievements::Model::award(txn, user, item).await?;
         Ok(Recorded::Counted(earned))
     }
 

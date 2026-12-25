@@ -3,6 +3,7 @@
 pub use super::answers::Entity as Answers;
 pub use super::assignment_items::Entity as AssignmentItems;
 pub use super::assignments::Entity as Assignments;
+pub use super::attempts::Entity as Attempts;
 pub use super::avatars::Entity as Avatars;
 pub use super::exams::Entity as Exams;
 pub use super::group_members::Entity as GroupMembers;
@@ -10,6 +11,8 @@ pub use super::items::Entity as Items;
 pub use super::learning_groups::Entity as LearningGroups;
 pub use super::loco_remember_tokens::Entity as LocoRememberTokens;
 pub use super::loco_sessions::Entity as LocoSessions;
+pub use super::simulation_items::Entity as SimulationItems;
+pub use super::simulations::Entity as Simulations;
 pub use super::tasks::Entity as Tasks;
 pub use super::topics::Entity as Topics;
 pub use super::user_achievements::Entity as UserAchievements;

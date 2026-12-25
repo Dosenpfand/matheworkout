@@ -63,6 +63,15 @@ impl Set {
         }
     }
 
+    /// Whether this is an assignment that can no longer be done.
+    async fn is_over(self, ctx: &AppContext, user: &users::Model) -> Result<bool> {
+        let Self::Assignment(id) = self else {
+            return Ok(false);
+        };
+        let assignment = assignments::Model::find_visible(&ctx.db, user, id).await?;
+        Ok(assignment.is_over(&ctx.db, user).await?)
+    }
+
     /// The questions of a task that can be answered; the others are context.
     const fn scope(self, exam_id: i64) -> Scope {
         match self {
@@ -298,6 +307,13 @@ async fn show(
 ) -> Result<Response> {
     let set = Set::parse(&query.set);
     let loaded = Loaded::new(&ctx, &user, &key, set).await?;
+    if set.is_over(&ctx, &user).await? {
+        // The page of the assignment explains it.
+        return format::redirect(&format!(
+            "/{}",
+            set.query().replace("?set=assignment-", "assignments/")
+        ));
+    }
     let views = loaded.views();
     loaded.page(&ctx, &v, session, &user, set, views).await
 }
@@ -319,7 +335,7 @@ async fn answer(
     let set = Set::parse(&query.set);
     let model = items::Model::find_active_by_key(&ctx.db, &key).await?;
     let item = model.content()?;
-    let (given, verdict) = item.answer.grade(&Submission::new(fields));
+    let (given, mut verdict) = item.answer.grade(&Submission::new(fields));
     let task = tasks::Entity::find_by_id(model.task_id)
         .one(&ctx.db)
         .await?
@@ -331,6 +347,10 @@ async fn answer(
         .find(|view| view.key == key)
         .filter(|view| view.active)
         .ok_or(Error::NotFound)?;
+    if set.is_over(&ctx, &user).await? {
+        let text = "Diese Hausübung ist nicht mehr offen, deine Antwort zählt nicht.";
+        verdict = Verdict::Incomplete(text.to_string());
+    }
     let recorded = match verdict {
         Verdict::Graded(correct) => {
             Some(answers::Model::record(&ctx.db, &user, &model, correct).await?)

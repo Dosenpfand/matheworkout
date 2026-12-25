@@ -9,3 +9,4 @@ pub mod practice;
 pub mod print;
 pub mod review;
 pub mod roles;
+pub mod simulations;

@@ -87,6 +87,7 @@ items:
     topic: "4.4"
     suggested: [topic]
   - id: c2
+    points: 2
     text: Der Graph der Funktion $h$ hat den Wendepunkt $W = (12 \mid 1\,000)$ und den Tiefpunkt $T = (24 \mid 0)$.
     prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der Funktion $h$.
     type: self_assessed

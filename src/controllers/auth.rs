@@ -7,6 +7,7 @@ use loco_rs::{
         session::{MaybeCurrentUser, Session},
         session_store::sign_out_everywhere,
     },
+    controller::middleware::remote_ip::RemoteIP,
     prelude::*,
 };
 use serde::Deserialize;
@@ -14,7 +15,10 @@ use serde_json::{json, Value};
 
 use crate::{
     mailers::auth::AuthMailer,
-    models::users::{self, RegisterParams, MIN_PASSWORD_LENGTH},
+    models::{
+        attempts,
+        users::{self, RegisterParams, MIN_PASSWORD_LENGTH},
+    },
     settings::Settings,
     views::layout::{encode, flash, page},
 };
@@ -95,29 +99,80 @@ async fn login_form(
     page(&v, session, None, "auth/login.html", data)
 }
 
+/// Within 15 minutes. A whole school can share an IP address.
+const MAX_LOGINS: usize = 10;
+const MAX_LOGINS_PER_IP: usize = 100;
+
+/// Counts first and checks the password afterwards, so that many requests at
+/// once do not get around the limit. Nothing when there were too many.
+async fn check_login(
+    ctx: &AppContext,
+    ip: RemoteIP,
+    params: &LoginParams,
+) -> Result<Option<Result<users::Model, ()>>> {
+    let email = users::normalize_email(&params.email);
+    let mut keys = vec![(attempts::LOGIN, email.clone(), MAX_LOGINS)];
+    // Without a proxy that names the client there is only the proxy's own address.
+    if let RemoteIP::Forwarded(ip) = ip {
+        keys.push((attempts::LOGIN_IP, ip.to_string(), MAX_LOGINS_PER_IP));
+    }
+    let mut added = Vec::new();
+    let mut too_many = false;
+    for (kind, key, max) in keys {
+        added.push(attempts::Model::add(&ctx.db, kind, &key).await?);
+        too_many |= attempts::Model::count(&ctx.db, kind, &key).await? > max;
+    }
+    let user = if too_many {
+        None
+    } else {
+        users::Model::find_by_email(&ctx.db, &email)
+            .await
+            .ok()
+            .filter(|user| user.verify_password(&params.password))
+    };
+    // What was not even checked must not prolong the wait.
+    if too_many || user.is_some() {
+        for attempt in added {
+            attempt.delete(&ctx.db).await?;
+        }
+    }
+    if user.is_some() {
+        attempts::Model::clear(&ctx.db, attempts::LOGIN, &email).await?;
+    }
+    Ok((!too_many).then(|| user.ok_or(())))
+}
+
 #[debug_handler]
 async fn login(
     ViewEngine(v): ViewEngine<TeraView>,
     session: Session,
+    ip: RemoteIP,
     State(ctx): State<AppContext>,
     Form(params): Form<LoginParams>,
 ) -> Result<Response> {
-    let user = users::Model::find_by_email(&ctx.db, &params.email)
-        .await
-        .ok()
-        .filter(|user| user.verify_password(&params.password));
-    let Some(user) = user else {
-        let data = json!({
-            "email": params.email,
-            "return_to": safe_path(&params.return_to),
-            "return_to_encoded": encode(safe_path(&params.return_to)),
-            "error": "E-Mail-Adresse oder Passwort ist falsch.",
-        });
-        let body = page(&v, session, None, "auth/login.html", data)?;
-        return Ok((StatusCode::UNPROCESSABLE_ENTITY, body).into_response());
+    let (status, error) = match check_login(&ctx, ip, &params).await? {
+        Some(Ok(user)) => {
+            let session = session.renew().set_user_id(user.pid.to_string());
+            let to = format::redirect(safe_path(&params.return_to))?;
+            return Ok((session, to).into_response());
+        }
+        Some(Err(())) => (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "E-Mail-Adresse oder Passwort ist falsch.",
+        ),
+        None => (
+            StatusCode::TOO_MANY_REQUESTS,
+            "Das waren zu viele Versuche. Probiere es in 15 Minuten noch einmal oder setze dein Passwort zurück.",
+        ),
     };
-    let session = session.renew().set_user_id(user.pid.to_string());
-    Ok((session, format::redirect(safe_path(&params.return_to))?).into_response())
+    let data = json!({
+        "email": params.email,
+        "return_to": safe_path(&params.return_to),
+        "return_to_encoded": encode(safe_path(&params.return_to)),
+        "error": error,
+    });
+    let body = page(&v, session, None, "auth/login.html", data)?;
+    Ok((status, body).into_response())
 }
 
 #[debug_handler]
@@ -315,6 +370,7 @@ async fn reset(
         .into_active_model()
         .reset_password(&ctx.db, &params.password)
         .await?;
+    attempts::Model::clear(&ctx.db, attempts::LOGIN, &user.email).await?;
     // Whoever knew the old password must not stay signed in.
     sign_out_everywhere(&ctx, &user.pid.to_string()).await?;
     let session = flash(

@@ -13,10 +13,10 @@
 <section class="panel">
   <h2>Schüler:innen</h2>
   {% if members | length == 0 %}<p>Noch ist niemand beigetreten.</p>{% else %}
-  <div class="table-responsive"><table class="table align-middle">
-    <thead><tr><th scope="col">Name</th><th scope="col">Richtige Antworten</th><td></td></tr></thead>
-    <tbody>{% for member in members %}<tr><td><span class="d-flex align-items-center gap-2">{% set person = member.avatar %}{% include "avatar.html" %}{{ member.name }}</span></td><td>{{ member.correct }}</td>
-      <td class="text-end"><form method="post" action="/groups/{{ group.id }}/members/{{ member.id }}/remove" data-confirm="{{ member.name }} aus der Klasse entfernen?"><button class="btn btn-outline-danger btn-sm">Entfernen</button></form></td></tr>{% endfor %}</tbody>
+  <div class="table-responsive"><table class="table align-middle members">
+    <thead><tr><th scope="col">Name</th><th scope="col" class="wide-only">E-Mail-Adresse</th><th scope="col">Richtige Antworten</th><td></td></tr></thead>
+    <tbody>{% for member in members %}<tr><td><span class="d-flex align-items-center gap-2">{% set person = member.avatar %}{% include "avatar.html" %}<span>{{ member.name }}<a class="narrow-only small text-break" href="mailto:{{ member.email }}">{{ member.email }}</a>{% if member.unused %} <span class="badge text-bg-secondary">noch nie angemeldet</span>{% endif %}</span></span></td><td class="wide-only"><a class="text-break" href="mailto:{{ member.email }}">{{ member.email }}</a></td><td class="member-correct">{{ member.correct }}</td>
+      <td><div class="d-flex flex-wrap justify-content-end gap-2"><form method="post" action="/groups/{{ group.id }}/members/{{ member.id }}/remove" data-confirm="{{ member.name }} aus der Klasse entfernen? Das Konto bleibt bestehen."><button class="btn btn-outline-danger btn-sm">Entfernen</button></form>{% if member.unused %}<form method="post" action="/students/{{ member.id }}/delete" data-confirm="Das Konto von {{ member.name }} endgültig löschen?"><input type="hidden" name="group" value="{{ group.id }}"><button class="btn btn-outline-danger btn-sm">Konto löschen</button></form>{% endif %}</div></td></tr>{% endfor %}</tbody>
   </table></div>{% endif %}
 </section>
 

@@ -13,7 +13,7 @@ use serde_json::json;
 
 use crate::{
     models::{
-        answers, avatars, learning_groups,
+        answers, avatars, learning_groups, simulations,
         user_achievements::{self, ACHIEVEMENTS},
         users::{self, ProfileParams, MIN_PASSWORD_LENGTH},
     },
@@ -212,6 +212,25 @@ async fn export(
         .iter()
         .map(|a| json!({ "question": a.key, "correct": a.correct, "answered_at": a.created_at }))
         .collect();
+    let mut simulations = Vec::new();
+    for listed in simulations::Model::list(&ctx.db, user.id).await? {
+        let simulation = simulations::Model::find_owned(&ctx.db, &user, listed.id).await?;
+        let given: Vec<_> = simulation
+            .tasks(&ctx.db)
+            .await?
+            .into_iter()
+            .flat_map(|(_, entries)| entries)
+            .map(|e| json!({ "question": e.model.key, "given": e.row.given, "correct": e.row.correct }))
+            .collect();
+        simulations.push(json!({
+            "exam": format!("{}-{}", listed.school, listed.exam_name),
+            "started_at": listed.created_at,
+            "finished_at": listed.finished_at,
+            "points": listed.points,
+            "grade": listed.grade,
+            "answers": given,
+        }));
+    }
     let avatar = avatars::Model::find_visible(&ctx.db, &user, user.id)
         .await?
         .map(|a| format!("data:image/jpeg;base64,{}", BASE64_STANDARD.encode(a.image)));
@@ -232,6 +251,7 @@ async fn export(
             .filter(|a| names.iter().any(|name| name == a.name))
             .collect::<Vec<_>>(),
         "answers": answers,
+        "simulations": simulations,
     });
     let headers = [
         (header::CONTENT_TYPE, "application/json"),

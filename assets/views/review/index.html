@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Prüfung der Aufgaben</h1>
 <p>Grün: freigegeben. Gelb: Anmerkung. Blau: seit der Prüfung geändert. Grau: offen.</p>
+{% if problems | length > 0 %}<div class="alert alert-danger"><strong>Hier fehlt etwas oder stimmt etwas nicht. So wird nichts importiert:</strong><ul class="mb-0">{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}</ul></div>{% endif %}
 {% for exam in exams %}
 <h2 class="h4 mt-4">{{ exam.school | upper }} {{ exam.name }} <small class="text-secondary">{{ exam.date }}</small></h2>
 {% include "review/tasks.html" %}

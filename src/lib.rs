@@ -6,6 +6,7 @@ pub mod grading;
 pub mod initializers;
 pub mod mailers;
 pub mod math_input;
+pub mod matura;
 pub mod models;
 pub mod settings;
 pub mod spreadsheet;

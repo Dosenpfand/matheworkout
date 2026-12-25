@@ -9,6 +9,7 @@ use serde_json::{json, Value};
 
 use super::assignments;
 use crate::{
+    matura,
     models::{
         exams,
         items::{self, Listed, Scope},
@@ -129,6 +130,9 @@ async fn exam(
         "tasks": task_list(&listed),
         "query": "",
         "show_topic": true,
+        "simulation": (exam.school == user.school_type
+            && matura::scheme(&exam.school, &exam.name).is_some())
+        .then(|| format!("/simulations?exam={}", exam.name)),
         "print": user.can_teach().then(|| format!("/print?exam={}", exam.id)),
         "assignments": assignment_choices(&ctx, &user, &session).await?,
     });

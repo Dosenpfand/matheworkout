@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Ergebnis – {{ exam }}{% endblock title %}
+{% block content %}
+<a class="breadcrumb-link" href="/simulations">Matura-Modus</a>
+<h1>{{ exam }}</h1>
+<section class="panel"><h2>Ergebnis</h2>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="d-flex flex-wrap column-gap-5 row-gap-3">
+        {% if grade %}<div><div class="figure-large">{{ grade }}</div>nach dem Beurteilungsschlüssel dieser Prüfung</div>{% endif %}
+        <div><div class="figure-large">{{ score.points }}</div>von {{ score.max }} Punkten</div>
+        <div><div class="figure-large">{{ used }}</div>{% if timed %}mit{% else %}ohne{% endif %} Zeitlimit, am {{ date }}</div>
+      </div>
+      {% if parts | length > 0 %}<p class="mt-4 mb-1">Teil 1: {{ parts[0].points }} von {{ parts[0].max }} Punkten, Teil 2: {{ parts[1].points }} von {{ parts[1].max }} Punkten</p>{% endif %}
+      {% if score.dropped %}<p class="mb-1">Von den Aufgaben 26 bis 28 zählen die besseren zwei. Aufgabe {{ score.dropped }} ist deshalb nicht dabei.</p>{% endif %}
+      <p class="small text-body-secondary mt-3 mb-0">Teilpunkte rechnen wir nicht, bei der echten Matura kannst du dafür noch etwas bekommen.{% if not grade %} Hier fehlen Fragen dieser Prüfung, deshalb gibt es keine Note.{% endif %}</p>
+    </div>
+    {% if grade %}<div class="col-lg-5"><table class="table table-sm mb-0"><caption class="visually-hidden">Beurteilungsschlüssel</caption><tbody>{% for k in key %}<tr{% if k.own %} class="own-grade"{% endif %}><td>{{ k.name }}</td><td class="text-end">{{ k.from }} bis {{ k.to }} Punkte</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+  </div>
+</section>
+<section class="panel"><div class="row gx-lg-5 gy-4">
+  <div class="col-lg-7"><h2 class="panel-title">Fragen nach Gebiet</h2>{% include "home/areas.html" %}</div>
+  <div class="col-lg-5"><h2 class="panel-title">Das solltest du noch üben</h2>{% if weak_topics | length > 0 %}{% include "home/weak.html" %}{% else %}<p>Nichts, du hast alles richtig.</p>{% endif %}</div>
+</div></section>
+<section class="panel"><h2>Aufgaben</h2>
+  <nav class="task-grid is-result" aria-label="Aufgaben">{% for task in tasks %}<a class="{% if task.points == task.max %}is-right{% elif task.points == 0 %}is-wrong{% else %}is-partial{% endif %}" href="#aufgabe-{{ task.number }}" title="{{ task.title }}">{{ task.number }}<small>{{ task.points }}/{{ task.max }}</small></a>{% endfor %}</nav>
+</section>
+<div class="reading-width mt-4">
+{% for task in tasks %}
+<article class="panel" id="aufgabe-{{ task.number }}">
+  <h2 class="h4">Aufgabe {{ task.number }}: {{ task.title }}</h2>
+  <p class="text-body-secondary">{{ task.points }} von {{ task.max }} {% if task.max == 1 %}Punkt{% else %}Punkten{% endif %}</p>
+  {% if task.text %}<div class="exam-text">{{ task.text | safe }}</div>{% endif %}
+  {% for item in task.items %}{% set question = item.question %}{% set solution = item.solution %}{% set given = item.given %}{% set name = "q" ~ item.row %}
+  <section class="question exam-text">{% include "simulations/question.html" %}
+    {% include "items/fields.html" %}
+    {% if item.correct %}<p class="verdict is-right"><span class="status is-right" aria-hidden="true">✓</span>Richtig</p>
+    {% else %}<p class="verdict is-wrong"><span class="status is-wrong" aria-hidden="true">✕</span>{% if item.skipped %}Nicht beantwortet{% else %}Falsch{% endif %}</p>{% endif %}
+    {% if solution.text %}<div class="solution"><strong>Lösung</strong>{{ solution.text | safe }}</div>{% endif %}
+  </section>{% endfor %}
+</article>
+{% endfor %}
+</div>
+<div class="d-flex flex-wrap justify-content-between gap-2 mt-4">
+  <a class="btn btn-primary" href="/simulations">Zu allen Durchgängen</a>
+  <form method="post" action="/simulations/{{ id }}/delete" data-confirm="Diesen Durchgang löschen? Deine Antworten bleiben in der Statistik."><button class="btn btn-outline-danger">Durchgang löschen</button></form>
+</div>
+{% endblock content %}

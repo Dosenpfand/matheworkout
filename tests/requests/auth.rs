@@ -1,5 +1,6 @@
 use loco_rs::{app::AppContext, TestServer};
-use matheworkout::models::users;
+use matheworkout::models::{attempts, users};
+use sea_orm::{ConnectionTrait, EntityTrait, PaginatorTrait};
 
 use super::with_app;
 
@@ -149,6 +150,60 @@ async fn cross_site_posts_are_refused() {
             .form(&[("email", EMAIL), ("password", PASSWORD)])
             .await;
         assert_eq!(res.status_code(), 403);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn passwords_cannot_be_guessed_endlessly() {
+    with_app(|request, ctx| async move {
+        register(&request).await;
+        request.post("/logout").await;
+        // Signing in starts the count again.
+        for _ in 0..9 {
+            assert_eq!(login(&request, "falsch-falsch").await, 422);
+        }
+        assert_eq!(login(&request, PASSWORD).await, 303);
+        request.post("/logout").await;
+        for _ in 0..10 {
+            assert_eq!(login(&request, "falsch-falsch").await, 422);
+        }
+        assert_eq!(login(&request, "falsch-falsch").await, 429);
+        assert_eq!(login(&request, PASSWORD).await, 429, "even the right one");
+
+        // A new password ends the wait, and so does time.
+        let count = attempts::Entity::find().count(&ctx.db).await.unwrap();
+        assert_eq!(count, 10, "refused attempts do not prolong it");
+        request.post("/forgot").form(&[("email", EMAIL)]).await;
+        let token = user(&ctx).await.reset_token.unwrap();
+        let new = [("password", PASSWORD), ("password_confirmation", PASSWORD)];
+        request.post(&format!("/reset/{token}")).form(&new).await;
+        assert_eq!(login(&request, PASSWORD).await, 303);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn one_address_cannot_try_many_accounts() {
+    with_app(|request, ctx| async move {
+        register(&request).await;
+        request.post("/logout").await;
+        let from = |ip: &'static str| {
+            request
+                .post("/login")
+                .add_header("x-forwarded-for", ip)
+                .form(&[("email", EMAIL), ("password", PASSWORD)])
+        };
+        let sql = "INSERT INTO attempts (kind, key) SELECT 'login-ip', '203.0.113.7'
+            FROM generate_series(1, 100)";
+        ctx.db.execute_unprepared(sql).await.unwrap();
+        assert_eq!(from("203.0.113.7").await.status_code(), 429);
+        assert_eq!(from("203.0.113.8").await.status_code(), 303);
+        ctx.db
+            .execute_unprepared("UPDATE attempts SET created_at = now() - interval '16 minutes'")
+            .await
+            .unwrap();
+        assert_eq!(from("203.0.113.7").await.status_code(), 303);
     })
     .await;
 }

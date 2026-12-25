@@ -43,6 +43,7 @@ items:
     topic: "2.12"
     suggested: [topic]
   - id: c1
+    points: 2
     text: |
       Die nachstehende Abbildung zeigt modellhaft die Flugbahn eines Dartpfeils zwischen dem Abwurfpunkt $A$ und dem Zielpunkt $Z$.
 

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Übersicht – {{ exam }}{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<div class="exam-bar"><strong>{{ exam }}</strong>{% include "simulations/clock.html" %}</div>
+<h1>Übersicht</h1>
+<p>Bis zum Abgeben kannst du jede Aufgabe noch ändern.</p>
+<ul class="panel rows">{% for t in tasks %}<li>
+  <span class="task-number">{{ t.number }}</span><a class="flex-grow-1 fw-semibold" href="/simulations/{{ id }}/{{ t.number }}">{{ t.title }}</a>
+  <span class="text-nowrap {% if t.progress == "done" %}text-success{% elif t.progress == "partial" %}text-danger{% else %}text-body-secondary{% endif %}">{% if t.progress == "done" %}beantwortet{% elif t.progress == "partial" %}unvollständig{% elif t.progress == "paper" %}auf Papier{% else %}offen{% endif %}</span>
+</li>{% endfor %}</ul>
+<div class="d-flex flex-wrap justify-content-between gap-2 mt-4">
+  <form method="post" action="/simulations/{{ id }}/finish" data-confirm="Jetzt abgeben? Danach kannst du nichts mehr ändern."><button class="btn btn-primary btn-lg">Abgeben und auswerten</button></form>
+  <form method="post" action="/simulations/{{ id }}/delete" data-confirm="Diese Matura abbrechen? Alle Eingaben gehen verloren."><button class="btn btn-outline-danger">Abbrechen</button></form>
+</div>
+{% endblock content %}

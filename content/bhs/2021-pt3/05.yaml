@@ -4,6 +4,7 @@ figures:
   weg: {page: 12, box: [123, 96, 517, 294]}
 items:
   - id: a1
+    points: 2
     text: |
       Ein Radfahrer möchte mit einer Schiffsfähre einen Fluss mit der Breite $b$ überqueren.
       In einer Entfernung von 250 m von der Anlegestelle sieht er die gegenüberliegende Anlegestelle unter einem Winkel von 76° zum Flussufer.

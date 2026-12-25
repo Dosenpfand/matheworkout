@@ -47,8 +47,8 @@
 </section>
 <section class="panel">
   <h2>Löschen</h2>
-  <p>Die Statistik umfasst alle deine Antworten und Errungenschaften.</p>
-  <form class="mb-4" method="post" action="/account/statistics/delete" data-confirm="Alle Antworten und Errungenschaften endgültig löschen?"><button class="btn btn-outline-danger">Statistik löschen</button></form>
+  <p>Die Statistik umfasst alle deine Antworten, Durchgänge im Matura-Modus und Errungenschaften.</p>
+  <form class="mb-4" method="post" action="/account/statistics/delete" data-confirm="Alle Antworten, Durchgänge im Matura-Modus und Errungenschaften endgültig löschen?"><button class="btn btn-outline-danger">Statistik löschen</button></form>
   <p>Mit dem Konto werden alle deine Daten gelöscht{% if user.can_teach %}, auch deine Klassen und Hausübungen{% endif %}. Das lässt sich nicht rückgängig machen.</p>
   <form class="auth-form" method="post" action="/account/delete" data-confirm="Dein Konto endgültig löschen?">
     <label class="form-label w-100">Zur Bestätigung dein Passwort <input class="form-control" type="password" name="current" autocomplete="current-password" required></label>

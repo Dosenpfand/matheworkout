@@ -12,7 +12,10 @@ pub struct Member {
     pub id: i64,
     pub first_name: String,
     pub last_name: String,
+    pub email: String,
     pub avatar_at: Option<DateTimeWithTimeZone>,
+    /// Imported by the owner of the class and never signed in
+    pub unused: bool,
     pub correct: i64,
 }
 
@@ -130,12 +133,18 @@ impl Model {
     /// When the query fails.
     pub async fn members(&self, db: &DatabaseConnection) -> ModelResult<Vec<Member>> {
         let sql = "
-            SELECT u.id, u.first_name, u.last_name, u.avatar_at,
+            SELECT u.id, u.first_name, u.last_name, u.email, u.avatar_at,
+                coalesce(u.imported_by = $2, false) AND u.password = $3 AS unused,
                 (SELECT count(*) FROM answers WHERE user_id = u.id AND correct) AS correct
             FROM users u JOIN group_members m ON m.user_id = u.id
             WHERE m.learning_group_id = $1
             ORDER BY u.last_name, u.first_name, u.id";
-        select(db, sql, [self.id.into()]).await
+        let values = [
+            self.id.into(),
+            self.user_id.into(),
+            users::NO_PASSWORD.into(),
+        ];
+        select(db, sql, values).await
     }
 
     /// Returns false when the user was a member already.

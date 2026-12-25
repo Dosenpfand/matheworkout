@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Selbst bewerten – {{ exam }}{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<a class="breadcrumb-link" href="/simulations">Matura-Modus</a>
+<h1>Was hast du auf Papier gelöst?</h1>
+<p>Vergleiche deine Arbeit mit den Lösungen. Danach siehst du dein Ergebnis für {{ exam }}. Du kannst das auch später machen.</p>
+<form method="post" action="/simulations/{{ id }}/judge">
+{% for task in tasks %}
+<article class="panel">
+  <h2 class="h4">Aufgabe {{ task.number }}: {{ task.title }}</h2>
+  {% if task.text %}<div class="exam-text">{{ task.text | safe }}</div>{% endif %}
+  {% for item in task.items %}{% set question = item.question %}{% set solution = item.solution %}
+  <section class="question exam-text{% if not item.active %} is-context{% endif %}">{% include "simulations/question.html" %}
+    {% if item.active %}{% if solution.text %}<div class="solution mt-3"><strong>Lösung</strong>{{ solution.text | safe }}</div>{% endif %}
+    <fieldset class="judgement"><legend>Deine Antwort war</legend>
+      <label><input class="form-check-input" type="radio" name="{{ item.row }}" value="right" required> richtig</label>
+      <label><input class="form-check-input" type="radio" name="{{ item.row }}" value="wrong"> falsch</label>
+      <label><input class="form-check-input" type="radio" name="{{ item.row }}" value="skipped"> nicht bearbeitet</label>
+    </fieldset>{% endif %}
+  </section>{% endfor %}
+</article>
+{% endfor %}
+<button class="btn btn-primary btn-lg mt-4">Ergebnis anzeigen</button>
+</form>
+{% endblock content %}

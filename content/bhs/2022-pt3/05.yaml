@@ -23,6 +23,7 @@ items:
     topic: "3.4"
     suggested: [topic]
   - id: a2
+    points: 2
     prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$ der Funktion $g$.
     type: self_assessed
     solution: |

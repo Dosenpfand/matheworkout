@@ -1,13 +1,14 @@
 {# The answer fields of `question`, for use inside a form of its own; `name` makes the
    ids unique. `solution` marks the correct answers, `given` is what was submitted;
-   with both, the form is done and locked. #}
+   with both, the form is done and locked. `prefix` goes before the names of the fields,
+   for several questions in one form. #}
 {% set locked = solution and given %}
 {% if question.kind == "choice" %}
   <div class="choices my-3">
   {% for option in question.options[0] %}
     {% set right = solution and loop.index in solution.correct %}{% set chosen = given and loop.index in given.chosen %}
     <div class="form-check{% if right %} is-correct{% elif solution and chosen %} is-wrong{% endif %}">
-      <input class="form-check-input" type="{% if question.pick and question.pick == 1 %}radio{% else %}checkbox{% endif %}" name="choice" value="{{ loop.index }}" id="{{ name }}-{{ loop.index }}"{% if chosen or (right and not given) %} checked{% endif %}{% if locked %} disabled{% endif %}>
+      <input class="form-check-input" type="{% if question.pick and question.pick == 1 %}radio{% else %}checkbox{% endif %}" name="{{ prefix | default(value="") }}choice" value="{{ loop.index }}" id="{{ name }}-{{ loop.index }}"{% if chosen or (right and not given) %} checked{% endif %}{% if locked %} disabled{% endif %}>
       <label class="form-check-label w-100" for="{{ name }}-{{ loop.index }}">{{ option | safe }}</label>
       {% if locked and right %}<span class="mark">richtig</span>{% elif locked and chosen %}<span class="mark">falsch</span>{% endif %}
     </div>
@@ -22,7 +23,7 @@
       {% for option in options %}
       {% set right = solution and solution.correct[gap - 1] == loop.index %}{% set chosen = given and given.chosen[gap - 1] == loop.index %}
       <div class="form-check{% if right %} is-correct{% elif solution and chosen %} is-wrong{% endif %}">
-        <input class="form-check-input" type="radio" name="{{ gap }}" value="{{ loop.index }}" id="{{ name }}-{{ gap }}-{{ loop.index }}"{% if chosen or (right and not given) %} checked{% endif %}{% if locked %} disabled{% endif %}>
+        <input class="form-check-input" type="radio" name="{{ prefix | default(value="") }}{{ gap }}" value="{{ loop.index }}" id="{{ name }}-{{ gap }}-{{ loop.index }}"{% if chosen or (right and not given) %} checked{% endif %}{% if locked %} disabled{% endif %}>
         <label class="form-check-label w-100" for="{{ name }}-{{ gap }}-{{ loop.index }}">{{ option | safe }}</label>
         {% if locked and right %}<span class="mark">richtig</span>{% elif locked and chosen %}<span class="mark">falsch</span>{% endif %}
       </div>
@@ -39,7 +40,7 @@
         <label for="{{ name }}-{{ number }}">{{ row | safe }}</label>
         <div class="d-flex align-items-center gap-2 flex-shrink-0">
         {% if locked and not right %}<span class="mark">richtig: {{ letters[solution.correct[number - 1] - 1] }}</span>{% endif %}
-        <select class="form-select w-auto{% if locked and right %} is-correct{% elif locked %} is-wrong{% endif %}" name="{{ number }}" id="{{ name }}-{{ number }}"{% if locked %} disabled{% endif %}>
+        <select class="form-select w-auto{% if locked and right %} is-correct{% elif locked %} is-wrong{% endif %}" name="{{ prefix | default(value="") }}{{ number }}" id="{{ name }}-{{ number }}"{% if locked %} disabled{% endif %}>
           <option value=""></option>
           {% for option in question.options[0] %}<option value="{{ loop.index }}"{% if given %}{% if given.chosen[number - 1] == loop.index %} selected{% endif %}{% elif solution and solution.correct[number - 1] == loop.index %} selected{% endif %}>{{ letters[loop.index0] }}</option>{% endfor %}
         </select></div>
@@ -51,6 +52,6 @@
     </div>
   </div>
 {% elif question.kind == "number" %}
-  <p class="my-3">{% for text in question.sentence %}{{ text | safe }}{% if not loop.last %}<input class="form-control answer-number" type="text" autocomplete="off" name="{{ loop.index }}" id="{{ name }}-{{ loop.index }}" aria-label="Antwort {{ loop.index }}"{% if given %} value="{{ given.numbers[loop.index0] }}"{% elif solution %} value="{{ solution.ranges[loop.index0] }}"{% endif %}{% if locked %} disabled{% endif %}>{% endif %}{% endfor %}</p>
+  <p class="my-3">{% for text in question.sentence %}{{ text | safe }}{% if not loop.last %}<input class="form-control answer-number" type="text" autocomplete="off" name="{{ prefix | default(value="") }}{{ loop.index }}" id="{{ name }}-{{ loop.index }}" aria-label="Antwort {{ loop.index }}"{% if given %} value="{{ given.numbers[loop.index0] }}"{% elif solution %} value="{{ solution.ranges[loop.index0] }}"{% endif %}{% if locked %} disabled{% endif %}>{% endif %}{% endfor %}</p>
   {% if locked %}<p>Richtig{% if solution.ranges | length > 1 %} (der Reihe nach){% endif %}: {% for range in solution.ranges %}<strong>{{ range }}</strong>{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
 {% endif %}

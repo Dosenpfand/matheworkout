@@ -131,6 +131,46 @@ addEventListener("pageshow", () => {
   for (const box of document.querySelectorAll("[data-check-area]")) showArea(box.closest("fieldset"));
 });
 
+// Matura mode: answers are kept after every change, the clock hands in at the end.
+let saving = Promise.resolve();
+document.addEventListener("change", ({ target }) => {
+  const form = target.closest("form[data-autosave]");
+  if (!form) return;
+  const state = form.querySelector("[data-save-state]");
+  const body = new URLSearchParams(new FormData(form));
+  body.set("autosave", "1");
+  // One after the other, so that an older state never wins.
+  saving = saving
+    .then(() => fetch(form.action, { method: "POST", body, keepalive: true }))
+    .then((response) => {
+      // Handed in elsewhere, or signed out.
+      if (response.redirected) location.href = response.url;
+      else state.textContent = response.ok ? "Gespeichert" : "Nicht gespeichert";
+    })
+    .catch(() => {
+      state.textContent = "Nicht gespeichert, keine Verbindung";
+    });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const clock = document.querySelector("[data-seconds]");
+  if (!clock) return;
+  const end = Date.now() + Number(clock.dataset.seconds) * 1000;
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    const two = (n) => String(n).padStart(2, "0");
+    clock.textContent = `noch ${Math.floor(left / 3600)}:${two(Math.floor(left / 60) % 60)}:${two(left % 60)}`;
+    clock.classList.toggle("is-short", left < 600);
+    if (left > 0) return;
+    clearInterval(timer);
+    const form = document.querySelector("form[data-autosave]");
+    if (form) form.requestSubmit();
+    else location.href = clock.dataset.end;
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+});
+
 document.addEventListener("submit", (event) => {
   const question = event.target.dataset.confirm;
   if (question && !confirm(question)) event.preventDefault();

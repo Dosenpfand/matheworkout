@@ -2,6 +2,7 @@ mod account;
 mod auth;
 mod practice;
 mod review;
+mod simulations;
 mod teaching;
 
 use std::future::Future;

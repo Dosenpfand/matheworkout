@@ -12,7 +12,7 @@ use super::roles::Teacher;
 use crate::{
     mailers::auth::AuthMailer,
     models::{
-        assignments,
+        assignments, attempts,
         learning_groups::{self, Listed},
         users::{self, ImportRow},
     },
@@ -27,6 +27,12 @@ const MAX_NAME_LENGTH: usize = 150;
 #[derive(Debug, Deserialize)]
 struct NameParams {
     name: String,
+}
+
+/// Where to go back to: the class, or the import page without one.
+#[derive(Debug, Deserialize)]
+struct DeleteStudentParams {
+    group: Option<i64>,
 }
 
 impl NameParams {
@@ -98,6 +104,8 @@ async fn show(
                 "id": m.id,
                 "avatar": avatar(m.id, &m.first_name, &m.last_name, m.avatar_at),
                 "name": format!("{} {}", m.last_name, m.first_name),
+                "email": m.email,
+                "unused": m.unused,
                 "correct": m.correct,
             })
         })
@@ -238,14 +246,56 @@ async fn leave(
 // ---------------------------------------------------------------------------
 // Importing students
 
+async fn unused_imports(ctx: &AppContext, teacher: &users::Model) -> Result<serde_json::Value> {
+    let students = teacher.never_signed_in(&ctx.db).await?;
+    Ok(students
+        .iter()
+        .map(|s| {
+            json!({
+                "id": s.id,
+                "name": format!("{} {}", s.last_name, s.first_name),
+                "email": s.email,
+            })
+        })
+        .collect())
+}
+
+/// Only imported students who never signed in; everyone else deletes their
+/// account themselves.
+#[debug_handler]
+async fn delete_student(
+    Teacher(user): Teacher,
+    session: Session,
+    Path(id): Path<i64>,
+    State(ctx): State<AppContext>,
+    Form(params): Form<DeleteStudentParams>,
+) -> Result<Response> {
+    let (level, text) = match user.delete_unused_import(&ctx.db, id).await {
+        Ok(()) => ("success", "Das Konto ist gelöscht."),
+        Err(ModelError::EntityNotFound) => (
+            "danger",
+            "Dieses Konto kannst du nicht löschen. Vielleicht hat sich die Person inzwischen angemeldet.",
+        ),
+        Err(err) => return Err(err.into()),
+    };
+    let to = params.group.map_or_else(
+        || "/groups/import".to_string(),
+        |group| format!("/groups/{group}"),
+    );
+    redirect_with(session, level, text, &to)
+}
+
 #[debug_handler]
 async fn import_form(
     ViewEngine(v): ViewEngine<TeraView>,
     Teacher(user): Teacher,
     session: Session,
-    State(_ctx): State<AppContext>,
+    State(ctx): State<AppContext>,
 ) -> Result<Response> {
-    let data = json!({ "limit": MAX_IMPORTS_PER_DAY });
+    let data = json!({
+        "limit": MAX_IMPORTS_PER_DAY,
+        "unused": unused_imports(&ctx, &user).await?,
+    });
     page(&v, session, Some(&user), "groups/import.html", data)
 }
 
@@ -315,7 +365,8 @@ async fn import(
     if rows.is_empty() {
         return fail("In der Datei stehen keine Schüler:innen.");
     }
-    let today = usize::try_from(user.count_imported_today(&ctx.db).await?).unwrap_or(usize::MAX);
+    let teacher = user.id.to_string();
+    let today = attempts::Model::count(&ctx.db, attempts::IMPORT, &teacher).await?;
     if today.saturating_add(rows.len()) > MAX_IMPORTS_PER_DAY {
         return fail(&format!(
             "Innerhalb von 24 Stunden sind {MAX_IMPORTS_PER_DAY} Schüler:innen möglich. Bisher waren es {today}, in der Datei stehen {}.",
@@ -326,7 +377,11 @@ async fn import(
     let mut problems = Vec::new();
     for row in &rows {
         match import_student(&ctx, &user, row).await {
-            Ok(()) => imported += 1,
+            Ok(()) => {
+                imported += 1;
+                // Survives deleting the student, so that the limit on mails holds.
+                attempts::Model::add(&ctx.db, attempts::IMPORT, &teacher).await?;
+            }
             Err(problem) => problems.push(json!({
                 "name": format!("{} {}", row.first_name, row.last_name),
                 "email": row.email,
@@ -339,6 +394,7 @@ async fn import(
         "done": true,
         "imported": imported,
         "problems": problems,
+        "unused": unused_imports(&ctx, &user).await?,
     });
     page(&v, session, Some(&user), "groups/import.html", data)
 }
@@ -349,6 +405,7 @@ pub fn routes() -> Routes {
         .add("/groups", post(create))
         .add("/groups/import", get(import_form))
         .add("/groups/import", post(import))
+        .add("/students/{id}/delete", post(delete_student))
         .add("/groups/{id}", get(show))
         .add("/groups/{id}", post(rename))
         .add("/groups/{id}/delete", post(delete_group))

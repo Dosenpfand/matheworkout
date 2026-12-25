@@ -7,10 +7,12 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use chrono::NaiveDate;
+use chrono::{Datelike, NaiveDate};
 use loco_rs::{Error, Result};
-use pulldown_cmark::{html, CowStr, Event, Options, Parser, Tag};
+use pulldown_cmark::{html, CowStr, Event, Options, Parser, Tag, TagEnd};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
+
+use crate::matura;
 
 pub const CONTENT_DIR: &str = "content";
 const FIGURES_DIR: &str = "assets/static/figures";
@@ -54,6 +56,17 @@ pub struct Item {
     pub topic: String,
     /// What the exam does not state and a human should look at
     pub suggested: Vec<Suggested>,
+    #[serde(default = "one", skip_serializing_if = "is_one")]
+    pub points: u32,
+}
+
+const fn one() -> u32 {
+    1
+}
+
+#[allow(clippy::trivially_copy_pass_by_ref)] // the signature serde wants
+const fn is_one(points: &u32) -> bool {
+    *points == 1
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
@@ -172,6 +185,8 @@ struct ItemFile {
     topic: String,
     #[serde(default)]
     suggested: Vec<Suggested>,
+    #[serde(default = "one")]
+    points: u32,
 }
 
 #[derive(Deserialize)]
@@ -263,6 +278,24 @@ impl TryFrom<ItemFile> for Item {
     type Error = String;
 
     fn try_from(file: ItemFile) -> Result<Self, String> {
+        let used: &[&str] = match file.r#type {
+            Kind::Choice => &["pick", "options", "correct"],
+            Kind::Gaps => &["sentence", "options", "correct"],
+            Kind::Match => &["rows", "options", "correct"],
+            Kind::Number => &["sentence", "correct"],
+            Kind::SelfAssessed => &[],
+        };
+        for (field, given) in [
+            ("pick", file.pick.is_some()),
+            ("sentence", file.sentence.is_some()),
+            ("rows", file.rows.is_some()),
+            ("options", file.options.is_some()),
+            ("correct", !file.correct.is_empty()),
+        ] {
+            if given && !used.contains(&field) {
+                return Err(format!("`{field}` does not belong to this type"));
+            }
+        }
         let one = |options| match options {
             Some(OptionsFile::One(list)) => Ok(list),
             _ => Err("needs a list of `options`".to_string()),
@@ -301,6 +334,7 @@ impl TryFrom<ItemFile> for Item {
             solution: file.solution,
             topic: file.topic,
             suggested: file.suggested,
+            points: file.points,
         })
     }
 }
@@ -309,7 +343,8 @@ impl TryFrom<ItemFile> for Item {
 // Reading
 
 fn read<T: DeserializeOwned>(path: &Path) -> Result<T> {
-    let text = fs::read_to_string(path)?;
+    let text =
+        fs::read_to_string(path).map_err(|e| Error::string(&format!("{}: {e}", path.display())))?;
     serde_yaml_ng::from_str(&text).map_err(|e| Error::string(&format!("{}: {e}", path.display())))
 }
 
@@ -371,39 +406,73 @@ impl Exam {
     /// # Errors
     /// `NotFound` when there is no such exam; otherwise the first malformed file.
     pub fn load(school: &str, name: &str) -> Result<Self> {
+        let (exam, mut errors) = Self::read(school, name)?;
+        if errors.is_empty() {
+            Ok(exam)
+        } else {
+            Err(errors.swap_remove(0))
+        }
+    }
+
+    /// What can be read, and an error for every file that cannot.
+    fn read(school: &str, name: &str) -> Result<(Self, Vec<Error>)> {
         // Both can come from a URL.
         if !exam_names()?.iter().any(|(s, n)| s == school && n == name) {
             return Err(Error::NotFound);
         }
         let dir = Path::new(CONTENT_DIR).join(school).join(name);
-        let ExamFile { date } = read(&dir.join("exam.yaml"))?;
+        let mut errors = Vec::new();
+        let date = read(&dir.join("exam.yaml")).map_or_else(
+            |error| {
+                errors.push(error);
+                NaiveDate::default()
+            },
+            |file: ExamFile| file.date,
+        );
         let mut tasks = Vec::new();
         for path in sorted_entries(&dir)? {
             let number = path
                 .file_stem()
                 .and_then(|s| s.to_str())
                 .and_then(|s| s.parse().ok());
-            if let Some(number) = number {
-                tasks.push(Task::load(number, &path)?);
+            let known = ["exam.yaml", "review.yaml"]
+                .iter()
+                .any(|f| path.ends_with(f));
+            match number {
+                Some(number) if path.ends_with(format!("{number:02}.yaml")) => {
+                    match Task::load(number, &path) {
+                        Ok(task) => tasks.push(task),
+                        Err(error) => errors.push(error),
+                    }
+                }
+                _ if known => {}
+                _ => errors.push(Error::string(&format!(
+                    "{}: tasks are called 01.yaml, 02.yaml …",
+                    path.display()
+                ))),
             }
         }
-        Ok(Self {
+        let exam = Self {
             school: school.to_string(),
             name: name.to_string(),
             date,
             tasks,
-        })
+        };
+        Ok((exam, errors))
     }
 
     /// Everything wrong with the exam that can be seen without the PDF.
     #[must_use]
     pub fn problems(&self, topics: &Topics) -> Vec<String> {
-        let mut problems = Vec::new();
+        let mut problems = self.problems_of_exam();
         for (expected, task) in (1..).zip(&self.tasks) {
             let mut report =
                 |text: String| problems.push(format!("{} {}: {text}", self.key(), task.number));
             if task.number != expected {
                 report(format!("task {expected} is missing"));
+            }
+            for problem in task.problems() {
+                report(problem);
             }
             for name in task.figures.symmetric_difference(&task.used_figures()) {
                 report(format!("figure `{name}` is not both defined and used"));
@@ -436,15 +505,109 @@ impl Exam {
         }
         problems
     }
+
+    /// Whether the exam as a whole is complete.
+    fn problems_of_exam(&self) -> Vec<String> {
+        let mut problems = Vec::new();
+        let mut report = |text: String| problems.push(format!("{}: {text}", self.key()));
+        if crate::models::exams::title(&self.name) == self.name {
+            report("the folder has to be called like 2026-pt1".to_string());
+        }
+        // The last date of a school year is in January.
+        let year = self.name.split('-').next().and_then(|y| y.parse().ok());
+        if !year.is_some_and(|year: i32| (year..=year + 1).contains(&self.date.year())) {
+            report(format!(
+                "the date {} is not in the year of the exam",
+                self.date
+            ));
+        }
+        if self.tasks.is_empty() {
+            report("has no tasks".to_string());
+        }
+        let points: u32 = self
+            .tasks
+            .iter()
+            .flat_map(|t| &t.items)
+            .map(|i| i.points)
+            .sum();
+        if let Some(scheme) = matura::scheme(&self.school, &self.name) {
+            let expected = scheme.printed_points();
+            if points != expected {
+                report(format!(
+                    "has {points} points instead of {expected}, is a question missing?"
+                ));
+            }
+        }
+        problems
+    }
 }
 
 impl Task {
+    fn problems(&self) -> Vec<String> {
+        let mut problems = Vec::new();
+        if self.title.trim().is_empty() {
+            problems.push("`title` is empty".to_string());
+        }
+        if self.items.is_empty() {
+            problems.push("has no `items`".to_string());
+        }
+        for figure in &self.undescribed_figures() {
+            problems.push(format!("figure `{figure}` needs a description"));
+        }
+        problems
+    }
+
+    /// Everything that is shown as Markdown.
+    fn texts(&self) -> Vec<&str> {
+        let mut texts: Vec<&str> = self.text.as_deref().into_iter().collect();
+        for item in &self.items {
+            texts.extend(item.text.as_deref());
+            texts.push(&item.prompt);
+            texts.extend(item.solution.as_deref());
+            texts.extend(item.answer.choices().into_iter().map(String::as_str));
+        }
+        texts
+    }
+
+    /// Figures without a text for those who cannot see them.
+    fn undescribed_figures(&self) -> Vec<String> {
+        let mut found = Vec::new();
+        for text in self.texts() {
+            let mut open: Option<(String, bool)> = None;
+            for event in Parser::new_ext(text, options()) {
+                match event {
+                    Event::Start(Tag::Image { dest_url, .. }) => {
+                        open = Some((dest_url.trim_start_matches("fig:").to_string(), false));
+                    }
+                    Event::End(TagEnd::Image) => {
+                        found.extend(open.take().filter(|(_, described)| !described).map(|f| f.0));
+                    }
+                    Event::Text(text) => {
+                        if let Some(figure) = &mut open {
+                            figure.1 |= !text.trim().is_empty();
+                        }
+                    }
+                    Event::InlineMath(_) => {
+                        if let Some(figure) = &mut open {
+                            figure.1 = true;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        found
+    }
+
     fn load(number: u32, path: &Path) -> Result<Self> {
         let file: TaskFile = read(path)?;
         let items = file
             .items
             .into_iter()
-            .map(Item::try_from)
+            .map(|item| {
+                let id = item.id.clone().unwrap_or_else(|| "-".to_string());
+                Item::try_from(item).map_err(|e| format!("{id}: {e}"))
+            })
             .collect::<Result<Vec<_>, _>>()
             .map_err(|e| Error::string(&format!("{}: {e}", path.display())))?;
         Ok(Self {
@@ -466,17 +629,8 @@ impl Task {
                 }
             }
         };
-        self.text.iter().for_each(|t| scan(t));
-        for item in &self.items {
-            item.text.iter().for_each(|t| scan(t));
-            scan(&item.prompt);
-            item.solution.iter().for_each(|t| scan(t));
-            if let Answer::Choice { options, .. } | Answer::Match { options, .. } = &item.answer {
-                options.iter().for_each(|t| scan(t));
-            }
-            if let Answer::Match { rows, .. } = &item.answer {
-                rows.iter().for_each(|t| scan(t));
-            }
+        for text in self.texts() {
+            scan(text);
         }
         used
     }
@@ -504,12 +658,24 @@ impl Item {
             .flatten()
             .flat_map(|text| text.split("\\phantom{").skip(1))
             .all(|rest| rest.starts_with("mm}"));
-        let choices: Vec<&String> = match &self.answer {
-            Answer::Choice { options, .. } => options.iter().collect(),
-            Answer::Gaps { options, .. } => options.iter().flatten().collect(),
-            Answer::Match { rows, options, .. } => rows.iter().chain(options).collect(),
-            Answer::Number { .. } | Answer::SelfAssessed => Vec::new(),
-        };
+        let choices = self.answer.choices();
+        require(!self.prompt.trim().is_empty(), "`prompt` is empty");
+        require(
+            choices.iter().all(|c| !c.trim().is_empty()),
+            "a row or an option is empty",
+        );
+        require(self.points > 0, "`points` has to be at least 1");
+        require(
+            self.solution.as_ref().is_none_or(|s| !s.trim().is_empty()),
+            "`solution` is empty",
+        );
+        require(
+            self.id.as_ref().is_none_or(|id| {
+                let id = id.as_bytes();
+                id.len() == 2 && id[0].is_ascii_lowercase() && id[1].is_ascii_digit()
+            }),
+            "`id` has to look like a1",
+        );
         let markup = choices
             .into_iter()
             .map(String::as_str)
@@ -537,6 +703,7 @@ impl Item {
                     pick.is_none_or(|p| p == correct.len()),
                     "`pick` does not match the number of correct options",
                 );
+                require(options.len() > 1, "needs at least two `options`");
                 require(!correct.is_empty(), "no correct option");
                 require(distinct(correct), "correct option given twice");
                 require(
@@ -549,6 +716,10 @@ impl Item {
                 options,
                 correct,
             } => {
+                require(
+                    !options.is_empty() && options.iter().all(|o| o.len() > 1),
+                    "needs at least two `options` per gap",
+                );
                 require(
                     gaps_match(sentence, options.len()),
                     "`sentence` needs __1__, __2__ … once each",
@@ -564,6 +735,7 @@ impl Item {
                 options,
                 correct,
             } => {
+                require(!rows.is_empty(), "needs `rows`");
                 require(rows.len() == correct.len(), "one letter per row needed");
                 require(distinct(correct), "letter used twice");
                 require(
@@ -591,15 +763,20 @@ impl Item {
     }
 }
 
-/// Problems of all exams.
+/// Problems of all exams, malformed files included.
 ///
 /// # Errors
-/// When a file is malformed.
+/// When the topics or the folders cannot be read.
 pub fn check() -> Result<Vec<String>> {
     let topics = topics()?;
     let mut problems = Vec::new();
     for (school, name) in exam_names()? {
-        problems.extend(Exam::load(&school, &name)?.problems(&topics));
+        let (exam, errors) = Exam::read(&school, &name)?;
+        if errors.is_empty() {
+            problems.extend(exam.problems(&topics));
+        } else {
+            problems.extend(errors.iter().map(ToString::to_string));
+        }
     }
     Ok(problems)
 }
@@ -899,6 +1076,16 @@ impl Item {
 }
 
 impl Answer {
+    /// Everything there is to choose from.
+    fn choices(&self) -> Vec<&String> {
+        match self {
+            Self::Choice { options, .. } => options.iter().collect(),
+            Self::Gaps { options, .. } => options.iter().flatten().collect(),
+            Self::Match { rows, options, .. } => rows.iter().chain(options).collect(),
+            Self::Number { .. } | Self::SelfAssessed => Vec::new(),
+        }
+    }
+
     #[must_use]
     pub const fn kind(&self) -> &'static str {
         match self {
@@ -985,5 +1172,33 @@ mod tests {
         ))
         .is_err());
         assert!(item(&format!("{base}type: self_assessed\nsugested: []")).is_err());
+        let stray = item(&format!("{base}type: self_assessed\ncorrect: [1]"));
+        assert!(stray.unwrap_err().contains("does not belong"));
+    }
+
+    #[test]
+    fn missing_parts_are_reported() {
+        let missing = item("topic: AG 1.1\ntype: self_assessed");
+        assert!(missing.unwrap_err().contains("missing field `prompt`"));
+        let empty =
+            item("prompt: ' '\ntopic: AG 1.1\ntype: choice\noptions: [a, '']\ncorrect: [1]");
+        assert_eq!(empty.unwrap().problems().len(), 2);
+
+        let mut exam = Exam::load("ahs", "2026-pt1").unwrap();
+        let topics = topics().unwrap();
+        assert!(exam.problems(&topics).is_empty());
+        exam.tasks[0].title.clear();
+        exam.tasks[1].text = Some("![](fig:x)".to_string());
+        exam.tasks[2].items.clear();
+        exam.tasks.pop();
+        let problems = exam.problems(&topics).join("\n");
+        for part in [
+            "1: `title` is empty",
+            "2: figure `x` needs a description",
+            "3: has no `items`",
+            "35 points instead of 40",
+        ] {
+            assert!(problems.contains(part), "{part}: {problems}");
+        }
     }
 }

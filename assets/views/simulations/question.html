@@ -1,0 +1,4 @@
+{# One question without its answer fields. #}
+{% if question.part %}<h3 class="h5">{{ question.part }})</h3>{% endif %}
+{% if question.text %}{{ question.text | safe }}{% endif %}
+<div class="d-flex gap-2 mt-3">{% if question.number %}<strong>{{ question.number }})</strong>{% endif %}<div class="flex-grow-1">{{ question.prompt | safe }}</div><span class="small text-body-secondary text-nowrap">{% if item.max == 1 %}1 Punkt{% else %}{{ item.max }} Punkte{% endif %}</span></div>

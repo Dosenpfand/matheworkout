@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Matura-Modus – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<h1>Matura-Modus</h1>
+<p>Du gehst eine ganze Prüfung durch wie bei der echten Matura. Lösungen siehst du erst nach dem Abgeben, zusammen mit Punkten, Note und einer Auswertung nach Themen.</p>
+{% if running %}
+<section class="panel"><h2>{{ running.exam }}</h2>
+  <p>Diese Matura hast du am {{ running.date }} begonnen und noch nicht abgegeben.</p>
+  <a class="btn btn-primary" href="/simulations/{{ running.id }}">Fortsetzen</a>
+</section>
+{% elif exams | length == 0 %}<p>Für deinen Schultyp gibt es noch keine vollständige Prüfung.</p>
+{% else %}
+<section class="panel"><h2>Neue Matura</h2>
+  <form method="post" action="/simulations">
+    <label class="form-label">Prüfung <select class="form-select" name="exam" required>{% for exam in exams %}<option value="{{ exam.name }}"{% if exam.chosen %} selected{% endif %}>{{ exam.title }}{% if exam.done %} (schon gemacht){% endif %}</option>{% endfor %}</select></label>
+    <label class="d-block mb-3"><input class="form-check-input me-1" type="checkbox" name="timed" value="1" checked> Mit Zeitlimit: {{ minutes }} Minuten wie bei der Matura. Die Zeit läuft weiter, auch wenn du die Seite schließt.</label>
+    <p>Leg Papier, Formelsammlung und Taschenrechner bereit. Begründungen, Zeichnungen und Gleichungen machst du auf Papier und vergleichst sie am Ende selbst mit der Lösung.</p>
+    <button class="btn btn-primary btn-lg">Matura beginnen</button>
+  </form>
+</section>
+{% endif %}
+{% if finished | length > 0 %}
+<section class="panel"><h2>Deine bisherigen Durchgänge</h2>
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th scope="col">Prüfung</th><th scope="col" class="wide-only">Datum</th><th scope="col">Punkte</th><th scope="col">Note</th></tr></thead>
+    <tbody>{% for s in finished %}<tr><td><a href="/simulations/{{ s.id }}">{{ s.exam }}</a><span class="narrow-only small text-body-secondary">{{ s.date }}</span></td><td class="wide-only">{{ s.date }}</td>{% if s.points is not none %}<td>{{ s.points }} von {{ s.max }}</td><td>{{ s.grade | default(value="–", boolean=true) }}</td>{% else %}<td colspan="2"><a href="/simulations/{{ s.id }}">Noch selbst bewerten</a></td>{% endif %}</tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock content %}

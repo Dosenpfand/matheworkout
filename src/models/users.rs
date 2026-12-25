@@ -1,18 +1,18 @@
 use async_trait::async_trait;
 use chrono::{offset::Local, Duration};
 use loco_rs::{auth::session::SessionUser, hash, prelude::*};
-use sea_orm::{FromQueryResult, TransactionTrait};
+use sea_orm::{FromQueryResult, QueryOrder, TransactionTrait};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 pub use super::_entities::users::{self, ActiveModel, Entity, Model};
-use super::{answers, select, user_achievements};
+use super::{answers, select, simulations, user_achievements};
 
 pub const RESET_TOKEN_EXPIRATION_MIN: i64 = 60;
 /// Imported students choose their password within this time.
 pub const ACTIVATION_EXPIRATION_MIN: i64 = 7 * 24 * 60;
 /// Not a hash, so nobody can sign in with it.
-const NO_PASSWORD: &str = "!";
+pub(super) const NO_PASSWORD: &str = "!";
 pub const MIN_PASSWORD_LENGTH: usize = 8;
 
 pub const ROLE_STUDENT: &str = "student";
@@ -256,16 +256,40 @@ impl Model {
         })
     }
 
-    /// Students this teacher imported within the last 24 hours.
+    fn unused_imports(&self) -> sea_orm::Condition {
+        sea_orm::Condition::all()
+            .add(users::Column::ImportedBy.eq(self.id))
+            // Whoever signed in has chosen a password before.
+            .add(users::Column::Password.eq(NO_PASSWORD))
+    }
+
+    /// Students this teacher imported who never signed in.
     ///
     /// # Errors
     /// When the query fails.
-    pub async fn count_imported_today(&self, db: &impl ConnectionTrait) -> ModelResult<u64> {
+    pub async fn never_signed_in(&self, db: &DatabaseConnection) -> ModelResult<Vec<Self>> {
         Ok(Entity::find()
-            .filter(users::Column::ImportedBy.eq(self.id))
-            .filter(users::Column::CreatedAt.gt(Local::now() - Duration::hours(24)))
-            .count(db)
+            .filter(self.unused_imports())
+            .order_by_asc(users::Column::LastName)
+            .order_by_asc(users::Column::FirstName)
+            .all(db)
             .await?)
+    }
+
+    /// Deletes such a student. Everyone else counts as not found.
+    ///
+    /// # Errors
+    /// When there is no such student or the query fails.
+    pub async fn delete_unused_import(&self, db: &DatabaseConnection, id: i64) -> ModelResult<()> {
+        let deleted = Entity::delete_many()
+            .filter(self.unused_imports())
+            .filter(users::Column::Id.eq(id))
+            .exec(db)
+            .await?;
+        if deleted.rows_affected == 0 {
+            return Err(ModelError::EntityNotFound);
+        }
+        Ok(())
     }
 
     /// Users whose name or address contains `search`, newest first.
@@ -295,7 +319,7 @@ impl Model {
         select(db, sql, values).await
     }
 
-    /// Forgets all answers and achievements.
+    /// Forgets all answers, exams in Matura mode and achievements.
     ///
     /// # Errors
     /// When a query fails.
@@ -303,6 +327,10 @@ impl Model {
         let txn = db.begin().await?;
         answers::Entity::delete_many()
             .filter(answers::Column::UserId.eq(self.id))
+            .exec(&txn)
+            .await?;
+        simulations::Entity::delete_many()
+            .filter(simulations::Column::UserId.eq(self.id))
             .exec(&txn)
             .await?;
         user_achievements::Entity::delete_many()

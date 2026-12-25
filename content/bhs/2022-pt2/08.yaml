@@ -83,6 +83,7 @@ items:
     topic: "4.8"
     suggested: [topic]
   - id: c2
+    points: 2
     text: |
       Für die Polynomfunktion 4. Grades $f$ gilt: $f(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2$
 

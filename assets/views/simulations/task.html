@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Aufgabe {{ task.number }} – {{ exam }}{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<form method="post" action="/simulations/{{ id }}/{{ task.number }}" data-autosave>
+<div class="exam-bar">
+  <strong>{{ exam }}</strong>{% include "simulations/clock.html" %}
+  <span class="small text-body-secondary" role="status" data-save-state></span>
+  {# Without a value the way leads to the overview; also what the Enter key does. #}
+  <button class="btn btn-outline-primary btn-sm ms-auto">Übersicht und Abgabe</button>
+</div>
+<nav class="task-grid" aria-label="Aufgaben">{% for t in tasks %}<button class="is-{{ t.progress }}" name="go" value="{{ t.number }}" title="{{ t.title }}"{% if t.number == task.number %} aria-current="page"{% endif %}>{{ t.number }}</button>{% endfor %}</nav>
+<article class="panel">
+  <h1 class="h3">Aufgabe {{ task.number }}: {{ task.title }}</h1>
+  {% if task.text %}<div class="exam-text">{{ task.text | safe }}</div>{% endif %}
+  {% for item in task.items %}{% set question = item.question %}{% set solution = item.solution %}{% set given = item.given %}{% set name = "q" ~ item.row %}{% set prefix = item.row ~ "." %}
+  <section class="question exam-text">{% include "simulations/question.html" %}
+    {% if question.kind == "self_assessed" %}<p class="paper-note">Löse das auf Papier. Nach dem Abgeben vergleichst du es mit der Lösung.</p>{% else %}{% include "items/fields.html" %}{% endif %}
+  </section>{% endfor %}
+</article>
+<div class="d-flex justify-content-between gap-2 mt-4">
+  {% if previous %}<button class="btn btn-outline-secondary" name="go" value="{{ previous }}">Vorige Aufgabe</button>{% endif %}
+  {% if next %}<button class="btn btn-primary ms-auto" name="go" value="{{ next }}">Nächste Aufgabe</button>{% else %}<button class="btn btn-primary ms-auto">Übersicht und Abgabe</button>{% endif %}
+</div>
+</form>
+{% endblock content %}

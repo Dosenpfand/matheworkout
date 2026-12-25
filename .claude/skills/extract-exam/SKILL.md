@@ -40,6 +40,7 @@ items:
   - id: a1                   # only when the task has several items
     text: |                  # what precedes this item; optional
     prompt: Berechnen Sie …
+    points: 2                # only when the exam gives more than 1
     type: number
     sentence: $x =$ __1__ m
     correct: [209..209.2]

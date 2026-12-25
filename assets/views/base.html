@@ -18,19 +18,19 @@
   <script defer src="/static/js/app.js"></script>
 </head>
 <body>
-<header class="site-header navbar navbar-expand-lg d-print-none">
+<header class="site-header navbar navbar-expand-xl d-print-none">
   <div class="container">
     <a class="navbar-brand" href="/"><img src="/static/wordmark.svg" alt="matheworkout" width="198" height="22"></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
     {% if user %}
-    <nav class="navbar-nav me-auto gap-lg-1" aria-label="Hauptmenü">
+    <nav class="navbar-nav me-auto gap-xl-1" aria-label="Hauptmenü">
       <a class="nav-link" href="/exams">Prüfungen</a>
+      <a class="nav-link" href="/simulations">Matura-Modus</a>
       <a class="nav-link" href="/topics">Themen</a>
       <a class="nav-link" href="/random">Zufallsaufgabe</a>
       <a class="nav-link" href="/assignments">Hausübungen</a>
       {% if user.can_teach %}<a class="nav-link" href="/groups">Klassen</a>{% endif %}
-      <a class="nav-link" href="/videos">Videos</a>
       {% if user.is_admin %}<a class="nav-link" href="/admin/users">Verwaltung</a>{% endif %}
     </nav>
     {% else %}<span class="me-auto"></span>{% endif %}
