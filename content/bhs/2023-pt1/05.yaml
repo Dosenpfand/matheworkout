@@ -1,0 +1,80 @@
+title: Tiefgarage
+figures:
+  rampe: {page: 12, box: [143, 183, 498, 363]}
+  saeulen: {page: 13, box: [150, 96, 490, 276]}
+  boxplot-1: {page: 13, box: [121, 334, 464, 421]}
+  boxplot-2: {page: 13, box: [121, 423, 464, 509]}
+  boxplot-3: {page: 13, box: [121, 511, 464, 598]}
+  boxplot-4: {page: 13, box: [121, 600, 464, 687]}
+  boxplot-5: {page: 13, box: [121, 689, 464, 775]}
+  dichte: {page: 14, box: [93, 189, 542, 305]}
+items:
+  - id: a1
+    text: |
+      In eine bestimmte Tiefgarage führt eine Rampe mit konstantem Steigungswinkel $\alpha$. Beim Befahren dieser Rampe berührt ein bestimmtes Auto die Rampe im Punkt $T$. (Siehe nachstehende modellhafte Abbildung.)
+
+      ![Auto am oberen Ende einer Rampe: Das Hinterrad steht auf der waagrechten Fläche, das Vorderrad auf der Rampe. Die Rampe schließt mit der Waagrechten den Winkel α ein und endet oben im Punkt T. Die Strecke b führt vom Mittelpunkt des Vorderrads zu T und schließt dort mit der Rampe den Winkel α/2 ein. Die Strecke a führt vom Mittelpunkt des Vorderrads im rechten Winkel zur Rampe.](fig:rampe)
+    prompt: |
+      Stellen Sie mithilfe von $a$ und $b$ eine Formel zur Berechnung von $\alpha$ auf.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = 2 \cdot \arcsin\left(\dfrac{a}{b}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Es gilt: $a = 14$ cm und $b = 135$ cm
+    prompt: Berechnen Sie die Steigung der Rampe in Prozent.
+    type: number
+    sentence: __1__ %
+    correct: [21..21.1]
+    solution: |
+      $\alpha = 2 \cdot \arcsin\left(\dfrac{14}{135}\right) = 11,90...°$
+      $\tan(\alpha) = 0,210...$
+      Die Steigung der Rampe beträgt rund 21 %.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Parkdauer von insgesamt 700 in einer Tiefgarage abgestellten Autos wurde erhoben.
+      Auf Basis dieser Erhebung wurde das nachstehende Säulendiagramm erstellt.
+
+      ![Säulendiagramm der Anzahl der abgestellten Autos nach der Parkdauer: weniger als 1 Stunde 150, 1 bis weniger als 2 Stunden 350, 2 bis weniger als 3 Stunden etwa 125, 3 oder mehr Stunden etwa 75.](fig:saeulen)
+    prompt: Kreuzen Sie den zu diesem Säulendiagramm passenden Boxplot an.
+    type: choice
+    pick: 1
+    options:
+      - "![Boxplot der Parkdauer in min: Minimum 20, linker Rand der Box etwa 35, Strich in der Box 140, rechter Rand der Box etwa 185, Maximum 200.](fig:boxplot-1)"
+      - "![Boxplot der Parkdauer in min: Minimum etwa 10, linker Rand der Box etwa 40, Strich in der Box etwa 110, rechter Rand der Box etwa 235, Maximum 300.](fig:boxplot-2)"
+      - "![Boxplot der Parkdauer in min: Minimum etwa 30, linker Rand der Box etwa 67, Strich in der Box etwa 110, rechter Rand der Box etwa 165, Maximum etwa 210.](fig:boxplot-3)"
+      - "![Boxplot der Parkdauer in min: Minimum etwa 10, linker Rand der Box etwa 80, Strich in der Box 200, rechter Rand der Box etwa 320, Maximum etwa 340.](fig:boxplot-4)"
+      - "![Boxplot der Parkdauer in min: Minimum etwa 10, linker Rand der Box etwa 65, Strich in der Box 150, rechter Rand der Box etwa 185, Maximum etwa 210.](fig:boxplot-5)"
+    correct: [3]
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: In einer anderen Tiefgarage ist die Parkdauer der abgestellten Autos annähernd normalverteilt mit dem Erwartungswert $\mu = 100$ min und der Standardabweichung $\sigma = 30$ min.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Parkdauer eines abgestellten Autos in dieser Tiefgarage mindestens 1 Stunde und höchstens 2 Stunden beträgt.
+    type: number
+    sentence: __1__
+    correct: [0.656..0.66]
+    solution: |
+      $X$ … Parkdauer in min
+
+      $P(60 \leq X \leq 120) = 0,6562...$
+      Die Wahrscheinlichkeit beträgt rund 65,6 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      Der Graph der zugehörigen Dichtefunktion $f$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Zwei glockenförmige Graphen f und g über der Parkdauer in min von 30 bis 190, beide mit dem Hochpunkt bei 100 min. Der Hochpunkt von g liegt etwas tiefer als jener von f. Der Graph von f nähert sich der Achse bei etwa 30 und 180 min, der Graph von g bei etwa 60 und 140 min.](fig:dichte)
+
+      Jemand behauptet, dass der Graph der Funktion $g$ ebenfalls der Graph einer Dichtefunktion sei.
+    prompt: Begründen Sie, warum diese Behauptung falsch ist.
+    type: self_assessed
+    solution: Der Flächeninhalt unter dem Graphen einer Dichtefunktion muss 1 betragen. Da der Flächeninhalt unter dem Graphen der Funktion $g$ kleiner als der Flächeninhalt unter dem Graphen der Dichtefunktion $f$ ist, kann $g$ keine Dichtefunktion sein.
+    topic: "5.6"
+    suggested: [topic]

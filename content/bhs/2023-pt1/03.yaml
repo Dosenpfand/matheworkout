@@ -1,0 +1,92 @@
+title: Taxi
+figures:
+  kosten: {page: 9, box: [165, 240, 475, 428]}
+  loesung-kosten: {from: LO, page: 8, box: [158, 108, 463, 295]}
+items:
+  - id: a1
+    text: |
+      Eine Studie über die Auslastung von Großraumtaxis ergab die folgenden Wahrscheinlichkeiten:
+
+      Die Wahrscheinlichkeit, dass bei einer Taxifahrt genau 5 Fahrgäste befördert werden, beträgt 8 %.
+      Die Wahrscheinlichkeit, dass bei einer Taxifahrt 6 oder mehr Fahrgäste befördert werden, beträgt 7 %.
+
+      Mit dem nachstehenden Ausdruck wird für eine zufällig ausgewählte Taxifahrt die Wahrscheinlichkeit für ein Ereignis $E$ berechnet.
+
+      $P(E) = 0,08 + 0,07$
+    prompt: Kreuzen Sie die auf $E$ zutreffende Beschreibung an.
+    type: choice
+    pick: 1
+    options:
+      - Es werden mehr als 5 Fahrgäste befördert.
+      - Es werden mehr als 6 Fahrgäste befördert.
+      - Es werden genau 6 Fahrgäste befördert.
+      - Es werden mindestens 5 Fahrgäste befördert.
+      - Es werden mindestens 6 Fahrgäste befördert.
+    correct: [4]
+    topic: "5.3"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die Wahrscheinlichkeit, dass genau 1 Fahrgast befördert wird, beträgt bei jeder Taxifahrt 31 %. Eine Zufallsstichprobe von 30 Taxifahrten wird untersucht.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei mindestens 8 Taxifahrten jeweils genau 1 Fahrgast befördert wird.
+    type: number
+    sentence: __1__
+    correct: [0.757..0.76]
+    solution: |
+      Binomialverteilung mit $n = 30$ und $p = 0,31$
+
+      $X$ … Anzahl der Taxifahrten, bei denen jeweils genau 1 Fahrgast befördert wird
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 8) = 0,757...$
+      Die Wahrscheinlichkeit beträgt rund 76 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Wahrscheinlichkeit, dass eine Taxifahrt aus privaten Gründen erfolgt, beträgt 83 %.
+      Die Wahrscheinlichkeit, dass eine Taxifahrt aus beruflichen Gründen erfolgt, beträgt 17 %.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass von 2 zufällig ausgewählten Taxifahrten 1 aus privaten Gründen und 1 aus beruflichen Gründen erfolgt.
+    type: number
+    sentence: __1__
+    correct: [0.28..0.2822]
+    solution: |
+      $2 \cdot 0,83 \cdot 0,17 = 0,2822$
+
+      Die Wahrscheinlichkeit beträgt 28,22 %.
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Kosten für eine Taxifahrt können durch lineare Funktionen beschrieben werden.
+
+      Für die ersten 5 km lassen sich die Kosten durch die Funktion $K_1$ beschreiben.
+
+      $K_1(x) = G + p \cdot x$
+      $x$ … Fahrtstrecke in km
+      $K_1(x)$ … Kosten bei der Fahrtstrecke $x$ in €
+      $G$ … Grundgebühr in €
+      $p$ … Kilometertarif in €/km
+
+      Der Graph der Funktion $K_1$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit x in km von 0 bis 9 und den Kosten in € von 0 bis 20. Der Graph von K₁ ist eine Strecke von (0 | 4) bis (5 | 14).](fig:kosten)
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung die Grundgebühr $G$ und den Kilometertarif $p$.
+    type: number
+    sentence: |
+      $G =$ __1__ €
+      $p =$ __2__ €/km
+    correct: [4, 2]
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Ab einer Fahrtstrecke von 5 km können die Kosten durch die lineare Funktion $K_2$ beschrieben werden.
+
+      Der Kilometertarif für die Funktion $K_2$ beträgt 1 €/km.
+      Außerdem gilt: $K_1(5) = K_2(5)$
+    prompt: Zeichnen Sie in der obigen Abbildung den Graphen von $K_2$ für $x \geq 5$ ein.
+    type: self_assessed
+    solution: "![Der Graph von K₂ schließt bei (5 | 14) an den Graphen von K₁ an und verläuft geradlinig bis (9 | 18).](fig:loesung-kosten)"
+    topic: "3.2"
+    suggested: [topic]

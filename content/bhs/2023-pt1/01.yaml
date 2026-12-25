@@ -1,0 +1,78 @@
+title: Wandern
+figures:
+  weg: {page: 4, box: [218, 438, 423, 638]}
+  diagramm-1: {page: 5, box: [84, 101, 314, 274]}
+  diagramm-2: {page: 5, box: [84, 278, 314, 451]}
+items:
+  - id: a1
+    text: |
+      Lukas unternimmt eine Wanderung.
+
+      Zu Beginn wandert er für 1 h 15 min mit einer konstanten Geschwindigkeit von 4 km/h.
+      Dann wandert er mit einer konstanten Geschwindigkeit von 2 km/h weiter.
+      Er benötigt für die gesamte Wanderung 3 h 45 min.
+    prompt: Berechnen Sie die mittlere Geschwindigkeit für die gesamte Wanderung.
+    type: number
+    sentence: __1__ km/h
+    correct: [2.66..2.7]
+    solution: |
+      $\dfrac{4 \cdot 1,25 + 2 \cdot 2,5}{3,75} = 2,66...$
+
+      Die mittlere Geschwindigkeit beträgt rund 2,7 km/h.
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Lena unternimmt eine Wanderung.
+
+      Der von ihr zurückgelegte Weg kann dabei in Abhängigkeit von der Zeit näherungsweise durch die Funktion $s$ beschrieben werden.
+
+      $s(t) = 0,32 \cdot t^3 - 2,32 \cdot t^2 + 7,08 \cdot t \quad$ mit $\quad 0 \leq t \leq 4,5$
+      $t$ … Zeit seit Beginn der Wanderung in h
+      $s(t)$ … zurückgelegter Weg zur Zeit $t$ in km
+
+      In der nachstehenden Abbildung ist der Graph der Funktion $s$ dargestellt.
+
+      ![Koordinatensystem mit t in h und s(t) in km, ohne Zahlen. Der Graph von s beginnt im Ursprung und steigt durchgehend, zuerst rechtsgekrümmt, danach linksgekrümmt.](fig:weg)
+    prompt: Ermitteln Sie, nach welcher Zeit Lena mit der geringsten Geschwindigkeit wandert.
+    type: number
+    sentence: nach __1__ h
+    correct: [2.4..2.42]
+    solution: |
+      $v'(t) = s''(t) = 1,92 \cdot t - 4,64$
+
+      $v'(t) = 0$ *oder* $1,92 \cdot t - 4,64 = 0$
+      $t = 2,41...$
+      Lena wandert nach etwa 2,4 h mit der geringsten Geschwindigkeit.
+
+      *In der Abbildung ist erkennbar, dass die Steigung von s an der Wendestelle minimal ist. Ein entsprechender Nachweis und eine Überprüfung der Randstellen sind daher nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Ermitteln Sie dasjenige Zeitintervall, in dem Lena mit einer Geschwindigkeit von höchstens 5 km/h wandert.
+    type: number
+    sentence: "[ __1__ ; __2__ ] (in h)"
+    correct: [0.5, 4.3..4.34]
+    solution: |
+      $v(t) = s'(t) = 0,96 \cdot t^2 - 4,64 \cdot t + 7,08$
+
+      $v(t) = 5$ *oder* $0,96 \cdot t^2 - 4,64 \cdot t + 7,08 = 5$
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 0,5 \quad t_2 = 4,33...$
+      Im Zeitintervall $[0,5;\ 4,33...]$ wandert Lena mit einer Geschwindigkeit von höchstens 5 km/h.
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: c1
+    prompt: Ordnen Sie den beiden Geschwindigkeit-Zeit-Diagrammen jeweils die zutreffende Aussage aus A bis D zu.
+    type: match
+    rows:
+      - "![Geschwindigkeit in m/s über der Zeit in s. Der Graph verläuft als glatte Kurve durch etwa (0 | 1,4), (10 | 1,42), (20 | 1,38), (30 | 1,28), (40 | 1,15), (50 | 1), (60 | 0,86), (70 | 0,73), (80 | 0,63), (90 | 0,59) und (100 | 0,6).](fig:diagramm-1)"
+      - "![Geschwindigkeit in m/s über der Zeit in s. Der Graph verläuft als glatte Kurve durch etwa (0 | 1,6), (10 | 0,95), (20 | 0,65), (30 | 0,62), (40 | 0,77), (50 | 1), (60 | 1,24), (70 | 1,39), (80 | 1,36), (90 | 1,06) und (100 | 0,4).](fig:diagramm-2)"
+    options:
+      - Die Geschwindigkeit ist nach etwa 26 Sekunden am höchsten.
+      - Die Beschleunigung ist nach etwa 50 Sekunden am geringsten.
+      - Der zurückgelegte Weg im Zeitintervall $[70;\ 80]$ ist länger als jener im Zeitintervall $[20;\ 30]$.
+      - Im Zeitintervall $[0;\ 100]$ ist die Geschwindigkeit nach etwa 75 Sekunden am höchsten.
+    correct: [B, C]
+    topic: "4.5"
+    suggested: [topic]

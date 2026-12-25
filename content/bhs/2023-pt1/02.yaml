@@ -1,0 +1,83 @@
+title: Flächenverbauung
+text: Jeden Tag werden naturbelassene Flächen für unterschiedliche Zwecke verbaut.
+items:
+  - id: a1
+    text: |
+      Im Jahr 2013 wurde in Österreich täglich durchschnittlich eine Fläche von 15 Hektar neu verbaut.
+      Im Jahr 2017 wurde in Österreich täglich durchschnittlich eine Fläche von 12,4 Hektar neu verbaut.
+      Die zeitliche Entwicklung der Fläche, die in Österreich täglich durchschnittlich neu verbaut wird, kann modellhaft durch die lineare Funktion $f$ beschrieben werden.
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2013
+      $f(t)$ … täglich durchschnittlich neu verbaute Fläche zur Zeit $t$ in Hektar
+    prompt: |
+      Stellen Sie eine Gleichung der Funktion $f$ auf.
+
+      $f(t) =$ ?
+    type: self_assessed
+    solution: |
+      $f(t) = k \cdot t + d$
+
+      $d = 15$
+      $k = \dfrac{12,4 - 15}{4 - 0} = -0,65$
+
+      $f(t) = -0,65 \cdot t + 15$
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    text: Die täglich durchschnittlich neu verbaute Fläche soll auf 2 Hektar reduziert werden.
+    prompt: Berechnen Sie, nach welcher Zeit gemäß diesem Modell diese Vorgabe erfüllt ist.
+    type: number
+    sentence: nach __1__ Jahren
+    correct: [20]
+    solution: |
+      $f(t) = 2$ *oder* $-0,65 \cdot t + 15 = 2$
+      $t = 20$
+      Die Vorgabe wird nach 20 Jahren (also im Jahr 2033) erfüllt.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Fläche, die für landwirtschaftliche Nutzung verwendet wird, wird als Agrarfläche bezeichnet. Die zeitliche Entwicklung der Agrarfläche Österreichs kann modellhaft durch die Funktion $N$ beschrieben werden.
+
+      $N(t) = N_0 \cdot 0,995^t$
+      $t$ … Zeit in Jahren mit $t = 0$ für den Beginn des Jahres 2017
+      $N(t)$ … Agrarfläche Österreichs zur Zeit $t$ in Hektar
+      $N_0$ … Agrarfläche Österreichs zu Beginn des Jahres 2017 in Hektar
+    prompt: Berechnen Sie, nach welcher Zeit gemäß diesem Modell die Agrarfläche Österreichs um 5 % kleiner als zu Beginn des Jahres 2017 sein wird.
+    type: number
+    sentence: nach __1__ Jahren
+    correct: [10..10.3]
+    solution: |
+      $0,95 = 0,995^t$
+      $\dfrac{\ln(0,95)}{\ln(0,995)} = 10,2...$
+      Nach etwa 10 Jahren wird die Agrarfläche Österreichs gemäß diesem Modell um 5 % kleiner als zu Beginn des Jahres 2017 sein.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Kreuzen Sie denjenigen Ausdruck an, mit dem die relative Änderung der Agrarfläche Österreichs für jedes Zeitintervall $[0;\ T]$ berechnet werden kann.
+    type: choice
+    pick: 1
+    options:
+      - $-0,005 \cdot T$
+      - $1 - 0,005^T$
+      - $0,995^T$
+      - $0,005^T$
+      - $0,995^T - 1$
+    correct: [5]
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Jahr 2015 wurde in Deutschland täglich durchschnittlich eine Fläche von 0,6 km² neu verbaut.
+      Ein typisches Fußballfeld ist rechteckig und hat die Seitenlängen 68 m und 105 m.
+    prompt: Berechnen Sie, wie viele solcher Fußballfelder insgesamt eine Fläche von 0,6 km² haben.
+    type: number
+    sentence: __1__ Fußballfelder
+    correct: [84..84.1]
+    solution: |
+      Flächeninhalt $A$ des Fußballfelds:
+      $A = 68\ \text{m} \cdot 105\ \text{m} = 7\,140\ \text{m}^2 = 0,00714\ \text{km}^2$
+      $\dfrac{0,6}{0,00714} = 84,0...$
+      Rund 84 solcher Fußballfelder haben insgesamt eine Fläche von 0,6 km².
+    topic: "1.3"
+    suggested: [topic, range]

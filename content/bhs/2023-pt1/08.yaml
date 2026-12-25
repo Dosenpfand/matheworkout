@@ -1,0 +1,124 @@
+title: Wasserversorgung
+figures:
+  stollen: {page: 21, box: [150, 113, 490, 333]}
+items:
+  - id: a1
+    text: |
+      Zum Transport von Wasser wurden im antiken Rom sogenannte *Aquädukte* errichtet.
+      Die Namen der wichtigsten Aquädukte, ihre jeweilige Länge und ihre jeweilige Durchflussrate sind in der nachstehenden Tabelle angegeben.
+
+      | Name | Länge in km | Durchflussrate in tausend m³ pro Tag |
+      |:---|:---:|:---:|
+      | *Aqua Appia* | 16 | 70 |
+      | *Aqua Vetuis* | 64 | 175 |
+      | *Aqua Marcia* | 91 | 185 |
+      | *Aqua Tepula* | 20 | 18 |
+      | *Aqua Julia* | 25 | 48 |
+      | *Aqua Virgo* | 21 | 48 |
+      | *Aqua Alsientina* | 33 | 16 |
+
+      *Datenquelle: Ausstellung im Wasserleitungsmuseum Kaiserbrunn*
+
+      Linus vermutet, dass die Durchflussrate der Aquädukte linear von deren Länge abhängt.
+    prompt: Stellen Sie mithilfe der Regressionsrechnung eine Gleichung der zugehörigen linearen Funktion auf.
+    type: self_assessed
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $f(x) = 2,23 \cdot x - 6,06$ *(Koeffizienten gerundet)*
+
+      $x$ … Länge in km
+      $f(x)$ … Durchflussrate bei der Länge $x$ in tausend m³ pro Tag
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie das arithmetische Mittel und die Standardabweichung der Längen der in der obigen Tabelle angegebenen Aquädukte.
+    type: number
+    sentence: |
+      arithmetisches Mittel: __1__ km
+      Standardabweichung: __2__ km
+    correct: [38.5..38.6, 26.1..26.2 or 28.2..28.3]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+
+      arithmetisches Mittel $\overline{x}$:
+      $\overline{x} = 38,57...$ km
+
+      Standardabweichung $s_n$:
+      $s_n = 26,11...$ km
+
+      *Auch die Angabe von* $s_{n-1} = 28,20...$ km *ist als richtig zu werten.*
+    topic: "5.2"
+    suggested: [topic, range]
+  - id: a3
+    text: In der Fachliteratur wird ein Wert als *Ausreißer* bezeichnet, wenn er mehr als das 1,5-Fache der Standardabweichung vom arithmetischen Mittel abweicht.
+    prompt: Überprüfen Sie nachweislich, ob es unter den Längen der in der obigen Tabelle angegebenen Aquädukte einen Ausreißer gibt.
+    type: self_assessed
+    solution: |
+      $38,57... + 1,5 \cdot 26,11... = 77,7...$
+      $91 > 77,7...$
+
+      *oder:*
+
+      $38,57... + 1,5 \cdot 28,20... = 80,8...$
+      $91 > 80,8...$
+
+      *Aqua Marcia* ist also ein Ausreißer.
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Zwei unterirdische Stollen einer Wasserversorgung, ein Stollen mit der Länge $a$ und ein Stollen mit der Länge $b$, sollen durch einen neuen Stollen mit der Länge $x$ ersetzt werden (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Querschnitt eines Berges. Vom linken Hang führt der Stollen a leicht abwärts in den Berg. An seinem Ende schließt der Stollen b an, der steiler abwärts zum rechten Hang führt. Der Winkel α liegt zwischen der geradlinigen Verlängerung von a und dem Stollen b. Der neue Stollen x ist strichliert und verbindet den Anfang von a geradlinig mit dem Ende von b.](fig:stollen)
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung von $x$ auf. Verwenden Sie dabei $a$, $b$ und $\alpha$.
+
+      $x =$ ?
+    type: self_assessed
+    solution: $x = \sqrt{a^2 + b^2 - 2 \cdot a \cdot b \cdot \cos(180° - \alpha)}$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      Es gilt: $a = 8$ km, $b = 3,6$ km und $\alpha = 11,9°$
+    prompt: Berechnen Sie die Länge $x$ des neuen Stollens.
+    type: number
+    sentence: $x =$ __1__ km
+    correct: [11.5..11.55]
+    solution: |
+      $x = \sqrt{8^2 + 3,6^2 - 2 \cdot 8 \cdot 3,6 \cdot \cos(168,1°)} = 11,54...$
+      Der neue Stollen hat eine Länge von rund 11,5 km.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b3
+    prompt: Berechnen Sie den Winkel zwischen dem Stollen mit der Länge $x$ und dem Stollen mit der Länge $a$.
+    type: number
+    sentence: __1__ °
+    correct: [3.68..3.71]
+    solution: |
+      Für den entsprechenden Winkel $\beta$ gilt:
+      $\dfrac{b}{\sin(\beta)} = \dfrac{x}{\sin(180° - \alpha)}$
+      $\beta = \arcsin\left(\dfrac{b \cdot \sin(180° - \alpha)}{x}\right) = \arcsin\left(\dfrac{3,6 \cdot \sin(168,1°)}{11,54...}\right) = 3,68...°$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Folgende Zusammenhänge wurden festgestellt:
+
+      $W$ … Steigt der Wohlstand in einer Region, so verbessert sich auch die Versorgung mit Wasser.
+      $K$ … Verbessert sich die Versorgung mit Wasser, so sinkt die Ausbreitung von Krankheiten in der betreffenden Region.
+
+      Die Korrelation für den Zusammenhang $W$ ist dabei schwächer als jene für den Zusammenhang $K$.
+    prompt: Ordnen Sie den beiden Zusammenhängen jeweils den zutreffenden Korrelationskoeffizienten aus A bis D zu.
+    type: match
+    rows:
+      - $W$
+      - $K$
+    options:
+      - $r = 0$
+      - $r = 0,87...$
+      - $r = -0,93...$
+      - $r = -0,72...$
+    correct: [B, C]
+    topic: B_P_5.1
+    suggested: [topic]

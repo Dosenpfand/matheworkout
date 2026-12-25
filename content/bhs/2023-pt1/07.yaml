@@ -1,0 +1,135 @@
+title: Ferienwohnungen
+text: Im Zuge der Urlaubsplanung vergleicht Familie Hadek verschiedene Angebote für Ferienwohnungen.
+figures:
+  anzahlen: {page: 19, box: [97, 223, 303, 380]}
+  loesung-anzahlen: {from: LO, page: 15, box: [207, 56, 412, 213]}
+  mengen: {page: 19, box: [250, 682, 392, 805]}
+  loesung-mengen: {from: LO, page: 15, box: [252, 286, 393, 408]}
+items:
+  - id: a1
+    text: |
+      Die 1. Woche in der Ferienwohnung *Rosenhof* kostet 1.200 Euro.
+      Jede weitere Woche kostet um 10 % weniger als die vorangegangene Woche.
+
+      Die Kosten der $n$-ten Woche können durch eine Folge beschrieben werden.
+    prompt: Geben Sie an, ob es sich dabei um eine arithmetische oder eine geometrische Folge handelt. Begründen Sie Ihre Entscheidung.
+    type: self_assessed
+    solution: |
+      Es handelt sich um eine geometrische Folge, da jede weitere Woche um 10 % weniger als die vorangegangene Woche kostet.
+
+      *oder:*
+
+      Es handelt sich um eine geometrische Folge, da der Quotient aufeinanderfolgender Folgenglieder konstant ist.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    prompt: Erstellen Sie ein explizites Bildungsgesetz für diese Folge.
+    type: self_assessed
+    solution: $b_n = 1\,200 \cdot 0,9^{n-1}$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie die Kosten für die 4. Woche in dieser Ferienwohnung.
+    type: number
+    sentence: __1__ Euro
+    correct: [874.8]
+    solution: |
+      $b_4 = 1\,200 \cdot 0,9^3 = 874,8$
+
+      Die Kosten für die 4. Woche in dieser Ferienwohnung betragen 874,80 Euro.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die jeweiligen Kosten der $n$-ten Woche in den Ferienwohnungen *Seeblick* und *Bergschlössl* können durch Folgen beschrieben werden.
+
+      Die 1. Woche in der Ferienwohnung *Bergschlössl* kostet 1.750 Euro.
+      Jede weitere Woche ist um 100 Euro billiger als die jeweils vorangegangene Woche.
+
+      Die 1. Woche in der Ferienwohnung *Seeblick* kostet 1.450 Euro.
+      Jede weitere Woche ist um 50 Euro billiger als die jeweils vorangegangene Woche.
+    prompt: Ordnen Sie den beiden Ferienwohnungen jeweils den zutreffenden Zusammenhang aus A bis D zu.
+    type: match
+    rows:
+      - "*Bergschlössl*"
+      - "*Seeblick*"
+    options:
+      - $(a_n)$ mit $a_n = a_{n+1} - 100$
+      - $(b_n)$ mit $b_{n+1} = b_{n-3} - 200$
+      - $(c_n)$ mit $c_{n+2} = c_{n+1} + 50$
+      - $(d_n)$ mit $d_{n-1} = d_{n+1} + 200$
+    correct: [D, B]
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    prompt: Erstellen Sie ein explizites Bildungsgesetz für die Kosten der $n$-ten Woche in der Ferienwohnung *Bergschlössl*.
+    type: self_assessed
+    solution: |
+      $k_n = 1\,750 - (n - 1) \cdot 100$
+
+      *oder:*
+
+      $k_n = 1\,850 - 100 \cdot n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b3
+    prompt: Ermitteln Sie für die Ferienwohnung *Bergschlössl* diejenige Woche, die erstmals um mindestens 25 % billiger als die 1. Woche ist.
+    type: number
+    sentence: __1__. Woche
+    correct: [6]
+    solution: |
+      $1\,750 - (n - 1) \cdot 100 = 0,75 \cdot 1\,750$
+      $1\,850 - 100 \cdot n = 1\,312,5$
+      $n = \dfrac{1\,850 - 1\,312,5}{100} = 5,375$
+      Die 6. Woche ist diejenige Woche, die erstmals um mindestens 25 % billiger als die 1. Woche ist.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Ferienort Almdorf werden Ferienwohnungen mit verschiedenen Ausstattungen angeboten.
+
+      45 Ferienwohnungen verfügen über eine Waschmaschine.
+      62 Ferienwohnungen verfügen über einen Balkon.
+      20 Ferienwohnungen verfügen über eine Sauna.
+
+      Jede Ferienwohnung verfügt über mindestens eine der obigen Ausstattungen.
+
+      Im nachstehenden Venn-Diagramm sollen die Ferienwohnungen im Ferienort Almdorf nach ihren Ausstattungen eingeteilt werden.
+
+      ![Venn-Diagramm mit drei einander überlappenden Ellipsen B (oben), W (links unten) und S (rechts unten). Eingetragen sind: nur in B 41, in B und S ohne W 0, in allen drei Ellipsen 3, in W und S ohne B 6. Drei leere Kästchen: in der Überlappung von W und B ohne S, im Bereich nur in W und im Bereich nur in S.](fig:anzahlen)
+
+      $W$ … Menge der Ferienwohnungen, die über eine Waschmaschine verfügen
+      $B$ … Menge der Ferienwohnungen, die über einen Balkon verfügen
+      $S$ … Menge der Ferienwohnungen, die über eine Sauna verfügen
+    prompt: Tragen Sie im obigen Venn-Diagramm die fehlenden Anzahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      oberes Kästchen ($W$ und $B$ ohne $S$): __1__
+      linkes Kästchen (nur $W$): __2__
+      rechtes Kästchen (nur $S$): __3__
+    correct: [18, 18, 11]
+    solution: "![Im Bereich von W und B ohne S steht 18, im Bereich nur in W 18 und im Bereich nur in S 11.](fig:loesung-anzahlen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c2
+    text: Familie Hadek möchte eine Ferienwohnung im Ferienort Almdorf, die über einen Balkon und eine Waschmaschine verfügt. Ob die Ferienwohnung über eine Sauna verfügt, ist Familie Hadek egal.
+    prompt: Berechnen Sie, wie viel Prozent der Ferienwohnungen im Ferienort Almdorf für Familie Hadek infrage kommen.
+    type: number
+    sentence: __1__ %
+    correct: [21.6..22]
+    solution: |
+      $\dfrac{18 + 3}{45 + 11 + 41} = 0,2164...$
+
+      Für Familie Hadek kommen rund 21,6 % der Ferienwohnungen im Ferienort Almdorf infrage.
+    topic: B_P_1.1
+    suggested: [topic, range]
+  - id: c3
+    text: Im Ferienort Buchensee verfügt jede Ferienwohnung über mindestens 2 der obigen Ausstattungen.
+    prompt: |
+      Markieren Sie im nachstehenden Venn-Diagramm denjenigen Bereich, in dem die Ferienwohnungen im Ferienort Buchensee enthalten sind.
+
+      ![Venn-Diagramm mit drei einander überlappenden Ellipsen B (oben), W (links unten) und S (rechts unten), ohne Eintragungen.](fig:mengen)
+    type: self_assessed
+    solution: "![Markiert sind alle vier Bereiche, in denen sich mindestens zwei Ellipsen überlappen: W und B, B und S, W und S sowie die Mitte mit allen drei Ellipsen.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
