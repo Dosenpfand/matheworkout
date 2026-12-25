@@ -89,17 +89,32 @@ pub struct Range {
     /// A second range that is right as well, e.g. for the other standard deviation
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub or: Option<(f64, f64)>,
+    /// Every number is right except this one
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub not: Option<f64>,
 }
 
 impl std::fmt::Display for Range {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let german = |n: f64| n.to_string().replace('.', ",");
+        if let Some(not) = self.not {
+            return write!(f, "jede Zahl außer {}", german(not));
+        }
         f.write_str(&german(self.min))?;
         if self.max > self.min {
             write!(f, " bis {}", german(self.max))?;
         }
         if let Some((min, max)) = self.or {
-            write!(f, " oder {}", Self { min, max, or: None })?;
+            write!(
+                f,
+                " oder {}",
+                Self {
+                    min,
+                    max,
+                    or: None,
+                    not: None
+                }
+            )?;
         }
         Ok(())
     }
@@ -196,8 +211,18 @@ impl Scalar {
         }
     }
 
-    /// `8`, `1.66..1.67` or two of them: `45.1 or -45.1`
+    /// `8`, `1.66..1.67`, two of them: `45.1 or -45.1`, or any other number: `not -6`
     fn range(&self) -> Option<Range> {
+        if let Self::Text(t) = self {
+            if let Some(not) = t.strip_prefix("not ") {
+                return Some(Range {
+                    min: -1e12,
+                    max: 1e12,
+                    or: None,
+                    not: Some(not.trim().parse().ok()?),
+                });
+            }
+        }
         let one = |text: &str| -> Option<(f64, f64)> {
             let (min, max) = text.split_once("..").unwrap_or((text, text));
             let (min, max) = (min.trim().parse().ok()?, max.trim().parse().ok()?);
@@ -210,7 +235,12 @@ impl Scalar {
                 None => (one(t)?, None),
             },
         };
-        Some(Range { min, max, or })
+        Some(Range {
+            min,
+            max,
+            or,
+            not: None,
+        })
     }
 }
 
@@ -466,11 +496,23 @@ impl Item {
             .flatten()
             .flat_map(|text| text.split("\\phantom{").skip(1))
             .all(|rest| rest.starts_with("mm}"));
-        let markup = Parser::new_ext(self.text_of_sentence(), options())
-            .any(|event| matches!(event, Event::Start(Tag::List(_) | Tag::Heading { .. })));
+        let choices: Vec<&String> = match &self.answer {
+            Answer::Choice { options, .. } => options.iter().collect(),
+            Answer::Gaps { options, .. } => options.iter().flatten().collect(),
+            Answer::Match { rows, options, .. } => rows.iter().chain(options).collect(),
+            Answer::Number { .. } | Answer::SelfAssessed => Vec::new(),
+        };
+        let markup = choices
+            .into_iter()
+            .map(String::as_str)
+            .chain([self.text_of_sentence()])
+            .any(|text| {
+                Parser::new_ext(text, options())
+                    .any(|event| matches!(event, Event::Start(Tag::List(_) | Tag::Heading { .. })))
+            });
         require(
             !markup,
-            "a line of the `sentence` starts like a list or heading",
+            "a line of the `sentence` or an option starts like a list or heading (write `1\\.`)",
         );
         require(hides_nothing, "write empty boxes as `\\phantom{mm}`");
         let gaps_match = |sentence: &str, count: usize| {

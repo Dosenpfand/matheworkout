@@ -66,6 +66,9 @@ impl Range {
             let slack = 1e-9 * min.abs().max(max.abs()).max(1e-3);
             (min - slack..=max + slack).contains(&value)
         };
+        if self.not.is_some_and(|not| within((not, not))) {
+            return false;
+        }
         within((self.min, self.max)) || self.or.is_some_and(within)
     }
 }
@@ -232,7 +235,12 @@ mod tests {
     fn number(sentence: &str, min: f64, max: f64, text: &str) -> Verdict {
         let answer = Answer::Number {
             sentence: sentence.to_string(),
-            correct: vec![Range { min, max, or: None }],
+            correct: vec![Range {
+                min,
+                max,
+                or: None,
+                not: None,
+            }],
         };
         grade(&answer, &[("1", text)])
     }
@@ -262,10 +270,23 @@ mod tests {
             min: 0.38,
             max: 0.39,
             or: Some((-45.1, -45.1)),
+            not: None,
         };
         assert_eq!(range.to_string(), "0,38 bis 0,39 oder -45,1");
         assert!(range.contains(0.385) && range.contains(-45.1));
         assert!(!range.contains(0.4) && !range.contains(45.1));
+    }
+
+    #[test]
+    fn any_number_but_one() {
+        let range = Range {
+            min: -1e12,
+            max: 1e12,
+            or: None,
+            not: Some(-6.0),
+        };
+        assert_eq!(range.to_string(), "jede Zahl außer -6");
+        assert!(range.contains(0.0) && range.contains(-5.9) && !range.contains(-6.0));
     }
 
     #[test]
