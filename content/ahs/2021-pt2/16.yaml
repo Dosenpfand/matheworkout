@@ -1,0 +1,22 @@
+title: Ableitungen
+text: |
+  Gegeben ist der Graph der Polynomfunktion 3. Grades $f$. Die Koordinaten der eingezeichneten Punkte (Tiefpunkt $T$, Wendepunkt $W$ und Hochpunkt $H$) sind ganzzahlig.
+
+  ![Koordinatensystem mit Gitter, x von −3 bis 3, senkrecht von −1 bis 4. Der Graph von f kommt von links oben, verläuft durch den Tiefpunkt T = (0|−1), den Wendepunkt W = (1|1) und den Hochpunkt H = (2|3) und führt nach rechts unten weiter.](fig:graph)
+
+  Unten stehend sind verschiedene Aussagen zur 1. bzw. 2. Ableitung von $f$ gegeben.
+figures:
+  graph: {page: 18, box: [155, 168, 465, 446]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $f'(0) > 0$
+      - $f''(0) > 0$
+      - $f'(1) > 0$
+      - $f'(2) > 0$
+      - $f''(2) > 0$
+    correct: [2, 3]
+    topic: AN 3.3
+    suggested: [topic]

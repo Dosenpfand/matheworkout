@@ -1,0 +1,19 @@
+title: Längenausdehnung einer Brücke
+text: |
+  Die Länge einer bestimmten Brücke ist abhängig von ihrer Temperatur.
+  Bei einer Temperatur der Brücke von $-14$ °C ist diese 300 m lang.
+  Bei einer Erwärmung um 25 °C dehnt sie sich um 0,1 m aus.
+
+  Die lineare Funktion $l$ beschreibt modellhaft die Länge dieser Brücke in Abhängigkeit von ihrer Temperatur $T$. Dabei wird jeder Temperatur $T \in [-20\ °\text{C};\ 40\ °\text{C}]$ die Länge der Brücke $l(T)$ zugeordnet ($T$ in °C, $l(T)$ in m).
+items:
+  - prompt: |
+      Stellen Sie eine Funktionsgleichung von $l$ auf.
+
+      $l(T) =$ ?
+    type: self_assessed
+    solution: |
+      $l(T) = k \cdot T + d$
+      $l(-14) = 300, \quad l(11) = 300,1$
+      $l(T) = 0,004 \cdot T + 300,056$
+    topic: FA 2.2
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Ableitungsfunktion und Stammfunktion
+text: Die Polynomfunktion $f$ hat die Ableitungsfunktion $f'$ und die Stammfunktion $F$.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf jeden Fall zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - Der Ausdruck $F(a)$ gibt die Steigung von $f$ an der Stelle $a$ für alle $a \in \mathbb{R}$ an.
+      - Die Stammfunktion $F$ ist eindeutig bestimmt. Es gibt somit keine weitere Stammfunktion von $f$.
+      - Die Ableitungsfunktion $f'$ ist eindeutig bestimmt. Es gibt somit keine weitere Ableitungsfunktion von $f$.
+      - Der Ausdruck $F'(0)$ gibt die Steigung der Funktion $f$ an der Stelle 0 an.
+      - "Es gilt: $F'(a) = f(a)$ für alle $a \\in \\mathbb{R}$."
+    correct: [3, 5]
+    topic: AN 3.1
+    suggested: [topic]

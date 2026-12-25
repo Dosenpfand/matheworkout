@@ -1,0 +1,79 @@
+title: Speichermedien
+text: In den letzten Jahrzehnten wurden verschiedene Speichermedien, wie zum Beispiel Speicherkarten, USB-Sticks oder DVDs, für die Sicherung von Daten verwendet.
+figures:
+  preise: {page: 32, box: [155, 126, 485, 279]}
+items:
+  - id: a1
+    text: |
+      Die Speicherkapazität eines Speichermediums kann unter anderem in Kilobyte, Megabyte bzw. Gigabyte angegeben werden. Die Vorsilben *Kilo-*, *Mega-*, *Giga-* werden dabei wie folgt verwendet:
+      1 Megabyte = $1\,024$ Kilobyte
+      1 Gigabyte = $1\,024$ Megabyte
+
+      Eine bestimmte Speicherkarte mit einer Speicherkapazität von 16 Gigabyte wird zum Speichern von Fotos verwendet. Modellhaft wird angenommen, dass alle gespeicherten Fotos den gleichen Bedarf an Speicherplatz haben.
+      Die Funktion $N\colon \mathbb{R}^+ \to \mathbb{R}^+$ ordnet dem Bedarf an Speicherplatz $F$ für ein Foto die größtmögliche Anzahl $N(F)$ der auf dieser Speicherkarte speicherbaren Fotos zu ($F$ in Kilobyte).
+    prompt: |
+      Stellen Sie eine Funktionsgleichung von $N$ auf.
+
+      $N(F) =$ ?
+    type: self_assessed
+    solution: |
+      $N(F) = \dfrac{16 \cdot 1\,024 \cdot 1\,024}{F} = \dfrac{16\,777\,216}{F}$
+
+      *Auch jeder Hinweis auf das Abrunden von $N(F)$ auf die nächstkleinere ganze Zahl ist als richtig zu werten.*
+    topic: FA 3.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      Michael hat 4 USB-Sticks mit den Bezeichnungen $A$, $B$, $C$ und $D$.
+
+      - Auf USB-Stick $A$ speichert er alle seine Fotos ab.
+      - Auf den 3 anderen USB-Sticks, $B$, $C$ und $D$, speichert er zur Sicherung jeweils genau ein Drittel seiner Fotos so ab, dass jedes Foto zusätzlich auf genau 1 dieser 3 USB-Sticks gespeichert ist.
+
+      Für jeden der 4 USB-Sticks ist (jeweils unabhängig voneinander) die Wahrscheinlichkeit 75 %, dass er 5 Jahre lang funktionstüchtig bleibt.
+
+      Es wird vereinfacht angenommen, dass ein USB-Stick entweder vollständig funktionstüchtig ist oder gar nicht funktioniert.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass nach 5 Jahren noch jedes von Michaels Fotos auf mindestens 1 USB-Stick verfügbar ist.
+    type: number
+    sentence: __1__
+    correct: [0.855..0.86]
+    solution: $0,75 + 0,25 \cdot 0,75^3 = 0,855...$
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b2
+    text: Michael stellt nach 5 Jahren fest, dass USB-Stick $A$ nicht mehr funktionstüchtig ist.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass zumindest 2 der 3 USB-Sticks $B$, $C$ und $D$ funktionstüchtig sind.
+    type: number
+    sentence: __1__
+    correct: [0.84..0.844]
+    solution: $0,75^3 + 3 \cdot 0,25 \cdot 0,75^2 = 0,843...$
+    topic: WS 3.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Ein beliebtes Speichermedium für Filme ist die DVD.
+
+      Seit Anfang des 21. Jahrhunderts hat der durchschnittliche Preis für Film-DVDs abgenommen, wie das nachstehende Diagramm zeigt.
+
+      ![Säulendiagramm, waagrecht das Jahr, senkrecht der durchschnittliche Preis für eine Film-DVD in Euro. Beschriftete Werte: 2002: 20,1; 2003: 16,4; 2004: 14,7; 2005: 13,4; 2006: 12,9; 2007: 12,7; 2008: 12,2; 2009: 11,7; 2010: 11,5; 2011: 11,1.](fig:preise)
+
+      *Datenquelle: https://www.mkdiscpress.de/ratgeber/chronik-der-speichermedien/ [20.11.2019].*
+
+      Der durchschnittliche Preis für eine Film-DVD wird durch die Funktion $P$ in Abhängigkeit von der Zeit $t$ modelliert.
+
+      $P(t) = a \cdot b^t + 11$ mit $a, b \in \mathbb{R}^+$
+
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 2002
+      $P(t)$ … durchschnittlicher Preis für eine Film-DVD zur Zeit $t$ in Euro
+    prompt: Ermitteln Sie $a$ und $b$ so, dass $P$ für die Jahre 2002 und 2011 den durchschnittlichen Preis für eine Film-DVD im jeweiligen Jahr laut obigem Diagramm ergibt.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [9.1, 0.6..0.61]
+    solution: |
+      $P(0) = 20,1 \quad \Rightarrow \quad a + 11 = 20,1$
+      $P(9) = 11,1 \quad \Rightarrow \quad a \cdot b^9 + 11 = 11,1$
+      $a = 9,1$
+      $b = \sqrt[9]{\dfrac{0,1}{9,1}} = 0,60579...$
+    topic: FA 5.1
+    suggested: [topic, range]

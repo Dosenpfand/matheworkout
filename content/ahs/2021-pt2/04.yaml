@@ -1,0 +1,23 @@
+title: Würfel und Vektor
+text: |
+  Die nachstehende Abbildung zeigt einen Würfel, dessen Grundfläche $ABCD$ in der $xy$-Ebene liegt.
+
+  ![Schrägbild eines Würfels in einem räumlichen Koordinatensystem. Der Eckpunkt D liegt im Ursprung, A auf der x-Achse, C auf der y-Achse und H auf der z-Achse. B liegt in der Grundfläche gegenüber von D. E liegt senkrecht über A, F über B, G über C und H über D.](fig:wuerfel)
+
+  Zwei Eckpunkte dieses Würfels legen einen bestimmten Vektor fest, der in Richtung des Vektors $\vec{v} = \begin{pmatrix} 1 \\ -1 \\ -1 \end{pmatrix}$ verläuft.
+figures:
+  wuerfel: {page: 6, box: [200, 153, 425, 372]}
+items:
+  - prompt: Kreuzen Sie diesen Vektor an.
+    type: choice
+    pick: 1
+    options:
+      - $\overrightarrow{EC}$
+      - $\overrightarrow{FD}$
+      - $\overrightarrow{GA}$
+      - $\overrightarrow{GD}$
+      - $\overrightarrow{HA}$
+      - $\overrightarrow{HB}$
+    correct: [3]
+    topic: AG 3.2
+    suggested: [topic]

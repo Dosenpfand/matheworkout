@@ -1,0 +1,61 @@
+title: Maturaball
+items:
+  - id: a1
+    text: |
+      Für einen Maturaball werden Karten im Vorverkauf und an der Abendkassa angeboten. Im Vorverkauf kostet jede Karte € 20. An der Abendkassa kostet jede Karte um 10 % mehr.
+
+      Insgesamt wurden 640 Karten um einen Gesamtpreis von € 13.240 verkauft.
+
+      Es werden folgende Bezeichnungen gewählt:
+
+      $x$ … Anzahl der im Vorverkauf verkauften Karten
+      $y$ … Anzahl der an der Abendkassa verkauften Karten
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung von $x$ und $y$.
+    type: self_assessed
+    solution: |
+      I: $20 \cdot x + 22 \cdot y = 13\,240$
+      II: $x + y = 640$
+    topic: AG 2.5
+    suggested: [topic]
+  - id: b1
+    text: |
+      Zur Unterhaltung wird das Spiel *Glücksrad* angeboten. Die Wahrscheinlichkeit, zu gewinnen, beträgt bei jedem Spiel konstant und unabhängig voneinander 25 %.
+
+      Katja spielt dieses Spiel 3-mal.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Katja dabei genau 2-mal gewinnt.
+    type: number
+    sentence: __1__
+    correct: [0.14..0.141]
+    solution: |
+      $X$ … Anzahl der Gewinne
+      $X$ ist binomialverteilt mit $n = 3$, $p = 0,25$.
+      $P(X = 2) = 3 \cdot 0,25^2 \cdot 0,75 = 0,140625$
+    topic: WS 3.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Weiters wird das Spiel *Entenspiel* angeboten.
+      Von insgesamt 50 Badeenten sind 5 an ihrer Unterseite markiert.
+
+      Bei diesem Spiel wählt eine teilnehmende Person 2 der 50 Badeenten zufällig und ohne Zurücklegen aus. Jede markierte Badeente, die dabei ausgewählt wird, führt zu einem Gewinn.
+
+      Die Zufallsvariable $X$ gibt dabei an, wie viele der beiden ausgewählten Badeenten markiert sind. Die Wahrscheinlichkeit für ein in diesem Sachzusammenhang mögliches Ereignis wird mit dem nachstehenden Ausdruck berechnet.
+    prompt: Tragen Sie die fehlende Zahl im dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: $P(X =$ __1__ $) = \dfrac{5}{50} \cdot \dfrac{45}{49} + \dfrac{45}{50} \cdot \dfrac{5}{49}$
+    correct: [1]
+    solution: $P(X = 1) = \dfrac{5}{50} \cdot \dfrac{45}{49} + \dfrac{45}{50} \cdot \dfrac{5}{49}$
+    topic: WS 3.1
+    suggested: [topic]
+  - id: c2
+    text: "Martin behauptet: „Die Zufallsvariable $X$ ist binomialverteilt.“"
+    prompt: Begründen Sie, warum Martins Behauptung falsch ist.
+    type: self_assessed
+    solution: |
+      Martins Behauptung ist falsch, weil die Wahrscheinlichkeit, dass eine markierte Badeente ausgewählt wird, nicht konstant bleibt.
+
+      *oder:*
+
+      Martins Behauptung ist falsch, weil es sich beim gegebenen Sachzusammenhang um ein Ziehen ohne Zurücklegen handelt.
+    topic: WS 3.3
+    suggested: [topic]

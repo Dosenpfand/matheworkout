@@ -1,0 +1,28 @@
+title: Zwei quadratische Funktionen
+text: |
+  Eine bestimmte Querschnittsfläche wird von den Graphen der quadratischen Funktionen $f_1$ und $f_2$ sowie den Geraden $x = -4$ und $x = 4$ begrenzt.
+  Es gilt:
+  $f_1\colon [-4;\ 4] \to \mathbb{R},\ x \mapsto a \cdot x^2 + b$ mit $a, b \in \mathbb{R}$
+  $f_2\colon [-4;\ 4] \to \mathbb{R},\ x \mapsto c \cdot x^2 + d$ mit $c, d \in \mathbb{R}$
+
+  Der Sachverhalt wird durch die nachstehende Abbildung veranschaulicht.
+
+  ![Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht von −4 bis 4. Der Graph von f₁ verläuft durch die Punkte (−4|2), (0|3) und (4|2), der Graph von f₂ durch die Punkte (−4|−2), (0|−3) und (4|−2). Die Enden der beiden Graphen sind bei x = −4 und bei x = 4 durch senkrechte Strecken verbunden.](fig:querschnitt)
+figures:
+  querschnitt: {page: 12, box: [190, 244, 432, 480]}
+items:
+  - prompt: Ergänzen Sie „<“, „=“ oder „>“ in (1) und (2) jeweils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: |
+      (1) $a$ __1__ $c$
+      (2) $b$ __2__ $d$
+    options:
+      - - $<$
+        - $=$
+        - $>$
+      - - $<$
+        - $=$
+        - $>$
+    correct: [1, 3]
+    topic: FA 3.3
+    suggested: [topic]

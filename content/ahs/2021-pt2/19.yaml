@@ -1,0 +1,28 @@
+title: Ergebnisse einer Mathematikschularbeit
+text: |
+  Bei einer bestimmten Mathematikschularbeit, bei der 30 Schüler/innen teilnahmen, konnten maximal 48 Punkte erreicht werden.
+  Die Ergebnisse dieser Mathematikschularbeit sind nachstehend in einem Boxplot und in einem Stängel-Blatt-Diagramm dargestellt.
+
+  ![Boxplot der Punkte über einer Achse von 0 bis 45. Das linke Ende liegt bei 5, die Box reicht von 10 bis 35, der Strich in der Box liegt bei 30, das rechte Ende bei 40.](fig:boxplot)
+
+  | Zehnerziffer | Einerziffer |
+  |:---|:---|
+  | 0 | $a$, 6, 6, 7, 7, 8, 8 |
+  | 1 | 0, 1, 5, 5, 9 |
+  | 2 | 1, 5, 8 |
+  | 3 | $b$, 3, 3, 3, 3, 4, 4, 5, 5, 7, 8, 8, 9 |
+  | 4 | 0, 0 |
+figures:
+  boxplot: {page: 21, box: [155, 200, 465, 308]}
+items:
+  - prompt: Geben Sie $a$ und $b$ an.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [5, 2]
+    solution: |
+      $a = 5$
+      $b = 2$
+    topic: WS 1.1
+    suggested: [topic]

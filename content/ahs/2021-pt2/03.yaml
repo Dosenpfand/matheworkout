@@ -1,0 +1,9 @@
+title: Körpergröße
+text: |
+  Die Komponenten des Vektors $K_1$ geben die Körpergrößen der Kinder einer bestimmten Schulklasse (in cm) zu Beginn eines Schuljahres an.
+  Die Komponenten des Vektors $K_2$ geben die Körpergröße dieser Kinder (in cm) $n$ Monate später an ($n \in \mathbb{N} \setminus \{0\}$). (Die Körpergrößen sind sowohl in $K_1$ als auch in $K_2$ in alphabetischer Reihenfolge der Namen der Kinder geordnet.)
+items:
+  - prompt: Interpretieren Sie den Vektor $\dfrac{1}{n} \cdot (K_2 - K_1)$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Vektor $\dfrac{1}{n} \cdot (K_2 - K_1)$ gibt (komponentenweise) für jedes Kind in der Schulklasse die mittlere Zunahme der Körpergröße in cm pro Monat an.
+    topic: AG 3.1

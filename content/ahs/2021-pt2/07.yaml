@@ -1,0 +1,27 @@
+title: Trikots
+text: |
+  Ein Unternehmen produziert und verkauft Trikots.
+
+  Die lineare Funktion $K$ beschreibt die Kosten $K(x)$ in Euro in Abhängigkeit von der produzierten Stückzahl $x$.
+  Die lineare Funktion $E$ beschreibt den Erlös $E(x)$ in Euro in Abhängigkeit von der verkauften Stückzahl $x$.
+
+  In der nachstehenden Abbildung sind der Graph der Funktion $K$ und der Graph der Funktion $E$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht x in Stück von 0 bis über 500, senkrecht K(x) und E(x) in Euro von 0 bis 40 000. Der Graph von K ist eine Gerade durch die Punkte (0|6 000) und (200|12 000), der Graph von E eine Gerade durch die Punkte (0|0) und (200|12 000).](fig:graphen)
+
+  Der Schnittpunkt von $K$ und $E$ hat die Koordinaten $(200 \mid 12\,000)$ und es gilt: $K(0) = 6\,000$.
+figures:
+  graphen: {page: 9, box: [180, 276, 446, 478]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Der Verkaufspreis eines Trikots beträgt € 60.
+      - Die Produktion eines Trikots kostet € 25.
+      - Wenn das Unternehmen 400 Trikots produziert und verkauft, wird ein Gewinn von € 6.000 erzielt.
+      - Bei der Produktion fallen keine Fixkosten an.
+      - Wenn das Unternehmen weniger als 200 Trikots produziert und verkauft, wird ein Gewinn erzielt.
+    correct: [1, 3]
+    topic: FA 1.6
+    suggested: [topic]

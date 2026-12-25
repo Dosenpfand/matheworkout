@@ -1,0 +1,17 @@
+title: Benzinverbrauch bei der Fahrt auf einer Landstraße
+text: |
+  Maria fährt mit ihrem Auto auf einer Landstraße eine Strecke von 10 km.
+  Die Funktion $b$ gibt den momentanen Benzinverbrauch $b(s)$ (in L/km) in Abhängigkeit von der zurückgelegten Strecke $s$ (in km) seit Beginn der Fahrt an (siehe nachstehende Abbildung).
+
+  ![Koordinatensystem, waagrecht s in km von 0 bis 10, senkrecht b(s) in L/km mit der Markierung 0,1. Der Graph von b beginnt bei s = 0 etwas über 0,07, steigt bis etwa 0,08 bei s = 1,5, fällt auf gut 0,06 bei s = 4, steigt dann bis knapp 0,14 bei s = 9 und endet bei s = 10 fast in derselben Höhe.](fig:verbrauch)
+
+  Der Ausdruck $V$ hat die Einheit L/km und wird mithilfe der nachstehenden Formel berechnet.
+
+  $V = \dfrac{1}{10} \cdot \displaystyle\int_0^{10} b(s)\,\mathrm{d}s$
+figures:
+  verbrauch: {page: 19, box: [168, 184, 462, 368]}
+items:
+  - prompt: Interpretieren Sie $V$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Ausdruck $V$ gibt den durchschnittlichen Benzinverbrauch (in L/km) während der (10 km langen) Fahrt auf dieser Landstraße an.
+    topic: AN 4.1

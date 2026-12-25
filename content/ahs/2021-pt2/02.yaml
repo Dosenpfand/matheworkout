@@ -1,0 +1,7 @@
+title: Quadratische Gleichung
+text: Gegeben ist die quadratische Gleichung $x^2 - 6 \cdot x + c = 0$ mit $c \in \mathbb{R}$.
+items:
+  - prompt: Ermitteln Sie alle $c \in \mathbb{R}$ so, dass die Gleichung keine reelle Lösung hat.
+    type: self_assessed
+    solution: $c \in (9;\ \infty)$
+    topic: AG 2.3

@@ -1,0 +1,13 @@
+title: Differenzengleichung
+text: Gegeben ist für $n \in \mathbb{N}$ die Differenzengleichung $x_{n+1} = 1,2 \cdot x_n - 2$ mit dem Startwert $x_0 \in \mathbb{R}$.
+items:
+  - prompt: |
+      Stellen Sie mithilfe von $x_0$ eine Formel zur Berechnung von $x_2$ auf.
+    type: self_assessed
+    solution: |
+      $x_1 = 1,2 \cdot x_0 - 2$
+
+      $x_2 = 1,2 \cdot (1,2 \cdot x_0 - 2) - 2$
+
+      $x_2 = 1,44 \cdot x_0 - 4,4$
+    topic: AN 1.4

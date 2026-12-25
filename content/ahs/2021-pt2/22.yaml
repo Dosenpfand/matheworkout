@@ -1,0 +1,16 @@
+title: Auswahlmöglichkeiten
+text: |
+  Bei einem bestimmten Preisausschreiben kann man Jahrestickets für den Zoo gewinnen.
+  Bei diesem Preisausschreiben haben $1\,000$ Personen jeweils 1-mal teilgenommen.
+  Als Gewinner/innen werden 2 Personen nach dem Zufallsprinzip ausgewählt.
+items:
+  - prompt: Geben Sie die Anzahl der Möglichkeiten an, diese 2 Personen aus den $1\,000$ Teilnehmerinnen und Teilnehmern nach dem Zufallsprinzip auszuwählen.
+    type: number
+    sentence: "Die Anzahl der Auswahlmöglichkeiten beträgt: __1__"
+    correct: [499500]
+    solution: |
+      Die Anzahl der Auswahlmöglichkeiten beträgt: $\dbinom{1\,000}{2} = 499\,500$
+
+      *Auch die Angabe des Binomialkoeffizienten ist als richtig zu werten.*
+    topic: WS 2.4
+    suggested: [topic]

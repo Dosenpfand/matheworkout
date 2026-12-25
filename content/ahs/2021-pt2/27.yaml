@@ -1,0 +1,70 @@
+title: Satelliten und ihre Umlaufbahnen
+text: |
+  Ein Satellit bewegt sich auf einer annähernd kreisförmigen Umlaufbahn mit dem Radius $r$ um die Erde. Die Erde wird als kugelförmig mit dem Radius $R$ angenommen.
+  Dieses Modell ist in der nachstehenden Abbildung dargestellt.
+
+  ![Zwei Kreise mit gemeinsamem Mittelpunkt. Der innere, grau gefüllte Kreis mit dem Radius R ist die Erde, der äußere Kreis mit dem Radius r ist die Umlaufbahn. Auf dem äußeren Kreis ist der Satellit als Punkt eingezeichnet.](fig:umlaufbahn)
+figures:
+  umlaufbahn: {page: 29, box: [200, 182, 448, 406]}
+  station: {page: 30, box: [87, 124, 540, 264]}
+items:
+  - id: a1
+    text: |
+      Ein bestimmter Satellit bewegt sich mit der Geschwindigkeit $v = 7\,500$ m/s auf seiner Umlaufbahn. Der Zusammenhang zwischen seiner Geschwindigkeit und dem Radius seiner Umlaufbahn wird durch die nachstehende Gleichung angegeben.
+
+      $v = \sqrt{\dfrac{G \cdot M}{r}}$
+
+      $v$ … Geschwindigkeit des Satelliten in m/s
+      $G = 6,67 \cdot 10^{-11}$ … allgemeine Gravitationskonstante in $\dfrac{\text{m}^3}{\text{kg} \cdot \text{s}^2}$
+      $M = 5,97 \cdot 10^{24}$ … Masse der Erde in kg
+      $r$ … Radius der Umlaufbahn des Satelliten in m
+    prompt: Berechnen Sie den Radius $r$ der Umlaufbahn dieses Satelliten.
+    type: number
+    sentence: $r =$ __1__ m
+    correct: [7079000..7080000]
+    solution: |
+      $7\,500 = \sqrt{\dfrac{6,67 \cdot 10^{-11} \cdot 5,97 \cdot 10^{24}}{r}}$
+      $r = 7\,079\,093,3...$ m
+    topic: AG 2.1
+    suggested: [topic, range]
+  - id: a2
+    prompt: Berechnen Sie die Zeit (in s), die dieser Satellit für einen Umlauf um die Erde benötigt.
+    type: number
+    sentence: $t =$ __1__ s
+    correct: [5930..5932]
+    solution: |
+      $2 \cdot r \cdot \pi = 7\,500 \cdot t$
+      $t = 5\,930,5...$ s
+    topic: AG 2.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Satellitenschüssel einer Forschungsstation wird auf einen bestimmten Satelliten ausgerichtet.
+
+      In der nachstehenden nicht maßstabgetreuen Abbildung ist diese Situation dargestellt.
+
+      ![Die Erde ist ein grauer Kreis. Ihr Mittelpunkt, die Forschungsstation auf dem Kreis und der Satellit rechts außerhalb bilden ein Dreieck. Die Seite vom Mittelpunkt zur Forschungsstation ist mit R beschriftet, die Seite vom Mittelpunkt zum Satelliten mit r. Der Winkel beim Mittelpunkt beträgt 81,32°, bei der Forschungsstation ist ein rechter Winkel eingezeichnet.](fig:station)
+
+      Der Erdradius $R$ wird mit $R = 6,37 \cdot 10^6$ m angenommen.
+    prompt: Berechnen Sie den Radius $r$ der Umlaufbahn dieses Satelliten.
+    type: number
+    sentence: $r =$ __1__ m
+    correct: [42200000..42210000]
+    solution: |
+      $\cos(81,32°) = \dfrac{6,37 \cdot 10^6}{r}$
+      $r = 42\,208\,977,5...$ m
+    topic: AG 4.1
+    suggested: [topic, range]
+  - id: b2
+    text: Die Geschwindigkeit von Funksignalen wird mit $3 \cdot 10^8$ m/s angenommen.
+    prompt: Berechnen Sie die Zeit (in s), die ein Funksignal für seinen Weg von der Forschungsstation zu diesem Satelliten benötigt. Geben Sie das Ergebnis mit 3 Nachkommastellen an.
+    type: number
+    sentence: __1__ s
+    correct: [0.139]
+    solution: |
+      Entfernung Forschungsstation – Satellit: $\sqrt{r^2 - R^2} = 41\,725\,542,4...$ m
+      $\dfrac{41\,725\,542,4...}{300\,000\,000} = 0,1390...$
+
+      Das Funksignal benötigt für seinen Weg von der Forschungsstation zum Satelliten rund 0,139 s.
+    topic: AG 4.1
+    suggested: [topic]

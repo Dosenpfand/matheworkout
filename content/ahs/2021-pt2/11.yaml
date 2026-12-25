@@ -1,0 +1,14 @@
+title: Medikament
+text: |
+  Der schmerzlindernde Wirkstoff eines Medikaments wird im Körper eines bestimmten Patienten annähernd exponentiell abgebaut. Dabei nimmt die Wirkstoffmenge pro Stunde um 8 % ab.
+  Zum Zeitpunkt $t = 0$ beträgt die Wirkstoffmenge 700 Mikrogramm.
+items:
+  - prompt: Ermitteln Sie, nach welcher Zeit (in h) die Wirkstoffmenge im Körper des Patienten auf 100 Mikrogramm gesunken ist.
+    type: number
+    sentence: __1__ h
+    correct: [23.3..23.4]
+    solution: |
+      $100 = 700 \cdot 0,92^t$
+      $t = 23,3...$ h
+    topic: FA 5.2
+    suggested: [range]

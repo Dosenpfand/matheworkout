@@ -1,0 +1,18 @@
+title: Vektoren
+text: |
+  Im unten stehenden Koordinatensystem sind die Vektoren $\vec{a}$ und $\vec{c}$ eingezeichnet.
+  Es gilt: $\vec{c} = 2 \cdot \vec{a} + \vec{b}$.
+figures:
+  vektoren: {page: 7, box: [124, 228, 498, 590]}
+  loesung: {from: LO, page: 8, box: [124, 137, 498, 494]}
+items:
+  - prompt: |
+      Zeichnen Sie den Vektor $\vec{b}$ ein.
+
+      ![Koordinatensystem mit Gitter, x und y jeweils von −7 bis 7. Der Vektor a zeigt vom Punkt (1|2) zum Punkt (3|1), der Vektor c vom Punkt (1|2) zum Punkt (6|4).](fig:vektoren)
+    type: self_assessed
+    solution: |
+      ![Vom Punkt (1|2) aus ist der Vektor a zweimal hintereinander eingezeichnet und endet im Punkt (5|0). Der Vektor b zeigt von dort zum Endpunkt (6|4) des Vektors c, also eine Einheit nach rechts und vier nach oben.](fig:loesung)
+
+      *Die Pfeilspitze muss eingezeichnet sein, die Lage des Pfeiles (mit den richtigen Komponenten) ist jedoch beliebig.*
+    topic: AG 3.3

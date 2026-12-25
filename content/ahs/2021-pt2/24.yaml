@@ -1,0 +1,14 @@
+title: Binomialverteilte Zufallsvariable
+text: "Ein bestimmter Zufallsversuch mit der unbekannten Erfolgswahrscheinlichkeit $p$ wird 400-mal durchgeführt. Die binomialverteilte Zufallsvariable $X$ beschreibt dabei die Anzahl der Erfolge. Für den Erwartungswert gilt: $\\mu = 80$."
+items:
+  - prompt: Berechnen Sie die Erfolgswahrscheinlichkeit $p$ sowie die Standardabweichung $\sigma$ der Zufallsvariablen $X$.
+    type: number
+    sentence: |
+      $p =$ __1__
+      $\sigma =$ __2__
+    correct: [0.2, 8]
+    solution: |
+      $p = \dfrac{80}{400} = 0,2$
+      $\sigma = \sqrt{80 \cdot 0,8} = 8$
+    topic: WS 3.2
+    suggested: [topic]

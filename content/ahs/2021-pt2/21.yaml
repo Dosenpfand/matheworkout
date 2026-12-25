@@ -1,0 +1,17 @@
+title: Zweistufiges Zufallsexperiment
+text: |
+  Bei einem Zufallsexperiment tritt entweder „Erfolg“ mit der Wahrscheinlichkeit $p$ oder „Misserfolg“ mit der Wahrscheinlichkeit $1 - p$ ein.
+
+  Dieses Zufallsexperiment wird 2-mal unabhängig voneinander durchgeführt. Die Wahrscheinlichkeit, dass dabei mindestens 1-mal „Erfolg“ eintritt, beträgt 0,36.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit $p$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.2]
+    solution: |
+      $P(X \geq 1) = 1 - P(X = 0) = 1 - (1 - p)^2$
+      $1 - (1 - p)^2 = 0,36$
+
+      Berechnung mittels Technologieeinsatz:
+      $p = 0,2$
+    topic: WS 2.3

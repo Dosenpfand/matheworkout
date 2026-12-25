@@ -1,0 +1,19 @@
+title: Winkel und Seiten von rechtwinkeligen Dreiecken
+text: |
+  Für bestimmte rechtwinkelige Dreiecke gilt:
+  Die Winkel $\alpha$, $\beta$ und $\gamma$ liegen den Seiten $a$, $b$ und $c$ in dieser Reihenfolge gegenüber.
+  Die Winkel werden in Grad und die Seitenlängen in Zentimetern gemessen.
+  Weiters gilt: $\cos(\alpha) = \dfrac{3}{5}$ und $\cos(\gamma) = 0$.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf jedes dieser Dreiecke zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $c = 5$ cm
+      - $\beta < 90°$
+      - $\sin(\beta) = \dfrac{3}{5}$
+      - $a < b < c$
+      - $\tan(\alpha) = 0,75$
+    correct: [2, 3]
+    topic: AG 4.1
+    suggested: [topic]

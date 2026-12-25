@@ -1,0 +1,18 @@
+title: Halbwertszeit
+text: |
+  Die nachstehende Abbildung zeigt modellhaft die Entwicklung der Strahlungsintensität einer bestimmten radioaktiven Substanz in Abhängigkeit von der Zeit.
+
+  ![Koordinatensystem mit Gitter, waagrecht die Zeit in Jahren von 0 bis 120, senkrecht die Strahlungsintensität in % von 0 bis 100. Der Graph fällt und verläuft ungefähr durch die Punkte (0|100), (10|80), (40|40), (70|20) und (100|10).](fig:graph)
+figures:
+  graph: {page: 14, box: [162, 166, 460, 414]}
+items:
+  - prompt: Geben Sie die Halbwertszeit $T$ der Strahlungsintensität dieser radioaktiven Substanz an.
+    type: number
+    sentence: $T =$ __1__ Jahre
+    correct: [29..31]
+    solution: |
+      $T = 30$ Jahre
+
+      *Toleranzintervall:* [29 Jahre; 31 Jahre]
+    topic: FA 5.5
+    suggested: [topic]

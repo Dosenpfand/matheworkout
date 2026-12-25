@@ -1,0 +1,17 @@
+title: Kurzsichtigkeit
+text: |
+  Die annähernd normalverteilte Zufallsvariable $X$ beschreibt die Anzahl der kurzsichtigen Personen in einer Stichprobe. Die Funktion $f$ ist die Dichtefunktion der Zufallsvariablen $X$ und hat an der Stelle $x = 2\,000$ ihr Maximum. Der Graph von $f$ ist in der nachstehenden Abbildung dargestellt.
+
+  ![Glockenförmiger Graph von f über der x-Achse mit dem höchsten Punkt an der Stelle 2 000. Die Fläche zwischen dem Graphen und der x-Achse ist von 2 000 bis 2 060 grau markiert.](fig:dichte)
+
+  Der Inhalt des grau markierten Flächenstücks beträgt 0,46.
+figures:
+  dichte: {page: 25, box: [90, 184, 532, 432]}
+items:
+  - prompt: Geben Sie die Wahrscheinlichkeit dafür an, dass sich unter den Personen in dieser Stichprobe mindestens $2\,060$ kurzsichtige Personen befinden.
+    type: number
+    sentence: $P($„mindestens $2\,060$ kurzsichtige Personen“$) =$ __1__
+    correct: [0.04]
+    solution: $P($„mindestens $2\,060$ kurzsichtige Personen“$) = 0,04$
+    topic: WS 3.4
+    suggested: [topic]

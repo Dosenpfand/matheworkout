@@ -1,0 +1,12 @@
+title: Differenz zwischen zwei natürlichen Zahlen
+text: |
+  Für zwei natürliche Zahlen $n$ und $m$ gilt: $n \neq m$.
+  Damit die Differenz $n - m$ eine natürliche Zahl ist, muss eine bestimmte mathematische Beziehung zwischen $n$ und $m$ gelten.
+items:
+  - prompt: Geben Sie diese mathematische Beziehung an.
+    type: self_assessed
+    solution: |
+      $n > m$
+
+      *Auch $n \geq m$ ist als richtig zu werten.*
+    topic: AG 1.2

@@ -1,0 +1,21 @@
+title: Erlösfunktion
+text: |
+  Für ein bestimmtes Produkt kann der Zusammenhang zwischen der nachgefragten Menge $x$ und dem Nachfragepreis $p(x)$ durch die nachstehend dargestellte lineare Funktion $p$ modelliert werden.
+
+  $x$ … nachgefragte Menge in Mengeneinheiten (ME), $0 \leq x \leq 12$
+  $p(x)$ … Nachfragepreis bei der Menge $x$ in Geldeinheiten pro Mengeneinheit (GE/ME)
+
+  ![Koordinatensystem, waagrecht x in ME von 0 bis 18, senkrecht p(x) in GE/ME von 0 bis 3 500. Der Graph von p ist eine Strecke vom Punkt (0|3 000) zum Punkt (12|0).](fig:nachfrage)
+
+  Für die Erlösfunktion $E$ gilt: $E(x) = p(x) \cdot x$.
+figures:
+  nachfrage: {page: 10, box: [195, 203, 430, 438]}
+items:
+  - prompt: |
+      Stellen Sie eine Funktionsgleichung von $E$ auf.
+
+      $E(x) =$ ?
+    type: self_assessed
+    solution: $E(x) = (3\,000 - 250 \cdot x) \cdot x = 3\,000 \cdot x - 250 \cdot x^2$
+    topic: FA 1.7
+    suggested: [topic]
