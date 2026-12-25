@@ -1,0 +1,87 @@
+title: Baumstammwerfen
+text: Baumstammwerfen ist ein traditioneller schottischer Wettkampf.
+figures:
+  abwurf: {page: 12, box: [158, 418, 478, 545]}
+  boxplot: {page: 13, box: [148, 208, 498, 306]}
+  loesung-boxplot: {from: LO, page: 10, box: [152, 50, 495, 150]}
+  verteilung: {page: 13, box: [148, 410, 498, 576]}
+  loesung-verteilung: {from: LO, page: 10, box: [150, 190, 497, 358]}
+items:
+  - id: a1
+    text: |
+      Die dafür verwendeten Baumstämme sind annähernd zylinderförmig.
+      Ein bestimmter Baumstamm aus Lärchenholz hat eine Länge von 19 Fuß 6 Zoll und einen Durchmesser von 6 Zoll.
+
+      1 Fuß entspricht 12 Zoll.
+      1 Zoll entspricht 2,54 cm.
+
+      Die Masse $m$ ist das Produkt aus Dichte $\varrho$ und Volumen $V$, also $m = \varrho \cdot V$.
+      Lärchenholz hat eine Dichte von 570 kg/m³.
+    prompt: Berechnen Sie die Masse dieses Baumstamms in der Einheit kg.
+    type: number
+    sentence: __1__ kg
+    correct: [61.7..62]
+    solution: |
+      Volumen des Baumstamms in cm³:
+      $\left(\dfrac{6}{2} \cdot 2,54\right)^2 \cdot \pi \cdot (19 \cdot 12 + 6) \cdot 2,54 = 108\,419,99...$
+
+      $\dfrac{108\,419,99...}{10^6} \cdot 570 = 61,7...$
+      Die Masse des Baumstamms beträgt rund 62 kg.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein Baumstamm mit der Länge $a$ wurde vom Abwurfpunkt aus geworfen. In der nachstehenden Abbildung ist der nun auf dem Boden liegende Baumstamm in der Ansicht von oben dargestellt (Abmessungen in m).
+
+      ![Rechtwinkeliges Dreieck: Die waagrechte Kathete mit der Länge ℓ führt vom Abwurfpunkt links zum rechten Winkel rechts, von dort führt die andere Kathete senkrecht nach oben zum oberen Eckpunkt. Beim Abwurfpunkt liegt der Winkel α. Der Baumstamm a führt vom oberen Eckpunkt schräg nach links unten zu einem Punkt auf der waagrechten Kathete, der 5 m vom rechten Winkel entfernt ist. Zwischen a und der senkrechten Kathete liegt der Winkel β.](fig:abwurf)
+    prompt: |
+      Vervollständigen Sie mithilfe von $a$ und $\ell$ die nachstehende Formel.
+
+      $\alpha = \arctan\left(\dfrac{\boxed{\phantom{mm}}}{\boxed{\phantom{mm}}}\right)$
+    type: self_assessed
+    solution: $\alpha = \arctan\left(\dfrac{\boxed{\sqrt{a^2 - 25}}}{\boxed{\ell}}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b2
+    text: "Es gilt: $\\beta = 70°$"
+    prompt: Berechnen Sie die Länge $a$ des Baumstamms.
+    type: number
+    sentence: $a =$ __1__ m
+    correct: [5.3..5.33]
+    solution: |
+      $a = \dfrac{5}{\sin(70°)}$
+      $a = 5,32...$ m
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Bei einem Wettbewerb versucht jede teilnehmende Person, innerhalb von drei Minuten möglichst viele Baumstämme zu werfen. Die Anzahlen der jeweils geworfenen Baumstämme sollen in Form eines Boxplots dargestellt werden.
+      Folgende Daten sind bekannt:
+
+      | Maximum | Spannweite | Median |
+      |:---:|:---:|:---:|
+      | 16 | 12 | 9 |
+
+      ![Unvollständiger Boxplot über einer Achse mit der Anzahl der geworfenen Baumstämme von 0 bis 17. Eingezeichnet ist nur die Box von 6 bis 10.](fig:boxplot)
+    prompt: Vervollständigen Sie den obigen Boxplot.
+    type: self_assessed
+    solution: "![In der Box ist ein senkrechter Strich bei 9. Von der Box gehen waagrechte Linien nach links bis zum Ende des Boxplots bei 4 und nach rechts bis zum Ende bei 16.](fig:loesung-boxplot)"
+    topic: "5.2"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Die Zeit, die Sean pro Wurf benötigt, ist annähernd normalverteilt. Die zugehörige Verteilungsfunktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![S-förmiger Graph der Verteilungsfunktion über der Zeit von 0 bis 28 s; die senkrechte Achse zeigt die Wahrscheinlichkeit von 0 bis 1. Abgelesen etwa: 8 s 0,07, 10 s 0,16, 12 s 0,3, 14 s 0,5, 16 s 0,7, 18 s 0,84, 20 s 0,93.](fig:verteilung)
+    prompt: Lesen Sie aus der obigen Abbildung den Erwartungswert $\mu$ ab.
+    type: number
+    sentence: $\mu =$ __1__ s
+    correct: [14]
+    topic: "5.6"
+    suggested: [topic]
+  - id: c3
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass Sean für einen Wurf mindestens 12 s benötigt.
+    type: self_assessed
+    solution: "![Bei 12 s ist die senkrechte Strecke vom Graphen (etwa 0,3) hinauf bis zum Wert 1 eingezeichnet.](fig:loesung-verteilung)"
+    topic: "5.6"
+    suggested: [topic]

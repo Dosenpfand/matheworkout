@@ -1,0 +1,69 @@
+title: Mit Pfeil und Bogen
+text: Auf einem horizontalen Gelände finden Bogenschießübungen statt.
+figures:
+  koordinatensystem: {page: 10, box: [105, 534, 540, 695]}
+  loesung-flugbahn: {from: LO, page: 8, box: [108, 220, 536, 383]}
+items:
+  - id: a1
+    text: |
+      Für die Beschreibung der Flugbahn eines Pfeiles beim Bogenschießen wird die Bewegung der Pfeilspitze beobachtet. Die Flugbahn kann näherungsweise durch die quadratische Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x + c$ beschrieben werden.
+
+      $x$ … horizontale Entfernung vom Abschusspunkt in m
+      $f(x)$ … Höhe der Pfeilspitze in der horizontalen Entfernung $x$ in m
+
+      Beim ersten Schuss beträgt der Steigungswinkel der Flugbahn im Abschusspunkt 45°.
+    prompt: Ermitteln Sie den Koeffizienten $b$.
+    type: number
+    sentence: $b =$ __1__
+    correct: [1]
+    solution: |
+      $f'(x) = 2 \cdot a \cdot x + b$
+      $f'(0) = \tan(45°)$
+      $b = 1$
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    text: Beim zweiten Schuss befindet sich die Pfeilspitze beim Abschuss in einer Höhe von 2 m. Sie erreicht ihre maximale Höhe von 10 m in einer horizontalen Entfernung vom Abschusspunkt von 20 m. Die Flugbahn beim zweiten Schuss kann ebenfalls durch eine quadratische Funktion beschrieben werden.
+    prompt: Geben Sie die Höhe $H$ der Pfeilspitze bei einer horizontalen Entfernung vom Abschusspunkt von 40 m an.
+    type: number
+    sentence: $H =$ __1__ m
+    correct: [2]
+    topic: "3.4"
+    suggested: [topic]
+  - id: a3
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem die Flugbahn beim zweiten Schuss im Intervall $[0;\ 40]$ ein.
+
+      ![Leeres Koordinatensystem mit der horizontalen Entfernung vom Abschusspunkt von 0 bis 40 m und der Höhe der Pfeilspitze von 0 bis 12 m.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Nach unten offene Parabel von (0 | 2) über den Hochpunkt (20 | 10) bis (40 | 2); sie geht auch durch (10 | 8) und (30 | 8).](fig:loesung-flugbahn)
+
+      *Im Hinblick auf die Punktevergabe ist es erforderlich, dass der Graph der quadratischen Funktion durch die Punkte* $(0 \mid 2)$, $(20 \mid 10)$ *und* $(40 \mid 2)$ *verläuft.*
+    topic: "3.4"
+    suggested: [topic]
+  - id: b1
+    text: Ein Bogenschütze trifft bei jedem Schuss mit der konstanten Wahrscheinlichkeit von $p = 0,8$ den schwarzen Bereich der Zielscheibe. Man geht modellhaft davon aus, dass die Schüsse unabhängig voneinander sind.
+    prompt: |
+      Beschreiben Sie ein Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit mit dem nachstehenden Ausdruck berechnet werden kann.
+
+      $P(E) = 1 - 0,2^n$
+    type: self_assessed
+    solution: Der Bogenschütze trifft bei $n$ Schüssen mindestens 1-mal den schwarzen Bereich der Zielscheibe.
+    topic: "5.5"
+    suggested: [topic]
+  - id: b2
+    text: Beim Training schießt der Bogenschütze 20-mal auf die Zielscheibe.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass er dabei mindestens 17-mal den schwarzen Bereich der Zielscheibe trifft.
+    type: number
+    sentence: __1__
+    correct: [0.41..0.412]
+    solution: |
+      Binomialverteilung mit $n = 20$, $p = 0,8$
+      $X$ … Anzahl der Treffer
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 17) = 0,411...$
+      Die Wahrscheinlichkeit beträgt rund 41 %.
+    topic: "5.5"
+    suggested: [topic, range]

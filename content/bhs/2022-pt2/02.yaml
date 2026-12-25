@@ -1,0 +1,69 @@
+title: Stau
+figures:
+  geschwindigkeit: {page: 5, box: [180, 343, 460, 495]}
+  weg: {page: 6, box: [198, 156, 450, 347]}
+items:
+  - id: a1
+    text: |
+      Die zwei Autos $A$ und $B$ stehen im Stau hintereinander. Sie beschleunigen und bremsen wieder ab.
+      Die Weg-Zeit-Funktion des Autos $A$ lautet:
+
+      $s_A(t) = -0,08 \cdot t^3 + 1,2 \cdot t^2 \quad$ mit $\quad 0 \leq t \leq 10$
+      $t$ … Zeit in s
+      $s_A(t)$ … zurückgelegter Weg zur Zeit $t$ in m
+    prompt: Berechnen Sie die maximale Geschwindigkeit des Autos $A$.
+    type: number
+    sentence: __1__ m/s
+    correct: [6]
+    solution: |
+      $s_A''(t) = 0$ *oder* $-0,48 \cdot t + 2,4 = 0$
+      $t = 5$
+      $s_A'(5) = 6$
+      Die maximale Geschwindigkeit des Autos $A$ beträgt 6 m/s.
+    topic: "4.4"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die Graphen der Geschwindigkeit-Zeit-Funktionen $v_A$ und $v_B$ der beiden Autos sind in der nachstehenden Abbildung dargestellt.
+
+      ![Zwei gleich geformte, nach unten offene Parabelbögen über der Zeit in s; die senkrechte Achse zeigt die Geschwindigkeit in m/s. Der Graph von v_A beginnt im Ursprung, der Graph von v_B beginnt später auf der Zeitachse und endet auch später. Die Graphen schneiden einander an der Stelle t₁, nach dem Hochpunkt von v_A und vor dem Hochpunkt von v_B.](fig:geschwindigkeit)
+    prompt: Interpretieren Sie den Schnittpunkt der Graphen im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Zur Zeit $t_1$ haben die beiden Autos die gleiche Geschwindigkeit.
+
+      *oder:*
+
+      Zur Zeit $t_1$ haben die beiden Autos den maximalen Abstand zueinander.
+    topic: "3.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der Bewegungsvorgang eines bestimmten Autos wird über einen Zeitraum von 6 s betrachtet.
+      In den ersten 3 s nimmt die Geschwindigkeit des Autos zu. In den letzten 3 s nimmt die Geschwindigkeit des Autos ab.
+    prompt: |
+      Begründen Sie, warum der nachstehend dargestellte Graph den beschriebenen Bewegungsvorgang **nicht** zutreffend wiedergibt.
+
+      ![Graph über der Zeit von 0 bis 6 s; die senkrechte Achse zeigt den Weg in m. Der Graph beginnt im Ursprung und steigt durchgehend. Anteile am gesamten Weg, abgelesen etwa: 1 s 29 %, 2 s 43 %, 3 s 50 %, 4 s 57 %, 5 s 72 %, 6 s 100 %.](fig:weg)
+    type: self_assessed
+    solution: |
+      Der dargestellte Graph beschreibt den Bewegungsvorgang nicht zutreffend, weil in der Darstellung die Geschwindigkeit des Autos in den ersten 3 s abnimmt und in den letzten 3 s zunimmt.
+
+      *oder:*
+
+      Der dargestellte Graph beschreibt den Bewegungsvorgang nicht zutreffend, weil in der Darstellung die Geschwindigkeit des Autos nach 3 s am geringsten ist.
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Frau Maier fährt mit dem Auto zu ihrem Arbeitsplatz. Für das Jahr 2019 ergaben sich für ihren Arbeitsweg modellhaft folgende Werte:
+      Bei geringem Verkehrsaufkommen benötigte sie für die gesamte Strecke (hin und retour) 40 min. Bei starkem Verkehrsaufkommen war die Fahrzeit für diese Strecke um 31 % länger. An 185 Arbeitstagen gab es starkes Verkehrsaufkommen.
+    prompt: Berechnen Sie, wie viele Stunden Frau Maier im Jahr 2019 durch das starke Verkehrsaufkommen zusätzlich für ihren Arbeitsweg benötigt hat.
+    type: number
+    sentence: __1__ Stunden
+    correct: [38..38.3]
+    solution: |
+      $\dfrac{40}{60} \cdot 0,31 \cdot 185 = 38,2...$
+      Frau Maier hat im Jahr 2019 rund 38 Stunden zusätzlich für ihren Arbeitsweg benötigt.
+    topic: "1.5"
+    suggested: [topic, range]

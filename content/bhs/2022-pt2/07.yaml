@@ -1,0 +1,117 @@
+title: Holzzug
+text: Holzzüge sind nach wie vor bei Kindern sehr beliebt.
+figures:
+  teile: {page: 16, box: [178, 185, 465, 340]}
+  anzahlen: {page: 16, box: [133, 416, 505, 540]}
+  loesung-anzahlen: {from: LO, page: 13, box: [128, 128, 500, 252]}
+  bereiche: {page: 16, box: [140, 620, 495, 817]}
+  loesung-bereiche: {from: LO, page: 13, box: [148, 322, 498, 524]}
+  bruecke: {page: 17, box: [148, 80, 485, 160]}
+  bruecke-graph: {page: 17, box: [140, 232, 500, 385]}
+items:
+  - id: a1
+    text: |
+      In einer bestimmten Zubehörpackung für einen Holzzug sind folgende 16 Teile enthalten:
+
+      ![Foto der Schienenteile mit ihren Anzahlen. Obere Reihe: langes gerades Teil × 4, kurzes gerades Teil mit zwei Zapfen × 1, kurzes gerades Teil mit zwei Öffnungen × 1. Untere Reihe: zwei verschiedene Weichen, jeweils × 1, bei denen ein gerader und ein gebogener Strang an einem Ende zusammenlaufen (die linke mit zwei Zapfen oben und einer Öffnung unten, die rechte mit zwei Öffnungen oben und einem Zapfen unten); kurzes gebogenes Teil × 2, mittellanges gerades Teil × 2, kürzeres gerades Teil × 2, langes gebogenes Teil × 2. Diese vier Teile und das lange gerade Teil haben an einem Ende einen Zapfen und am anderen eine Öffnung.](fig:teile)
+      *© Ravensburger AG*
+    prompt: |
+      Tragen Sie im nachstehenden Venn-Diagramm die jeweiligen Anzahlen in die dafür vorgesehenen Kästchen ein.
+
+      ![Venn-Diagramm mit zwei einander überlappenden Ellipsen: links geradlinig verlaufende Teile, rechts kurvig verlaufende Teile. Drei leere Kästchen: im Bereich nur der linken Ellipse, in der Überlappung und im Bereich nur der rechten Ellipse.](fig:anzahlen)
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      mittleres Kästchen: __2__
+      rechtes Kästchen: __3__
+    correct: [10, 2, 4]
+    solution: "![Im linken Kästchen steht 10, im mittleren 2 und im rechten 4.](fig:loesung-anzahlen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, wie viel Prozent der Teile dieser Zubehörpackung nur geradlinig verlaufen.
+    type: number
+    sentence: __1__ %
+    correct: [62.5]
+    solution: |
+      $\dfrac{10}{16} = 0,625 = 62,5\ \%$
+      62,5 % der Teile dieser Zubehörpackung verlaufen nur geradlinig.
+    topic: "1.5"
+    suggested: [topic]
+  - id: a3
+    prompt: |
+      Markieren Sie im nachstehenden Venn-Diagramm alle Bereiche, in denen Teile dieser Zubehörpackung enthalten sind.
+
+      ![Venn-Diagramm mit drei einander überlappenden Ellipsen: oben Teile mit mehr als 2 Verbindungsstellen, links unten geradlinig verlaufende Teile, rechts unten kurvig verlaufende Teile.](fig:bereiche)
+    type: self_assessed
+    solution: "![Grau markiert sind drei Bereiche: der Bereich nur der geradlinig verlaufenden Teile, der Bereich nur der kurvig verlaufenden Teile und der Bereich in der Mitte, in dem alle drei Ellipsen einander überlappen.](fig:loesung-bereiche)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist eine Brücke für einen Holzzug dargestellt.
+
+      ![Foto einer Holzbrücke mit einer Durchfahrt in der Mitte. Die Fahrbahn steigt von links bis zur Mitte an und fällt danach nach rechts wieder ab.](fig:bruecke)
+      *© Ravensburger AG*
+
+      Der Verlauf der oberen Begrenzungslinie soll durch den Graphen der Funktion $f$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem ohne Zahlen über dem Bild der Brücke. Der Graph von f ist symmetrisch zur senkrechten Achse. Er beginnt links flach auf der x-Achse, steigt bis zum Hochpunkt auf der senkrechten Achse und fällt danach wieder bis zur x-Achse, wo er flach endet.](fig:bruecke-graph)
+    prompt: Kreuzen Sie denjenigen Funktionstyp an, der auf $f$ zutreffen kann.
+    type: choice
+    pick: 1
+    options:
+      - quadratische Funktion
+      - Polynomfunktion 3. Grades
+      - Polynomfunktion 4. Grades
+      - lineare Funktion
+      - Logarithmusfunktion
+    correct: [3]
+    topic: B_P_3.1
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie die Anzahl der Stellen von $f$ an, für die sowohl $f''(x) = 0$ als auch $f'(x) \neq 0$ gilt.
+    type: number
+    sentence: "Anzahl der Stellen: __1__"
+    correct: [2]
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: Der Holzzug überwindet auf einem ansteigenden Teil mit einer horizontalen Länge von 216 mm einen Höhenunterschied von 54 mm.
+    prompt: Ermitteln Sie die mittlere Steigung entlang dieses ansteigenden Teiles in Prozent.
+    type: number
+    sentence: __1__ %
+    correct: [25]
+    solution: |
+      $\dfrac{54}{216} = 0,25 = 25\ \%$
+      Die mittlere Steigung beträgt 25 %.
+    topic: "4.2"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Ein bestimmter Hersteller bietet geradlinig verlaufende Teile nur in folgenden Längen an:
+      54 mm, 72 mm, 108 mm, 144 mm, 216 mm
+
+      Diese Längen (in mm) sind Glieder der arithmetischen Folge $(a_n)$.
+      $a_1 = 54$ und $a_{n+1} = a_n + 18$
+    prompt: Erstellen Sie ein explizites Bildungsgesetz der Folge $(a_n)$.
+    type: self_assessed
+    solution: $a_n = 54 + (n - 1) \cdot 18$ *oder* $a_n = 36 + 18 \cdot n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: d2
+    prompt: |
+      Tragen Sie in der nachstehenden Tabelle die fehlenden Werte von $n$ ein.
+
+      | $n$ | 1 | | | | |
+      |:---:|:---:|:---:|:---:|:---:|:---:|
+      | $a_n$ | 54 | 72 | 108 | 144 | 216 |
+    type: number
+    sentence: |
+      $n$ für $a_n = 72$: __1__
+      $n$ für $a_n = 108$: __2__
+      $n$ für $a_n = 144$: __3__
+      $n$ für $a_n = 216$: __4__
+    correct: [2, 4, 6, 10]
+    topic: B_P_3.2
+    suggested: [topic]

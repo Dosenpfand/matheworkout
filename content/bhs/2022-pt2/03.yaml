@@ -1,0 +1,69 @@
+title: Zehnfingersystem
+text: Das Zehnfingersystem ermöglicht schnelles Tippen auf Tastaturen.
+figures:
+  arbeitszeit: {page: 7, box: [165, 250, 475, 465]}
+  loesung-arbeitszeit: {from: LO, page: 6, box: [168, 158, 475, 373]}
+  wettbewerb: {page: 8, box: [78, 114, 565, 372]}
+  abschrift: {page: 9, box: [85, 94, 560, 355]}
+items:
+  - id: a1
+    text: |
+      In einem Diagramm soll die Arbeitszeit für das Tippen einer bestimmten Textmenge mit zwei bzw. zehn Fingern verglichen werden.
+
+      $x$ … Textmenge in Mengeneinheiten (ME)
+      $f(x)$ … Arbeitszeit für die Textmenge $x$ beim Tippen mit zwei Fingern in h
+      $g(x)$ … Arbeitszeit für die Textmenge $x$ beim Tippen mit zehn Fingern in h
+
+      ![Koordinatensystem mit der Textmenge von 0 bis 4 ME und der Arbeitszeit von 0 bis 30 h. Der Graph von f ist eine Strecke von (0 | 0) durch (2 | 15) bis (4 | 30).](fig:arbeitszeit)
+    prompt: Stellen Sie mithilfe des obigen Diagramms eine Gleichung der linearen Funktion $f$ auf.
+    type: self_assessed
+    solution: $f(x) = 7,5 \cdot x$
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    text: "Laut Angabe auf einer Website gilt: Beim Tippen mit zehn Fingern kann man im Vergleich zum Tippen mit zwei Fingern die doppelte Textmenge in der gleichen Arbeitszeit tippen."
+    prompt: Zeichnen Sie im obigen Diagramm den Graphen der linearen Funktion $g$ für die Arbeitszeit beim Tippen mit zehn Fingern ein.
+    type: self_assessed
+    solution: "![Der Graph von g ist eine Strecke von (0 | 0) durch (2 | 7,5) bis (4 | 15).](fig:loesung-arbeitszeit)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einer Klasse mit 24 Schülerinnen und Schülern wird ein Tippwettbewerb veranstaltet. Dabei werden die Platzierungen nach der durchschnittlichen Tippgeschwindigkeit vergeben. Diese wird in Anschlägen pro Minute angegeben. (Siehe nachstehendes Säulendiagramm.)
+
+      ![Säulendiagramm der durchschnittlichen Tippgeschwindigkeit in Anschlägen pro Minute für die Platzierungen 1 bis 24, abgelesen etwa: 240, 231, 223, 221, 220, 219, 219, 215, 212, 212, 211, 211, 206, 206, 205, 205, 205, 203, 201, 199, 199, 199, 198, 190.](fig:wettbewerb)
+    prompt: Kreuzen Sie die auf diesen Tippwettbewerb zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Die relative Häufigkeit der Schüler/innen mit mehr als 215 Anschlägen pro Minute liegt über 0,4.
+      - Die Spannweite beträgt 40 Anschläge pro Minute.
+      - Der Median liegt unter 210 Anschlägen pro Minute.
+      - Hätte die/der Erstplatzierte 250 Anschläge pro Minute erreicht, wäre der Median größer.
+      - Wird genau ein Wert der Liste entfernt, bleibt der Median gleich.
+    correct: [3]
+    topic: "5.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, um wie viel Prozent die durchschnittliche Tippgeschwindigkeit der/des Erstplatzierten höher ist als jene der/des Letztplatzierten.
+    type: number
+    sentence: um __1__ %
+    correct: [26..26.4]
+    solution: |
+      $\dfrac{240 - 190}{190} = 0,2631...$
+      Die Tippgeschwindigkeit der/des Erstplatzierten ist um rund 26,3 % höher als jene der/des Letztplatzierten.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die momentane Tippgeschwindigkeit während einer 10-Minuten-Abschrift kann näherungsweise durch die Funktion $v$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Graph von v über der Zeit von 0 bis 10 Minuten; die senkrechte Achse zeigt die momentane Tippgeschwindigkeit in Anschlägen pro Minute. Der Graph beginnt bei etwa 170, schwankt dann zwischen etwa 205 und 175 und endet bei etwa 157. Die Fläche zwischen dem Graphen und der Zeitachse von 0 bis 10 Minuten ist grau.](fig:abschrift)
+    prompt: Interpretieren Sie den Inhalt der grau markierten Fläche im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Der Inhalt der grau markierten Fläche entspricht der Gesamtzahl der Anschläge bei dieser 10-Minuten-Abschrift.
+
+      *Auch eine sinngemäße Interpretation als „geschriebener Text bei dieser 10-Minuten-Abschrift“ ist als richtig zu werten.*
+    topic: "4.8"
+    suggested: [topic]

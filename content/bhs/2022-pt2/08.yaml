@@ -1,0 +1,119 @@
+title: Der Grazbach
+text: Der Kroisbach und der Leonhardbach sind Bäche in Graz, die nach ihrem Zusammenfluss den Grazbach bilden.
+figures:
+  platz: {page: 19, box: [250, 230, 390, 418]}
+  zusammenfluss: {page: 20, box: [155, 94, 482, 384]}
+  loesung-punkt: {from: LO, page: 15, box: [146, 340, 476, 635]}
+  kanal: {page: 21, box: [92, 93, 550, 250]}
+items:
+  - id: a1
+    text: |
+      Vor dem Zusammenfluss zum Grazbach fließt der Kroisbach unter einer Straße. Diese Straße begrenzt zusammen mit zwei anderen Straßen einen dreieckigen Platz mit den Seitenlängen $a$, $b$ und $c$. (Siehe nachstehende Abbildung – Ansicht von oben.)
+
+      ![Dreieck mit den Seiten a, b und c. Der Winkel α liegt links oben zwischen b und c, der Winkel β unten zwischen a und c. Parallel zur Seite c verläuft links davon eine strichlierte Linie mit der Beschriftung Kroisbach.](fig:platz)
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Winkels $\alpha$ auf. Verwenden Sie dabei $a$, $b$ und $c$.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = \arccos\left(\dfrac{b^2 + c^2 - a^2}{2 \cdot b \cdot c}\right)$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die folgenden Abmessungen dieses dreieckigen Platzes sind bekannt:
+      $c = 54$ m, $b = 39,6$ m, $\alpha = 51,8°$
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung. Geben Sie dabei die zugehörige Einheit an.
+
+      $\dfrac{54 \cdot 39,6 \cdot \sin(51,8°)}{2} \approx 840$
+    type: self_assessed
+    solution: Der Flächeninhalt des dreieckigen Platzes beträgt rund 840 m².
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie den in der obigen Abbildung markierten Winkel $\beta$.
+    type: number
+    sentence: $\beta =$ __1__ °
+    correct: [46.5..47]
+    solution: |
+      $a = \sqrt{54^2 + 39,6^2 - 2 \cdot 54 \cdot 39,6 \cdot \cos(51,8°)} = 42,8...$
+      $\beta = \arcsin\left(\dfrac{39,6 \cdot \sin(51,8°)}{42,8...}\right) = 46,5...°$
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist der Bereich des Zusammenflusses in einem Vermessungsplan modellhaft dargestellt. Im Koordinatenursprung $O$ fließen die beiden Bäche zusammen.
+
+      ![Koordinatensystem mit x von 0 bis 26 m und y von −3 bis 23 m, ein Kästchen entspricht 1 m. Der Pfeil k führt vom Punkt K = (17 | 15) zum Ursprung O, der Pfeil ℓ vom Punkt L = (23 | −1) zum Ursprung O.](fig:zusammenfluss)
+
+      Der Kroisbach fließt vom Punkt $P$ zum Punkt $K$.
+      Es gilt: $\overrightarrow{PK} = \begin{pmatrix} -5 \\ -7 \end{pmatrix}$
+    prompt: Zeichnen Sie in der obigen Abbildung den Punkt $P$ ein.
+    type: self_assessed
+    solution: "![Der Punkt P liegt bei (22 | 22).](fig:loesung-punkt)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie denjenigen spitzen Winkel, den die Vektoren $\vec{\ell}$ und $\vec{k}$ miteinander einschließen.
+    type: number
+    sentence: __1__ °
+    correct: [43.9..44]
+    solution: |
+      $\vec{k} = \begin{pmatrix} -17 \\ -15 \end{pmatrix}$
+
+      $\vec{\ell} = \begin{pmatrix} -23 \\ 1 \end{pmatrix}$
+
+      $\arccos\left(\dfrac{\vec{\ell} \cdot \vec{k}}{|\vec{\ell}| \cdot |\vec{k}|}\right) = 43,9...°$
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In der nachstehenden Abbildung ist ein Abschnitt des Kanals des Grazbachs in einem Vermessungsplan modellhaft dargestellt.
+
+      ![Koordinatensystem mit x von −150 bis 15 m und y von etwa −25 bis 20 m. Der Graph von f verläuft durch etwa (−150 | 22), (−133,5 | 0), (−110 | −14), (−92 | −17,5), (−70 | −14,5), (−50 | −9), (−30 | −4), (0 | 0) und (15 | −1). Der Graph von g verläuft darunter durch etwa (−150 | 9), (−140 | −3), (−110 | −21), (−92 | −23), (−70 | −20,5), (−50 | −15,5), (−30 | −10,5), (0 | −6) und (15 | −7). Die Fläche zwischen den beiden Graphen von −150 bis 15 ist grau.](fig:kanal)
+
+      Ein Vermesser modelliert die Begrenzungslinien des Kanals im Intervall $[-150;\ 15]$ mit den Graphen der Funktionen $f$ und $g$.
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Inhalts $A$ der in der obigen Abbildung grau markierten Fläche auf.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = \displaystyle\int_{-150}^{15} (f(x) - g(x))\, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Für die Polynomfunktion 4. Grades $f$ gilt: $f(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2$
+
+      Der Graph von $f$ hat den Tiefpunkt $T = (-92,2 \mid -17,6)$ und schneidet die $x$-Achse an der Stelle $x = -133,5$.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      $f'(x) = 4 \cdot a \cdot x^3 + 3 \cdot b \cdot x^2 + 2 \cdot c \cdot x$
+
+      I: $f(-92,2) = -17,6$
+      II: $f(-133,5) = 0$
+      III: $f'(-92,2) = 0$
+
+      *oder:*
+
+      I: $a \cdot (-92,2)^4 + b \cdot (-92,2)^3 + c \cdot (-92,2)^2 = -17,6$
+      II: $a \cdot (-133,5)^4 + b \cdot (-133,5)^3 + c \cdot (-133,5)^2 = 0$
+      III: $4 \cdot a \cdot (-92,2)^3 + 3 \cdot b \cdot (-92,2)^2 + 2 \cdot c \cdot (-92,2) = 0$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: c3
+    text: Die Funktion $g$ ist ebenfalls eine Polynomfunktion 4. Grades.
+    prompt: Kreuzen Sie diejenige Aussage an, die auf die Funktion $g$ im Intervall $[-150;\ 15]$ zutrifft.
+    type: choice
+    pick: 1
+    options:
+      - $g$ hat genau 2 Nullstellen.
+      - $g$ ändert genau 1-mal das Monotonieverhalten.
+      - $g$ hat nur negative Funktionswerte.
+      - $g$ hat genau 1 lokale Extremstelle.
+      - $g$ ändert genau 1-mal das Krümmungsverhalten.
+    correct: [5]
+    topic: "4.4"
+    suggested: [topic]

@@ -1,0 +1,69 @@
+title: Obst
+items:
+  - id: a1
+    text: |
+      Apfelsaft ist mit einem Jahresverbrauch von durchschnittlich 7,6 Litern pro Person der beliebteste Fruchtsaft in Deutschland.
+      Aus 100 kg Äpfeln kann man 65 L Apfelsaft herstellen.
+      Derzeit leben in Deutschland 83 Millionen Menschen.
+    prompt: Berechnen Sie die Menge an Äpfeln in Tonnen, die man benötigt, um den Jahresverbrauch an Apfelsaft in Deutschland zu decken. Geben Sie das Ergebnis in Gleitkommadarstellung der Form $a \cdot 10^k$ mit $1 \leq a < 10$, $k \in \mathbb{Z}$ an.
+    type: number
+    sentence: |
+      Menge in Tonnen: $a \cdot 10^k$ mit
+      $a =$ __1__
+      $k =$ __2__
+    correct: [9.7..9.71, 5]
+    solution: |
+      $\dfrac{100}{65} \cdot 7,6 \cdot 83 \cdot 10^6 = 9,70... \cdot 10^8$
+      $9,70... \cdot 10^8$ kg $= 9,70... \cdot 10^5$ t
+      Es werden rund $9,7 \cdot 10^5$ t Äpfel benötigt, um den Jahresverbrauch an Apfelsaft in Deutschland zu decken.
+    topic: "1.2"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Unverdünnter Apfelsaft ist wegen des hohen Zuckergehalts als Erfrischungsgetränk ungeeignet.
+      Es wird empfohlen, unverdünnten Apfelsaft mit der doppelten Menge an Leitungswasser zu mischen.
+    prompt: Kreuzen Sie die auf diese Empfehlung zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - "Das Verhältnis von unverdünntem Apfelsaft zu Leitungswasser beträgt $1 : 3$."
+      - "Das Verhältnis von unverdünntem Apfelsaft zu Leitungswasser beträgt $3 : 1$."
+      - "Das Verhältnis von unverdünntem Apfelsaft zu Leitungswasser beträgt $2 : 1$."
+      - Die Mischung besteht zu $\dfrac{2}{3}$ aus unverdünntem Apfelsaft.
+      - Die Mischung besteht zu $\dfrac{2}{3}$ aus Leitungswasser.
+    correct: [5]
+    topic: "1.1"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Obstanbaufläche in Österreich ist in den letzten Jahrzehnten zurückgegangen. Im Jahr 1960 betrug die Obstanbaufläche rund 28 000 Hektar (ha). Im Jahr 2005 betrug die Obstanbaufläche rund 15 000 ha.
+      Die Entwicklung der Obstanbaufläche lässt sich für diesen Zeitraum näherungsweise durch die Exponentialfunktion $A$ beschreiben.
+
+      $A(t) = A_0 \cdot e^{-k \cdot t}$
+      $t$ … Zeit in Jahren mit $t = 0$ für das Jahr 1960
+      $A(t)$ … Obstanbaufläche zur Zeit $t$ in ha
+      $A_0, k$ … Parameter
+    prompt: Ermitteln Sie die Parameter $A_0$ und $k$.
+    type: number
+    sentence: |
+      $A_0 =$ __1__
+      $k =$ __2__
+    correct: [28000, 0.0138..0.014]
+    solution: |
+      $A_0 = A(0) = 28\,000$
+
+      $15\,000 = 28\,000 \cdot e^{-k \cdot 45}$
+
+      Berechnung mittels Technologieeinsatz:
+      $k = 0,01387...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: c2
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung im gegebenen Sachzusammenhang.
+
+      $1 - \dfrac{15\,000}{28\,000} \approx 0,46$
+    type: self_assessed
+    solution: Die Obstanbaufläche im Jahr 2005 ist um rund 46 % kleiner als jene im Jahr 1960.
+    topic: "1.5"
+    suggested: [topic]
