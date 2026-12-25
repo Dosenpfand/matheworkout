@@ -1,0 +1,19 @@
+title: Stammfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der reellen Funktion $f\colon [0;\ 8] \to \mathbb{R}, x \mapsto f(x)$.
+  Die Funktion $F$ mit $F(0) = 0$ ist eine Stammfunktion von $f$. Die gekennzeichneten Punkte haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit Gitter, x von 0 bis 8, senkrecht f(x), F(x) von −8 bis 8. Der Graph von f verläuft waagrecht von (0|1) bis (4|1) und dann geradlinig fallend bis (8|0). Diese drei Punkte sind gekennzeichnet.](fig:graph)
+figures:
+  graph: {page: 18, box: [175, 180, 440, 652]}
+  loesung: {from: LO, page: 19, box: [175, 130, 440, 606]}
+items:
+  - prompt: Skizzieren Sie in der obigen Abbildung den Graphen von $F$ im Intervall $[0;\ 8]$ unter Verwendung der Funktionswerte $F(0)$, $F(4)$ und $F(8)$.
+    type: self_assessed
+    solution: |
+      ![Der Graph von F verläuft geradlinig von (0|0) bis (4|4) und dann rechtsgekrümmt immer flacher steigend bis (8|6).](fig:loesung)
+
+      *Im Intervall $[0;\ 4]$: linearer Verlauf von $(0 \mid 0)$ bis $(4 \mid 4)$.*
+      *Im Intervall $[4;\ 8]$: rechtsgekrümmter Verlauf von $(4 \mid 4)$ bis $(8 \mid 6)$, wobei nicht erkennbar sein muss, dass die Steigung des Funktionsgraphen von $F$ an der Stelle 8 den Wert 0 hat.*
+    topic: AN 3.2
+    suggested: [topic]

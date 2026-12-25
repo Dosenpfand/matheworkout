@@ -1,0 +1,17 @@
+title: Körpermasse eines Babys
+text: |
+  Die Körpermasse von Babys in den ersten 6 Lebenswochen kann näherungsweise mithilfe der Funktion $G\colon [0;\ 6] \to \mathbb{R}$ mit $G(t) = G_0 + 190 \cdot t$ modelliert werden.
+
+  $t$ … Zeit nach der Geburt in Wochen
+  $G(t)$ … Körpermasse eines Babys zur Zeit $t$ in g
+  $G_0$ … Körpermasse eines Babys bei der Geburt in g
+
+  Nora hat bei ihrer Geburt eine Körpermasse von $3\,200$ g.
+items:
+  - prompt: Berechnen Sie mithilfe der Funktion $G$ die relative Änderung der Körpermasse von Nora von der Geburt bis 6 Wochen nach der Geburt in Prozent.
+    type: number
+    sentence: __1__ %
+    correct: [35.6..35.7]
+    solution: 35,625 %
+    topic: AN 1.1
+    suggested: [topic, range]

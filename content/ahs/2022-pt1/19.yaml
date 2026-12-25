@@ -1,0 +1,23 @@
+title: Vermögensverteilung
+text: |
+  Die nachstehende Abbildung zeigt, welche relativen Anteile am österreichischen Nettovermögen die reichsten Teile der Bevölkerung im Jahr 2017 besaßen.
+
+  ![Säulendiagramm, senkrechte Achse: relativer Anteil am Nettovermögen in % von 0 bis 100. Reichstes 1 %: 23 %, reichste 5 %: 43 %, reichste 10 %: 56 %, reichste 50 %: 96 %.](fig:diagramm)
+
+  *Datenquellen: https://awblog.at/vermoegensverteilung-oesterreich/ [04.05.2020], https://www.vienna.at/vermoegensverteilung-in-oesterreich-arm-und-reich-wird-meist-vererbt/6468838 [30.05.2020].*
+figures:
+  diagramm: {page: 21, box: [125, 165, 485, 369]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Im Jahr 2017 besaßen die __1__ der Bevölkerung insgesamt __2__ des österreichischen Nettovermögens.
+    options:
+      - - ärmsten 50 %
+        - reichsten 6 %
+        - ärmsten 95 %
+      - - 43 %
+        - mehr als 60 %
+        - 4 %
+    correct: [1, 3]
+    topic: WS 1.1
+    suggested: [topic]

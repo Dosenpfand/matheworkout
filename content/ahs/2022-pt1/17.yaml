@@ -1,0 +1,15 @@
+title: Polynomfunktion dritten Grades
+text: Vom Graphen einer Polynomfunktion dritten Grades $f$ sind der Tiefpunkt $T = (-1 \mid 2)$ sowie der Hochpunkt $H = (1 \mid 4)$ bekannt.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Die Funktion $f$ ist im Intervall $(1;\ 3)$ streng monoton fallend.
+      - Die Funktion $f$ weist im Intervall $(-1;\ 1)$ einen Monotoniewechsel auf.
+      - Die Funktion $f$ ist im Intervall $(-3;\ 1)$ streng monoton fallend.
+      - Die Funktion $f$ ist im Intervall $(-1;\ 1)$ durchgehend rechtsgekrümmt (negativ gekrümmt).
+      - Die Funktion $f$ weist im Intervall $(0;\ 2)$ einen Monotoniewechsel auf.
+    correct: [1, 5]
+    topic: AN 3.3
+    suggested: [topic]

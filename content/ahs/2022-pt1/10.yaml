@@ -1,0 +1,14 @@
+title: Ungerade Funktion
+text: |
+  Für die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot x^n$ ($a \in \mathbb{R}$, $a \neq 0$) mit ungeradem $n \in \mathbb{N}$ ist die nachstehende Wertetabelle gegeben.
+
+  | $x$ | $-2$ | $0$ | $2$ |
+  |:---:|:---:|:---:|:---:|
+  | $f(x)$ | $v$ | $0$ | $w$ |
+
+  Dabei sind $v, w \in \mathbb{R}$.
+items:
+  - prompt: Geben Sie den Zusammenhang zwischen $v$ und $w$ in Form einer Gleichung an.
+    type: self_assessed
+    solution: $v = -w$
+    topic: FA 3.2

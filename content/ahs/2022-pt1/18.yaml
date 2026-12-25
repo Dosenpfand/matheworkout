@@ -1,0 +1,26 @@
+title: Gartenteich
+text: |
+  Die Funktion $f$ beschreibt modellhaft die momentane Änderungsrate des Wasserstands eines bestimmten Gartenteichs in Abhängigkeit von der Zeit $t$.
+
+  $t$ … Zeit in Tagen
+  $f(t)$ … momentane Änderungsrate des Wasserstands zum Zeitpunkt $t$ in mm/Tag
+
+  Die Funktion $F$ ist eine Stammfunktion von $f$.
+
+  ![Koordinatensystem mit Gitter, t von 0 bis 7, senkrecht f(t), F(t) von −2 bis 8. Der strichlierte Graph von F verläuft ungefähr durch die Punkte (0|6), (1|6,3), (2|6,6), (3|6,7), (4|6), (5|5,7), (6|5,3) und (7|4). Der durchgezogene Graph von f verläuft ungefähr durch die Punkte (0|2,8), (1|−0,2), (2|0,4), (3|−0,4), (4|−0,6), (5|−0,1), (6|−1,1), (6,5|−1,7) und (7|0).](fig:graphen)
+figures:
+  graphen: {page: 20, box: [155, 232, 465, 480]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Das Integral $\displaystyle\int_0^7 f(t)\,\mathrm{d}t$ hat den Wert __1__ und beschreibt die __2__ des Wasserstands im Zeitintervall $[0;\ 7]$.
+    options:
+      - - $2$
+        - $-2$
+        - $0$
+      - - mittlere Änderungsrate
+        - relative Änderung
+        - absolute Änderung
+    correct: [2, 3]
+    topic: AN 4.3
+    suggested: [topic]

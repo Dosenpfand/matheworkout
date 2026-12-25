@@ -1,0 +1,13 @@
+title: Binomialverteilte Zufallsvariable
+text: "Bei einem bestimmten Zufallsversuch tritt entweder „Erfolg“ oder „Misserfolg“ ein. Dieser Zufallsversuch wird 30-mal durchgeführt. Die binomialverteilte Zufallsvariable $X$ gibt an, wie oft dabei „Erfolg“ eintritt. Für den Erwartungswert gilt: $E(X) = 12$."
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit $P(18 \leq X \leq 20)$.
+    type: number
+    sentence: $P(18 \leq X \leq 20) =$ __1__
+    correct: [0.02..0.0204]
+    solution: |
+      $p = \dfrac{12}{30} = 0,4$
+
+      $P(18 \leq X \leq 20) = 0,0203...$
+    topic: WS 3.2
+    suggested: [topic, range]

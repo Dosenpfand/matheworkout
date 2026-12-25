@@ -1,0 +1,83 @@
+title: Weltbevölkerung
+text: |
+  In der nachstehenden Tabelle ist für bestimmte Kalenderjahre die Schätzung der Weltbevölkerung (jeweils zur Jahresmitte) angegeben.
+
+  | Kalenderjahr | Weltbevölkerung in Milliarden |
+  |:---:|:---:|
+  | 1850 | 1,260 |
+  | 1900 | 1,650 |
+  | 1950 | 2,536 |
+  | 1960 | 3,030 |
+  | 1970 | 3,700 |
+  | 1990 | 5,327 |
+  | 2000 | 6,140 |
+  | 2010 | 6,957 |
+  | 2020 | 7,790 |
+
+  *Datenquellen: https://de.statista.com/statistik/daten/studie/1694/umfrage/entwicklung-der-weltbevoelkerungszahl/, https://www.statistik.at/web_de/statistiken/menschen_und_gesellschaft/bevoelkerung/internationale_uebersich/036446.html [17.05.2020].*
+items:
+  - id: a1
+    text: |
+      Im Zeitraum von 1850 bis 1950 hat sich die Weltbevölkerung annähernd verdoppelt.
+      Nehmen Sie für diesen Zeitraum an, dass die Weltbevölkerung jährlich um den gleichen Prozentsatz gewachsen ist.
+    prompt: Berechnen Sie diesen Prozentsatz.
+    type: number
+    sentence: __1__ %
+    correct: [0.69..0.71]
+    solution: |
+      $\sqrt[100]{\dfrac{2,536}{1,260}} = 1,00701...$
+
+      *oder:*
+
+      $\sqrt[100]{2} = 1,00695...$
+
+      Prozentsatz: rund 0,70 %
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: b1
+    text: Ab 1970 kann die Entwicklung der Weltbevölkerung näherungsweise durch eine lineare Funktion $f$ beschrieben werden.
+    prompt: Stellen Sie mithilfe der Werte für die Weltbevölkerung der Kalenderjahre 1970 und 2000 eine Funktionsgleichung von $f$ in Abhängigkeit von der Zeit $t$ auf ($t$ in Jahren mit $t = 0$ für das Jahr 1970, $f(t)$ in Milliarden).
+    type: self_assessed
+    solution: |
+      $f(t) = k \cdot t + d$
+      $k = \dfrac{6,140 - 3,700}{30} = 0,081\dot{3}$
+      $d = f(0) = 3,700$
+
+      $f(t) = 0,081\dot{3} \cdot t + 3,700$
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, um wie viel Prozent der mithilfe von $f$ ermittelte Wert für das Kalenderjahr 2020 vom in der obigen Tabelle angegebenen Wert abweicht.
+    type: number
+    sentence: __1__ %
+    correct: [0.29..0.3 or -0.3..-0.29]
+    solution: |
+      $f(50) = 7,7\dot{6}$
+      $\dfrac{7,7\dot{6} - 7,790}{7,790} = -0,0029...$
+
+      Abweichung: rund $-0,3$ %
+
+      *Auch die Angabe von 0,3 % ist richtig.*
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In einem anderen Modell wird die Entwicklung der Weltbevölkerung ab 1970 durch die Funktion $g$ modelliert.
+
+      $g(t) = 3,7 \cdot e^{-0,0001 \cdot t^2 + 0,02 \cdot t}$
+
+      $t$ … Zeit ab 1970 in Jahren
+      $g(t)$ … Weltbevölkerung zur Zeit $t$ in Milliarden
+
+      Gemäß diesem Modell wird die Weltbevölkerung zunächst zunehmen und in weiterer Folge abnehmen.
+    prompt: Ermitteln Sie mithilfe der Funktion $g$ das Maximum der Weltbevölkerung und das Kalenderjahr, in dem dies gemäß dem Modell eintreten soll.
+    type: number
+    sentence: |
+      Maximum der Weltbevölkerung: rund __1__ Milliarden
+      Kalenderjahr: __2__
+    correct: [10..10.1, 2070]
+    solution: |
+      Maximum der Weltbevölkerung: rund 10,1 Milliarden
+      Kalenderjahr: 2070
+    topic: AN 3.3
+    suggested: [topic, range]

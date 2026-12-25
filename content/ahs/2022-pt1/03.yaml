@@ -1,0 +1,12 @@
+title: Punkt einer Geraden
+text: |
+  Gegeben sind die Gerade $g$ in $\mathbb{R}^3$ mit $g\colon X = \begin{pmatrix} 1 \\ 2 \\ -5 \end{pmatrix} + s \cdot \begin{pmatrix} -3 \\ 7 \\ 2 \end{pmatrix}$, $s \in \mathbb{R}$, und der Punkt $A = \begin{pmatrix} 10 \\ -19 \\ a \end{pmatrix}$, $a \in \mathbb{R}$.
+
+  Der Punkt $A$ liegt auf der Geraden $g$.
+items:
+  - prompt: Berechnen Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [-11]
+    topic: AG 3.4
+    suggested: [topic]

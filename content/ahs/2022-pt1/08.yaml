@@ -1,0 +1,16 @@
+title: Lineare Funktion
+text: Gegeben ist die lineare Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = k \cdot x + d$ und $k, d \in \mathbb{R}$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass auf jeden Fall eine richtige Aussage entsteht.
+    type: gaps
+    sentence: "Für alle $x \\in \\mathbb{R}$ gilt: __1__ $=$ __2__."
+    options:
+      - - $f(x + 1)$
+        - $f(x + 2)$
+        - $f(x + 1) + f(x + 1)$
+      - - $f(x) + 2 \cdot k$
+        - $f(x) + d$
+        - $2 \cdot f(x) + 2$
+    correct: [2, 1]
+    topic: FA 2.4
+    suggested: [topic]

@@ -1,0 +1,22 @@
+title: Durchschnittseinkommen
+text: |
+  Von allen Beschäftigten eines bestimmten Unternehmens arbeiten 40 % im Vertrieb und 52 % in der Produktion. Die übrigen Beschäftigten arbeiten in der Verwaltung.
+
+  Die nachstehende Tabelle gibt Auskunft über die durchschnittlichen Nettojahreseinkommen im Jahr 2018.
+
+  | | durchschnittliches Nettojahreseinkommen 2018 pro Person (in Euro) |
+  |:---|:---:|
+  | Vertrieb | $26\,376$ |
+  | Produktion | $28\,511$ |
+  | Verwaltung | $23\,427$ |
+items:
+  - prompt: Berechnen Sie für dieses Unternehmen das durchschnittliche Nettojahreseinkommen pro Person im Jahr 2018.
+    type: number
+    sentence: __1__ Euro
+    correct: [27250..27250.3]
+    solution: |
+      $0,4 \cdot 26\,376 + 0,52 \cdot 28\,511 + 0,08 \cdot 23\,427 = 27\,250,28$
+
+      Das durchschnittliche Nettojahreseinkommen pro Person beträgt € 27.250,28.
+    topic: WS 1.3
+    suggested: [range]

@@ -1,0 +1,21 @@
+title: Neugeborene
+text: |
+  In der nachstehenden Tabelle ist die Anzahl der Neugeborenen in Österreich hinsichtlich ihres Geburtsgewichts (Masse unmittelbar nach der Geburt) für das Jahr 2018 angegeben.
+
+  | Geburtsgewicht | Anzahl der Neugeborenen |
+  |:---|:---:|
+  | weniger als $2\,500$ g | $5\,282$ |
+  | mindestens $2\,500$ g und weniger als $3\,500$ g | $47\,152$ |
+  | mindestens $3\,500$ g | $32\,370$ |
+
+  *Datenquelle: https://www.statistik.at/wcm/idc/idcplg?IdcService=GET_PDF_FILE&RevisionSelectionMethod=LatestReleased&dDocName=110630 [10.04.2020].*
+
+  Bei einem Geburtsgewicht von weniger als $2\,500$ g wird ein Neugeborenes als „untergewichtig“ eingestuft.
+items:
+  - prompt: Berechnen Sie für das Jahr 2018 den relativen Anteil der Neugeborenen in Österreich, die als „untergewichtig“ eingestuft worden sind.
+    type: number
+    sentence: __1__
+    correct: [0.062..0.0623]
+    solution: $\dfrac{5\,282}{5\,282 + 47\,152 + 32\,370} = 0,06228...$
+    topic: WS 2.2
+    suggested: [range]

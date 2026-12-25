@@ -1,0 +1,15 @@
+title: Normalvektoren
+text: Gegeben ist der Vektor $\vec{v} = \begin{pmatrix} 7 \\ -3 \cdot a \end{pmatrix}$ mit $a > 1$.
+items:
+  - prompt: Kreuzen Sie die beiden Vektoren an, die normal auf $\vec{v}$ stehen.
+    type: choice
+    pick: 2
+    options:
+      - $\begin{pmatrix} -3 \cdot a \\ 7 \end{pmatrix}$
+      - $\begin{pmatrix} 1,5 \cdot a \\ 3,5 \end{pmatrix}$
+      - $\begin{pmatrix} -6 \cdot a^2 \\ -14 \cdot a \end{pmatrix}$
+      - $\begin{pmatrix} 1,5 \\ 3,5 \cdot a \end{pmatrix}$
+      - $\begin{pmatrix} 9 \cdot a^2 \\ -21 \cdot a \end{pmatrix}$
+    correct: [2, 3]
+    topic: AG 3.5
+    suggested: [topic]

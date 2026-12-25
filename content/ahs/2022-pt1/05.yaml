@@ -1,0 +1,25 @@
+title: Berechnungen am Dreieck
+text: |
+  Die nachstehende Abbildung zeigt ein Dreieck, das durch die Höhe $h$ in zwei rechtwinkelige Dreiecke unterteilt wird.
+
+  ![Dreieck mit waagrechter Grundseite c, linker Seite b und rechter Seite a. Der Winkel α liegt links unten zwischen b und c, der Winkel β rechts unten zwischen a und c. Die Höhe h steht von der oberen Ecke aus senkrecht auf c und teilt c in den linken Abschnitt q und den rechten Abschnitt p.](fig:dreieck)
+figures:
+  dreieck: {page: 7, box: [185, 165, 455, 305]}
+items:
+  - prompt: Ordnen Sie den vier Längen jeweils den zutreffenden Ausdruck zur Berechnung aus A bis F zu.
+    type: match
+    rows:
+      - $a$
+      - $b$
+      - $c$
+      - $h$
+    options:
+      - $b \cdot \cos(\alpha)$
+      - $\dfrac{p}{\cos(\beta)}$
+      - $\dfrac{h}{\tan(\beta)}$
+      - $q \cdot \tan(\alpha)$
+      - $q + \dfrac{h}{\tan(\beta)}$
+      - $\dfrac{q}{\cos(\alpha)}$
+    correct: [B, F, E, D]
+    topic: AG 4.1
+    suggested: [topic]

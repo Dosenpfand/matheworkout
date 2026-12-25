@@ -1,0 +1,28 @@
+title: Töne
+text: |
+  Die Funktionen $f$, $g$ und $h$ beschreiben jeweils in Abhängigkeit von der Zeit $t$ (in Sekunden) Schwingungen, die Töne erzeugen.
+
+  Dabei gilt:
+
+  $f(t) = \sin(600 \cdot t)$
+  $g(t) = \dfrac{5}{4} \cdot \sin(800 \cdot t)$
+  $h(t) = \dfrac{6}{5} \cdot \sin(500 \cdot t)$
+
+  Die Lautstärke eines Tons ist umso höher, je größer die Amplitude (maximale Auslenkung) der zugehörigen Schwingung ist.
+  Ein Ton ist umso höher, je höher die Frequenz (Anzahl der Schwingungen pro Sekunde) der zugehörigen Schwingung ist.
+items:
+  - prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: |
+      Die Schwingung, die den Ton mit der höchsten Lautstärke erzeugt, wird durch die Funktion __1__ beschrieben;
+      die Schwingung, die den tiefsten Ton erzeugt, wird durch die Funktion __2__ beschrieben.
+    options:
+      - - $f$
+        - $g$
+        - $h$
+      - - $f$
+        - $g$
+        - $h$
+    correct: [2, 3]
+    topic: FA 6.3
+    suggested: [topic]

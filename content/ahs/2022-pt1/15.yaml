@@ -1,0 +1,15 @@
+title: Regeln des Differenzierens
+text: Gegeben sind die zwei differenzierbaren Funktionen $f$ und $g$ und die positive reelle Zahl $a$.
+items:
+  - prompt: Kreuzen Sie die beiden Funktionen an, die auf jeden Fall mit $(a^2 \cdot (f + g))'$ übereinstimmen.
+    type: choice
+    pick: 2
+    options:
+      - $2 \cdot a \cdot f' + 2 \cdot a \cdot g'$
+      - $a^2 \cdot f' + a^2 \cdot g'$
+      - $2 \cdot a \cdot (f + g)'$
+      - $a^2 \cdot (f + g)'$
+      - $f' + g'$
+    correct: [2, 4]
+    topic: AN 2.1
+    suggested: [topic]

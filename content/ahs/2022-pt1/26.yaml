@@ -1,0 +1,70 @@
+title: Biathlon
+text: |
+  Biathlon ist eine Wintersportart, die Skilanglauf und Schießen kombiniert.
+
+  Bei einem bestimmten Wettbewerb müssen drei Runden zu je $2\,500$ m absolviert werden.
+  Dabei gilt:
+
+  - Nach der ersten und nach der zweiten absolvierten Runde findet jeweils ein Schießen statt. Bei jedem Schießen werden fünf Schüsse abgegeben.
+  - Für jeden Fehlschuss muss eine 150 m lange Strafrunde absolviert werden, wodurch es zu einem Zeitverlust kommt.
+
+  *Quelle: https://www.sport1.de/wintersport/biathlon/2018/11/biathlon-im-ueberblick-regeln-disziplinen-wissenswertes [15.04.2021].*
+items:
+  - id: a1
+    text: |
+      Lisa absolviert die drei Runden mit folgenden durchschnittlichen Geschwindigkeiten ($v_1, v_2, v_3$ in m/s):
+
+      - $v_1$ für die erste Runde
+      - $v_2$ für die zweite Runde
+      - $v_3$ für die dritte Runde
+
+      Für das Schießen benötigt Lisa jeweils die Zeitdauer $t^*$ ($t^*$ in s).
+      Nach der ersten absolvierten Runde macht sie beim Schießen keinen Fehler.
+      Nach der zweiten absolvierten Runde macht sie beim Schießen genau 2 Fehler.
+      Die 2 Strafrunden absolviert sie mit einer durchschnittlichen Geschwindigkeit von $v_\text{S}$ ($v_\text{S}$ in m/s).
+
+      Unter der Laufzeit $b$ ($b$ in s) versteht man diejenige Zeit, die Lisa insgesamt für die absolvierten Runden inklusive Strafrunden und für das Schießen benötigt.
+    prompt: |
+      Stellen Sie mithilfe von $v_1$, $v_2$, $v_3$, $t^*$ und $v_\text{S}$ eine Formel zur Berechnung von $b$ auf.
+
+      $b =$ ?
+    type: self_assessed
+    solution: $b = \dfrac{2\,500}{v_1} + \dfrac{2\,500}{v_2} + \dfrac{2\,500}{v_3} + 2 \cdot t^* + \dfrac{300}{v_\text{S}}$
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b1
+    text: Die Geschwindigkeit von Hanna in der ersten Runde kann modellhaft durch die Funktion $v\colon [0;\ 440] \to \mathbb{R}, t \mapsto v(t)$ beschrieben werden ($t$ in s, $v(t)$ in m/s).
+    prompt: Interpretieren Sie $\dfrac{1}{T} \cdot \displaystyle\int_0^T v(t)\,\mathrm{d}t$ mit $T \in (0 \text{ s};\ 440 \text{ s}]$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Ausdruck beschreibt die durchschnittliche Geschwindigkeit im Zeitintervall $[0;\ T]$.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    text: |
+      Es gibt genau zwei Zeitpunkte $t_1, t_2 \in (0 \text{ s};\ 440 \text{ s})$ mit $t_1 < t_2$, für die gilt:
+
+      $v'(t_1) = 0$ und $v''(t_1) < 0$
+      $v'(t_2) = 0$ und $v''(t_2) < 0$
+    prompt: Ergänzen Sie die Textlücken im nachstehenden Satz durch Ankreuzen des jeweils zutreffenden Satzteils so, dass eine richtige Aussage entsteht.
+    type: gaps
+    sentence: Die Zeitpunkte $t_1$ und $t_2$ sind __1__ der Funktion $v$ und der Wert von $\dfrac{v(t_2) - v(t_1)}{t_2 - t_1}$ entspricht dabei der __2__ im Zeitintervall $[t_1;\ t_2]$.
+    options:
+      - - lokale Minimumstellen
+        - lokale Maximumstellen
+        - Wendestellen
+      - - durchschnittlichen Geschwindigkeit
+        - Länge der zurückgelegten Strecke
+        - durchschnittlichen Beschleunigung
+    correct: [2, 3]
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c1
+    text: Die Zufallsvariable $X$ gibt die Anzahl der Treffer von Daria beim Schießen an und wird als binomialverteilt angenommen. Bei jedem der 5 Schüsse ist $p$ die Trefferwahrscheinlichkeit.
+    prompt: |
+      Stellen Sie unter Verwendung von $p$ eine Formel zur Berechnung der nachstehenden Wahrscheinlichkeit auf.
+
+      $P(X \geq 4) =$ ?
+    type: self_assessed
+    solution: $P(X \geq 4) = 5 \cdot p^4 \cdot (1 - p) + p^5$
+    topic: WS 3.2
+    suggested: [topic]

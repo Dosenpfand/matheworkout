@@ -1,0 +1,16 @@
+title: Indirekte Proportionalität
+text: Gegeben sind sechs Zuordnungen mit $x \in \mathbb{R}^+$.
+items:
+  - prompt: Kreuzen Sie diejenige Zuordnung an, die eine indirekte Proportionalität beschreibt.
+    type: choice
+    pick: 1
+    options:
+      - $x \mapsto 3 - x$
+      - $x \mapsto -\dfrac{x}{3}$
+      - $x \mapsto \dfrac{3}{x^2}$
+      - $x \mapsto 3 \cdot x^{-1}$
+      - $x \mapsto 3^{-x}$
+      - $x \mapsto x^{-3}$
+    correct: [4]
+    topic: FA 3.4
+    suggested: [topic]

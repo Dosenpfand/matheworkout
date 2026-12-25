@@ -1,0 +1,17 @@
+title: Wahrscheinlichkeitsverteilung einer Zufallsvariablen
+text: |
+  Gegeben ist die Zufallsvariable $X$, die nur 1, 2, 3 oder 4 als Wert annehmen kann.
+
+  Es gilt: $P(X = 2)$ ist doppelt so groß wie $P(X = 1)$.
+figures:
+  verteilung: {page: 25, box: [205, 258, 420, 422]}
+  loesung: {from: LO, page: 26, box: [205, 130, 420, 304]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung der Wahrscheinlichkeitsverteilung von $X$ die fehlenden Werte $P(X = 2)$ und $P(X = 3)$ ein.
+
+      ![Stabdiagramm, waagrecht k mit den Werten 1, 2, 3 und 4, senkrecht P(X = k) von 0 bis 1 mit Linien alle 0,2. Eingezeichnet sind ein Stab bei k = 1 mit der Höhe 0,2 und ein Stab bei k = 4 mit der Höhe 0,2.](fig:verteilung)
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet sind ein Stab bei k = 2 mit der Höhe 0,4 und ein Stab bei k = 3 mit der Höhe 0,2.](fig:loesung)"
+    topic: WS 3.1
+    suggested: [topic]

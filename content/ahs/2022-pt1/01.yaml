@@ -1,0 +1,15 @@
+title: Werte von Termen
+text: Nachstehend sind fünf Terme mit $a \in \mathbb{R}$ und $a < 0$ gegeben.
+items:
+  - prompt: Kreuzen Sie die beiden Terme an, deren Wert auf jeden Fall positiv ist.
+    type: choice
+    pick: 2
+    options:
+      - $\dfrac{a - 1}{a}$
+      - $\dfrac{1 - 2 \cdot a}{a}$
+      - $\dfrac{a}{1 - a}$
+      - $a^2 - 1$
+      - $-a$
+    correct: [1, 5]
+    topic: AG 2.1
+    suggested: [topic]

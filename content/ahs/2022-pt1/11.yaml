@@ -1,0 +1,18 @@
+title: Halbwertszeit
+text: |
+  Die Halbwertszeit einer bestimmten radioaktiven Substanz beträgt $T$ Jahre.
+  Die nach $t$ Jahren vorhandene Menge der radioaktiven Substanz wird mit $m(t)$ bezeichnet.
+  Es gilt: $m(0) > 0$.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Gleichungen an.
+    type: choice
+    pick: 2
+    options:
+      - $m(T) = \dfrac{1}{2} \cdot m(0)$
+      - $m(2 \cdot T) = 0$
+      - $m(3 \cdot T) = \dfrac{7}{8} \cdot m(0)$
+      - $m(4 \cdot T) = \dfrac{1}{4} \cdot m(T)$
+      - $m(5 \cdot T) = \dfrac{1}{2} \cdot m(4 \cdot T)$
+    correct: [1, 5]
+    topic: FA 5.5
+    suggested: [topic]

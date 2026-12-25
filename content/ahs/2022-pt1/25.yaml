@@ -1,0 +1,61 @@
+title: Fahrradtour
+items:
+  - id: a1
+    text: |
+      Bettina macht eine 2-stündige Fahrradtour. Ihre Geschwindigkeit kann dabei näherungsweise durch die Funktion $v$ beschrieben werden.
+
+      $v(t) = -0,08 \cdot t^2 + 16$ mit $0 \leq t \leq 2$
+
+      $t$ … Zeit in h mit $t = 0$ für den Beginn der Fahrradtour
+      $v(t)$ … Geschwindigkeit zum Zeitpunkt $t$ in km/h
+    prompt: Berechnen Sie die Zeitdauer, die Bettina für die ersten 10 km dieser Fahrradtour benötigt.
+    type: number
+    sentence: __1__ h
+    correct: [0.6..0.63]
+    solution: |
+      $\displaystyle\int_0^{t_1} v(t)\,\mathrm{d}t = 10$
+
+      Berechnung mittels Technologieeinsatz:
+
+      $t_1 = 0,62...$
+      Bettina benötigt für die ersten 10 km rund 0,6 h.
+    topic: AN 4.3
+    suggested: [topic, range]
+  - id: a2
+    prompt: Berechnen Sie die Beschleunigung zum Zeitpunkt $t = 1$. Geben Sie auch die zugehörige Einheit an.
+    type: self_assessed
+    solution: |
+      $a(t) = v'(t) = -0,16 \cdot t$
+      $v'(1) = -0,16$
+
+      Die Beschleunigung zum Zeitpunkt $t = 1$ beträgt $-0,16$ km/h².
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der empfohlene Reifendruck eines Fahrradreifens sinkt mit zunehmender Breite des Reifens. Für einen empfohlenen Reifendruck von 2 bar bis 9 bar kann der empfohlene Reifendruck näherungsweise durch die Funktion $p$ beschrieben werden.
+
+      $p(x) = 19,1 \cdot e^{-0,0376 \cdot x}$
+
+      $x$ … Breite des Reifens in mm
+      $p(x)$ … empfohlener Reifendruck bei der Breite $x$ in bar
+    prompt: Ermitteln Sie das größtmögliche Intervall für die Breite des Reifens, für das sich ein empfohlener Reifendruck von 2 bar bis 9 bar ergibt.
+    type: number
+    sentence: $[$ __1__ mm; __2__ mm $]$
+    correct: [20..20.1, 60..60.1]
+    solution: |
+      $p(x) = 9 \Rightarrow x = 20,0...$
+      $p(x) = 2 \Rightarrow x = 60,0...$
+
+      größtmögliches Intervall: $[20,0...;\ 60,0...]$
+    topic: FA 5.2
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Interpretieren Sie das Ergebnis der nachstehenden Berechnung unter Angabe der zugehörigen Einheiten im gegebenen Sachzusammenhang.
+
+      $p(30) - p(20) \approx -2,8$
+    type: self_assessed
+    solution: Der für einen 30 mm breiten Reifen empfohlene Reifendruck ist um rund 2,8 bar geringer als der für einen 20 mm breiten Reifen empfohlene Reifendruck.
+    topic: AN 1.1
+    suggested: [topic]

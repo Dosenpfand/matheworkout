@@ -1,0 +1,72 @@
+title: Vitamin C
+text: Vitamin C erfüllt viele wichtige Aufgaben im menschlichen Körper.
+figures:
+  histogramm: {page: 32, box: [130, 296, 505, 508]}
+items:
+  - id: a1
+    text: |
+      Brokkoli enthält durchschnittlich 100 mg Vitamin C pro 100 g.
+
+      Bei einem Gemüsegroßhändler wird eine Zufallsstichprobe von 50 Portionen frischem Brokkoli entnommen und für jede Portion der Vitamin-C-Gehalt pro 100 g gemessen.
+      Der Flächeninhalt eines Rechtecks im nachstehenden Histogramm entspricht der absoluten Häufigkeit der Portionen dieser Stichprobe im jeweiligen Bereich.
+
+      ![Histogramm: waagrechte Achse mg Vitamin C pro 100 g, senkrechte Achse von 0 bis 2 mit Linien alle 0,5. Rechteck „80 bis unter 90“ mit der Höhe 0,5, Rechteck „90 bis unter 100“ mit der Höhe 1,5, Rechteck „100 bis 120“ mit der Höhe 1,5. Das dritte Rechteck ist doppelt so breit wie jedes der beiden anderen.](fig:histogramm)
+    prompt: Ermitteln Sie die Anzahl der Portionen in der Zufallsstichprobe, die 100 mg bis 120 mg Vitamin C pro 100 g aufweisen.
+    type: number
+    sentence: __1__ Portionen
+    correct: [30]
+    solution: |
+      $20 \cdot 1,5 = 30$
+
+      30 Portionen weisen 100 mg bis 120 mg Vitamin C pro 100 g auf.
+    topic: WS 1.1
+    suggested: [topic]
+  - id: a2
+    text: Von der Zufallsstichprobe werden 3 Portionen ohne Zurücklegen entnommen.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass höchstens 2 dieser Portionen 100 mg bis 120 mg Vitamin C pro 100 g aufweisen.
+    type: number
+    sentence: __1__
+    correct: [0.79..0.793]
+    solution: |
+      $1 - \dfrac{30}{50} \cdot \dfrac{29}{49} \cdot \dfrac{28}{48} = 0,7928...$
+
+      Die Wahrscheinlichkeit beträgt rund 79,3 %.
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein Getränkehersteller möchte Fruchtsaft so in Flaschen abfüllen, dass jede Flasche 100 mg Vitamin C enthält.
+
+      Es stehen zur Verfügung:
+
+      - Birnensaft mit 20 mg Vitamin C pro 100 ml
+      - Orangensaft mit 35 mg Vitamin C pro 100 ml
+      - Mischungen aus diesen beiden Säften
+
+      Emine behauptet, dass der Vitamin-C-Gehalt von 100 mg bei Flaschen mit einem Fassungsvermögen von 250 ml nicht erreicht werden kann.
+    prompt: Begründen Sie, warum Emines Behauptung richtig ist.
+    type: self_assessed
+    solution: 250 ml Orangensaft enthalten nur 87,5 mg Vitamin C und somit weniger als 100 mg.
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b2
+    text: Die zur Verfügung stehenden Fruchtsäfte werden so gemischt, dass 350 ml Saft genau 100 mg Vitamin C enthalten.
+    prompt: Ermitteln Sie, wie viele Milliliter Birnensaft mit wie vielen Millilitern Orangensaft dafür gemischt werden müssen.
+    type: number
+    sentence: |
+      Birnensaft: __1__ ml
+      Orangensaft: __2__ ml
+    correct: [150, 200]
+    solution: |
+      $x$ … Menge an Birnensaft in einer Flasche in ml
+      $y$ … Menge an Orangensaft in einer Flasche in ml
+
+      $\text{I}\colon 0,2 \cdot x + 0,35 \cdot y = 100$
+      $\text{II}\colon x + y = 350$
+
+      $x = 150$
+      $y = 200$
+
+      Es müssen 150 ml Birnensaft mit 200 ml Orangensaft gemischt werden.
+    topic: AG 2.5
+    suggested: [topic]

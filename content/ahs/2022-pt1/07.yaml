@@ -1,0 +1,20 @@
+title: Eigenschaften reeller Funktionen
+text: Nachstehend sind Eigenschaften einer reellen Funktion $f$ angegeben.
+items:
+  - prompt: Ordnen Sie den vier Eigenschaften jeweils die zutreffende Aussage aus A bis F zu.
+    type: match
+    rows:
+      - "Für alle $x \\in \\mathbb{R}$ gilt: $f(x) = f(-x)$."
+      - "Für ein bestimmtes $m \\in \\mathbb{R}^+$ gilt: $f(x + m) = f(x)$ für alle $x \\in \\mathbb{R}$."
+      - "Für alle $x_1, x_2 \\in \\mathbb{R}$ mit $x_1 < x_2$ gilt: $f(x_1) > f(x_2)$."
+      - "Für alle $x \\in \\mathbb{R}$ gilt: $f(x) \\neq 0$."
+    options:
+      - $f$ ist streng monoton steigend.
+      - Der Graph von $f$ ist symmetrisch zur senkrechten Achse.
+      - Der Graph von $f$ hat eine Asymptote.
+      - $f$ ist streng monoton fallend.
+      - $f$ ist periodisch.
+      - Der Graph von $f$ hat keinen Schnittpunkt mit der $x$-Achse.
+    correct: [B, E, D, F]
+    topic: FA 1.5
+    suggested: [topic]

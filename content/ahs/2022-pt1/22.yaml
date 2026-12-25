@@ -1,0 +1,12 @@
+title: Sportwettbewerb
+text: An einem Sportwettbewerb nehmen 20 Personen teil. Diese werden in Gruppen eingeteilt.
+items:
+  - prompt: Interpretieren Sie $\dbinom{20}{4} = 4\,845$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Es gibt $4\,845$ Möglichkeiten für die Auswahl einer Vierergruppe.
+
+      *oder:*
+
+      Es gibt $4\,845$ Möglichkeiten, aus den 20 Personen eine Gruppe von 4 Personen auszuwählen.
+    topic: WS 2.4

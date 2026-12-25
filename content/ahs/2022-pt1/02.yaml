@@ -1,0 +1,13 @@
+title: Quadratische Gleichung
+text: |
+  Gegeben ist die folgende quadratische Gleichung in der Variablen $x$:
+  $3 \cdot x^2 + a = 2 \cdot x^2 + 6 \cdot x - 4$ mit $a \in \mathbb{R}$
+items:
+  - prompt: Ermitteln Sie alle Werte von $a$, für die die gegebene Gleichung zwei verschiedene Lösungen in $\mathbb{R}$ hat.
+    type: self_assessed
+    solution: |
+      $x^2 - 6 \cdot x + a + 4 = 0$
+      $3^2 - (a + 4) > 0$
+      $a + 4 < 9$
+      $a < 5$
+    topic: AG 2.3
