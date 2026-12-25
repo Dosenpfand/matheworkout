@@ -191,11 +191,7 @@ fn grade_numbers(sentence: &str, correct: &[Range], texts: &[String]) -> Verdict
             ));
         };
         if !range.contains(value) {
-            if !in_percent
-                && range.min >= -1.0
-                && range.max <= 1.0
-                && value.abs() > 1.0
-                && range.contains(value / 100.0)
+            if !in_percent && range.min >= -1.0 && range.max <= 1.0 && range.contains(value / 100.0)
             {
                 return Verdict::Incomplete(format!(
                     "Meinst du {text} %? Dann gib bitte auch das Prozentzeichen ein."
@@ -317,6 +313,7 @@ mod tests {
         // Right, but the percent sign is missing.
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, "24,48")));
         assert!(is_incomplete(&number("__1__", -0.604, -0.6, "-60,3")));
+        assert!(is_incomplete(&number("__1__", 0.000_099, 0.0001, "0,01")));
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, "viel")));
         assert!(is_incomplete(&number("__1__", 0.24, 0.245, " ")));
     }
