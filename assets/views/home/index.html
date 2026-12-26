@@ -1,132 +1,231 @@
 {% extends "base.html" %}
 {% block width %}{% endblock width %}
 {% block content %}
-<div class="hero squared"><div class="container">
-  <div class="row gx-lg-5 gy-5 align-items-center">
-    <div class="col-lg-6">
-      <h1>Übe für die Mathematik-Matura</h1>
-      <p class="lead my-4">Echte Aufgaben der österreichischen Zentralmatura, mit sofortiger Auswertung und Lösungen. Kostenlos, weil Bildung ein Grundrecht ist.</p>
-      <a class="btn btn-primary btn-lg me-2" href="/register">Registrieren</a> <a class="btn btn-outline-secondary btn-lg" href="/login">Anmelden</a>
-      <p class="text-body-secondary mt-4 mb-0">{{ ahs.questions }} Fragen aus {{ ahs.exams }} AHS-Prüfungen und {{ bhs.questions }} Fragen aus {{ bhs.exams }} BHS-Prüfungen</p>
+<div class="hero squared">
+  <div class="container">
+    <div class="row gx-lg-5 gy-5 align-items-center">
+      <div class="col-lg-6">
+        <h1>Übe für die Mathematik-Matura</h1>
+        <p class="lead my-4">Echte Aufgaben der österreichischen Zentralmatura, mit sofortiger Auswertung und Lösungen.
+          Kostenlos, weil Bildung ein Grundrecht ist.</p>
+        <a class="btn btn-primary btn-lg me-2" href="/register">Registrieren</a> <a
+          class="btn btn-outline-secondary btn-lg" href="/login">Anmelden</a>
+        <p class="text-body-secondary mt-4 mb-0">{{ ahs.questions }} Fragen aus {{ ahs.exams }} AHS-Prüfungen und
+          {{ bhs.questions }} Fragen aus {{ bhs.exams }} BHS-Prüfungen</p>
+      </div>
+      <figure class="col-lg-6 mb-0">
+        <div class="panel sample exam-text">
+          <p>Datenliste A: 21, 27, 27, 29, 31, 33, 36, 36, 43<br>Datenliste B als Boxplot:</p>
+          <img src="/static/figures/ahs/2024-pt1/19-boxplot.svg"
+            alt="Boxplot mit linkem Ende 21, Box von 27 bis 36, Strich in der Box bei 33 und rechtem Ende 44">
+          <p>Bei welchen Kennzahlen unterscheiden sich die beiden Datenlisten?</p>
+          <ul class="choices sample-choices list-unstyled mb-0">
+            <li>1. Quartil</li>
+            <li class="is-correct">Spannweite <span class="mark">✓ richtig</span></li>
+            <li>3. Quartil</li>
+            <li>Minimum</li>
+            <li class="is-correct">Median <span class="mark">✓ richtig</span></li>
+          </ul>
+        </div>
+        <figcaption class="small text-body-secondary mt-2">Gekürzt aus der AHS-Matura vom 7. Mai 2024</figcaption>
+      </figure>
     </div>
-    <figure class="col-lg-6 mb-0">
-      <div class="panel sample exam-text">
-        <p>Datenliste A: 21, 27, 27, 29, 31, 33, 36, 36, 43<br>Datenliste B als Boxplot:</p>
-        <img src="/static/figures/ahs/2024-pt1/19-boxplot.svg" alt="Boxplot mit linkem Ende 21, Box von 27 bis 36, Strich in der Box bei 33 und rechtem Ende 44">
-        <p>Bei welchen Kennzahlen unterscheiden sich die beiden Datenlisten?</p>
-        <ul class="choices sample-choices list-unstyled mb-0">
-          <li>1. Quartil</li>
-          <li class="is-correct">Spannweite <span class="mark">✓ richtig</span></li>
-          <li>3. Quartil</li>
-          <li>Minimum</li>
-          <li class="is-correct">Median <span class="mark">✓ richtig</span></li>
+  </div>
+</div>
+<section class="band" id="auswertung">
+  <div class="container">
+    <div class="row gx-lg-5 gy-4 align-items-center">
+      <div class="col-lg-6">
+        <h2>Du siehst, was du kannst und was noch fehlt</h2>
+        <p>Jede Antwort zählt für deine Auswertung. Sie zeigt für jedes Gebiet der Matura, wie viele Fragen du schon
+          gelöst hast und wo du noch danebenliegst.</p>
+        <p>Daraus ergibt sich, was du als Nächstes üben solltest: Themen mit den meisten offenen Fehlern stehen ganz
+          oben.</p>
+        <p>Was du falsch hattest, kommt von selbst wieder: zuerst nach zwei Tagen, dann in immer größeren Abständen,
+          höchstens zehn Fragen am Tag.</p>
+      </div>
+      <figure class="col-lg-6 mb-0">
+        <div class="panel sample">
+          <h3 class="h6">Nach Gebiet</h3>
+          {% include "home/areas.html" %}
+          <h3 class="h6 mt-4">Als Nächstes üben</h3>
+          {% include "home/weak.html" %}
+        </div>
+      </figure>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-lg-4">
+        <div class="panel h-100">
+          <h3 class="panel-title">Dein Ziel im Blick</h3>
+          <div class="d-flex flex-column gap-4 mt-3">{% include "home/goal.html" %}</div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="panel h-100">
+          <h3 class="panel-title">Regelmäßig üben</h3>
+          {% include "home/calendar.html" %}
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="panel h-100">
+          <h3 class="panel-title">Wirst du besser?</h3>
+          <p class="mb-2">Richtig beantwortet in den letzten 30 Tagen und in den 30 Tagen davor</p>
+          {% include "home/trend.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band is-white" id="matura-modus">
+  <div class="container">
+    <div class="row gx-lg-5 gy-4 align-items-center">
+      <div class="col-lg-6">
+        <h2>Matura-Modus: der Probelauf für den großen Tag</h2>
+        <p>Mach eine ganze Prüfung am Stück, mit 270 Minuten wie bei der echten Matura oder ohne Zeitlimit. Wenn dich
+          die Uhr stresst, blendest du sie aus.</p>
+        <p>Lösungen siehst du erst nach dem Abgeben. Dann bekommst du Punkte und Note nach dem offiziellen
+          Beurteilungsschlüssel und siehst zu jeder Aufgabe, was richtig gewesen wäre.</p>
+        <a class="btn btn-primary" href="/register">Kostenlos registrieren</a>
+      </div>
+      <figure class="col-lg-6 mb-0">
+        <div class="panel sample">
+          <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><strong class="panel-title mb-0">Beispiel:
+              AHS Haupttermin 2025</strong><span class="text-body-secondary">3 h 52 min</span></div>
+          <div class="d-flex flex-wrap column-gap-5 row-gap-3 mb-4">
+            <div>
+              <div class="figure-large">Gut</div>27 bis 31 Punkte
+            </div>
+            <div>
+              <div class="figure-large">29</div>von 36 Punkten
+            </div>
+          </div>
+          <div class="task-grid is-result">
+            {% for n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] %}{% set wrong = n == 6 or n == 11 or n == 17 or n == 22 %}<span
+              class="{% if wrong %}is-wrong{% else %}is-right{% endif %}">{{ n }}<small>{% if wrong %}0{% else %}1{% endif %}/1</small></span>{% endfor %}
+            <span class="is-right">25<small>4/4</small></span><span class="is-partial">26<small>3/4</small></span><span
+              class="is-partial">27<small>1/4</small></span><span class="is-partial">28<small>2/4</small></span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="band" id="lehrer">
+  <div class="container">
+    <div class="row gx-lg-5 gy-4 align-items-center">
+      <div class="col-lg-6">
+        <h2>Für Lehrer:innen: Hausübungen, die sich selbst auswerten</h2>
+        <p>Lade deine Klasse mit einem Link ein und stell Hausübungen aus echten Maturaaufgaben zusammen. Danach siehst
+          du, wer was gelöst hat und welche Aufgabe ihr noch besprechen solltet.</p>
+        <ul>
+          <li>Aufgaben nach Prüfung oder Thema auswählen oder automatisch zusammenstellen lassen</li>
+          <li>Hausübungen mit Kolleg:innen teilen</li>
+          <li>Probematura für die ganze Klasse, mit Punkten, Noten und den schwächsten Themen</li>
+          <li>Ergebnisse als Excel-taugliche Datei speichern</li>
+          <li>Angaben drucken oder in Word bearbeiten, mit oder ohne Lösungen</li>
         </ul>
+        <a class="btn btn-primary" href="/register">Kostenlos registrieren</a>
       </div>
-      <figcaption class="small text-body-secondary mt-2">Gekürzt aus der AHS-Matura vom 7. Mai 2024</figcaption>
-    </figure>
-  </div>
-</div></div>
-<section class="band" id="auswertung"><div class="container">
-  <div class="row gx-lg-5 gy-4 align-items-center">
-    <div class="col-lg-6">
-      <h2>Du siehst, was du kannst und was noch fehlt</h2>
-      <p>Jede Antwort zählt für deine Auswertung. Sie zeigt für jedes Gebiet der Matura, wie viele Fragen du schon gelöst hast und wo du noch danebenliegst.</p>
-      <p>Daraus ergibt sich, was du als Nächstes üben solltest: Themen mit den meisten offenen Fehlern stehen ganz oben.</p>
-      <p>Was du falsch hattest, kommt von selbst wieder: zuerst nach zwei Tagen, dann in immer größeren Abständen, höchstens zehn Fragen am Tag.</p>
-    </div>
-    <figure class="col-lg-6 mb-0">
-      <div class="panel sample">
-        <h3 class="h6">Nach Gebiet</h3>
-        {% include "home/areas.html" %}
-        <h3 class="h6 mt-4">Als Nächstes üben</h3>
-        {% include "home/weak.html" %}
-      </div>
-    </figure>
-  </div>
-  <div class="row g-4 mt-2">
-    <div class="col-lg-4"><div class="panel h-100">
-      <h3 class="panel-title">Dein Ziel im Blick</h3>
-      <div class="d-flex flex-column gap-4 mt-3">{% include "home/goal.html" %}</div>
-    </div></div>
-    <div class="col-lg-4"><div class="panel h-100">
-      <h3 class="panel-title">Regelmäßig üben</h3>
-      {% include "home/calendar.html" %}
-    </div></div>
-    <div class="col-lg-4"><div class="panel h-100">
-      <h3 class="panel-title">Wirst du besser?</h3>
-      <p class="mb-2">Richtig beantwortet in den letzten 30 Tagen und in den 30 Tagen davor</p>
-      {% include "home/trend.html" %}
-    </div></div>
-  </div>
-</div></section>
-<section class="band is-white" id="matura-modus"><div class="container">
-  <div class="row gx-lg-5 gy-4 align-items-center">
-    <div class="col-lg-6">
-      <h2>Matura-Modus: der Probelauf für den großen Tag</h2>
-      <p>Mach eine ganze Prüfung am Stück, mit 270 Minuten wie bei der echten Matura oder ohne Zeitlimit. Wenn dich die Uhr stresst, blendest du sie aus.</p>
-      <p>Lösungen siehst du erst nach dem Abgeben. Dann bekommst du Punkte und Note nach dem offiziellen Beurteilungsschlüssel und siehst zu jeder Aufgabe, was richtig gewesen wäre.</p>
-      <a class="btn btn-primary" href="/register">Kostenlos registrieren</a>
-    </div>
-    <figure class="col-lg-6 mb-0">
-      <div class="panel sample">
-        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><strong class="panel-title mb-0">Beispiel: AHS Haupttermin 2025</strong><span class="text-body-secondary">3 h 52 min</span></div>
-        <div class="d-flex flex-wrap column-gap-5 row-gap-3 mb-4">
-          <div><div class="figure-large">Gut</div>27 bis 31 Punkte</div>
-          <div><div class="figure-large">29</div>von 36 Punkten</div>
+      <figure class="col-lg-6 mb-0">
+        <div class="panel sample">
+          <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><strong class="panel-title mb-0">Beispiel:
+              Übung Funktionen</strong><span class="text-body-secondary">7A, fällig am 14. März</span></div>
+          <div class="table-responsive">
+            <table class="table align-middle results mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Schüler:in</th>
+                  <th scope="col">Gelöst</th>{% for n in [1, 2, 3, 4, 5] %}<th scope="col" class="text-center">{{ n }}
+                  </th>{% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Lena B.</th>
+                  <td class="text-nowrap">5 von 5</td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Jakob F.</th>
+                  <td class="text-nowrap">3 von 5</td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span
+                      class="visually-hidden">falsch</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span
+                      class="visually-hidden">falsch</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Amina K.</th>
+                  <td class="text-nowrap">4 von 5</td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span
+                      class="visually-hidden">falsch</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Paul S.</th>
+                  <td class="text-nowrap">2 von 5</td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                  <td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span
+                      class="visually-hidden">falsch</span></td>
+                  <td class="text-center"><span class="status is-open" aria-hidden="true"></span><span
+                      class="visually-hidden">kein Versuch</span></td>
+                  <td class="text-center"><span class="status is-open" aria-hidden="true"></span><span
+                      class="visually-hidden">kein Versuch</span></td>
+                  <td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span
+                      class="visually-hidden">richtig</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="task-grid is-result">
-          {% for n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] %}{% set wrong = n == 6 or n == 11 or n == 17 or n == 22 %}<span class="{% if wrong %}is-wrong{% else %}is-right{% endif %}">{{ n }}<small>{% if wrong %}0{% else %}1{% endif %}/1</small></span>{% endfor %}
-          <span class="is-right">25<small>4/4</small></span><span class="is-partial">26<small>3/4</small></span><span class="is-partial">27<small>1/4</small></span><span class="is-partial">28<small>2/4</small></span>
-        </div>
-        <p class="small text-body-secondary mt-3 mb-0">Von den Aufgaben 26 bis 28 zählen die besseren zwei.</p>
-      </div>
-    </figure>
-  </div>
-</div></section>
-<section class="band" id="lehrer"><div class="container">
-  <div class="row gx-lg-5 gy-4 align-items-center">
-    <div class="col-lg-6">
-      <h2>Für Lehrer:innen: Hausübungen, die sich selbst auswerten</h2>
-      <p>Lade deine Klasse mit einem Link ein und stell Hausübungen aus echten Maturaaufgaben zusammen. Danach siehst du, wer was gelöst hat und welche Aufgabe ihr noch besprechen solltet.</p>
-      <ul>
-        <li>Aufgaben nach Prüfung oder Thema auswählen oder automatisch zusammenstellen lassen</li>
-        <li>Hausübungen mit Kolleg:innen teilen</li>
-        <li>Probematura für die ganze Klasse, mit Punkten, Noten und den schwächsten Themen</li>
-        <li>Ergebnisse als Excel-taugliche Datei speichern</li>
-        <li>Angaben drucken oder in Word bearbeiten, mit oder ohne Lösungen</li>
-      </ul>
-      <a class="btn btn-primary" href="/register">Kostenlos registrieren</a>
+      </figure>
     </div>
-    <figure class="col-lg-6 mb-0">
-      <div class="panel sample">
-        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><strong class="panel-title mb-0">Beispiel: Übung Funktionen</strong><span class="text-body-secondary">7A, fällig am 14. März</span></div>
-        <div class="table-responsive"><table class="table align-middle results mb-0">
-          <thead><tr><th scope="col">Schüler:in</th><th scope="col">Gelöst</th>{% for n in [1, 2, 3, 4, 5] %}<th scope="col" class="text-center">{{ n }}</th>{% endfor %}</tr></thead>
-          <tbody>
-          <tr><th scope="row">Lena B.</th><td class="text-nowrap">5 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td></tr>
-          <tr><th scope="row">Jakob F.</th><td class="text-nowrap">3 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td></tr>
-          <tr><th scope="row">Amina K.</th><td class="text-nowrap">4 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td></tr>
-          <tr><th scope="row">Paul S.</th><td class="text-nowrap">2 von 5</td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td><td class="text-center"><span class="status is-wrong" aria-hidden="true">✕</span><span class="visually-hidden">falsch</span></td><td class="text-center"><span class="status is-open" aria-hidden="true"></span><span class="visually-hidden">kein Versuch</span></td><td class="text-center"><span class="status is-open" aria-hidden="true"></span><span class="visually-hidden">kein Versuch</span></td><td class="text-center"><span class="status is-right" aria-hidden="true">✓</span><span class="visually-hidden">richtig</span></td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </figure>
   </div>
-</div></section>
-<section class="band is-white" id="errungenschaften"><div class="container">
-  <div class="col-lg-8 px-0">
-    <h2>Errungenschaften halten dich dran</h2>
-    <p>Fürs Üben bekommst du Abzeichen, manche schon nach der ersten richtigen Antwort, andere erst nach einer ganzen Matura. Ein paar Beispiele:</p>
+</section>
+<section class="band is-white" id="errungenschaften">
+  <div class="container">
+    <div class="col-lg-8 px-0">
+      <h2>Errungenschaften halten dich dran</h2>
+      <p>Fürs Üben bekommst du Abzeichen, manche schon nach der ersten richtigen Antwort, andere erst nach einer ganzen
+        Matura. Ein paar Beispiele:</p>
+    </div>
+    <ul class="row list-unstyled g-3 mt-2 mb-0">
+      {% for achievement in achievements %}<li class="col-md-6 col-lg-4">
+        <div class="panel h-100 d-flex align-items-center gap-3">
+          <img class="achievement flex-shrink-0" src="/static/img/achievements/{{ achievement.name }}.png" alt=""
+            loading="lazy">
+          <div><strong>{{ achievement.title }}</strong><br>{{ achievement.description }}</div>
+        </div>
+      </li>{% endfor %}
+    </ul>
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+      <strong class="fs-5">… und {{ more_achievements | length }} weitere, die du beim Üben entdeckst</strong>
+      <span class="more-achievements" aria-hidden="true">{% for name in more_achievements %}<img
+          class="achievement is-locked" src="/static/img/achievements/{{ name }}.png" alt=""
+          loading="lazy">{% endfor %}</span>
+    </div>
   </div>
-  <ul class="row list-unstyled g-3 mt-2 mb-0">
-    {% for achievement in achievements %}<li class="col-md-6 col-lg-4"><div class="panel h-100 d-flex align-items-center gap-3">
-      <img class="achievement flex-shrink-0" src="/static/img/achievements/{{ achievement.name }}.png" alt="" loading="lazy">
-      <div><strong>{{ achievement.title }}</strong><br>{{ achievement.description }}</div>
-    </div></li>{% endfor %}
-  </ul>
-  <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
-    <strong class="fs-5">… und {{ more_achievements | length }} weitere, die du beim Üben entdeckst</strong>
-    <span class="more-achievements" aria-hidden="true">{% for name in more_achievements %}<img class="achievement is-locked" src="/static/img/achievements/{{ name }}.png" alt="" loading="lazy">{% endfor %}</span>
-  </div>
-</div></section>
+</section>
 {% endblock content %}

@@ -3,12 +3,14 @@
 {% block width %}container form-width{% endblock width %}
 {% block content %}
 <div class="panel">
-<h1 class="mb-4">Neue Hausübung</h1>
-{% if problem %}<p class="alert alert-danger" role="alert">{{ problem }}</p>{% endif %}
-<form class="auth-form" method="post" action="/assignments">
-  {% include "assignments/form.html" %}
-  <button class="btn btn-primary mt-2">Erstellen</button>
-</form>
-<p class="mt-3">Danach wählst du die Fragen aus den Prüfungen und Themen aus. Oder du lässt die Fragen <a href="/assignments/auto{% if form.group %}?group={{ form.group }}{% endif %}">automatisch zusammenstellen</a>.</p>
+  <h1 class="mb-4">Neue Hausübung</h1>
+  {% if problem %}<p class="alert alert-danger" role="alert">{{ problem }}</p>{% endif %}
+  <form class="auth-form" method="post" action="/assignments">
+    {% include "assignments/form.html" %}
+    <button class="btn btn-primary mt-2">Erstellen</button>
+  </form>
+  <p class="mt-3">Fragen aus den Prüfungen und Themen aus weren anschließend ausgewählt. Alernativ kannst du <a
+      href="/assignments/auto{% if form.group %}?group={{ form.group }}{% endif %}">Hausübungen automatisch
+      zusammenstellen</a>.</p>
 </div>
 {% endblock content %}
