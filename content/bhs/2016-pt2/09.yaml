@@ -1,0 +1,89 @@
+title: Blutgruppen
+text: |
+  Nach Karl Landsteiner unterscheidet man vier Blutgruppen: 0, A, B und AB. Diese kommen in Österreich annähernd mit folgender relativer Häufigkeit vor:
+
+  | Blutgruppe | 0 | A | B | AB |
+  |:---|:---:|:---:|:---:|:---:|
+  | relative Häufigkeit | 37 % | 41 % | 15 % | 7 % |
+figures:
+  kreis: {page: 15, box: [172, 302, 468, 602]}
+  loesung-kreis: {from: LO, page: 16, box: [258, 264, 378, 384]}
+  baum: {page: 16, box: [76, 152, 558, 356]}
+  loesung-baum: {from: LO, page: 16, box: [76, 476, 558, 682]}
+items:
+  - id: a1
+    text: Die Verteilung der Blutgruppen in Österreich soll in einem Kreisdiagramm dargestellt werden.
+    prompt: Berechnen Sie die Winkel der jeweiligen Sektoren.
+    type: number
+    sentence: |
+      Blutgruppe 0: __1__°
+      Blutgruppe A: __2__°
+      Blutgruppe B: __3__°
+      Blutgruppe AB: __4__°
+    correct: [133..133.2, 147.6..148, 54, 25..25.2]
+    solution: |
+      Blutgruppe 0: $\dfrac{37}{100} \cdot 360° = 133,2°$
+
+      Blutgruppe A: $\dfrac{41}{100} \cdot 360° = 147,6°$
+
+      Blutgruppe B: $\dfrac{15}{100} \cdot 360° = 54°$
+
+      Blutgruppe AB: $360° - 133,2° - 147,6° - 54° = 25,2°$
+    topic: "5.1"
+    suggested: [topic, range]
+  - id: a2
+    prompt: |
+      Zeichnen Sie die Sektoren in den nachstehenden Kreis ein.
+
+      ![Leerer Kreis mit markiertem Mittelpunkt.](fig:kreis)
+    type: self_assessed
+    solution: "![Kreisdiagramm mit vier Sektoren. Im Uhrzeigersinn, von der senkrechten Linie nach oben aus: 0, etwas mehr als ein Drittel des Kreises; A, der größte Sektor; B, etwa ein Siebtel des Kreises; AB, der kleinste Sektor.](fig:loesung-kreis)"
+    topic: "5.1"
+    suggested: [topic]
+  - id: b1
+    prompt: Berechnen Sie, mit welcher Wahrscheinlichkeit in einer Zufallsstichprobe von 25 Personen in Österreich mindestens 9 Personen die Blutgruppe 0 haben.
+    type: number
+    sentence: __1__
+    correct: [0.615..0.62]
+    solution: |
+      $X$ … Anzahl der Personen mit Blutgruppe 0
+
+      Binomialverteilung: $n = 25$, $p = 0,37$
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 9) = 1 - P(X \leq 8) = 0,61524... \approx 61,52\ \%$
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Zusätzlich wird je nach Vorliegen eines bestimmten Antigens noch zwischen *Rhesus-positiv* und *Rhesus-negativ* unterschieden. 85 % aller Personen in Österreich sind Rhesus-positiv, alle anderen Rhesus-negativ, wobei die Verteilung bei allen Blutgruppen gleich ist.
+
+      Im nachstehenden Baumdiagramm sind alle möglichen Fälle für Blutgruppen mit ihrem Rhesusfaktor aufgelistet.
+
+      ![Zweistufiges Baumdiagramm mit unbeschrifteten Pfeilen. Erste Stufe, von links nach rechts: Blutgruppe 0, Blutgruppe A, Blutgruppe B, Blutgruppe AB. Zweite Stufe, jeweils nach jeder Blutgruppe: links Rhesus-positiv, rechts Rhesus-negativ. Vier Pfeile sind fett und nicht strichliert: vom Anfangspunkt zu Blutgruppe A und weiter zu Rhesus-positiv sowie vom Anfangspunkt zu Blutgruppe AB und weiter zu Rhesus-positiv. Alle anderen Pfeile sind strichliert.](fig:baum)
+    prompt: Vervollständigen Sie das obige Baumdiagramm, indem Sie die Pfeile mit den jeweiligen Wahrscheinlichkeiten beschriften.
+    type: number
+    sentence: |
+      Pfeile oben, von links nach rechts: __1__, __2__, __3__, __4__
+      Pfeile unten nach Blutgruppe 0, von links nach rechts: __5__, __6__
+      Pfeile unten nach Blutgruppe A, von links nach rechts: __7__, __8__
+      Pfeile unten nach Blutgruppe B, von links nach rechts: __9__, __10__
+      Pfeile unten nach Blutgruppe AB, von links nach rechts: __11__, __12__
+    correct: [0.37, 0.41, 0.15, 0.07, 0.85, 0.15, 0.85, 0.15, 0.85, 0.15, 0.85, 0.15]
+    solution: "![Vollständig beschriftetes Baumdiagramm. Erste Stufe: Blutgruppe 0 mit 0,37, Blutgruppe A mit 0,41, Blutgruppe B mit 0,15, Blutgruppe AB mit 0,07. Zweite Stufe, nach jeder Blutgruppe: Rhesus-positiv mit 0,85, Rhesus-negativ mit 0,15.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person in Österreich die Blutgruppe B Rhesus-negativ hat.
+    type: number
+    sentence: __1__
+    correct: [0.0225]
+    solution: $P($„Blutgruppe B Rhesus-negativ“$) = 0,15 \cdot 0,15 = 0,0225 = 2,25\ \%$
+    topic: "5.4"
+    suggested: [topic]
+  - id: c3
+    prompt: Beschreiben Sie, welches Ereignis durch die beiden fett gezeichneten (nicht strichlierten) Pfade angegeben wird.
+    type: self_assessed
+    solution: Es wird das Ereignis beschrieben, dass eine (zufällig ausgewählte) Person Blutgruppe A oder AB hat und Rhesus-positiv ist.
+    topic: "5.4"
+    suggested: [topic]

@@ -1,0 +1,53 @@
+title: Baseball
+figures:
+  flugbahn: {page: 5, box: [145, 178, 495, 434]}
+  loesung-tangente: {from: LO, page: 5, box: [140, 243, 495, 502]}
+items:
+  - id: a1
+    text: |
+      Die Flugbahn eines Baseballs kann näherungsweise durch den Graphen einer Funktion $f$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x in m von 0 bis 24 (Gitterlinien im Abstand von 2) und f(x) in m von 0 bis 4 (Gitterlinien im Abstand von 1). Der Graph von f ist ein nach unten geöffneter Bogen. Er beginnt im Punkt A = (0|1) und verläuft weiter durch den Punkt B = (12|4). Weitere Punkte, abgelesen etwa: (2|2), (4|2,8), (6|3,4), (8|3,8), (10|4), (14|3,8), (18|2,9), (20|2,1), (22|1,2) und (24|0).](fig:flugbahn)
+    prompt: Ermitteln Sie den Steigungswinkel der Geraden durch die Punkte $A$ und $B$.
+    type: number
+    sentence: __1__°
+    correct: [14..14.04]
+    solution: |
+      Steigung $k$ der Geraden durch die Punkte $A$ und $B$:
+      $k = \dfrac{3}{12} = \dfrac{1}{4}$
+
+      Steigungswinkel $\alpha$:
+      $\alpha = \arctan(k) = 14,036...° \approx 14,04°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: a2
+    text: Es soll diejenige Stelle $x_0$ ermittelt werden, an der die Steigung der Tangente an den Graphen von $f$ gleich der Steigung der Geraden durch die Punkte $A$ und $B$ ist.
+    prompt: Veranschaulichen Sie in der obigen Abbildung, wie man $x_0$ näherungsweise grafisch ermitteln kann.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet sind die Gerade durch A und B sowie eine dazu parallele Gerade, die den Graphen von f berührt. Vom Berührpunkt führt eine strichlierte senkrechte Linie zur x-Achse; dort ist bei etwa 6 die Stelle x₀ markiert.](fig:loesung-tangente)"
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: Ein Baseball-Verein überlegt, Fan-Shirts über eine Online-Plattform zu vertreiben. Die Kosten für die Herstellung eines T-Shirts belaufen sich auf € 6,40. Für Betreuung und Servermiete der Online-Plattform sind monatlich € 570 zu zahlen.
+    prompt: |
+      Stellen Sie die zugehörige lineare Kostenfunktion $K$ auf.
+
+      $x$ … Anzahl der T-Shirts
+      $K(x)$ … monatliche Kosten bei $x$ T-Shirts in Euro (€)
+    type: self_assessed
+    solution: $K(x) = 6,4 \cdot x + 570$
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    text: Man rechnet damit, dass 75 T-Shirts pro Monat produziert und auch verkauft werden.
+    prompt: Bestimmen Sie denjenigen Verkaufspreis pro Stück, ab dem die T-Shirts ohne Verlust verkauft werden können.
+    type: number
+    sentence: € __1__
+    correct: [14]
+    solution: |
+      $K(75) = 6,4 \cdot 75 + 570 = 1\,050$
+      $\dfrac{1\,050}{75} = 14$
+
+      Die T-Shirts können ab einem Verkaufspreis von € 14 pro Stück ohne Verlust verkauft werden.
+    topic: "3.2"
+    suggested: [topic]

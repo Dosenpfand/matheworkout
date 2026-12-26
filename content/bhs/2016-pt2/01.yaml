@@ -1,0 +1,63 @@
+title: Brennofen
+text: |
+  Bei einem Keramik-Produzenten werden Krüge hergestellt. Sobald ein Krug aus dem Brennofen genommen wird, beginnt er abzukühlen. Der Temperaturverlauf lässt sich durch die Funktion $T$ beschreiben:
+
+  $T(t) = 20 + 780 \cdot e^{-k \cdot t}$
+
+  $t$ … Zeit seit der Entnahme aus dem Brennofen in Stunden (h)
+  $T(t)$ … Temperatur des Kruges zur Zeit $t$ in Grad Celsius (°C)
+  $k$ … Konstante
+figures:
+  temperatur: {page: 4, box: [160, 392, 460, 636]}
+  loesung-tangente: {from: LO, page: 4, box: [145, 262, 505, 576]}
+items:
+  - id: a1
+    text: Ein Krug hat 2 Stunden nach der Entnahme aus dem Brennofen eine Temperatur von 80 °C.
+    prompt: Berechnen Sie die Temperatur des Kruges 5 Stunden nach der Entnahme aus dem Brennofen.
+    type: number
+    sentence: __1__ °C
+    correct: [21..21.3]
+    solution: |
+      $80 = 20 + 780 \cdot e^{-k \cdot 2}$
+
+      Lösung mittels Technologieeinsatz: $k = \dfrac{1}{2} \cdot \ln(13) = 1,2824...$
+
+      $T(5) = 21,2... \approx 21$
+
+      Die Temperatur des Kruges beträgt 5 Stunden nach der Entnahme aus dem Brennofen rund 21 °C.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der Graph der Funktion $T$ ist in der nachstehenden Abbildung dargestellt:
+
+      ![Diagramm mit der Zeit in h von 0 bis 3 (Gitterlinien im Abstand von 0,5) und der Temperatur in °C von 0 bis 800 (Gitterlinien im Abstand von 100). Der Graph von T ist eine gekrümmte, fallende Linie. Abgelesen etwa: 800 bei 0 h, 430 bei 0,5 h, 240 bei 1 h, 130 bei 1,5 h, 80 bei 2 h, 50 bei 2,5 h und 40 bei 3 h.](fig:temperatur)
+    prompt: Skizzieren Sie in der obigen Abbildung diejenige Tangente an den Funktionsgraphen, deren Ordinatenabschnitt (Achsenabschnitt auf der vertikalen Achse) 600 beträgt.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist eine fallende Gerade, die die vertikale Achse bei 600 schneidet, den Graphen von T bei etwa 0,75 h und 310 °C berührt und die Zeitachse bei etwa 1,6 h schneidet.](fig:loesung-tangente)"
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Beschreiben Sie, was mit dem folgenden Ausdruck im gegebenen Sachzusammenhang berechnet wird:
+
+      $\dfrac{T(3) - T(1)}{2}$
+    type: self_assessed
+    solution: Damit berechnet man die mittlere Änderungsrate der Temperatur im Zeitintervall $[1; 3]$.
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ihnen wird folgende fehlerhafte Berechnung der Ableitungsfunktion $T'$ vorgelegt:
+
+      $T'(t) = 780 \cdot e^{-k \cdot t}$
+    prompt: Geben Sie an, welche Ableitungsregel hier vermutlich verletzt wurde.
+    type: self_assessed
+    solution: |
+      Die Kettenregel wurde nicht angewendet.
+
+      *oder:*
+
+      Die innere Ableitung wurde nicht berücksichtigt.
+    topic: "4.3"
+    suggested: [topic]

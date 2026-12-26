@@ -1,0 +1,123 @@
+title: Angry Birds
+text: Im Computerspiel *Angry Birds* muss man mithilfe einer Schleuder Schweine treffen. Als Wurfgeschoße stehen verschiedene Vögel zur Verfügung. Einige dieser Vögel haben besondere Funktionen, die durch einen Mausklick ausgelöst werden können. Koordinaten bzw. Abstände sind im Folgenden in Längeneinheiten (LE) angegeben.
+figures:
+  loesung-flugbahn: {from: LO, page: 12, box: [168, 362, 474, 702]}
+  geschwindigkeit: {page: 13, box: [212, 264, 410, 446]}
+items:
+  - id: a1
+    text: |
+      Die Flugparabel des Vogels *Red* bei einem Wurf kann durch den Graphen der Funktion $f$ beschrieben werden:
+
+      $f(x) = -0,1 \cdot x^2 + 0,9 \cdot x + 1 \quad$ mit $\quad x \geq 0$
+
+      $x$ … horizontale Entfernung vom Abschusspunkt in Längeneinheiten (LE)
+      $f(x)$ … Flughöhe des Vogels über dem horizontalen Boden an der Stelle $x$ in LE
+
+      Red trifft kein Schwein und prallt auf den Boden auf.
+    prompt: Berechnen Sie, in welcher horizontalen Entfernung vom Abschusspunkt der Vogel auf dem Boden aufprallt.
+    type: number
+    sentence: __1__ LE
+    correct: [10]
+    solution: |
+      $-0,1 \cdot x^2 + 0,9 \cdot x + 1 = 0$
+
+      Lösung der Gleichung mittels Technologieeinsatz:
+      ($x_1 = -1$)
+      $x_2 = 10$
+
+      Der Vogel prallt in einer horizontalen Entfernung von 10 LE auf den Boden auf.
+    topic: "2.9"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Flugbahn des Vogels *Chuck* kann zu Beginn durch den Graphen der Funktion $g$ beschrieben werden:
+
+      $g(x) = -0,5 \cdot x^2 + 5 \cdot x + 3 \quad$ mit $\quad x \geq 0$
+
+      $x$ … horizontale Entfernung vom Abschusspunkt in LE
+      $g(x)$ … Flughöhe des Vogels über dem horizontalen Boden an der Stelle $x$ in LE
+
+      Der Spieler löst in 3 LE horizontaler Entfernung vom Abschusspunkt durch einen Mausklick eine Spezialfunktion aus. Der Vogel bewegt sich ab diesem Punkt bis zu einer horizontalen Entfernung von 5 LE vom Abschusspunkt entlang der Tangente an den gegebenen Funktionsgraphen.
+    prompt: Ermitteln Sie eine Gleichung der Tangente im Punkt $P = (3|g(3))$.
+    type: self_assessed
+    solution: |
+      $g(3) = 13,5$
+      $g'(x) = -x + 5 \quad \Rightarrow \quad g'(3) = 2$
+      $13,5 = 2 \cdot 3 + d \quad \Rightarrow \quad d = 7,5$
+
+      Tangentengleichung: $y = 2 \cdot x + 7,5$
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Veranschaulichen Sie die Flugbahn von Chuck vom Abschusspunkt bis zu einer horizontalen Entfernung von 5 LE vom Abschusspunkt mithilfe einer geeigneten Grafik.
+    type: self_assessed
+    solution: |
+      ![Koordinatensystem mit x in LE von 0 bis 5 und g(x) in LE von 0 bis 20. Von x = 0 bis x = 3 ist der Graph von g eingezeichnet: eine gekrümmte, steigende Linie von (0|3) bis (3|13,5). Von x = 3 bis x = 5 schließt ohne Knick die Tangente an: eine gerade, steigende Linie von (3|13,5) bis (5|17,5).](fig:loesung-flugbahn)
+
+      *Für* $0 \leq x \leq 3$ *Graph von* $g$, *für* $3 \leq x \leq 5$ *Tangente.*
+    topic: "3.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Flugbahn des Vogels *Matilda* kann durch den Graphen einer Polynomfunktion 3. Grades beschrieben werden.
+      Der Funktionsgraph schneidet die vertikale Achse bei 12. Er verläuft durch die Punkte $A = (1|16)$ und $B = (5|32)$. $A$ ist ein Hochpunkt des Funktionsgraphen.
+    prompt: Stellen Sie mithilfe der angegebenen Informationen ein Gleichungssystem auf, mit dem die Koeffizienten dieser Polynomfunktion berechnet werden können.
+    points: 2
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$
+      $f'(x) = 3a \cdot x^2 + 2b \cdot x + c$
+
+      I: $f(0) = 12$
+      II: $f(1) = 16$
+      III: $f(5) = 32$
+      IV: $f'(1) = 0$
+
+      *Ein Punkt für das richtige Aufstellen der Gleichungen mithilfe der Koordinaten der Punkte, ein Punkt für das richtige Aufstellen der Gleichung mithilfe der 1. Ableitung.*
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: d1
+    text: |
+      Bei einem anderen Angriff durch den Vogel Matilda kann die Flugbahn durch den Graphen der Funktion $h$ beschrieben werden.
+
+      $h(x) = x^3 - 6 \cdot x^2 + 7 \cdot x + 8 \quad$ mit $\quad x \geq 0$
+
+      $x$ … horizontale Entfernung vom Abschusspunkt in LE
+      $h(x)$ … Flughöhe des Vogels über dem horizontalen Boden an der Stelle $x$ in LE
+
+      Ein Schwein befindet sich im Punkt $P = (5|20)$.
+    prompt: Berechnen Sie den Abstand des Schweins vom Abschusspunkt.
+    type: number
+    sentence: __1__ LE
+    correct: [13]
+    solution: |
+      Koordinaten des Abschusspunkts: $A = (0|8)$
+      Position des Schweins: $P = (5|20)$
+
+      $\sqrt{5^2 + (20 - 8)^2} = 13$
+
+      Der Abstand des Schweins vom Abschusspunkt beträgt 13 LE.
+    topic: "2.12"
+    suggested: [topic]
+  - id: d2
+    prompt: Überprüfen Sie nachweislich, ob der Punkt $P$ auf Matildas Flugbahn liegt.
+    type: self_assessed
+    solution: |
+      $h(5) = 18$
+
+      Der Punkt $P$ liegt nicht auf Matildas Flugbahn.
+    topic: "3.4"
+    suggested: [topic]
+  - id: e1
+    text: |
+      Die nachstehende Grafik stellt das Geschwindigkeit-Zeit-Diagramm eines Vogels bei einem Wurf dar.
+
+      ![Diagramm mit der Zeit in s von 0 bis 4, beschriftet im Abstand von 0,5, und der Geschwindigkeit in LE/s ohne Zahlen. Der Graph ist nach oben gekrümmt: Er fällt von 0 s bis 1 s und steigt danach immer steiler an. Die Fläche zwischen dem Graphen und der Zeitachse ist von 1,5 s bis 2,5 s schraffiert.](fig:geschwindigkeit)
+    prompt: Beschreiben Sie die Bedeutung der in der Grafik eingezeichneten Fläche im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      Die Fläche unter dem Graphen der Geschwindigkeitsfunktion beschreibt den vom Vogel zurückgelegten Weg im Zeitintervall [1,5 s; 2,5 s] nach dem Abschuss.
+
+      *Die Beschreibung muss auf das Zeitintervall [1,5 s; 2,5 s] Bezug nehmen.*
+    topic: "4.8"
+    suggested: [topic]

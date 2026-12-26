@@ -1,0 +1,53 @@
+title: Statuen und Skulpturen
+figures:
+  denkmal: {page: 14, box: [184, 186, 434, 371]}
+  loesung-denkmal: {from: LO, page: 14, box: [144, 166, 484, 422]}
+  sehwinkel: {page: 14, box: [134, 486, 472, 664]}
+  loesung-sehwinkel: {from: LO, page: 15, box: [120, 48, 516, 254]}
+items:
+  - id: a1
+    text: |
+      Das Maria-Theresien-Denkmal in Wien wird vermessen. Es werden die Höhenwinkel $\alpha = 45,38°$ und $\beta = 38,19°$ gemessen. Weiters ist die in der nachstehenden Abbildung eingetragene Länge bekannt.
+
+      ![Umriss eines Denkmals, das auf einem flachen Sockel steht. Von einem Punkt links auf der waagrechten Oberkante des Sockels führen zwei Linien schräg nach rechts oben zu zwei Punkten der Statue, die senkrecht übereinander liegen. Der Winkel α liegt zwischen der Oberkante des Sockels und der Linie zum oberen Punkt, der Winkel β zwischen der Oberkante des Sockels und der Linie zum unteren Punkt. Der senkrechte Abstand zwischen dem oberen und dem unteren Punkt beträgt 3,40 m. Mit x ist der senkrechte Abstand zwischen dem unteren Punkt und der Oberkante des Sockels bezeichnet.](fig:denkmal)
+
+      *Abbildung nicht maßstabgetreu!*
+    prompt: Berechnen Sie die in der obigen Abbildung mit $x$ bezeichnete Länge.
+    points: 2
+    type: number
+    sentence: $x =$ __1__ m
+    correct: [11.75..11.81]
+    solution: |
+      ![Dieselbe Skizze mit zusätzlichen Beschriftungen: Die Linie zum unteren Punkt hat die Länge z. Der Winkel zwischen den beiden schrägen Linien ist α − β. Der Winkel γ liegt beim oberen Punkt zwischen der schrägen Linie und der Senkrechten.](fig:loesung-denkmal)
+
+      $\gamma = 90° - \alpha = 44,62°$
+      $\alpha - \beta = 7,19°$
+
+      $\dfrac{z}{\sin(44,62°)} = \dfrac{3,4}{\sin(7,19°)}$
+      $z = 19,08...$
+
+      $\sin(38,19°) = \dfrac{x}{19,08...}$
+      $x = 11,797...$
+
+      Die Länge $x$ beträgt rund 11,80 m.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Eine Fotografin möchte eine auf einem Sockel stehende Skulptur unter dem größtmöglichen Sehwinkel fotografieren. Folgende Abbildung gibt zu jeder horizontalen Entfernung $x$ zur Skulptur im Intervall $[1; 14]$ den Sehwinkel $\varphi$ an:
+
+      ![Diagramm mit der horizontalen Entfernung x in m von 0 bis 14, beschriftet im Abstand von 2, und dem Sehwinkel φ in rad von 0 bis 0,8, beschriftet im Abstand von 0,2. Der Graph ist eine gekrümmte Linie von x = 1 bis x = 14, die zuerst steigt und danach fällt. Abgelesen etwa: (1|0,44), (2|0,6), (4|0,6), (6|0,5), (8|0,42), (10|0,36), (12|0,31) und (14|0,27).](fig:sehwinkel)
+    prompt: Kennzeichnen Sie in der obigen Abbildung die horizontale Entfernung mit dem größtmöglichen Sehwinkel.
+    type: self_assessed
+    solution: "![Vom höchsten Punkt des Graphen führt eine strichlierte senkrechte Linie zur waagrechten Achse. Die horizontale Entfernung mit dem größtmöglichen Sehwinkel ist dort bei etwa 2,7 m markiert.](fig:loesung-sehwinkel)"
+    topic: "4.4"
+    suggested: [topic]
+  - id: b2
+    prompt: Dokumentieren Sie in Worten, wie man vorgehen muss, um diese horizontale Entfernung mithilfe der Differenzialrechnung zu berechnen, wenn eine Gleichung der Funktion mit dem dargestellten Graphen bekannt ist.
+    type: self_assessed
+    solution: |
+      Es muss die Maximumstelle der Funktion ermittelt werden. Daher bildet man die 1. Ableitung und berechnet deren Nullstellen. Diejenige Nullstelle, die im dargestellten Bereich liegt, ist die gesuchte Extremstelle.
+
+      *Dass es nur eine solche Nullstelle im dargestellten Bereich gibt, geht aus dem Graphen hervor.*
+    topic: "4.4"
+    suggested: [topic]

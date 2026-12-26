@@ -1,0 +1,68 @@
+title: Lieblingsspielformen
+text: |
+  Eine Gruppe von Kindergartenkindern wurde nach ihren Lieblingsspielformen befragt.
+  Zur Auswahl standen: Konstruktionsspiele, Bewegungsspiele und Regelspiele. Dabei waren Mehrfachnennungen möglich. Das Ergebnis kann man der nachstehenden Tabelle entnehmen.
+
+  | Lieblingsspielform | Anzahl der Nennungen |
+  |:---:|:---:|
+  | Konstruktionsspiele ($K$) | 7 |
+  | Bewegungsspiele ($B$) | 14 |
+  | Regelspiele ($R$) | 7 |
+
+  *Tabelle 1*
+
+  Einige dieser Kinder haben sich für genau 2 Spielformen entschieden.
+
+  | Lieblingsspielform | Anzahl der Nennungen |
+  |:---:|:---:|
+  | Konstruktionsspiele und Bewegungsspiele | 3 |
+  | Konstruktionsspiele und Regelspiele | 1 |
+  | Bewegungsspiele und Regelspiele | 2 |
+
+  *Tabelle 2*
+
+  2 Kinder haben sogar alle 3 Spielformen genannt.
+figures:
+  menge: {page: 10, box: [228, 580, 412, 744]}
+  loesung-venn: {from: LO, page: 10, box: [246, 170, 388, 292]}
+  loesung-diagramm: {from: LO, page: 10, box: [118, 448, 516, 718]}
+items:
+  - id: a1
+    prompt: Veranschaulichen Sie die Ergebnisse dieser Befragung in einem Venn-Diagramm (Mengendiagramm). Tragen Sie die entsprechenden Anzahlen in das Venn-Diagramm ein.
+    type: self_assessed
+    solution: "![Venn-Diagramm aus drei einander überlappenden Mengen K, B und R. Nur K: 1; nur B: 7; nur R: 2; K und B ohne R: 3; K und R ohne B: 1; B und R ohne K: 2; alle drei: 2.](fig:loesung-venn)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie, wie viele Kinder sich insgesamt für nur eine Spielform als Lieblingsspielform entschieden haben.
+    type: number
+    sentence: __1__ Kinder
+    correct: [10]
+    solution: |
+      Dem Diagramm zu entnehmen: $1 + 7 + 2 = 10$
+
+      10 Kinder haben sich für eine einzige Spielform als Lieblingsspielform entschieden.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im nachstehenden Venn-Diagramm ist eine bestimmte Menge grau hervorgehoben.
+
+      ![Venn-Diagramm aus drei einander überlappenden Kreisen K (links oben), B (rechts) und R (unten). Grau sind vier Teilbereiche: der Teilbereich nur in K, der Teilbereich nur in B, der gemeinsame Teilbereich von K und B außerhalb von R und der gemeinsame Teilbereich von B und R außerhalb von K. Weiß sind drei Teilbereiche: der Teilbereich nur in R, der gemeinsame Teilbereich von K und R außerhalb von B und der gemeinsame Teilbereich aller drei Kreise.](fig:menge)
+    prompt: "Geben Sie die grau hervorgehobene Menge des obigen Mengendiagramms mithilfe der Mengensymbolik (Mengenoperationen: Vereinigung, Durchschnitt, Differenz) an."
+    type: self_assessed
+    solution: $(K \cup B) \backslash (K \cap R)$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Beschreiben Sie die grau hervorgehobene Menge im gegebenen Sachzusammenhang in Worten.
+    type: self_assessed
+    solution: Die hervorgehobene Menge ist die Menge aller Kinder, die Bewegungsspiele oder Konstruktionsspiele als Lieblingsspielform genannt haben, ohne die Kinder, die sowohl Konstruktionsspiele als auch Regelspiele als Lieblingsspielform genannt haben.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: c1
+    prompt: Erstellen Sie mithilfe von Tabelle 1 ein Säulen- oder ein Balkendiagramm mit den absoluten Häufigkeiten der Nennung von Konstruktionsspielen, Bewegungsspielen und Regelspielen.
+    type: self_assessed
+    solution: "![Säulendiagramm mit der Anzahl der Nennungen von 0 bis 16 auf der senkrechten Achse. Konstruktionsspiele: 7, Bewegungsspiele: 14, Regelspiele: 7.](fig:loesung-diagramm)"
+    topic: "5.1"
+    suggested: [topic]

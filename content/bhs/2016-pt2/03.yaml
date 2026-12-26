@@ -1,0 +1,98 @@
+title: Riesen-Pizza
+text: |
+  In den USA wird die Größe einer Pizza durch ihren Durchmesser (in Inches) angegeben.
+  Im Folgenden werden Pizzen immer als kreisrund angenommen.
+figures:
+  boxplot: {page: 6, box: [120, 226, 500, 322]}
+  verteilungsfunktion: {page: 7, box: [155, 168, 492, 454]}
+  loesung-verteilungsfunktion: {from: LO, page: 7, box: [158, 137, 492, 474]}
+items:
+  - id: a1
+    text: |
+      Bei „30-Inch-Pizzen“ verschiedener Lieferanten wurde der tatsächliche Durchmesser bestimmt. Die Messergebnisse sind im folgenden Boxplot zusammengefasst:
+
+      ![Boxplot über einer Achse für den Durchmesser in Inches von 28 bis 31, beschriftet im Abstand von 0,5. Minimum 28, unteres Quartil 29,5, Median 30, oberes Quartil 30,5, Maximum 31.](fig:boxplot)
+    prompt: Lesen Sie die Spannweite ab.
+    type: number
+    sentence: __1__ Inch
+    correct: [3]
+    solution: "Spannweite: 3 Inch"
+    topic: "5.2"
+    suggested: [topic]
+  - id: a2
+    text: Irrtümlich wurde beim Erfassen der Messwerte bei einer Pizza statt eines Durchmessers von 28,5 Inch ein Durchmesser von 29 Inch notiert.
+    prompt: Erklären Sie, warum dieser Fehler den Boxplot nicht beeinflusst.
+    type: self_assessed
+    solution: Sowohl der falsche als auch der korrekte Wert liegen zwischen dem Minimum und dem ersten Quartil. Daher verändert dieser Fehler weder das Minimum noch das erste Quartil und beeinflusst den Boxplot nicht.
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    prompt: Zeigen Sie allgemein, dass der Flächeninhalt einer (kreisrunden) Pizza vervierfacht wird, wenn ihr Durchmesser verdoppelt wird.
+    type: self_assessed
+    solution: |
+      Flächeninhalt eines Kreises mit Durchmesser $d$: $A_d = \dfrac{d^2}{4} \cdot \pi$
+
+      Flächeninhalt eines Kreises mit Durchmesser $2d$: $A_{2d} = \dfrac{4d^2}{4} \cdot \pi = d^2 \cdot \pi = 4 \cdot A_d$
+
+      *Ein Nachweis mit konkreten Zahlenwerten für die Durchmesser ist nicht ausreichend.*
+    topic: "2.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für eine bestimmte Pizzasorte wird der Preis pro Flächeneinheit in Abhängigkeit vom Durchmesser modellhaft durch folgende quadratische Funktion $P$ beschrieben:
+
+      $P(d) = 0,0003 \cdot d^2 - 0,015 \cdot d + 0,2619 \quad$ mit $\quad 8 \leq d \leq 30$
+
+      $d$ … Durchmesser der Pizza in Inches
+      $P(d)$ … Preis pro Flächeneinheit einer Pizza mit Durchmesser $d$ in US-Dollar
+    prompt: Ermitteln Sie, für welchen Durchmesser der Preis pro Flächeneinheit am geringsten ist.
+    type: number
+    sentence: __1__ Inch
+    correct: [25]
+    solution: |
+      $P'(d) = 0,0006 \cdot d - 0,015$
+      $P'(d) = 0 \quad \Rightarrow \quad d = 25$
+
+      Die Pizza mit dem geringsten Preis pro Flächeneinheit hat einen Durchmesser von 25 Inch.
+
+      *Der Nachweis, dass es sich bei der Extremstelle um eine Minimumstelle handelt, ist nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie, wie viel diese Pizza kostet.
+    type: number
+    sentence: __1__ US-Dollar
+    correct: [36.5..36.6]
+    solution: |
+      $P(25) = 0,0744$
+
+      $P(25) \cdot \left(\dfrac{25}{2}\right)^2 \cdot \pi = 36,521...$
+
+      Gemäß diesem Modell kostet diese Pizza 36,52 US-Dollar.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: d1
+    text: Die Durchmesser von „16-Inch-Pizzen“ eines bestimmten Lieferanten sind annähernd normalverteilt mit einem Erwartungswert $\mu = 16$ Inch und einer Standardabweichung $\sigma = 0,3$ Inch.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Pizza einen Durchmesser von mindestens 16,2 Inch hat.
+    type: number
+    sentence: __1__
+    correct: [0.25..0.253]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 16,2) = 0,2524...$
+
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Pizza einen Durchmesser von mindestens 16,2 Inch hat, beträgt rund 25,2 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: d2
+    prompt: |
+      Skizzieren Sie den Graphen der Verteilungsfunktion dieser Normalverteilung in der nachstehenden Abbildung.
+
+      ![Leeres Koordinatensystem; waagrecht der Durchmesser in Inches von 15 bis 17, beschriftet im Abstand von 0,5, senkrecht die Wahrscheinlichkeit von 0 bis 1, beschriftet im Abstand von 0,1. Strichlierte Hilfslinien verlaufen waagrecht bei 0,5 und bei 1 sowie senkrecht bei 16.](fig:verteilungsfunktion)
+    type: self_assessed
+    solution: |
+      ![Eingezeichnet ist eine s-förmige, steigende Kurve. Sie beginnt bei 15 nahe 0, verläuft durch den Punkt (16|0,5) und nähert sich bis 17 dem Wert 1. Weitere Punkte, abgelesen etwa: (15,6|0,1), (15,8|0,25), (16,2|0,75) und (16,4|0,9).](fig:loesung-verteilungsfunktion)
+
+      *Charakteristischer Funktionsverlauf und Funktionswert an der Stelle* $\mu$ *richtig eingezeichnet.*
+    topic: "5.6"
+    suggested: [topic]

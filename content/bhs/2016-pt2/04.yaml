@@ -1,0 +1,67 @@
+title: Teilchenbeschleuniger
+text: Am Forschungsinstitut CERN wird mithilfe moderner Teilchenbeschleuniger physikalische Grundlagenforschung betrieben. In einem Teilchenbeschleuniger werden elektrisch geladene Teilchen auf hohe Geschwindigkeiten beschleunigt.
+items:
+  - id: a1
+    text: Die Teilchen bewegen sich in einem ringförmigen Tunnel nahezu mit Lichtgeschwindigkeit. Sie machen dabei in einer Sekunde $a$ Umläufe und legen in dieser Zeit rund $3 \cdot 10^8$ m zurück.
+    prompt: |
+      Erstellen Sie eine Formel für die Berechnung der Länge $u$ eines Umlaufs in Kilometern.
+
+      $u =$ ?
+    type: self_assessed
+    solution: $u = \dfrac{3 \cdot 10^8}{a \cdot 10^3}$
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Wenn Teilchen im Teilchenbeschleuniger kollidieren, können neue Teilchen entstehen.
+
+      Die Wahrscheinlichkeit, dass bei einer Kollision ein Teilchen eines bestimmten Typs entsteht, beträgt 3,4 %.
+
+      Die Wahrscheinlichkeit für ein Ereignis $E$ wird mit $P(E) = \dbinom{500}{2} \cdot 0,034^2 \cdot (1 - 0,034)^{498}$ berechnet.
+    prompt: Beschreiben Sie im gegebenen Sachzusammenhang ein Ereignis, dessen Wahrscheinlichkeit so berechnet wird.
+    type: self_assessed
+    solution: Es wird die Wahrscheinlichkeit berechnet, dass bei 500 Kollisionen genau 2 Teilchen dieses Typs entstehen.
+    topic: "5.5"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, wie viele dieser Teilchen im Mittel entstehen, wenn 1 000 Kollisionen stattfinden.
+    type: number
+    sentence: __1__ Teilchen
+    correct: [34]
+    solution: |
+      $1\,000 \cdot 0,034 = 34$
+
+      Bei 1 000 Kollisionen entstehen im Mittel 34 Teilchen dieses Typs.
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Zentrum eines Atoms befindet sich der Atomkern. Vereinfacht können sowohl der Atomkern als auch das gesamte Atom als kugelförmig angenommen werden.
+      In einer Broschüre wird beschrieben, wie klein ein Atomkern im Vergleich zum gesamten Atom ist: „Hätte ein Atomkern 1 cm Durchmesser, so wäre der Durchmesser des gesamten Atoms 100 m.“
+    prompt: Berechnen Sie den Durchmesser eines Atoms, wenn der Durchmesser des Atomkerns $10^{-14}$ m beträgt.
+    type: number
+    sentence: __1__ m
+    correct: [0.0000000001]
+    solution: |
+      $\dfrac{100}{0,01} = \dfrac{d}{10^{-14}} \quad \Rightarrow \quad d = 10^{-10}$
+
+      Der Durchmesser des Atoms beträgt $10^{-10}$ m.
+    topic: "1.3"
+    suggested: [topic]
+  - id: c2
+    text: "Jemand liest die Broschüre und behauptet: „Das Volumen des Atomkerns macht dann 0,01 % des Gesamtvolumens eines Atoms aus.“"
+    prompt: Begründen Sie, warum diese Behauptung falsch ist.
+    type: self_assessed
+    solution: |
+      Das Verhältnis der Durchmesser beträgt $1 : 10^4$.
+      Bei der Berechnung des Volumens tritt die dritte Potenz des Durchmessers auf. Das Verhältnis der Volumina beträgt daher $1 : 10^{12}$. 0,01 % entsprechen dem Verhältnis $1 : 10^4$.
+
+      *oder:*
+
+      rechnerisch:
+
+      $\dfrac{V_\text{Atomkern}}{V_\text{Atom}} = \dfrac{\frac{\pi}{6} \cdot (10^{-14})^3}{\frac{\pi}{6} \cdot (10^{-10})^3} = 10^{-12}$
+
+      Das Verhältnis der Volumina beträgt daher $1 : 10^{12}$. 0,01 % entsprechen dem Verhältnis $1 : 10^4$.
+    topic: "2.6"
+    suggested: [topic]
