@@ -1,12 +1,12 @@
 use async_trait::async_trait;
 use chrono::{offset::Local, Duration};
 use loco_rs::{auth::session::SessionUser, hash, prelude::*};
-use sea_orm::{FromQueryResult, QueryOrder, TransactionTrait};
+use sea_orm::{Condition, FromQueryResult, QueryOrder, TransactionTrait};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 pub use super::_entities::users::{self, ActiveModel, Entity, Model};
-use super::{answers, select, simulations, user_achievements};
+use super::{answers, duels, select, simulations, user_achievements};
 
 pub const RESET_TOKEN_EXPIRATION_MIN: i64 = 60;
 /// Imported students choose their password within this time.
@@ -319,7 +319,7 @@ impl Model {
         select(db, sql, values).await
     }
 
-    /// Forgets all answers, exams in Matura mode and achievements.
+    /// Forgets all answers, exams in Matura mode, duels and achievements.
     ///
     /// # Errors
     /// When a query fails.
@@ -331,6 +331,15 @@ impl Model {
             .await?;
         simulations::Entity::delete_many()
             .filter(simulations::Column::UserId.eq(self.id))
+            .exec(&txn)
+            .await?;
+        // For the other one they are gone as well.
+        duels::Entity::delete_many()
+            .filter(
+                Condition::any()
+                    .add(duels::Column::UserId.eq(self.id))
+                    .add(duels::Column::OpponentId.eq(self.id)),
+            )
             .exec(&txn)
             .await?;
         user_achievements::Entity::delete_many()

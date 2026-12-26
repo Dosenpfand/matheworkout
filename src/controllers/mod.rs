@@ -4,6 +4,7 @@ pub mod assignments;
 pub mod auth;
 pub mod browse;
 pub mod class_exams;
+pub mod duels;
 pub mod groups;
 pub mod page;
 pub mod practice;

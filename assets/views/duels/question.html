@@ -1,0 +1,4 @@
+{# The text of a question of a duel, without its answer fields. #}
+{% if round.text %}{{ round.text | safe }}{% endif %}
+{% if question.text %}{{ question.text | safe }}{% endif %}
+<div class="mt-3">{{ question.prompt | safe }}</div>

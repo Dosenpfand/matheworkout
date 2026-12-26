@@ -9,6 +9,7 @@
   <a class="panel action" href="/exams"><strong>Maturaprüfungen</strong>Aufgaben nach Prüfung üben</a>
   {% if not running %}<a class="panel action" href="/simulations"><strong>Matura-Modus</strong>Eine ganze Prüfung mit Zeit und Note</a>{% endif %}
   <a class="panel action" href="/topics"><strong>Themen</strong>Gezielt ein Gebiet üben</a>
+  <a class="panel action" href="/duels"><strong>Duell</strong>Gleichzeitig gegen jemanden antreten</a>
 </div>
 {% set has_goal = goal.days_left is not none or goal.weekly %}
 {% if has_goal or not user.can_teach %}

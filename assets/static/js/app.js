@@ -42,11 +42,18 @@ document.addEventListener("htmx:afterSettle", (event) => {
 });
 
 document.addEventListener("htmx:responseError", (event) => {
+  const { status } = event.detail.xhr;
   // Signed out in the meantime: reloading leads to the sign-in page and back.
-  if (event.detail.xhr.status === 401) location.reload();
+  if (status === 401) location.reload();
+  // The other one has called off the duel. Other errors may be gone in a second.
+  else if (event.detail.elt.matches("[data-poll]")) {
+    if (status === 404) location.href = "/duels";
+  }
   else alert("Das hat leider nicht geklappt. Bitte versuche es noch einmal.");
 });
-document.addEventListener("htmx:sendError", () => alert("Keine Verbindung. Bitte versuche es noch einmal."));
+document.addEventListener("htmx:sendError", (event) => {
+  if (!event.detail.elt.matches("[data-poll]")) alert("Keine Verbindung. Bitte versuche es noch einmal.");
+});
 
 // Left over from when videos were embedded.
 localStorage.removeItem("youtube-consent");
@@ -161,6 +168,45 @@ document.addEventListener("DOMContentLoaded", () => {
   const timer = setInterval(tick, 1000);
   tick();
   clock.classList.add("is-ready");
+});
+
+// Duels: the time for a question, or until the next one. The server decides; at the
+// end this only hands in what is there, or asks at once how it goes on.
+function startCountdowns() {
+  for (const el of document.querySelectorAll("[data-countdown]:not([data-until])")) {
+    el.dataset.until = Date.now() + Number(el.dataset.countdown);
+  }
+  for (const button of document.querySelectorAll("[data-share]")) button.hidden = !navigator.share;
+}
+function showCountdowns() {
+  for (const el of document.querySelectorAll("[data-until]")) {
+    const left = Math.max(0, Number(el.dataset.until) - Date.now());
+    const seconds = Math.ceil(left / 1000);
+    const text = seconds < 60 ? String(seconds) : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    el.querySelector("[data-countdown-text]").textContent = text;
+    const bar = el.querySelector("progress");
+    if (bar) bar.value = left;
+    el.classList.toggle("is-short", Boolean(bar) && seconds <= 10);
+    // A moment later, so that it is over on the server as well.
+    if (Date.now() < Number(el.dataset.until) + 100 || el.dataset.over) continue;
+    el.dataset.over = "yes";
+    const form = document.querySelector("form[data-duel-answer]");
+    if (form) form.requestSubmit();
+    else htmx.trigger("#duel-players", "news");
+  }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  startCountdowns();
+  if (!document.getElementById("duel")) return;
+  showCountdowns();
+  setInterval(showCountdowns, 200);
+});
+document.addEventListener("htmx:afterSettle", () => {
+  startCountdowns();
+  showCountdowns();
+});
+document.addEventListener("click", ({ target }) => {
+  if (target.matches("[data-share]")) navigator.share({ text: "Ich fordere dich zum Mathe-Duell heraus!", url: target.dataset.share }).catch(() => {});
 });
 
 document.addEventListener("submit", (event) => {

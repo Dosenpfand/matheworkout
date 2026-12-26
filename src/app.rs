@@ -58,6 +58,7 @@ impl Hooks for App {
             .add_route(controllers::admin::routes())
             .add_route(controllers::practice::routes())
             .add_route(controllers::simulations::routes())
+            .add_route(controllers::duels::routes())
             .add_route(controllers::class_exams::routes())
             .add_route(controllers::page::routes());
         // Shows solutions and writes to `content/`: never on the live site.

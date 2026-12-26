@@ -1,0 +1,5 @@
+<div tabindex="-1" data-result="{% if round.mine.correct %}correct{% else %}wrong{% endif %}">
+  {% if round.mine.correct %}<p class="verdict is-right"><span class="status is-right" aria-hidden="true">✓</span>Richtig! +{{ round.mine.points }}</p>
+  {% else %}<p class="verdict is-wrong"><span class="status is-wrong" aria-hidden="true">✕</span>Diesmal keine Punkte.</p>{% endif %}
+  <p>{{ other.name }}: {% if round.theirs.correct %}richtig, +{{ round.theirs.points }}{% else %}keine Punkte{% endif %}</p>
+</div>

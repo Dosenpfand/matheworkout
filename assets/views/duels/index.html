@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Duell – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<h1>Duell</h1>
+<p>Fordere jemanden heraus: Ihr bekommt zur selben Zeit dieselben Fragen. Wer richtig antwortet, bekommt 100 Punkte, und je schneller, desto mehr kommen dazu.</p>
+{% if open | length > 0 %}
+<section class="panel">
+  <h2>Offene Duelle</h2>
+  <ul class="list-unstyled rows-plain mb-0">{% for d in open %}<li class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span>{% if d.opponent %}Gegen {{ d.opponent }}{% else %}Einladung, noch nicht angenommen{% endif %} <span class="small text-body-secondary">{{ d.date }}</span></span>
+    <a class="btn btn-primary btn-sm" href="/duels/{{ d.id }}">{% if d.started %}Weiterspielen{% else %}Öffnen{% endif %}</a>
+  </li>{% endfor %}</ul>
+</section>
+{% endif %}
+<section class="panel">
+  <h2>Neues Duell</h2>
+  <form method="post" action="/duels">
+    <div class="row">
+      <label class="form-label col-sm-6">Fragen <select class="form-select" name="questions">{% for n in questions %}<option{% if n == 5 %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+      <label class="form-label col-sm-6">Zeit pro Frage <select class="form-select" name="seconds">{% for m in minutes %}<option value="{{ m * 60 }}"{% if m == 2 %} selected{% endif %}>{% if m == 1 %}1 Minute{% else %}{{ m }} Minuten{% endif %}</option>{% endfor %}</select></label>
+    </div>
+    <p>Danach bekommst du einen Link, den du verschicken kannst. Die Fragen kommen zufällig aus allen {{ user.school_type | upper }}-Themen. Haltet Papier und Taschenrechner bereit.</p>
+    <button class="btn btn-primary btn-lg">Duell erstellen</button>
+  </form>
+</section>
+{% if finished | length > 0 %}
+<section class="panel">
+  <h2>Deine bisherigen Duelle</h2>
+  <p>{{ won }} gewonnen, {{ lost }} verloren, {{ draw }} unentschieden</p>
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th scope="col">Gegen</th><th scope="col" class="wide-only">Datum</th><th scope="col">Punkte</th><th scope="col">Ergebnis</th></tr></thead>
+    <tbody>{% for d in finished %}<tr>
+      <td><a href="/duels/{{ d.id }}">{{ d.opponent }}</a><span class="narrow-only small text-body-secondary">{{ d.date }}</span></td>
+      <td class="wide-only">{{ d.date }}</td><td class="text-nowrap">{{ d.points }} : {{ d.opponent_points }}</td>
+      <td>{% if d.ending == "won" %}<span class="trend-up">gewonnen</span>{% elif d.ending == "lost" %}<span class="trend-down">verloren</span>{% else %}unentschieden{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock content %}

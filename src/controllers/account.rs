@@ -13,7 +13,7 @@ use serde_json::json;
 
 use crate::{
     models::{
-        answers, avatars, learning_groups, reports, simulations,
+        answers, avatars, duels, learning_groups, reports, simulations,
         user_achievements::{self, ACHIEVEMENTS},
         users::{self, ProfileParams, MIN_PASSWORD_LENGTH},
     },
@@ -238,6 +238,19 @@ async fn export(
             "answers": given,
         }));
     }
+    let mut own_duels = Vec::new();
+    for listed in duels::Model::list(&ctx.db, user.id).await? {
+        own_duels.push(json!({
+            "created_at": listed.created_at,
+            "started_at": listed.started_at,
+            "finished_at": listed.finished_at,
+            "points": listed.points,
+            "opponent_points": listed.opponent_points,
+            "answers": duels::Model::answers_of(&ctx.db, listed.id, user.id).await?.iter()
+                .map(|a| json!({ "question": a.key, "given": a.given, "correct": a.correct, "points": a.points }))
+                .collect::<Vec<_>>(),
+        }));
+    }
     let avatar = avatars::Model::find_visible(&ctx.db, &user, user.id)
         .await?
         .map(|a| format!("data:image/jpeg;base64,{}", BASE64_STANDARD.encode(a.image)));
@@ -259,6 +272,7 @@ async fn export(
             .collect::<Vec<_>>(),
         "answers": answers,
         "simulations": simulations,
+        "duels": own_duels,
         "reports": reports,
     });
     let headers = [

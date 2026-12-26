@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Duell – matheworkout{% endblock title %}
+{% block width %}container reading-width{% endblock width %}
+{% block content %}
+<noscript><p class="alert alert-warning">Für ein Duell braucht dein Browser JavaScript.</p></noscript>
+{% include "duels/state.html" %}
+{% endblock content %}
