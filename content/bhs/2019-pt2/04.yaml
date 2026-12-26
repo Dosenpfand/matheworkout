@@ -1,0 +1,91 @@
+title: Gewitter
+figures:
+  fangstange: {page: 10, box: [93, 385, 352, 540]}
+  aenderungsrate: {page: 11, box: [128, 110, 512, 352]}
+items:
+  - id: a1
+    text: |
+      In drei verschiedenen Städten – $A$, $B$ und $C$ – werden am Nachmittag laut Wetterprognose unabhängig voneinander mit folgenden Wahrscheinlichkeiten Gewitter auftreten:
+
+      | Stadt | $A$ | $B$ | $C$ |
+      |:---|:---:|:---:|:---:|
+      | Wahrscheinlichkeit für ein Gewitter | 50 % | 80 % | 80 % |
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass in mindestens einer der drei Städte kein Gewitter auftreten wird.
+    type: number
+    sentence: __1__
+    correct: [0.68]
+    solution: |
+      $1 - 0,5 \cdot 0,8 \cdot 0,8 = 0,68$
+
+      Die Wahrscheinlichkeit, dass in mindestens einer der drei Städte kein Gewitter auftritt, beträgt 68 %.
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Um Gebäude vor Blitzeinschlägen zu schützen, werden Blitzableiter verwendet. Dabei wird eine Metallstange, die sogenannte *Fangstange*, auf dem Gebäude senkrecht montiert.
+      Der höchste Punkt einer solchen Fangstange kann als Spitze eines drehkegelförmigen Schutzbereichs angesehen werden. Alle Objekte, die sich vollständig innerhalb dieses Schutzbereichs befinden, sind vor direkten Blitzeinschlägen geschützt.
+
+      ![Drehkegel auf einem Flachdach. Die Fangstange mit der Länge h steht senkrecht im Mittelpunkt der Grundfläche des Schutzbereichs und reicht bis zur Spitze des Kegels. Der Radius r der Grundfläche steht im rechten Winkel auf die Fangstange. Der Winkel α liegt an der Spitze zwischen der Fangstange und der Mantellinie, die zum Endpunkt des Radius führt.](fig:fangstange)
+
+      $h$ … Höhe der Fangstange
+      $\alpha$ … Schutzwinkel
+      $r$ … Radius der Grundfläche des Schutzbereichs
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Radius $r$ aus $\alpha$ und $h$.
+
+      $r =$ ?
+    type: self_assessed
+    solution: $r = h \cdot \tan(\alpha)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b2
+    text: Auf einem Flachdach ist eine 2 m hohe Fangstange senkrecht montiert. 3 m vom Fußpunkt der Fangstange entfernt steht eine 1,2 m hohe Antenne senkrecht auf dem Flachdach. Der Schutzwinkel beträgt 77°.
+    prompt: Überprüfen Sie nachweislich, ob sich diese Antenne vollständig innerhalb des Schutzbereichs befindet.
+    type: self_assessed
+    solution: |
+      $\dfrac{3}{\tan(77°)} = 0,69...$
+
+      $2 - 0,69... = 1,30...$
+
+      In einer Entfernung von 3 m von der Fangstange hat der Schutzbereich eine Höhe von rund 1,3 m.
+      Die 1,2 m hohe Antenne befindet sich daher zur Gänze im Schutzbereich.
+
+      *Auch eine Überprüfung mithilfe einer exakten Zeichnung ist als richtig zu werten.*
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Während eines Nachmittags, an dem es ein Gewitter gab, wurde die Veränderung der Temperatur ermittelt. Die Funktion $T'$ beschreibt die momentane Änderungsrate der Temperatur in Abhängigkeit von der Zeit $t$ (siehe nachstehende Abbildung).
+
+      ![Graph von T′ über der Zeit t in h; T′(t) in °C/h. Die Gitterlinien haben waagrecht den Abstand 0,125 und senkrecht den Abstand 1. Abgelesen etwa: T′(0) = –5,6, T′(0,25) = –3,6, T′(0,5) = –2,2, T′(0,75) = –0,9, T′(1) = 0,8, T′(1,125) = 2, T′(1,25) = 3,5, T′(1,375) = 5,3, T′(1,5) = 7,5. Der Graph schneidet die t-Achse nur an der Stelle t₀, etwa bei 0,9.](fig:aenderungsrate)
+
+      $t$ … Zeit seit Beginn der Messung in h
+      $T'(t)$ … momentane Änderungsrate der Temperatur zur Zeit $t$ in °C/h
+
+      Die Funktion $T'$ hat an der Stelle $t_0$ eine Nullstelle (siehe obige Abbildung).
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Jede Stammfunktion von $T'$ hat an der Stelle $t_0$ eine Maximumstelle.
+      - Jede Stammfunktion von $T'$ hat an der Stelle $t_0$ eine Minimumstelle.
+      - Jede Stammfunktion von $T'$ hat an der Stelle $t_0$ eine Nullstelle.
+      - Jede Stammfunktion von $T'$ hat an der Stelle $t_0$ eine Wendestelle.
+      - Jede Stammfunktion von $T'$ hat an der Stelle $t_0$ eine positive Steigung.
+    correct: [2]
+    topic: "4.5"
+    suggested: [topic]
+  - id: c2
+    text: Die absolute Temperaturänderung in einem Zeitintervall $[t_1; t_2]$ kann durch das Integral $\displaystyle\int_{t_1}^{t_2} T'(t) \, \mathrm{d}t$ berechnet werden.
+    prompt: Bestimmen Sie mithilfe der obigen Abbildung näherungsweise die absolute Temperaturänderung im Zeitintervall $[1,25; 1,5]$.
+    type: number
+    sentence: __1__ °C
+    correct: [1.2..1.45]
+    solution: |
+      Die dem Integral $\displaystyle\int_{1,25}^{1,5} T'(t) \, \mathrm{d}t$ entsprechende Fläche wird von rund 10,5 Kästchen mit einem Flächeninhalt von jeweils 0,125 überdeckt.
+      Gesamtflächeninhalt: $10,5 \cdot 0,125 \approx 1,3$
+
+      Die absolute Temperaturänderung im Zeitintervall $[1,25; 1,5]$ beträgt rund 1,3 °C.
+      *Toleranzbereich:* [1,2 °C; 1,45 °C]
+    topic: "4.8"
+    suggested: [topic]

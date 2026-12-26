@@ -1,0 +1,103 @@
+title: Skulptur
+text: |
+  Eine Skulptur wird von oben betrachtet. Die Deckfläche ist waagrecht und eben. Sie ist in der nachstehenden Abbildung in einem Koordinatensystem dargestellt. Dabei ist die Deckfläche symmetrisch zur $y$-Achse und wird durch die Graphen der Funktionen $f$, $g$, $h$ und $i$ begrenzt.
+
+  ![Koordinatensystem mit x in cm von –4 bis 4 und y in cm von 0 bis 5. Die graue Deckfläche ist unten durch den Graphen von g begrenzt, einen Bogen von (–4|4) über (–2|1), (0|0) und (2|1) nach (4|4). Oben ist sie von –4 bis –2 durch den Graphen von i begrenzt, eine Strecke von (–4|4) nach (–2|5), von –2 bis 2 durch den Graphen von f und von 2 bis 4 durch den Graphen von h, eine Strecke von (2|5) nach (4|4). Der Graph von f verläuft durch (–2|5), (0|5) und (2|5); dazwischen liegen zwei Tiefpunkte mit y = 4 bei etwa x = –1,4 und x = 1,4.](fig:deckflaeche)
+figures:
+  deckflaeche: {page: 14, box: [168, 197, 455, 408]}
+  vektoren: {page: 15, box: [176, 178, 464, 388]}
+  loesung-vektoren: {from: LO, page: 13, box: [179, 55, 467, 266]}
+items:
+  - id: a1
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Flächeninhalts $A$ der grau markierten Deckfläche.
+
+      $A =$ ?
+    type: self_assessed
+    solution: |
+      $A = 2 \cdot \left(\displaystyle\int_0^2 (f(x) - g(x)) \, \mathrm{d}x + \int_2^4 (h(x) - g(x)) \, \mathrm{d}x\right)$
+
+      *oder:*
+
+      $A = \displaystyle\int_{-4}^{-2} (i(x) - g(x)) \, \mathrm{d}x + \int_{-2}^2 (f(x) - g(x)) \, \mathrm{d}x + \int_2^4 (h(x) - g(x)) \, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für die Funktion $f$ gilt:
+
+      $f(x) = a \cdot x^4 + b \cdot x^2 + c$
+
+      Es gilt: $f'(1) = -1$
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten $a$, $b$ und $c$.
+    type: self_assessed
+    solution: |
+      $f'(x) = 4 \cdot a \cdot x^3 + 2 \cdot b \cdot x$
+
+      $f(0) = 5$
+      $f(2) = 5$
+      $f'(1) = -1$
+
+      *oder:*
+
+      $c = 5$
+      $16 \cdot a + 4 \cdot b + c = 5$
+      $4 \cdot a + 2 \cdot b = -1$
+
+      *Die Verwendung anderer Punkte auf dem Graphen von* $f$ *für das Erstellen des Gleichungssystems ist ebenfalls als richtig zu werten.*
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie die Koeffizienten $a$, $b$ und $c$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [0.25, -1, 5]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = 0,25$
+      $b = -1$
+      $c = 5$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Auf die Deckfläche der Skulptur soll ein Viereck nach bestimmten Vorgaben gemalt werden.
+
+      Ausgehend vom Punkt $(0|3)$ wird der Vektor $\vec{a} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ als Pfeil aufgezeichnet.
+      Vom Endpunkt dieses Pfeils ausgehend wird nun der Vektor $\vec{b} = \begin{pmatrix} -3 \\ -3 \end{pmatrix}$ als Pfeil aufgezeichnet.
+    prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung die Vektoren $\vec{a}$ und $\vec{b}$ wie oben beschrieben als Pfeile ein.
+
+      ![Dieselbe graue Deckfläche im Koordinatensystem mit x in cm von –4 bis 4 und y in cm von 0 bis 5, ohne Beschriftung der Funktionen. Gitterlinien im Abstand von 1 cm.](fig:vektoren)
+    type: self_assessed
+    solution: "![Der Pfeil a führt von (0|3) nach (3|4), der Pfeil b von (3|4) nach (0|1).](fig:loesung-vektoren)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c2
+    text: Der Vektor $\vec{c}$ entsteht durch Spiegelung des Vektors $\vec{a}$ an der $y$-Achse.
+    prompt: |
+      Ergänzen Sie die Koordinaten dieses Vektors:
+
+      $\vec{c} = \begin{pmatrix} \boxed{\phantom{mm}} \\ \boxed{\phantom{mm}} \end{pmatrix}$
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      unteres Kästchen: __2__
+    correct: [-3, 1]
+    solution: $\vec{c} = \begin{pmatrix} -3 \\ 1 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c3
+    text: Sind die Vektoren $\vec{a}$ und $\vec{b}$ wie oben beschrieben als Pfeile eingezeichnet und spiegelt man diese Pfeile an der $y$-Achse, so entsteht das Viereck.
+    prompt: Bestimmen Sie den Flächeninhalt dieses Vierecks.
+    type: number
+    sentence: __1__ cm²
+    correct: [6]
+    solution: |
+      $A = 18 - 3 - 9 = 6$
+      Der Flächeninhalt beträgt 6 cm².
+    topic: "2.5"
+    suggested: [topic]

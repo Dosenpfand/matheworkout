@@ -1,0 +1,63 @@
+title: Luftverschmutzung
+items:
+  - id: a1
+    text: Die Belastung der Luft durch Schwefeldioxid entsteht unter anderem durch Verbrennung von Heizöl und Kohle. Als gesetzliche Obergrenze für den Schwefeldioxidgehalt der Luft gilt ein Tagesmittelwert von 120 μg/m³. Im Jahr 1986 wurde dieser Wert am „schwarzen Freitag“ in Linz um 857 % überschritten.
+    prompt: Berechnen Sie den Tagesmittelwert des Schwefeldioxidgehalts der Luft in μg/m³ an diesem Tag in Linz.
+    type: number
+    sentence: __1__ μg/m³
+    correct: [1148..1148.4]
+    solution: |
+      $120 \cdot 9,57 = 1\,148,4$
+
+      Am „schwarzen Freitag“ betrug der Tagesmittelwert des Schwefeldioxidgehalts der Luft 1 148,4 μg/m³.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In Linz ist die Staubbelastung der Luft im Zeitraum von 1985 bis 1996 stark zurückgegangen. Im Jahr 1985 wurde die Luft in Linz mit 11 000 t Staub belastet. Im Jahr 1996 waren es nur noch 3 000 t.
+
+      Im Zuge eines Forschungsprojekts hat man erkannt, dass die Funktion $S$, die die Staubbelastung $S(t)$ in Tonnen in Abhängigkeit von der Zeit $t$ in Jahren angibt, annähernd linear ist.
+    prompt: Erstellen Sie mithilfe der obigen Daten eine Gleichung dieser linearen Funktion. Wählen Sie $t = 0$ für das Jahr 1985.
+    type: self_assessed
+    solution: |
+      $S(t) = k \cdot t + S_0$
+      $k = \dfrac{3\,000 - 11\,000}{11} = -727,27...$
+      $S(t) = -727,3 \cdot t + 11\,000$ *(Steigung gerundet)*
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie den Funktionswert für das Jahr 2001 gemäß diesem Modell.
+    type: number
+    sentence: __1__ Tonnen
+    correct: [-637..-636]
+    solution: $S(16) = -636,36...$
+    topic: "3.2"
+    suggested: [topic, range]
+  - id: b3
+    prompt: Erklären Sie, warum der berechnete Funktionswert für das Jahr 2001 im gegebenen Sachzusammenhang nicht sinnvoll ist.
+    type: self_assessed
+    solution: Die Staubbelastung kann nicht negativ sein. Daher ist der Funktionswert für das Jahr 2001 im gegebenen Sachzusammenhang nicht sinnvoll.
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Kohlenstoffmonoxid entsteht bei Verbrennungsprozessen und ist für Menschen giftig.
+
+      Der Kohlenstoffmonoxidausstoß im Jahr $t$ in einer Region kann näherungsweise folgendermaßen beschrieben werden:
+
+      $c(t) = 1,29 \cdot 0,9659^t$
+
+      $t$ … Zeit in Jahren, $t = 0$ entspricht dem Jahr 1990
+      $c(t)$ … Kohlenstoffmonoxidausstoß im Jahr $t$ in Tonnen
+    prompt: Kreuzen Sie die auf dieses Modell zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Der Kohlenstoffmonoxidausstoß nimmt um 29 % pro Jahr zu.
+      - Der Kohlenstoffmonoxidausstoß nimmt im Laufe der Zeit immer schneller ab.
+      - Der Kohlenstoffmonoxidausstoß nimmt linear ab.
+      - Der Kohlenstoffmonoxidausstoß nimmt um 3,41 % pro Jahr ab.
+      - Der Kohlenstoffmonoxidausstoß nimmt um 96,59 % pro Jahr ab.
+    correct: [4]
+    topic: "3.5"
+    suggested: [topic]

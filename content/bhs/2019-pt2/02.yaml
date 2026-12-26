@@ -1,0 +1,87 @@
+title: Der Pauliberg
+text: Der Pauliberg ist Österreichs jüngster erloschener Vulkan und ein beliebtes Ausflugsziel im Burgenland.
+figures:
+  gesamtkosten: {page: 6, box: [146, 452, 494, 697]}
+  loesung-gesamtkosten: {from: LO, page: 5, box: [150, 516, 497, 760]}
+items:
+  - id: a1
+    text: |
+      Beim Pauliberg befindet sich eine Fundstätte von großen Brocken aus vulkanischem Gestein. Für die nachfolgenden Aufgaben wird vereinfacht von kugelförmigen Brocken ausgegangen.
+
+      Ein bestimmter Brocken hat eine Masse von 4,5 t.
+      Die Dichte des Gesteins beträgt 3 000 kg/m³.
+      Die Masse $m$ ist das Produkt aus Volumen $V$ und Dichte $\varrho$, also $m = V \cdot \varrho$.
+    prompt: Berechnen Sie den Durchmesser dieses Brockens.
+    type: number
+    sentence: __1__ m
+    correct: [1.4..1.43]
+    solution: |
+      $V = \dfrac{m}{\varrho} = \dfrac{4\,500\ \text{kg}}{3\,000\ \text{kg/m}^3} = 1,5\ \text{m}^3$
+
+      $1,5 = \dfrac{4}{3} \cdot \pi \cdot r^3 \quad \Rightarrow \quad r = 0,71...$
+
+      $d = 2 \cdot r = 1,42...$
+
+      Der Durchmesser beträgt rund 1,4 m.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Von zwei solchen Brocken mit gleicher Dichte und verschiedener Masse kennt man jeweils den Durchmesser:
+
+      | | Brocken 1 | Brocken 2 |
+      |:---|:---:|:---:|
+      | Masse in kg | $m_1$ | $m_2$ |
+      | Durchmesser | 1 m | 1 dm |
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $m_1$ ist das Zehnfache von $m_2$.
+      - '$m_1$ und $m_2$ stehen im Verhältnis $10\,000 : 1$.'
+      - $m_2 = 1\,000 \cdot \pi \cdot m_1$
+      - '$m_1$ und $m_2$ stehen im Verhältnis $100 : 1$.'
+      - $m_1 = 1\,000 \cdot m_2$
+    correct: [5]
+    topic: "2.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Beim Pauliberg gibt es einen beliebten Wanderweg.
+
+      Sarah benötigt für die $a$ Kilometer lange Wanderung $b$ Stunden. Leonie wandert auf der gleichen Strecke, startet aber 1,5 Stunden später. Sarah und Leonie erreichen gleichzeitig das Ziel.
+    prompt: |
+      Erstellen Sie aus $a$ und $b$ eine Formel zur Berechnung der mittleren Geschwindigkeit $v$ von Leonie in km/h.
+
+      $v =$ ?
+    type: self_assessed
+    solution: $v = \dfrac{a}{b - 1,5}$
+    topic: "2.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Unweit des Paulibergs liegt die Burgruine Landsee. Diese kann für private Veranstaltungen gemietet werden.
+
+      Die Raummiete für eine Veranstaltung beträgt € 450. Zusätzlich sind pro teilnehmender Person € 1,50 zu bezahlen.
+      Die Gesamtkosten (in €) sollen in Abhängigkeit von der Anzahl der teilnehmenden Personen $x$ durch eine lineare Kostenfunktion $K$ beschrieben werden.
+    prompt: Erstellen Sie eine Funktionsgleichung von $K$.
+    type: self_assessed
+    solution: $K(x) = 1,50 \cdot x + 450$
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Der Vermieter schlägt eine neue Preisgestaltung vor. Zur Veranschaulichung wurde das folgende Diagramm erstellt:
+
+      ![Diagramm mit der Anzahl der teilnehmenden Personen von 0 bis über 100 und den Gesamtkosten in Euro von 0 bis über 600. Der Graph ist eine Gerade; sie beginnt im Punkt (0|400) und verläuft durch die Punkte (40|500) und (80|600).](fig:gesamtkosten)
+    prompt: Ermitteln Sie, ab welcher Anzahl an teilnehmenden Personen die Gesamtkosten mit der neuen Preisgestaltung höher als bisher sind.
+    type: number
+    sentence: bei mehr als __1__ teilnehmenden Personen
+    correct: [40..60]
+    solution: |
+      ![Zusätzlich eingezeichnet ist der Graph von K, eine Gerade durch die Punkte (0|450) und (100|600). Die beiden Geraden schneiden einander bei 50 Personen; danach verläuft die Gerade der neuen Preisgestaltung oberhalb.](fig:loesung-gesamtkosten)
+
+      Bei mehr als 50 teilnehmenden Personen sind die Gesamtkosten mit der neuen Preisgestaltung höher als bisher.
+      *Toleranzbereich:* $[40; 60]$
+    topic: "3.8"
+    suggested: [topic]

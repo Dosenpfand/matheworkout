@@ -1,0 +1,100 @@
+title: Pelletsheizung
+text: Pellets sind Heizmaterial aus gepressten Sägespänen.
+figures:
+  heizkurve: {page: 8, box: [192, 153, 445, 411]}
+  loesung-heizkurve: {from: LO, page: 7, box: [195, 470, 447, 728]}
+  lagerraum: {page: 9, box: [190, 270, 452, 468]}
+  loesung-lagerraum: {from: LO, page: 8, box: [192, 55, 454, 254]}
+items:
+  - id: a1
+    text: |
+      Die Gesamtkosten für eine Pelletslieferung setzen sich aus einer fixen Grundgebühr und den Kosten für die Liefermenge zusammen. Dabei ist für jede Tonne Pellets der gleiche Preis zu bezahlen.
+
+      Ein Pelletshändler bietet auf seiner Website einen Online-Rechner an. Eine Kundin verwendet diesen Online-Rechner und notiert die Gesamtkosten für drei verschiedene Liefermengen:
+
+      | Liefermenge in Tonnen | Gesamtkosten in Euro |
+      |:---:|:---:|
+      | 2 | 500 |
+      | 4 | 960 |
+      | 5,5 | 1 260 |
+    prompt: Überprüfen Sie nachweislich, ob der Online-Rechner die Gesamtkosten wie oben beschrieben berechnet.
+    type: self_assessed
+    solution: |
+      $\dfrac{960 - 500}{4 - 2} = 230$
+
+      $\dfrac{1\,260 - 960}{5,5 - 4} = 200$
+
+      Der Online-Rechner berechnet die Gesamtkosten nicht wie oben beschrieben, weil nicht für jede Liefermenge der gleiche Preis pro Tonne zu bezahlen ist.
+
+      *Ein anderer richtiger Nachweis ist ebenfalls zulässig.*
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Temperatur, auf die das Wasser eines Heizsystems erwärmt wird, bezeichnet man als *Vorlauftemperatur*. Bei einer Pelletsheizung ist die Vorlauftemperatur abhängig von der Außentemperatur.
+
+      Den Graphen der zugehörigen Funktion $V$ nennt man *Heizkurve*. In der nachstehenden Abbildung ist eine solche Heizkurve für Außentemperaturen von –15 °C bis 20 °C dargestellt.
+
+      ![Graph von V; waagrecht die Außentemperatur x in °C von –20 bis 20, senkrecht die Vorlauftemperatur V(x) in °C von 0 bis über 70. Der Graph ist eine gekrümmte Linie von (–15|60) bis (20|20). Abgelesen etwa: V(–10) = 56,5, V(–5) = 52, V(0) = 47,5, V(5) = 42,5, V(10) = 36,5, V(15) = 29,5.](fig:heizkurve)
+    prompt: Kreuzen Sie die auf die Funktion $V$ im Intervall $]0; 20[$ zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $V(x) > 0$ und $V'(x) > 0$
+      - $V'(x) > 0$ und $V''(x) < 0$
+      - $V(x) < 0$ und $V''(x) < 0$
+      - $V'(x) < 0$ und $V''(x) < 0$
+      - $V(x) < 0$ und $V''(x) > 0$
+    correct: [4]
+    topic: "4.4"
+    suggested: [topic]
+  - id: b2
+    text: Die Funktion $V$ soll im Intervall $[-15; 20]$ durch eine lineare Funktion ersetzt werden. Diese soll an den Randpunkten des Intervalls die gleichen Funktionswerte wie $V$ haben.
+    prompt: Zeichnen Sie in der obigen Abbildung den Graphen dieser linearen Funktion ein.
+    type: self_assessed
+    solution: "![Zusätzlich strichliert eingezeichnet ist die Strecke von (–15|60) nach (20|20). Sie verläuft unterhalb des Graphen von V und schneidet die senkrechte Achse bei etwa 43.](fig:loesung-heizkurve)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: b3
+    prompt: Geben Sie an, um wie viel Grad Celsius die Vorlauftemperatur bei einer Außentemperatur von 0 °C geringer ist, wenn anstelle der Funktion $V$ die lineare Funktion verwendet wird.
+    type: number
+    sentence: um __1__ °C
+    correct: [3.5..6.5]
+    solution: |
+      Die Vorlauftemperatur bei einer Außentemperatur von 0 °C ist um rund 5 °C geringer.
+      *Toleranzbereich:* [3,5 °C; 6,5 °C]
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei einer Lieferung werden die Pellets in einer Höhe von 2 m durch einen Einblasstutzen in einen Lagerraum waagrecht eingeblasen. Eine aufgehängte Schutzmatte soll dabei verhindern, dass die Pellets brechen, wenn die Einblasgeschwindigkeit zu groß ist. Die Flugbahn eines Pellets kann modellhaft durch den Graphen der folgenden quadratischen Funktion beschrieben werden:
+
+      $h(x) = -\dfrac{5 \cdot x^2}{v_0^{\,2}} + 2$
+
+      $x$ … waagrechte Entfernung vom Einblasstutzen in m
+      $h(x)$ … Flughöhe eines Pellets über dem Boden bei der Entfernung $x$ in m
+      $v_0$ … Einblasgeschwindigkeit in m/s
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der Funktion $h$ für eine Einblasgeschwindigkeit von $v_0 = 4$ m/s ein.
+
+      ![Koordinatensystem mit x in m von 0 bis 3,5 und h(x) in m von 0 bis 2,5. Der Lagerraum ist ein Rechteck von x = 0 bis x = 3 mit der Höhe 2,5; unten ist der Boden. Der Einblasstutzen liegt im Punkt (0|2). Die Schutzmatte ist eine senkrechte Strecke von (2|2,5) nach (2|1,5).](fig:lagerraum)
+    type: self_assessed
+    solution: "![Eingezeichnet ist ein Parabelbogen mit dem Scheitel (0|2), der durch etwa (1|1,7) und (2|0,75) verläuft und den Boden bei etwa 2,5 m erreicht.](fig:loesung-lagerraum)"
+    topic: "3.4"
+    suggested: [topic]
+  - id: c2
+    text: Bei einer anderen Einblasgeschwindigkeit trifft das Pellet gerade noch das untere Ende der 1 m langen Schutzmatte.
+    prompt: Bestimmen Sie diese Einblasgeschwindigkeit.
+    type: number
+    sentence: __1__ m/s
+    correct: [6.3..6.33]
+    solution: |
+      Das Pellet trifft gerade noch die Matte, wenn seine Bahn durch den Punkt $(2|1,5)$ verläuft:
+      $1,5 = -\dfrac{5 \cdot 2^2}{v_0^{\,2}} + 2$
+
+      Lösung mittels Technologieeinsatz:
+      $v_{0,1} = 6,324...$ (*oder* $v_{0,2} = -6,324...$)
+
+      Bei einer Einblasgeschwindigkeit von 6,32... m/s trifft das Pellet gerade noch das untere Ende der Schutzmatte.
+    topic: "2.9"
+    suggested: [topic, range]

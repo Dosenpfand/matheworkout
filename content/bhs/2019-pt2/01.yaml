@@ -1,0 +1,63 @@
+title: Mathematik-Olympiade
+text: Die Mathematik-Olympiade ist ein bekannter Wettbewerb für Schüler/innen.
+figures:
+  boxplots: {page: 3, box: [88, 226, 560, 388]}
+items:
+  - id: a1
+    text: |
+      Beim Bundeswettbewerb der Mathematik-Olympiade kann man im ersten Teil maximal 32 Punkte erreichen. Die nachstehenden Boxplots zeigen die erreichte Punkteanzahl der Teilnehmer/innen im Jahr 2014 und im Jahr 2015.
+
+      ![Zwei Boxplots über einer Achse für die erreichte Punkteanzahl von 0 bis 32. 2014: Minimum 2, unteres Quartil 17, Median 23,5, oberes Quartil 30, Maximum 32. 2015: Minimum 4, unteres Quartil 11, Median 13, oberes Quartil 17, Maximum 29.](fig:boxplots)
+
+      Lara hat in beiden Jahren beim Bundeswettbewerb teilgenommen. Im Jahr 2014 hat sie 29 Punkte erreicht, im Jahr 2015 waren es 18 Punkte.
+    prompt: Argumentieren Sie, dass Lara im Jahr 2015 im Vergleich zu den anderen Teilnehmerinnen und Teilnehmern ein besseres Ergebnis als im Jahr 2014 erzielt hat.
+    type: self_assessed
+    solution: Lara hat im Jahr 2015 ein besseres Ergebnis erzielt, da sie mit 18 erreichten Punkten unter den besten 25 % der Teilnehmer/innen war und im Jahr 2014 mit 29 erreichten Punkten schlechter als die besten 25 % der Teilnehmer/innen war.
+    topic: "5.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Kreuzen Sie die **nicht** zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Der Interquartilsabstand im Jahr 2014 ist mehr als doppelt so groß wie der Interquartilsabstand im Jahr 2015.
+      - Im Jahr 2015 erreichten mindestens 75 % der Teilnehmer/innen mindestens 17 Punkte.
+      - Die Spannweite im Jahr 2015 ist um rund 17 % kleiner als die Spannweite im Jahr 2014.
+      - Im Jahr 2015 ist der Median um 10,5 Punkte kleiner als im Jahr 2014.
+      - Im Jahr 2015 erreichten mindestens 75 % der Teilnehmer/innen maximal 17 Punkte.
+    correct: [2]
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      8 Jugendliche haben am Bundeswettbewerb der Mathematik-Olympiade teilgenommen.
+      Sie möchten das arithmetische Mittel und die Standardabweichung ihrer erreichten Punkteanzahlen berechnen. Für die Varianz $s^2$ ergibt sich die nachstehende Berechnung.
+
+      $s^2 = \dfrac{1}{8} \cdot \left((16 - 16)^2 + (22 - 16)^2 + (21 - 16)^2 + (30 - 16)^2 + (4 - 16)^2 + (11 - 16)^2 + (9 - 16)^2 + (15 - 16)^2\right)$
+    prompt: Lesen Sie aus der obigen Berechnung das arithmetische Mittel ab.
+    type: number
+    sentence: "arithmetisches Mittel: __1__"
+    correct: [16]
+    solution: "arithmetisches Mittel: 16"
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die nachstehende Häufigkeitstabelle zeigt die erreichten Punkteanzahlen der 40 Teilnehmer/innen des Bundeswettbewerbs der Mathematik-Olympiade im Jahr 2016.
+
+      | erreichte Punkteanzahl | Anzahl der Teilnehmer/innen |
+      |:---:|:---:|
+      | 0 – 8 | 7 |
+      | 9 – 16 | 22 |
+      | 17 – 24 | 9 |
+      | 25 – 32 | 2 |
+    prompt: Berechnen Sie, wie viel Prozent der Teilnehmer/innen mindestens 17 Punkte erreicht haben.
+    type: number
+    sentence: __1__ %
+    correct: [27.5]
+    solution: |
+      $\dfrac{9 + 2}{40} = 0,275$
+
+      27,5 % der Teilnehmer/innen haben mindestens 17 Punkte erreicht.
+    topic: "5.1"
+    suggested: [topic]

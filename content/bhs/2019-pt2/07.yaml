@@ -1,0 +1,80 @@
+title: Navigationsgeräte
+text: Moderne Navigationsgeräte (Navis) haben eine Reihe von Zusatzfunktionen.
+figures:
+  baumdiagramm: {page: 16, box: [84, 248, 556, 428]}
+  weg-zeit: {page: 17, box: [136, 172, 502, 398]}
+  loesung-weg-zeit: {from: LO, page: 14, box: [136, 421, 505, 648]}
+items:
+  - id: a1
+    text: |
+      Für einen bestimmten Straßenabschnitt ist die Wahrscheinlichkeit, dass ein Stau auftritt, konstant.
+      Die Meldung „Stau“ oder „kein Stau“ am Navi ist jedoch nur mit einer gewissen Wahrscheinlichkeit richtig. Dieser Sachverhalt ist im nachstehenden Baumdiagramm dargestellt.
+
+      ![Baumdiagramm mit zwei Stufen. Erste Stufe: „Stau“ mit 20 %, „kein Stau“ mit 80 %. Zweite Stufe nach „Stau“: „Navi meldet: Stau“ mit 93 %, „Navi meldet: kein Stau“ mit 7 %. Zweite Stufe nach „kein Stau“: „Navi meldet: Stau“ mit 2 %, „Navi meldet: kein Stau“ mit 98 %.](fig:baumdiagramm)
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei einer zufällig ausgewählten Fahrt auf diesem Straßenabschnitt ein Stau auftritt und dieser vom Navi gemeldet wird.
+    type: number
+    sentence: __1__
+    correct: [0.186]
+    solution: $P($„Stau tritt auf und wird vom Navi gemeldet“$) = 0,2 \cdot 0,93 = 0,186$
+    topic: "5.4"
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Beschreiben Sie ein Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit folgendermaßen berechnet wird: $P(E) = 0,2 \cdot 0,93 + 0,8 \cdot 0,02$
+    type: self_assessed
+    solution: $E$ … das Navi meldet einen Stau auf diesem Straßenabschnitt
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Entlang einer 45 km langen Teststrecke auf einer Autobahn sind insgesamt 8 Radarboxen in gleichen Abständen zur Überwachung der Geschwindigkeit aufgestellt. Eine dieser Radarboxen steht am Anfang und eine am Ende der Strecke.
+
+      Die Abstände der Radarboxen vom Streckenanfang lassen sich durch eine Folge $(a_1, a_2, \ldots, a_8)$ modellieren.
+    prompt: Geben Sie an, welche Art von Folge hierfür in Frage kommt. Begründen Sie Ihre Entscheidung.
+    type: self_assessed
+    solution: Da die Abstände zwischen den Radarboxen gleich groß sind, lassen sich ihre Abstände vom Streckenanfang als arithmetische Folge modellieren.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    prompt: Stellen Sie für diese Folge ein explizites Bildungsgesetz auf.
+    type: self_assessed
+    solution: $a_n = \dfrac{45}{7} \cdot (n - 1)$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b3
+    text: Die 8 Radarboxen werden unabhängig voneinander mit der Wahrscheinlichkeit 0,95 vom Navi erkannt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass genau 2 Radarboxen auf dieser Strecke nicht erkannt werden.
+    type: number
+    sentence: __1__
+    correct: [0.051..0.052]
+    solution: |
+      Binomialverteilung mit $p = 0,05$, $n = 8$:
+      $X$ … Anzahl der nicht erkannten Radarboxen
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X = 2) = 0,0514...$
+      Die Wahrscheinlichkeit beträgt rund 5,1 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Entlang einer 200 km langen Strecke fährt jemand die erste Hälfte des Weges mit einer Geschwindigkeit von 100 km/h und die zweite Hälfte des Weges mit einer Geschwindigkeit von 50 km/h.
+      Die Geschwindigkeiten auf den beiden Weghälften werden dabei modellhaft als jeweils konstant angenommen.
+    prompt: |
+      Stellen Sie diese Fahrt im nachstehenden Weg-Zeit-Diagramm dar.
+
+      ![Leeres Koordinatensystem mit der Zeit in h von 0 bis 3 (Gitterlinien im Abstand von 0,5) und dem zurückgelegten Weg in km von 0 bis 200 (Gitterlinien im Abstand von 20).](fig:weg-zeit)
+    type: self_assessed
+    solution: "![Eingezeichnet sind zwei aneinander anschließende Strecken: von (0|0) nach (1|100) und von (1|100) nach (3|200).](fig:loesung-weg-zeit)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    text: Jemand behauptet, dass die mittlere Geschwindigkeit für die gesamte Fahrt 75 km/h beträgt.
+    prompt: Zeigen Sie, dass diese Behauptung falsch ist.
+    type: self_assessed
+    solution: |
+      $\dfrac{200\ \text{km}}{3\ \text{h}} = 66,66...\ \text{km/h} \neq 75\ \text{km/h}$
+
+      Die mittlere Geschwindigkeit beträgt rund 66,7 km/h, daher ist die Behauptung falsch.
+    topic: "4.2"
+    suggested: [topic]

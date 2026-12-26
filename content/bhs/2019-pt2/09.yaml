@@ -1,0 +1,68 @@
+title: Internet
+figures:
+  mengen: {page: 20, box: [234, 653, 402, 760]}
+  loesung-mengen: {from: LO, page: 18, box: [236, 411, 405, 516]}
+items:
+  - id: a1
+    text: |
+      In der nachstehenden Tabelle sind Daten zur weltweiten Nutzung des Internets angegeben.
+
+      | Zeit $t$ seit dem Ende des Jahres 1995 in Jahren | 1 | 2 | 3 | 4 | 5 |
+      |:---|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Internetnutzer/innen in Millionen | 16 | 36 | 70 | 147 | 248 |
+
+      *Datenquelle: https://www.internetworldstats.com/emarketing.htm [27.08.2019].*
+
+      Die Anzahl der Internetnutzer/innen in Millionen soll in Abhängigkeit von der Zeit $t$ in Jahren durch die Exponentialfunktion $f$ beschrieben werden.
+    prompt: Ermitteln Sie mithilfe der Regressionsrechnung eine Gleichung dieser Exponentialfunktion $f$ in der Form $f(t) = a \cdot b^t$.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $f(t) = 8,63 \cdot 1,99^t$ *(Parameter gerundet)*
+
+      $t$ … Zeit seit dem Ende des Jahres 1995 in Jahren
+      $f(t)$ … Anzahl der Internetnutzer/innen zur Zeit $t$ in Millionen
+
+      *Abhängig von der verwendeten Technologie kann man geringfügig abweichende Parameter bei der Ermittlung der Regressionsfunktion erhalten.*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Beschreiben Sie die Bedeutung des Parameters $a$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Parameter $a$ gibt an, wie viele Millionen Menschen gemäß diesem Modell am Ende des Jahres 1995 (zur Zeit $t = 0$) das Internet genutzt haben.
+    topic: "3.5"
+    suggested: [topic]
+  - id: b1
+    text: Im Jahr 2012 betrug die weltweit über das Internet übertragene Datenmenge 333,6 Millionen Terabyte.
+    prompt: |
+      Tragen Sie die fehlende Zahl in Gleitkommadarstellung der Form $a \cdot 10^k$ mit $1 \leq a < 10$ in der nachstehenden Umwandlung ein.
+
+      333,6 Millionen Terabyte = $\boxed{\phantom{mm}}$ Byte
+    type: number
+    sentence: |
+      Zahl im Kästchen: $a \cdot 10^k$ mit
+      $a =$ __1__
+      $k =$ __2__
+    correct: [3.336 or 3.66..3.67, 20]
+    solution: |
+      333,6 Millionen Terabyte = $3,336 \cdot 10^{20}$ Byte
+
+      *Auch eine Verwendung des Zusammenhangs* 1 Terabyte = $1\,024^4$ Byte *ist als richtig zu werten.* (Das ergibt rund $3,668 \cdot 10^{20}$ Byte.)
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Eine Verbindung mit dem Internet erfolgt über ein sogenanntes *Modem*. Dieses kann eine Verbindung mit dem Internet kabelgebunden oder über ein Mobilfunknetz herstellen.
+
+      Ein bestimmtes Modem kann eine Verbindung mit dem Internet nur kabelgebunden und nicht über ein Mobilfunknetz herstellen.
+    prompt: |
+      Kennzeichnen Sie im nachstehenden Mengendiagramm denjenigen Bereich, in dem dieses Modem enthalten ist.
+
+      ![Mengendiagramm mit zwei einander überschneidenden Kreisen, links K und rechts M.](fig:mengen)
+
+      $K$ … Menge aller Modems, die eine Verbindung mit dem Internet kabelgebunden herstellen können
+      $M$ … Menge aller Modems, die eine Verbindung mit dem Internet über ein Mobilfunknetz herstellen können
+    type: self_assessed
+    solution: "![Markiert ist der Bereich von K, der nicht zu M gehört.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]

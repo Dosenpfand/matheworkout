@@ -1,0 +1,90 @@
+title: Brücken zwischen Gebäuden
+text: Gebäude können durch Brücken verbunden werden.
+figures:
+  stuetzen: {page: 18, box: [156, 211, 488, 530]}
+  bogen: {page: 19, box: [120, 127, 522, 306]}
+  loesung-bogen: {from: LO, page: 16, box: [122, 566, 524, 747]}
+items:
+  - id: a1
+    text: |
+      Eine 30 m lange Brücke wird im Punkt $M$ auf zwei Stützen der Länge $s$ gelagert (siehe nachstehende Abbildung).
+
+      ![Zwischen den senkrechten Wänden von Gebäude 1 (links) und Gebäude 2 (rechts) liegt waagrecht die 30 m lange Brücke. M ist der Mittelpunkt ihrer Unterkante. Der Punkt A liegt auf der linken Wand, der Punkt B auf der rechten Wand, beide 35 m unterhalb der Unterkante der Brücke. Die Stützen MA und MB haben jeweils die Länge s. Der Punkt D liegt auf der rechten Wand 15 m oberhalb von B; M und D sind durch eine strichlierte Linie verbunden. Der Winkel α liegt bei M zwischen MA und MD.](fig:stuetzen)
+    prompt: Berechnen Sie die Länge $s$ einer Stütze.
+    type: number
+    sentence: $s =$ __1__ m
+    correct: [38..38.1]
+    solution: |
+      $s = \sqrt{15^2 + 35^2} = \sqrt{1\,450} = 38,078...$
+
+      Die Länge einer Stütze beträgt rund 38,08 m.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: a2
+    text: Die Stütze $MB$ soll durch eine neue Stütze $MD$ ersetzt werden.
+    prompt: Berechnen Sie den Winkel $\alpha$.
+    points: 2
+    type: number
+    sentence: $\alpha =$ __1__°
+    correct: [60..60.1]
+    solution: |
+      Ansatz: $\overline{AD}^2 = s^2 + \overline{MD}^2 - 2 \cdot s \cdot \overline{MD} \cdot \cos(\alpha)$
+
+      $\overline{AD} = \sqrt{15^2 + 30^2} = \sqrt{1\,125}$
+      $\overline{MD} = \sqrt{20^2 + 15^2} = \sqrt{625} = 25$
+
+      $1\,125 = 1\,450 + 625 - 2 \cdot \sqrt{1\,450} \cdot 25 \cdot \cos(\alpha) \quad \Rightarrow \quad \alpha = 60,06...°$
+
+      Der Winkel beträgt rund 60,1°.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Eine Brücke soll zwei Gebäude verbinden. Die Brücke mit 10 m Länge wird auf einem parabelförmigen Bogen gelagert, der als Graph einer Funktion $p$ mit $p(x) = a \cdot x^2 + b \cdot x + c$ modelliert werden kann. Der Bogen wird im Punkt $A = (0|{-1})$ an der linken Gebäudemauer befestigt, der Scheitel ist im Punkt $S = (5|2,5)$ (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x in m und p(x) in m. Die linke Gebäudemauer liegt auf der senkrechten Achse, die rechte bei x = 10. Eine waagrechte Strecke in der Höhe 2,5 m verbindet die beiden Mauern und ist 10 m lang; sie steht im rechten Winkel auf die linke Mauer. Der Graph von p ist ein nach unten offener Bogen. Er beginnt im Punkt A auf der senkrechten Achse unterhalb der x-Achse, schneidet die x-Achse an der Stelle x₁, berührt die waagrechte Strecke in ihrer Mitte im Punkt S, schneidet die x-Achse an der Stelle x₂ und endet an der rechten Mauer in derselben Höhe wie A.](fig:bogen)
+    prompt: Berechnen Sie die Koeffizienten der Funktion $p$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [-0.14, 1.4, -1]
+    solution: |
+      $p(0) = -1$
+      $p(5) = 2,5$
+      $p(10) = -1$
+
+      *oder:*
+
+      $c = -1$
+      $a \cdot 5^2 + b \cdot 5 + c = 2,5$
+      $a \cdot 10^2 + b \cdot 10 + c = -1$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = -\dfrac{7}{50}$, $b = \dfrac{7}{5}$, $c = -1$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Kennzeichnen Sie in der obigen Abbildung diejenige Fläche, deren Inhalt mit dem folgenden Ausdruck berechnet werden kann:
+
+      $10 \cdot 2,5 - \displaystyle\int_{x_1}^{x_2} p(x) \, \mathrm{d}x$
+    type: self_assessed
+    solution: "![Grau markiert sind die zwei Flächen links und rechts des Bogens, die zwischen der x-Achse und der waagrechten Strecke in der Höhe 2,5 m liegen und von den Gebäudemauern begrenzt werden.](fig:loesung-bogen)"
+    topic: "4.8"
+    suggested: [topic]
+  - id: b3
+    text: Im Punkt $A$ wird die Tangente an den Graphen der Funktion $p$ gelegt. Diese Tangente schließt mit der senkrechten Achse den spitzen Winkel $\beta$ ein.
+    prompt: Kreuzen Sie die zutreffende Formel zur Berechnung des Winkels $\beta$ an.
+    type: choice
+    pick: 1
+    options:
+      - $\beta = 90° - \arctan(p'(0))$
+      - $\beta = \arctan\left(\dfrac{5}{3,5}\right)$
+      - $\beta = p'(0)$
+      - $\beta = \tan\left(\dfrac{5}{p(0)}\right)$
+      - $\beta = \tan(p'(0))$
+    correct: [1]
+    topic: "4.2"
+    suggested: [topic]
