@@ -164,7 +164,8 @@ a.row-link:hover, a.row-link:focus-visible { background: var(--brand-tint); }
 .exam-text .katex .base { margin-block: .2em; }
 .exam-text .choices .katex .base { margin-block: .3em; }
 .exam-text img { display: block; max-width: 100%; height: auto; margin: .75rem auto; padding: .25rem; background: #fff; }
-.exam-text table { width: auto; margin: .75rem auto; }
+/* Wide tables scroll inside the panel. */
+.exam-text table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; margin: .75rem auto; }
 .exam-text th, .exam-text td { padding: .25rem .75rem; border: 1px solid var(--bs-border-color); }
 /* Tables without a heading still need one in Markdown. */
 .exam-text thead:not(:has(th:not(:empty))) { display: none; }
