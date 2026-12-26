@@ -1,0 +1,17 @@
+title: Mittlere Änderungsrate interpretieren
+text: Gegeben ist eine Polynomfunktion $f$ dritten Grades. Die mittlere Änderungsrate von $f$ hat im Intervall $[x_1;\ x_2]$ den Wert 5.
+items:
+  - prompt: |
+      Welche der nachstehenden Aussagen können über die Funktion $f$ sicher getroffen werden?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Im Intervall $[x_1;\ x_2]$ gibt es mindestens eine Stelle $x$ mit $f(x) = 5$.
+      - $f(x_2) > f(x_1)$
+      - Die Funktion $f$ ist im Intervall $[x_1;\ x_2]$ monoton steigend.
+      - $f'(x) = 5$ für alle $x \in [x_1;\ x_2]$
+      - $f(x_2) - f(x_1) = 5 \cdot (x_2 - x_1)$
+    correct: [2, 5]
+    topic: AN 1.3
+    suggested: [topic]

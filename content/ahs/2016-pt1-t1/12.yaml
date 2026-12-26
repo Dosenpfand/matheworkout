@@ -1,0 +1,21 @@
+title: Parameter von Exponentialfunktionen
+text: |
+  Die nachstehende Abbildung zeigt die Graphen zweier Exponentialfunktionen $f$ und $g$ mit den Funktionsgleichungen $f(x) = c \cdot a^x$ und $g(x) = d \cdot b^x$ mit $a, b, c, d \in \mathbb{R}^+$.
+
+  ![Koordinatensystem ohne Zahlen an den Achsen, abgelesen in Teilstrichen. Der Graph von f verläuft durch (0|2,5), (2|3,6) und (5|6), der Graph von g durch (0|1,5), (2|2,6) und (5|5,6).](fig:graphen)
+figures:
+  graphen: {page: 16, box: [180, 186, 440, 414]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Für die Parameter $a, b, c, d$ der beiden gegebenen Exponentialfunktionen gelten die Beziehungen __1__ und __2__.
+    options:
+      - - $c < d$
+        - $c = d$
+        - $c > d$
+      - - $a < b$
+        - $a = b$
+        - $a > b$
+    correct: [3, 1]
+    topic: FA 5.3
+    suggested: [topic]

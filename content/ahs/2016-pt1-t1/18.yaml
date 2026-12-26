@@ -1,0 +1,11 @@
+title: Integral
+text: Gegeben ist die Potenzfunktion $f$ mit $f(x) = x^3$.
+items:
+  - prompt: Geben Sie eine Bedingung für die Integrationsgrenzen $b$ und $c$ ($b \neq c$) so an, dass $\displaystyle\int_b^c f(x)\,\mathrm{d}x = 0$ gilt!
+    type: self_assessed
+    solution: |
+      $b = -c$
+
+      *Äquivalente Relationen sind als richtig zu werten, ebenso konkrete Beispiele wie $b = -5$ und $c = 5$.*
+    topic: AN 4.2
+    suggested: [topic]

@@ -1,0 +1,21 @@
+title: Verschiedenfärbige Kugeln
+text: Auf einem Tisch steht eine Schachtel mit drei roten und zwölf schwarzen Kugeln. Nach dem Zufallsprinzip werden nacheinander drei Kugeln aus der Schachtel gezogen, wobei die gezogene Kugel jeweils wieder zurückgelegt wird.
+items:
+  - prompt: |
+      Gegeben ist der folgende Ausdruck:
+
+      $3 \cdot 0,8^2 \cdot 0,2$
+
+      Kreuzen Sie dasjenige Ereignis an, dessen Wahrscheinlichkeit durch diesen Ausdruck berechnet wird!
+    type: choice
+    pick: 1
+    options:
+      - Es wird höchstens eine schwarze Kugel gezogen.
+      - Es werden genau zwei schwarze Kugeln gezogen.
+      - Es werden zwei rote Kugeln und eine schwarze Kugel gezogen.
+      - Es werden nur rote Kugeln gezogen.
+      - Es wird mindestens eine rote Kugel gezogen.
+      - Es wird keine rote Kugel gezogen.
+    correct: [2]
+    topic: WS 3.2
+    suggested: [topic]

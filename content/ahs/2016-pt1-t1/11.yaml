@@ -1,0 +1,14 @@
+title: Ausbreitung eines Ölteppichs
+text: Der Flächeninhalt eines Ölteppichs beträgt momentan 1,5 km² und wächst täglich um 5 %.
+items:
+  - prompt: Geben Sie an, nach wie vielen Tagen der Ölteppich erstmals größer als 2 km² ist!
+    type: number
+    sentence: nach __1__ Tagen
+    correct: [5.89..6]
+    solution: |
+      $1,5 \cdot 1,05^d = 2 \Rightarrow d = 5,896\ldots \Rightarrow$ Nach 6 Tagen ist der Ölteppich erstmals größer als 2 km².
+
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+      *Toleranzintervall: $[5,89;\ 6]$*
+    topic: FA 5.2
+    suggested: [topic]

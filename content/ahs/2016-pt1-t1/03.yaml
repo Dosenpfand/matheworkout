@@ -1,0 +1,16 @@
+title: Treibstoffkosten
+text: |
+  Der durchschnittliche Treibstoffverbrauch eines PKW beträgt $y$ Liter pro 100 km Fahrtstrecke.
+  Die Kosten für den Treibstoff betragen $a$ Euro pro Liter.
+items:
+  - prompt: |
+      Geben Sie einen Term an, der die durchschnittlichen Treibstoffkosten $K$ (in Euro) für eine Fahrtstrecke von $x$ km beschreibt!
+
+      $K =$ ?
+    type: self_assessed
+    solution: |
+      $K = x \cdot \dfrac{y}{100} \cdot a$
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]

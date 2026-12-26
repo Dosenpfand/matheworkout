@@ -1,0 +1,24 @@
+title: Arbeit beim Verschieben eines Massestücks
+text: |
+  Ein Massestück wird durch die Einwirkung einer Kraft geradlinig bewegt. Die dazu erforderliche Kraftkomponente in Wegrichtung ist als Funktion des zurückgelegten Weges in der nachstehenden Abbildung dargestellt. Der Weg $s$ wird in Metern (m), die Kraft $F(s)$ in Newton (N) gemessen.
+
+  Im ersten Wegabschnitt wird $F(s)$ durch $f_1$ mit $f_1(s) = \dfrac{5}{16} \cdot s^2$ beschrieben. Im zweiten Abschnitt ($f_2$) nimmt sie linear auf den Wert null ab.
+
+  Die Koordinaten der hervorgehobenen Punkte des Graphen der Funktion sind ganzzahlig.
+
+  ![Weg-Kraft-Diagramm, waagrecht s in m von 0 bis 17, senkrecht F(s) in N von 0 bis 6. Der Graph von f₁ beginnt bei (0|0) und steigt immer steiler werdend bis zum hervorgehobenen Punkt (4|5). Von dort fällt der Graph von f₂ geradlinig bis zum hervorgehobenen Punkt (15|0).](fig:kraft)
+figures:
+  kraft: {page: 21, box: [95, 272, 535, 466]}
+items:
+  - prompt: Ermitteln Sie die Arbeit $W$ in Joule (J), die diese Kraft an dem Massestück verrichtet, wenn es von $s = 0$ m bis zu $s = 15$ m bewegt wird!
+    type: number
+    sentence: $W =$ __1__ J
+    correct: [34..35]
+    solution: |
+      $W = \displaystyle\int_0^4 \dfrac{5}{16} \cdot s^2\,\mathrm{d}s + \dfrac{5 \cdot 11}{2}$
+      $W \approx 34,17$ J
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [34 J; 35 J]*
+    topic: AN 4.3
+    suggested: [topic]

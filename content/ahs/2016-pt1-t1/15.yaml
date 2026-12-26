@@ -1,0 +1,31 @@
+title: Funktionen und Ableitungsfunktionen
+text: In der ersten Tabelle sind die Graphen von vier Polynomfunktionen ($f_1, f_2, f_3, f_4$) abgebildet, in der zweiten die Graphen sechs weiterer Funktionen ($g_1, g_2, g_3, g_4, g_5, g_6$).
+figures:
+  f1: {page: 19, box: [137, 256, 231, 359]}
+  f2: {page: 19, box: [137, 363, 231, 465]}
+  f3: {page: 19, box: [137, 469, 231, 571]}
+  f4: {page: 19, box: [137, 575, 231, 678]}
+  g1: {page: 19, box: [388, 256, 482, 347]}
+  g2: {page: 19, box: [388, 351, 482, 441]}
+  g3: {page: 19, box: [388, 445, 482, 536]}
+  g4: {page: 19, box: [388, 540, 482, 630]}
+  g5: {page: 19, box: [388, 634, 482, 725]}
+  g6: {page: 19, box: [388, 729, 482, 819]}
+items:
+  - prompt: Ordnen Sie den Polynomfunktionen $f_1$ bis $f_4$ ihre jeweilige Ableitungsfunktion aus den Funktionen $g_1$ bis $g_6$ (aus A bis F) zu!
+    type: match
+    rows:
+      - "![Der Graph von f₁ kommt von links oben, verläuft durch (−2|5), (−1|2), (0|1), (1|2) und (2|5) und weiter nach rechts oben.](fig:f1)"
+      - "![Der Graph von f₂ kommt von links unten, verläuft durch (−1|1), (0|3) und (1|5) und weiter nach rechts oben. Um (0|3) verläuft er flacher als weiter außen.](fig:f2)"
+      - "![Der Graph von f₃ kommt von links oben, fällt bis (−1|1), steigt bis (0|2), fällt bis (1|1) und steigt danach nach rechts oben.](fig:f3)"
+      - "![Der Graph von f₄ kommt von links oben, verläuft durch (−1|4), fällt bis (0|0), steigt durch (1|2) bis (2|4) und fällt danach nach rechts unten.](fig:f4)"
+    options:
+      - "![Der Graph von g₁ kommt von links oben, verläuft durch (−1|4), (0|1) und (1|4) und weiter nach rechts oben.](fig:g1)"
+      - "![Der Graph von g₂ kommt von links unten, steigt durch (0|2) bis (1|5) und fällt danach durch (2|2) nach rechts unten.](fig:g2)"
+      - "![Der Graph von g₃ kommt von links oben, fällt durch (−1|0) bis etwa (−0,6|−1,5), steigt durch (0|0) bis etwa (0,6|1,5) und fällt danach durch (1|0) nach rechts unten.](fig:g3)"
+      - "![Der Graph von g₄ kommt von links unten, steigt durch (0|0) bis (1|3) und fällt danach durch (2|0) nach rechts unten.](fig:g4)"
+      - "![Der Graph von g₅ ist eine Gerade durch (0|0), (1|2) und (2|4).](fig:g5)"
+      - "![Der Graph von g₆ kommt von links unten, steigt durch (−1|0) bis etwa (−0,6|1,5), fällt durch (0|0) bis etwa (0,6|−1,5) und steigt danach durch (1|0) nach rechts oben.](fig:g6)"
+    correct: [E, A, F, D]
+    topic: AN 3.2
+    suggested: [topic]

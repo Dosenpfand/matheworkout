@@ -1,0 +1,18 @@
+title: Vektoraddition
+text: |
+  Die unten stehende Abbildung zeigt zwei Vektoren $\vec{v_1}$ und $\vec{v}$.
+figures:
+  vektoren: {page: 9, box: [190, 225, 428, 482]}
+  loesung: {from: LO, page: 6, box: [190, 162, 428, 420]}
+items:
+  - prompt: |
+      Ergänzen Sie in der Abbildung einen Vektor $\vec{v_2}$ so, dass $\vec{v_1} + \vec{v_2} = \vec{v}$ ist!
+
+      ![Raster mit zwei Pfeilen: Der Vektor v₁ zeigt fünf Kästchen nach rechts. An seiner Spitze beginnt der Vektor v, er zeigt sechs Kästchen nach oben.](fig:vektoren)
+    type: self_assessed
+    solution: |
+      ![Der Pfeil v₂ beginnt an der Spitze von v₁ und zeigt fünf Kästchen nach links und sechs nach oben.](fig:loesung)
+
+      *Der gesuchte Vektor $\vec{v_2}$ kann auch von anderen Ausgangspunkten aus gezeichnet werden.*
+    topic: AG 3.3
+    suggested: [topic]

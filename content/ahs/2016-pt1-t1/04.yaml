@@ -1,0 +1,10 @@
+title: Quadratische Gleichung
+text: Gegeben ist die quadratische Gleichung $x^2 + p \cdot x - 12 = 0$.
+items:
+  - prompt: Bestimmen Sie denjenigen Wert für $p$, für den die Gleichung die Lösungsmenge $L = \{-2;\ 6\}$ hat!
+    type: number
+    sentence: $p =$ __1__
+    correct: [-4]
+    solution: $p = -4$
+    topic: AG 2.3
+    suggested: [topic]

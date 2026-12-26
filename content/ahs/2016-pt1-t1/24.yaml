@@ -1,0 +1,20 @@
+title: Vergleich zweier Konfidenzintervalle
+text: |
+  Auf der Grundlage einer Zufallsstichprobe der Größe $n_1$ gibt ein Meinungsforschungsinstitut für den aktuellen Stimmenanteil einer politischen Partei das Konfidenzintervall $[0,23;\ 0,29]$ an. Das zugehörige Konfidenzniveau (die zugehörige Sicherheit) beträgt $\gamma_1$.
+  Ein anderes Institut befragt $n_2$ zufällig ausgewählte Wahlberechtigte und gibt als entsprechendes Konfidenzintervall mit dem Konfidenzniveau (der zugehörigen Sicherheit) $\gamma_2$ das Intervall $[0,24;\ 0,28]$ an. Dabei verwenden beide Institute dieselbe Berechnungsmethode.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: |
+      Unter der Annahme von $n_1 = n_2$ kann man aus den Angaben __1__ folgern;
+      unter der Annahme von $\gamma_1 = \gamma_2$ kann man aus den Angaben __2__ folgern.
+    options:
+      - - $\gamma_1 < \gamma_2$
+        - $\gamma_1 = \gamma_2$
+        - $\gamma_1 > \gamma_2$
+      - - $n_1 < n_2$
+        - $n_1 = n_2$
+        - $n_1 > n_2$
+    correct: [3, 1]
+    topic: WS 4.1
+    suggested: [topic]

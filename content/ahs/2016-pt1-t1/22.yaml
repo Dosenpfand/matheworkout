@@ -1,0 +1,18 @@
+title: Wahrscheinlichkeitsverteilung
+text: |
+  Der Wertebereich einer Zufallsvariablen $X$ besteht aus den Werten $x_1, x_2, x_3$.
+  Man kennt die Wahrscheinlichkeit $P(X = x_1) = 0,4$. Außerdem weiß man, dass $x_3$ doppelt so wahrscheinlich wie $x_2$ ist.
+items:
+  - prompt: Berechnen Sie $P(X = x_2)$ und $P(X = x_3)$!
+    type: number
+    sentence: |
+      $P(X = x_2) =$ __1__
+      $P(X = x_3) =$ __2__
+    correct: [0.2, 0.4]
+    solution: |
+      $P(X = x_2) = 0,2$
+      $P(X = x_3) = 0,4$
+
+      *Andere Schreibweisen der Ergebnisse (als Bruch oder in Prozent) sind ebenfalls als richtig zu werten.*
+    topic: WS 3.1
+    suggested: [topic]

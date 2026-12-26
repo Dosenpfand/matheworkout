@@ -1,0 +1,18 @@
+title: Kosten, Erlös und Gewinn
+text: |
+  Die Funktion $E$ beschreibt den Erlös (in €) beim Absatz von $x$ Mengeneinheiten eines Produkts. Die Funktion $G$ beschreibt den dabei erzielten Gewinn in €. Dieser ist definiert als Differenz „Erlös – Kosten“.
+figures:
+  graphen: {page: 12, box: [165, 290, 455, 530]}
+  loesung: {from: LO, page: 9, box: [165, 168, 455, 408]}
+items:
+  - prompt: |
+      Ergänzen Sie die nachstehende Abbildung durch den Graphen der zugehörigen Kostenfunktion $K$! Nehmen Sie dabei $K$ als linear an! (Die Lösung der Aufgabe beruht auf der Annahme, dass alle produzierten Mengeneinheiten des Produkts verkauft werden.)
+
+      ![Koordinatensystem ohne Skalen, waagrecht x, senkrecht E(x), G(x), K(x). Der Graph von E beginnt im Ursprung und steigt nach rechts immer flacher werdend an. Der Graph von G beginnt auf der senkrechten Achse unterhalb des Ursprungs, steigt, schneidet die x-Achse nach etwa einem Fünftel der gezeichneten Breite, erreicht etwa in der Mitte seinen höchsten Punkt, fällt danach und schneidet die x-Achse nach etwa vier Fünfteln der Breite ein zweites Mal.](fig:graphen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von K ist eine steigende Gerade. Sie beginnt auf der senkrechten Achse oberhalb des Ursprungs und schneidet den Graphen von E an den beiden Stellen x₁ und x₂, an denen der Graph von G die x-Achse schneidet.](fig:loesung)
+
+      *Der Graph der Kostenfunktion muss linear sein und den Graphen der Erlösfunktion $E$ an den Stellen $x_1$ und $x_2$ schneiden.*
+    topic: FA 1.7
+    suggested: [topic]

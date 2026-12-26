@@ -1,0 +1,25 @@
+title: Potenzfunktionen
+text: Gegeben sind die Graphen von vier verschiedenen Potenzfunktionen $f$ mit $f(x) = a \cdot x^z$ sowie sechs Bedingungen für den Parameter $a$ und den Exponenten $z$. Dabei ist $a$ eine reelle, $z$ eine natürliche Zahl.
+figures:
+  graph-1: {page: 14, box: [98, 292, 243, 404]}
+  graph-2: {page: 14, box: [98, 410, 243, 522]}
+  graph-3: {page: 14, box: [98, 528, 243, 640]}
+  graph-4: {page: 14, box: [98, 646, 243, 759]}
+items:
+  - prompt: Ordnen Sie den vier Graphen jeweils die entsprechende Bedingung für den Parameter $a$ und den Exponenten $z$ der Funktionsgleichung (aus A bis F) zu!
+    type: match
+    rows:
+      - "![Der Graph von f ist gekrümmt. Er kommt von links unten, steigt bis zum Ursprung und fällt danach nach rechts unten.](fig:graph-1)"
+      - "![Der Graph von f ist gekrümmt. Er kommt von links oben, verläuft im Ursprung waagrecht und fällt danach nach rechts unten.](fig:graph-2)"
+      - "![Der Graph von f ist gekrümmt. Er kommt von links oben, fällt bis zum Ursprung und steigt danach nach rechts oben.](fig:graph-3)"
+      - "![Der Graph von f ist gekrümmt. Er kommt von links unten, verläuft im Ursprung waagrecht und steigt danach nach rechts oben.](fig:graph-4)"
+    options:
+      - $a > 0$, $z = 1$
+      - $a > 0$, $z = 2$
+      - $a > 0$, $z = 3$
+      - $a < 0$, $z = 1$
+      - $a < 0$, $z = 2$
+      - $a < 0$, $z = 3$
+    correct: [E, F, B, C]
+    topic: FA 3.3
+    suggested: [topic]

@@ -1,0 +1,13 @@
+title: Nachweis eines lokalen Minimums
+text: Gegeben ist eine Polynomfunktion $p$ mit $p(x) = x^3 - 3 \cdot x + 2$. Die erste Ableitung $p'$ mit $p'(x) = 3 \cdot x^2 - 3$ hat an der Stelle $x = 1$ den Wert null.
+items:
+  - prompt: Zeigen Sie rechnerisch, dass $p$ an dieser Stelle ein lokales Minimum (d. h. ihr Graph dort einen Tiefpunkt) hat!
+    type: self_assessed
+    solution: |
+      Möglicher rechnerischer Nachweis:
+      $p''(x) = 6x$
+      $p''(1) = 6 > 0 \Rightarrow$ An der Stelle 1 liegt ein lokales Minimum vor.
+
+      *Andere korrekte rechnerische Nachweise sind ebenfalls als richtig zu werten.*
+    topic: AN 3.3
+    suggested: [topic]

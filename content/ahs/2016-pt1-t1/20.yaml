@@ -1,0 +1,15 @@
+title: Eishockeytore
+text: |
+  In der österreichischen Eishockeyliga werden die Ergebnisse aller Spiele statistisch ausgewertet. In der Saison 2012/13 wurde über einen bestimmten Zeitraum erfasst, in wie vielen Spielen jeweils eine bestimmte Anzahl an Toren erzielt wurde. Das nachstehende Säulendiagramm stellt das Ergebnis dieser Auswertung dar.
+
+  ![Säulendiagramm, waagrecht Anzahl der Tore von 1 bis 12, senkrecht Anzahl der Spiele von 0 bis 8. 3 Tore: 2 Spiele; 4 Tore: 2 Spiele; 5 Tore: 6 Spiele; 6 Tore: 3 Spiele; 7 Tore: 8 Spiele; 9 Tore: 2 Spiele. Bei allen anderen Anzahlen ist keine Säule eingezeichnet.](fig:tore)
+figures:
+  tore: {page: 24, box: [150, 212, 475, 462]}
+items:
+  - prompt: Bestimmen Sie den Median der Datenliste, die dem Säulendiagramm zugrunde liegt!
+    type: number
+    sentence: "Median: __1__"
+    correct: [6]
+    solution: Der Median der Datenliste ist 6.
+    topic: WS 1.3
+    suggested: [topic]

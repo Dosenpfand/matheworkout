@@ -1,0 +1,18 @@
+title: Erwärmung von Wasser
+text: |
+  Bei einem Versuch ist eine bestimmte Wassermenge für eine Zeit $t$ auf konstanter Energiestufe in einem Mikrowellengerät zu erwärmen. Die Ausgangstemperatur des Wassers und die Temperatur des Wassers nach 30 Sekunden werden gemessen.
+
+  | Zeit (in Sekunden) | $t = 0$ | $t = 30$ |
+  |:---|:---:|:---:|
+  | Temperatur (in °C) | 35,6 | 41,3 |
+items:
+  - prompt: Ergänzen Sie die Gleichung der zugehörigen linearen Funktion, die die Temperatur $T(t)$ zum Zeitpunkt $t$ beschreibt!
+    type: number
+    sentence: $T(t) =$ __1__ $\cdot\ t + 35,6$
+    correct: [0.19]
+    solution: |
+      $T(t) = 0,19 \cdot t + 35,6$
+
+      *Äquivalente Lösungen wie z. B. $T(t) = \dfrac{41,3 - 35,6}{30} \cdot t + 35,6$ sind als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]

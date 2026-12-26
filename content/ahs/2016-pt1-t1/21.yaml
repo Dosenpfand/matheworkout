@@ -1,0 +1,14 @@
+title: Zollkontrolle
+text: Eine Gruppe von zehn Personen überquert eine Grenze zwischen zwei Staaten. Zwei Personen führen Schmuggelware mit sich. Beim Grenzübertritt werden drei Personen vom Zoll zufällig ausgewählt und kontrolliert.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass unter den drei kontrollierten Personen die beiden Schmuggler der Gruppe sind!
+    type: number
+    sentence: __1__
+    correct: [0.066..0.07]
+    solution: |
+      $\dfrac{2}{10} \cdot \dfrac{1}{9} \cdot 3 = \dfrac{1}{15}$
+
+      *Andere Schreibweisen des Ergebnisses (als Dezimalzahl oder in Prozent) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,066;\ 0,07]$ bzw. [6,6 %; 7 %]*
+    topic: WS 2.3
+    suggested: [topic]

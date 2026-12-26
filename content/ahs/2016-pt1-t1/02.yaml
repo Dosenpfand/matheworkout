@@ -1,0 +1,18 @@
+title: Äquivalenzumformung
+text: Nicht jede Umformung einer Gleichung ist eine Äquivalenzumformung.
+items:
+  - prompt: |
+      Erklären Sie konkret auf das unten angegebene Beispiel bezogen, warum es sich bei der durchgeführten Umformung um keine Äquivalenzumformung handelt! Die Grundmenge ist die Menge der reellen Zahlen.
+
+      $x^2 - 5x = 0 \qquad | : x$
+      $x - 5 = 0$
+    type: self_assessed
+    solution: |
+      Mögliche Erklärungen:
+      Die Gleichung $x^2 - 5x = 0$ hat die Lösungen $x_1 = 5$ und $x_2 = 0$ (die Lösungsmenge $L = \{0;\ 5\}$). Die Gleichung $x - 5 = 0$ hat aber nur mehr die Lösung $x = 5$ (die Lösungsmenge $L = \{5\}$). Durch die durchgeführte Umformung wurde die Lösungsmenge verändert, daher ist dies keine Äquivalenzumformung.
+
+      *oder:*
+
+      Bei der Division durch $x$ würde im Fall $x = 0$ durch null dividiert werden, was keine zulässige Rechenoperation ist.
+    topic: AG 1.2
+    suggested: [topic]

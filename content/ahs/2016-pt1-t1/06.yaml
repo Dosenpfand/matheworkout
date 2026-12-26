@@ -1,0 +1,24 @@
+title: Vermessung einer unzugänglichen Steilwand
+text: |
+  Ein Steilwandstück $CD$ mit der Höhe $h = \overline{CD}$ ist unzugänglich. Um $h$ bestimmen zu können, werden die Entfernung $e = 6$ Meter und zwei Winkel $\alpha = 24°$ und $\beta = 38°$ gemessen. Der Sachverhalt wird durch die nachstehende (nicht maßstabgetreue) Abbildung veranschaulicht.
+
+  ![Rechtwinkeliges Dreieck ABD mit dem rechten Winkel bei B. Die Strecke AB ist waagrecht und hat die Länge e. Senkrecht über B liegt C und darüber D. Die Strecke CD hat die Länge h. Bei A sind zwei Winkel eingezeichnet, die beide von AB aus gemessen werden: α bis zur Strecke AC und β bis zur Strecke AD.](fig:steilwand)
+figures:
+  steilwand: {page: 10, box: [190, 195, 430, 350]}
+items:
+  - prompt: Berechnen Sie die Höhe $h$ des unzugänglichen Steilwandstücks in Metern!
+    type: number
+    sentence: $h =$ __1__ m
+    correct: [2..2.1]
+    solution: |
+      Mögliche Vorgehensweise:
+      $\tan(\alpha) = \dfrac{\overline{BC}}{e} \Rightarrow \overline{BC} \approx 2,67$ m
+      $\tan(\beta) = \dfrac{\overline{BD}}{e} \Rightarrow \overline{BD} \approx 4,69$ m
+      $h = \overline{BD} - \overline{BC} \approx 2,02$ m
+
+      Die Höhe $h$ ist ca. 2,02 m.
+
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+      *Toleranzintervall: [2 m; 2,1 m]*
+    topic: AG 4.1
+    suggested: [topic]

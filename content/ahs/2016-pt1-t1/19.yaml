@@ -1,0 +1,20 @@
+title: Beladung von LKW
+text: |
+  Bei einer Verkehrskontrolle wurde die Beladung von LKW überprüft. 140 der überprüften LKW waren überladen. Details der Kontrolle sind in der nachstehenden Tabelle zusammengefasst.
+
+  | Überladung *Ü* in Tonnen | *Ü* < 1 t | 1 t ≤ *Ü* < 3 t | 3 t ≤ *Ü* < 6 t |
+  |:---|:---:|:---:|:---:|
+  | Anzahl der LKW | 30 | 50 | 60 |
+figures:
+  achsen: {page: 23, box: [160, 330, 448, 565]}
+  loesung: {from: LO, page: 20, box: [165, 165, 452, 395]}
+items:
+  - prompt: |
+      Stellen Sie die Daten der obigen Tabelle durch ein Histogramm dar! Dabei sollen die absoluten Häufigkeiten als Flächeninhalte von Rechtecken abgebildet werden.
+
+      ![Leeres Koordinatensystem mit Gitter, waagrecht Überladung (in Tonnen) von 0 bis 6, senkrechte Achse ohne Beschriftung von 0 bis 60.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Histogramm mit drei aneinandergrenzenden Rechtecken: von 0 bis 1 mit der Höhe 30, von 1 bis 3 mit der Höhe 25 und von 3 bis 6 mit der Höhe 20.](fig:loesung)
+    topic: WS 1.2
+    suggested: [topic]
