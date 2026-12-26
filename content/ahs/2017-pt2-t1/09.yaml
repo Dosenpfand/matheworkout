@@ -1,0 +1,22 @@
+title: Parameter reeller Funktionen
+text: |
+  Die nachstehende Abbildung zeigt die Graphen zweier reeller Funktionen $f$ und $g$ mit den Funktionsgleichungen $f(x) = a \cdot x^3 + b$ und $g(x) = c \cdot x^3 + d$ mit $a, b, c, d \in \mathbb{R}$.
+
+  ![Koordinatensystem, x von −1,5 bis 2, senkrecht von −2 bis 1. Der Graph von f verläuft durch (−0,8|−2), (−0,5|−1,25), (0|−1), (0,5|−0,75), (0,8|0) und (1|1). Der Graph von g verläuft durch (0|−2), (0,5|−1,4) und (0,75|0). Beide verlaufen an der Stelle 0 waagrecht und schneiden einander bei etwa (0,7|−0,3).](fig:graphen)
+figures:
+  graphen: {page: 13, box: [180, 182, 440, 412]}
+items:
+  - prompt: |
+      Welche der nachstehenden Aussagen treffen für die Parameter $a$, $b$, $c$ und $d$ zu?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $a > c$
+      - $b > d$
+      - $a > 0$
+      - $b > 0$
+      - $c < 1$
+    correct: [2, 3]
+    topic: FA 3.3
+    suggested: [topic]

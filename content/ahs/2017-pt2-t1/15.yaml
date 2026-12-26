@@ -1,0 +1,18 @@
+title: Sinusfunktion und Cosinusfunktion
+text: Gegeben sind die Funktionen $f$ mit $f(x) = \sin(a \cdot x)$ und $g$ mit $g(x) = a \cdot \cos(a \cdot x)$ mit $a \in \mathbb{R}$.
+items:
+  - prompt: |
+      Welche Beziehung besteht zwischen den Funktionen $f$ und $g$ und deren Ableitungsfunktionen?
+      Kreuzen Sie diejenige Gleichung an, die für alle $a \in \mathbb{R}$ gilt!
+    type: choice
+    pick: 1
+    options:
+      - $a \cdot f'(x) = g(x)$
+      - $g'(x) = f(x)$
+      - $a \cdot g(x) = f'(x)$
+      - $f(x) = a \cdot g'(x)$
+      - $f'(x) = g(x)$
+      - $g'(x) = a \cdot f(x)$
+    correct: [5]
+    topic: AN 2.1
+    suggested: [topic]

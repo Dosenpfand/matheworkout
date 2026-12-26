@@ -1,0 +1,19 @@
+title: Differenzieren einer Exponentialfunktion
+text: |
+  Gegeben ist eine Funktion $f$ mit $f(x) = e^{\lambda \cdot x}$ mit $\lambda \in \mathbb{R}$.
+  Die nachstehende Abbildung zeigt die Graphen der Funktion $f$ und ihrer Ableitungsfunktion $f'$.
+
+  ![Koordinatensystem, x-Achse ohne Skala, senkrechte Achse mit den Beschriftungen −1, 0, 1 und 2. Der Graph von f liegt oberhalb der x-Achse, fällt von links nach rechts immer flacher werdend und schneidet die senkrechte Achse bei 1. Der Graph von f′ liegt unterhalb der x-Achse, steigt von links nach rechts immer flacher werdend und schneidet die senkrechte Achse bei −0,5.](fig:graphen)
+figures:
+  graphen: {page: 20, box: [170, 185, 450, 368]}
+items:
+  - prompt: Geben Sie den Wert des Parameters $\lambda$ an!
+    type: number
+    sentence: $\lambda =$ __1__
+    correct: [-0.55..-0.45]
+    solution: |
+      $\lambda = -0,5$
+
+      *Toleranzintervall: $[-0,55;\ -0,45]$*
+    topic: AN 2.1
+    suggested: [topic]

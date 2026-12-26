@@ -1,0 +1,14 @@
+title: Reifen
+text: |
+  Die Wahrscheinlichkeit, dass ein neuer Autoreifen einer bestimmten Marke innerhalb der ersten $10\,000$ Kilometer Fahrt durch einen Materialfehler defekt wird, liegt bei $p$ %.
+
+  Eine Zufallsstichprobe von 80 neuen Reifen dieser Marke wird getestet.
+items:
+  - prompt: Geben Sie einen Ausdruck an, mit dem man die Wahrscheinlichkeit, dass mindestens einer dieser Reifen innerhalb der ersten $10\,000$ Kilometer Fahrt durch einen Materialfehler defekt wird, berechnen kann!
+    type: self_assessed
+    solution: |
+      $1 - \left(1 - \dfrac{p}{100}\right)^{80}$
+
+      *Äquivalente Ausdrücke sind als richtig zu werten.*
+    topic: WS 3.2
+    suggested: [topic]

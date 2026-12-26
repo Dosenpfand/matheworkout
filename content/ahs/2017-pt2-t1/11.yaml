@@ -1,0 +1,13 @@
+title: Dicke einer Bleischicht
+text: |
+  Die Intensität elektromagnetischer Strahlung nimmt bei Durchdringung eines Körpers exponentiell ab.
+
+  Die Halbwertsdicke eines Materials ist diejenige Dicke, nach deren Durchdringung die Intensität der Strahlung auf die Hälfte gesunken ist. Die Halbwertsdicke von Blei liegt für die beobachtete Strahlung bei 0,4 cm.
+items:
+  - prompt: Bestimmen Sie diejenige Dicke $d$, die eine Bleischicht haben muss, damit die Intensität auf 12,5 % der ursprünglichen Intensität gesunken ist!
+    type: number
+    sentence: $d =$ __1__ cm
+    correct: [1.2]
+    solution: $d = 1,2$ cm
+    topic: FA 5.5
+    suggested: [topic]

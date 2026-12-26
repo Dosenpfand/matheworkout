@@ -1,0 +1,15 @@
+title: Zeit-Weg-Funktion
+text: Die geradlinige Bewegung eines Autos wird mithilfe der Zeit-Weg-Funktion $s$ beschrieben. Innerhalb des Beobachtungszeitraums ist die Funktion $s$ streng monoton wachsend und rechtsgekrümmt.
+items:
+  - prompt: Kreuzen Sie die beiden für diesen Beobachtungszeitraum zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Geschwindigkeit des Autos wird immer größer.
+      - Die Funktionswerte von $s'$ sind negativ.
+      - Die Funktionswerte von $s''$ sind negativ.
+      - Der Wert des Differenzenquotienten von $s$ im Beobachtungszeitraum ist negativ.
+      - Der Wert des Differenzialquotienten von $s$ wird immer kleiner.
+    correct: [3, 5]
+    topic: AN 3.3
+    suggested: [topic]

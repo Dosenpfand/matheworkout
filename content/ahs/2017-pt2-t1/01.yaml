@@ -1,0 +1,14 @@
+title: Zahlenmengen
+text: Untenstehend werden Aussagen über Zahlen aus den Zahlenmengen $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ und $\mathbb{C}$ getroffen.
+items:
+  - prompt: Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - Jede reelle Zahl ist eine rationale Zahl.
+      - Jede natürliche Zahl ist eine rationale Zahl.
+      - Jede ganze Zahl ist eine reelle Zahl.
+      - Jede rationale Zahl ist eine reelle Zahl.
+      - Jede komplexe Zahl ist eine reelle Zahl.
+    correct: [2, 3, 4]
+    topic: AG 1.1
+    suggested: [topic]

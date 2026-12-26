@@ -1,0 +1,16 @@
+title: Lösungen einer quadratischen Gleichung
+text: Gegeben ist eine quadratische Gleichung $x^2 + p \cdot x - 3 = 0$ mit $p \in \mathbb{R}$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Diese Gleichung hat __1__, wenn __2__ gilt.
+    options:
+      - - unendlich viele reelle Lösungen
+        - genau eine reelle Lösung
+        - keine reelle Lösung
+      - - $\dfrac{p^2}{4} + 3 > 0$
+        - $\dfrac{p^2}{4} + 3 < 0$
+        - $\dfrac{p^2}{4} + 3 > 1$
+    correct: [3, 2]
+    topic: AG 2.3
+    suggested: [topic]

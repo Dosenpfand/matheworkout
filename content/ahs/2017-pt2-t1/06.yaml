@@ -1,0 +1,13 @@
+title: Sinkgeschwindigkeit
+text: |
+  Ein Kleinflugzeug befindet sich im Landeanflug mit einer Neigung von $\alpha$ (in Grad) zur Horizontalen.
+  Es hat eine Eigengeschwindigkeit von $v$ (in m/s).
+items:
+  - prompt: Geben Sie eine Formel für den Höhenverlust $x$ (in m) an, den das Flugzeug bei dieser Neigung und dieser Eigengeschwindigkeit in einer Sekunde erfährt!
+    type: self_assessed
+    solution: |
+      $x = v \cdot \sin(\alpha)$
+
+      *Äquivalente Formeln (auch in nicht expliziter Darstellung) sind als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]

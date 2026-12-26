@@ -1,0 +1,14 @@
+title: Schwimmbad
+text: |
+  In ein Schwimmbad wird ab dem Zeitpunkt $t = 0$ Wasser eingelassen.
+
+  Die Funktion $h$ beschreibt die Höhe des Wasserspiegels zum Zeitpunkt $t$. Die Höhe $h(t)$ wird dabei in dm gemessen, die Zeit $t$ in Stunden.
+items:
+  - prompt: |
+      Interpretieren Sie das Ergebnis der folgenden Berechnung im gegebenen Kontext!
+
+      $\dfrac{h(5) - h(2)}{5 - 2} = 4$
+    type: self_assessed
+    solution: Die Wasserhöhe nimmt im Zeitintervall $[2;\ 5]$ um durchschnittlich 4 dm pro Stunde zu.
+    topic: AN 1.3
+    suggested: [topic]

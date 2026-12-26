@@ -1,0 +1,19 @@
+title: Wahrscheinlichkeit bestimmen
+text: |
+  Die nachstehende Abbildung zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen $X$.
+
+  ![Säulendiagramm, waagrecht k von 0 bis 10, senkrecht P(X = k) von 0 bis 0,25. Ungefähre Höhen der Säulen: 0,01 für k = 0; 0,04 für k = 1; 0,12 für k = 2; 0,22 für k = 3; 0,25 für k = 4; 0,20 für k = 5; 0,10 für k = 6; 0,05 für k = 7; 0,01 für k = 8; 0,005 für k = 9; fast 0 für k = 10.](fig:verteilung)
+figures:
+  verteilung: {page: 26, box: [158, 167, 462, 366]}
+items:
+  - prompt: Geben Sie mithilfe dieser Abbildung näherungsweise die Wahrscheinlichkeit $P(4 \leq X < 7)$ an!
+    type: number
+    sentence: $P(4 \leq X < 7) \approx$ __1__
+    correct: [0.54..0.56]
+    solution: |
+      $P(4 \leq X < 7) \approx 0,55$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,54;\ 0,56]$ bzw. [54 %; 56 %]*
+    topic: WS 3.1
+    suggested: [topic]

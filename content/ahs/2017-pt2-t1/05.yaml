@@ -1,0 +1,17 @@
+title: Vektoren in der Ebene
+text: Die unten stehende Abbildung zeigt zwei Vektoren $\vec{a}$ und $\vec{b}$.
+figures:
+  vektoren: {page: 9, box: [138, 250, 480, 516]}
+  loesung: {from: LO, page: 6, box: [138, 165, 480, 432]}
+items:
+  - prompt: |
+      Zeichnen Sie in die Abbildung einen Vektor $\vec{c}$ so ein, dass die Summe der drei Vektoren den Nullvektor ergibt, also $\vec{a} + \vec{b} + \vec{c} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$ gilt!
+
+      ![Raster mit zwei Pfeilen, die vom selben Punkt ausgehen: Vektor a drei Kästchen nach unten, Vektor b drei Kästchen nach links und zwei nach oben.](fig:vektoren)
+    type: self_assessed
+    solution: |
+      ![Der Pfeil c zeigt vom gemeinsamen Anfangspunkt aus drei Kästchen nach rechts und eines nach oben.](fig:loesung)
+
+      *Der gesuchte Vektor kann auch von anderen Ausgangspunkten aus gezeichnet werden.*
+    topic: AG 3.3
+    suggested: [topic]

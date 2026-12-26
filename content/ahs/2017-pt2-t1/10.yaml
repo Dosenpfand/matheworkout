@@ -1,0 +1,20 @@
+title: Exponentialfunktion
+text: |
+  Von einer Exponentialfunktion $f$ sind die folgenden Funktionswerte bekannt:
+
+  $f(0) = 12$ und $f(4) = 192$
+items:
+  - prompt: |
+      Geben Sie eine Funktionsgleichung der Exponentialfunktion $f$ an!
+
+      $f(x) =$ ?
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $f(x) = c \cdot a^x \Rightarrow f(0) = c = 12$
+      $f(4) = 12 \cdot a^4 = 192 \Rightarrow a = 2$
+      $f(x) = 12 \cdot 2^x$
+
+      *Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+    topic: FA 5.2
+    suggested: [topic]

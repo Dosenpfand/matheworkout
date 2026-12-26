@@ -1,0 +1,21 @@
+title: Angestelltengehalt
+text: |
+  Das Bruttogehalt eines bestimmten Angestellten betrug im Jahr 2008 monatlich € 2.160.
+
+  In den folgenden sechs Jahren ist sein monatliches Bruttogehalt durchschnittlich um € 225 pro Jahr gestiegen.
+items:
+  - prompt: Geben Sie die prozentuelle Änderung des monatlichen Bruttogehalts im gesamten betrachteten Zeitraum von 2008 bis 2014 an!
+    type: number
+    sentence: __1__ %
+    correct: [62..63]
+    solution: |
+      Mögliche Vorgehensweise:
+      $2\,160 + 6 \cdot 225 = 3\,510$
+
+      $\dfrac{3\,510 - 2\,160}{2\,160} = 0,625$
+
+      Das Bruttogehalt des Angestellten ist im gesamten betrachteten Zeitraum um 62,5 % gestiegen.
+
+      *Toleranzintervall: [62 %; 63 %]*
+    topic: AN 1.1
+    suggested: [topic]

@@ -1,0 +1,17 @@
+title: Projektwoche
+text: An einer Projektwoche nehmen insgesamt 25 Schüler/innen teil. Die Anzahl der Mädchen wird mit $x$ bezeichnet, die Anzahl der Burschen mit $y$. Die Mädchen werden in 3-Bett-Zimmern untergebracht, die Burschen in 4-Bett-Zimmern, insgesamt stehen 7 Zimmer zur Verfügung. Die Betten aller 7 Zimmer werden belegt, es bleiben keine leeren Betten übrig.
+items:
+  - prompt: |
+      Mithilfe eines Gleichungssystems aus zwei der nachstehenden Gleichungen kann die Anzahl der Mädchen und die Anzahl der Burschen berechnet werden.
+      Kreuzen Sie die beiden zutreffenden Gleichungen an!
+    type: choice
+    pick: 2
+    options:
+      - $x + y = 7$
+      - $x + y = 25$
+      - $3 \cdot x + 4 \cdot y = 7$
+      - $\dfrac{x}{3} + \dfrac{y}{4} = 7$
+      - $\dfrac{x}{3} + \dfrac{y}{4} = 25$
+    correct: [2, 4]
+    topic: AG 2.5
+    suggested: [topic]

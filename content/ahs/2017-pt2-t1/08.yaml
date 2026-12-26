@@ -1,0 +1,10 @@
+title: Wert eines Gegenstandes
+text: Der Wert eines bestimmten Gegenstandes $t$ Jahre nach der Anschaffung wird mit $W(t)$ angegeben und kann mithilfe der Gleichung $W(t) = -k \cdot t + d$ ($k, d \in \mathbb{R}^+$) berechnet werden ($W(t)$ in Euro).
+items:
+  - prompt: Geben Sie die Bedeutung der Parameter $k$ und $d$ im Hinblick auf den Wert des Gegenstandes an!
+    type: self_assessed
+    solution: |
+      $k$ … jährliche Wertminderung (des Gegenstandes), jährlicher Wertverlust, jährliche Abnahme des Wertes
+      $d$ … Wert des Gegenstandes zum Zeitpunkt der Anschaffung
+    topic: FA 2.3
+    suggested: [topic]

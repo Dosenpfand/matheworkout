@@ -1,0 +1,20 @@
+title: Mensch ärgere Dich nicht
+text: |
+  Um beim Spiel *Mensch ärgere Dich nicht* zu Beginn des Spiels eine Figur auf das Spielfeld setzen zu dürfen, muss mit einem fairen Spielwürfel ein Sechser geworfen werden. (Ein Würfel ist „fair“, wenn die Wahrscheinlichkeit, nach einem Wurf nach oben zu zeigen, für alle sechs Seitenflächen gleich groß ist.)
+
+  Die Anzahl der Versuche, einen Sechser zu werfen, ist laut Spielanleitung auf drei Versuche beschränkt, bevor die nächste Spielerin/der nächste Spieler an die Reihe kommt.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, mit der eine Spielfigur nach maximal drei Versuchen, einen Sechser zu werfen, auf das Spielfeld gesetzt werden darf!
+    type: number
+    sentence: __1__
+    correct: [0.4..0.45]
+    solution: |
+      Mögliche Vorgehensweise:
+      $\dfrac{1}{6} + \dfrac{5}{6} \cdot \dfrac{1}{6} + \dfrac{5}{6} \cdot \dfrac{5}{6} \cdot \dfrac{1}{6} \approx 0,42$
+
+      Die Wahrscheinlichkeit, eine Spielfigur nach maximal drei Versuchen auf das Spielfeld setzen zu dürfen, beträgt ca. 42 %.
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,4;\ 0,45]$ bzw. [40 %; 45 %]*
+    topic: WS 2.3
+    suggested: [topic]

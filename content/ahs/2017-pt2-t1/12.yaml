@@ -1,0 +1,18 @@
+title: Periodizität
+text: Gegeben ist eine reelle Funktion $f$ mit der Funktionsgleichung $f(x) = 3 \cdot \sin(b \cdot x)$ mit $b \in \mathbb{R}$.
+items:
+  - prompt: |
+      Einer der nachstehend angegebenen Werte gibt die (kleinste) Periodenlänge der Funktion $f$ an.
+      Kreuzen Sie den zutreffenden Wert an!
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{b}{2}$
+      - $b$
+      - $\dfrac{b}{3}$
+      - $\dfrac{\pi}{b}$
+      - $\dfrac{2\pi}{b}$
+      - $\dfrac{\pi}{3}$
+    correct: [5]
+    topic: FA 6.4
+    suggested: [topic]

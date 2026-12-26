@@ -1,0 +1,25 @@
+title: Schätzwert für eine Wahrscheinlichkeit
+text: |
+  In einer Fabrik wird mithilfe einer Maschine ein Produkt erzeugt, von dem jeweils 100 Stück in eine Packung kommen.
+
+  Im Anschluss an eine Neueinstellung der Maschine werden drei Packungen erzeugt. Diese Packungen werden kontrolliert und es wird die jeweilige Anzahl darin enthaltener defekter Stücke ermittelt. Die Ergebnisse dieser Kontrollen sind in der nachstehenden Tabelle zusammengefasst.
+
+  | | |
+  |:---|:---|
+  | in der ersten Packung | 6 defekte Stücke |
+  | in der zweiten Packung | 3 defekte Stücke |
+  | in der dritten Packung | 4 defekte Stücke |
+
+  Die Fabriksleitung benötigt einen auf dem vorliegenden Datenmaterial basierenden Schätzwert für die Wahrscheinlichkeit $p$, dass ein von der neu eingestellten Maschine erzeugtes Stück fehlerhaft ist.
+items:
+  - prompt: Geben Sie einen möglichst zuverlässigen Schätzwert für die Wahrscheinlichkeit $p$ an, dass ein von der neu eingestellten Maschine erzeugtes Stück fehlerhaft ist!
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.04..0.05]
+    solution: |
+      $p = \dfrac{13}{300} = 0,04\dot{3}$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,04;\ 0,05]$ bzw. [4 %; 5 %]*
+    topic: WS 2.2
+    suggested: [topic]

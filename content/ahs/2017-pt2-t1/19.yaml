@@ -1,0 +1,32 @@
+title: Stängel-Blatt-Diagramme
+text: |
+  Die nachstehenden Stängel-Blatt-Diagramme zeigen die Anzahl der Kinobesucher/innen je Vorstellung der Filme $A$ und $B$ im Lauf einer Woche. In diesen Diagrammen ist die Einheit des Stängels 10, die des Blattes 1.
+
+  | | Film $A$ |
+  |---:|:---|
+  | 2 | 0, 3, 8 |
+  | 3 | 6, 7 |
+  | 4 | 1, 1, 5, 6 |
+  | 5 | 2, 6, 8, 9 |
+  | 6 | 1, 8 |
+
+  | | Film $B$ |
+  |---:|:---|
+  | 2 | 1 |
+  | 3 | 1, 4, 5 |
+  | 4 | 4, 5, 8 |
+  | 5 | 0, 5, 7, 7 |
+  | 6 | 1, 2 |
+  | 7 | 0 |
+items:
+  - prompt: Kreuzen Sie diejenige(n) Aussage(n) an, die bezogen auf die dargestellten Stängel-Blatt-Diagramme mit Sicherheit zutrifft/zutreffen!
+    type: choice
+    options:
+      - Es gab in dieser Woche mehr Vorstellungen des Films $A$ als des Films $B$.
+      - Der Median der Anzahl der Besucher/innen ist bei Film $A$ größer als bei Film $B$.
+      - Die Spannweite der Anzahl der Besucher/innen ist bei Film $A$ kleiner als bei Film $B$.
+      - Die Gesamtanzahl der Besucher/innen in dieser Woche war bei Film $A$ größer als bei Film $B$.
+      - In einer Vorstellung des Films $B$ waren mehr Besucher/innen als in jeder einzelnen Vorstellung des Films $A$.
+    correct: [1, 3, 4, 5]
+    topic: WS 1.1
+    suggested: [topic]

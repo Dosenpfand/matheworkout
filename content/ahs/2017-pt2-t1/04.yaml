@@ -1,0 +1,26 @@
+title: Würstelstand
+text: |
+  Ein Würstelstandbesitzer führt Aufzeichnungen über die Anzahl der täglich verkauften Würstel.
+  Die Aufzeichnung eines bestimmten Tages ist nachstehend angegeben:
+
+  | | Anzahl der verkauften Portionen | Verkaufspreis pro Portion (in Euro) | Einkaufspreis pro Portion (in Euro) |
+  |:---|:---:|:---:|:---:|
+  | Frankfurter | 24 | 2,70 | 0,90 |
+  | Debreziner | 14 | 3,00 | 1,20 |
+  | Burenwurst | 11 | 2,80 | 1,00 |
+  | Käsekrainer | 19 | 3,20 | 1,40 |
+  | Bratwurst | 18 | 3,20 | 1,20 |
+
+  Die mit Zahlenwerten ausgefüllten Spalten der Tabelle können als Vektoren angeschrieben werden. Dabei gibt der Vektor $A$ die Anzahl der verkauften Portionen, der Vektor $B$ die Verkaufspreise pro Portion (in Euro) und der Vektor $C$ die Einkaufspreise pro Portion (in Euro) an.
+items:
+  - prompt: |
+      Geben Sie einen Ausdruck mithilfe der Vektoren $A$, $B$ und $C$ an, der den an diesem Tag erzielten Gesamtgewinn des Würstelstandbesitzers bezogen auf den Verkauf der Würstel beschreibt!
+
+      Gesamtgewinn $=$ ?
+    type: self_assessed
+    solution: |
+      Gesamtgewinn $= A \cdot (B - C)$
+
+      *Äquivalente Ausdrücke sind als richtig zu werten.*
+    topic: AG 3.1
+    suggested: [topic]
