@@ -1,0 +1,59 @@
+title: 200-m-Lauf
+text: |
+  In der Leichtathletik gibt es für Läufer/innen spezielle Trainingsmethoden. Dazu werden Trainingspläne erstellt. Es ist dabei sinnvoll, bei Trainingsläufen Teilzeiten zu stoppen, um Stärken und Schwächen der Läuferin/des Läufers zu analysieren.
+
+  Zur Erstellung eines Trainingsplans für eine Läuferin wurden die Teilzeiten während eines Trainingslaufs gestoppt. Für die 200 Meter lange Laufstrecke wurden bei diesem Trainingslauf 26,04 Sekunden gemessen. Im nachstehenden Diagramm ist der zurückgelegte Weg $s(t)$ in Abhängigkeit von der Zeit $t$ für diesen Trainingslauf mithilfe einer Polynomfunktion $s$ vom Grad 3 modellhaft dargestellt.
+
+  Für die Funktion $s$ gilt die Gleichung $s(t) = -\dfrac{7}{450} t^3 + 0,7 t^2$ ($s(t)$ in Metern, $t$ in Sekunden).
+
+  ![Zeit-Weg-Diagramm, waagrecht t in s von 0 bis 26, senkrecht s(t) in m von 0 bis 200. Der Graph von s verläuft ungefähr durch (0|0), (4|10), (8|37), (12|74), (16|115), (20|156), (24|188) und (26|200).](fig:graph)
+figures:
+  graph: {page: 5, box: [60, 328, 562, 586]}
+items:
+  - id: a1
+    prompt: Berechnen Sie die Wendestelle der Funktion $s$!
+    type: number
+    sentence: $t =$ __1__
+    correct: [14..16]
+    solution: |
+      $s''(t) = -\dfrac{7}{75} \cdot t + 1,4$
+      $s'''(t) = -\dfrac{7}{75}$
+      $s''(t) = 0 \Leftrightarrow t = 15$
+      $s'''(15) = -\dfrac{7}{75} \neq 0$
+
+      *Der Nachweis, dass bei $t = 15$ eine Wendestelle vorliegt (z. B. durch $s'''(15) \neq 0$), muss nicht angeführt werden.*
+      *Toleranzintervall für $t$: $[14;\ 16]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie die Bedeutung der Wendestelle in Bezug auf die Geschwindigkeit der Läuferin!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretationen:
+      Nach ca. 15 Sekunden erreicht die Läuferin ihre Höchstgeschwindigkeit.
+
+      *oder:*
+
+      Bis zum Zeitpunkt $t = 15$ Sekunden nimmt die Geschwindigkeit der Läuferin zu.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    prompt: Bestimmen Sie die mittlere Geschwindigkeit der Läuferin für die 200 Meter lange Laufstrecke in Metern pro Sekunde!
+    type: number
+    sentence: __1__ m/s
+    correct: [7.6..7.7]
+    solution: |
+      $\dfrac{200}{26,04} \approx 7,68$
+      Die mittlere Geschwindigkeit beträgt ca. 7,68 m/s.
+
+      *Toleranzintervall: $[7,6;\ 7,7]$*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b2
+    text: Der Mittelwertsatz der Differenzialrechnung besagt, dass unter bestimmten Voraussetzungen in einem Intervall $[a;\ b]$ für eine Funktion $f$ mindestens ein $x_0 \in (a;\ b)$ existiert, sodass $f'(x_0) = \dfrac{f(b) - f(a)}{b - a}$ gilt.
+    prompt: Interpretieren Sie diese Aussage im vorliegenden Kontext für die Funktion $s$ im Zeitintervall $[0;\ 26,04]$!
+    type: self_assessed
+    solution: Es gibt mindestens einen Zeitpunkt, für den die Momentangeschwindigkeit der Läuferin gleich der mittleren Geschwindigkeit für die gesamte Laufstrecke ist.
+    topic: AN 1.3
+    suggested: [topic]

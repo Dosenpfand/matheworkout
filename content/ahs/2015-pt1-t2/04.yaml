@@ -1,0 +1,73 @@
+title: Füllen eines Gefäßes
+text: |
+  Der Innenraum eines 20 cm hohen Gefäßes hat in jeder Höhe $h$ eine rechteckige, horizontale Querschnittsfläche. Ihre Länge beträgt am Boden 10 cm und nimmt dann mit der Höhe linear bis auf 16 cm zu, ihre Breite beträgt in jeder Höhe 12 cm.
+
+  ![Schrägbild des Gefäßes, das sich nach oben hin verbreitert. Vorder- und Rückseite sind Trapeze, unten 10 cm und oben 16 cm lang. Die Höhe des Gefäßes ist mit 20 cm beschriftet, die Breite des Bodens nach hinten mit 12 cm.](fig:gefaess)
+figures:
+  gefaess: {page: 11, box: [208, 198, 428, 440]}
+items:
+  - id: a1
+    prompt: Geben Sie eine Formel für die Länge $a(h)$ der rechteckigen Querschnittsfläche in der Höhe $h$ an!
+    type: self_assessed
+    solution: |
+      $a(h) = k \cdot h + d$
+      $a(0) = d = 10$
+      $a(20) = 20 \cdot k + 10 = 16 \Rightarrow k = 0,3$
+      $a(h) = 0,3 \cdot h + 10$
+
+      *Äquivalente Formeln sind ebenfalls als richtig zu werten.*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: a2
+    text: In das Gefäß wird Flüssigkeit gefüllt.
+    prompt: Geben Sie an, was der Ausdruck $12 \cdot \displaystyle\int_0^{15} a(h)\,\mathrm{d}h$ in diesem Zusammenhang bedeutet!
+    type: self_assessed
+    solution: Das Integral gibt das Volumen der enthaltenen Flüssigkeit (in ml) an, wenn das Gefäß bis 5 cm unter dem Rand (bzw. bis zu einer Höhe von 15 cm) gefüllt ist.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Das leere Gefäß wird bis zum Rand mit Flüssigkeit gefüllt.
+      Nach $t$ Sekunden befindet sich die Wassermenge $q(t)$ (in ml) im Gefäß. Die Füllung dauert 39 Sekunden. Für $t \in [0;\ 39]$ gilt: $q'(t) = 80$.
+    prompt: Interpretieren Sie $q'(t) = 80$ im gegebenen Zusammenhang!
+    type: self_assessed
+    solution: Die momentane Änderungsrate der Wassermenge beträgt im gesamten Zeitintervall 80 Milliliter pro Sekunde.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie $\dfrac{q(t_2) - q(t_1)}{t_2 - t_1}$ für beliebige $t_1$, $t_2$ mit $t_1 < t_2$ aus dem gegebenen Zeitintervall!
+    type: number
+    sentence: $\dfrac{q(t_2) - q(t_1)}{t_2 - t_1} =$ __1__
+    correct: [80]
+    solution: $\dfrac{q(t_2) - q(t_1)}{t_2 - t_1} = 80$
+    topic: AN 1.2
+    suggested: [topic]
+  - id: c1
+    text: Das Fassungsvermögen des Gefäßes (in ml) bis zur Höhe $x$ kann durch das Integral $\displaystyle\int_0^x (3,6 \cdot h + 120)\,\mathrm{d}h$ dargestellt werden.
+    prompt: Ermitteln Sie, bei welcher Höhe $x$ das Wasser im Gefäß steht, wenn man 2,5 Liter Wasser in das Gefäß gießt!
+    type: number
+    sentence: $x =$ __1__ cm
+    correct: [16.5..17]
+    solution: |
+      $2\,500 = \displaystyle\int_0^x (3,6 \cdot h + 120)\,\mathrm{d}h = 1,8x^2 + 120x$
+      $1,8x^2 + 120x - 2\,500 = 0$
+      $x_1 \approx 16,7$, ($x_2 < 0$)
+      Das Wasser steht ca. 16,7 cm hoch.
+
+      *Die negative Lösung der quadratischen Gleichung muss nicht angeführt werden.*
+      *Toleranzintervall: $[16,5;\ 17]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c2
+    prompt: Interpretieren Sie den im Integral vorkommenden Wert 3,6 im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      3,6 gibt diejenige Fläche in cm² an, um die die Querschnittsfläche mit jedem zusätzlichen cm Höhe zunimmt.
+
+      *oder:*
+
+      3,6 ist die Steigung der Funktion, die den Inhalt der Querschnittsfläche in der Höhe $h$ angibt.
+    topic: FA 2.3
+    suggested: [topic]
