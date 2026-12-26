@@ -1,0 +1,10 @@
+title: Anzahl an Möglichkeiten
+text: Eine Mannschaft besteht aus $n$ Spielerinnen. Aus diesen wählt die Trainerin an einem Tag sechs Spielerinnen, an einem anderen Tag acht Spielerinnen aus, wobei es auf die Reihenfolge der Auswahl der Spielerinnen jeweils nicht ankommt. In beiden Fällen ist die Anzahl der Möglichkeiten, die Auswahl zu treffen, gleich groß.
+items:
+  - prompt: Geben Sie $n$ (die Anzahl der Spielerinnen dieser Mannschaft) an!
+    type: number
+    sentence: $n =$ __1__
+    correct: [14]
+    solution: $n = 14$
+    topic: WS 2.4
+    suggested: [topic]

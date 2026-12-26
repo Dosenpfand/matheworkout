@@ -1,0 +1,10 @@
+title: Lösungsmenge einer quadratischen Gleichung
+text: Gegeben ist eine quadratische Gleichung der Form $x^2 + a \cdot x = 0$ in $x$ mit $a \in \mathbb{R}$.
+items:
+  - prompt: Bestimmen Sie denjenigen Wert für $a$, für den die gegebene Gleichung die Lösungsmenge $L = \left\{0;\ \dfrac{6}{7}\right\}$ hat!
+    type: number
+    sentence: $a =$ __1__
+    correct: [-0.86..-0.85]
+    solution: $a = -\dfrac{6}{7}$
+    topic: AG 2.3
+    suggested: [topic, range]

@@ -1,0 +1,26 @@
+title: Mittlere Änderungsrate
+text: |
+  Von einer Funktion $f$ ist die folgende Wertetabelle gegeben:
+
+  | $x$ | $f(x)$ |
+  |:---:|:---:|
+  | –3 | 42 |
+  | –2 | 24 |
+  | –1 | 10 |
+  | 0 | 0 |
+  | 1 | –6 |
+  | 2 | –8 |
+  | 3 | –6 |
+  | 4 | 0 |
+  | 5 | 10 |
+  | 6 | 24 |
+items:
+  - prompt: |
+      Die mittlere Änderungsrate der Funktion $f$ ist im Intervall $[-1;\ b]$ für genau ein $b \in \{0;\ 1;\ 2;\ 3;\ 4;\ 5;\ 6\}$ gleich null.
+      Geben Sie $b$ an!
+    type: number
+    sentence: $b =$ __1__
+    correct: [5]
+    solution: $b = 5$
+    topic: AN 1.3
+    suggested: [topic]

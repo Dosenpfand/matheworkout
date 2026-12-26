@@ -1,0 +1,17 @@
+title: Grafisches Lösen einer quadratischen Gleichung
+text: |
+  Gegeben ist die quadratische Gleichung $x^2 + x - 2 = 0$.
+
+  Man kann die gegebene Gleichung geometrisch mithilfe der Graphen zweier Funktionen $f$ und $g$ lösen, indem man die Gleichung $f(x) = g(x)$ betrachtet.
+figures:
+  parabel: {page: 11, box: [115, 290, 510, 700]}
+  loesung: {from: LO, page: 8, box: [145, 162, 475, 500]}
+items:
+  - prompt: |
+      Die nachstehende Abbildung zeigt den Graphen der quadratischen Funktion $f$, wobei gilt: $f(x) \in \mathbb{Z}$ für jedes $x \in \mathbb{Z}$. Zeichnen Sie in dieser Abbildung den Graphen der Funktion $g$ ein!
+
+      ![Koordinatensystem, beide Achsen von −6 bis 6 mit Gitterlinien im Abstand 1. Eingezeichnet ist der Graph von f, eine nach oben offene Parabel durch die Punkte (−2|4), (−1|1), (0|0), (1|1) und (2|4).](fig:parabel)
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist der Graph von g, eine fallende Gerade durch die Punkte (−2|4), (0|2), (1|1) und (2|0). Sie schneidet die Parabel in (−2|4) und (1|1).](fig:loesung)"
+    topic: FA 1.6
+    suggested: [topic]

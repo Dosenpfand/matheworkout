@@ -1,0 +1,12 @@
+title: Volumen eines Drehzylinders
+text: Das Volumen eines Drehzylinders kann als Funktion $V$ der beiden Größen $h$ und $r$ aufgefasst werden. Dabei ist $h$ die Höhe des Zylinders und $r$ der Radius der Grundfläche.
+items:
+  - prompt: |
+      Verdoppelt man den Radius $r$ und die Höhe $h$ eines Zylinders, so erhält man einen Zylinder, dessen Volumen $x$-mal so groß wie jenes des ursprünglichen Zylinders ist.
+      Geben Sie $x$ an!
+    type: number
+    sentence: $x =$ __1__
+    correct: [8]
+    solution: $x = 8$
+    topic: FA 1.8
+    suggested: [topic]

@@ -1,0 +1,31 @@
+title: Verkaufszahlen
+text: |
+  Ein Sportfachgeschäft bietet $n$ verschiedene Sportartikel an. Die $n$ Sportartikel sind in einer Datenbank nach ihrer Artikelnummer geordnet, sodass die Liste mit den entsprechenden Stückzahlen als Vektor (mit $n$ Komponenten) aufgefasst werden kann.
+
+  Die Vektoren $B$, $C$ und $P$ (mit $B, C, P \in \mathbb{R}^n$) haben die folgende Bedeutung:
+
+  Vektor $B$: Die Komponente $b_i \in \mathbb{N}$ (mit $1 \leq i \leq n$) gibt den Lagerbestand des $i$-ten Artikels am Montagmorgen einer bestimmten Woche an.
+  Vektor $C$: Die Komponente $c_i \in \mathbb{N}$ (mit $1 \leq i \leq n$) gibt den Lagerbestand des $i$-ten Artikels am Samstagabend dieser Woche an.
+  Vektor $P$: Die Komponente $p_i \in \mathbb{R}$ (mit $1 \leq i \leq n$) gibt den Stückpreis (in Euro) des $i$-ten Artikels in dieser Woche an.
+
+  Das Fachgeschäft ist in der betrachteten Woche von Montag bis Samstag geöffnet und im Laufe dieser Woche werden weder Sportartikel nachgeliefert noch Stückpreise verändert.
+items:
+  - prompt: |
+      Am Ende der Woche werden Daten für die betrachtete Woche (Montag bis Samstag) ausgewertet, wobei die erforderlichen Berechnungen mithilfe von Termen angeschrieben werden können.
+      Ordnen Sie den vier gesuchten Größen jeweils den für die Berechnung zutreffenden Term (aus A bis F) zu!
+    type: match
+    rows:
+      - durchschnittliche Verkaufszahlen (pro Sportartikel) pro Tag in der betrachteten Woche
+      - Gesamteinnahmen durch den Verkauf von Sportartikeln in der betrachteten Woche
+      - Verkaufszahlen (pro Sportartikel) in der betrachteten Woche
+      - Verkaufswert des Lagerbestands an Sportartikeln am Ende der betrachteten Woche
+    options:
+      - $6 \cdot (B - C)$
+      - $B - C$
+      - $\dfrac{1}{6} \cdot (B - C)$
+      - $P \cdot C$
+      - $P \cdot (B - C)$
+      - $6 \cdot P \cdot (B - C)$
+    correct: [C, E, B, D]
+    topic: AG 3.1
+    suggested: [topic]

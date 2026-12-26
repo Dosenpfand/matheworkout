@@ -1,0 +1,17 @@
+title: Lineare Zusammenhänge
+text: Verbal gegebene Zusammenhänge können in bestimmten Fällen als lineare Funktionen betrachtet werden.
+items:
+  - prompt: |
+      Welche der folgenden Zusammenhänge lassen sich mittels einer linearen Funktion beschreiben?
+      Kreuzen Sie die beiden zutreffenden Zusammenhänge an!
+    type: choice
+    pick: 2
+    options:
+      - Die Wohnungskosten steigen jährlich um 10 % des aktuellen Wertes.
+      - Der Flächeninhalt eines quadratischen Grundstücks wächst mit zunehmender Seitenlänge.
+      - Der Umfang eines Kreises wächst mit zunehmendem Radius.
+      - Die Länge einer 17 cm hohen Kerze nimmt nach dem Anzünden in jeder Minute um 8 mm ab.
+      - In einer Bakterienkultur verdoppelt sich stündlich die Anzahl der Bakterien.
+    correct: [3, 4]
+    topic: FA 2.1
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Bestimmtes Integral
+text: |
+  In der nachstehenden Abbildung ist der Graph einer abschnittsweise linearen Funktion $f$ dargestellt. Die Koordinaten der Punkte $A$, $B$ und $C$ des Graphen der Funktion sind ganzzahlig.
+
+  ![Graph von f: waagrecht durch A = (0|2) bis B = (3|2), dann geradlinig fallend bis C = (7|−2), danach waagrecht.](fig:graph)
+figures:
+  graph: {page: 21, box: [170, 178, 455, 410]}
+items:
+  - prompt: Ermitteln Sie den Wert des bestimmten Integrals $\displaystyle\int_0^7 f(x)\,\mathrm{d}x$!
+    type: number
+    sentence: $\displaystyle\int_0^7 f(x)\,\mathrm{d}x =$ __1__
+    correct: [6]
+    solution: $\displaystyle\int_0^7 f(x)\,\mathrm{d}x = 6$
+    topic: AN 4.3
+    suggested: [topic]

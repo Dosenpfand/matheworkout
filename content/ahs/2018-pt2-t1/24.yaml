@@ -1,0 +1,14 @@
+title: Konfidenzintervall verkürzen
+text: |
+  Ein Spielzeuge produzierendes Unternehmen führt in einer Gemeinde in 500 zufällig ausgewählten Haushalten eine Befragung durch und erhält ein 95-%-Konfidenzintervall für den unbekannten Anteil aller Haushalte dieser Gemeinde, die die Spielzeuge dieses Unternehmens kennen.
+
+  Bei einer anderen Befragung von $n$ zufällig ausgewählten Haushalten ergab sich derselbe Wert für die relative Häufigkeit. Das aus dieser Befragung mit derselben Berechnungsmethode ermittelte symmetrische 95-%-Konfidenzintervall hatte aber eine geringere Breite als jenes aus der ersten Befragung.
+items:
+  - prompt: Geben Sie alle $n \in \mathbb{N}$ an, für die dieser Fall unter der angegebenen Bedingung eintritt!
+    type: self_assessed
+    solution: |
+      $n > 500$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+    topic: WS 4.1
+    suggested: [topic]

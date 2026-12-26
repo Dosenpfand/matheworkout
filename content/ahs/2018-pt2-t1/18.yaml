@@ -1,0 +1,22 @@
+title: Beschleunigung
+text: |
+  Die Funktion $a$ beschreibt die Beschleunigung eines sich in Bewegung befindlichen Objekts in Abhängigkeit von der Zeit $t$ im Zeitintervall $[t_1;\ t_1 + 4]$. Die Beschleunigung $a(t)$ wird in m/s², die Zeit $t$ in s angegeben.
+
+  Es gilt:
+  $\displaystyle\int_{t_1}^{t_1 + 4} a(t)\,\mathrm{d}t = 2$
+items:
+  - prompt: |
+      Eine der nachstehenden Aussagen interpretiert das angegebene bestimmte Integral korrekt.
+      Kreuzen Sie die zutreffende Aussage an!
+    type: choice
+    pick: 1
+    options:
+      - Das Objekt legt im gegebenen Zeitintervall 2 m zurück.
+      - Die Geschwindigkeit des Objekts am Ende des gegebenen Zeitintervalls beträgt 2 m/s.
+      - Die Beschleunigung des Objekts ist am Ende des gegebenen Zeitintervalls um 2 m/s² höher als am Anfang des Intervalls.
+      - Die Geschwindigkeit des Objekts hat in diesem Zeitintervall um 2 m/s zugenommen.
+      - Im Mittel erhöht sich die Geschwindigkeit des Objekts im gegebenen Zeitintervall pro Sekunde um 2 m/s.
+      - Im gegebenen Zeitintervall erhöht sich die Beschleunigung des Objekts pro Sekunde um $\dfrac{2}{4}$ m/s².
+    correct: [4]
+    topic: AN 4.3
+    suggested: [topic]

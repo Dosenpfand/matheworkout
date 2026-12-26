@@ -1,0 +1,15 @@
+title: Bruttoinlandsprodukt
+text: |
+  Das *nominale Bruttoinlandsprodukt* gibt den Gesamtwert aller Güter, die während eines Jahres innerhalb der Landesgrenzen einer Volkswirtschaft hergestellt wurden, in aktuellen Marktpreisen an. Dividiert man das nominale Bruttoinlandsprodukt einer Volkswirtschaft durch die Einwohnerzahl, dann erhält man das sogenannte *BIP pro Kopf*.
+
+  Die nachstehende Grafik zeigt die relative Veränderung des BIP pro Kopf in Österreich von 2012 bezogen auf 2002.
+
+  ![Säulendiagramm „BIP pro Kopf“, senkrecht Prozent von 0 bis 160, waagrecht das Jahr. Säule für 2002: 100, Säule für 2012: etwa 135.](fig:bip)
+figures:
+  bip: {page: 23, box: [155, 256, 465, 458]}
+items:
+  - prompt: Geben Sie an, ob ausschließlich anhand der Daten in der gegebenen Grafik der Wert der relativen Änderung des nominalen Bruttoinlandsprodukts in Österreich von 2012 bezogen auf 2002 ermittelt werden kann, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: Die relative Änderung des (nominalen) Bruttoinlandsprodukts in Österreich kann ausschließlich anhand der gegebenen Daten nicht ermittelt werden, da die Einwohnerzahlen Österreichs der Jahre 2002 und 2012 nicht angegeben sind.
+    topic: WS 1.1
+    suggested: [topic]

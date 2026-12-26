@@ -1,0 +1,15 @@
+title: Wasserstand eines Flusses
+text: Die Funktion $W\colon [0;\ 24] \to \mathbb{R}_0^+$ ordnet jedem Zeitpunkt $t$ den Wasserstand $W(t)$ eines Flusses an einer bestimmten Messstelle zu. Dabei wird $t$ in Stunden und $W(t)$ in Metern angegeben.
+items:
+  - prompt: |
+      Interpretieren Sie den nachstehenden Ausdruck im Hinblick auf den Wasserstand $W(t)$ des Flusses!
+
+      $\displaystyle\lim_{\Delta t \to 0} \dfrac{W(6 + \Delta t) - W(6)}{\Delta t}$
+    type: self_assessed
+    solution: |
+      mögliche Interpretation:
+      Der Ausdruck beschreibt die Änderungsgeschwindigkeit (momentane Änderungsrate) in m/h des Wasserstands $W(t)$ zum Zeitpunkt $t = 6$ an dieser Messstelle des Flusses.
+
+      *Die Einheit „m/h“ muss nicht angeführt sein.*
+    topic: AN 1.3
+    suggested: [topic]

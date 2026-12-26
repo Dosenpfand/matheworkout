@@ -1,0 +1,15 @@
+title: Halbwertszeit
+text: |
+  Die Masse $m(t)$ einer radioaktiven Substanz kann durch eine Exponentialfunktion $m$ in Abhängigkeit von der Zeit $t$ beschrieben werden.
+  Zu Beginn einer Messung sind 100 mg der Substanz vorhanden, nach vier Stunden misst man noch 75 mg dieser Substanz.
+items:
+  - prompt: Bestimmen Sie die Halbwertszeit $t_\text{H}$ dieser radioaktiven Substanz in Stunden!
+    type: number
+    sentence: $t_\text{H} \approx$ __1__ Stunden
+    correct: [9.6..10]
+    solution: |
+      $t_\text{H} \approx 9,64$ Stunden
+
+      *Toleranzintervall: [9,6 Stunden; 10 Stunden]*
+    topic: FA 5.5
+    suggested: [topic]

@@ -1,0 +1,13 @@
+title: Exponentialfunktion
+text: "Für eine Exponentialfunktion $f$ mit $f(x) = 5 \\cdot e^{\\lambda \\cdot x}$ gilt: $f(x + 1) = 2 \\cdot f(x)$."
+items:
+  - prompt: Geben Sie den Wert von $\lambda$ an!
+    type: number
+    sentence: $\lambda =$ __1__
+    correct: [0.69..0.7]
+    solution: |
+      $\lambda = \ln(2)$
+
+      *Andere Schreibweisen der Lösung (z. B. als Dezimalzahl) sind ebenfalls als richtig zu werten.*
+    topic: FA 5.4
+    suggested: [topic, range]

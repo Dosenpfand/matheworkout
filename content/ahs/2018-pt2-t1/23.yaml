@@ -1,0 +1,22 @@
+title: Binomialverteilung
+text: |
+  Der relative Anteil der österreichischen Bevölkerung mit der Blutgruppe „AB Rhesusfaktor negativ“ (AB–) ist bekannt und wird mit $p$ bezeichnet.
+  In einer Zufallsstichprobe von 100 Personen soll ermittelt werden, wie viele dieser zufällig ausgewählten Personen die genannte Blutgruppe haben.
+items:
+  - prompt: Ordnen Sie den vier angeführten Ereignissen jeweils denjenigen Term (aus A bis F) zu, der die diesem Ereignis entsprechende Wahrscheinlichkeit angibt!
+    type: match
+    rows:
+      - Genau eine Person hat die Blutgruppe AB–.
+      - Mindestens eine Person hat die Blutgruppe AB–.
+      - Höchstens eine Person hat die Blutgruppe AB–.
+      - Keine Person hat die Blutgruppe AB–.
+    options:
+      - $1 - p^{100}$
+      - $p \cdot (1 - p)^{99}$
+      - $1 - (1 - p)^{100}$
+      - $(1 - p)^{100}$
+      - $p \cdot (1 - p)^{99} \cdot 100$
+      - $(1 - p)^{100} + p \cdot (1 - p)^{99} \cdot 100$
+    correct: [E, C, F, D]
+    topic: WS 3.2
+    suggested: [topic]

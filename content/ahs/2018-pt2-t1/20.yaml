@@ -1,0 +1,11 @@
+title: Änderung einer Datenliste
+text: Gegeben ist eine Datenliste $x_1, x_2, \ldots, x_n$ mit $n$ Werten und dem arithmetischen Mittel $a$. Diese Datenliste wird um zwei Werte $x_{n+1}$ und $x_{n+2}$ ergänzt, wobei das arithmetische Mittel der neuen Datenliste $x_1, x_2, \ldots, x_n, x_{n+1}, x_{n+2}$ ebenfalls $a$ ist.
+items:
+  - prompt: Geben Sie für diesen Fall einen Zusammenhang zwischen $x_{n+1}$, $x_{n+2}$ und $a$ mithilfe einer Formel an!
+    type: self_assessed
+    solution: |
+      $a = \dfrac{x_{n+1} + x_{n+2}}{2}$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: WS 1.4
+    suggested: [topic]

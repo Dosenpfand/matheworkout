@@ -1,0 +1,24 @@
+title: Zweite Ableitung
+text: |
+  Gegeben ist der Graph einer Polynomfunktion $f$ dritten Grades.
+
+  ![Graph von f mit den eingezeichneten Punkten H bei etwa (0|4,7), W bei etwa (2|1,5) und T bei etwa (4|−1,7). Der Graph schneidet die x-Achse bei etwa −1,7, 2,7 und 5,1.](fig:graph)
+
+  Die eingezeichneten Punkte sind der Hochpunkt $H = (0 \mid f(0))$, der Wendepunkt $W = (2 \mid f(2))$ und der Tiefpunkt $T = (4 \mid f(4))$ des Graphen.
+figures:
+  graph: {page: 20, box: [160, 163, 465, 368]}
+items:
+  - prompt: |
+      Nachstehend sind fünf Aussagen über die zweite Ableitung von $f$ gegeben.
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - "Für alle $x$ aus dem Intervall $[-1;\\ 1]$ gilt: $f''(x) < 0$."
+      - "Für alle $x$ aus dem Intervall $[1;\\ 3]$ gilt: $f''(x) < 0$."
+      - "Für alle $x$ aus dem Intervall $[3;\\ 5]$ gilt: $f''(x) < 0$."
+      - $f''(0) = f''(4)$
+      - $f''(2) = 0$
+    correct: [1, 5]
+    topic: AN 3.3
+    suggested: [topic]

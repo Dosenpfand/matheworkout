@@ -1,0 +1,16 @@
+title: Zur $x$-Achse parallele Gerade
+text: "Gegeben ist eine Gerade $g$ mit der Parameterdarstellung $g\\colon X = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} + t \\cdot \\vec{a}$ mit $t \\in \\mathbb{R}$."
+items:
+  - prompt: Geben Sie einen Vektor $\vec{a} \in \mathbb{R}^2$ mit $\vec{a} \neq \begin{pmatrix} 0 \\ 0 \end{pmatrix}$ so an, dass die Gerade $g$ parallel zur $x$-Achse verläuft!
+    type: number
+    sentence: |
+      $\vec{a} = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix}$ mit
+      $a_1 =$ __1__
+      $a_2 =$ __2__
+    correct: [not 0, 0]
+    solution: |
+      $\vec{a} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$
+
+      *Jeder Vektor $\vec{a} = \begin{pmatrix} a_1 \\ 0 \end{pmatrix}$ mit $a_1 \in \mathbb{R} \setminus \{0\}$ ist als richtig zu werten.*
+    topic: AG 3.4
+    suggested: [topic]

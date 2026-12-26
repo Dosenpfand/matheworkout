@@ -1,0 +1,15 @@
+title: Zahlenmengen
+text: Nachstehend sind Aussagen über Zahlen aus den Mengen $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ und $\mathbb{C}$ angeführt.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Irrationale Zahlen lassen sich in der Form $\dfrac{a}{b}$ mit $a, b \in \mathbb{Z}$ und $b \neq 0$ darstellen.
+      - Jede rationale Zahl kann in endlicher oder periodischer Dezimalschreibweise geschrieben werden.
+      - Jede Bruchzahl ist eine komplexe Zahl.
+      - Die Menge der rationalen Zahlen besteht ausschließlich aus positiven Bruchzahlen.
+      - Jede reelle Zahl ist auch eine rationale Zahl.
+    correct: [2, 3]
+    topic: AG 1.1
+    suggested: [topic]

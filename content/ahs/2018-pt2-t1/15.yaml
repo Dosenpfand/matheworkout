@@ -1,0 +1,20 @@
+title: Eigenschaften von Stammfunktionen
+text: |
+  In der nachstehenden Abbildung ist der Graph einer linearen Funktion $g$ dargestellt.
+
+  ![Fallende Gerade g durch die Punkte (−4|1), (−2|0), (0|−1) und (2|−2).](fig:gerade)
+figures:
+  gerade: {page: 19, box: [145, 162, 480, 495]}
+items:
+  - prompt: Kreuzen Sie die beiden für die Funktion $g$ zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Jede Stammfunktion von $g$ ist eine Polynomfunktion zweiten Grades.
+      - Jede Stammfunktion von $g$ hat an der Stelle $x = -2$ ein lokales Minimum.
+      - Jede Stammfunktion von $g$ ist im Intervall $(0;\ 2)$ streng monoton fallend.
+      - Die Funktion $G$ mit $G(x) = -0,5$ ist eine Stammfunktion von $g$.
+      - Jede Stammfunktion von $g$ hat mindestens eine Nullstelle.
+    correct: [1, 3]
+    topic: AN 3.1
+    suggested: [topic]

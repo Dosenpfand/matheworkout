@@ -1,0 +1,19 @@
+title: Rechtwinkeliges Dreieck
+text: |
+  Die nachstehende Abbildung zeigt ein rechtwinkeliges Dreieck.
+
+  ![Dreieck ABC mit dem rechten Winkel bei A. Die Seite AB ist mit x beschriftet, die Seite AC mit y und die Seite BC mit w. Der Winkel bei B heißt β, der Winkel bei C heißt γ.](fig:dreieck)
+figures:
+  dreieck: {page: 10, box: [195, 175, 420, 325]}
+items:
+  - prompt: |
+      Geben Sie einen Term zur Bestimmung der Länge der Seite $w$ mithilfe von $x$ und $\beta$ an!
+
+      $w =$ ?
+    type: self_assessed
+    solution: |
+      $w = \dfrac{x}{\cos(\beta)}$
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]
