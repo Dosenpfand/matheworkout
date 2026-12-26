@@ -1,0 +1,60 @@
+title: Körpergröße
+text: An einer Universität werden Daten zur Körpergröße der männlichen Sport-Studenten erhoben.
+figures:
+  dichte: {page: 4, box: [150, 526, 490, 636]}
+  loesung-dichte: {from: LO, page: 4, box: [135, 383, 490, 492]}
+items:
+  - id: a1
+    text: |
+      Die Körpergröße von 10 zufällig ausgewählten Studenten wird gemessen.
+
+      | Körpergröße in cm | 168 | 169 | 171 | 174 | 179 | 181 | 182 | 183 | 188 | 191 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+    prompt: Berechnen Sie den arithmetischen Mittelwert und die Standardabweichung der Körpergrößen.
+    type: number
+    sentence: |
+      arithmetischer Mittelwert: __1__ cm
+      Standardabweichung: __2__ cm
+    correct: [178.6, 7.49..7.5 or 7.9..7.91]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $\overline{x} = 178,6$ cm
+      $\sigma = 7,499...$ cm $\approx 7,5$ cm bzw. $s = 7,904...$ cm $\approx 7,9$ cm
+    topic: "5.2"
+    suggested: [topic, range]
+  - id: a2
+    text: Bei der Weiterverarbeitung der Daten wurde aufgrund eines Tippfehlers anstelle eines Messwerts aus der obigen Tabelle eine Körpergröße von mehr als 1 000 cm eingegeben. Dadurch ändert sich der Median von 180,0 cm auf 181,5 cm.
+    prompt: Geben Sie diejenigen Messwerte an, die für diese fehlerhafte Eingabe in Frage kommen.
+    type: self_assessed
+    solution: "Messwerte, die für die fehlerhafte Eingabe in Frage kommen: 168, 169, 171, 174, 179"
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: Man nimmt an, dass die Körpergröße der Studenten mit einem Erwartungswert von $\mu = 178,0$ cm und einer Standardabweichung von $\sigma = 6,5$ cm annähernd normalverteilt ist.
+    prompt: Berechnen Sie diejenige Körpergröße, die von einem zufällig ausgewählten Studenten mit einer Wahrscheinlichkeit von 80 % überschritten wird.
+    type: number
+    sentence: __1__ cm
+    correct: [172.5..172.54]
+    solution: |
+      $X$ … Körpergröße eines zufällig ausgewählten Studenten in cm
+
+      $P(X \geq a) = 0,8$
+
+      Berechnung von $a$ mittels Technologieeinsatz:
+      $a = 172,52...$ cm
+
+      Mit einer Wahrscheinlichkeit von 80 % wird eine Körpergröße von rund 172,5 cm überschritten.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Veranschaulichen Sie in der nachstehenden Abbildung der Dichtefunktion dieser Normalverteilung die Wahrscheinlichkeit, dass die Körpergröße eines zufällig ausgewählten Studenten im Intervall $[165; 191]$ liegt.
+
+      ![Glockenkurve über einer Achse für die Körpergröße in cm ohne Zahlen. Unter dem höchsten Punkt der Kurve steht auf der Achse μ. Links und rechts davon ist auf der Kurve im gleichen Abstand je ein Punkt mit „Wendepunkt“ beschriftet. Vom höchsten Punkt und von den beiden Wendepunkten führen strichlierte senkrechte Linien zur Achse.](fig:dichte)
+    type: self_assessed
+    solution: |
+      ![Die Fläche unter der Glockenkurve zwischen 165 und 191 ist schraffiert. Die Stellen 165 und 191 sind jeweils doppelt so weit von μ entfernt wie die Wendestellen.](fig:loesung-dichte)
+
+      *Intervall: $[\mu - 2\sigma; \mu + 2\sigma]$*
+    topic: "5.6"
+    suggested: [topic]

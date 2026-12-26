@@ -1,0 +1,50 @@
+title: Vernetzte Welt
+items:
+  - id: a1
+    text: Zu Beginn des Jahres 2005 gab es weltweit 5,5 Millionen Personen, die im Internet ein bestimmtes soziales Netzwerk verwendeten. Die Anzahl der Nutzer/innen nahm exponentiell zu. Zu Beginn des Jahres 2011 verwendeten bereits 820 Millionen Personen dieses soziale Netzwerk. Die Anzahl der Personen, die dieses soziale Netzwerk verwenden, soll durch eine Funktion $F$ beschrieben werden.
+    prompt: |
+      Erstellen Sie eine Gleichung dieser Funktion $F$.
+
+      $t$ … Zeit in Jahren, $t = 0$ entspricht dem Beginn des Jahres 2005
+      $F(t)$ … Anzahl der Personen, die das soziale Netzwerk zur Zeit $t$ verwenden, in Millionen
+    type: self_assessed
+    solution: |
+      $F(t) = F_0 \cdot a^t$
+
+      $F_0 = 5,5$
+      $820 = 5,5 \cdot a^6 \quad \Rightarrow \quad a = \sqrt[6]{\dfrac{820}{5,5}} = 2,30272... \approx 2,3027$
+      $F(t) = 5,5 \cdot 2,3027^t$
+    topic: "3.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Nach einer Faustregel der Technologiebranche verdoppelt sich die Geschwindigkeit von Computerprozessoren alle 18 Monate. In einem Buch wird behauptet, dass demnach die Computerprozessoren im Jahr 2025 etwa 64-mal so schnell sein werden wie im Jahr 2013.
+
+      *Vgl. Schmidt, E. & Cohen, J. (2013). Die Vernetzung der Welt. Ein Blick in unsere Zukunft. Hamburg: Rowohlt. S. 15.*
+    prompt: Überprüfen Sie nachweislich, ob diese Behauptung richtig ist.
+    type: self_assessed
+    solution: |
+      12 Jahre entsprechen der 8-fachen Verdoppelungszeit $\left(\dfrac{12}{1,5} = 8\right)$.
+      $2^8 = 256$
+
+      Die Behauptung ist daher falsch.
+    topic: "3.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Bauteile eines elektronischen Systems haben innerhalb eines Jahres unabhängig voneinander eine konstante Ausfallwahrscheinlichkeit von 2 %.
+
+      Das elektronische System fällt aus, wenn mindestens 1 Bauteil ausfällt.
+    prompt: Berechnen Sie, mit welcher Wahrscheinlichkeit ein elektronisches System, in dem 10 Bauteile vernetzt sind, innerhalb eines Jahres ausfällt.
+    type: number
+    sentence: __1__
+    correct: [0.18..0.183]
+    solution: |
+      Binomialverteilung:
+      $X$ … Anzahl der Bauteile, die innerhalb eines Jahres ausfallen
+      $n = 10, p = 0,02$
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \geq 1) = 1 - P(X = 0) = 0,1829... \approx 18,3$ %
+    topic: "5.5"
+    suggested: [topic, range]

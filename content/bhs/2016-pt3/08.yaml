@@ -1,0 +1,72 @@
+title: Silvesterlauf
+figures:
+  koordinatensystem: {page: 16, box: [168, 339, 472, 642]}
+  loesung-laufstrecke: {from: LO, page: 12, box: [168, 181, 472, 484]}
+  boxplot: {page: 17, box: [70, 92, 545, 176]}
+items:
+  - id: a1
+    text: |
+      Die ebene Laufstrecke eines Silvesterlaufs startet bei $A$ und führt in geradlinigen Streckenabschnitten über die Kontrollpunkte $B$, $C$ und $D$ zum Ziel $E$.
+      Die Koordinaten dieser Punkte (in km) in einem rechtwinkeligen Koordinatensystem sind angegeben:
+
+      Ausgangspunkt $A = (-1|1)$
+      1\. Kontrollpunkt $B = (1|3)$
+      2\. Kontrollpunkt $C = (2|-2)$
+      3\. Kontrollpunkt $D = (1|-2)$
+      Zielpunkt $E = (1|1)$
+    prompt: |
+      Veranschaulichen Sie diese Laufstrecke im nachstehenden Koordinatensystem.
+
+      ![Leeres Koordinatensystem mit x in km und y in km, beide Achsen von −4 bis 4, mit Gitterlinien im Abstand von 1.](fig:koordinatensystem)
+    type: self_assessed
+    solution: "![Eingezeichnet sind die Punkte A, B, C, D und E und die Strecken von A nach B, von B nach C, von C nach D und von D nach E.](fig:loesung-laufstrecke)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a2
+    prompt: "Erklären Sie, warum für das folgende Skalarprodukt gilt: $\\overrightarrow{CD} \\cdot \\overrightarrow{DE} = 0$"
+    type: self_assessed
+    solution: Das Skalarprodukt $\overrightarrow{CD} \cdot \overrightarrow{DE} = 0$, weil die beiden Vektoren normal aufeinander stehen.
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a3
+    prompt: Ermitteln Sie die Koordinaten des Vektors $\overrightarrow{BC}$.
+    type: number
+    sentence: |
+      erste Koordinate: __1__
+      zweite Koordinate: __2__
+    correct: [1, -5]
+    solution: $\overrightarrow{BC} = \begin{pmatrix} 1 \\ -5 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: a4
+    prompt: Berechnen Sie die Streckenlänge $\overline{BC}$.
+    type: number
+    sentence: __1__ km
+    correct: [5.09..5.1]
+    solution: |
+      $\overline{BC} = \sqrt{1^2 + 5^2} = \sqrt{26} = 5,09...$
+
+      Die Streckenlänge $\overline{BC}$ beträgt rund 5,1 km.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für die Gesamtwertung wurden die Zeiten aller 130 Läufer/innen dokumentiert und im nachstehenden Boxplot zusammengefasst.
+
+      ![Boxplot über einer Achse für die Laufzeit in Minuten von 40 bis 130. Die linke Antenne beginnt bei 50, der Kasten reicht von 60 bis 95, der senkrechte Strich im Kasten liegt bei 80 und die rechte Antenne endet bei 125.](fig:boxplot)
+    prompt: Lesen Sie den Median der Laufzeiten ab.
+    type: number
+    sentence: "Median: __1__ min"
+    correct: [80]
+    solution: "Median der Laufzeiten: 80 min"
+    topic: "5.2"
+    suggested: [topic]
+  - id: b2
+    text: Elisabeth erreichte bei diesem Silvesterlauf in der Gesamtwertung den 20. Platz.
+    prompt: Lesen Sie aus dem obigen Boxplot das kleinste Intervall ab, in dem Elisabeths Laufzeit mit Sicherheit liegen muss.
+    type: number
+    sentence: von __1__ min bis __2__ min
+    correct: [50, 60]
+    solution: Elisabeth gehört zum Viertel der schnellsten Läufer/innen, ihre Laufzeit liegt also im Intervall von 50 min bis 60 min.
+    topic: "5.2"
+    suggested: [topic]

@@ -1,0 +1,97 @@
+title: Fairtrade
+text: |
+  Der Gesamtumsatz von Fairtrade-Produkten in Österreich ist in den letzten Jahren deutlich gestiegen:
+
+  | Jahr | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 |
+  |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+  | jährlicher Gesamtumsatz in Millionen (Mio.) Euro | 53 | 65 | 72 | 87 | 100 | 107 | 130 |
+
+  *Quelle: http://www.fairtrade.at/fileadmin/AT/Materialien/2013_FAIRTRADE_Inside_Zahlen_Fakten.pdf [05.09.2016].*
+figures:
+  umsatz: {page: 12, box: [135, 293, 487, 598]}
+  loesung-regression: {from: LO, page: 9, box: [147, 270, 498, 575]}
+  sektoren: {page: 13, box: [180, 326, 446, 588]}
+  loesung-sektoren: {from: LO, page: 10, box: [222, 54, 420, 250]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Abbildung zeigt diese Gesamtumsatzentwicklung.
+
+      ![Punktdiagramm mit der Zeit in Jahren von 2007 bis 2013 und dem jährlichen Gesamtumsatz in Mio. Euro von 0 bis 130; waagrechte Gitterlinien im Abstand von 10. Eingezeichnet sind die 7 Datenpunkte aus der Tabelle.](fig:umsatz)
+
+      Der jährliche Gesamtumsatz soll in Abhängigkeit von der Zeit beschrieben werden.
+    prompt: Ermitteln Sie mithilfe der gegebenen Daten eine Gleichung der zugehörigen linearen Regressionsfunktion. Wählen Sie $t = 0$ für das Jahr 2007.
+    type: self_assessed
+    solution: |
+      Ermitteln der Regressionsfunktion mittels Technologieeinsatz:
+      $f(t) = 12,25 \cdot t + 50,96 \quad$ (Koeffizienten gerundet)
+
+      $t$ … Zeit in Jahren ($t = 0$ entspricht dem Jahr 2007)
+      $f(t)$ … jährlicher Gesamtumsatz zur Zeit $t$ in Mio. Euro
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Zeichnen Sie den Graphen der Regressionsfunktion im obigen Koordinatensystem ein.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist eine steigende Gerade. Sie beginnt im Jahr 2007 bei etwa 51 und verläuft im Jahr 2011 durch etwa 100 und im Jahr 2013 durch etwa 124.](fig:loesung-regression)"
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a3
+    prompt: Beurteilen Sie mithilfe des Korrelationskoeffizienten, ob die lineare Regressionsfunktion ein geeignetes Modell zur Beschreibung der Gesamtumsatzentwicklung ist.
+    type: self_assessed
+    solution: |
+      Ermitteln des Korrelationskoeffizienten mittels Technologieeinsatz: $r \approx 0,991$
+
+      Da der Korrelationskoeffizient sehr nahe bei 1 liegt, kann ein starker linearer Zusammenhang vermutet werden.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a4
+    prompt: Berechnen Sie anhand dieses Modells den zu erwartenden jährlichen Gesamtumsatz im Jahr 2020.
+    type: number
+    sentence: __1__ Millionen Euro
+    correct: [210..211]
+    solution: |
+      $f(13) = 210,2...$
+
+      Gemäß diesem Modell wird der jährliche Gesamtumsatz im Jahr 2020 rund 210 Millionen Euro betragen.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Betrachtet man nur den Zeitraum von 2009 bis 2013, so kann die Entwicklung des Gesamtumsatzes näherungsweise durch die Funktion $f$ beschrieben werden:
+
+      $f(t) = 13,6 \cdot t + 72$
+
+      $t$ … Zeit in Jahren ab 2009 ($t = 0$ entspricht dem Jahr 2009)
+      $f(t)$ … jährlicher Gesamtumsatz zur Zeit $t$ in Mio. Euro
+    prompt: Interpretieren Sie den Wert der Steigung dieser Funktion im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Gemäß diesem Modell steigt der jährliche Gesamtumsatz pro Jahr um 13,6 Millionen Euro.
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Jahr 2012 teilte sich der Gesamtumsatz auf folgende 7 Bereiche auf:
+      Baumwolle, frische Früchte, Fruchtsäfte, Kaffee, Rosen, Süßwaren und Rest.
+
+      Der Umsatz an Kaffee betrug in diesem Jahr 18 % des Gesamtumsatzes.
+    prompt: |
+      Kennzeichnen Sie im nachstehenden Diagramm denjenigen Sektor, der dem Umsatz an Kaffee entspricht.
+
+      ![Kreisdiagramm mit 7 unbeschrifteten Sektoren. Die Winkel der Sektoren betragen, oben beginnend im Uhrzeigersinn, etwa 90°, 79°, 65°, 50°, 29°, 22° und 25°.](fig:sektoren)
+    type: self_assessed
+    solution: "![Im Kreisdiagramm ist der dritte Sektor, oben beginnend im Uhrzeigersinn gezählt, grau markiert und mit „Kaffee“ beschriftet. Er liegt links unten und hat einen Winkel von etwa 65°.](fig:loesung-sektoren)"
+    topic: "5.1"
+    suggested: [topic]
+  - id: c2
+    text: Der Umsatz an Süßwaren betrug 2012 etwa 24 Mio. Euro.
+    prompt: Berechnen Sie, wie viel Prozent der Umsatz an Süßwaren in Bezug auf den Gesamtumsatz im Jahr 2012 (siehe Tabelle) betrug.
+    type: number
+    sentence: __1__ %
+    correct: [22..22.43]
+    solution: |
+      $\dfrac{24}{107} = 0,2242... \approx 22,4$ %
+
+      Der Umsatz an Süßwaren betrug im Jahr 2012 rund 22,4 Prozent des Gesamtumsatzes.
+    topic: "1.5"
+    suggested: [topic, range]

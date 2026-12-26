@@ -1,0 +1,77 @@
+title: Windräder
+figures:
+  leistung: {page: 8, box: [80, 492, 442, 754]}
+  loesung-ableitung: {from: LO, page: 7, box: [186, 281, 460, 478]}
+items:
+  - id: a1
+    text: |
+      Die vom Hersteller eines Windrads angegebene Nennleistung kann in einer vereinfachten Form durch folgende Formel berechnet werden:
+
+      $P_\text{N} = c \cdot A$
+
+      $P_\text{N}$ … Nennleistung in Megawatt (MW)
+      $A$ … Flächeninhalt der von den Rotoren des Windrads überstrichenen Kreisfläche in Quadratmetern (m²)
+      $c = 0,169 \cdot 10^{-3}$ MW/m²
+
+      Ein Windrad hat eine Nennleistung von 0,85 MW.
+    prompt: Berechnen Sie den Durchmesser der von den Rotoren des Windrads überstrichenen Kreisfläche.
+    type: number
+    sentence: __1__ m
+    correct: [80..80.1]
+    solution: |
+      $A = \dfrac{d^2 \cdot \pi}{4} \quad \Rightarrow \quad P_\text{N} = c \cdot \dfrac{d^2 \cdot \pi}{4}$
+      $0,85 = 0,169 \cdot 10^{-3} \cdot \dfrac{d^2 \cdot \pi}{4}$
+      $d = 80,02...$
+
+      Der Durchmesser beträgt rund 80,0 m.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die tatsächliche Leistung von Windrädern in Abhängigkeit von der Windgeschwindigkeit $v$ kann näherungsweise durch die Funktion $P$ beschrieben werden.
+
+      Der Graph dieser Funktion $P$ und ihr Wendepunkt $W$ sind in der unten stehenden Abbildung 1 dargestellt.
+    prompt: |
+      Skizzieren Sie in der Abbildung 2 den Graphen der zugehörigen Ableitungsfunktion $P'$.
+
+      ![Zwei Koordinatensysteme ohne Zahlen untereinander. Abbildung 1: waagrecht v, senkrecht P(v). Der Graph von P beginnt fast waagrecht knapp über der v-Achse, steigt S-förmig an und verläuft am rechten Rand wieder fast waagrecht. Ungefähr in der Mitte liegt der Wendepunkt W. Abbildung 2: ein leeres Koordinatensystem, waagrecht v, senkrecht P'(v). Eine strichlierte senkrechte Linie durch W verläuft durch beide Abbildungen.](fig:leistung)
+    points: 2
+    type: self_assessed
+    solution: |
+      zum Beispiel:
+
+      ![Der Graph von P' ist glockenförmig und verläuft zur Gänze oberhalb der v-Achse. Er beginnt knapp über der v-Achse, steigt bis zum höchsten Punkt auf der strichlierten senkrechten Linie an und fällt danach wieder fast bis zur v-Achse.](fig:loesung-ableitung)
+
+      *Ein Punkt für die richtige Darstellung der Wendestelle von $P$ als Maximumstelle von $P'$, ein Punkt für die richtige Darstellung des Vorzeichens ($P'(v) > 0$) und des Monotonieverhaltens der Ableitungsfunktion $P'$. Das Krümmungsverhalten von $P'$ ist für die Punktevergabe nicht relevant.*
+    topic: "4.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die tatsächliche Leistung eines bestimmten Windrads in Abhängigkeit von der Windgeschwindigkeit $v$ kann für Windgeschwindigkeiten von 5 m/s bis 10 m/s näherungsweise durch die Polynomfunktion $P$ beschrieben werden.
+
+      $P(v) = 0,0175 \cdot v^2 - 0,0796 \cdot v + 0,0391 \quad$ mit $\quad 5 \leq v \leq 10$
+
+      $v$ … Windgeschwindigkeit in Metern pro Sekunde (m/s)
+      $P(v)$ … Leistung bei der Windgeschwindigkeit $v$ in Megawatt (MW)
+    prompt: Berechnen Sie, bei welcher Windgeschwindigkeit eine Leistung von 0,5 MW erzielt wird.
+    type: number
+    sentence: __1__ m/s
+    correct: [7.88..7.9]
+    solution: |
+      $0,5 = 0,0175 \cdot v^2 - 0,0796 \cdot v + 0,0391$
+
+      $v_1 = 7,887...$
+      $(v_2 = -3,339...)$
+
+      Eine Leistung von 0,5 MW wird bei einer Windgeschwindigkeit von rund 7,89 m/s erzielt.
+    topic: "2.9"
+    suggested: [topic, range]
+  - id: c2
+    prompt: |
+      Beschreiben Sie, was mit der folgenden Rechnung im gegebenen Sachzusammenhang ermittelt wird:
+
+      $\dfrac{P(8) - P(7)}{P(7)}$
+    type: self_assessed
+    solution: Es wird die relative Änderung der Leistung des Windrads bei einem Anstieg der Windgeschwindigkeit von 7 m/s auf 8 m/s ermittelt.
+    topic: "4.2"
+    suggested: [topic]

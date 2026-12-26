@@ -1,0 +1,68 @@
+title: Hausbau
+figures:
+  dachstuhl-a: {page: 10, box: [195, 162, 442, 290]}
+  dachstuhl-b: {page: 10, box: [152, 416, 488, 625]}
+  kosten: {page: 11, box: [118, 222, 520, 439]}
+  loesung-kosten: {from: LO, page: 8, box: [112, 289, 527, 513]}
+items:
+  - id: a1
+    text: |
+      Der Querschnitt eines Dachstuhls ist in der nachstehenden Skizze vereinfacht dargestellt.
+
+      ![Gleichschenkeliges Dreieck mit der waagrechten Basis a und der Höhe h. Beide Winkel an der Basis sind mit α beschriftet. Die beiden Schenkel ragen unten ein Stück über die Basis hinaus.](fig:dachstuhl-a)
+    prompt: |
+      Erstellen Sie eine Formel, mit der man den Winkel $\alpha$ aus $a$ und $h$ berechnen kann.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = \arctan\left(\dfrac{h}{\frac{a}{2}}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie den Winkel $\alpha$ für $a = 7$ m und $h = 220$ cm.
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [32..32.2]
+    solution: $\alpha = \arctan\left(\dfrac{2,2}{3,5}\right) = 32,15...° \approx 32,2°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der Querschnitt eines Dachstuhls ist in der nachstehenden Skizze vereinfacht dargestellt. Alle Längen sind in Metern angegeben.
+
+      ![Symmetrischer Dachstuhl mit einem waagrechten Balken und zwei schrägen Sparren, die sich oben in der Mitte treffen und unten über den Balken hinausragen. Der linke Sparren ist vom unteren Ende bis zur Spitze 6,50 lang und schließt mit dem Balken den Winkel 38° ein. Von der Spitze führt eine senkrechte Linie im rechten Winkel zum Balken. Die waagrechte Entfernung vom linken Ende des Balkens bis zu dieser Linie beträgt 4,25. Die waagrechte Entfernung vom unteren Ende des linken Sparrens bis zum linken Ende des Balkens ist mit b beschriftet.](fig:dachstuhl-b)
+    prompt: Berechnen Sie $b$.
+    points: 2
+    type: number
+    sentence: $b =$ __1__ m
+    correct: [0.87..0.873]
+    solution: |
+      $b = 6,5 \cdot \cos(38°) - 4,25$
+      $b = 0,872...$ m $\approx 0,87$ m
+
+      *Ein Punkt für den richtigen Ansatz, ein Punkt für die richtige Berechnung.*
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Zwei Unternehmen legen ihre Angebote für das Eindecken von Einfamilienhäusern vor:
+
+      Angebot 1: Das Angebot des ersten Anbieters ist in der unten stehenden Abbildung als Graph der Kostenfunktion $K_1$ dargestellt.
+
+      Angebot 2: Die Kosten betragen € 20 je m² Dachfläche, dazu kommen mengenunabhängige Lieferkosten von € 500.
+    prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den Graphen der Kostenfunktion $K_2$ für das Angebot 2 im Intervall $[0; 160]$ ein.
+
+      ![Koordinatensystem mit der Dachfläche in m² von 0 bis 160 und den Kosten in € von 0 bis 4 000. Der Graph von K₁ ist eine Gerade durch die Punkte (0|0), (80|2 000) und (160|4 000).](fig:kosten)
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist der Graph von K₂, eine Gerade durch die Punkte (0|500), (100|2 500) und (160|3 700). Bei 100 m² schneidet sie den Graphen von K₁.](fig:loesung-kosten)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Lesen Sie aus der obigen Abbildung ab, welches Angebot bei einer Dachfläche von 120 m² kostengünstiger ist.
+    type: number
+    sentence: Angebot __1__
+    correct: [2]
+    solution: Aus der Abbildung entnimmt man, dass für 120 m² Dachfläche das Angebot 2 kostengünstiger ist.
+    topic: "3.8"
+    suggested: [topic]

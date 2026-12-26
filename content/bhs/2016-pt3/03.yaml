@@ -1,0 +1,93 @@
+title: Skatepark
+figures:
+  halfpipe: {page: 6, box: [72, 165, 566, 362]}
+  geschwindigkeit: {page: 6, box: [155, 594, 472, 762]}
+  loesung-geschwindigkeit: {from: LO, page: 6, box: [165, 234, 477, 398]}
+  weg: {page: 7, box: [160, 106, 465, 309]}
+  wasserstrahl: {page: 7, box: [188, 490, 454, 748]}
+items:
+  - id: a1
+    text: |
+      Folgende Grafik zeigt den Entwurf einer Halfpipe im Querschnitt:
+
+      ![Querschnitt der grau gefüllten Halfpipe mit der Höhe h. Der Boden ist in drei Abschnitte mit den Längen a, b und a geteilt. Über dem mittleren Abschnitt b ist die Oberkante eine waagrechte Gerade knapp über dem Boden. An beiden Seiten schließt ein Kreisbogen an, ein Viertelkreis mit dem Radius r, der bis zur Höhe h ansteigt; der Mittelpunkt liegt jeweils in der Höhe h über dem Ende der Geraden. Ganz außen ist die graue Fläche h hoch und oben waagrecht begrenzt.](fig:halfpipe)
+    prompt: |
+      Erstellen Sie eine Formel für die Berechnung des Flächeninhalts $A$ der grauen Fläche (Querschnittsfläche) aus $a$, $b$, $h$ und $r$.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = (2 \cdot a + b) \cdot h - b \cdot r - \dfrac{r^2 \cdot \pi}{2}$
+    topic: "2.5"
+    suggested: [topic]
+  - id: a2
+    text: Die Halfpipe soll aus Beton gefertigt werden. Die Dichte von Beton wird häufig in den Einheiten Tonnen pro Kubikmeter (t/m³) oder Gramm pro Kubikzentimeter (g/cm³) angegeben.
+    prompt: Zeigen Sie, dass sich bei der Umwandlung von t/m³ in g/cm³ die Maßzahl nicht verändert.
+    type: self_assessed
+    solution: $1 \, \dfrac{\text{t}}{\text{m}^3} = \dfrac{10^6 \, \text{g}}{10^6 \, \text{cm}^3} = 1 \, \dfrac{\text{g}}{\text{cm}^3}$
+    topic: "1.3"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Geschwindigkeit einer Skaterin in Abhängigkeit von der Zeit lässt sich näherungsweise mithilfe der Funktion $v$ beschreiben. Der Graph dieser Funktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit t in s von 0 bis 1,5 und v(t) in m/s von 0 bis 3. Der Graph von v ist ein nach unten offener Bogen. Er beginnt im Punkt (0|0), hat seinen höchsten Punkt etwa bei (0,7|2,9) und endet auf der t-Achse bei etwa 1,37. Abgelesen etwa: (0,5|2,7) und (1|2,3).](fig:geschwindigkeit)
+    prompt: Veranschaulichen Sie in der obigen Abbildung denjenigen Weg, den die Skaterin zwischen $t = 0,5$ s und $t = 1$ s zurücklegt.
+    type: self_assessed
+    solution: "![Die Fläche zwischen dem Graphen von v und der t-Achse von t = 0,5 bis t = 1 ist grau markiert.](fig:loesung-geschwindigkeit)"
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    prompt: Beschreiben Sie die Bedeutung von $v'(0,3)$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $v'(0,3)$ ist die Beschleunigung der Skaterin zum Zeitpunkt $t = 0,3$ s.
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Der zurückgelegte Weg eines Skaters in Abhängigkeit von der Zeit lässt sich näherungsweise mithilfe der Funktion $s$ beschreiben. Der Graph dieser Funktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit t in s von 0 bis 1,6 und s(t) in m von 0 bis 3. Der Graph von s beginnt im Punkt (0|0) und steigt S-förmig an. Abgelesen etwa: (0,4|0,55), (0,6|1,1), (0,8|1,65), (1|2,2), (1,2|2,55). Er endet etwa bei (1,37|2,65).](fig:weg)
+    prompt: Ermitteln Sie die mittlere Geschwindigkeit zwischen $t = 0,6$ s und $t = 1,2$ s.
+    type: number
+    sentence: __1__ m/s
+    correct: [2.1..2.9]
+    solution: |
+      $\overline{v} = \dfrac{1,5}{0,6} = 2,5$
+
+      *Toleranzbereich für $\overline{v}$: $[2,1; 2,9]$*
+
+      Die mittlere Geschwindigkeit beträgt rund 2,5 m/s.
+    topic: "4.2"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Im Skatepark steht Trinkwasser zur Verfügung. An einer Wand ist ein Wasserauslass montiert, aus dem unter einem Tiefenwinkel von 80° ein Wasserstrahl austritt. Der Verlauf des Wasserstrahls kann näherungsweise durch den Graphen einer Funktion $f$ dargestellt werden:
+
+      $f(x) = a \cdot x^2 + b \cdot x + c$
+
+      $x$ … horizontale Entfernung von der Wand in Zentimetern (cm)
+      $f(x)$ … Höhe an der Stelle $x$ in cm
+
+      Der Graph der Funktion $f$ ist im nachstehenden Diagramm dargestellt.
+
+      ![Koordinatensystem mit der horizontalen Entfernung in cm von 0 bis 40 und der Höhe in cm von 0 bis 180. Der Graph von f beginnt auf der senkrechten Achse beim Wasserauslass im Punkt A in der Höhe 160 und fällt gekrümmt bis zum Punkt B auf der waagrechten Achse bei 20. Von A gehen eine waagrechte Linie nach rechts und eine gerade Linie nach rechts unten aus, die anfangs am Graphen entlang verläuft; der Winkel zwischen den beiden Linien ist mit 80° beschriftet.](fig:wasserstrahl)
+    prompt: Stellen Sie ein Gleichungssystem auf, mit dem die Koeffizienten $a$, $b$ und $c$ der Funktion $f$ ermittelt werden können. Verwenden Sie dabei die Punkte $A$ und $B$ sowie den angegebenen Winkel.
+    points: 2
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot x^2 + b \cdot x + c$
+      $f'(x) = 2 \cdot a \cdot x + b$
+
+      $f(0) = 160$
+      $f(20) = 0$
+      $f'(0) = \tan(-80°)$
+
+      *oder:*
+
+      $c = 160$
+      $400 \cdot a + 20 \cdot b + c = 0$
+      $b = \tan(-80°)$
+
+      *Ein Punkt für das richtige Aufstellen der Gleichungen mithilfe der Koordinaten der Punkte $A$ und $B$, ein Punkt für das richtige Aufstellen der Gleichung mithilfe des gegebenen Winkels.*
+    topic: "4.4"
+    suggested: [topic]

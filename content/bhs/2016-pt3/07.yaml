@@ -1,0 +1,76 @@
+title: Snowboard
+text: |
+  Das Design für ein Freestyle-Snowboard sieht folgendermaßen aus:
+
+  ![Snowboard von oben, waagrecht liegend, mit abgerundeten Enden. Die beiden Enden sind dunkelgrau, der mittlere Teil ist hellgrau. Dazwischen verläuft links und rechts je eine geschwungene, noch dunklere Farbfläche. Das Design ist sowohl zur waagrechten als auch zur senkrechten Mittellinie symmetrisch.](fig:snowboard)
+figures:
+  snowboard: {page: 14, box: [88, 164, 534, 268]}
+  element: {page: 14, box: [128, 322, 512, 475]}
+  farbflaeche: {page: 15, box: [118, 97, 504, 242]}
+  loesung-farbflaeche: {from: LO, page: 11, box: [126, 322, 512, 468]}
+items:
+  - id: a1
+    text: |
+      Das Snowboard-Design setzt sich aus 4 zueinander symmetrischen Elementen zusammen. Eines dieser Elemente ist in folgender Grafik dargestellt:
+
+      ![Koordinatensystem mit x in cm von 0 bis 85 und y in cm von 0 bis 25. Die Umrisslinie verläuft fast waagrecht von (0|15) bis etwa (65|17,5) und fällt dann bogenförmig bis zur x-Achse bei etwa 82. Darunter beginnen zwei geschwungene Kurven auf der x-Achse. Die fett gezeichnete Kurve ist mit f beschriftet; sie beginnt bei x = 22, steigt an, fällt danach leicht, steigt wieder und endet bei etwa (52|16,5) an der Umrisslinie. Die zweite Kurve beginnt bei x = 27, hat eine ähnliche Form, liegt weiter unten und endet bei etwa (60|17) an der Umrisslinie.](fig:element)
+
+      Die in der obigen Grafik markierte Kurve kann als Graph einer Polynomfunktion 4. Grades mit $f(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2 + d \cdot x + e$ dargestellt werden. Von dieser Funktion sind folgende Eigenschaften bekannt:
+
+      Bei $x = 22$ hat die Funktion $f$ eine Nullstelle.
+      Der Punkt $(38|15)$ ist ein Hochpunkt.
+      Der Punkt $(47|13)$ ist ein Tiefpunkt.
+    prompt: Stellen Sie ein Gleichungssystem auf, mit dem man die Koeffizienten dieser Polynomfunktion 4. Grades berechnen kann.
+    points: 2
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2 + d \cdot x + e$
+      $f'(x) = 4 \cdot a \cdot x^3 + 3 \cdot b \cdot x^2 + 2 \cdot c \cdot x + d$
+
+      $f(22) = 0$
+      $f(38) = 15$
+      $f'(38) = 0$
+      $f(47) = 13$
+      $f'(47) = 0$
+
+      *oder:*
+
+      $22^4 \cdot a + 22^3 \cdot b + 22^2 \cdot c + 22 \cdot d + e = 0$
+      $38^4 \cdot a + 38^3 \cdot b + 38^2 \cdot c + 38 \cdot d + e = 15$
+      $4 \cdot 38^3 \cdot a + 3 \cdot 38^2 \cdot b + 2 \cdot 38 \cdot c + d = 0$
+      $47^4 \cdot a + 47^3 \cdot b + 47^2 \cdot c + 47 \cdot d + e = 13$
+      $4 \cdot 47^3 \cdot a + 3 \cdot 47^2 \cdot b + 2 \cdot 47 \cdot c + d = 0$
+
+      *Ein Punkt für das richtige Aufstellen der Gleichungen mithilfe der Koordinaten der Punkte, ein Punkt für das richtige Aufstellen der Gleichungen mithilfe der 1. Ableitung.*
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die geschwungene Farbfläche des Snowboards wird durch die Graphen der Funktionen $f$, $g$ und $h$ sowie die $x$-Achse begrenzt:
+
+      ![Dasselbe Element im Koordinatensystem mit x in cm und y in cm. Die obere Umrisslinie ist mit g beschriftet. Der strichlierte Graph von f führt vom Punkt A auf der x-Achse zum Punkt C auf dem Graphen von g. Der strichpunktierte Graph von h führt vom Punkt B auf der x-Achse zum Punkt D auf dem Graphen von g und verläuft unterhalb des Graphen von f. Die Fläche zwischen A, B, D und C ist grau markiert: unten durch die x-Achse, oben durch die Graphen von f und g, rechts unten durch den Graphen von h begrenzt.](fig:farbflaeche)
+
+      $A = (22|0)$
+      $B = (27|0)$
+      $C = (52|16,5)$
+      $D = (60|17)$
+
+      Im nachstehenden Ansatz zur Berechnung des Inhalts dieser grau markierten Fläche in cm² wurde eine Teilfläche nicht berücksichtigt.
+
+      $A_1 = \displaystyle\int_{22}^{27} f(x) \, \mathrm{d}x$
+
+      $A_2 = \displaystyle\int_{27}^{52} \left[f(x) - h(x)\right] \, \mathrm{d}x$
+    prompt: Kennzeichnen Sie in der obigen Grafik die fehlende Teilfläche.
+    type: self_assessed
+    solution: "![Schraffiert ist der Teil der grauen Fläche rechts von x = 52, also zwischen den Graphen von g und h von x = 52 bis x = 60.](fig:loesung-farbflaeche)"
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung des Flächeninhalts $A_3$ dieser Teilfläche auf.
+
+      $A_3 =$ ?
+    type: self_assessed
+    solution: $A_3 = \displaystyle\int_{52}^{60} \left[g(x) - h(x)\right] \, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
