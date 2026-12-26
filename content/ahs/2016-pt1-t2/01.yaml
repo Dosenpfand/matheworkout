@@ -1,0 +1,63 @@
+title: Intercity-Express (ICE)
+text: Als ICE werden verschiedene Baureihen von Hochgeschwindigkeitszügen der Deutschen Bahn bezeichnet. Mit einer Höchstgeschwindigkeit von bis zu 330 km/h (rund 91,7 m/s) handelt es sich dabei um die schnellsten Züge Deutschlands. Sie sind ca. 200 Meter lang und ca. 400 Tonnen schwer und bestehen aus jeweils acht Wagen. Im Rahmen von Zulassungsfahrten müssen Beschleunigungs- und Bremstests absolviert werden. Ergebnisse dieser Tests können grafisch dargestellt werden.
+figures:
+  beschleunigung: {page: 5, box: [112, 333, 520, 575]}
+items:
+  - id: a1
+    text: |
+      Die Daten eines Beschleunigungstests vom Stillstand bis zur Höchstgeschwindigkeit (die Geschwindigkeit $v_1(t)$ ist in Metern pro Sekunde und die Zeit $t$ in Sekunden angegeben) sind im nachstehenden Zeit-Geschwindigkeit-Diagramm näherungsweise dargestellt.
+
+      ![Zeit-Geschwindigkeit-Diagramm, waagrecht t in s von 0 bis 700, senkrecht v₁(t) in m/s von 0 bis 90. Ungefähre Werte des Graphen von v₁: (0|0), (50|29), (100|48), (150|60), (200|68), (250|74), (300|79), (400|85), (500|88), (600|91), (650|91,7) und (700|91,7).](fig:beschleunigung)
+    prompt: Bestimmen Sie die mittlere Änderungsrate der Geschwindigkeit im Zeitintervall [0 s; 700 s] und geben Sie einen Zeitpunkt an, zu dem die momentane Änderungsrate der Geschwindigkeit größer ist als die ermittelte mittlere Änderungsrate!
+    type: number
+    sentence: |
+      mittlere Änderungsrate: __1__ m/s²
+      möglicher Zeitpunkt: $t =$ __2__ s
+    correct: [0.13..0.133, 0..230]
+    solution: |
+      mittlere Änderungsrate: 0,131 m/s²
+      möglicher Zeitpunkt für die momentane Änderungsrate: $t = 150$ s
+
+      *Toleranzintervall für die mittlere Änderungsrate: [0,130 m/s²; 0,133 m/s²]*
+      *Toleranzintervall für den Zeitpunkt: [0 s; 230 s]*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie das bestimmte Integral $\displaystyle\int_0^{700} v_1(t)\,\mathrm{d}t$ im gegebenen Kontext!
+    type: self_assessed
+    solution: Der Wert des angegebenen bestimmten Integrals entspricht dem im Zeitintervall [0 s; 700 s] zurückgelegten Weg (in Metern).
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei einem Bremstest werden Daten aufgezeichnet. Diesen Daten kann man für den zurückgelegten Weg $s(t)$ entnehmen: $s(t) = 70 \cdot t - 0,25 \cdot t^2$ mit $t$ in Sekunden und $s(t)$ in Metern ab Bremsbeginn.
+    prompt: Geben Sie die Zeit-Geschwindigkeit-Funktion $v_2$ für den Bremstest in Form von $v_2(t) = k \cdot t + d$ an und deuten Sie die auftretenden Parameter $k$ und $d$ im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      $v_2(t) = 70 - 0,5 \cdot t$
+
+      Mögliche Deutungen von $k$:
+      Die Geschwindigkeit nimmt während des Bremsvorgangs in jeder Sekunde (konstant) um 0,5 m/s ab.
+
+      *oder:*
+
+      Die Beschleunigung (ist konstant und) beträgt –0,5 m/s².
+
+      *oder:*
+
+      Die Verzögerung durch das Bremsen (ist konstant und) beträgt 0,5 m/s².
+
+      Mögliche Deutung von $d$:
+      Die Geschwindigkeit zu Beginn des Bremsvorgangs beträgt 70 m/s.
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AN 2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Bestimmen Sie die Länge derjenigen Strecke, die der ICE vom Bremsbeginn bis zum Stillstand zurücklegt!
+    type: number
+    sentence: __1__ m
+    correct: [4900]
+    solution: $v_2(t) = 0 \Rightarrow t = 140\ \text{s} \Rightarrow s(140) = 4\,900\ \text{m}$
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,112 @@
+title: Einkommensteuer
+text: |
+  Erwerbstätige Personen müssen einen Teil ihrer Einkünfte in Form von Einkommensteuer an den Staat abführen. Im Steuermodell für das Kalenderjahr 2015 unterscheidet man vier Steuerklassen mit den sogenannten Steuersätzen: 0 %, 36,5 %, 43,2 % und 50 %.
+
+  Modellhaft wird angenommen:
+  Jahresnettoeinkommen = steuerpflichtiges Jahreseinkommen – Einkommensteuer
+
+  Die Berechnung der Einkommensteuer bezieht sich auf das steuerpflichtige Jahreseinkommen und unterliegt für das Kalenderjahr 2015 den folgenden Regeln:
+
+  - Einkommen bzw. Einkommensteile bis € 11.000 sind steuerfrei.
+  - Einkommensteile über € 11.000 bis € 25.000 werden mit 36,5 % besteuert. Das heißt: Liegt das Einkommen über € 11.000, sind die ersten verdienten € 11.000 steuerfrei, die darüber hinausgehenden Einkommensteile bis € 25.000 werden mit 36,5 % besteuert.
+  - Einkommensteile über € 25.000 bis € 60.000 werden mit 43,2 % (genau: $43\dfrac{3}{14}$ %) besteuert.
+  - Einkommensteile über € 60.000 werden mit 50 % besteuert.
+
+  Am 7. Juli 2015 wurde vom Nationalrat das Steuerreformgesetz 2015/2016 beschlossen. Das ab dem 1. Jänner 2016 gültige Steuermodell ist ein Modell mit sieben Steuersätzen.
+  Das 2015 gültige Modell (mit vier Steuerklassen) und das ab 2016 gültige Modell (mit sieben Steuerklassen) sind in der nachstehenden Grafik dargestellt.
+
+  ![Stufendiagramm, waagrecht steuerpflichtiges Einkommen pro Jahr in Euro, senkrecht Steuersatz in % von 0 bis 60. Gültig für das Kalenderjahr 2015 (punktiert): bis 11.000 Euro 0 %, von 11.000 bis 25.000 Euro 36,5 %, von 25.000 bis 60.000 Euro 43,2 %, ab 60.000 Euro 50 %. Gültig ab dem Kalenderjahr 2016 (strichliert): bis 11.000 Euro 0 %, von 11.000 bis 18.000 Euro 25 %, von 18.000 bis 31.000 Euro 35 %, von 31.000 bis 60.000 Euro 42 %, von 60.000 bis 90.000 Euro 48 %, von 90.000 bis 1.000.000 Euro 50 %, ab 1.000.000 Euro 55 %. Zwischen 90.000 und 1.000.000 Euro ist die waagrechte Achse unterbrochen.](fig:steuermodelle)
+
+  *Datenquelle: http://www.parlament.gv.at/ZUSD/BUDGET/BD_-_Steuerreform_2015_und_2016.pdf, S. 15 [11.11.2015].*
+figures:
+  steuermodelle: {page: 8, box: [100, 446, 525, 678]}
+items:
+  - id: a1
+    prompt: Berechnen Sie mithilfe der 2015 geltenden Steuersätze das Jahresnettoeinkommen einer Person, deren steuerpflichtiges Jahreseinkommen € 20.000 beträgt!
+    type: number
+    sentence: € __1__
+    correct: [16700..16720]
+    solution: |
+      $20\,000 - 9\,000 \cdot 0,365 = 16\,715 \Rightarrow$ € 16.715
+
+      *Toleranzintervall: [€ 16.700; € 16.720]*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie (für das Jahr 2015) eine Formel für das Jahresnettoeinkommen $N$ einer Person an, deren steuerpflichtiges Jahreseinkommen $E$ zwischen € 11.000 und € 25.000 liegt!
+    type: self_assessed
+    solution: |
+      Mögliche Formeln:
+      $N = E - (E - 11\,000) \cdot 0,365$
+
+      *oder:*
+
+      $N = 11\,000 + (E - 11\,000) \cdot 0,635$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der sogenannte *Durchschnittssteuersatz* ist wie folgt definiert:
+
+      $\text{Durchschnittssteuersatz} = \dfrac{\text{gezahlte Einkommensteuer}}{\text{steuerpflichtiges Jahreseinkommen}}$
+
+      Jemand bezog im Jahr 2015 ein steuerpflichtiges Jahreseinkommen von € 40.000.
+    prompt: Berechnen Sie für diese Person für das Jahr 2015 den Durchschnittssteuersatz!
+    type: number
+    sentence: __1__
+    correct: [0.28..0.29]
+    solution: |
+      $\dfrac{14\,000 \cdot 0,365 + 15\,000 \cdot 0,432}{40\,000} \approx 0,29$, d. h. ca. 29 % Durchschnittssteuersatz
+
+      *Toleranzintervall: $[0,28;\ 0,29]$ bzw. [28 %; 29 %]*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie unter Verwendung der gegebenen Grafik, was für diese Person mit dem Term $7\,000 \cdot 0,115 + 7\,000 \cdot 0,015 + 6\,000 \cdot 0,082 + 9\,000 \cdot 0,012$ berechnet wird!
+    type: self_assessed
+    solution: Mit dem Term wird die Steuerersparnis (in Euro) dieser Person durch das neue Steuermodell (im Vergleich zum 2015 gültigen Modell) berechnet.
+    topic: AG 2.1
+    suggested: [topic]
+  - id: c1
+    points: 2
+    text: |
+      Jemand behauptet:
+      (1) „Bei einem steuerpflichtigen Jahreseinkommen von € 100.000 tritt trotz der Gesetzesänderung keine Veränderung hinsichtlich der abzuführenden Einkommensteuer ein.“
+      (2) „Der Steuersatz für steuerpflichtige Jahreseinkommen von über € 11.000 bis € 18.000 ändert sich um 11,5 Prozent.“
+    prompt: Sind diese Behauptungen richtig? Formulieren Sie jeweils eine mathematisch begründete Antwort!
+    type: self_assessed
+    solution: |
+      Beide Behauptungen sind falsch.
+
+      (1) Auch Bezieher/innen von einem steuerpflichtigen Jahreseinkommen von € 100.000 bezahlen beim neuen Steuermodell weniger Einkommensteuer, nämlich für die Einkommensanteile unter € 90.000.
+      (2) Tatsächlich ändert sich der Steuersatz für das steuerpflichtige Jahreseinkommen um 11,5 *Prozentpunkte*, das sind $\dfrac{11,5}{36,5} \approx 31,5$ *Prozent*.
+
+      *Ein Punkt für eine (sinngemäß) richtige Begründung, warum die Behauptung (1) falsch ist, ein Punkt für eine (sinngemäß) richtige Begründung, warum die Behauptung (2) falsch ist.*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: d1
+    text: |
+      Das Bundesministerium für Finanzen gibt auf seiner Website die Berechnung der Einkommensteuer 2015 ($\text{ESt}$) für die Einkommensklasse über € 25.000 bis € 60.000 steuerpflichtiger Jahreseinkommen mit folgender Formel an:
+
+      $\text{ESt} = \dfrac{(\text{steuerpflichtiges Jahreseinkommen} - 25\,000) \cdot 15\,125}{35\,000} + 5\,110$
+    prompt: Deuten Sie den Faktor $\dfrac{15\,125}{35\,000}$ und den Summanden $5\,110$ im Hinblick auf die Berechnung der Einkommensteuer!
+    type: self_assessed
+    solution: |
+      $\dfrac{15\,125}{35\,000} \approx 0,432$ ist der Steuersatz für diese Einkommensklasse.
+      $5\,110$ ist die Einkommensteuer für die ersten € 25.000 an steuerpflichtigem Jahreseinkommen.
+    topic: AG 2.1
+    suggested: [topic]
+  - id: d2
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung der Einkommensteuer ($\text{ESt}_\text{neu}$) für ein steuerpflichtiges Jahreseinkommen von über € 31.000 bis € 60.000 für das ab 2016 gültige Steuermodell auf!
+
+      $\text{ESt}_\text{neu} =$ ?
+    type: self_assessed
+    solution: |
+      $\text{ESt}_\text{neu} = (\text{steuerpflichtiges Jahreseinkommen} - 31\,000) \cdot 0,42 + 6\,300$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]

@@ -1,0 +1,86 @@
+title: ZAMG-Wetterballon
+text: |
+  Ein Wetterballon ist ein mit Helium oder Wasserstoff befüllter Ballon, der in der Meteorologie zum Transport von Radiosonden (Messgeräten) verwendet wird. Die Zentralanstalt für Meteorologie und Geodynamik (ZAMG) lässt an 365 Tagen im Jahr zwei Mal am Tag einen Wetterballon von der Wetterstation *Hohe Warte* aufsteigen. Während des Aufstiegs werden kontinuierlich Messungen von Temperatur, Luftfeuchtigkeit, Luftdruck, Windrichtung und Windgeschwindigkeit durchgeführt.
+
+  Die bei einem konkreten Aufstieg eines Wetterballons gemessenen Werte für den Luftdruck und die Temperatur in der Höhe $h$ über dem Meeresspiegel liegen in der nachstehenden Tabelle vor.
+
+  | Höhe $h$ des Ballons über dem Meeresspiegel (in m) | Luftdruck $p$ (in hPa) | Temperatur (in °C) |
+  |:---:|:---:|:---:|
+  | $1\,000$ | 906 | 1,9 |
+  | $2\,000$ | 800 | –3,3 |
+  | $3\,000$ | 704 | –8,3 |
+  | $4\,000$ | 618 | –14,5 |
+  | $5\,000$ | 544 | –21,9 |
+  | $6\,000$ | 479 | –30,7 |
+  | $7\,000$ | 421 | –39,5 |
+  | $8\,000$ | 370 | –48,3 |
+items:
+  - id: a1
+    prompt: Bestimmen Sie die relative (prozentuelle) Änderung des Luftdrucks bei einem Anstieg des Wetterballons von $1\,000$ m auf $2\,000$ m!
+    type: number
+    sentence: "relative Änderung: __1__"
+    correct: [-0.12..-0.115]
+    solution: |
+      $\dfrac{800 - 906}{906} \approx -0,117$
+
+      Der Luftdruck nimmt bei diesem Anstieg um ca. 11,7 % ab.
+
+      *Toleranzintervall: $[-0,12;\ -0,115]$ bzw. [–12 %; –11,5 %]*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: a2
+    text: Die Abhängigkeit des Luftdrucks von der Höhe kann näherungsweise durch eine Exponentialfunktion beschrieben werden.
+    prompt: Beschreiben Sie, wie dies anhand obiger Tabelle begründet werden kann!
+    type: self_assessed
+    solution: Eine Exponentialfunktion eignet sich in diesem Fall, da eine gleiche Zunahme der Höhe $h$ stets eine Verminderung des Luftdrucks um den annähernd gleichen Prozentsatz vom jeweiligen Ausgangswert bewirkt (z. B. Höhenzunahme um $1\,000$ m ↔ Luftdruckabnahme um ca. 12 %).
+    topic: FA 5.4
+    suggested: [topic]
+  - id: b1
+    text: Die Temperatur in Abhängigkeit von der Höhe lässt sich im Höhenintervall [$5\,000$ m; $8\,000$ m] durch eine lineare Funktion $T$ beschreiben.
+    prompt: Begründen Sie dies anhand der in der obigen Tabelle angegebenen Werte!
+    type: self_assessed
+    solution: Eine lineare Funktion eignet sich in diesem Fall, da eine gleiche Zunahme der Höhe $h$ stets eine gleiche Verminderung der Temperatur vom jeweiligen Ausgangswert bewirkt (z. B. Höhenzunahme um $1\,000$ m ↔ Temperaturverminderung um 8,8 °C).
+    topic: FA 2.4
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie für diese Funktion $T$ mit $T(h) = k \cdot h + d$ die Werte der Parameter $k$ und $d$!
+    type: number
+    sentence: |
+      $k =$ __1__
+      $d =$ __2__
+    correct: [-0.009..-0.0088, 22..23.7]
+    solution: |
+      $k = -0,0088$
+      $d = 22,1$
+
+      *Toleranzintervall für $k$: $[-0,009;\ -0,0088]$*
+    topic: FA 2.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Das Volumen des Wetterballons ist näherungsweise indirekt proportional zum Luftdruck $p$.
+      In $1\,000$ Metern Höhe hat der Wetterballon ein Volumen von 3 m³.
+    prompt: |
+      Beschreiben Sie die funktionale Abhängigkeit des Volumens (in m³) vom Luftdruck (in hPa) durch eine Gleichung!
+
+      $V(p) =$ ?
+    type: self_assessed
+    solution: |
+      $V(p) = \dfrac{2\,718}{p}$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: FA 3.4
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie die absolute Änderung des Ballonvolumens im Höhenintervall [$1\,000$ m; $2\,000$ m]!
+    type: number
+    sentence: __1__ m³
+    correct: [0.39..0.4]
+    solution: |
+      $V(800) - V(906) = 0,3975$
+
+      Die absolute Änderung des Ballonvolumens in diesem Höhenintervall beträgt 0,3975 m³.
+
+      *Toleranzintervall: [0,39 m³; 0,4 m³]*
+    topic: AN 1.1
+    suggested: [topic]

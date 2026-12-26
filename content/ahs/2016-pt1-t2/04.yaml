@@ -1,0 +1,113 @@
+title: Würfel mit unterschiedlichen Zahlen
+text: |
+  Gegeben sind die Netze von drei fairen Würfeln, deren Seitenflächen auf unterschiedliche Weise mit verschiedenen Zahlen beschriftet sind. (Ein Würfel ist „fair“, wenn die Wahrscheinlichkeit, nach einem Wurf nach oben zu zeigen, für alle Seitenflächen gleich groß ist.)
+
+  ![Netze der drei Würfel mit den Zahlen auf den sechs Seitenflächen. Würfel A: 1, 1, 2, 2, 3, 3. Würfel B: −1, −1, 2, 2, 5, 5. Würfel C: 0, 0, 0, 6, 6, 6.](fig:netze)
+figures:
+  netze: {page: 10, box: [100, 188, 520, 303]}
+items:
+  - id: a1
+    text: |
+      Herr Fischer wirft Würfel $A$ zweimal. Die Zufallsvariable $X$ gibt die Summe der beiden geworfenen Zahlen an. Die Zufallsvariable $X$ kann die Werte 2, 3, 4, 5 und 6 annehmen.
+      Frau Fischer wirft die Würfel $A$ und $B$. Die Zufallsvariable $Y$ gibt die Summe der beiden geworfenen Zahlen an.
+    prompt: |
+      Geben Sie für die Zufallsvariable $Y$ alle möglichen Werte an!
+
+      mögliche Werte für $Y$: ?
+    type: self_assessed
+    solution: |
+      mögliche Werte für $Y$: 0, 1, 2, 3, 4, 5, 6, 7, 8
+    topic: WS 3.1
+    suggested: [topic]
+  - id: a2
+    text: Es gibt Werte der Zufallsvariablen, die bei Herrn Fischer wahrscheinlicher auftreten als bei Frau Fischer.
+    prompt: Geben Sie denjenigen Wert an, bei dem der Unterschied der beiden Wahrscheinlichkeiten am größten ist, und berechnen Sie diesen Unterschied!
+    type: number
+    sentence: |
+      Wert: __1__
+      Unterschied der beiden Wahrscheinlichkeiten: __2__
+    correct: [4, 0.22..0.23 or 3]
+    solution: |
+      Bei $Y$ hat jeder Wert die gleiche Wahrscheinlichkeit $\left(= \dfrac{1}{9}\right)$, bei $X$ hat 4 die größte Wahrscheinlichkeit $\left(= 3 \cdot \dfrac{1}{3} \cdot \dfrac{1}{3} = \dfrac{1}{3}\right)$. Der Unterschied ist bei 4 am größten, er beträgt $\dfrac{2}{9}$.
+
+      *oder:*
+
+      Die Wahrscheinlichkeit für 4 ist bei Herrn Fischer dreimal so groß wie bei Frau Fischer.
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Bei einem Spiel wird Würfel $B$ dreimal geworfen. Der Einsatz des Spiels für eine Spielerin/einen Spieler beträgt € 2. Die jeweilige Auszahlung ist von der Summe der drei geworfenen Zahlen abhängig und wird in der nachstehenden Tabelle teilweise angegeben.
+
+      | Summe der drei geworfenen Zahlen | Auszahlung an die Spielerin/den Spieler |
+      |:---:|:---:|
+      | positiv | 0 |
+      | null | 2 |
+      | negativ | ? |
+
+      Eine Person spielt dieses Spiel fünfmal.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass dabei genau zweimal die Summe der drei geworfenen Zahlen genau null ist!
+    type: number
+    sentence: __1__
+    correct: [0.08..0.09]
+    solution: |
+      Mögliche Berechnung:
+      Zufallsvariable $X$ = Anzahl der Spiele, bei denen die Summe der drei geworfenen Zahlen genau null ist
+
+      $P($„Summe der drei geworfenen Zahlen ist null“$) = p = \dfrac{1}{3} \cdot \dfrac{1}{3} \cdot \dfrac{1}{3} \cdot 3 = \dfrac{1}{9}$
+
+      Binomialverteilung mit den Parametern $n = 5$, $k = 2$, $p = \dfrac{1}{9}$
+
+      $P(X = 2) = \dbinom{5}{2} \cdot \left(\dfrac{1}{9}\right)^2 \cdot \left(\dfrac{8}{9}\right)^3 \approx 0,087 \Rightarrow$ Die gesuchte Wahrscheinlichkeit liegt bei ca. 8,7 %.
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,08;\ 0,09]$ bzw. [8 %; 9 %]*
+    topic: WS 3.2
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, welchen Betrag der Anbieter des Spiels für das Würfeln einer negativen Summe höchstens auszahlen darf, um langfristig mit keinem Verlust rechnen zu müssen!
+    type: number
+    sentence: höchstens € __1__
+    correct: [48]
+    solution: |
+      Mögliche Berechnung:
+      $x$ … Auszahlung für das Würfeln einer negativen Summe
+      $2 \cdot \dfrac{1}{9} + x \cdot \dfrac{1}{27} < 2 \Rightarrow x < 48$
+
+      Die Auszahlung für das Würfeln einer negativen Summe darf höchstens € 48 betragen, damit der Anbieter des Spiels langfristig mit keinem Verlust rechnen muss.
+
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: WS 3.1
+    suggested: [topic]
+  - id: c1
+    text: Peter wirft den Würfel $C$ 100-mal. Die Zufallsvariable $Z$ beschreibt die Anzahl der gewürfelten Sechser.
+    prompt: Berechnen Sie den Erwartungswert und die Standardabweichung von $Z$!
+    type: number
+    sentence: |
+      Erwartungswert: __1__
+      Standardabweichung: __2__
+    correct: [50, 5]
+    solution: |
+      $n = 100$ und $p = 0,5$
+
+      Erwartungswert: $E(Z) = 50$
+      Standardabweichung: $\sqrt{V(Z)} = 5$
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie die Wahrscheinlichkeit, dass die Summe der geworfenen Zahlen größer als 350 ist!
+    type: number
+    sentence: __1__
+    correct: [0.035..0.045]
+    solution: |
+      Mögliche Berechnung (z. B. durch Approximation durch die Normalverteilung ohne Stetigkeitskorrektur):
+      Die Summe ist größer als 350, wenn die Anzahl der Sechser mindestens 59 ist.
+      Es ist möglich, die (für die Anzahl der Sechser) zugrunde liegende Binomialverteilung mit $n = 100$ und $p = 0,5$ durch die Normalverteilung mit $\mu = 50$ und $\sigma = 5$ zu approximieren.
+
+      $P(Z \geq 59) \approx 0,036 = 3,6\ \%$
+
+      *Ergebnisse durch Berechnung mit Stetigkeitskorrektur oder exakt mittels Binomialverteilung sind ebenfalls als richtig zu werten.*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+      *Toleranzintervall: $[0,035;\ 0,045]$ bzw. [3,5 %; 4,5 %]*
+    topic: WS 3.4
+    suggested: [topic]
