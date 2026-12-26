@@ -1,0 +1,23 @@
+title: Negative erste Ableitung
+text: |
+  In der nachstehenden Abbildung ist der Graph einer Funktion $f$ im Intervall $[-3;\ 11]$ dargestellt. An der Stelle $x = 4$ hat die Funktion ein lokales Minimum.
+
+  ![Graph von f, x von −3 bis 11, senkrecht f(x) von −7 bis 6. Der Graph verläuft ungefähr durch (−3|6), (−1|0), (0|−2,3), (1|−4), (4|−6,3), (7|−4), (9|0) und (11|6).](fig:graph)
+figures:
+  graph: {page: 20, box: [138, 180, 485, 502]}
+items:
+  - prompt: |
+      Geben Sie das Intervall $I$ für diejenigen Stellen $x \in [-3;\ 11]$ an, für die gilt: $f'(x) < 0$!
+
+      $I =$ ?
+    type: self_assessed
+    solution: |
+      $I = (-3;\ 4)$
+
+      *oder:*
+
+      $I = [-3;\ 4)$
+
+      *Die Lösung ist nur dann als richtig zu werten, wenn das Lösungsintervall bei 4 offen ist.*
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Normalvektoren
+text: Gegeben ist der Vektor $\vec{a} = \begin{pmatrix} -1 \\ 3 \\ 5 \end{pmatrix}$.
+items:
+  - prompt: |
+      Welche(r) der unten stehenden Vektoren steht/stehen normal auf den Vektor $\vec{a}$?
+      Kreuzen Sie den/die zutreffende(n) Vektor(en) an!
+    type: choice
+    options:
+      - $\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$
+      - $\begin{pmatrix} 0 \\ 0 \\ -5 \end{pmatrix}$
+      - $\begin{pmatrix} 0 \\ 5 \\ -3 \end{pmatrix}$
+      - $\begin{pmatrix} 5 \\ 0 \\ 1 \end{pmatrix}$
+      - $\begin{pmatrix} -1 \\ 3 \\ 0 \end{pmatrix}$
+    correct: [1, 3, 4]
+    topic: AG 3.5
+    suggested: [topic]

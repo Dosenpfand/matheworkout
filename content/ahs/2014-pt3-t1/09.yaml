@@ -1,0 +1,27 @@
+title: Parabeln zuordnen
+text: Gegeben sind die Graphen von sechs Funktionen $f_1$, $f_2$, $f_3$, $f_4$, $f_5$ und $f_6$ mit der Gleichung $f_i(x) = ax^2 + b$ mit $a, b \in \mathbb{R}$ und $a \neq 0$ ($i$ von 1 bis 6).
+figures:
+  graph-a: {page: 13, box: [363, 257, 509, 347]}
+  graph-b: {page: 13, box: [363, 351, 509, 441]}
+  graph-c: {page: 13, box: [363, 446, 509, 535]}
+  graph-d: {page: 13, box: [363, 541, 509, 630]}
+  graph-e: {page: 13, box: [363, 635, 509, 724]}
+  graph-f: {page: 13, box: [363, 730, 509, 819]}
+items:
+  - prompt: Ordnen Sie den folgenden Eigenschaften jeweils den entsprechenden Graphen der dargestellten Funktionen zu!
+    type: match
+    rows:
+      - $a < 0$ und $b < 0$
+      - $a < 0$ und $b > 0$
+      - $a > 0$ und $b < 0$
+      - $a > 0$ und $b > 0$
+    options:
+      - "![Graph von f₁, Achsen ohne Zahlen. Der Graph kommt von links oben, berührt die x-Achse im Ursprung und verläuft nach rechts oben.](fig:graph-a)"
+      - "![Graph von f₂, Achsen ohne Zahlen. Der Graph kommt von links unten, schneidet die x-Achse links vom Ursprung, die senkrechte Achse oberhalb des Ursprungs und die x-Achse rechts vom Ursprung und verläuft nach rechts unten.](fig:graph-b)"
+      - "![Graph von f₃, Achsen ohne Zahlen. Der Graph kommt von links oben, schneidet die senkrechte Achse oberhalb des Ursprungs und verläuft nach rechts oben. Er trifft die x-Achse nicht.](fig:graph-c)"
+      - "![Graph von f₄, Achsen ohne Zahlen. Der Graph kommt von links unten, schneidet die senkrechte Achse unterhalb des Ursprungs und verläuft nach rechts unten. Er trifft die x-Achse nicht.](fig:graph-d)"
+      - "![Graph von f₅, Achsen ohne Zahlen. Der Graph kommt von links oben, schneidet die x-Achse links vom Ursprung, die senkrechte Achse unterhalb des Ursprungs und die x-Achse rechts vom Ursprung und verläuft nach rechts oben.](fig:graph-e)"
+      - "![Graph von f₆, Achsen ohne Zahlen. Der Graph kommt von links unten, berührt die x-Achse im Ursprung und verläuft nach rechts unten.](fig:graph-f)"
+    correct: [D, B, E, C]
+    topic: FA 3.3
+    suggested: [topic]

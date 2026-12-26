@@ -1,0 +1,26 @@
+title: Baumdiagramm
+text: |
+  In einem Gefäß befinden sich rote, blaue und grüne Kugeln. Es werden zwei Kugeln gezogen. Das folgende Baumdiagramm veranschaulicht die möglichen Ergebnisse des Zufallsversuchs:
+
+  ![Baumdiagramm mit zwei Stufen. Erster Zug: R mit 1/3, B mit 1/2, G mit 1/6. Zweiter Zug nach R: R mit 9/29, B mit 15/29, G mit 5/29. Zweiter Zug nach B: R mit 10/29, B mit 14/29, G mit 5/29. Zweiter Zug nach G: R mit 10/29, B mit 15/29, G mit 4/29.](fig:baumdiagramm)
+
+  *Quelle: http://www.mathe-online.at/mathint/wstat1/grafiken/baumdiagramm2.gif [18.12.2014] (adaptiert)*
+
+  R = rote Kugel
+  B = blaue Kugel
+  G = grüne Kugel
+figures:
+  baumdiagramm: {page: 26, box: [130, 192, 500, 400]}
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass zwei Kugeln gleicher Farbe gezogen werden!
+    type: number
+    sentence: __1__
+    correct: [0.36..0.37]
+    solution: |
+      $P = \dfrac{1}{3} \cdot \dfrac{9}{29} + \dfrac{1}{2} \cdot \dfrac{14}{29} + \dfrac{1}{6} \cdot \dfrac{4}{29} = \dfrac{32}{87} \approx 0,3678 = 36,78\ \%$
+
+      *Lösungsintervall in Dezimalschreibweise: $[0,36;\ 0,37]$*
+      *Lösungsintervall in Prozentschreibweise: [36 %; 37 %]*
+      *Lösung als Bruch: $\dfrac{32}{87}$*
+    topic: WS 2.3
+    suggested: [topic]

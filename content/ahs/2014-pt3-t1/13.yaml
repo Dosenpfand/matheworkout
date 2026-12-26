@@ -1,0 +1,8 @@
+title: Elektrische Spannung
+text: Die Funktion $U$ beschreibt die elektrische Spannung während eines physikalischen Experiments in Abhängigkeit von der Zeit $t$ ($U(t)$ in Volt, $t$ in Sekunden).
+items:
+  - prompt: Interpretieren Sie den Wert des Terms $\dfrac{U(t_2) - U(t_1)}{U(t_1)}$ in diesem Zusammenhang!
+    type: self_assessed
+    solution: Der Term gibt die relative Änderung der Spannung im Zeitintervall $[t_1;\ t_2]$ an.
+    topic: AN 1.1
+    suggested: [topic]

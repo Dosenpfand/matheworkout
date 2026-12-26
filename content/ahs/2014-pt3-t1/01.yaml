@@ -1,0 +1,14 @@
+title: Zahlen den Zahlenmengen zuordnen
+text: Gegeben sind Aussagen zu Zahlen.
+items:
+  - prompt: Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - Die Zahl $-\dfrac{1}{3}$ liegt in $\mathbb{Z}$, aber nicht in $\mathbb{N}$.
+      - Die Zahl $\sqrt{-4}$ liegt in $\mathbb{C}$.
+      - Die Zahl $0,\dot{9}$ liegt in $\mathbb{Q}$ und in $\mathbb{R}$.
+      - Die Zahl $\pi$ liegt in $\mathbb{R}$.
+      - Die Zahl $-\sqrt{7}$ liegt nicht in $\mathbb{R}$.
+    correct: [2, 3, 4]
+    topic: AG 1.1
+    suggested: [topic]

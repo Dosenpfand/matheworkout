@@ -1,0 +1,19 @@
+title: Lineares Gleichungssystem
+text: |
+  Gegeben ist das folgende lineare Gleichungssystem über der Grundmenge $G = \mathbb{N} \times \mathbb{N}$:
+
+  $\text{I}\colon\ 2x + y = 6$
+  $\text{II}\colon\ 3x - y = -3$
+items:
+  - prompt: Geben Sie die Lösungsmenge des Gleichungssystems über der Grundmenge $G$ an!
+    type: self_assessed
+    solution: |
+      $x = \dfrac{3}{5} \notin \mathbb{N}$
+      $y = \dfrac{24}{5} \notin \mathbb{N}$
+      $\Rightarrow L = \{\,\}$
+
+      Über der gegebenen Grundmenge $\mathbb{N} \times \mathbb{N}$ ist die Lösungsmenge für das angegebene Gleichungssystem leer.
+
+      *Die Lösungsmenge kann sowohl verbal formuliert als auch symbolisch angegeben sein. Die Werte für die beiden Variablen müssen nicht angegeben sein.*
+    topic: AG 2.5
+    suggested: [topic]

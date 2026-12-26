@@ -1,0 +1,11 @@
+title: Quadratische Gleichung mit genau zwei Lösungen
+text: |
+  Gegeben ist die folgende quadratische Gleichung in der Unbekannten $x$ über der Grundmenge $\mathbb{R}$:
+
+  $x^2 + 10x + q = 0$ mit $q \in \mathbb{R}$
+items:
+  - prompt: Geben Sie an, für welche Werte für $q \in \mathbb{R}$ die Gleichung genau zwei Lösungen besitzt!
+    type: self_assessed
+    solution: $q < 25$
+    topic: AG 2.3
+    suggested: [topic]

@@ -1,0 +1,12 @@
+title: Freier Fall
+text: Der Weg, den ein Stein im freien Fall zurücklegt, kann näherungsweise durch den funktionalen Zusammenhang $s(t) = 5 \cdot t^2$ beschrieben werden. Dabei wird die Fallzeit $t$ in Sekunden und der in dieser Zeit zurückgelegte Weg $s(t)$ in Metern gemessen.
+items:
+  - prompt: Berechnen Sie die Geschwindigkeit in Metern pro Sekunde (m/s), die der Stein nach einer Fallzeit von $t = 2$ Sekunden hat!
+    type: number
+    sentence: __1__ m/s
+    correct: [20]
+    solution: |
+      $s'(t) = v(t) = 10 \cdot t$
+      $v(2) = 20$ m/s
+    topic: AN 1.3
+    suggested: [topic]

@@ -1,0 +1,17 @@
+title: Änderung statistischer Kennzahlen
+text: |
+  Gegeben ist eine geordnete Liste mit neun Werten $a_1, a_2, \ldots, a_9$.
+
+  Der Wert $a_1$ wird um 5 vergrößert, der Wert $a_9$ wird um 5 verkleinert, die restlichen Werte der Liste bleiben unverändert. Durch die Abänderung der beiden Werte $a_1$ und $a_9$ kann sich eine neue, nicht geordnete Liste ergeben.
+items:
+  - prompt: Welche statistischen Kennzahlen der Liste werden durch die genannten Änderungen in keinem Fall verändert? Kreuzen Sie die entsprechende(n) statistische(n) Kennzahl(en) an!
+    type: choice
+    options:
+      - arithmetisches Mittel
+      - Median
+      - Modus
+      - Spannweite
+      - Standardabweichung
+    correct: [1]
+    topic: WS 1.3
+    suggested: [topic]

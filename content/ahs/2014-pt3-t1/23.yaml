@@ -1,0 +1,18 @@
+title: Erwartungswert
+text: |
+  Die nachstehende Abbildung zeigt die Wahrscheinlichkeitsverteilung einer diskreten Zufallsvariablen $X$, bei der jedem Wert $k$ ($k = 1, 2, 3, 4, 5$) die Wahrscheinlichkeit $P(X = k)$ zugeordnet wird.
+
+  ![Säulendiagramm, waagrecht k von 1 bis 5, senkrecht P(X = k) von 0 bis 0,5. Höhe der Säulen: k = 1: 0,1; k = 2: 0,3; k = 3: 0,4; k = 4: 0,1; k = 5: 0,1.](fig:verteilung)
+figures:
+  verteilung: {page: 27, box: [128, 190, 496, 442]}
+items:
+  - prompt: Ermitteln Sie den Erwartungswert $E(X)$ der Zufallsvariablen $X$!
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [2.8]
+    solution: |
+      $E(X) = 1 \cdot 0,1 + 2 \cdot 0,3 + 3 \cdot 0,4 + 4 \cdot 0,1 + 5 \cdot 0,1 = \dfrac{14}{5} = 2,8$
+
+      *Jede der angeführten Schreibweisen (als Bruch oder Dezimalzahl) ist als richtig zu werten.*
+    topic: WS 3.1
+    suggested: [topic]

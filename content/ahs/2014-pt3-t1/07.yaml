@@ -1,0 +1,15 @@
+title: Schnittpunkt zweier Funktionsgraphen
+text: |
+  Gegeben sind der Graph einer Funktion $f$ und die Funktion $g$ mit der Gleichung $g(x) = -x + 5$.
+
+  ![Graph von f, eine Gerade, x von −4 bis 5, senkrecht f(x) von −1 bis 7. Der Graph verläuft durch (−4|−1), (−3|0), (0|3) und (4|7).](fig:graph)
+figures:
+  graph: {page: 11, box: [140, 165, 480, 452]}
+items:
+  - prompt: Bestimmen Sie die Koordinaten des Schnittpunktes der Graphen der Funktionen $f$ und $g$!
+    type: number
+    sentence: $S = ($ __1__ $\mid$ __2__ $)$
+    correct: [1, 4]
+    solution: $S = (1 \mid 4)$
+    topic: FA 1.6
+    suggested: [topic]

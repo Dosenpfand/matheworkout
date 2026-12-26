@@ -1,0 +1,12 @@
+title: Wasserkosten
+text: Die monatlichen Wasserkosten eines Haushalts bei einem Verbrauch von $x$ m³ Wasser können durch eine Funktion $K$ mit der Gleichung $K(x) = a + b \cdot x$ mit $a, b \in \mathbb{R}^+$ beschrieben werden.
+items:
+  - prompt: Erklären Sie, welche Bedeutung die Parameter $a$ und $b$ in diesem Zusammenhang haben!
+    type: self_assessed
+    solution: |
+      $a$ gibt die Fixkosten an.
+      $b$ gibt die (variablen) Kosten pro m³ Wasser an.
+
+      *Beide Parameter müssen richtig gedeutet sein, damit die Lösung als richtig gewertet wird.*
+    topic: FA 2.3
+    suggested: [topic]

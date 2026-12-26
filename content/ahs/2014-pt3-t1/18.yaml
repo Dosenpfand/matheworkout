@@ -1,0 +1,20 @@
+title: Integral
+text: |
+  In der nachstehenden Abbildung ist der Graph einer punktsymmetrischen Funktion $f$ (das bedeutet: $f(-x) = -f(x)$) dargestellt. Die Fläche zwischen dem Graphen der Funktion $f$ und der $x$-Achse im Intervall $[0;\ 3]$ ist grau unterlegt. Ihre Maßzahl beträgt 6,75.
+
+  ![Graph von f, x von −3 bis 3, senkrecht y von −3 bis 3. Der Graph kommt von links oben und verläuft ungefähr durch (−3|0), (−1,7|−3,5), (0|0), (1,7|3,5) und (3|0), danach verläuft er nach rechts unten. Das Flächenstück zwischen x = 0 und x = 3 oberhalb der x-Achse ist grau und mit 6,75 beschriftet.](fig:graph)
+figures:
+  graph: {page: 22, box: [178, 205, 445, 486]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Gleichungen an!
+    type: choice
+    pick: 2
+    options:
+      - $\displaystyle\int_0^3 f(x)\,\mathrm{d}x = 6,75$
+      - $\displaystyle\int_{-3}^3 f(x)\,\mathrm{d}x = 13,5$
+      - $\displaystyle\int_{-3}^3 f(x)\,\mathrm{d}x = -13,5$
+      - $\displaystyle\int_{-3}^3 f(x)\,\mathrm{d}x = 0$
+      - $\displaystyle\int_{-3}^0 f(x)\,\mathrm{d}x = 6,75$
+    correct: [1, 4]
+    topic: AN 4.3
+    suggested: [topic]

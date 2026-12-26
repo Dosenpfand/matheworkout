@@ -1,0 +1,15 @@
+title: Praxisgemeinschaft
+text: |
+  In einer Gemeinschaftspraxis teilen sich sechs Therapeutinnen und Therapeuten die anfallende Monatsmiete zu gleichen Teilen auf.
+  Am Ende des Jahres verlassen Mitglieder die Praxisgemeinschaft. Daher muss der Mietanteil für die Verbleibenden um jeweils € 20 erhöht werden und beträgt ab dem neuen Jahr nun monatlich € 60.
+items:
+  - prompt: |
+      Stellen Sie anhand des gegebenen Textes eine Gleichung auf, mit der die Anzahl derjenigen Mitglieder, die die Praxisgemeinschaft verlassen, berechnet werden kann!
+      Bezeichnen Sie dabei die Anzahl derjenigen Mitglieder, die die Praxisgemeinschaft verlassen, mit der Variablen $x$!
+    type: self_assessed
+    solution: |
+      $6 \cdot 40 = (6 - x) \cdot 60$
+
+      *Alle Gleichungen, die den gegebenen Text der Fragestellung entsprechend korrekt wiedergeben, sind als richtig zu werten.*
+    topic: AG 2.2
+    suggested: [topic]

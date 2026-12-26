@@ -1,0 +1,17 @@
+title: Graph einer Ableitungsfunktion
+text: Die unten stehende Abbildung zeigt den Graphen einer Polynomfunktion $f$ dritten Grades, die den Wendepunkt $W$ besitzt.
+figures:
+  graph: {page: 19, box: [108, 244, 512, 516]}
+  loesung: {from: LO, page: 16, box: [104, 170, 515, 470]}
+items:
+  - prompt: |
+      Skizzieren Sie den Graphen der Ableitungsfunktion $f'$ in das Koordinatensystem!
+
+      ![Graph von f, Achsen ohne Zahlen, waagrecht x, senkrecht f(x), f′(x); senkrechte Gitterlinien in gleichen Abständen. Mit dem Abstand der Gitterlinien als Einheit verläuft der Graph ungefähr durch (−5|3,5), (−4|0,7), (−3|−0,8), (−2|−1,2), (−1|−0,9), (0|0), (1|1,1), (2|2,3), (3|3,1), (4|3,5), (5|3), (6|1,6) und (7|−1,2). Der Punkt W liegt bei (1|1,1).](fig:graph)
+    type: self_assessed
+    solution: |
+      ![Neben dem Graphen von f ist der Graph von f′ eingezeichnet, eine nach unten offene Parabel. Mit dem Abstand der Gitterlinien als Einheit hat sie die Nullstellen −2 und 4 sowie den Scheitel an der Stelle 1, an der auch der Punkt W liegt.](fig:loesung)
+
+      *Kriterien für die Richtigkeit des Graphen: Die Nullstellen von $f'$ müssen bei den Extremstellen von $f$ liegen und die $x$-Koordinate des Scheitels von $f'$ bei der Wendestelle von $f$. Der Graph muss zumindest annähernd einer Parabel entsprechen.*
+    topic: AN 3.2
+    suggested: [topic]

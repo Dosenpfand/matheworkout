@@ -1,0 +1,20 @@
+title: Temperaturaufzeichnungen von Braunschweig
+text: |
+  Die nachstehende Grafik veranschaulicht die jährlichen Temperaturaufzeichnungen der Tagesmitteltemperaturen von Braunschweig (Deutschland) im Zeitraum 2002–2006 mithilfe von Kastenschaubildern (Boxplots).
+
+  ![Fünf senkrecht stehende Kastenschaubilder nebeneinander, senkrecht die Temperatur in °C, Skala von −10 bis 30. Die Werte sind ungefähr abgelesen: unteres Linienende, Unterkante des Kastens, Strich im Kasten, Oberkante des Kastens, oberes Linienende. 2002: −9; 5,2; 9,7; 15,4; 26,3. 2003: −12,6; 3,3; 9,9; 16,3; 27,8. 2004: −4,6; 4,2; 10,3; 14,6; 23,6. 2005: −6,9; 4,1; 10,3; 15,2; 25,7. 2006: −9,8; 4,3; 11,2; 16,8; 27,6.](fig:boxplots)
+figures:
+  boxplots: {page: 23, box: [192, 198, 428, 501]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Im Zeitraum 2002–2006 lag der Median der jeweiligen Tagesmitteltemperaturen jeweils im Intervall [7 °C; 13 °C].
+      - Im Jahr 2006 lagen mehr als 25 % der Tagesmitteltemperaturen unter 0 °C.
+      - Das Jahr 2002 wies den größten Median der Tagesmitteltemperaturen auf.
+      - Das Jahr 2003 wies die größte Spannweite der Tagesmitteltemperaturen auf.
+      - Im Jahr 2004 betrug die Spannweite der Tagesmitteltemperaturen 10 °C.
+    correct: [1, 4]
+    topic: WS 1.1
+    suggested: [topic]

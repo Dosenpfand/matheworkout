@@ -1,0 +1,15 @@
+title: Symmetrische Polynomfunktion
+text: Der Graph einer zur senkrechten Achse symmetrischen Polynomfunktion $f$ besitzt den lokalen Tiefpunkt $T = (3 \mid -2)$.
+items:
+  - prompt: Begründen Sie, warum die Polynomfunktion $f$ mindestens 4. Grades sein muss!
+    type: self_assessed
+    solution: |
+      Wegen der Symmetrie muss ein weiterer lokaler Tiefpunkt vorliegen und damit auch ein lokaler Hochpunkt. Beim Vorliegen von mindestens drei Extrempunkten muss die Polynomfunktion mindestens 4. Grades sein.
+
+      Alternativen:
+
+      - Vorliegen eines weiteren Tiefpunkts und daher auch eines Hochpunkts
+      - Vorliegen von insgesamt drei Extrempunkten
+      - Vorliegen eines weiteren Tiefpunkts und nur gerader Potenzen aufgrund der Symmetrie
+    topic: FA 4.4
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Exponentialfunktion
+text: |
+  Von einer Exponentialfunktion $f$ mit der Gleichung $f(x) = 25 \cdot b^x$ ($b \in \mathbb{R}^+$; $b \neq 0$; $b \neq 1$) ist folgende Eigenschaft bekannt:
+
+  Wenn $x$ um 1 erhöht wird, sinkt der Funktionswert auf 25 % des Ausgangswertes.
+items:
+  - prompt: Geben Sie den Wert des Parameters $b$ an!
+    type: number
+    sentence: $b =$ __1__
+    correct: [0.25]
+    solution: |
+      $b = \dfrac{1}{4} = 0,25$
+
+      *Jede der angeführten Schreibweisen des Ergebnisses (als Bruch oder Dezimalzahl) ist als richtig zu werten.*
+    topic: FA 5.3
+    suggested: [topic]

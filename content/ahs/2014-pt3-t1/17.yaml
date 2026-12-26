@@ -1,0 +1,16 @@
+title: Funktionsgleichungen
+text: Gegeben ist die Funktion $f$ mit der Gleichung $f(x) = 3x^2 + 2$.
+items:
+  - prompt: |
+      Geben Sie die Funktionsgleichungen von zwei verschiedenen Funktionen $F_1$ und $F_2$ an, deren Ableitungsfunktion die Funktion $f$ ist!
+
+      $F_1(x) =$ ?
+      $F_2(x) =$ ?
+    type: self_assessed
+    solution: |
+      $F_1(x) = x^3 + 2x$
+      $F_2(x) = x^3 + 2x + 1$
+
+      *Alle Funktionen in der Form $F(x) = x^3 + 2x + c$ mit $c \in \mathbb{R}$ sind als richtig zu werten.*
+    topic: AN 3.1
+    suggested: [topic]

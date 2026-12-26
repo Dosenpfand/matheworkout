@@ -1,0 +1,17 @@
+title: Würfeln
+text: Ein fairer Würfel wird zehnmal geworfen.
+items:
+  - prompt: |
+      Welche Wahrscheinlichkeit wird durch den Term $1 - \left[\dbinom{10}{9} \cdot \left(\dfrac{1}{6}\right)^9 \cdot \dfrac{5}{6} + \left(\dfrac{1}{6}\right)^{10}\right]$ angegeben?
+
+      Kreuzen Sie die zutreffende(n) Antwort(en) an!
+    type: choice
+    options:
+      - Der Term gibt die Wahrscheinlichkeit an, höchstens acht Sechser zu werfen.
+      - Der Term gibt die Wahrscheinlichkeit an, mehr als zweimal keinen Sechser zu werfen.
+      - Der Term gibt die Wahrscheinlichkeit an, mindestens einmal keinen Sechser zu werfen.
+      - Der Term gibt die Wahrscheinlichkeit an, weniger als neun Sechser zu werfen.
+      - Der Term gibt die Wahrscheinlichkeit an, mehr als acht Sechser zu werfen.
+    correct: [1, 4]
+    topic: WS 3.2
+    suggested: [topic]

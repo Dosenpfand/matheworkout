@@ -1,0 +1,19 @@
+title: Parameter der Schwingungsfunktionen
+text: |
+  Die unten stehende Abbildung zeigt die Graphen von zwei Funktionen $f$ und $g$, deren Gleichungen den Funktionsterm $a \cdot \sin(b \cdot x)$ haben ($a, b \in \mathbb{R}^+ \setminus \{0\}$). Dabei wird $a$ als Amplitude und $b$ als Kreisfrequenz bezeichnet.
+
+  ![Zwei Wellenlinien, x-Achse in Schritten von π/3 beschriftet, sichtbar von −π bis etwa 8π/3, senkrecht f(x), g(x) von −4 bis 4. Der Graph von f verläuft durch (0|0), (π/2|1), (π|0), (3π/2|−1) und (2π|0). Der Graph von g verläuft durch (0|0), (π/4|3), (π/2|0), (3π/4|−3), (π|0), (5π/4|3), (3π/2|0), (7π/4|−3) und (2π|0).](fig:graphen)
+figures:
+  graphen: {page: 16, box: [145, 200, 480, 482]}
+items:
+  - prompt: Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - Die Amplitude von $g$ ist dreimal so groß wie die Amplitude von $f$.
+      - Würde man die Kreisfrequenz von $f$ verdreifachen, so wäre der neue Graph mit jenem von $g$ deckungsgleich.
+      - Die Kreisfrequenz von $f$ beträgt 1.
+      - Die Kreisfrequenz von $g$ ist doppelt so groß wie die Kreisfrequenz von $f$.
+      - Eine Veränderung des Parameters $a$ bewirkt eine Verschiebung des Graphen der Funktion in senkrechter Richtung.
+    correct: [1, 3, 4]
+    topic: FA 6.3
+    suggested: [topic]
