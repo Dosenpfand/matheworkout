@@ -1,0 +1,58 @@
+title: Section-Control
+text: "*Section-Control* bezeichnet ein System zur Überwachung der Einhaltung von Tempolimits im Straßenverkehr. Dabei wird nicht die Geschwindigkeit an einem bestimmten Punkt gemessen, sondern die mittlere Geschwindigkeit über eine längere Strecke ermittelt."
+figures:
+  weg: {page: 6, box: [78, 372, 565, 556]}
+  geschwindigkeit: {page: 7, box: [85, 138, 530, 355]}
+items:
+  - id: a1
+    text: |
+      In einem 6 km langen Baustellenbereich wird eine Section-Control errichtet.
+      Es gilt eine zulässige Höchstgeschwindigkeit von 60 km/h.
+      Jemand behauptet: „Wenn ich die zulässige Höchstgeschwindigkeit im gesamten Baustellenbereich um 10 % überschreite, dann verkürzt sich meine Fahrzeit im Baustellenbereich um 10 %.“
+    prompt: Weisen Sie nach, dass diese Behauptung falsch ist.
+    type: self_assessed
+    solution: |
+      $s = 6$ km
+
+      $v_1 = 60$ km/h: $t_1 = \dfrac{s}{v_1} = 0,1$ h
+      $v_2 = 66$ km/h: $t_2 = \dfrac{s}{v_2} = 0,\overline{09}$ h
+
+      90 % von 0,1 h sind exakt 0,09 h. Das ist weniger als $t_2$.
+    topic: "1.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im nachstehenden Weg-Zeit-Diagramm ist die Fahrt eines Fahrzeuges in einem überprüften Bereich dargestellt.
+
+      ![Diagramm mit der Zeit in s von 0 bis 130 (Gitterlinien im Abstand von 10) und dem Weg in m von 0 bis 2000 (Gitterlinien im Abstand von 500). Der Graph beginnt im Punkt (0|0), verläuft ansteigend durch die Punkte (20|500) und (70|1000) und endet im Punkt (110|2000).](fig:weg)
+    prompt: Ermitteln Sie die mittlere Geschwindigkeit des Fahrzeugs auf der ersten Weghälfte.
+    type: number
+    sentence: __1__ m/s
+    correct: [14.2..14.3]
+    solution: $\overline{v} = \dfrac{\Delta s}{\Delta t} = \dfrac{1\,000 \text{ m}}{70 \text{ s}} = 14,285...$ m/s $\approx 14,29$ m/s
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Argumentieren Sie, dass die mittlere Geschwindigkeit auf der ersten Weghälfte kleiner als die mittlere Geschwindigkeit auf der zweiten Weghälfte ist.
+    type: self_assessed
+    solution: Die Fahrzeit für die erste Weghälfte beträgt 70 Sekunden. Die Fahrzeit für die zweite Weghälfte beträgt nur 40 Sekunden. Daher ist die mittlere Geschwindigkeit auf der ersten Weghälfte geringer.
+    topic: "4.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Fahrzeug fährt durch einen Bereich, der durch eine Section-Control überwacht wird. Seine Geschwindigkeit nimmt auf diesem Streckenabschnitt linear ab.
+
+      ![Diagramm mit der Zeit auf der waagrechten und der Geschwindigkeit auf der senkrechten Achse, ohne Zahlen. Der Graph ist eine fallende Strecke; sie beginnt auf der senkrechten Achse in der Höhe v_A und endet nach der Zeit t in der Höhe v_E. Die Fläche zwischen dieser Strecke und der Zeitachse ist grau und mit s beschriftet.](fig:geschwindigkeit)
+
+      Die Endgeschwindigkeit $v_{\text{E}}$, die Fahrzeit $t$ und der zurückgelegte Weg $s$ sind bekannt.
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung der Anfangsgeschwindigkeit $v_{\text{A}}$ des Fahrzeugs:
+
+      $v_{\text{A}} =$ ?
+    type: self_assessed
+    solution: |
+      Der Flächeninhalt des Trapezes entspricht dem zurückgelegten Weg: $s = \dfrac{v_{\text{A}} + v_{\text{E}}}{2} \cdot t$
+
+      $v_{\text{A}} = 2 \cdot \dfrac{s}{t} - v_{\text{E}}$
+    topic: "2.6"
+    suggested: [topic]

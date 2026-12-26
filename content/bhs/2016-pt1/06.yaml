@@ -1,0 +1,54 @@
+title: Am Fluss
+figures:
+  profil: {page: 10, box: [158, 262, 465, 473]}
+  loesung-profil: {from: LO, page: 9, box: [138, 240, 485, 512]}
+  ballon: {page: 11, box: [215, 158, 425, 358]}
+items:
+  - id: a1
+    text: |
+      Das Querschnittsprofil eines künstlichen Flusslaufes kann annähernd durch den Graphen der Polynomfunktion $f$ beschrieben werden:
+
+      $f(x) = -\dfrac{1}{8} \cdot x^3 + \dfrac{3}{4} \cdot x^2 \quad$ mit $\quad -2 \leq x \leq 4$
+
+      $x, f(x)$ … Koordinaten in Metern (m)
+
+      Der Graph dieser Funktion ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit x in m von −4 bis 6 und f(x) in m von −1 bis 6. Der Graph von f beginnt im Punkt (−2|4), fällt bis zum Punkt (0|0) und steigt dann bis zum Punkt (4|4). Links vom Punkt (−2|4) und rechts vom Punkt (4|4) ist das Gelände in der Höhe 4 als waagrechte strichlierte Linie eingezeichnet. Links der y-Achse steht „Westseite“, rechts „Ostseite“.](fig:profil)
+    prompt: Berechnen Sie diejenige Stelle, an der das Querschnittsprofil auf der Ostseite am stärksten ansteigt.
+    type: number
+    sentence: $x =$ __1__
+    correct: [2]
+    solution: |
+      $f''(x) = -\dfrac{3}{4} \cdot x + \dfrac{3}{2}$
+      $0 = -\dfrac{3}{4} \cdot x + \dfrac{3}{2} \quad \Rightarrow \quad x = 2$
+
+      An der Stelle $x = 2$ steigt das Querschnittsprofil auf der Ostseite am stärksten an.
+
+      *In der Grafik ist klar zu erkennen, dass der Anstieg des Querschnittsprofils an der Ostseite an der Wendestelle am stärksten ist. Eine rechnerische Überprüfung des Steigungsverhaltens der Funktion an der berechneten Stelle sowie eine Überprüfung der Randstellen sind daher nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Gegeben ist das folgende Integral:
+
+      $\displaystyle\int_{-2}^{4} (4 - f(x)) \, \mathrm{d}x$
+    prompt: Kennzeichnen Sie in der obigen Abbildung diejenige Fläche, deren Inhalt mithilfe dieses Integrals berechnet werden kann.
+    type: self_assessed
+    solution: "![Schraffiert ist die Fläche zwischen der waagrechten Linie in der Höhe 4 und dem Graphen von f im Bereich von x = −2 bis x = 4.](fig:loesung-profil)"
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein von einem Punkt $A$ senkrecht aufsteigender Ballon wird von einem Punkt $B$ am Flussufer unter dem Höhenwinkel $\alpha = 30°$ gesehen. Etwas später erscheint der Ballon unter dem Höhenwinkel $\beta = 40°$ (siehe nachstehende Skizze).
+
+      ![Die waagrechte Strecke AB ist 100 m lang, A liegt links und B rechts. Senkrecht über A liegt der Punkt C und darüber der Punkt D. Von B führen Strecken zu C und zu D. Bei A ist ein rechter Winkel eingezeichnet. Bei B liegt der Winkel α zwischen den Strecken BA und BC und der Winkel β zwischen den Strecken BA und BD.](fig:ballon)
+    prompt: Berechnen Sie die Streckenlänge $\overline{CD}$.
+    type: number
+    sentence: $\overline{CD} =$ __1__ m
+    correct: [26..26.2]
+    solution: |
+      $\overline{CD} = \overline{AB} \cdot (\tan(\beta) - \tan(\alpha))$
+      $\overline{CD} = 26,1...$ m $\approx 26$ m
+    topic: "2.12"
+    suggested: [topic, range]

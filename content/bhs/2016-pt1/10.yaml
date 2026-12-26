@@ -1,0 +1,87 @@
+title: WhatsApp
+text: WhatsApp ist ein Anwendungsprogramm für internetfähige Mobiltelefone zum Austausch von Nachrichten.
+figures:
+  mengen: {page: 15, box: [195, 502, 442, 670]}
+  loesung-mengen: {from: LO, page: 14, box: [220, 383, 422, 523]}
+  nachrichten: {page: 16, box: [72, 186, 570, 494]}
+items:
+  - id: a1
+    text: |
+      Zu Beginn des Jahres 2012 verzeichnete WhatsApp in einem Land 9,3 Millionen Nutzer/innen, zu Beginn des Jahres 2013 waren es 20 Millionen Nutzer/innen, zu Beginn des Jahres 2014 waren es 32 Millionen Nutzer/innen.
+
+      Jemand behauptet, dass für diesen Zeitraum ein exponentielles Wachstum vorliegt.
+    prompt: |
+      Modellieren Sie mithilfe der Werte für 2012 und 2014 eine Exponentialfunktion $A$, die die Anzahl der WhatsApp-Nutzer/innen beschreibt.
+
+      $t$ … Zeit in Jahren, $t = 0$ entspricht dem Beginn des Jahres 2012
+      $A(t)$ … Anzahl der WhatsApp-Nutzer/innen zur Zeit $t$ in Millionen
+    type: self_assessed
+    solution: |
+      $A(t) = A_0 \cdot a^t$
+      $A_0 = 9,3$
+      $32 = 9,3 \cdot a^2 \quad \Rightarrow \quad a = \sqrt{\dfrac{32}{9,3}} = 1,85495...$
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, innerhalb welcher Zeitspanne sich die Anzahl der Nutzer/innen in diesem Modell jeweils verdoppelt.
+    type: number
+    sentence: __1__ Jahre
+    correct: [1.1..1.13]
+    solution: |
+      $2 \cdot A_0 = A_0 \cdot a^T \quad \Rightarrow \quad T = \dfrac{\ln(2)}{\ln(a)} = 1,121...$
+
+      Die Anzahl der Nutzer/innen verdoppelt sich gemäß diesem Modell in jeweils rund 1,12 Jahren.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: a3
+    prompt: Beurteilen Sie, ob dieses Modell den Wert für 2013 gut wiedergibt, wenn Abweichungen bis zu 1 Million Nutzerinnen/Nutzern toleriert werden.
+    type: self_assessed
+    solution: |
+      $A(1) = 17,25... \approx 17,3$
+      Diesem Modell zufolge hätte es zu Beginn des Jahres 2013 in diesem Land rund 17,3 Millionen Nutzer/innen gegeben. Die Abweichung vom tatsächlichen Wert (20 Millionen) ist größer als 1 Million, daher eignet sich das Modell hier nicht gut.
+    topic: "3.5"
+    suggested: [topic]
+  - id: b1
+    text: In einer Klasse mit 28 Schülerinnen/Schülern wird erhoben, welche sozialen Netzwerke genutzt werden. 12 nutzen WhatsApp ($W$), 15 nutzen Facebook ($F$) und 4 keines dieser beiden.
+    prompt: |
+      Vervollständigen Sie das nachstehende Mengendiagramm durch Eintragen der richtigen Anzahlen.
+
+      ![Mengendiagramm: ein Rechteck, darin zwei einander überlappende Kreise, links W und rechts F. Alle Teilbereiche sind leer.](fig:mengen)
+    type: number
+    sentence: |
+      Teilbereich nur in $W$: __1__
+      Teilbereich in $W$ und $F$: __2__
+      Teilbereich nur in $F$: __3__
+      Teilbereich außerhalb der beiden Kreise: __4__
+    correct: [9, 3, 12, 4]
+    solution: "![Nur W: 9; W und F: 3; nur F: 12; außerhalb der beiden Kreise: 4.](fig:loesung-mengen)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, wie viel Prozent der Schüler/innen dieser Klasse sowohl WhatsApp als auch Facebook nutzen.
+    type: number
+    sentence: __1__ %
+    correct: [10.7..11]
+    solution: |
+      $\dfrac{3}{28} = 0,10714... \approx 10,71\,\%$
+      Rund 10,71 % der Schüler/innen dieser Klasse nutzen sowohl WhatsApp als auch Facebook.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      WhatsApp bietet die Möglichkeit, das persönliche Nutzerverhalten statistisch zu erfassen.
+
+      Die Aktivitäten eines bestimmten Nutzers (Anzahl der gesendeten bzw. erhaltenen Nachrichten im jeweiligen Monat) auf WhatsApp können Sie der nachstehenden Abbildung entnehmen.
+
+      ![Liniendiagramm mit den Monaten Mai bis November auf der waagrechten Achse und der Anzahl der Nachrichten von 0 bis 1400 auf der senkrechten Achse; Gitterlinien im Abstand von 200. Abgelesen etwa: gesendet (punktierte Linie): Mai 690, Juni 955, Juli 810, August 780, September 1380, Oktober 750, November 835. Erhalten (durchgezogene Linie): Mai 525, Juni 1120, Juli 835, August 780, September 1160, Oktober 565, November 810.](fig:nachrichten)
+    prompt: Lesen Sie aus der oben stehenden Abbildung ab, wie viele Nachrichten der Nutzer im August und September insgesamt gesendet hat.
+    type: number
+    sentence: __1__ Nachrichten
+    correct: [2100..2200]
+    solution: |
+      $780 + 1\,380 = 2\,160$
+      *Toleranzbereich:* $[2\,100; 2\,200]$
+
+      Im August und September wurden insgesamt rund 2 160 Nachrichten gesendet.
+    topic: "5.1"
+    suggested: [topic]

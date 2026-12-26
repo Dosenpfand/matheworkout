@@ -1,0 +1,47 @@
+title: Klimawandel und Ozon
+figures:
+  dichte: {page: 5, box: [148, 188, 490, 322]}
+  loesung-dichte: {from: LO, page: 5, box: [143, 165, 485, 302]}
+items:
+  - id: a1
+    points: 2
+    text: |
+      Man geht davon aus, dass durch den Klimawandel die Temperaturen steigen. Die mittleren Sommertemperaturen in Wien sind annähernd normalverteilt.
+      Der Graph der zugehörigen Dichtefunktion ist im nachstehenden Diagramm dargestellt.
+
+      ![Glockenkurve über einer waagrechten Achse für die Temperatur ohne Zahlen. Vom höchsten Punkt der Kurve führt eine senkrechte Linie zur Achse; dort steht μ.](fig:dichte)
+
+      *Vgl. Kromp-Kolb/Formayer (2005). Schwarzbuch Klimawandel: Wie viel Zeit bleibt uns noch? Salzburg: Ecowin. S. 53–55.*
+    prompt: Skizzieren Sie im obigen Diagramm den Graphen der Dichtefunktion einer Normalverteilung, bei der sowohl der Erwartungswert als auch die Standardabweichung größer als in der gegebenen Darstellung sind.
+    type: self_assessed
+    solution: |
+      ![Zusätzlich eingezeichnet ist eine zweite Glockenkurve. Ihr höchster Punkt liegt rechts von μ und tiefer als jener der gegebenen Kurve; die Kurve ist breiter.](fig:loesung-dichte)
+
+      *Ein Punkt für die richtige Darstellung der Erhöhung des Erwartungswertes (Maximumstelle weiter rechts), ein Punkt für die richtige Darstellung der Erhöhung der Standardabweichung (Maximalwert niedriger und Kurve breiter).*
+    topic: "5.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei einer Messstation im Bereich des südlichen Polarkreises kann die Ozonmenge pro Quadratmeter in Abhängigkeit von der Zeit für einen bestimmten Zeitraum näherungsweise durch die Funktion $N$ beschrieben werden:
+
+      $N(t) = N_0 \cdot 0,9917^t$
+
+      $t$ … Zeit in Jahren
+      $N(t)$ … Ozonmenge pro Quadratmeter zur Zeit $t$
+      $N_0$ … Ozonmenge pro Quadratmeter zur Zeit $t = 0$
+    prompt: Ermitteln Sie, um wie viel Prozent die Ozonmenge pro Quadratmeter jährlich abnimmt.
+    type: number
+    sentence: um __1__ %
+    correct: [0.83]
+    solution: |
+      $1 - 0,9917 = 0,0083$
+      Die Ozonmenge pro Quadratmeter nimmt jährlich um 0,83 % ab.
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    text: Die Gleichung $0,5 = 0,9917^t$ wird gelöst.
+    prompt: Beschreiben Sie die Bedeutung der Lösung dieser Gleichung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Zur berechneten Zeit $t$ hat sich die Ozonmenge pro Quadratmeter halbiert (Halbwertszeit).
+    topic: "3.5"
+    suggested: [topic]

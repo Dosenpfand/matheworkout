@@ -1,0 +1,68 @@
+title: Brieftauben
+text: |
+  Brieftauben werden bei Wettkämpfen an einen Ort gebracht, von dem sie selbstständig wieder zurück nach Hause fliegen. Bei der vorliegenden Aufgabe wird angenommen, dass Brieftauben stets den kürzesten Weg nach Hause suchen.
+
+  Die nachstehende Grafik zeigt einige Städte in Oberösterreich, in denen es Taubenzüchter/innen gibt, in einem Koordinatensystem. Dabei entspricht eine Längeneinheit im Koordinatensystem einer Entfernung von 10 Kilometern.
+
+  ![Karte von Oberösterreich in einem Koordinatensystem mit x von −9 bis 14 und y von −7 bis 9; Gitterlinien im Abstand von 1. Eingezeichnet sind die Städte Ried i. I. im Punkt (0|3), Linz im Punkt (6|4), Steyr im Punkt (7|1), Freistadt im Punkt (8|6), Braunau etwa im Punkt (−3,3|3,6) und Schärding etwa im Punkt (−0,2|5,7). Eine Maßstabsleiste mit der Länge von 2 Einheiten ist mit 20 km beschriftet.](fig:karte)
+figures:
+  karte: {page: 14, box: [142, 238, 478, 483]}
+items:
+  - id: a1
+    text: Eine Taube wird in Freistadt losgelassen und fliegt auf direktem Weg nach Steyr.
+    prompt: Ermitteln Sie die Koordinaten desjenigen Vektors (Pfeil von Anfangspunkt zu Endpunkt des Fluges), der die Flugstrecke der Taube beschreibt.
+    type: number
+    sentence: |
+      obere Koordinate: __1__
+      untere Koordinate: __2__
+    correct: [-1, -5]
+    solution: |
+      Freistadt: $F = (8|6)$
+      Steyr: $S = (7|1)$
+      $\overrightarrow{FS} = \begin{pmatrix} -1 \\ -5 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b1
+    text: Eine Brieftaube fliegt von Ried i. I. in ihre Heimatstadt. Dieser Flug wird durch den Vektor $\vec{v} = \begin{pmatrix} 8 \\ 3 \end{pmatrix}$ beschrieben.
+    prompt: Lesen Sie die Heimatstadt dieser Brieftaube ab.
+    type: self_assessed
+    solution: |
+      Heimatstadt dieser Brieftaube: Freistadt $(8|6)$
+
+      *Name oder Koordinaten*
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie den Betrag des Vektors $\vec{v}$.
+    type: number
+    sentence: $|\vec{v}| =$ __1__
+    correct: [8.5..8.55]
+    solution: $|\vec{v}| = \sqrt{8^2 + 3^2} = 8,544... \approx 8,54$
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c1
+    points: 2
+    text: Eine Taube startet in Linz. Sie fliegt eine Strecke von 67,08 km Länge in Richtung des Vektors $\begin{pmatrix} -1 \\ -2 \end{pmatrix}$.
+    prompt: Ermitteln Sie die Koordinaten desjenigen Vektors, den die Taube von Linz bis zu ihrem Ziel entlangfliegt. Geben Sie die Koordinaten dabei in den Längeneinheiten des obigen Koordinatensystems an.
+    type: number
+    sentence: |
+      obere Koordinate: __1__
+      untere Koordinate: __2__
+    correct: [-3..-2.99, -6..-5.99]
+    solution: |
+      Einheitsvektor: $\vec{e} = \dfrac{1}{\sqrt{5}} \cdot \begin{pmatrix} -1 \\ -2 \end{pmatrix}$
+
+      $6,708 \cdot \vec{e} = \dfrac{6,708}{\sqrt{5}} \cdot \begin{pmatrix} -1 \\ -2 \end{pmatrix} \approx 3 \cdot \begin{pmatrix} -1 \\ -2 \end{pmatrix} = \begin{pmatrix} -3 \\ -6 \end{pmatrix}$
+
+      *Ein Punkt für einen richtigen Ansatz (Länge des Vektors muss verändert werden), ein Punkt für das richtige Ermitteln der Koordinaten des Vektors in den Längeneinheiten des gegebenen Koordinatensystems.*
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: d1
+    text: "Die Berechnung des Skalarprodukts zweier Vektoren im $\\mathbb{R}^2$ ergibt: $\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix} \\cdot \\begin{pmatrix} 2 \\\\ a \\end{pmatrix} = 0$"
+    prompt: Ermitteln Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [6]
+    solution: $3 \cdot 2 + (-1) \cdot a = 0 \quad \Rightarrow \quad a = 6$
+    topic: B_P_2.1
+    suggested: [topic]

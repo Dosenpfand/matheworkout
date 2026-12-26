@@ -1,0 +1,61 @@
+title: Gondelbahn auf den Untersberg
+text: |
+  In nachstehender Abbildung ist der Verlauf des Tragseils der Gondelbahn von St. Leonhard auf den Untersberg vereinfacht dargestellt.
+
+  ![Koordinatensystem mit x in m und y in m. Das Tragseil verläuft von der Talstation im Punkt (0|456) über die Stütze I im Punkt (1385|1148) und die Stütze II im Punkt (1712|1382) bis zur Bergstation im Punkt (2521|1776). Zwischen der Talstation und der Stütze I sowie zwischen der Stütze II und der Bergstation hängt das Seil leicht durch. Darunter ist das Gelände als graue Fläche eingezeichnet.](fig:seilverlauf)
+
+  $x$ … horizontaler Abstand von der Talstation in Metern (m)
+  $y$ … Höhe über Meeresniveau in m
+figures:
+  seilverlauf: {page: 4, box: [160, 176, 455, 314]}
+  parabel: {page: 4, box: [170, 593, 450, 732]}
+items:
+  - id: a1
+    text: |
+      Es wird folgende Berechnung durchgeführt:
+
+      $\dfrac{\Delta y}{\Delta x} = \dfrac{1\,776 - 456}{2\,521 - 0} \approx 0,52$
+    prompt: Beschreiben Sie, was das Ergebnis im gegebenen Sachzusammenhang bedeutet.
+    type: self_assessed
+    solution: Die mittlere Steigung des Tragseils der Gondelbahn auf den Untersberg beträgt rund 0,52.
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: Der Seilverlauf zwischen Stütze I und Stütze II wird vereinfacht als linear angenommen.
+    prompt: Überprüfen Sie nachweislich, ob der Steigungswinkel des Seilverlaufs in diesem Abschnitt kleiner als 40° ist.
+    type: self_assessed
+    solution: |
+      Steigung: $k = \dfrac{1\,382 - 1\,148}{1\,712 - 1\,385} = 0,7155...$
+      Steigungswinkel: $\alpha = \arctan(k) = 35,58...° \approx 35,6°$
+
+      Der Steigungswinkel des Seilverlaufs in diesem Abschnitt ist kleiner als 40°.
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Aufgrund des Eigengewichts hängt das Tragseil zwischen der Talstation und der Stütze I durch. Sein Verlauf kann näherungsweise als Graph einer quadratischen Funktion mit der Gleichung $y = a \cdot x^2 + b \cdot x + c$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x in m und y in m. Das Tragseil verläuft als nach unten durchhängender Bogen von der Talstation im Punkt (0|456) über den Punkt (740|740) bis zur Stütze I im Punkt (1385|1148). Darunter ist das Gelände als graue Fläche eingezeichnet.](fig:parabel)
+    prompt: Stellen Sie ein Gleichungssystem auf, mit dem die Koeffizienten $a$, $b$ und $c$ ermittelt werden können.
+    type: self_assessed
+    solution: |
+      I: $456 = a \cdot 0^2 + b \cdot 0 + c$
+      II: $740 = a \cdot 740^2 + b \cdot 740 + c$
+      III: $1\,148 = a \cdot 1\,385^2 + b \cdot 1\,385 + c$
+    topic: "2.8"
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie $a$, $b$ und $c$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [0.000179..0.00018, 0.25..0.251, 456]
+    solution: |
+      Lösen dieses Gleichungssystems mittels Technologieeinsatz:
+      $a = 0,0001796... \approx 0,000180$
+      $b = 0,2508... \approx 0,251$
+      $c = 456$
+    topic: "2.8"
+    suggested: [topic, range]

@@ -1,0 +1,69 @@
+title: Größe von Mädchen
+text: |
+  In der nachstehenden Tabelle ist angegeben, wie groß Mädchen eines bestimmten Alters durchschnittlich sind.
+
+  | Alter (in Jahren) | durchschnittliche Körpergröße (in Zentimetern) |
+  |:---:|:---:|
+  | 0 | 51,5 |
+  | 1 | 74,0 |
+  | 2 | 85,4 |
+  | 3 | 95,4 |
+  | 4 | 102,8 |
+  | 5 | 109,5 |
+  | 6 | 115,3 |
+figures:
+  loesung-punkte: {from: LO, page: 10, box: [178, 163, 462, 394]}
+items:
+  - id: a1
+    prompt: Stellen Sie die durchschnittliche Körpergröße in Abhängigkeit vom Alter in einem Koordinatensystem dar. Verwenden Sie dazu die Angaben aus der obigen Tabelle.
+    type: self_assessed
+    solution: "![Koordinatensystem mit dem Alter in Jahren von 0 bis 7 auf der waagrechten Achse und der durchschnittlichen Körpergröße in cm von 0 bis 120 auf der senkrechten Achse. Eingezeichnet sind die 7 Punkte (0|51,5), (1|74), (2|85,4), (3|95,4), (4|102,8), (5|109,5) und (6|115,3).](fig:loesung-punkte)"
+    topic: "3.1"
+    suggested: [topic]
+  - id: b1
+    prompt: Bestimmen Sie den absoluten Größenzuwachs im 3. Lebensjahr anhand der gegebenen Daten.
+    type: number
+    sentence: __1__ cm
+    correct: [10]
+    solution: |
+      $95,4 - 85,4 = 10$
+      Der absolute Größenzuwachs im 3. Lebensjahr beträgt 10 cm.
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Beschreiben Sie, was mit der folgenden Rechnung im gegebenen Sachzusammenhang ermittelt wird:
+
+      $\dfrac{102,8 - 95,4}{95,4}$
+    type: self_assessed
+    solution: Es wird der relative Zuwachs der durchschnittlichen Körpergröße im 4. Lebensjahr ermittelt.
+    topic: "1.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Tabelle sehen Sie, wie schwer Mädchen eines bestimmten Alters durchschnittlich sind.
+
+      | Alter (in Jahren) | durchschnittliche Masse (in Kilogramm) |
+      |:---:|:---:|
+      | 1 | 9,3 |
+      | 2 | 12,2 |
+      | 3 | 14,5 |
+      | 4 | 16,6 |
+      | 5 | 19,0 |
+      | 6 | 21,0 |
+
+      Aufgrund der gegebenen Daten kann man vermuten, dass die Abhängigkeit der durchschnittlichen Masse von der durchschnittlichen Körpergröße annähernd durch eine lineare Funktion beschrieben werden kann. Die Werte für die durchschnittliche Körpergröße entnehmen Sie der im Einleitungstext gegebenen Tabelle.
+    prompt: Berechnen Sie den Korrelationskoeffizienten für den linearen Zusammenhang zwischen durchschnittlicher Körpergröße und durchschnittlicher Masse.
+    type: number
+    sentence: __1__
+    correct: [0.996..0.9961]
+    solution: |
+      Berechnung des Korrelationskoeffizienten mittels Technologieeinsatz: $r \approx 0,9961$
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: c2
+    prompt: Interpretieren Sie diesen Korrelationskoeffizienten.
+    type: self_assessed
+    solution: Der Korrelationskoeffizient liegt nahe bei 1 und lässt daher einen starken positiven linearen Zusammenhang vermuten.
+    topic: B_P_5.1
+    suggested: [topic]

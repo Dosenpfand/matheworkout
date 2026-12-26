@@ -1,0 +1,52 @@
+title: Batterien
+text: Ein Unternehmen produziert Batterien.
+figures:
+  dichte: {page: 9, box: [175, 548, 468, 702]}
+  loesung-dichte: {from: LO, page: 8, box: [155, 298, 472, 468]}
+items:
+  - id: a1
+    text: |
+      Ein Händler kauft Batterien bei diesem Unternehmen und erhält die Information, dass erfahrungsgemäß 2 % der gelieferten Batterien defekt sind.
+
+      Der Händler entnimmt einer umfangreichen Lieferung eine Zufallsstichprobe von 40 Batterien.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass höchstens 2 der entnommenen Batterien defekt sind.
+    type: number
+    sentence: __1__
+    correct: [0.95..0.955]
+    solution: |
+      Binomialverteilung: $n = 40$, $p = 0,02$
+      Berechnung mittels Technologieeinsatz: $P(X \leq 2) = 0,95432... \approx 95,43\,\%$
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Für den Versand der Batterien an Einzelhändler werden diese jeweils in 4er-Packungen verpackt. Ein Einzelhändler erhält eine Lieferung von $a$ 4er-Packungen.
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Batterie defekt ist, beträgt $p$.
+    prompt: Beschreiben Sie, was mit dem Ausdruck $4 \cdot a \cdot p$ in diesem Sachzusammenhang berechnet wird.
+    type: self_assessed
+    solution: Der angegebene Ausdruck gibt den Erwartungswert für die Anzahl der defekten Batterien in dieser Lieferung an.
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: Das Unternehmen gibt an, dass die Lebensdauer der Batterien annähernd normalverteilt mit dem Erwartungswert $\mu = 5\,320$ Betriebsstunden und der Standardabweichung $\sigma = 156$ Betriebsstunden ist.
+    prompt: Berechnen Sie dasjenige symmetrische Intervall um $\mu$, in dem die Lebensdauer einer zufällig ausgewählten Batterie mit einer Wahrscheinlichkeit von 90 % liegt.
+    type: number
+    sentence: |
+      untere Intervallgrenze: __1__ Betriebsstunden
+      obere Intervallgrenze: __2__ Betriebsstunden
+    correct: [5062.6..5064.2, 5575.8..5577.4]
+    solution: |
+      Berechnung des Intervalls mittels Technologieeinsatz:
+      $P(\mu - a \leq X \leq \mu + a) = 0,9 \quad \Rightarrow \quad [5\,063,4; 5\,576,6]$
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      In der nachstehenden Abbildung ist der Graph der Dichtefunktion dieser Normalverteilung dargestellt.
+
+      ![Glockenkurve über einer Achse für die Lebensdauer in Betriebsstunden von 4800 bis 6000, beschriftet im Abstand von 200. Der höchste Punkt liegt bei 5320.](fig:dichte)
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass eine zufällig ausgewählte Batterie eine Lebensdauer von maximal 5 200 Betriebsstunden hat.
+    type: self_assessed
+    solution: "![Die Fläche unter der Glockenkurve links von 5200 ist grau markiert und rechts durch eine senkrechte Linie bei 5200 begrenzt.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]

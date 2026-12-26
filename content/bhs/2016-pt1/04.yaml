@@ -1,0 +1,66 @@
+title: Blutkreislauf
+text: Blut versorgt die Organe des menschlichen Körpers mit Sauerstoff. Das Herz pumpt das Blut in einem Kreislaufsystem durch den Körper.
+figures:
+  achsen: {page: 8, box: [215, 597, 412, 764]}
+  loesung-graph: {from: LO, page: 7, box: [215, 442, 412, 610]}
+items:
+  - id: a1
+    points: 2
+    text: Im Blut gibt es 3 verschiedene Arten von Blutzellen. Ein erwachsener Mensch hat ca. 5 Liter Blut im Körper. Diese 5 Liter enthalten ca. $25 \cdot 10^{12}$ rote Blutkörperchen, ca. $15 \cdot 10^{11}$ Blutplättchen und ca. $3 \cdot 10^{10}$ weiße Blutkörperchen.
+    prompt: Berechnen Sie, wie viele Blutzellen (rote Blutkörperchen, Blutplättchen und weiße Blutkörperchen zusammen) sich in 1 Kubikmillimeter Blut befinden.
+    type: number
+    sentence: __1__ Blutzellen
+    correct: [5300000..5310000]
+    solution: |
+      Umwandlung: $5 \text{ L} = 5 \cdot 10^6 \text{ mm}^3$
+      Blutzellen in $5 \cdot 10^6 \text{ mm}^3$: $25 \cdot 10^{12} + 15 \cdot 10^{11} + 3 \cdot 10^{10} = 2,653 \cdot 10^{13}$
+      Anzahl der Blutzellen pro mm³: $\dfrac{2,653 \cdot 10^{13}}{5 \cdot 10^6} = 5,306 \cdot 10^6$
+
+      In 1 Kubikmillimeter Blut befinden sich rund 5,3 Millionen Blutzellen.
+
+      *Ein Punkt für die richtige Umwandlung von 5 Litern in mm³, ein Punkt für die richtige Berechnung der Anzahl der Blutzellen pro mm³.*
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: b1
+    text: Die Pumpleistung des Herzens (in Litern pro Minute) kann in Abhängigkeit vom Alter (in Jahren) annähernd durch eine lineare Funktion $P$ beschrieben werden. Sie beträgt bei 20-jährigen Personen 5 Liter pro Minute und bei 70-jährigen Personen 2,5 Liter pro Minute.
+    prompt: Stellen Sie eine Funktionsgleichung von $P$ auf.
+    type: self_assessed
+    solution: |
+      $P(t) = k \cdot t + d$
+
+      $t$ … Alter in Jahren
+      $P(t)$ … Pumpleistung des Herzens im Alter $t$ in Litern pro Minute
+
+      $k = -\dfrac{2,5}{50} = -0,05$
+      $d = 5 - (-0,05) \cdot 20 = 6$
+
+      $P(t) = -0,05 \cdot t + 6$
+    topic: "3.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie den Wert der Steigung dieser linearen Funktion im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Pro Lebensjahr nimmt die Pumpleistung des Herzens um 0,05 Liter pro Minute ab.
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Betrachtet man den Querschnitt eines Blutgefäßes vereinfacht als Kreis, so lässt sich die Strömungsgeschwindigkeit des Blutes in Blutgefäßen näherungsweise durch die Funktion $v$ beschreiben:
+
+      $v(x) = v_{\text{max}} \cdot \left(1 - \dfrac{x^2}{R^2}\right) \quad$ mit $\quad 0 \leq x \leq R$
+
+      $x$ … Abstand von der Mitte des Blutgefäßes in Metern (m)
+      $v(x)$ … Strömungsgeschwindigkeit des Blutes im Abstand $x$ in m/s
+      $v_{\text{max}}$ … maximale Geschwindigkeit des Blutes in Metern pro Sekunde (m/s) mit $v_{\text{max}} > 0$
+      $R$ … Radius des Blutgefäßes in m
+    prompt: |
+      Skizzieren Sie den Graphen dieser Funktion $v$ in der nachstehenden Abbildung.
+
+      ![Leeres Koordinatensystem mit x in m auf der waagrechten und v(x) in m/s auf der senkrechten Achse. Auf der waagrechten Achse sind 0 und R markiert, auf der senkrechten Achse 0 und v_max.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von v ist ein nach unten offener Parabelbogen. Er beginnt mit waagrechter Tangente im Scheitelpunkt (0|v_max) und fällt immer steiler bis zum Punkt (R|0).](fig:loesung-graph)
+
+      *Graph einer nach unten offenen quadratischen Funktion mit den richtigen Funktionswerten an den Stellen $0$ und $R$.*
+    topic: "3.4"
+    suggested: [topic]

@@ -1,0 +1,58 @@
+title: Gummibärchen ziehen
+text: Gummibärchen werden in unterschiedlichen Farben hergestellt.
+figures:
+  loesung-baum: {from: LO, page: 11, box: [160, 160, 480, 386]}
+items:
+  - id: a1
+    text: In einer Packung mit insgesamt 132 Gummibärchen sind 27 orangefärbige Gummibärchen. Carina nimmt ohne hinzusehen ein Gummibärchen aus der Packung. Ist dieses zufällig ausgewählte Gummibärchen orangefärbig, wird es sofort gegessen. Ein andersfärbiges Gummibärchen legt sie wieder in die Packung zurück. Das macht sie 2-mal hintereinander.
+    prompt: Veranschaulichen Sie die möglichen Ausgänge dieses Zufallsexperiments in einem mit den jeweiligen Wahrscheinlichkeiten beschrifteten Baumdiagramm.
+    type: self_assessed
+    solution: "![Zweistufiges Baumdiagramm. 1. Zug: andersfärbig mit 105/132, orange mit 27/132. 2. Zug nach andersfärbig: andersfärbig mit 105/132, orange mit 27/132. 2. Zug nach orange: andersfärbig mit 105/131, orange mit 26/131.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Carina 2 orangefärbige Gummibärchen zieht.
+    type: number
+    sentence: __1__
+    correct: [0.04..0.041]
+    solution: $P($„2 orangefärbige Gummibärchen“$) = \dfrac{27}{132} \cdot \dfrac{26}{131} = 0,04059... \approx 4,06\,\%$
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Stefan nimmt ohne hinzusehen ein Gummibärchen aus einer Packung, die verschiedenfärbige Gummibärchen enthält. Ist dieses zufällig ausgewählte Gummibärchen weiß, legt er es zurück, ist es ein andersfärbiges, wird es sofort gegessen. Das macht er 10-mal hintereinander.
+      Die Zufallsvariable $X$ beschreibt die Anzahl der dabei gezogenen weißen Gummibärchen.
+    prompt: Erklären Sie, warum dieses Zufallsexperiment nicht durch eine Binomialverteilung beschrieben werden kann.
+    type: self_assessed
+    solution: Die Verwendung der Binomialverteilung setzt voraus, dass die Wahrscheinlichkeit für das Eintreten eines Versuchsausgangs jeweils konstant bleibt. Bei jedem Zug, bei dem kein weißes Gummibärchen gezogen wird, ändert sich die Gesamtzahl in der Packung und damit die Wahrscheinlichkeit des Versuchsausgangs.
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    points: 2
+    text: |
+      Eine kleine Packung Gummibärchen enthält 5 rote Gummibärchen und je 1 grünes, 1 gelbes und 1 weißes Gummibärchen. Es wird ein Gummibärchen nach dem anderen zufällig aus der Packung genommen und nicht wieder zurückgelegt. Dieser Vorgang wird so lange wiederholt, bis ein rotes Gummibärchen gezogen wird.
+      Die Zufallsvariable $X$ beschreibt die Anzahl der benötigten Züge, bis ein rotes Gummibärchen gezogen wird.
+    prompt: Erstellen Sie eine Tabelle, der man die möglichen Werte dieser Zufallsvariablen $X$ und die zugehörigen Wahrscheinlichkeiten entnehmen kann.
+    type: self_assessed
+    solution: |
+      | $x_i$ | 1 | 2 | 3 | 4 |
+      |:---:|:---:|:---:|:---:|:---:|
+      | $P(X = x_i)$ | $\dfrac{5}{8}$ | $\dfrac{3}{8} \cdot \dfrac{5}{7} = \dfrac{15}{56}$ | $\dfrac{3}{8} \cdot \dfrac{2}{7} \cdot \dfrac{5}{6} = \dfrac{5}{56}$ | $\dfrac{3}{8} \cdot \dfrac{2}{7} \cdot \dfrac{1}{6} \cdot \dfrac{5}{5} = \dfrac{1}{56}$ |
+
+      *Ein Punkt für die richtige und vollständige Angabe der Werte der Zufallsvariablen, ein Punkt für die richtige und vollständige Berechnung der zugehörigen Wahrscheinlichkeiten.*
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [1.5]
+    solution: $E(X) = 1 \cdot \dfrac{5}{8} + 2 \cdot \dfrac{15}{56} + 3 \cdot \dfrac{5}{56} + 4 \cdot \dfrac{1}{56} = 1,5$
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: c3
+    prompt: Interpretieren Sie die Bedeutung des Erwartungswertes im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Der Erwartungswert gibt an, wie viele Züge man im Mittel benötigt, bis ein rotes Gummibärchen gezogen wird.
+    topic: B_P_5.2
+    suggested: [topic]
