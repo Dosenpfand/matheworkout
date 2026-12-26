@@ -1,0 +1,100 @@
+title: Lego
+text: Legosteine sind Bausteine aus Kunststoff, die von einem dänischen Unternehmen produziert werden.
+figures:
+  steine: {page: 21, box: [265, 138, 372, 217]}
+  baum: {page: 21, box: [145, 296, 495, 478]}
+items:
+  - id: a1
+    text: Könnte man 40 Milliarden Legosteine gleicher Höhe aufeinanderstecken, so würde der dabei entstehende „Turm“ bis zum Mond reichen. Die Entfernung des Monds von der Erde beträgt etwa 384 400 km.
+    prompt: Berechnen Sie die Höhe eines Legosteins, der dieser Überlegung zugrunde liegt, in Zentimetern.
+    type: number
+    sentence: __1__ cm
+    correct: [0.96..0.961]
+    solution: |
+      $\dfrac{3,844 \cdot 10^{10}}{4 \cdot 10^{10}} = 0,961$
+
+      Man geht bei dieser Überlegung von einer Höhe von rund 0,96 cm aus.
+    topic: "1.3"
+    suggested: [topic, range]
+  - id: b1
+    text: Am 80. Jahrestag der Gründung des Unternehmens gab es auf der Welt etwa 564,6 Milliarden Legosteine.
+    prompt: Kreuzen Sie diejenige Zahl an, die **nicht** diesem Wert entspricht.
+    type: choice
+    pick: 1
+    options:
+      - $0,5646 \cdot 10^{12}$
+      - $56\,460 \cdot 10^7$
+      - $56,46 \cdot 10^{10}$
+      - $564,6 \cdot 10^9$
+      - $564\,600 \cdot 10^5$
+    correct: [5]
+    topic: "1.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Tobias spielt mit 5 Legosteinen: 2 Steine mit 3 Noppen in einer Reihe und 3 Steine mit 4 Noppen in einer Reihe (siehe nachstehende Abbildung).
+
+      ![Links 2 Legosteine mit je 3 Noppen, rechts 3 Legosteine mit je 4 Noppen.](fig:steine)
+
+      Er zieht zufällig (also ohne die Anzahl der Noppen zu sehen oder zu ertasten) einen Legostein nach dem anderen und legt sie aneinander. Er zieht so lange, bis die entstehende Mauer mindestens 7 Noppen lang ist.
+      Das nachstehende Baumdiagramm zeigt seine möglichen Züge und die zugehörigen Wahrscheinlichkeiten.
+
+      ![Baumdiagramm mit Bildern der gezogenen Steine. Erste Stufe: links ein Stein mit 3 Noppen mit 2/5, rechts ein Stein mit 4 Noppen mit 3/5. Zweite Stufe nach dem Stein mit 3 Noppen: links 3 Noppen mit 1/4, rechts 4 Noppen mit 3/4. Zweite Stufe nach dem Stein mit 4 Noppen: links 3 Noppen mit 1/2, rechts 4 Noppen mit 1/2. Nur ganz links gibt es eine dritte Stufe: ein Stein mit 4 Noppen mit 1. Fett gezeichnet sind der rechte Ast der ersten Stufe und der daran anschließende rechte Ast der zweiten Stufe.](fig:baum)
+    prompt: Beschreiben Sie, welches Ereignis $E$ durch den fett gezeichneten Pfad beschrieben wird.
+    type: self_assessed
+    solution: $E$ ist das Ereignis, dass 2 Steine mit 4 Noppen gezogen werden.
+    topic: "5.4"
+    suggested: [topic]
+  - id: c2
+    text: Die Zufallsvariable $X$ beschreibt die gesamte Anzahl der Noppen in der Mauer.
+    prompt: |
+      Bestimmen Sie die zugehörigen Wahrscheinlichkeiten mithilfe des Baumdiagramms und tragen Sie diese in der nachstehenden Tabelle ein.
+
+      | $x_i$ | 7 | 8 | 10 |
+      |:---|:---:|:---:|:---:|
+      | $P(X = x_i)$ | | | |
+    type: number
+    sentence: |
+      $P(X = 7) =$ __1__
+      $P(X = 8) =$ __2__
+      $P(X = 10) =$ __3__
+    correct: [0.6, 0.3, 0.1]
+    solution: |
+      | $x_i$ | 7 | 8 | 10 |
+      |:---|:---:|:---:|:---:|
+      | $P(X = x_i)$ | $\dfrac{2}{5} \cdot \dfrac{3}{4} + \dfrac{3}{5} \cdot \dfrac{1}{2} = \dfrac{6}{10}$ | $\dfrac{3}{5} \cdot \dfrac{1}{2} = \dfrac{3}{10}$ | $\dfrac{2}{5} \cdot \dfrac{1}{4} \cdot 1 = \dfrac{1}{10}$ |
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: c3
+    points: 2
+    text: Die Zufallsvariable $Y$ beschreibt die Anzahl der Züge, die Tobias benötigt, um eine Mauer mit mindestens 7 Noppen zu erhalten.
+    prompt: Berechnen Sie den Erwartungswert dieser Zufallsvariablen $Y$.
+    type: number
+    sentence: $E(Y) =$ __1__
+    correct: [2.1]
+    solution: |
+      | $y_i$ | 2 | 3 |
+      |:---|:---:|:---:|
+      | $P(Y = y_i)$ | 0,9 | 0,1 |
+
+      $E(Y) = 2 \cdot 0,9 + 3 \cdot 0,1 = 2,1$
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: d1
+    text: |
+      Legosteine unterscheiden sich in der Farbe und in der Anzahl der Noppen.
+      Es gelten folgende Bezeichnungen:
+
+      $N$ … Menge aller Legosteine mit genau 6 Noppen
+      $R$ … Menge aller Legosteine, die rot sind
+    prompt: Beschreiben Sie die Bedeutung der Menge $N \cap R$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $N \cap R$ ist die Menge aller Legosteine, die rot sind und genau 6 Noppen haben.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: d2
+    prompt: Beschreiben Sie die Bedeutung der Menge $R \backslash N$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $R \backslash N$ ist die Menge aller Legosteine, die rot sind und nicht genau 6 Noppen haben.
+    topic: B_P_1.1
+    suggested: [topic]

@@ -1,0 +1,85 @@
+title: Rohmilchproduktion
+figures:
+  saeulen: {page: 12, box: [115, 574, 520, 780]}
+  loesung-saeulen: {from: LO, page: 8, box: [122, 442, 505, 636]}
+items:
+  - id: a1
+    text: Im Jahr 1995 betrug die Rohmilchproduktion der Kühe in Österreich insgesamt 2,948 Millionen Tonnen, im Jahr 2013 betrug sie 3,393 Millionen Tonnen. Die jährliche absolute Zunahme der Rohmilchproduktion wird als konstant angenommen.
+    prompt: Erstellen Sie eine Gleichung der Funktion $f$, die die Rohmilchproduktion in Abhängigkeit von der Zeit $t$ beschreibt. Wählen Sie $t = 0$ für das Jahr 1995.
+    type: self_assessed
+    solution: |
+      Aufgrund der konstanten absoluten Zunahme handelt es sich um eine lineare Funktion.
+
+      $k = \dfrac{3,393 - 2,948}{18} = 0,02472... \approx 0,0247$
+      $f(t) = 0,0247 \cdot t + 2,948$
+
+      $t$ … Zeit in Jahren seit 1995
+      $f(t)$ … jährliche Rohmilchproduktion zur Zeit $t$ in Millionen Tonnen
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie mithilfe der Funktion $f$ die voraussichtliche Rohmilchproduktion im Jahr 2017.
+    type: number
+    sentence: __1__ Millionen Tonnen
+    correct: [3.49..3.5]
+    solution: |
+      $f(22) = 3,4918...$
+
+      Gemäß diesem Modell beträgt die voraussichtliche jährliche Rohmilchproduktion im Jahr 2017 in Österreich rund 3,492 Millionen Tonnen.
+    topic: "3.2"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der nachstehenden Tabelle ist die durchschnittliche Jahresmilchleistung pro Kuh in Kilogramm (kg) für einige ausgewählte europäische Länder im Jahr 2012 angegeben.
+
+      | Land | durchschnittliche Jahresmilchleistung pro Kuh in kg |
+      |:---|:---:|
+      | Deutschland | 7 280 |
+      | Dänemark | 8 701 |
+      | Italien | 5 650 |
+      | Österreich | 6 418 |
+      | Rumänien | 3 429 |
+      | Slowakei | 6 501 |
+      | Tschechien | 7 705 |
+      | Ungarn | 7 184 |
+    prompt: Ermitteln Sie, um wie viel Prozent die durchschnittliche Jahresmilchleistung pro Kuh in Dänemark höher als jene in Rumänien war.
+    type: number
+    sentence: um __1__ %
+    correct: [153.7..154]
+    solution: |
+      $\dfrac{8\,701 - 3\,429}{3\,429} = 1,53747... \approx 153,75\ \%$
+
+      In Dänemark war die durchschnittliche Jahresmilchleistung pro Kuh im Jahr 2012 um rund 153,75 % höher als in Rumänien.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b2
+    text: |
+      Diese Daten sind, mit Ausnahme der durchschnittlichen Jahresmilchleistung pro Kuh in Tschechien, im nachstehenden Diagramm dargestellt.
+
+      ![Säulendiagramm; senkrecht die durchschnittliche Jahresmilchleistung pro Kuh in kg von 0 bis 10 000 mit Gitterlinien im Abstand von 1 000. Waagrecht die Länder Deutschland, Dänemark, Italien, Österreich, Rumänien, Slowakei, Tschechien und Ungarn. Die Höhen der Säulen entsprechen den Werten der Tabelle; über Tschechien ist keine Säule eingezeichnet.](fig:saeulen)
+    prompt: Zeichnen Sie im obigen Diagramm die fehlende Säule für Tschechien ein.
+    type: self_assessed
+    solution: |
+      ![Über Tschechien ist zusätzlich eine graue Säule eingezeichnet, die bis etwa 7 700 reicht.](fig:loesung-saeulen)
+
+      *Toleranzbereich: Höhe der Säule klar erkennbar größer als 7 500 kg und kleiner als 8 000 kg eingezeichnet*
+    topic: "5.1"
+    suggested: [topic]
+  - id: c1
+    text: In Österreich produzierte Rohmilch enthält unmittelbar nach dem Melken durchschnittlich 20 000 Keime pro Milliliter (ml). Ein Modell geht davon aus, dass sich die Anzahl der Keime alle 25 Minuten verdoppelt.
+    prompt: |
+      Argumentieren Sie, dass die unten angegebene Funktion $N$ nicht diesem Modell entspricht.
+
+      $N(t) = 20\,000 + 800 \cdot t$
+
+      $t$ … Zeit nach dem Melken in min
+      $N(t)$ … Anzahl der Keime pro ml zur Zeit $t$
+    type: self_assessed
+    solution: |
+      Aus der Angabe der konstanten Verdoppelungszeit geht hervor, dass es sich um exponentielles Wachstum handelt, nicht um lineares. Deshalb ist $N$ nicht zur Beschreibung geeignet.
+
+      *oder:*
+
+      rechnerische Überprüfung: z. B. $N(50) = 60\,000 \neq 20\,000 \cdot 4$
+    topic: "3.6"
+    suggested: [topic]

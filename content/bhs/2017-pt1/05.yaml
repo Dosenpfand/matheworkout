@@ -1,0 +1,100 @@
+title: Der Bodensee
+figures:
+  erdkruemmung: {page: 14, box: [370, 188, 512, 360]}
+  phosphor: {page: 14, box: [130, 504, 520, 749]}
+  radweg: {page: 15, box: [145, 188, 480, 378]}
+  entfernung: {page: 15, box: [160, 420, 462, 620]}
+  loesung-entfernung: {from: LO, page: 10, box: [205, 478, 455, 645]}
+items:
+  - id: a1
+    text: |
+      Der Bodensee misst in seiner längsten Ausdehnung von Bregenz (Br) bis Bodman (Bo) 66 Kilometer (km). Aufgrund der Erdkrümmung ist von Bregenz aus das Seeufer bei Bodman nicht zu sehen (siehe nachstehende nicht maßstabgetreue Skizze):
+
+      ![Kreissektor mit dem Mittelpunkt M unten, den Radien r von M nach Bo (links) und von M nach Br (rechts) und dem Bogen b zwischen Bo und Br. Der Winkel φ liegt bei M zwischen den beiden Radien. Der Radius durch Br ist über Br hinaus um die Strecke h verlängert. Vom Ende dieser Strecke führt eine Gerade nach Bo; dort ist zwischen ihr und dem Radius ein rechter Winkel eingezeichnet.](fig:erdkruemmung)
+
+      $r$ … Erdradius (6 371 km)
+      $b$ … Bogenlänge, entspricht der Entfernung zwischen Bregenz und Bodman
+      $M$ … Erdmittelpunkt
+    prompt: Berechnen Sie den Winkel $\varphi$.
+    type: number
+    sentence: $\varphi =$ __1__ (in Grad oder im Bogenmaß)
+    correct: [0.59..0.6 or 0.01..0.0104]
+    solution: |
+      $b = \pi \cdot r \cdot \dfrac{\varphi}{180°}$
+      $\varphi = \dfrac{66 \cdot 180°}{6\,371 \cdot \pi} = 0,593...° \approx 0,59°$
+
+      *Auch eine Berechnung des Winkels im Bogenmaß ist als richtig zu werten.*
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: a2
+    text: Um bei sehr guten Sichtverhältnissen von Bregenz aus das Seeufer bei Bodman sehen zu können, muss sich ein Beobachter in Bregenz mindestens auf einer Höhe $h$ über dem Seeniveau befinden (siehe obige nicht maßstabgetreue Skizze).
+    prompt: Berechnen Sie die Höhe $h$.
+    type: number
+    sentence: $h =$ __1__ m
+    correct: [337..350]
+    solution: |
+      $\cos(\varphi) = \dfrac{6\,371}{6\,371 + h} \quad \Rightarrow \quad h = \dfrac{6\,371}{\cos(\varphi)} - 6\,371 = 0,3418... \approx 0,342$
+
+      Die Höhe, auf der sich ein Beobachter befinden müsste, beträgt rund 342 Meter.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der Phosphorgehalt im Bodensee kann im Zeitraum von 1970 bis 2004 näherungsweise durch eine Polynomfunktion $f$ beschrieben werden.
+
+      ![Graph von f; waagrecht die Zeit in Jahren seit Beginn des Jahres 1970 von 0 bis 34 mit Gitterlinien im Abstand von 2, senkrecht der Phosphorgehalt in Mikrogramm pro Liter von 0 bis 90 mit Gitterlinien im Abstand von 10. Abgelesen etwa: (0|43), (4|76), (8|86), (12|81), (16|68), (18|60), (20|51), (24|35), (28|22), (34|10).](fig:phosphor)
+    prompt: Ermitteln Sie mithilfe des oben dargestellten Graphen von $f$ die mittlere Änderungsrate des Phosphorgehalts im Zeitintervall $[12; 18]$.
+    type: number
+    sentence: __1__ Mikrogramm pro Liter pro Jahr
+    correct: [-4..-3.3]
+    solution: |
+      $\dfrac{60 - 81}{18 - 12} = -3,5$
+
+      Die mittlere Änderungsrate im gegebenen Intervall beträgt rund −3,5 μg pro Liter pro Jahr.
+      *Toleranzintervall:* $[-4; -3,3]$
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Dokumentieren Sie in Worten, wie man mittels Differenzialrechnung berechnen kann, wann der Phosphorgehalt am stärksten gesunken ist.
+    type: self_assessed
+    solution: |
+      Dazu ermittelt man die Nullstelle der 2. Ableitung der Funktion $f$ im dargestellten Intervall.
+
+      *In der Grafik ist klar zu erkennen, dass $f$ im dargestellten Intervall nur eine Wendestelle hat und dass an dieser Stelle die Abnahme am stärksten ist. Daher sind eine Überprüfung mithilfe der 1. Ableitung und eine Überprüfung der Randstellen nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Sabine und Johanna fahren mit ihren Fahrrädern auf einem Radweg in Richtung Ludwigshafen (siehe nachstehende Skizze). Sabine startet im 12 Kilometer von Bregenz entfernten Lindau und fährt mit einer konstanten Geschwindigkeit von 15 km/h. Johanna startet mit einem E-Bike eine Stunde später in Bregenz und fährt mit einer konstanten Geschwindigkeit von 30 km/h.
+
+      ![Karte des Bodensees mit dem Radweg am oberen Ufer. Er beginnt rechts unten in Bregenz, führt nach 12 km durch Lindau und weiter nach links oben bis Ludwigshafen.](fig:radweg)
+
+      Sabines Entfernung von Bregenz kann näherungsweise durch die lineare Funktion $S$ beschrieben werden.
+
+      ![Koordinatensystem; waagrecht die Zeit nach Sabines Start in h von 0 bis 4 mit Gitterlinien im Abstand von 0,5, senkrecht die Entfernung von Bregenz in km von 0 bis 60 mit Gitterlinien im Abstand von 20. Der Graph von S ist eine steigende Gerade durch die Punkte (0|12), (2|42) und (4|72).](fig:entfernung)
+    prompt: Zeichnen Sie im obigen Diagramm den Graphen der linearen Funktion $J$ ein, der Johannas Entfernung von Bregenz darstellt.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist der Graph von J: eine Gerade, die im Punkt (1|0) beginnt und durch die Punkte (2|30) und (3|60) verläuft. Sie schneidet den Graphen von S bei etwa (2,8|54).](fig:loesung-entfernung)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Lesen Sie ab, wie lange Johanna unterwegs ist, bis sie Sabine einholt.
+    type: number
+    sentence: __1__ h
+    correct: [1.6..2.1]
+    solution: |
+      Johanna ist 1,8 h unterwegs, bis sie Sabine einholt.
+      *Toleranzintervall:* $[1,6; 2,1]$
+    topic: "3.8"
+    suggested: [topic]
+  - id: c3
+    text: |
+      Auch Otto fährt auf diesem Radweg von Bregenz in Richtung Ludwigshafen. Seine Geschwindigkeit kann durch eine Funktion $v$ beschrieben werden.
+
+      $t$ … Zeit in h
+      $v(t)$ … Geschwindigkeit zur Zeit $t$ in km/h
+    prompt: Beschreiben Sie unter Angabe der entsprechenden Einheit, was mit $\displaystyle\int_0^2 v(t) \, \mathrm{d}t$ im gegebenen Sachzusammenhang berechnet wird.
+    type: self_assessed
+    solution: Es wird die Länge desjenigen Weges (Entfernung von Bregenz) in Kilometern berechnet, den Otto in den ersten 2 Stunden zurückgelegt hat.
+    topic: "4.8"
+    suggested: [topic]

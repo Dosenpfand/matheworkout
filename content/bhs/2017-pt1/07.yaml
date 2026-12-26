@@ -1,0 +1,110 @@
+title: Straßenbau
+figures:
+  bauplan: {page: 18, box: [130, 208, 510, 512]}
+  punkte: {page: 19, box: [130, 139, 510, 444]}
+  berghang: {page: 19, box: [290, 540, 515, 690]}
+items:
+  - id: a1
+    points: 2
+    text: |
+      Zwischen zwei Punkten $A$ und $B$ soll eine Verbindungsstraße errichtet werden.
+
+      Die nachstehende Abbildung zeigt den Bauplan in einem Koordinatensystem in der Draufsicht (von oben betrachtet).
+
+      ![Koordinatensystem mit x in m von −60 bis 160 und y in m von −20 bis 140; Gitterlinien jeweils im Abstand von 20. Der Graph von f ist ein Geradenstück, das von links oben durch den Punkt (−20|140) kommt und im Punkt A = (0|100) endet. Der Graph von g ist ein Geradenstück, das im Punkt B = (100|0) beginnt und durch den Punkt (120|−20) nach rechts unten verläuft.](fig:bauplan)
+
+      Zu Punkt $A$ führt eine Straße, die durch den Graphen der linearen Funktion $f$ dargestellt ist.
+      Zu Punkt $B$ führt eine Straße, die durch den Graphen der linearen Funktion $g$ dargestellt ist.
+
+      Die neue Straße, die $A$ und $B$ verbindet, soll durch den Graphen einer Polynomfunktion $h$ mit $h(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ beschrieben werden. Diese Polynomfunktion soll im Punkt $A$ die gleiche Steigung wie $f$ und im Punkt $B$ die gleiche Steigung wie $g$ haben.
+    prompt: Erstellen Sie ein Gleichungssystem zur Ermittlung der Koeffizienten dieser Polynomfunktion $h$.
+    type: self_assessed
+    solution: |
+      $h(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$
+      $h'(x) = 3 \cdot a \cdot x^2 + 2 \cdot b \cdot x + c$
+
+      I: $h(0) = 100$
+      II: $h(100) = 0$
+      III: $h'(0) = -2$
+      IV: $h'(100) = -1$
+
+      *oder:*
+
+      I: $a \cdot 0^3 + b \cdot 0^2 + c \cdot 0 + d = 100$
+      II: $a \cdot 100^3 + b \cdot 100^2 + c \cdot 100 + d = 0$
+      III: $3 \cdot a \cdot 0^2 + 2 \cdot b \cdot 0 + c = -2$
+      IV: $3 \cdot a \cdot 100^2 + 2 \cdot b \cdot 100 + c = -1$
+
+      *Ein Punkt für die beiden Gleichungen mithilfe der Koordinaten der Punkte $A$ und $B$, ein Punkt für die beiden Gleichungen mithilfe der Steigung im Punkt $A$ bzw. $B$.*
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie die Koeffizienten von $h$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+    correct: [-0.0001, 0.02, -2, 100]
+    solution: |
+      Berechnen der Koeffizienten mittels Technologieeinsatz:
+      $a = -0,0001$
+      $b = 0,02$
+      $c = -2$
+      $d = 100$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Zwischen zwei Punkten $C$ und $D$ soll eine geradlinige Verbindungsstraße errichtet werden (siehe nachstehendes Koordinatensystem).
+
+      ![Koordinatensystem mit x in m von −60 bis 160 und y in m von −20 bis 140; Gitterlinien jeweils im Abstand von 20. Eingezeichnet sind die Punkte C = (−40|120) und D = (100|20).](fig:punkte)
+    prompt: Ermitteln Sie die Koordinaten des Vektors $\overrightarrow{CD}$.
+    type: number
+    sentence: |
+      $\overrightarrow{CD} = \begin{pmatrix} x \\ y \end{pmatrix}$ mit $x =$ __1__ und $y =$ __2__
+    correct: [140, -100]
+    solution: |
+      $\overrightarrow{CD} = \begin{pmatrix} 100 \\ 20 \end{pmatrix} - \begin{pmatrix} -40 \\ 120 \end{pmatrix} = \begin{pmatrix} 140 \\ -100 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie den Betrag des Vektors $\overrightarrow{CD}$.
+    type: number
+    sentence: $\left|\overrightarrow{CD}\right| =$ __1__
+    correct: [172..172.1]
+    solution: |
+      $\left|\overrightarrow{CD}\right| = \sqrt{140^2 + (-100)^2} = 172,0... \approx 172$
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Ein Straßenabschnitt soll an einem Berghang entlangführen. Der Querschnitt der geplanten Trasse ist in der nachstehenden Abbildung dargestellt.
+
+      ![Querschnitt eines Berghangs, der nach rechts ansteigt; die Fläche unter dem Hang ist grau und mit „Berg“ beschriftet. In den Hang ist ein Dreieck eingeschnitten: Die Seite b verläuft waagrecht vom Hang nach rechts, die Seite c führt vom rechten Ende von b schräg nach rechts oben zurück zum Hang. Die strichlierte Seite a verbindet die beiden anderen Enden entlang des ursprünglichen Hangs. Der Winkel α liegt zwischen b und c.](fig:berghang)
+
+      Die Seite $b$ ist 15 m und die Seite $c$ ist 11,8 m lang.
+      Der Winkel beträgt $\alpha = 116,6°$.
+    prompt: Berechnen Sie den Flächeninhalt des von $a$, $b$ und $c$ eingeschlossenen Dreiecks.
+    type: number
+    sentence: __1__ m²
+    correct: [79..79.2]
+    solution: |
+      $A = \dfrac{b \cdot c \cdot \sin(\alpha)}{2} \approx 79,132...$
+
+      Der Flächeninhalt beträgt rund 79,13 m².
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c2
+    prompt: Berechnen Sie die Länge der Seite $a$.
+    type: number
+    sentence: $a =$ __1__ m
+    correct: [22.8..22.9]
+    solution: |
+      $a = \sqrt{b^2 + c^2 - 2 \cdot b \cdot c \cdot \cos(\alpha)}$
+      $a = 22,86...$
+
+      Die Seite $a$ ist rund 22,8 m lang.
+    topic: B_P_2.2
+    suggested: [topic, range]

@@ -1,0 +1,71 @@
+title: Fußballspielen im Park
+text: |
+  Roland und Julia spielen im Park Fußball. Roland legt den Ball auf die horizontale Wiese, nimmt Anlauf und schießt.
+
+  Die Flugbahn des Balls kann näherungsweise durch den Graphen einer Polynomfunktion 3. Grades $h$ beschrieben werden. Dabei wird der Ball als punktförmig angenommen.
+
+  $h(x) = -0,003 \cdot x^3 + 0,057 \cdot x^2 \quad$ mit $\quad x \geq 0$
+
+  $x$ … horizontale Entfernung des Balls von der Abschussstelle in Metern (m)
+  $h(x)$ … Höhe des Balls über dem Boden an der Stelle $x$ in m
+items:
+  - id: a1
+    prompt: Ermitteln Sie den für diesen Sachzusammenhang größtmöglichen sinnvollen Definitionsbereich für die Funktion $h$.
+    type: number
+    sentence: "$D =$ [ __1__ ; __2__ ]"
+    correct: [0, 19]
+    solution: |
+      $0 = -0,003 \cdot x^3 + 0,057 \cdot x^2$
+      $0 = x^2 \cdot (-0,003 \cdot x + 0,057) \quad \Rightarrow \quad x_1 = 0$
+      $-0,003 \cdot x + 0,057 = 0 \quad \Rightarrow \quad x_2 = 19$
+
+      $D = [0; 19]$
+    topic: "3.7"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie den höchsten Punkt der Flugbahn.
+    type: number
+    sentence: |
+      horizontale Entfernung von der Abschussstelle: __1__ m
+      Höhe über dem Boden: __2__ m
+    correct: [12.6..12.7, 3..3.05]
+    solution: |
+      $h'(x) = 0$
+      $x \cdot (-0,009 \cdot x + 0,114) = 0 \quad \Rightarrow \quad x_1 = 0$
+      $-0,009 \cdot x + 0,114 = 0 \quad \Rightarrow \quad x_2 = 12,66... \approx 12,7$
+      $h(x_2) = 3,04... \approx 3,0$
+
+      In einer horizontalen Entfernung von rund 12,7 m zur Abschussstelle erreicht der Ball seine größte Höhe von rund 3,0 m.
+
+      *Der Nachweis, dass es sich bei der Extremstelle um eine Maximumstelle handelt, und eine Überprüfung der Ränder des Definitionsbereichs sind nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: b1
+    text: Julia fängt den Ball aus einer Höhe von 1,80 m.
+    prompt: Ermitteln Sie die beiden horizontalen Entfernungen von der Abschussstelle, an denen Julia sich dabei befinden kann.
+    type: number
+    sentence: |
+      kleinere Entfernung: __1__ m
+      größere Entfernung: __2__ m
+    correct: [7.1..7.11, 16.89..16.9]
+    solution: |
+      $1,80 = -0,003 \cdot x^3 + 0,057 \cdot x^2$
+
+      Lösung mittels Technologieeinsatz:
+      ($x_1 = -5$)
+      $x_2 = 7,10... \approx 7,1$
+      $x_3 = 16,89... \approx 16,9$
+
+      Julia kann sich in einer Entfernung von etwa 7,1 m oder von etwa 16,9 m von der Abschussstelle befinden.
+    topic: "2.11"
+    suggested: [topic, range]
+  - id: c1
+    text: Roland überlegt, ob er bei diesem Schuss den Ball über ein 2,8 m hohes Klettergerüst, das in direkter Schussrichtung 10 m von der Abschussstelle entfernt steht, schießen könnte.
+    prompt: Überprüfen Sie nachweislich, ob der Ball bei diesem Schuss tatsächlich über das Klettergerüst fliegen kann.
+    type: self_assessed
+    solution: |
+      $h(10) = 2,7$
+
+      Da $h(10)$ kleiner als 2,8 m ist, kann der Ball nicht über das Klettergerüst fliegen.
+    topic: "3.4"
+    suggested: [topic]

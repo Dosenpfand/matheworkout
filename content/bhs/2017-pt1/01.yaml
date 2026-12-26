@@ -1,0 +1,62 @@
+title: Vergnügungspark
+figures:
+  baum: {page: 6, box: [85, 288, 540, 530]}
+  loesung-baum: {from: LO, page: 4, box: [95, 182, 550, 428]}
+  attraktionen: {page: 7, box: [125, 200, 515, 340]}
+  essen: {page: 7, box: [125, 357, 345, 485]}
+items:
+  - id: a1
+    text: |
+      Bei einer Besucherbefragung in einem Vergnügungspark wurden folgende Daten erhoben:
+
+      60 % der Besucher sind aus dem Inland. Die Besucher aus dem Inland reisen zu 45 % mit dem PKW an, die restlichen Besucher aus dem Inland mit öffentlichen Verkehrsmitteln.
+      90 % der Besucher aus dem Ausland reisen mit öffentlichen Verkehrsmitteln an, die restlichen Besucher aus dem Ausland mit dem PKW.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm, in dem alle Kästchen leer sind. Die erste Stufe hat 2 Äste, die jeweils zu einem Kästchen führen. Von jedem dieser Kästchen gehen in der zweiten Stufe 2 Äste zu je einem weiteren Kästchen. Neben jedem der 6 Äste steht ein kleines leeres Kästchen.](fig:baum)
+    type: self_assessed
+    solution: |
+      ![Erste Stufe: links Besucher aus dem Inland mit 0,6, rechts Besucher aus dem Ausland mit 0,4. Zweite Stufe nach Inland: PKW mit 0,45, öffentliche Verkehrsmittel mit 0,55. Zweite Stufe nach Ausland: PKW mit 0,1, öffentliche Verkehrsmittel mit 0,9.](fig:loesung-baum)
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In einem Vergnügungspark werden Familien nach ihren Ausgaben befragt.
+
+      Die beiden nachstehenden Boxplots veranschaulichen die Ausgaben der befragten Familien für die Attraktionen und jene für Essen und Getränke.
+
+      Attraktionen:
+
+      ![Boxplot über einer Achse für die Ausgaben pro befragter Familie in € von 0 bis 80 mit Gitterlinien im Abstand von 5. Minimum 0, unteres Quartil 10, Median 15, oberes Quartil 20, Maximum 80.](fig:attraktionen)
+
+      Essen und Getränke:
+
+      ![Boxplot über einer Achse für die Ausgaben pro befragter Familie in € von 0 bis 40 mit Gitterlinien im Abstand von 5. Minimum 0, unteres Quartil 15, Median 25, oberes Quartil 30, Maximum 40.](fig:essen)
+
+      Andreas behauptet, aus den beiden Boxplots Folgendes ablesen zu können: „Es gibt mit Sicherheit mindestens eine Familie, die insgesamt 120 Euro für Attraktionen sowie Essen und Getränke ausgibt.“
+    prompt: Argumentieren Sie, dass die Behauptung von Andreas falsch ist.
+    type: self_assessed
+    solution: Die Behauptung von Andreas ist falsch, weil nicht sicher ist, dass dieselbe Familie die maximalen Beträge von 80 Euro für Attraktionen und von 40 Euro für Essen und Getränke ausgibt.
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Aus Erfahrung weiß man, dass eine bestimmte Attraktion des Vergnügungsparks von jeder Person mit der Wahrscheinlichkeit $p$ genutzt wird.
+
+      Es werden 10 Personen zufällig ausgewählt.
+    prompt: |
+      Kreuzen Sie dasjenige Ereignis $E$ an, für dessen Wahrscheinlichkeit gilt:
+
+      $P(E) = \dbinom{10}{3} \cdot p^3 \cdot (1 - p)^7$
+    type: choice
+    pick: 1
+    options:
+      - Genau 3 der 10 Personen nutzen die Attraktion.
+      - Maximal 7 der 10 Personen nutzen die Attraktion.
+      - Mindestens 7 der 10 Personen nutzen die Attraktion.
+      - Genau 7 der 10 Personen nutzen die Attraktion.
+      - Höchstens 3 der 10 Personen nutzen die Attraktion.
+    correct: [1]
+    topic: "5.5"
+    suggested: [topic]

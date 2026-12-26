@@ -1,0 +1,95 @@
+title: Medikamentenabbau
+text: Der Abbau von Medikamenten im Körper kann näherungsweise durch exponentielle Modelle beschrieben werden.
+figures:
+  koordinatensystem: {page: 10, box: [185, 513, 460, 822]}
+  loesung-graph: {from: LO, page: 6, box: [180, 440, 455, 760]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Tabelle gibt an, welche Menge $N(t)$ eines bestimmten Medikaments zur Zeit $t$ im Körper vorhanden ist:
+
+      | $t$ in h | 0 | 2 | 4 |
+      |:---|:---:|:---:|:---:|
+      | $N(t)$ in mg | 100 | 60 | 36 |
+    prompt: Erklären Sie, warum die in der Tabelle angegebenen Daten die Beschreibung des Medikamentenabbaus durch ein exponentielles Modell nahelegen.
+    type: self_assessed
+    solution: Es liegt nahe, für die Beschreibung des Medikamentenabbaus ein exponentielles Modell zu wählen, weil sich die Menge in gleichen Zeitabständen (von 2 h) jeweils um den gleichen Faktor (0,6) verkleinert.
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Erstellen Sie eine Gleichung derjenigen Exponentialfunktion $N$, die diesen Medikamentenabbau beschreibt.
+    type: self_assessed
+    solution: |
+      $N(t) = 100 \cdot e^{k \cdot t}$
+      $60 = 100 \cdot e^{k \cdot 2}$
+
+      $k = \dfrac{\ln(0,6)}{2} = -0,25541... \approx -0,2554$
+
+      $N(t) = 100 \cdot e^{-0,2554 \cdot t}$
+
+      $t$ … Zeit in h
+      $N(t)$ … vorhandene Menge des Medikaments im Körper zur Zeit $t$ in mg
+    topic: "3.5"
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie diejenige Menge des Medikaments, die zur Zeit $t = 3$ h im Körper vorhanden ist.
+    type: number
+    sentence: __1__ mg
+    correct: [46..46.6]
+    solution: |
+      $N(3) = 46,4...$
+
+      Zur Zeit $t = 3$ h sind rund 46 mg des Medikaments im Körper vorhanden.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein anderes Medikament hat im Körper die Halbwertszeit 1,5 h. Am Anfang ($t = 0$ h) sind 80 mg des Medikaments im Körper vorhanden.
+      Der Medikamentenabbau im Körper kann näherungsweise durch eine Exponentialfunktion $N$ beschrieben werden.
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen von $N$ im Zeitintervall [0 h; 6 h] ein.
+
+      ![Leeres Koordinatensystem; waagrecht t in h von 0 bis 6 mit Gitterlinien im Abstand von 1, senkrecht N(t) in mg von 0 bis 80 mit Gitterlinien im Abstand von 10.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der eingezeichnete Graph von N fällt und wird dabei immer flacher. Markiert sind die Punkte (0|80), (1,5|40), (3|20), (4,5|10) und (6|5).](fig:loesung-graph)
+
+      *Dabei müssen die Funktionswerte nach 1, 2, 3 und 4 Halbwertszeiten richtig eingezeichnet sein.*
+    topic: "3.5"
+    suggested: [topic]
+  - id: c1
+    text: Ein Medikament hat im Körper eine Halbwertszeit $T_{1/2}$.
+    prompt: Kreuzen Sie die zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - Nach einer Zeitdauer von $3 \cdot T_{1/2}$ ist $\dfrac{1}{6}$ der Ausgangsmenge vorhanden.
+      - Nach einer Zeitdauer von $2 \cdot T_{1/2}$ sind 75 % der Ausgangsmenge abgebaut.
+      - Nach einer Zeitdauer von $2 \cdot T_{1/2}$ sind 50 % der Ausgangsmenge vorhanden.
+      - Nach einer Zeitdauer von $3 \cdot T_{1/2}$ ist weniger als $\dfrac{1}{8}$ der Ausgangsmenge abgebaut.
+      - Nach einer Zeitdauer von $5 \cdot T_{1/2}$ sind 10 % der Ausgangsmenge vorhanden.
+    correct: [2]
+    topic: "3.5"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Der Abbau eines anderen Medikaments im Körper kann näherungsweise durch die Funktion $N$ beschrieben werden:
+
+      $N(t) = 200 \cdot e^{-0,3 \cdot t}$
+
+      $t$ … Zeit ab Verabreichung des Medikaments in h
+      $N(t)$ … vorhandene Menge des Medikaments im Körper zur Zeit $t$ in mg
+
+      Das Medikament muss wieder verabreicht werden, sobald nur noch 15 % der Ausgangsmenge im Körper vorhanden sind.
+    prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem das Medikament wieder verabreicht werden muss.
+    type: number
+    sentence: $t =$ __1__ h
+    correct: [6.3..6.33]
+    solution: |
+      $200 \cdot 0,15 = 200 \cdot e^{-0,3 \cdot t}$
+
+      $t = \dfrac{\ln(0,15)}{-0,3} = 6,32...$
+
+      Nach rund 6,3 Stunden muss das Medikament wieder verabreicht werden.
+    topic: "2.10"
+    suggested: [topic, range]

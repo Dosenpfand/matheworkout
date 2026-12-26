@@ -1,0 +1,123 @@
+title: Weinbau
+figures:
+  presse: {page: 16, box: [400, 135, 560, 425]}
+  dichte: {page: 17, box: [165, 660, 475, 776]}
+  loesung-dichte: {from: LO, page: 12, box: [165, 676, 475, 796]}
+items:
+  - id: a1
+    points: 2
+    text: |
+      Aus nostalgischen Gründen werden in einem kleinen Weingut Trauben der Sorte *Welschriesling* mit einer renovierten Handpresse gepresst.
+      Der zylinderförmige Korb, in dem die Weintrauben gepresst werden, hat dabei die folgenden Abmessungen:
+      Höhe $h = 80$ cm, Innenradius $r = 42$ cm.
+
+      ![Foto einer Handpresse: ein zylinderförmiger Korb aus senkrechten Holzlatten, der von drei hellen Reifen zusammengehalten wird. Er steht in einer flachen runden Wanne auf Füßen; oben ragt eine senkrechte Gewindestange mit dem Pressmechanismus heraus.](fig:presse)
+    prompt: |
+      Überprüfen Sie nachweislich mithilfe der Volumsformel des Drehzylinders, ob die nachstehenden Aussagen jeweils richtig sind.
+
+      Aussage 1: „Wäre die Presse 1,6 m hoch (bei gleichem Durchmesser), so würde sie das doppelte Volumen fassen.“
+      Aussage 2: „Hätte die Presse einen Innenradius von 84 cm (bei gleicher Höhe), so würde sie das doppelte Volumen fassen.“
+    type: self_assessed
+    solution: |
+      Aussage 1 ist richtig, weil das Volumen direkt proportional zur Höhe ist.
+      Aussage 2 ist falsch, weil das Volumen nicht direkt proportional zum Radius ist.
+      Bei Verdoppelung des Radius erhält man das vierfache Volumen.
+
+      *Auch ein rechnerischer Nachweis ist jeweils als richtig zu werten.*
+
+      *Ein Punkt für den richtigen Nachweis zur Aussage 1, ein Punkt für den richtigen Nachweis zur Aussage 2.*
+    topic: "2.6"
+    suggested: [topic]
+  - id: a2
+    text: Der Korb ist zu 95 % mit Trauben gefüllt. Aus diesen Trauben werden 350 Liter Traubenmost gepresst.
+    prompt: Berechnen Sie den prozentuellen Anteil des Traubenmosts am ursprünglichen Volumen der Trauben.
+    type: number
+    sentence: __1__ %
+    correct: [83..83.2]
+    solution: |
+      Volumen der Trauben im Korb in Litern: $0,95 \cdot 4,2^2 \cdot \pi \cdot 8 = 421,1...$
+
+      relativer Anteil des Traubenmosts am ursprünglichen Traubenvolumen:
+      $\dfrac{350}{421,1...} = 0,8310... \approx 83,1\ \%$
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Während der Vergärung von Traubenmost zu Wein wird CO₂ gebildet. In der nachstehenden Tabelle sind 6 Messwerte eines Vergärungsprozesses angegeben.
+
+      | Zeit in Sekunden | CO₂-Druck in Kilopascal |
+      |:---:|:---:|
+      | 0 | 90 |
+      | 100 | 100 |
+      | 200 | 115 |
+      | 300 | 135 |
+      | 400 | 155 |
+      | 500 | 190 |
+
+      Die Abhängigkeit des CO₂-Drucks von der Zeit soll beschrieben werden.
+    prompt: Ermitteln Sie mithilfe der gegebenen Daten eine Gleichung der zugehörigen exponentiellen Regressionsfunktion.
+    type: self_assessed
+    solution: |
+      Ermitteln der Gleichung der Regressionsfunktion mittels Technologieeinsatz:
+      $p(t) = 87,24 \cdot 1,00149^t \quad$ *(Parameter gerundet)*
+
+      *Abhängig von der verwendeten Technologie kann man geringfügig abweichende Parameter bei der Ermittlung der Regressionsfunktion erhalten.*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Weine der Sorten *Zweigelt* und *Grüner Veltliner* werden in Kisten zu 12 Flaschen und Kartons zu 6 Flaschen verkauft. Die Preise pro Flasche sind unabhängig von der Packungsgröße.
+
+      1 Kiste *Zweigelt* und 1 Karton *Grüner Veltliner* kosten insgesamt € 47,40.
+      2 Kisten *Grüner Veltliner* und 1 Karton *Zweigelt* kosten insgesamt € 72.
+    prompt: Erstellen Sie ein Gleichungssystem, mit dem der Preis für eine Flasche *Zweigelt* und der Preis für eine Flasche *Grüner Veltliner* berechnet werden können.
+    type: self_assessed
+    solution: |
+      $z$ … Preis für 1 Flasche *Zweigelt*
+      $g$ … Preis für 1 Flasche *Grüner Veltliner*
+
+      I: $12 \cdot z + 6 \cdot g = 47,40$
+      II: $24 \cdot g + 6 \cdot z = 72$
+    topic: "2.7"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie den Preis für eine Flasche *Zweigelt* und den Preis für eine Flasche *Grüner Veltliner*.
+    type: number
+    sentence: |
+      Preis für eine Flasche *Zweigelt*: € __1__
+      Preis für eine Flasche *Grüner Veltliner*: € __2__
+    correct: [2.8, 2.3]
+    solution: |
+      Lösung des Gleichungssystems mittels Technologieeinsatz:
+      $z = 2,80$
+      $g = 2,30$
+
+      Preis für 1 Flasche *Zweigelt*: € 2,80
+      Preis für 1 Flasche *Grüner Veltliner*: € 2,30
+    topic: "2.7"
+    suggested: [topic]
+  - id: d1
+    text: Der Wein wird mit einem manuellen Reihenfüller in Flaschen abgefüllt. Das Füllvolumen der Flaschen kann dabei als annähernd normalverteilt mit dem Erwartungswert $\mu = 1\,005$ Milliliter (ml) und der Standardabweichung $\sigma = 5$ ml angenommen werden.
+    prompt: Ermitteln Sie dasjenige um $\mu$ symmetrische Intervall, in dem 95 % der Füllvolumina liegen.
+    type: number
+    sentence: |
+      untere Intervallgrenze: __1__ ml
+      obere Intervallgrenze: __2__ ml
+    correct: [995..995.21, 1014.79..1015]
+    solution: |
+      Ermittlung des symmetrischen Intervalls mittels Technologieeinsatz:
+      $P(\mu - a < X < \mu + a) = 0,95 \quad \Rightarrow \quad [995,2; 1\,014,8]$
+
+      *(Ein Ermitteln der Intervallgrenzen mithilfe der $2\sigma$-Umgebung ist ebenfalls zulässig.)*
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: d2
+    text: |
+      In der nachstehenden Abbildung ist der Graph der Dichtefunktion dieser Normalverteilung dargestellt.
+
+      ![Glockenkurve über einer Achse für das Füllvolumen in ml mit den Beschriftungen 990, 1 000, 1 010 und 1 020. Der höchste Punkt der Kurve liegt bei 1 005.](fig:dichte)
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass eine zufällig ausgewählte Flasche ein Füllvolumen von mindestens 1 000 ml hat.
+    type: self_assessed
+    solution: "![Die Fläche unter der Glockenkurve rechts von 1 000 ist grau markiert.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]
