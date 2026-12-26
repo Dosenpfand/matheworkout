@@ -1,0 +1,90 @@
+title: Epidemie
+text: In einem Land breitet sich eine Epidemie aus.
+figures:
+  infizierte: {page: 19, box: [156, 110, 475, 372]}
+items:
+  - id: a1
+    text: |
+      Nach wissenschaftlichen Recherchen vor Ort konnte im Nachhinein der Zeitpunkt des ersten Infektionsfalls festgestellt werden.
+      Zu Beginn der Epidemie verdoppelt sich die Anzahl der Neuinfektionen etwa alle 4 Tage.
+    prompt: Erstellen Sie eine Gleichung derjenigen Funktion $N$, die die Anzahl der Neuinfektionen zur Zeit $t$ in Tagen beschreibt. Wählen Sie $t = 0$ für den Zeitpunkt des ersten Infektionsfalls.
+    type: self_assessed
+    solution: |
+      $N(t) = N_0 \cdot a^t$
+      $N_0 = 1$
+      $a = \sqrt[4]{2} = 1,18920...$
+      $N(t) = 1 \cdot 1,1892...^t \quad$ *oder* $\quad N(t) = 1 \cdot 2^{\frac{t}{4}}$
+
+      $t$ … Zeit seit dem ersten Infektionsfall in Tagen
+      $N(t)$ … Anzahl der Neuinfektionen zur Zeit $t$
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Argumentieren Sie, dass eine exponentielle Zunahme der Anzahl der Neuinfektionen auf lange Sicht nicht realistisch ist.
+    type: self_assessed
+    solution: Eine exponentielle Zunahme ist auf lange Sicht nicht möglich, da die Anzahl der Personen, die infiziert werden können, beschränkt ist, die Funktion $N$ aber nicht.
+    topic: "3.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der zeitliche Verlauf der Gesamtanzahl der seit Ausbruch der Epidemie infizierten Personen kann näherungsweise durch die Funktion $I$ beschrieben werden.
+
+      $I(t) = \dfrac{30\,000}{1 + b \cdot e^{-0,1739 \cdot t}}$
+
+      $t$ … Zeit seit Ausbruch der Epidemie in Tagen
+      $I(t)$ … Gesamtanzahl der seit Ausbruch der Epidemie infizierten Personen zur Zeit $t$
+
+      Nach 41 Tagen wurden insgesamt 1 200 infizierte Personen registriert.
+    prompt: Berechnen Sie den Parameter $b$.
+    type: number
+    sentence: $b =$ __1__
+    correct: [29970..29971]
+    solution: |
+      $1\,200 = \dfrac{30\,000}{1 + b \cdot e^{-0,1739 \cdot 41}}$
+
+      Lösung der Gleichung mittels Technologieeinsatz: $b = 29\,970,0...$
+    topic: "2.11"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Ermitteln Sie, nach welcher Zeit gemäß diesem Modell erstmals mehr als 17 000 Personen infiziert sein werden.
+    type: number
+    sentence: Nach __1__ Tagen
+    correct: [60.8..61]
+    solution: |
+      $17\,000 = \dfrac{30\,000}{1 + 29\,970,0... \cdot e^{-0,1739 \cdot t}}$
+
+      Lösung der Gleichung mittels Technologieeinsatz: $t = 60,8...$
+
+      Nach etwa 61 Tagen werden erstmals mehr als 17 000 Personen infiziert sein.
+    topic: "2.11"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Der zeitliche Verlauf der Gesamtanzahl der seit Ausbruch der Epidemie infizierten Personen kann näherungsweise durch eine Funktion $I$ beschrieben werden. Der Graph der Funktion $I$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Diagramm mit der Zeit seit Ausbruch der Epidemie in Tagen von 0 bis 90 und der Gesamtanzahl der seit Ausbruch der Epidemie infizierten Personen von 0 bis 30 000. Punkte auf dem Graphen von I, abgelesen etwa: (0|0), (20|0), (30|200), (40|1 000), (50|5 000), (55|10 000), (60|16 000), (63|20 000), (69|25 000), (80|29 200), (90|29 900).](fig:infizierte)
+    prompt: Interpretieren Sie den Ausdruck $I(45)$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $I(45)$ gibt an, wie viele Personen insgesamt in den ersten 45 Tagen infiziert wurden.
+    topic: "3.1"
+    suggested: [topic]
+  - id: c2
+    prompt: Lesen Sie aus der Grafik denjenigen Zeitpunkt ab, bei dem die Anzahl der Neuinfektionen pro Tag am höchsten ist.
+    type: number
+    sentence: Nach __1__ Tagen
+    correct: [55..65]
+    solution: |
+      Nach 60 Tagen ist die Anzahl der Neuinfektionen pro Tag am höchsten.
+
+      *Toleranzbereich: ± 5 Tage*
+    topic: "4.4"
+    suggested: [topic]
+  - id: c3
+    prompt: Dokumentieren Sie in Worten, wie der Zeitpunkt, zu dem die Anzahl der Neuinfektionen pro Tag am höchsten ist, mithilfe der Differenzialrechnung berechnet werden kann, wenn eine Gleichung von $I$ bekannt ist.
+    type: self_assessed
+    solution: |
+      Dazu ermittelt man die Nullstelle der 2. Ableitung der Funktion $I$ im dargestellten Bereich.
+
+      *In der Grafik ist klar zu erkennen, dass* $I$ *im dargestellten Intervall nur eine Wendestelle hat und dass an dieser Stelle die Zunahme am stärksten ist. Daher sind eine Überprüfung mithilfe der 1. Ableitung und eine Überprüfung der Randstellen nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic]

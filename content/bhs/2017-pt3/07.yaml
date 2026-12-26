@@ -1,0 +1,101 @@
+title: Baumkronenpfad
+text: |
+  Der *Baumkronenpfad* ist eine Brückenstrecke durch einen Teil des Schönbrunner Tiergartens.
+
+  ![Schild mit dem Text: Der Baumkronenpfad hat ein sanftes Gefälle von 8 %. Der Baumkronenpfad kann schwingen! Die maximale Höhe über dem Grund beträgt 10 Meter. Darunter ist die Brücke von der Seite gezeichnet: Sie führt von links oben geradlinig leicht nach rechts unten über eine Senke. Die waagrechte Entfernung zwischen den beiden Enden ist mit 160 Meter beschriftet. Links daneben zeigt ein Querschnitt die Brücke über dem Grund mit der Beschriftung max. 10 Meter Höhe.](fig:schild)
+figures:
+  schild: {page: 16, box: [95, 171, 526, 342]}
+  schwingung: {page: 17, box: [129, 129, 495, 355]}
+items:
+  - id: a1
+    text: |
+      Auf dem Schild zum Baumkronenpfad ist zu lesen:
+      „Der Baumkronenpfad hat ein sanftes Gefälle von 8 %.“
+
+      Dabei wird der Baumkronenpfad vereinfacht als geradlinig angenommen. Die horizontale Entfernung zwischen Startpunkt und Endpunkt beträgt 160 m.
+    prompt: Berechnen Sie den Höhenunterschied zwischen Startpunkt und Endpunkt.
+    type: number
+    sentence: __1__ m
+    correct: [12.8]
+    solution: "Höhenunterschied in Metern: $160 \\cdot 0,08 = 12,8$"
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie den Neigungswinkel des Baumkronenpfads.
+    type: number
+    sentence: "Neigungswinkel (ohne Vorzeichen, in Grad oder im Bogenmaß): __1__"
+    correct: [4.57..4.6 or 0.0798..0.0799]
+    solution: |
+      $\alpha = \arctan(0,08) = 4,57...°$
+
+      *Auch* $\alpha = -4,57...°$ *ist als richtig zu werten.*
+      *Auch die Berechnung des Winkels im Bogenmaß ist als richtig zu werten.*
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Auf dem Schild zum Baumkronenpfad ist zu lesen: „Der Baumkronenpfad kann schwingen!“
+
+      In der nachstehenden Grafik ist das Auf-und-ab-Schwingen des Baumkronenpfads an einer bestimmten Stelle dargestellt.
+
+      ![Diagramm mit der Zeit t in Sekunden von 0 bis 9 und der Auslenkung in Metern von −0,1 bis 0,2. Die durchgezogene Kurve beginnt im Ursprung und schwingt mit immer kleineren Ausschlägen um die Zeitachse. Der erste Hochpunkt liegt bei etwa t = 0,35 zwischen den Gitterlinien für 0,15 und 0,2, etwa ein Drittel des Abstands über der unteren. Weitere Hochpunkte, abgelesen etwa: (1,9|0,075), (3,5|0,03), (5,1|0,015). Tiefpunkte etwa: (1,15|−0,11), (2,7|−0,05), (4,3|−0,02). Der strichlierte Graph von f beginnt auf der senkrechten Achse im Punkt (0|0,2), berührt die Kurve nahe ihren Hochpunkten und nähert sich der Zeitachse.](fig:schwingung)
+    prompt: Lesen Sie aus der obigen Grafik die maximale Auslenkung ab.
+    type: number
+    sentence: __1__ m
+    correct: [0.16..0.18]
+    solution: |
+      maximale Auslenkung: 0,17 m
+
+      *Toleranzbereich: [0,16 m; 0,18 m]*
+    topic: "3.1"
+    suggested: [topic]
+  - id: b2
+    text: In der obigen Grafik ist die sogenannte „Einhüllende“ strichliert eingezeichnet. Es handelt sich dabei um eine Funktion $f$ mit $f(t) = c \cdot a^t$.
+    prompt: Lesen Sie aus der Grafik den Parameter $c$ ab.
+    type: number
+    sentence: $c =$ __1__
+    correct: [0.2]
+    solution: $c = f(0) = 0,2$
+    topic: "3.5"
+    suggested: [topic]
+  - id: b3
+    prompt: "Begründen Sie mathematisch, warum für den Parameter $a$ dieser Funktion $f$ gilt: $0 < a < 1$."
+    type: self_assessed
+    solution: "Da die gegebene Exponentialfunktion streng monoton fallend ist, gilt für den Parameter $a$: $0 < a < 1$."
+    topic: "3.5"
+    suggested: [topic]
+  - id: c1
+    points: 2
+    text: |
+      Auf dem Schild zum Baumkronenpfad ist zu lesen: „Die maximale Höhe über dem Grund beträgt 10 Meter.“ Diese maximale Höhe wird in einer horizontalen Entfernung von 90 m vom Startpunkt erreicht.
+
+      In 40 m horizontaler Entfernung vom Startpunkt beträgt die Höhe 8 m.
+      Die horizontale Entfernung zwischen Startpunkt und Endpunkt beträgt 160 m.
+      Im Anfangspunkt und im Endpunkt ist die Höhe 0 m.
+
+      Die Höhe über dem Grund abhängig von der horizontalen Entfernung vom Startpunkt soll näherungsweise mithilfe einer Polynomfunktion 4. Grades $h$ mit $h(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2 + d \cdot x + e$ beschrieben werden.
+    prompt: Erstellen Sie ein Gleichungssystem, mit dem die Koeffizienten dieser Funktion berechnet werden können.
+    type: self_assessed
+    solution: |
+      $h(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2 + d \cdot x + e$
+      $h'(x) = 4 \cdot a \cdot x^3 + 3 \cdot b \cdot x^2 + 2 \cdot c \cdot x + d$
+
+      $h(0) = 0$
+      $h(40) = 8$
+      $h(90) = 10$
+      $h(160) = 0$
+      $h'(90) = 0$
+
+      *oder:*
+
+      $0 = a \cdot 0^4 + b \cdot 0^3 + c \cdot 0^2 + d \cdot 0 + e$
+      $8 = a \cdot 40^4 + b \cdot 40^3 + c \cdot 40^2 + d \cdot 40 + e$
+      $10 = a \cdot 90^4 + b \cdot 90^3 + c \cdot 90^2 + d \cdot 90 + e$
+      $0 = a \cdot 160^4 + b \cdot 160^3 + c \cdot 160^2 + d \cdot 160 + e$
+      $0 = 4 \cdot a \cdot 90^3 + 3 \cdot b \cdot 90^2 + 2 \cdot c \cdot 90 + d$
+
+      *Auch das Erstellen eines Gleichungssystems zur Berechnung der Koeffizienten von* $-h$ *ist als richtig zu werten.*
+
+      *Ein Punkt für die Gleichungen mithilfe der Koordinaten der gegebenen Punkte, ein Punkt für die Gleichung mithilfe der gegebenen Maximumstelle.*
+    topic: B_P_4.1
+    suggested: [topic]

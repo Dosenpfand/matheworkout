@@ -1,0 +1,88 @@
+title: Bevölkerungsentwicklung
+text: In manchen Orten Österreichs, z. B. in der steirischen Gemeinde Eisenerz, nimmt die Bevölkerungszahl ab. Zur mathematischen Beschreibung dieser Entwicklung können verschiedene Modelle verwendet werden.
+figures:
+  bevoelkerung: {page: 9, box: [102, 117, 522, 348]}
+items:
+  - id: a1
+    text: |
+      Zu Beginn des Jahres 1992 lebten in der steirischen Gemeinde Eisenerz 7 965 Menschen, zu Beginn des Jahres 2014 waren es 4 524.
+
+      Die Entwicklung der Bevölkerungszahl in Eisenerz soll näherungsweise durch eine lineare Funktion $N_1$ beschrieben werden.
+    prompt: |
+      Erstellen Sie eine Gleichung der Funktion $N_1$.
+
+      $t$ … Zeit in Jahren, $t = 0$ entspricht dem Beginn des Jahres 1992
+      $N_1(t)$ … Bevölkerungszahl zur Zeit $t$
+    type: self_assessed
+    solution: |
+      $N_1(t) = k \cdot t + d$
+
+      $d = N_1(0) = 7\,965$
+
+      $k = \dfrac{4\,524 - 7\,965}{22} = -156,4...$
+
+      $N_1(t) = -156 \cdot t + 7\,965$
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie den Wert der Steigung der Funktion $N_1$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Im gegebenen Zeitraum nahm die Bevölkerungszahl im Mittel pro Jahr um etwa 156 Personen ab.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im nachstehenden Diagramm wird die Entwicklung der Bevölkerungszahl von Eisenerz im Zeitraum von 1951 bis 2011 näherungsweise durch den Graphen der Polynomfunktion $N_2$ dargestellt.
+
+      ![Diagramm mit der Zeit t seit Beginn des Jahres 1951 in Jahren von 0 bis 60 und der Bevölkerungszahl von 0 bis 14 000. Punkte auf dem Graphen von N₂, abgelesen etwa: (0|13 100), (10|12 800), (20|11 700), (30|10 100), (40|8 250), (50|6 500), (60|5 100). Eingezeichnet sind auf dem Graphen die Punkte P bei etwa (12|12 700) und Q bei etwa (52|6 200).](fig:bevoelkerung)
+    prompt: Ordnen Sie den Punkten $P$ und $Q$ jeweils die an der entsprechenden Stelle zutreffende Aussage aus A bis D zu.
+    type: match
+    rows:
+      - $P$
+      - $Q$
+    options:
+      - $N_2'(t) > 0$ und $N_2''(t) > 0$
+      - $N_2'(t) < 0$ und $N_2''(t) > 0$
+      - $N_2'(t) < 0$ und $N_2''(t) < 0$
+      - $N_2'(t) > 0$ und $N_2''(t) < 0$
+    correct: [C, B]
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Tabelle sind die Bevölkerungszahlen von Eisenerz für den Beginn des Jahres 1981 und den Beginn des Jahres 2014 angegeben:
+
+      | Beginn des Jahres … | 1981 | 2014 |
+      |:---|:---:|:---:|
+      | Bevölkerungszahl | 10 068 | 4 524 |
+
+      Die Entwicklung der Bevölkerungszahl soll näherungsweise durch eine Exponentialfunktion $N_3$ beschrieben werden.
+    prompt: Erstellen Sie eine Gleichung derjenigen Exponentialfunktion $N_3$, die die Bevölkerungszahl in Abhängigkeit von der Zeit $t$ in Jahren seit Beginn des Jahres 1981 beschreibt.
+    type: self_assessed
+    solution: |
+      $N_3(t) = N_3(0) \cdot a^t$
+
+      $4\,524 = 10\,068 \cdot a^{33} \quad \Rightarrow \quad a = 0,976...$
+
+      $N_3(t) = 10\,068 \cdot 0,976...^t$
+
+      *oder:*
+
+      $N_3(t) = N_3(0) \cdot e^{-\lambda \cdot t}$
+
+      $4\,524 = 10\,068 \cdot e^{-\lambda \cdot 33} \quad \Rightarrow \quad \lambda = 0,024...$
+
+      $N_3(t) = 10\,068 \cdot e^{-0,024... \cdot t}$
+    topic: "3.5"
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie mithilfe der Funktion $N_3$, welche Bevölkerungszahl für den Beginn des Jahres 2030 zu erwarten ist.
+    type: number
+    sentence: __1__ Personen
+    correct: [3060..3110]
+    solution: |
+      $N_3(49) = 3\,069,5...$
+
+      Gemäß diesem Modell ist für den Beginn des Jahres 2030 eine Bevölkerungszahl von etwa 3 070 Personen zu erwarten.
+    topic: "3.5"
+    suggested: [topic, range]

@@ -1,0 +1,58 @@
+title: Internet
+figures:
+  dichte: {page: 5, box: [136, 235, 485, 373]}
+  loesung-dichte: {from: LO, page: 4, box: [136, 176, 485, 312]}
+items:
+  - id: a1
+    text: Eine Studie besagt, dass die durchschnittliche tägliche Internet-Nutzungsdauer $N$ von Jugendlichen annähernd normalverteilt ist. Der Erwartungswert beträgt 180 Minuten und die Standardabweichung 20 Minuten. Der Graph der zugehörigen Dichtefunktion ist in der nachstehenden Abbildung dargestellt.
+    prompt: |
+      Tragen Sie die fehlenden Zeiten in die dafür vorgesehenen Kästchen ein.
+
+      ![Glockenkurve über einer waagrechten Achse für N in Minuten. Die Achse hat 8 Markierungen in gleichen Abständen, durch die strichlierte senkrechte Linien verlaufen. Der höchste Punkt der Kurve liegt bei der 4. Markierung von links. Bei der 5. Markierung ist auf der Kurve ein Punkt eingezeichnet und mit „Wendepunkt“ beschriftet. Unter der 2. und unter der 4. Markierung steht jeweils ein leeres Kästchen, sonst ist keine Markierung beschriftet.](fig:dichte)
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      rechtes Kästchen: __2__
+    correct: [140, 180]
+    solution: Im linken Kästchen steht 140, im rechten 180.
+    topic: "5.6"
+    suggested: [topic]
+  - id: a2
+    prompt: Veranschaulichen Sie in der obigen Abbildung die Wahrscheinlichkeit, dass für eine zufällig ausgewählte Person der untersuchten Altersgruppe die durchschnittliche tägliche Internet-Nutzungsdauer 200 Minuten oder weniger beträgt.
+    type: self_assessed
+    solution: "![Die Fläche unter der Glockenkurve ist vom linken Rand bis zur senkrechten Linie durch den Wendepunkt bei 200 Minuten grau gefüllt. Im linken Kästchen steht 140, im rechten 180.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: b1
+    text: Selina verbringt 25 % ihrer Internet-Nutzungsdauer mit Spielen. Ein Achtel dieser Spielzeit entfällt dabei auf ein bestimmtes Spiel.
+    prompt: Ermitteln Sie, wie viel Prozent ihrer Internet-Nutzungsdauer Selina für dieses bestimmte Spiel aufwendet.
+    type: number
+    sentence: __1__ %
+    correct: [3..3.13]
+    solution: |
+      $0,25 \cdot \dfrac{1}{8} = 0,03125$
+
+      Sie wendet etwa 3 % ihrer gesamten Internet-Nutzungsdauer für dieses Spiel auf.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Eine Umfrage unter Schülerinnen und Schülern einer Schulklasse über die durchschnittliche tägliche Internet-Nutzungsdauer ergab folgendes Ergebnis (gerundet auf halbe Stunden):
+
+      | durchschnittliche tägliche Internet-Nutzungsdauer pro Person in Stunden | 2,5 | 3,0 | 3,5 | 4,0 | 4,5 | 6,0 | 10,0 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Personen | 3 | 4 | 5 | 2 | 4 | 1 | 1 |
+    prompt: Berechnen Sie das arithmetische Mittel und die Standardabweichung der durchschnittlichen täglichen Internet-Nutzungsdauer pro Person aus den gegebenen Daten.
+    type: number
+    sentence: |
+      arithmetisches Mittel: __1__ h
+      Standardabweichung: __2__ h
+    correct: [3.95, 1.62..1.63 or 1.66..1.67]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      arithmetisches Mittel: $\overline{x} = 3,95$ h
+      Standardabweichung: $s = 1,627...$ h
+
+      *Auch eine Berechnung der Standardabweichung als* $s_{n-1} = 1,669...$ h *ist als richtig zu werten.*
+    topic: "5.2"
+    suggested: [topic, range]

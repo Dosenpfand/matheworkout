@@ -1,0 +1,69 @@
+title: Sitzreihen
+text: |
+  Eine Schule plant eine Theateraufführung im Turnsaal. Der Schulwart hat die Idee, die Zuschauerstühle wie folgt um die Bühne aufzubauen (siehe nachstehende Abbildung).
+
+  ![Plan von oben: Unten in der Mitte liegt die rechteckige Bühne. Darüber liegt der Sektor I, links davon der Sektor II und rechts davon der Sektor III. Jeder Sektor ist ein Viereck, das zur Bühne hin schmäler wird.](fig:sektoren)
+figures:
+  sektoren: {page: 20, box: [203, 184, 420, 294]}
+items:
+  - id: a1
+    text: Im Sektor I stehen in der ersten Sitzreihe 8 Stühle. In jeder folgenden Sitzreihe erhöht sich die Anzahl der Stühle jeweils um 3.
+    prompt: Begründen Sie mathematisch, warum die Anzahlen der Stühle in den jeweiligen Sitzreihen eine arithmetische Folge $a_n$ bilden.
+    type: self_assessed
+    solution: Die Differenz der Anzahlen der Stühle zweier aufeinanderfolgender Sitzreihen ist konstant.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    prompt: Stellen Sie ein rekursives Bildungsgesetz für $a_n$ auf.
+    type: self_assessed
+    solution: $a_1 = 8$ und $a_{n+1} = a_n + 3$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b1
+    text: Im Sektor II stehen in der ersten Sitzreihe 5 Stühle, in jeder folgenden Sitzreihe erhöht sich die Anzahl der Stühle jeweils um 1.
+    prompt: Stellen Sie ein explizites Bildungsgesetz auf, mit dem man die Anzahl der Stühle in der $n$-ten Sitzreihe berechnen kann.
+    type: self_assessed
+    solution: |
+      $a_n = 5 + (n - 1) \cdot 1$
+      $a_n = 4 + n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    text: Die Gesamtanzahl der Stühle in den ersten $n$ Sitzreihen des Sektors II ist $\dfrac{(9 + n) \cdot n}{2}$.
+    prompt: Berechnen Sie, aus wie vielen Sitzreihen der Sektor II besteht, wenn 126 Stühle für diesen Sektor verwendet werden.
+    type: number
+    sentence: __1__ Sitzreihen
+    correct: [12]
+    solution: |
+      $126 = \dfrac{(9 + n) \cdot n}{2}$
+      $n^2 + 9 \cdot n - 252 = 0$
+
+      Lösung mittels Technologieeinsatz:
+      $n_1 = 12$ (und $n_2 = -21$)
+
+      Der Sektor II besteht aus 12 Sitzreihen.
+    topic: "2.9"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Für den Sektor III ist eine Sitzordnung vorgesehen, bei der die Anzahl der Stühle in der $n$-ten Sitzreihe durch folgendes explizites Bildungsgesetz beschrieben wird:
+
+      $a_n = 5 + (n - 1) \cdot 4$
+    prompt: Interpretieren Sie die Bedeutung der Zahlen 5 und 4 im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: |
+      5 … Anzahl der Stühle in der ersten Sitzreihe
+      4 … in jeder folgenden Sitzreihe erhöht sich die Anzahl der Stühle jeweils um 4
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie, wie viele Stühle in der 7. Sitzreihe stehen.
+    type: number
+    sentence: __1__ Stühle
+    correct: [29]
+    solution: |
+      $a_7 = 5 + (7 - 1) \cdot 4 = 29$
+
+      Es stehen 29 Stühle in der 7. Sitzreihe.
+    topic: B_P_3.2
+    suggested: [topic]

@@ -1,0 +1,107 @@
+title: Erfassen der Geschwindigkeit
+text: Auf einer Teststrecke werden Messungen durchgeführt.
+figures:
+  geschwindigkeit: {page: 7, box: [190, 112, 436, 304]}
+items:
+  - id: a1
+    text: |
+      Die Teststrecke beginnt bei einem Stoppschild. Die Messergebnisse für ein Auto auf dieser Strecke sind in folgender Tabelle angegeben:
+
+      | | am Stoppschild | Messung 1 | Messung 2 |
+      |:---|:---:|:---:|:---:|
+      | Zeit $t$ in min | 0 | 1 | 2,5 |
+      | zurückgelegter Weg $s_1(t)$ in km | 0 | 1 | 3 |
+
+      Der zurückgelegte Weg soll in Abhängigkeit von der Zeit $t$ im Zeitintervall $[0; 2,5]$ durch eine Polynomfunktion $s_1$ mit $s_1(t) = a \cdot t^2 + b \cdot t + c$ beschrieben werden.
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der Funktion $s_1$.
+    type: self_assessed
+    solution: |
+      $s_1(0) = 0$
+      $s_1(1) = 1$
+      $s_1(2,5) = 3$
+
+      *oder:*
+
+      $0 = a \cdot 0^2 + b \cdot 0 + c$
+      $1 = a \cdot 1^2 + b \cdot 1 + c$
+      $3 = a \cdot 2,5^2 + b \cdot 2,5 + c$
+    topic: "2.8"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie diese Koeffizienten.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [0.13..0.134, 0.86..0.87, 0]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $a = \dfrac{2}{15}$
+      $b = \dfrac{13}{15}$
+      $c = 0$
+    topic: "2.8"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der zurückgelegte Weg eines anderen Autos kann näherungsweise durch die Funktion $s_2$ beschrieben werden:
+
+      $s_2(t) = -\dfrac{1}{3} \cdot t^3 + 2 \cdot t^2 + \dfrac{1}{3} \cdot t \quad$ mit $\quad 0 \leq t \leq 3$
+
+      $t$ … Zeit in min
+      $s_2(t)$ … zurückgelegter Weg zur Zeit $t$ in km
+    prompt: Überprüfen Sie nachweislich, ob die Geschwindigkeit dieses Autos zu Beginn des angegebenen Zeitintervalls null ist.
+    type: self_assessed
+    solution: |
+      $v_2(t) = s_2'(t) = -t^2 + 4 \cdot t + \dfrac{1}{3}$
+
+      $v_2(0) = \dfrac{1}{3} \neq 0$
+
+      Das Auto hatte zu Beginn des angegebenen Zeitintervalls eine Geschwindigkeit ungleich 0.
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, nach welcher Zeit $t_0$ die Beschleunigung des Autos im angegebenen Zeitintervall null ist.
+    type: number
+    sentence: $t_0 =$ __1__ min
+    correct: [2]
+    solution: |
+      $a_2(t) = s_2''(t) = -2 \cdot t + 4$
+
+      $a_2(t_0) = 0 \quad \Rightarrow \quad t_0 = 2$
+    topic: "4.2"
+    suggested: [topic]
+  - id: b3
+    prompt: Zeigen Sie, dass die Geschwindigkeit zu dieser Zeit $t_0$ maximal ist.
+    type: self_assessed
+    solution: |
+      An der Stelle $t_0 = 2$ gilt:
+
+      $v_2'(2) = a_2(2) = 0$
+
+      $v_2''(2) = a_2'(2) = -2 < 0$
+
+      Daraus folgt, dass die Geschwindigkeit zur Zeit $t_0$ maximal ist.
+      *Eine Überprüfung der Randstellen ist für die Punktevergabe nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Geschwindigkeit eines anderen Autos kann im Zeitintervall $[0; 3]$ näherungsweise durch die Funktion $v_3$ beschrieben werden. Der Graph dieser Funktion $v_3$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Diagramm mit der Zeit in s von 0 bis 3 und der Geschwindigkeit in m/s von 0 bis 25. Der Graph von v₃ besteht aus zwei Strecken: Die erste verläuft waagrecht vom Punkt (0|15) zum Punkt (1|15), die zweite geradlinig vom Punkt (1|15) über den Punkt (2|20) zum Punkt (3|25).](fig:geschwindigkeit)
+    prompt: Erstellen Sie eine Gleichung der zugehörigen Weg-Zeit-Funktion $s_3$ im Zeitintervall $[1; 3]$ mit $s_3(1) = 15$.
+    type: self_assessed
+    solution: |
+      $v_3(t) = 5 \cdot t + 10 \quad$ mit $\quad 1 \leq t \leq 3$
+
+      Integrieren ergibt:
+      $s_3(t) = \dfrac{5}{2} \cdot t^2 + 10 \cdot t + C$
+
+      Wegen $s_3(1) = 15$ gilt:
+      $s_3(t) = \dfrac{5}{2} \cdot t^2 + 10 \cdot t + \dfrac{5}{2} \quad$ mit $\quad 1 \leq t \leq 3$
+
+      $t$ … Zeit in s
+      $s_3(t)$ … zurückgelegter Weg zur Zeit $t$ in m
+    topic: "4.5"
+    suggested: [topic]

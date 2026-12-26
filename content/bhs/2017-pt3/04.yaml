@@ -1,0 +1,93 @@
+title: Fußball
+text: Jedes Wochenende fiebern tausende Zuschauer/innen in den Stadien bei den Spielen der Fußball-Bundesliga mit ihren Mannschaften mit.
+figures:
+  tor: {page: 11, box: [134, 240, 487, 448]}
+items:
+  - id: a1
+    text: |
+      Um nach der Hälfte der Spiele einer Fußballsaison in der österreichischen Bundesliga die voraussichtliche Punktezahl einer Mannschaft am Saisonende schätzen zu können, wurde folgende Formel entwickelt:
+
+      $P = \dfrac{T^{1,32}}{T^{1,32} + G^{1,32}} \cdot 36 \cdot 2,753$
+
+      $T$ … geschossene Tore in der ersten Saisonhälfte
+      $G$ … erhaltene Tore (Gegentore) in der ersten Saisonhälfte
+      $P$ … voraussichtliche Punktezahl am Saisonende
+
+      *Sturm Graz* hat in der Saison 2013/14 in der ersten Saisonhälfte 25 Tore geschossen und 30 Tore erhalten.
+      Ein Fan will mit der angegebenen Formel die Punktezahl von *Sturm Graz* am Saisonende schätzen und tippt das Folgende in den Taschenrechner ein:
+
+      $25^{1,32} : 25^{1,32} + 30^{1,32} \cdot 36 \cdot 2,753 = 8\,829,9...$
+    prompt: Beschreiben Sie, welcher Fehler dabei gemacht wurde.
+    type: self_assessed
+    solution: Der Ausdruck $25^{1,32} + 30^{1,32}$ wurde nicht eingeklammert.
+    topic: "2.1"
+    suggested: [topic]
+  - id: a2
+    text: "*Sturm Graz* erreichte in der Saison 2013/14 in der ersten Saisonhälfte 19 Punkte und bis zum Saisonende insgesamt 48 Punkte."
+    prompt: Überprüfen Sie nachweislich, ob die Punktezahl, die man mit der obigen Formel erhält, in diesem Fall den tatsächlichen Punktestand am Saisonende besser annähert als eine Verdoppelung der Punkte in der ersten Saisonhälfte.
+    type: self_assessed
+    solution: |
+      Berechnung mithilfe der Formel:
+      $25^{1,32} : (25^{1,32} + 30^{1,32}) \cdot 36 \cdot 2,753 = 43,6... \approx 44$
+
+      Verdoppelung der Punkte nach der ersten Saisonhälfte: $19 \cdot 2 = 38$
+
+      Die Zahl, die mit der Formel berechnet wurde, ist näher an der tatsächlichen Punkteanzahl als die Verdoppelung der Punkte in der ersten Saisonhälfte.
+    topic: "2.6"
+    suggested: [topic]
+  - id: a3
+    text: In der Formel zur Berechnung der voraussichtlichen Punktezahl einer Mannschaft am Saisonende kommt der Ausdruck $T^{1,32}$ vor.
+    prompt: Kreuzen Sie denjenigen Ausdruck an, der zu diesem Ausdruck äquivalent (gleichwertig) ist.
+    type: choice
+    pick: 1
+    options:
+      - $T^{\frac{1}{32}}$
+      - $\sqrt[132]{T}$
+      - $\sqrt[100]{T^{132}}$
+      - $\dfrac{1}{1,32^T}$
+      - $\dfrac{1}{T^{32}}$
+    correct: [3]
+    topic: "2.2"
+    suggested: [topic]
+  - id: b1
+    text: Eine bestimmte Mannschaft verwandelt 80 % der Elfmeter (d. h. erzielt dabei ein Tor).
+    prompt: Berechnen Sie unter der Annahme einer Binomialverteilung die Wahrscheinlichkeit, dass die Mannschaft genau 4 von 5 Elfmetern verwandelt.
+    type: number
+    sentence: __1__
+    correct: [0.4..0.41]
+    solution: |
+      $n = 5$ und $p = 0,8$
+      $X$ … Anzahl der verwandelten Elfmeter
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X = 4) = 0,4096$
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Ein Fußballer steht am Elfmeterpunkt $E$ und schießt den Ball unter einem Höhenwinkel von $\alpha = 5°$ ab. Der Ball (vereinfacht als punktförmig angenommen) überfliegt die Torlinie im Punkt $P$. Aufgrund der hohen Geschwindigkeit des Balls kann seine Flugbahn bis zum Punkt $P$ näherungsweise als geradlinig angenommen werden.
+
+      Folgende Entfernungen sind bekannt: $\overline{AB} = 3$ m und $\overline{BE} = 11$ m.
+
+      ![Räumliche Skizze eines Tors, das auf der waagrechten Torlinie steht. Auf der Torlinie liegen im Tor die Punkte A und rechts davon B. Der Punkt P liegt im Tor senkrecht über A. Der Punkt E liegt auf dem Spielfeld vor dem Tor. Von E verläuft eine durchgezogene Strecke zu P; strichliert sind die Strecken EA, EB und AP. Bei A ist zwischen AP und AE ein rechter Winkel eingezeichnet, bei B zwischen BA und BE ebenso. Der Winkel α liegt bei E zwischen den Strecken EA und EP.](fig:tor)
+    prompt: Berechnen Sie die Länge $\overline{EP}$.
+    type: number
+    sentence: $\overline{EP} =$ __1__ m
+    correct: [11.44..11.45]
+    solution: |
+      $\overline{AE}\colon \sqrt{3^2 + 11^2} = \sqrt{130}$
+
+      $\overline{EP}\colon \cos(\alpha) = \dfrac{\overline{AE}}{\overline{EP}} \quad \Rightarrow \quad \overline{EP} = \dfrac{\sqrt{130}}{\cos(5°)} = 11,445...$
+
+      $\overline{EP} \approx 11,45$ m
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: c2
+    text: Der Ball erreicht 0,4 Sekunden nach dem Abschuss im Punkt $E$ den Punkt $P$.
+    prompt: Berechnen Sie die mittlere Geschwindigkeit des Balls in km/h.
+    type: number
+    sentence: __1__ km/h
+    correct: [102.9..103.1]
+    solution: $\dfrac{11,44...\text{ m}}{0,4\text{ s}} = 28,61...\,\dfrac{\text{m}}{\text{s}} \approx 103\,\dfrac{\text{km}}{\text{h}}$
+    topic: "4.2"
+    suggested: [topic, range]

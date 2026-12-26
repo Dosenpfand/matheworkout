@@ -1,0 +1,57 @@
+title: Der Genfer See
+figures:
+  durchflussrate: {page: 13, box: [75, 141, 563, 357]}
+items:
+  - id: a1
+    text: |
+      Der *Jet d'eau* ist ein Springbrunnen im Genfer See. Die Wasserfontäne des Springbrunnens erreicht eine maximale Höhe von 140 Metern.
+
+      In einem vereinfachten Modell kann die Höhe eines Wasserteilchens über der Wasseroberfläche in Abhängigkeit von der Zeit durch die Funktion $h$ beschrieben werden:
+
+      $h(t) = -4,9 \cdot t^2 + 55,6 \cdot t \quad$ mit $\quad t \geq 0$
+
+      $t$ … Zeit nach dem Austritt eines Wasserteilchens in s
+      $h(t)$ … Höhe des Wasserteilchens über der Wasseroberfläche zur Zeit $t$ in m
+
+      In diesem Modell wird der Luftwiderstand nicht berücksichtigt. Daher weicht die mithilfe der Modellfunktion $h$ ermittelte maximale Höhe deutlich von der angegebenen maximalen Höhe ab.
+    prompt: Berechnen Sie, um wie viel Prozent die mithilfe der Modellfunktion $h$ ermittelte maximale Höhe über der angegebenen maximalen Höhe von 140 Metern liegt.
+    type: number
+    sentence: um __1__ %
+    correct: [12.6..13]
+    solution: |
+      $h'(t_\text{max}) = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_\text{max} = 5,673...$
+      $h(t_\text{max}) = 157,72...$
+
+      prozentueller Unterschied zur angegebenen maximalen Höhe:
+      $\dfrac{157,72... - 140}{140} = 0,1265... \approx 12,7\,\%$
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Der Genfer See wird durch mehrere Flüsse gespeist. Der Wasserstand des Sees wird beim Abfluss reguliert.
+
+      Die nachstehende Grafik zeigt den Verlauf der Durchflussrate des Wassers beim Abfluss innerhalb von 48 Stunden.
+
+      ![Diagramm mit der Zeit t in h von 0 bis 48 und der Durchflussrate f(t) in m³/h von 0 bis 32,4 · 10⁵. Punkte auf dem Graphen von f, abgelesen etwa: (0|3,8 · 10⁵), (3|2 · 10⁵), (6|3,6 · 10⁵), (11|10,8 · 10⁵), (16|20 · 10⁵), (22|28,8 · 10⁵), (28|32,7 · 10⁵), (36|28,5 · 10⁵), (42|21,5 · 10⁵), (48|17,4 · 10⁵).](fig:durchflussrate)
+    prompt: Beschreiben Sie unter Angabe der entsprechenden Einheit, was mit dem Ausdruck $\displaystyle\int_0^{48} f(t) \, \mathrm{d}t$ im gegebenen Sachzusammenhang berechnet wird.
+    type: self_assessed
+    solution: Mit dem Ausdruck wird die gesamte Wassermenge in m³ berechnet, die innerhalb dieser 48 Stunden den See durch den Abfluss verlassen hat.
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    text: Die Funktion $F$ ist eine Stammfunktion der in der obigen Grafik dargestellten Funktion $f$.
+    prompt: Kreuzen Sie die für $F$ zutreffende Aussage an.
+    type: choice
+    pick: 1
+    options:
+      - $F$ hat die Stelle mit dem größten Anstieg im Intervall $[14; 18]$.
+      - $F$ hat eine Maximumstelle im Intervall $[26; 30]$.
+      - $F$ ist monoton fallend im Intervall $[32; 44]$.
+      - $F$ ist monoton steigend im Intervall $[4; 26]$.
+      - $F$ ist im Intervall $[0; 16]$ positiv gekrümmt (linksgekrümmt).
+    correct: [4]
+    topic: "4.5"
+    suggested: [topic]

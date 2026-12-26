@@ -1,0 +1,68 @@
+title: Fundamentale Wechselwirkungen
+figures:
+  graph-a: {page: 14, box: [376, 340, 531, 462]}
+  graph-b: {page: 14, box: [376, 467, 531, 589]}
+  graph-c: {page: 14, box: [376, 594, 531, 716]}
+  graph-d: {page: 14, box: [376, 721, 531, 843]}
+  kraefte: {page: 15, box: [187, 361, 434, 563]}
+  loesung-kraefte: {from: LO, page: 11, box: [186, 219, 434, 420]}
+items:
+  - id: a1
+    text: |
+      Mithilfe des Gravitationsgesetzes kann man den Betrag $F$ der Gravitationskraft zwischen 2 Körpern berechnen:
+
+      $F = G \cdot \dfrac{m_1 \cdot m_2}{r^2}$
+
+      $F$ … Betrag der Gravitationskraft
+      $m_1$ … Masse des 1. Körpers
+      $m_2$ … Masse des 2. Körpers
+      $G$ … Gravitationskonstante $(G > 0)$
+      $r$ … Abstand der beiden Körper
+    prompt: Ordnen Sie den beiden Abhängigkeiten jeweils die zutreffende Grafik aus A bis D zu.
+    type: match
+    rows:
+      - Betrag $F$ der Gravitationskraft abhängig vom Abstand $r$ ($m_1$ und $m_2$ konstant)
+      - Betrag $F$ der Gravitationskraft abhängig von der Masse $m_1$ ($m_2$ und $r$ konstant)
+    options:
+      - "![Der Graph von F beginnt weit oben nahe der senkrechten Achse, fällt zuerst steil und dann immer flacher und nähert sich der waagrechten Achse.](fig:graph-a)"
+      - "![Der Graph von F ist eine Strecke, die im Ursprung beginnt und steigt.](fig:graph-b)"
+      - "![Der Graph von F ist eine Strecke, die oben auf der senkrechten Achse beginnt und bis zur waagrechten Achse fällt.](fig:graph-c)"
+      - "![Der Graph von F beginnt im Ursprung und steigt bogenförmig, zuerst steil und dann immer flacher.](fig:graph-d)"
+    correct: [A, B]
+    topic: "3.3"
+    suggested: [topic]
+  - id: b1
+    text: Die „elektromagnetische Wechselwirkung“ ist 10 000-Milliarden-mal so groß wie die „schwache Wechselwirkung“.
+    prompt: |
+      Ergänzen Sie in der nachstehenden Tabelle die fehlende Hochzahl für die „schwache Wechselwirkung“.
+
+      | Wechselwirkung | Stärke |
+      |:---|:---:|
+      | elektromagnetische Wechselwirkung | $1$ |
+      | schwache Wechselwirkung | $10^{\boxed{\phantom{mm}}}$ |
+      | Gravitation | $10^{-39}$ |
+    type: number
+    sentence: "Hochzahl: __1__"
+    correct: [-13]
+    solution: "Stärke der „schwachen Wechselwirkung“: $10^{-13}$"
+    topic: "1.3"
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie, um welchen Faktor die „schwache Wechselwirkung“ stärker als die Gravitation ist.
+    type: self_assessed
+    solution: |
+      $\dfrac{10^{-13}}{10^{-39}} = 10^{26}$
+
+      Die „schwache Wechselwirkung“ ist um den Faktor $10^{26}$ stärker als die Gravitation.
+    topic: "1.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Grafik sind 2 Kräfte, die auf ein Teilchen im Punkt $E$ wirken, dargestellt.
+
+      ![Raster aus quadratischen Kästchen. Vom Punkt E gehen zwei Pfeile aus: F₁ führt 4 Kästchen nach links und 1 Kästchen nach oben, F₂ führt 3 Kästchen nach rechts und 2 Kästchen nach oben.](fig:kraefte)
+    prompt: Zeichnen Sie die Gesamtkraft, die sich aus der Summe der beiden Kräfte $\vec{F}_1$ und $\vec{F}_2$ ergibt, ausgehend vom Punkt $E$ in der obigen Grafik ein.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist die Gesamtkraft als Pfeil von E aus, 1 Kästchen nach links und 3 Kästchen nach oben. Eine dünne Hilfslinie, parallel zu F₂, verbindet die Spitze von F₁ mit der Spitze der Gesamtkraft.](fig:loesung-kraefte)"
+    topic: B_P_2.1
+    suggested: [topic]
