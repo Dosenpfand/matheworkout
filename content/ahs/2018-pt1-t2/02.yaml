@@ -1,0 +1,115 @@
+title: Hopfen
+text: |
+  Hopfen ist eine schnell wachsende Kletterpflanze. Die Modellfunktion $h\colon \mathbb{R}_0^+ \to \mathbb{R}^+$ mit $h(t) = \dfrac{a}{1 + b \cdot e^{k \cdot t}}$ mit $a, b \in \mathbb{R}^+$, $k \in \mathbb{R}^-$ gibt näherungsweise die Pflanzenhöhe einer bestimmten Hopfensorte zum Zeitpunkt $t$ an, wobei $h(t)$ in Metern und $t$ in Wochen angegeben wird.
+
+  In der nachstehenden Tabelle sind die gemessenen Höhen einer Hopfenpflanze ab Anfang April ($t = 0$) zusammengefasst.
+
+  | Zeit (in Wochen) | 0 | 2 | 4 | 6 | 8 | 10 | 12 |
+  |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+  | Höhe (in m) | 0,6 | 1,2 | 2,3 | 4,2 | 5,9 | 7,0 | 7,6 |
+
+  Anhand dieser Messwerte wurden für die Modellfunktion $h$ die Parameterwerte $a = 8$, $b = 15$ und $k = -0,46$ ermittelt.
+figures:
+  achsen: {page: 6, box: [170, 638, 455, 806]}
+  loesung: {from: LO, page: 4, box: [180, 525, 465, 690]}
+items:
+  - id: a1
+    prompt: Geben Sie unter Verwendung der Modellfunktion $h$ einen Ausdruck an, mit dem berechnet werden kann, um wie viele Meter die Hopfenpflanze im Zeitintervall $[0;\ t_1]$ gewachsen ist!
+    type: self_assessed
+    solution: |
+      möglicher Ausdruck: $h(t_1) - h(0)$
+
+      *Andere korrekte Ausdrücke sind ebenfalls als richtig zu werten.*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie unter Verwendung der Modellfunktion $h$ mithilfe Ihres Ausdrucks, wie viele Meter die Pflanze in den ersten 10 Wochen gewachsen ist, und geben Sie die prozentuelle Abweichung vom tatsächlich gemessenen Wert an!
+    type: number
+    sentence: |
+      Die Pflanze ist um ca. __1__ m gewachsen.
+      prozentuelle Abweichung: __2__ %
+    correct: [6.4..6.5, 0.78..1 or 1.56..1.6]
+    solution: |
+      $h(10) - h(0) \approx 6,45$
+      Die Pflanze ist in den ersten 10 Wochen um ca. 6,45 m gewachsen.
+      Die mit der Modellfunktion $h$ berechnete Zunahme der Höhe der Pflanze im Zeitintervall $[0;\ 10]$ ist um ca. 0,8 % größer als die in diesem Zeitintervall tatsächlich beobachtete Zunahme (6,4 m).
+
+      *Toleranzintervall für den Wert: [6,4 m; 6,5 m]*
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: b1
+    text: Wird das Wachstum der Pflanze mithilfe der Funktion $h$ modelliert, gibt es einen Zeitpunkt $t_2$, zu dem sie am schnellsten wächst.
+    prompt: Geben Sie eine Gleichung an, mit der dieser Zeitpunkt berechnet werden kann, und ermitteln Sie diesen Zeitpunkt!
+    type: self_assessed
+    solution: |
+      Mögliche Gleichung:
+      $h''(t) = 0 \Rightarrow t_2$
+
+      $t_2 \approx 5,9$ Wochen
+
+      *Die Einheit „Wochen“ muss nicht angeführt sein.*
+      *Toleranzintervall: [5,4 Wochen; 6,3 Wochen]*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Berechnen Sie die zugehörige maximale Wachstumsgeschwindigkeit und skizzieren Sie im nachstehenden Koordinatensystem unter Berücksichtigung des von Ihnen ermittelten Maximums den Verlauf des Graphen derjenigen Funktion $g$, die basierend auf der Modellfunktion $h$ die Wachstumsgeschwindigkeit der Hopfenpflanze in Abhängigkeit von $t$ beschreibt!
+
+      ![Leeres Koordinatensystem mit Gitter, waagrecht t in Wochen von 0 bis 12, senkrecht g(t) in Metern pro Woche von 0 bis 3.](fig:achsen)
+    type: self_assessed
+    solution: |
+      $h'(t_2) \approx 0,92$
+      Die maximale Wachstumsgeschwindigkeit beträgt ca. 0,92 Meter pro Woche.
+
+      ![Glockenförmiger Graph von g: Er beginnt bei etwa (0|0,2), steigt bis zum Hochpunkt bei etwa (5,9|0,9) und fällt danach bis etwa (12|0,2).](fig:loesung)
+
+      *Die Einheit „Meter pro Woche“ muss nicht angeführt sein.*
+      *Toleranzintervall: [0,90 Meter pro Woche; 1 Meter pro Woche]*
+    topic: AN 3.2
+    suggested: [topic]
+  - id: c1
+    prompt: |
+      Ermitteln Sie eine lineare Funktion $h_1$, deren Werte bei $t = 0$ und $t = 12$ mit den gemessenen Höhen aus der angegebenen Tabelle übereinstimmen, und interpretieren Sie die Steigung dieser linearen Funktion im gegebenen Kontext!
+
+      $h_1(t) =$ ?
+    type: self_assessed
+    solution: |
+      Mögliche Funktionsgleichung von $h_1$:
+      $h_1(t) = 0,58\dot{3} \cdot t + 0,6$
+
+      Mögliche Interpretation:
+      Die Pflanze wächst in den ersten 12 Wochen durchschnittlich um ca. 58 cm pro Woche.
+
+      *Die Interpretation muss korrekte Einheiten verwenden. Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+      *Toleranzintervall für die Steigung: $[0,58;\ 0,59]$*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: c2
+    prompt: Begründen Sie anhand des Verlaufs der Graphen von $h$ und $h_1$, warum es mindestens zwei Zeitpunkte gibt, in denen die Wachstumsgeschwindigkeit der Pflanze denselben Wert hat wie die Steigung von $h_1$!
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      Die Steigung von $h$ ist anfangs kleiner als jene von $h_1$, dann größer und dann wieder kleiner. Es gibt daher mindestens zwei Zeitpunkte, in denen sie gleich ist.
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: d1
+    text: Für größer werdende $t$ nähert sich $h(t)$ einem Wert an, der als $h_\text{max}$ bezeichnet wird.
+    prompt: Weisen Sie anhand der gegebenen Funktionsgleichung der Modellfunktion $h$ rechnerisch nach, dass der Parameter $k$ (mit $k < 0$) keinen Einfluss auf $h_\text{max}$ hat, und geben Sie $h_\text{max}$ an!
+    type: self_assessed
+    solution: |
+      Möglicher Nachweis:
+      Für alle $k < 0$ gilt: $\displaystyle\lim_{t \to \infty} e^{k \cdot t} = 0 \Rightarrow \lim_{t \to \infty} h(t) = \dfrac{a}{1 + b \cdot 0} = a$, also ist $h_\text{max}$ unabhängig von $k$.
+      $h_\text{max} = a$
+
+      *Andere korrekte rechnerische Nachweise sind ebenfalls als richtig zu werten.*
+    topic: FA 1.5
+    suggested: [topic]
+  - id: d2
+    text: Günstige Witterungsverhältnisse können dazu führen, dass die Hopfenpflanze schneller und höher wächst, d. h., dass sie sich früher einem größeren Wert von $h_\text{max}$ annähert.
+    prompt: Geben Sie für ein derartiges Pflanzenwachstum an, wie $a$ und $k$ verändert werden müssen!
+    type: self_assessed
+    solution: Für das beschriebene Pflanzenwachstum muss $a$ vergrößert und $k$ verkleinert werden.
+    topic: FA 5.3
+    suggested: [topic]

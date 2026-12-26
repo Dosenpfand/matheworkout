@@ -1,0 +1,56 @@
+title: Eigenschaften einer Polynomfunktion dritten Grades
+text: Gegeben ist eine Polynomfunktion dritten Grades $f$ mit der Funktionsgleichung $f(x) = a \cdot x^3 + b \cdot x$, wobei die Koeffizienten $a, b \in \mathbb{R} \setminus \{0\}$ sind.
+figures:
+  achsen: {page: 5, box: [160, 401, 458, 816]}
+  loesung: {from: LO, page: 3, box: [170, 294, 468, 708]}
+items:
+  - id: a1
+    prompt: Begründen Sie, warum die Funktion $f$ genau drei verschiedene reelle Nullstellen hat, wenn die Koeffizienten $a$ und $b$ unterschiedliche Vorzeichen haben!
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      Berechnung der Nullstellen: $a \cdot x^3 + b \cdot x = x \cdot (a \cdot x^2 + b) = 0$
+      Eine Nullstelle ist daher $x_1 = 0$.
+      Berechnung weiterer Nullstellen: $a \cdot x^2 + b = 0 \Rightarrow x^2 = -\dfrac{b}{a}$
+      Wenn die Koeffizienten $a$ und $b$ unterschiedliche Vorzeichen haben, dann gilt: $-\dfrac{b}{a} > 0$.
+      Damit hat diese Gleichung zwei verschiedene reelle Lösungen und die Funktion $f$ hat insgesamt drei verschiedene Nullstellen.
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: FA 4.4
+    suggested: [topic]
+  - id: a2
+    prompt: Die Steigung der Tangente an den Graphen von $f$ an der Stelle $x = 0$ entspricht dem Wert des Koeffizienten $b$. Begründen Sie, warum diese Aussage wahr ist!
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      Der Wert der Steigung der Tangente an den Graphen von $f$ an einer Stelle $x$ entspricht dem Wert $f'(x)$.
+      $f'(x) = 3 \cdot a \cdot x^2 + b \Rightarrow f'(0) = b$
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: AN 2.1
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie eine Beziehung zwischen den Koeffizienten $a$ und $b$ an, sodass $\displaystyle\int_0^1 f(x)\,\mathrm{d}x = 0$ gilt!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $\displaystyle\int_0^1 (a \cdot x^3 + b \cdot x)\,\mathrm{d}x = \left.\left(a \cdot \dfrac{x^4}{4} + b \cdot \dfrac{x^2}{2}\right)\right|_0^1 = 0 \Rightarrow a = -2 \cdot b$
+    topic: AN 4.2
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Begründen Sie, warum aus der Annahme $\displaystyle\int_0^1 f(x)\,\mathrm{d}x = 0$ folgt, dass $f$ eine Nullstelle im Intervall $(0;\ 1)$ hat, und skizzieren Sie einen möglichen Graphen einer solchen Funktion $f$ im nachstehenden Koordinatensystem!
+
+      ![Leeres Koordinatensystem mit Gitter, x von −2 bis 2, senkrecht f(x) von −4 bis 2.](fig:achsen)
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      Das bestimmte Integral liefert die Summe der orientierten Flächeninhalte, die vom Graphen von $f$ und von der $x$-Achse begrenzt werden. Hätte $f$ keine Nullstelle im Intervall $(0;\ 1)$, dann würde der Graph von $f$ in diesem Intervall entweder zur Gänze oberhalb der $x$-Achse (mit $f(x) > 0$ für alle $x \in (0;\ 1)$) oder zur Gänze unterhalb der $x$-Achse (mit $f(x) < 0$ für alle $x \in (0;\ 1)$) verlaufen. Somit wäre das bestimmte Integral von $f$ im Intervall $(0;\ 1)$ entweder größer oder kleiner null, aber keinesfalls gleich null.
+
+      Möglicher Graph von $f$:
+
+      ![Der Graph von f kommt von links oben, schneidet die x-Achse bei etwa −0,7, hat einen Tiefpunkt bei etwa (−0,4|−0,8), verläuft durch (0|0), hat einen Hochpunkt bei etwa (0,4|0,8), schneidet die x-Achse bei etwa 0,7 und fällt durch (1|−3) steil weiter. Zwischen 0 und 1 sind das Flächenstück oberhalb und das Flächenstück unterhalb der x-Achse grau gefüllt.](fig:loesung)
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]

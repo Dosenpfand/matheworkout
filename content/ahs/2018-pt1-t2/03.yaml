@@ -1,0 +1,93 @@
+title: Abstandsmessung
+text: |
+  Im Rahmen der polizeilichen Kontrollmaßnahmen des öffentlichen Verkehrs werden Abstandsmessungen vorgenommen. Im Folgenden beschreibt der Begriff *Abstand* eine Streckenlänge und der Begriff *Tiefenabstand* eine Zeitspanne.
+
+  Beträgt der Abstand zwischen dem hinteren Ende des voranfahrenden Fahrzeugs und dem vorderen Ende des nachfahrenden Fahrzeugs $\Delta s$ Meter, so versteht man unter dem Tiefenabstand diejenige Zeit $t$ in Sekunden, in der das nachfahrende Fahrzeug die Strecke der Länge $\Delta s$ zurücklegt.
+
+  Nachstehend sind Tiefenabstände, die im Rahmen einer Schwerpunktkontrolle von $1\,000$ Fahrzeugen ermittelt wurden, in einem Kastenschaubild (Boxplot) dargestellt. Alle kontrollierten Fahrzeuge waren mit einer Geschwindigkeit von ca. 130 km/h unterwegs.
+
+  ![Kastenschaubild, Tiefenabstand in Sekunden, Skala von 0 bis 3 mit Hilfslinien im Abstand 0,1. Der Kasten reicht von 0,9 bis 2,1, der senkrechte Strich im Kasten liegt bei 1,2. Die Linien links und rechts des Kastens enden bei 0,3 und 2,7.](fig:boxplot)
+figures:
+  boxplot: {page: 8, box: [125, 336, 505, 445]}
+  achsen: {page: 9, box: [160, 335, 465, 586]}
+  loesung: {from: LO, page: 7, box: [170, 102, 475, 352]}
+items:
+  - id: a1
+    prompt: Geben Sie das erste Quartil $q_1$ und das dritte Quartil $q_3$ der Tiefenabstände an und deuten Sie den Bereich von $q_1$ bis $q_3$ im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      $q_1 = 0,9$
+      $q_3 = 2,1$
+      Etwa die Hälfte der kontrollierten Fahrzeuge halten einen Tiefenabstand von mindestens 0,9 Sekunden und höchstens 2,1 Sekunden ein.
+    topic: WS 1.1
+    suggested: [topic]
+  - id: a2
+    text: Nach den Erfahrungswerten eines österreichischen Autofahrerclubs halten ungefähr drei Viertel der Kraftfahrer/innen bei einer mittleren Fahrgeschwindigkeit von ca. 130 km/h einen Abstand von mindestens 30 Metern zum voranfahrenden Fahrzeug ein.
+    prompt: Geben Sie an, ob die im Kastenschaubild dargestellten Daten in etwa diese Erfahrungswerte bestätigen oder nicht, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Die im Kastenschaubild dargestellten Daten bestätigen in etwa diese Erfahrungswerte.
+
+      Mögliche Begründung:
+      $130\ \text{km/h} = 36,\dot{1}\ \text{m/s}$
+      $36,\dot{1}\ \text{m/s} \cdot 0,9\ \text{s} = 32,5\ \text{m} \Rightarrow$ Mindestens drei Viertel der Kraftfahrer/innen halten einen Abstand von 30 m und mehr ein.
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: WS 1.1
+    suggested: [topic]
+  - id: b1
+    text: Einer üblichen Faustregel zufolge wird auf Autobahnen generell ein Tiefenabstand von mindestens zwei Sekunden empfohlen. Jemand behauptet, dass aus dem dargestellten Kastenschaubild ablesbar ist, dass mindestens 20 % der Kraftfahrer/innen diesen Tiefenabstand eingehalten haben.
+    prompt: Geben Sie einen größeren Prozentsatz an, der aus dem Kastenschaubild mit Sicherheit abgelesen werden kann, und begründen Sie Ihre Wahl!
+    type: self_assessed
+    solution: |
+      ein möglicher größerer Prozentsatz: 25 %
+
+      Mögliche Begründung:
+      Der Tiefenabstand von zwei Sekunden liegt zwischen dem Median und dem dritten Quartil.
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: (20 %; 25 %]*
+    topic: WS 1.1
+    suggested: [topic]
+  - id: b2
+    text: Nehmen Sie den von Ihnen ermittelten Prozentsatz als Wahrscheinlichkeit an, dass der empfohlene Tiefenabstand eingehalten wird.
+    prompt: Geben Sie an, wie hoch die Wahrscheinlichkeit ist, dass bei zehn zufällig und unabhängig voneinander ausgewählten Messungen dieser Schwerpunktkontrolle zumindest sechs Mal der empfohlene Tiefenabstand von mindestens zwei Sekunden eingehalten wurde!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      Zufallsvariable $X$ = Anzahl der Kraftfahrlenker/innen, die den empfohlenen Mindestabstand eingehalten haben
+
+      $p = 0,25$ … Wahrscheinlichkeit, dass der empfohlene Mindestabstand eingehalten wurde
+      $n = 10$ … Anzahl der ausgewählten Messungen
+      $P(X \geq 6) \approx 0,0197$
+
+      *Die Lösung muss für den von der Kandidatin/vom Kandidaten gewählten Wert richtig sein. Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei einer anderen Abstandsmessung wird ein kontrolliertes Fahrzeug auf den letzten 300 Metern vor der Messung zusätzlich gefilmt, damit die Messung nicht verfälscht wird, wenn sich ein anderes Fahrzeug vor das kontrollierte Fahrzeug drängt.
+
+      Fahrzeug $A$ fährt während des Messvorgangs mit konstanter Geschwindigkeit und benötigt für die gefilmten 300 Meter eine Zeit von neun Sekunden.
+    prompt: |
+      Stellen Sie den zurückgelegten Weg $s_A(t)$ in Abhängigkeit von der Zeit $t$ im unten stehenden Zeit-Weg-Diagramm dar ($s_A(t)$ in Metern, $t$ in Sekunden) und geben Sie an, mit welcher Geschwindigkeit in km/h das Fahrzeug unterwegs ist!
+
+      ![Leeres Zeit-Weg-Diagramm mit Gitter, waagrecht t in s von 0 bis 9, senkrecht s_A(t), s_B(t) in m von 0 bis 300.](fig:achsen)
+    type: self_assessed
+    solution: |
+      Fahrzeug $A$ fährt mit einer Geschwindigkeit von 120 km/h.
+
+      Der Graph von $s_A$ ist die Strecke von $(0 \mid 0)$ nach $(9 \mid 300)$.
+    topic: FA 2.1
+    suggested: [topic]
+  - id: c2
+    text: Ein Fahrzeug $B$ legt die 300 Meter ebenfalls in neun Sekunden zurück, verringert dabei aber kontinuierlich seine Geschwindigkeit.
+    prompt: |
+      Skizzieren Sie ausgehend vom Ursprung einen möglichen Graphen der entsprechenden Zeit-Weg-Funktion $s_B$ in das unten stehende Zeit-Weg-Diagramm!
+
+      ![Leeres Zeit-Weg-Diagramm mit Gitter, waagrecht t in s von 0 bis 9, senkrecht s_A(t), s_B(t) in m von 0 bis 300.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von s_A ist die Strecke von (0|0) nach (9|300). Der Graph von s_B beginnt ebenfalls bei (0|0) und endet bei (9|300), verläuft dazwischen aber oberhalb von s_A: Er steigt zuerst steil und dann immer flacher, etwa durch (3|155) und (6|253).](fig:loesung)
+    topic: AN 3.3
+    suggested: [topic]
