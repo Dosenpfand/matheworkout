@@ -337,6 +337,7 @@ div.reading-width { max-width: 48.5rem; }
 .duel-time.is-short .set-progress::-moz-progress-bar { background: var(--bs-danger); }
 .duel [data-result] + h1 { margin-top: 1.25rem; }
 .duel-countdown { font-size: 6rem; font-weight: 700; line-height: 1.1; color: var(--brand); font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { [data-share].btn-primary { order: -1; flex: 1 0 100%; padding-block: .7rem; } }
 .duel-round summary { cursor: pointer; }
 .duel-marks { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .4rem; }
 @media (max-width: 575.98px) { .duel-player .avatar { display: none; } }

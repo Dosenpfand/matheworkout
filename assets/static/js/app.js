@@ -176,7 +176,20 @@ function startCountdowns() {
   for (const el of document.querySelectorAll("[data-countdown]:not([data-until])")) {
     el.dataset.until = Date.now() + Number(el.dataset.countdown);
   }
-  for (const button of document.querySelectorAll("[data-share]")) button.hidden = !navigator.share;
+  showShareButtons();
+}
+
+// Opens WhatsApp, iMessage and so on. Browsers without it, or without HTTPS, keep only the
+// button to copy the link; on phones sharing is the main thing to do.
+function showShareButtons() {
+  if (!navigator.share) return;
+  const phone = matchMedia("(pointer: coarse)").matches;
+  for (const button of document.querySelectorAll("[data-share][hidden]")) {
+    button.hidden = false;
+    if (!phone) continue;
+    button.classList.replace("btn-outline-primary", "btn-primary");
+    button.parentElement.querySelector("[data-copy]").classList.replace("btn-primary", "btn-outline-primary");
+  }
 }
 function showCountdowns() {
   for (const el of document.querySelectorAll("[data-until]")) {
