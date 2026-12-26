@@ -1,0 +1,96 @@
+title: Roulette
+text: |
+  Beim Glücksspiel *Roulette* versucht man, diejenige Zahl bzw. Gruppe von Zahlen zu erraten, die durch den Wurf einer Kugel in die Roulettemaschine bestimmt wird.
+  Beim *französischen Roulette* besteht die Roulettemaschine aus einer in eine Schüssel eingelassenen, drehbaren Scheibe mit 36 abwechselnd roten und schwarzen Nummernfächern sowie einem 37., grün gekennzeichneten Fach für die Null (vgl. Abbildung 1). Die Roulettescheibe wird in Bewegung gesetzt und die Kugel wird gegen die Drehrichtung in die Roulettemaschine geworfen. Dabei wird kein Nummernfach bevorzugt und es gibt keine Möglichkeit, das Ergebnis (etwa durch „geschicktes“ Werfen) zu beeinflussen.
+  Ziel ist es, in jedem einzelnen Spiel im Vorhinein zu erraten, in welchem Nummernfach die Kugel zu liegen kommen wird.
+  Auf dem Spielfeld (vgl. Abbildung 2) werden die Spieleinsätze (Jetons) platziert. Beispielsweise sind die Felder mit der „1“ und der „7“ rot („rouge“), die Felder mit der „4“ und der „6“ schwarz („noir“).
+
+  Abbildung 1:
+
+  ![Roulettescheibe mit 37 Nummernfächern. Im Uhrzeigersinn, beginnend oben: 0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26. Das Fach der Null ist grau, die übrigen Fächer sind abwechselnd weiß und schwarz.](fig:scheibe)
+
+  *Quelle: http://www.rouletteplay.com/images/software_logos_small/european-roulette-wheel.gif [23.03.2016].*
+
+  Abbildung 2:
+
+  ![Spielfeld: oben das Feld 0, darunter die Zahlen 1 bis 36 in zwölf Zeilen zu je drei Zahlen, also 1, 2, 3 in der ersten und 34, 35, 36 in der letzten Zeile. Die Zahlen sind teils grau, teils schwarz gedruckt. Links stehen die Felder PASSE und PAIR und ein Feld mit einer schwarzen Raute, rechts die Felder MANQUE und IMPAIR und ein Feld mit einer grauen Raute. Links und rechts unten liegen je drei kleine Felder mit der Aufschrift 12 P, 12 M und 12 D.](fig:spielfeld)
+
+  *Quelle: https://commons.wikimedia.org/wiki/File:Roulette_frz.png [23.03.2016].*
+figures:
+  scheibe: {page: 10, box: [97, 368, 332, 608]}
+  spielfeld: {page: 10, box: [345, 362, 548, 616]}
+items:
+  - id: a1
+    text: "Jemand argumentiert: „Wenn die Kugel bei fünf Spielen hintereinander jedes Mal auf ein rotes Feld gefallen ist, fällt die Kugel beim 6. Spiel mit höherer Wahrscheinlichkeit auf ein schwarzes Feld als auf ein rotes, da bei einer längeren Spielserie dieselben Häufigkeiten für ‚Rouge‘ und ‚Noir‘ zu erwarten sind.“"
+    prompt: Geben Sie an, ob diese Argumentation richtig oder falsch ist, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Die Argumentation ist falsch. Da die einzelnen Spiele unabhängig voneinander sind, gilt auch für das sechste Spiel (unabhängig von den vorherigen Spielausgängen):
+
+      $P($„Rouge“$) = P($„Noir“$) = \dfrac{18}{37}$
+    topic: WS 2.3
+    suggested: [topic]
+  - id: a2
+    text: An einem Roulettetisch werden an einem Abend 100 Spiele gespielt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Kugel dabei höchstens 40-mal in ein rotes Nummernfach fällt!
+    type: number
+    sentence: __1__
+    correct: [0.03..0.06]
+    solution: |
+      Mögliche Berechnung (z. B. durch Approximation durch die Normalverteilung ohne Stetigkeitskorrektur):
+
+      Die binomialverteilte Zufallsvariable $X$ beschreibt, wie oft die Kugel in ein rotes Nummernfach fällt.
+      $n = 100$, $p = \dfrac{18}{37}$
+      $P(X \leq 40) \approx 0,0418$
+
+      *Ergebnisse durch Berechnung mit Stetigkeitskorrektur oder exakt mittels Binomialverteilung sind ebenfalls als richtig zu werten. Andere Schreibweisen des Ergebnisses (in Prozent) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,03;\ 0,06]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: WS 3.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der folgenden Tabelle sind einige Wettmöglichkeiten sowie die jeweiligen Gewinnquoten angeführt:
+
+      | Wettart | Gewinnquote |
+      |:---|:---:|
+      | Rouge: Die Kugel fällt in ein rotes Nummernfach. | 1 : 1 |
+      | Noir: Die Kugel fällt in ein schwarzes Nummernfach. | 1 : 1 |
+      | $12^\text{P}$: erstes Dutzend (Zahlen 1 bis 12) | 2 : 1 |
+      | $12^\text{M}$: mittleres Dutzend (Zahlen 13 bis 24) | 2 : 1 |
+      | $12^\text{D}$: letztes Dutzend (Zahlen 25 bis 36) | 2 : 1 |
+      | Plein: Man setzt auf eine der 37 Zahlen. | 35 : 1 |
+      | Cheval: Man setzt auf zwei auf dem Spielfeld horizontal oder vertikal benachbarte Zahlen, z. B. 2 und 5 oder 8 und 9. | 17 : 1 |
+
+      Eine Gewinnquote von 2 : 1 bedeutet beispielsweise, dass im Falle eines Gewinns der Einsatz und zusätzlich das Doppelte des Einsatzes ausbezahlt wird. Im Falle eines Verlustes verliert man den Einsatz.
+
+      Als Bankvorteil bezeichnet man bei Glücksspielen den erwarteten Verlust der Spielerin / des Spielers bezogen auf ihren/seinen Einsatz.
+      Eine Spielerin setzt € 10 auf $12^\text{M}$.
+    prompt: Berechnen Sie den Bankvorteil in Prozent des Einsatzes!
+    type: number
+    sentence: __1__ %
+    correct: [2.7..3]
+    solution: |
+      Mögliche Berechnung:
+      Bei $12^\text{M}$ erhält die Spielerin bei einem Einsatz von € 10 mit der Wahrscheinlichkeit $\dfrac{12}{37}$ einen Gewinn von € 20.
+
+      $\dfrac{12}{37} \cdot 20 - \dfrac{25}{37} \cdot 10 \approx -0,27$
+
+      D. h., der erwartete Verlust beträgt ca. € 0,27.
+      Bankvorteil: € 0,27 bzw. 2,7 % des Einsatzes
+
+      *Die Lösung ist sowohl in Prozentangabe als auch als Geldbetrag als richtig zu werten.*
+      *Toleranzintervall: [€ 0,27; € 0,30] bzw. [2,7 %; 3 %]*
+    topic: WS 3.1
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie an, ob der in Prozent angegebene Bankvorteil größer wird, kleiner wird oder gleich bleibt, wenn die Spielerin / der Spieler bei einem Einsatz von € $a$ eine Cheval-Variante wählt! Begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Cheval bei einem Einsatz von € $a$:
+
+      erwarteter Gewinn: $\dfrac{2}{37} \cdot 17 \cdot a - \dfrac{35}{37} \cdot a = -\dfrac{1}{37} \cdot a \approx -0,027 \cdot a$
+
+      Der Bankvorteil bleibt mit ca. 2,7 % des Einsatzes gleich.
+    topic: WS 3.1
+    suggested: [topic]

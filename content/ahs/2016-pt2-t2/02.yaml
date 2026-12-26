@@ -1,0 +1,86 @@
+title: Bevölkerungswachstum in den USA
+text: |
+  Die erste Volkszählung in den USA fand im Jahre 1790 statt. Seit diesem Zeitpunkt werden Volkszählungen im Abstand von zehn Jahren abgehalten. Zwischen den Volkszählungen wird die Zahl der Einwohner/innen durch die Meldeämter ermittelt.
+
+  Nachstehend wird ein Überblick über die Bevölkerungsentwicklung in den USA im Zeitraum von 1790 bis 1890 (Tabelle) bzw. 2003 bis 2013 (Grafik) gegeben.
+
+  Tabelle: Bevölkerungsentwicklung in den USA von 1790 bis 1890
+
+  | Jahr | Einwohnerzahl in Millionen |
+  |:---:|:---:|
+  | 1790 | 3,9 |
+  | 1800 | 5,2 |
+  | 1810 | 7,2 |
+  | 1820 | 9,6 |
+  | 1830 | 12,9 |
+  | 1840 | 17,1 |
+  | 1850 | 23,2 |
+  | 1860 | 31,4 |
+  | 1870 | 38,6 |
+  | 1880 | 49,3 |
+  | 1890 | 62,9 |
+
+  *Quelle: Keller, G. (2011). Mathematik in den Life Sciences. Stuttgart: Ulmer. S. 55.*
+
+  Grafik: Bevölkerungsentwicklung in den USA von 2003 bis 2013
+
+  ![Säulendiagramm, senkrecht Einwohner/innen in Millionen von 0 bis 400. Werte: 2003: 290,73; 2004: 293,39; 2005: 296,12; 2006: 298,93; 2007: 301,90; 2008: 304,72; 2009: 307,37; 2010: 309,73; 2011: 311,94; 2012: 314,18; 2013: 316,85.](fig:bevoelkerung)
+
+  *Datenquelle: http://de.statista.com/statistik/daten/studie/19320/umfrage/gesamtbevoelkerung-der-usa/ [19.09.2013] (adaptiert).*
+
+  Für den Zeitraum von 1790 bis 1890 kann die Entwicklung der Zahl der Einwohner/innen der USA näherungsweise durch eine Exponentialfunktion $B$ mit $B(t) = B_0 \cdot a^t$ beschrieben werden. Dabei gibt $t$ die Zeit in Jahren, die seit 1790 vergangen sind, an. $B(t)$ wird in Millionen Einwohner/innen angegeben.
+figures:
+  bevoelkerung: {page: 6, box: [105, 480, 525, 643]}
+items:
+  - id: a1
+    prompt: |
+      Ermitteln Sie eine Gleichung der Funktion $B$ unter Verwendung der Daten aus den beiden Jahren 1790 und 1890!
+
+      $B(t) =$ ?
+    type: self_assessed
+    solution: |
+      Mögliche Berechnung:
+
+      $B_0 = 3,9$ und $B(100) = 62,9 \Rightarrow 62,9 = 3,9 \cdot a^{100} \Rightarrow a = \sqrt[100]{\dfrac{62,9}{3,9}} \Rightarrow a \approx 1,0282$
+
+      $B(t) = 3,9 \cdot 1,0282^t$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+      *Toleranzintervall für $a$: $[1,028;\ 1,029]$*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie das bestimmte Integral $\displaystyle\int_0^{50} B'(t)\,\mathrm{d}t$ im gegebenen Zusammenhang!
+    type: self_assessed
+    solution: Das bestimmte Integral $\displaystyle\int_0^{50} B'(t)\,\mathrm{d}t$ gibt denjenigen Wert näherungsweise an, um den die Einwohnerzahl von 1790 bis 1840 gewachsen ist.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    text: Die erste Ableitung der Funktion $B$ ist gegeben durch $B'(t) = B_0 \cdot \ln(a) \cdot a^t$.
+    prompt: Geben Sie $t^*$ so an, dass $B'(t^*) = B_0 \cdot \ln(a)$ gilt!
+    type: number
+    sentence: $t^* =$ __1__
+    correct: [0]
+    solution: $t^* = 0$
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie $B'(t^*)$ im Zusammenhang mit dem Bevölkerungswachstum in den USA!
+    type: self_assessed
+    solution: $B_0 \cdot \ln(a)$ ist die Wachstumsgeschwindigkeit der Bevölkerung (momentane Änderungsrate der Einwohnerzahl) zum Zeitpunkt $t = 0$ in Millionen Einwohner/innen pro Jahr.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: c1
+    prompt: Begründen Sie, warum die Bevölkerungsentwicklung in den USA im Zeitraum von 2003 bis 2013 näherungsweise durch eine lineare Funktion $N$ mit $N(t) = k \cdot t + d$ beschrieben werden kann (dabei gibt $t$ die Zeit in Jahren, die seit 2003 vergangen sind, an)!
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      Im Zeitraum von 2003 bis 2013 ist die (absolute) Zunahme der Bevölkerung pro Jahr annähernd konstant.
+    topic: FA 2.5
+    suggested: [topic]
+  - id: c2
+    prompt: Interpretieren Sie die Bedeutung des Parameters $k$ dieser linearen Funktion! Eine Berechnung des Parameters $k$ ist nicht erforderlich.
+    type: self_assessed
+    solution: Der Parameter $k$ entspricht der (durchschnittlichen) Zunahme der Bevölkerung pro Jahr.
+    topic: FA 2.3
+    suggested: [topic]

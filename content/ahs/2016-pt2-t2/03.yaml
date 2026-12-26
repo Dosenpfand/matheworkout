@@ -1,0 +1,113 @@
+title: Pong
+text: |
+  Das 1972 vom Unternehmen Atari veröffentlichte *Pong* wurde zum ersten weltweit populären Videospiel. (Quelle: http://de.wikipedia.org/wiki/Pong)
+
+  Das Spielprinzip von *Pong* ist wie folgt: Ein Punkt („Ball“) bewegt sich auf dem Bildschirm entlang geradliniger Bahnen hin und her. Jede/r der beiden Spieler/innen steuert einen senkrechten Strich („Schläger“), den sie/er mit einem Drehknopf („Joystick“) nach oben und unten verschieben kann. Lässt man den Ball am Schläger vorbei, erhält die Gegnerin / der Gegner einen Punkt.
+
+  Das Spielfeld, in dem sich der Ball und die Schläger bewegen, hat eine Breite von 800 Pixeln und eine Höhe von 600 Pixeln (ein Pixel ist ein quadratischer Bildpunkt). Vereinfachend wird angenommen, dass der Ball als Pixel dargestellt wird.
+
+  Wenn der Ball den oberen bzw. unteren Spielfeldrand oder einen Schläger berührt, dann wird er von dort reflektiert. Dabei gilt das Reflexionsgesetz; dieses besagt: $\alpha = \beta$ (vgl. die unten abgebildete Grafik).
+
+  Man kann sich das Spielfeld als Ebene mit Koordinatensystem vorstellen. Der Bildpunkt $(1 \mid 1)$ liegt dann in der linken unteren Ecke, der Bildpunkt $(800 \mid 600)$ in der rechten oberen Ecke.
+
+  Auf dem Schirm wird das Bild alle 0,02 Sekunden neu generiert. Der Geschwindigkeitsvektor $\vec{v} = \begin{pmatrix} v_x \\ v_y \end{pmatrix}$ des Balls gibt an, um wie viele Pixel sich der Ball von einem Bildaufbau zum nächsten in horizontaler Richtung ($v_x$) und in vertikaler Richtung ($v_y$) weiterbewegt hat.
+
+  ![Bildschirmfoto von Pong: schwarzes Spielfeld mit einer senkrechten gepunkteten Mittellinie, oben der Spielstand 06 zu 08, links unten und rechts oben je ein kurzer senkrechter weißer Strich als Schläger, links der Mittellinie ein kleines weißes Quadrat als Ball, unten der Schriftzug PONG.](fig:spielfeld)
+
+  *Bildquelle: http://www.overclockers.at/games_forum/euer-erstes-computerspiel_237146/page_2 [15.10.2015].*
+
+  ![Ein Pfeil verläuft von links unten zu einem Punkt auf einer waagrechten Linie, ein zweiter Pfeil von diesem Punkt nach rechts unten. Der Winkel zwischen der Linie und dem ersten Pfeil ist mit α beschriftet, der Winkel zwischen der Linie und dem zweiten Pfeil mit β.](fig:reflexion)
+figures:
+  spielfeld: {page: 8, box: [200, 505, 420, 668]}
+  reflexion: {page: 8, box: [222, 688, 402, 778]}
+items:
+  - id: a1
+    text: In einer konkreten Spielsituation hat der Ball beim Aufprall auf den oberen Spielfeldrand einen Geschwindigkeitsvektor von $\vec{v} = \begin{pmatrix} 4 \\ 7 \end{pmatrix}$ Pixeln pro Bildaufbau.
+    prompt: Geben Sie denjenigen Winkel $\alpha$ an, unter dem der Ball auf den Spielfeldrand trifft!
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [60..60.3]
+    solution: |
+      $\tan(\alpha) = \dfrac{7}{4} = 1,75$
+
+      $\alpha \approx 60,26°$
+
+      *Die Einheit „Grad“ muss nicht angegeben sein. Eine korrekte Angabe der Lösung in einer anderen Einheit ist ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [60°; 60,3°]*
+    topic: AG 4.1
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die Komponenten des Geschwindigkeitsvektors sind immer ganzzahlig. Nehmen Sie an, dass die Summe der Beträge der Komponenten nicht größer als 20 sein darf.
+
+      Der Ball wird am oberen Spielfeldrand unter dem Winkel $\beta$ reflektiert.
+    prompt: Welchen kleinstmöglichen Wert $\beta_\text{min}$ kann unter diesen Voraussetzungen der Winkel $\beta$ annehmen? Geben Sie $\beta_\text{min}$ an!
+    type: number
+    sentence: $\beta_\text{min} =$ __1__ °
+    correct: [3..3.02]
+    solution: |
+      Unter diesen Bedingungen lautet der Geschwindigkeitsvektor $\vec{v} = \begin{pmatrix} \pm 19 \\ \pm 1 \end{pmatrix}$ Pixel pro Bildaufbau.
+      Für den Winkel $\beta_\text{min}$ gibt das in jedem Fall:
+
+      $\tan(\beta_\text{min}) = \dfrac{1}{19}$
+
+      $\beta_\text{min} \approx 3,01°$
+
+      *Die Einheit „Grad“ muss nicht angegeben sein. Eine korrekte Angabe der Lösung in einer anderen Einheit ist ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [3°; 3,02°]*
+    topic: AG 4.1
+    suggested: [topic]
+  - id: b1
+    text: In einem anderen Spielverlauf befindet sich der Ball im Punkt $(401 \mid 301)$ und sein Geschwindigkeitsvektor ist dabei $\vec{v} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$ Pixel pro Bildaufbau.
+    prompt: Geben Sie an, wie viele *Sekunden* es dauert, bis der Ball am unteren Spielfeldrand reflektiert wird!
+    type: number
+    sentence: __1__ s
+    correct: [2..2.02]
+    solution: |
+      $301 - 3n = 1 \Rightarrow n = 100$
+      $100 \cdot 0,02 = 2$
+
+      Es dauert zwei Sekunden, bis der Ball am unteren Spielfeldrand reflektiert wird.
+
+      *Toleranzintervall: [2 s; 2,02 s]*
+    topic: AG 3.3
+    suggested: [topic]
+  - id: b2
+    text: Nach dieser Reflexion bewegt sich der Ball entlang einer Geraden bis zum nächsten Auftreffen auf den Schläger oder den Spielfeldrand.
+    prompt: Geben Sie eine Parameterdarstellung dieser Geraden an!
+    type: self_assessed
+    solution: |
+      $g\colon X = \begin{pmatrix} 601 \\ 1 \end{pmatrix} + s \cdot \begin{pmatrix} 2 \\ 3 \end{pmatrix}$
+
+      *Auch eine korrekte Gleichung der Geraden ist als richtig zu werten. Äquivalente Parameterdarstellungen bzw. Gleichungen sind als richtig zu werten.*
+    topic: AG 3.4
+    suggested: [topic]
+  - id: c1
+    text: Zwei Kinder, Nicola und Florian, spielen über einen längeren Zeitraum oft gegeneinander *Pong*. Von 45 Spielen gewinnt Nicola 31-mal, Florian gewinnt 14-mal.
+    prompt: Geben Sie auf Basis dieser Information ein symmetrisches 95-%-Konfidenzintervall für Nicolas Gewinnwahrscheinlichkeit an!
+    type: number
+    sentence: "[__1__; __2__]"
+    correct: [0.54..0.56, 0.81..0.83]
+    solution: |
+      $n = 45$, $h = \dfrac{31}{45}$
+
+      $\dfrac{31}{45} \pm 1,96 \cdot \sqrt{\dfrac{\frac{31}{45} \cdot \frac{14}{45}}{45}} \approx 0,689 \pm 0,135 \Rightarrow [0,554;\ 0,824]$
+
+      *Andere Schreibweisen des Ergebnisses (als Bruch oder in Prozent) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall für den unteren Wert: $[0,54;\ 0,56]$*
+      *Toleranzintervall für den oberen Wert: $[0,81;\ 0,83]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: WS 4.1
+    suggested: [topic]
+  - id: c2
+    prompt: Erklären Sie, wieso es nicht sinnvoll ist, ein 100-%-Konfidenzintervall zu bestimmen!
+    type: self_assessed
+    solution: |
+      Mögliche Erklärungen:
+      Es ist nicht sinnvoll, ein 100-%-Konfidenzintervall zu bilden, da die Intervallgrenzen dann 0 % bis 100 % wären, man hätte also keinen Informationsgewinn.
+
+      *oder:*
+
+      Ein 100-%-Konfidenzintervall erstreckt sich über den gesamten Definitionsbereich.
+    topic: WS 4.1
+    suggested: [topic]
