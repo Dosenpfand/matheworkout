@@ -1,0 +1,62 @@
+title: Pauschalreisen
+text: Ein Reisebüro vermittelt Plätze für Pauschalreisen nach Kroatien.
+items:
+  - id: a1
+    text: Es wird angenommen, dass die vermittelten Plätze unabhängig voneinander mit einer Wahrscheinlichkeit von 5 % nicht in Anspruch genommen werden. Alle 100 zur Verfügung stehenden Plätze werden vermittelt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass höchstens 4 der vermittelten Plätze nicht in Anspruch genommen werden.
+    type: number
+    sentence: __1__
+    correct: [0.435..0.44]
+    solution: |
+      $X$ … Anzahl der nicht in Anspruch genommenen Plätze
+
+      Binomialverteilung mit $n = 100$ und $p = 0,05$
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 4) = 0,4359...$
+
+      Die Wahrscheinlichkeit beträgt rund 43,6 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: a2
+    prompt: |
+      Beschreiben Sie ein mögliches Ereignis $E$ im gegebenen Sachzusammenhang, dessen Wahrscheinlichkeit folgendermaßen berechnet werden kann:
+
+      $\dbinom{100}{5} \cdot 0,05^5 \cdot 0,95^{95}$
+    type: self_assessed
+    solution: Es werden 5 der 100 vermittelten Plätze nicht in Anspruch genommen.
+    topic: "5.5"
+    suggested: [topic]
+  - id: b1
+    text: Es wird angenommen, dass die vermittelten Plätze unabhängig voneinander mit einer Wahrscheinlichkeit von 5 % nicht in Anspruch genommen werden. Es werden 102 Plätze vermittelt, obwohl nur 100 Plätze zur Verfügung stehen.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass die Anzahl der Plätze unter diesen Voraussetzungen nicht ausreicht.
+    type: number
+    sentence: __1__
+    correct: [0.034..0.035]
+    solution: |
+      $X$ … Anzahl der nicht in Anspruch genommenen Plätze
+
+      Binomialverteilung mit $n = 102$ und $p = 0,05$
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 1) = 0,0340...$
+
+      Die Wahrscheinlichkeit beträgt rund 3,4 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Pro Reisetermin stehen jeweils 100 Plätze zur Verfügung.
+      Für jeden gebuchten Platz erzielt das Reisebüro einen Gewinn von $a$ Euro.
+      Für jeden nicht gebuchten Platz macht das Reisebüro einen Verlust von 120 Euro.
+      Den Gesamtgewinn erhält man, indem man vom Gewinn für alle gebuchten Plätze den Verlust für alle nicht gebuchten Plätze abzieht.
+
+      Bei einem bestimmten Reisetermin werden nur $x$ Plätze gebucht. Der Gesamtgewinn für diesen Termin beträgt $G$ Euro.
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung von $x$ aus $a$ und $G$.
+
+      $x =$ ?
+    type: self_assessed
+    solution: $G = x \cdot a - (100 - x) \cdot 120 \quad \Rightarrow \quad x = \dfrac{G + 12\,000}{a + 120}$
+    topic: "2.6"
+    suggested: [topic]

@@ -1,0 +1,113 @@
+title: Kugelstoßen
+text: |
+  Kugelstoßen ist eine Disziplin bei den Olympischen Sommerspielen.
+  Eine Metallkugel muss so weit wie möglich aus einem Kreis in einen vorgegebenen Aufschlagbereich gestoßen werden.
+figures:
+  aufschlagbereich: {page: 6, box: [235, 441, 390, 680]}
+  loesung-aufschlagbereich: {from: LO, page: 5, box: [165, 378, 475, 612]}
+items:
+  - id: a1
+    text: |
+      Im Jahr 1948 wurde bei den Männern ein neuer Weltrekord mit der Weite 17,68 m aufgestellt.
+
+      Eine Faustregel besagt, dass sich seit 1948 der Weltrekord bei den Männern alle 2,5 Jahre um 34 cm verbessert hat. Die Weltrekordweite (in Metern) soll gemäß dieser Faustregel in Abhängigkeit von der Zeit $t$ (in Jahren) durch eine lineare Funktion $f$ beschrieben werden.
+    prompt: Erstellen Sie eine Gleichung der Funktion $f$. Wählen Sie $t = 0$ für das Jahr 1948.
+    type: self_assessed
+    solution: |
+      Steigung $k$ der linearen Funktion $f$: $k = \dfrac{0,34}{2,5} = 0,136$
+
+      $f(t) = 0,136 \cdot t + 17,68$
+
+      $t$ … Zeit in Jahren
+      $f(t)$ … Weltrekordweite zur Zeit $t$ in m
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    text: Im Jahr 1988 betrug der Weltrekord bei den Männern 23,06 m.
+    prompt: Ermitteln Sie für das Jahr 1988 die Abweichung des Funktionswerts von $f$ von dieser Weltrekordweite.
+    type: number
+    sentence: __1__ m
+    correct: [0.06]
+    solution: |
+      $f(40) = 23,12$
+      Abweichung: $23,12 - 23,06 = 0,06$
+
+      Die Abweichung beträgt 0,06 m.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der Aufschlagbereich ist in der nachstehenden Abbildung in der Ansicht von oben dargestellt (alle Angaben in Metern).
+
+      ![Zwei Strahlen gehen von einem gemeinsamen Punkt im Mittelpunkt des Abstoßkreises schräg nach oben auseinander; zwischen ihnen liegt der Winkel α. Eine strichlierte senkrechte Linie verläuft von diesem Punkt aus in der Mitte zwischen den beiden Strahlen. Auf jedem Strahl ist vom gemeinsamen Punkt aus die Länge 20 eingezeichnet. Die Endpunkte dieser beiden Strecken sind durch eine waagrechte strichlierte Strecke der Länge 12 verbunden, die im rechten Winkel auf die senkrechte Linie steht.](fig:aufschlagbereich)
+    prompt: Berechnen Sie den in der obigen Abbildung markierten Winkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__°
+    correct: [34.9..35]
+    solution: $\alpha = 2 \cdot \arcsin\left(\dfrac{6}{20}\right) = 34,915...° \approx 34,92°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Markieren Sie in der obigen Abbildung diejenige Strecke, deren Länge durch den folgenden Ausdruck berechnet werden kann:
+
+      $\dfrac{6}{\tan\left(\frac{\alpha}{2}\right)}$
+    type: self_assessed
+    solution: "![Markiert ist die Strecke auf der senkrechten Mittellinie, die vom gemeinsamen Punkt der beiden Strahlen bis zur waagrechten Strecke der Länge 12 führt.](fig:loesung-aufschlagbereich)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Bahnkurve einer gestoßenen Kugel lässt sich näherungsweise durch den Graphen der quadratischen Funktion $h$ beschreiben:
+
+      $h(x) = -0,05 \cdot x^2 + 0,75 \cdot x + 2$ mit $x \geq 0$
+
+      $x$ … horizontale Entfernung der Kugel von der Abstoßstelle in m
+      $h(x)$ … Höhe der Kugel über dem Boden bei der horizontalen Entfernung $x$ in m
+    prompt: Geben Sie an, in welcher Höhe die Kugel abgestoßen wird.
+    type: number
+    sentence: __1__ m
+    correct: [2]
+    solution: Die Kugel wird in einer Höhe von 2 m abgestoßen.
+    topic: "3.4"
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie, in welcher horizontalen Entfernung von der Abstoßstelle die Kugel auf dem Boden aufschlägt.
+    type: number
+    sentence: __1__ m
+    correct: [17.3..17.32]
+    solution: |
+      $h(x) = 0$
+
+      *oder:*
+
+      $-0,05 \cdot x^2 + 0,75 \cdot x + 2 = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $x_1 = 17,310...$
+      ($x_2 = -2,310...$)
+
+      Die Kugel schlägt in einer horizontalen Entfernung von rund 17,31 m auf dem Boden auf.
+    topic: "2.9"
+    suggested: [topic, range]
+  - id: d1
+    text: |
+      Für die bei den Männern verwendeten Kugeln gelten folgende Vorgaben:
+
+      - Die Masse beträgt 7 257 g.
+      - Der Durchmesser der Kugel liegt zwischen 11 cm und 13 cm.
+
+      Eine Messing-Eisen-Legierung hat eine Dichte von 8,2 g/cm³.
+      Die Masse $m$ ist das Produkt aus Volumen $V$ und Dichte $\varrho$, also $m = V \cdot \varrho$.
+    prompt: Überprüfen Sie nachweislich, ob man aus dieser Messing-Eisen-Legierung eine Kugel herstellen kann, die diese Vorgaben erfüllt.
+    type: self_assessed
+    solution: |
+      $7\,257 = \dfrac{4}{3} \cdot r^3 \cdot \pi \cdot 8,2$
+
+      $r = \sqrt[3]{\dfrac{7\,257 \cdot 3}{8,2 \cdot 4 \cdot \pi}} = 5,95...$
+
+      $d = 2 \cdot r = 11,91...$
+
+      Der Durchmesser einer derartigen Kugel beträgt rund 11,9 cm und liegt im angegebenen Bereich.
+    topic: "2.5"
+    suggested: [topic]

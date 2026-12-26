@@ -1,0 +1,88 @@
+title: Stausee
+figures:
+  aenderungsrate: {page: 12, box: [148, 262, 492, 508]}
+  damm: {page: 13, box: [150, 303, 462, 446]}
+  loesung-damm: {from: LO, page: 10, box: [145, 438, 465, 588]}
+items:
+  - id: a1
+    text: |
+      Das Wasservolumen in einem Stausee ändert sich aufgrund von verschiedenen Einflüssen, wie z. B. Niederschlägen, Zuflüssen und Wasserentnahmen.
+
+      Zu Beginn einer Beobachtung beträgt das Wasservolumen im Stausee $1,5 \cdot 10^8$ m³. Die momentane Änderungsrate des Wasservolumens kann im Zeitintervall $[0; 4]$ näherungsweise durch eine Funktion $u$ beschrieben werden, deren Graph in der nachstehenden Abbildung dargestellt ist.
+
+      ![Graph von u; waagrecht die Zeit nach Beginn der Beobachtung in h von 0 bis 4, senkrecht die momentane Änderungsrate des Wasservolumens in m³/h ohne Zahlen außer 0. Der Graph beginnt im Ursprung, steigt bis zu einem Hochpunkt bei 1 h, fällt danach, schneidet die Zeitachse bei 2,5 h, erreicht einen Tiefpunkt bei etwa 3,3 h und steigt wieder bis zur Zeitachse bei 4 h. Der Hochpunkt ist weiter von der Zeitachse entfernt als der Tiefpunkt.](fig:aenderungsrate)
+    prompt: |
+      Interpretieren Sie unter Angabe der entsprechenden Einheit, was mit dem folgenden Ausdruck im gegebenen Sachzusammenhang berechnet wird:
+
+      $1,5 \cdot 10^8 + \displaystyle\int_0^4 u(t) \, \mathrm{d}t$
+    type: self_assessed
+    solution: Mit dem Ausdruck wird das Wasservolumen in Kubikmetern im Stausee 4 Stunden nach Beginn der Beobachtung berechnet.
+    topic: "4.8"
+    suggested: [topic]
+  - id: a2
+    prompt: Argumentieren Sie mithilfe des Funktionsgraphen, dass das Wasservolumen im Stausee im Zeitintervall $[1; 2]$ zunimmt.
+    type: self_assessed
+    solution: Die Funktionswerte von $u$ sind im Zeitintervall $[1; 2]$ positiv, daher nimmt das Wasservolumen zu.
+    topic: "4.5"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der zeitliche Verlauf des Wasserstands eines Stausees kann für einen bestimmten Zeitraum näherungsweise durch die Funktion $h$ beschrieben werden:
+
+      $h(t) = -6 \cdot 10^{-6} \cdot t^3 + 0,001 \cdot t^2 + 0,005 \cdot t + 5 \quad$ mit $\quad 0 \leq t \leq 150$
+
+      $t$ … Zeit in h
+      $h(t)$ … Wasserstand zur Zeit $t$ in m
+
+      Ein ufernaher Parkplatz wird gesperrt, solange der Wasserstand 9 m oder höher ist.
+    prompt: Berechnen Sie die Dauer der Sperre.
+    points: 2
+    type: number
+    sentence: __1__ Stunden
+    correct: [51.6..52]
+    solution: |
+      $h(t) = 9$
+
+      *oder:*
+
+      $-6 \cdot 10^{-6} \cdot t^3 + 0,001 \cdot t^2 + 0,005 \cdot t + 5 = 9$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 85,7...$, $t_2 = 137,4...$, ($t_3 = -56,5...$)
+      $t_2 - t_1 = 51,6...$
+
+      Der Parkplatz ist für etwa 52 Stunden gesperrt.
+    topic: "2.11"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Für den Hochwasserschutz wurde an einem Ufer ein Damm aufgeschüttet. Die Höhe des Damms wird mithilfe einer 1 m langen Messlatte ermittelt. Dazu werden von einem Punkt $A$ aus die Enden der Messlatte anvisiert und die Höhenwinkel $\alpha = 40,0°$ und $\beta = 33,7°$ gemessen (siehe nachstehende nicht maßstabgetreue Skizze).
+
+      ![Querschnitt eines Damms mit waagrechter Oberkante. Auf der linken Ecke der Oberkante steht senkrecht die 1 m lange Messlatte. Der Damm hat die Höhe h. Links vom Damm liegt auf der Höhe seines Fußes der Punkt A; seine waagrechte Entfernung von der Messlatte ist e. Von A führen drei Linien weg: eine waagrechte zum Damm, eine zum unteren Ende und eine zum oberen Ende der Messlatte. Es sind keine Winkel beschriftet.](fig:damm)
+    prompt: Beschriften Sie in der obigen Skizze die Winkel $\alpha$ und $\beta$.
+    type: self_assessed
+    solution: "![Beide Winkel haben ihren Scheitel in A und liegen über der waagrechten Linie. Der Winkel β reicht bis zur Linie zum unteren Ende der Messlatte, der Winkel α bis zur Linie zum oberen Ende der Messlatte.](fig:loesung-damm)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Für die Berechnung der Dammhöhe $h$ werden folgende Formeln verwendet:
+
+      $\tan(\alpha) = \dfrac{h + 1}{e}$
+
+      $\tan(\beta) = \dfrac{h}{e}$
+    prompt: Berechnen Sie die Dammhöhe $h$.
+    type: number
+    sentence: $h =$ __1__ m
+    correct: [3.87..3.9]
+    solution: |
+      $\tan(40°) = \dfrac{h + 1}{e} \quad \Rightarrow \quad h = e \cdot \tan(40°) - 1$
+
+      $\tan(33,7°) = \dfrac{h}{e} \quad \Rightarrow \quad h = e \cdot \tan(33,7°)$
+
+      $e \cdot \tan(33,7°) = e \cdot \tan(40°) - 1 \quad \Rightarrow \quad e = 5,80...$
+      $h = e \cdot \tan(33,7°) = 3,87...$
+
+      Die Dammhöhe beträgt rund 3,9 m.
+    topic: "2.12"
+    suggested: [topic, range]

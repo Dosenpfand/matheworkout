@@ -1,0 +1,128 @@
+title: Schokoriegel
+figures:
+  dichte: {page: 16, box: [120, 331, 500, 608]}
+  loesung-dichte: {from: LO, page: 13, box: [120, 304, 500, 580]}
+  baum: {page: 17, box: [90, 271, 554, 497]}
+  loesung-baum: {from: LO, page: 14, box: [106, 60, 520, 264], hide: [[50, 50, 120, 72]]}
+items:
+  - id: a1
+    text: Schokoriegel wurden bisher in Packungen zu 5 Stück zu einem Preis von € 1,79 pro Packung verkauft. Nun werden sie in Packungen zu 6 Stück zu einem Preis von € 2,49 pro Packung verkauft.
+    prompt: Berechnen Sie, um wie viel Prozent ein einzelner Schokoriegel in der neuen Packung teurer ist als ein einzelner Schokoriegel in der alten Packung.
+    type: number
+    sentence: um __1__ %
+    correct: [15.9..16]
+    solution: |
+      Preis pro Schokoriegel:
+
+      alte Packung: $1,79 : 5 = 0,358$
+      neue Packung: $2,49 : 6 = 0,415$
+
+      $0,415 : 0,358 = 1,159...$
+
+      Die Preiserhöhung beträgt rund 16 %.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Masse von bestimmten Schokoriegeln ist annähernd normalverteilt mit einem Erwartungswert von 48 g und einer Standardabweichung von 1,3 g.
+
+      In der nachstehenden Abbildung ist der Graph der zugehörigen Dichtefunktion dargestellt.
+
+      ![Glockenkurve über einer Achse für die Masse in g ohne Zahlen. Vom höchsten Punkt der Kurve führt eine strichlierte senkrechte Linie nach unten zu einem leeren Kästchen. Rechts davon ist auf der Kurve ein Punkt mit „Wendepunkt“ beschriftet; auch von ihm führt eine strichlierte senkrechte Linie nach unten zu einem leeren Kästchen.](fig:dichte)
+    prompt: Tragen Sie in der obigen Abbildung die fehlenden Zahlen in die dafür vorgesehenen Kästchen ein.
+    type: number
+    sentence: |
+      linkes Kästchen: __1__
+      rechtes Kästchen: __2__
+    correct: [48, 49.3]
+    solution: "![Im linken Kästchen steht 48, im rechten Kästchen steht 49,3.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, mit welcher Wahrscheinlichkeit die Masse eines zufällig ausgewählten Schokoriegels weniger als 45 g beträgt.
+    type: number
+    sentence: __1__
+    correct: [0.01..0.011]
+    solution: |
+      $X$ … Masse in g
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X < 45) = 0,01050...$
+
+      Die Wahrscheinlichkeit beträgt rund 1,05 %.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: b3
+    prompt: Berechnen Sie, welche Masse ein zufällig ausgewählter Schokoriegel mindestens hat, wenn er zu den schwersten 20 % der Schokoriegel zählt.
+    type: number
+    sentence: __1__ g
+    correct: [49.09..49.1]
+    solution: |
+      $P(X \leq a) = 0,80$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 49,09...$
+
+      Die Masse beträgt rund 49,1 g.
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      In einer Schale sind zwei verschiedene Sorten Schokoriegel: 5 Riegel mit Kokos, 10 Riegel ohne Kokos.
+
+      Man bietet Ihnen folgendes Spiel an:
+      Sie erhalten 12 Spielmünzen. Sie müssen ohne Hinsehen 2-mal hintereinander einen Schokoriegel aus der Schale ziehen und behalten. Jedes Mal, wenn Sie einen Schokoriegel mit Kokos ziehen, wird die Anzahl Ihrer Spielmünzen verdoppelt, andernfalls wird sie halbiert.
+    prompt: |
+      Tragen Sie im nachstehenden Baumdiagramm die Wahrscheinlichkeiten in die weißen Kästchen ein.
+
+      ![Zweistufiges Baumdiagramm mit leeren weißen Kästchen an allen sechs Ästen. Ganz oben steht in einem grauen Kästchen 12. Erste Stufe: links mit Kokos, daneben ein graues Kästchen mit 24; rechts ohne Kokos, daneben ein graues Kästchen mit 6. Zweite Stufe, jeweils nach beiden Ergebnissen: links mit Kokos, rechts ohne Kokos. Unter jedem der vier Endergebnisse ist ein leeres graues Kästchen.](fig:baum)
+    type: number
+    sentence: |
+      weiße Kästchen oben, von links nach rechts: __1__, __2__
+      weiße Kästchen unten, von links nach rechts: __3__, __4__, __5__, __6__
+    correct: [0.33..0.334, 0.66..0.67, 0.28..0.29, 0.71..0.715, 0.35..0.36, 0.64..0.643]
+    solution: |
+      weiße Kästchen oben, von links nach rechts: $\dfrac{5}{15}$, $\dfrac{10}{15}$
+
+      weiße Kästchen unten, von links nach rechts: $\dfrac{4}{14}$, $\dfrac{10}{14}$, $\dfrac{5}{14}$, $\dfrac{9}{14}$
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: c2
+    prompt: Tragen Sie im obigen Baumdiagramm die Anzahl Ihrer Spielmünzen am Ende des Spiels in die grauen Kästchen ein.
+    type: number
+    sentence: "leere graue Kästchen, von links nach rechts: __1__, __2__, __3__, __4__"
+    correct: [48, 12, 12, 3]
+    solution: "![Vollständig ausgefülltes Baumdiagramm. Erste Stufe: mit Kokos 5/15, ohne Kokos 10/15. Zweite Stufe nach mit Kokos: mit Kokos 4/14, ohne Kokos 10/14. Zweite Stufe nach ohne Kokos: mit Kokos 5/14, ohne Kokos 9/14. In den grauen Kästchen unten stehen von links nach rechts 48, 12, 12 und 3.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: c3
+    text: |
+      Im Folgenden betrachtet man die Zufallsvariable $X$:
+
+      $X$ … Anzahl Ihrer Spielmünzen am Ende des Spiels
+    prompt: |
+      Tragen Sie in der nachstehenden Tabelle alle auftretenden Werte für $X$ und die zugehörigen Wahrscheinlichkeiten ein.
+
+      | Anzahl Ihrer Spielmünzen am Ende des Spiels | $\boxed{\phantom{mm}}$ | $\boxed{\phantom{mm}}$ | $\boxed{\phantom{mm}}$ |
+      |:---|:---:|:---:|:---:|
+      | Wahrscheinlichkeit | $\boxed{\phantom{mm}}$ | $\boxed{\phantom{mm}}$ | $\boxed{\phantom{mm}}$ |
+    type: number
+    sentence: |
+      größte Anzahl: __1__ mit der Wahrscheinlichkeit __2__
+      mittlere Anzahl: __3__ mit der Wahrscheinlichkeit __4__
+      kleinste Anzahl: __5__ mit der Wahrscheinlichkeit __6__
+    correct: [48, 0.095..0.096, 12, 0.47..0.48, 3, 0.42..0.43]
+    solution: |
+      | Anzahl Ihrer Spielmünzen am Ende des Spiels | 48 | 12 | 3 |
+      |:---|:---:|:---:|:---:|
+      | Wahrscheinlichkeit | $\dfrac{5}{15} \cdot \dfrac{4}{14} = \dfrac{2}{21}$ | $2 \cdot \dfrac{5}{15} \cdot \dfrac{10}{14} = \dfrac{10}{21}$ | $\dfrac{10}{15} \cdot \dfrac{9}{14} = \dfrac{3}{7}$ |
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: c4
+    prompt: Berechnen Sie den Erwartungswert der Zufallsvariablen $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [11.55..11.6]
+    solution: $E(X) = 48 \cdot \dfrac{2}{21} + 12 \cdot \dfrac{10}{21} + 3 \cdot \dfrac{3}{7} = \dfrac{81}{7} = 11,57...$
+    topic: B_P_5.2
+    suggested: [topic, range]

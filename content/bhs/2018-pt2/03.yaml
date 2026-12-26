@@ -1,0 +1,62 @@
+title: Impfen und Auffrischen
+text: Mithilfe der Konzentration von Antikörpern im Blut wird bestimmt, ob nach einer Impfung ausreichender Impfschutz besteht. Diese Konzentration wird oft als Antikörperwert bezeichnet und in „Internationalen Einheiten pro Liter“ (IE/L) angegeben.
+figures:
+  verlauf: {page: 9, box: [190, 96, 428, 338]}
+  loesung-verlauf: {from: LO, page: 7, box: [188, 428, 430, 668]}
+items:
+  - id: a1
+    text: |
+      Bei Anna wurde unmittelbar nach einer Impfung ein Antikörperwert von 110 IE/L gemessen. Der Antikörperwert sinkt kontinuierlich und nimmt bei Anna pro Jahr um 20 % in Bezug auf das jeweils vorhergehende Jahr ab.
+
+      Der Antikörperwert in Annas Blut (in IE/L) soll in Abhängigkeit von der Zeit $t$ (in Jahren) durch eine Funktion $A$ beschrieben werden.
+    prompt: Erstellen Sie eine Gleichung der Funktion $A$. Wählen Sie $t = 0$ für den Zeitpunkt der Messung.
+    type: self_assessed
+    solution: |
+      $A(t) = 110 \cdot 0,8^t$
+
+      $t$ … Zeit in Jahren
+      $A(t)$ … Antikörperwert zur Zeit $t$ in IE/L
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    text: Ab einem Antikörperwert von 10 IE/L ist der Impfschutz nicht mehr gegeben.
+    prompt: Berechnen Sie, nach welcher Zeit der Impfschutz bei Anna nicht mehr gegeben ist.
+    type: number
+    sentence: nach __1__ Jahren
+    correct: [10.7..10.8]
+    solution: |
+      $A(t) = 10$
+
+      *oder:*
+
+      $110 \cdot 0,8^t = 10$
+
+      Berechnung mittels Technologieeinsatz: $t = 10,745...$
+
+      Bei Anna ist der Impfschutz nach etwa 10,75 Jahren nicht mehr gegeben.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die nachstehende Abbildung zeigt näherungsweise den zeitlichen Verlauf des Antikörperwerts von Bernhard nach einer Impfung.
+
+      ![Diagramm mit der Zeit nach der Impfung in Jahren von 0 bis 5 und dem Antikörperwert in IE/L von 0 bis 120. Der Graph ist eine gekrümmte, fallende Linie. Abgelesen etwa: 120 bei 0 Jahren, 91 bei 1 Jahr, 69 bei 2 Jahren, 52 bei 3 Jahren, 40 bei 4 Jahren und 30 bei 5 Jahren.](fig:verlauf)
+    prompt: Lesen Sie die Halbwertszeit $T_{1/2}$ ab.
+    type: number
+    sentence: $T_{1/2} =$ __1__ Jahre
+    correct: [2.3..2.7]
+    solution: |
+      $T_{1/2} = 2,5$ Jahre
+      *Toleranzbereich:* $[2,3; 2,7]$
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    text: Bei Sandra beträgt der Antikörperwert unmittelbar nach der Impfung 80 IE/L. Ihr Antikörperwert sinkt exponentiell mit derselben Halbwertszeit wie jener von Bernhard.
+    prompt: Zeichnen Sie in der obigen Abbildung den zeitlichen Verlauf von Sandras Antikörperwert im Zeitintervall $[0; 5]$ ein.
+    type: self_assessed
+    solution: |
+      ![Zusätzlich eingezeichnet ist eine gekrümmte, fallende Linie, die durch die Punkte (0|80), (2,5|40) und (5|20) verläuft.](fig:loesung-verlauf)
+
+      *Dabei müssen die Funktionswerte zu den Zeitpunkten* $t = 0$, $t = 2,5$ *und* $t = 5$ *richtig eingezeichnet sein.*
+    topic: "3.5"
+    suggested: [topic]

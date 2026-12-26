@@ -1,0 +1,130 @@
+title: Papierflieger
+figures:
+  looping: {page: 18, box: [170, 468, 464, 682]}
+  resultierende: {page: 19, box: [172, 122, 446, 322]}
+  gegenvektoren: {page: 19, box: [172, 491, 446, 696]}
+  loesung-resultierende: {from: LO, page: 15, box: [172, 296, 448, 500]}
+  loesung-gegenvektoren: {from: LO, page: 15, box: [172, 510, 448, 716]}
+  din-format: {page: 20, box: [258, 115, 370, 230]}
+  faltung: {page: 20, box: [210, 396, 428, 523]}
+  loesung-dreieck: {from: LO, page: 16, box: [262, 176, 352, 298]}
+items:
+  - id: a1
+    text: |
+      Für die Flugeigenschaften eines Papierfliegers ist unter anderem der Strömungskoeffizient $c$ mitbestimmend.
+
+      $c = \dfrac{F_\text{W}}{\frac{1}{2} \cdot \varrho \cdot v^2 \cdot A}$
+
+      $c$ … Strömungskoeffizient
+      $F_\text{W}$ … Strömungswiderstand
+      $A$ … Flächeninhalt der angeströmten Fläche
+      $v$ … Strömungsgeschwindigkeit
+      $\varrho$ … Dichte der Luft
+    prompt: |
+      Formen Sie die obige Formel nach $F_\text{W}$ um.
+
+      $F_\text{W} =$ ?
+    type: self_assessed
+    solution: $F_\text{W} = \dfrac{1}{2} \cdot c \cdot \varrho \cdot v^2 \cdot A$
+    topic: "2.6"
+    suggested: [topic]
+  - id: a2
+    prompt: Beschreiben Sie, wie sich $F_\text{W}$ verändert, wenn $v$ verdoppelt wird und alle anderen Größen unverändert bleiben.
+    type: self_assessed
+    solution: Wird $v$ verdoppelt, so wird $F_\text{W}$ vervierfacht.
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im nachstehenden Diagramm ist modellhaft die Flugbahn eines Papierfliegers dargestellt, wenn dieser einen sogenannten Looping fliegt.
+
+      ![Koordinatensystem ohne Zahlen; waagrecht die horizontale Entfernung vom Abwurfpunkt, senkrecht die Höhe über dem Erdboden. Die Flugbahn beginnt auf der senkrechten Achse, verläuft geradlinig leicht nach unten, geht in einen vollständigen Kreis oberhalb der Linie über und verläuft vom tiefsten Punkt des Kreises aus geradlinig leicht nach unten weiter.](fig:looping)
+    prompt: Begründen Sie, warum die dargestellte Flugbahn nicht als Funktionsgraph aufgefasst werden kann.
+    type: self_assessed
+    solution: Dies ist keine Funktion, weil man nicht jeder horizontalen Entfernung vom Abwurfpunkt genau eine Höhe über dem Erdboden zuordnen kann.
+    topic: "3.1"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei einem angetriebenen Flugzeug wirken unter anderem die Auftriebskraft und die Vortriebskraft ein. In der nachstehenden Abbildung sind die zugehörigen Kraftvektoren als Pfeile dargestellt.
+
+      ![Flugzeug in einem Raster aus quadratischen Kästchen. Vom selben Anfangspunkt im Flugzeug gehen zwei Pfeile aus: die Auftriebskraft 2 Kästchen senkrecht nach oben und die Vortriebskraft 2,5 Kästchen waagrecht nach rechts.](fig:resultierende)
+    prompt: Zeichnen Sie in der obigen Abbildung die aus Auftriebskraft und Vortriebskraft resultierende Kraft als Pfeil ein.
+    type: self_assessed
+    solution: |
+      ![Zusätzlich eingezeichnet ist die resultierende Kraft als Pfeil vom gemeinsamen Anfangspunkt aus, 2,5 Kästchen nach rechts und 2 Kästchen nach oben.](fig:loesung-resultierende)
+
+      *Sind die Vektoren als Pfeile ausgehend von anderen Anfangspunkten eingezeichnet, so ist dies ebenfalls als richtig zu werten.*
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c2
+    text: |
+      Bei einem angetriebenen Flugzeug gilt während einer Flugphase:
+      Der Strömungswiderstand ist der Gegenvektor zur Vortriebskraft.
+      Die Schwerkraft ist der Gegenvektor zur Auftriebskraft.
+    prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den Vektor für die Schwerkraft und den Vektor für den Strömungswiderstand als Pfeile ein.
+
+      ![Dasselbe Flugzeug im Raster mit den Pfeilen für die Auftriebskraft, 2 Kästchen senkrecht nach oben, und die Vortriebskraft, 2,5 Kästchen waagrecht nach rechts.](fig:gegenvektoren)
+    type: self_assessed
+    solution: |
+      ![Zusätzlich eingezeichnet sind vom gemeinsamen Anfangspunkt aus der Strömungswiderstand, 2,5 Kästchen waagrecht nach links, und die Schwerkraft, 2 Kästchen senkrecht nach unten.](fig:loesung-gegenvektoren)
+
+      *Sind die Vektoren als Pfeile ausgehend von anderen Anfangspunkten eingezeichnet, so ist dies ebenfalls als richtig zu werten.*
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: d1
+    text: |
+      Zum Falten von Papierfliegern wird sehr oft Papier in einem DIN-Format verwendet. Für diese Formate gilt, dass die Seitenlängen im Verhältnis $1 : \sqrt{2}$ stehen (siehe nachstehende Abbildung).
+
+      ![Hochgestelltes Rechteck mit der Breite a und der Höhe √2 · a. Eine waagrechte strichpunktierte Linie verläuft in halber Höhe.](fig:din-format)
+
+      Ein solches Papier wird entlang der Blattmitte (siehe strichpunktiert eingezeichnete Linie) gefaltet.
+    prompt: |
+      Zeigen Sie, dass die Seitenlängen des dabei entstandenen Rechtecks wieder im Verhältnis $1 : \sqrt{2}$ stehen.
+    type: self_assessed
+    solution: |
+      Wird das Papier so wie eingezeichnet gefaltet, so ergibt sich für die Seitenlängen des entstehenden Rechtecks:
+
+      längere Seite: $a$
+
+      kürzere Seite: $\dfrac{\sqrt{2} \cdot a}{2} = \dfrac{a}{\sqrt{2}}$
+
+      Die beiden Seitenlängen stehen also im Verhältnis $\dfrac{a}{\sqrt{2}} : a = 1 : \sqrt{2}$.
+    topic: "2.5"
+    suggested: [topic]
+  - id: d2
+    text: |
+      In der nachstehenden Abbildung ist der erste Faltschritt für einen Papierflieger aus einem Papier in einem DIN-Format dargestellt. (Die eingezeichnete strichpunktierte Linie verläuft entlang der Mitte.)
+
+      ![Zwei Bilder. Links „Faltung“: ein Rechteck mit der Breite a und der Höhe √2 · a und einer senkrechten strichpunktierten Mittellinie. Die beiden oberen Ecken werden entlang schräger Linien, die in der Mitte der oberen Kante beginnen, nach innen zur Mittellinie gefaltet; dort liegt ein graues Dreieck. Rechts „nach der ersten Faltung“: das Fünfeck PQRST. P (links) und Q (rechts) sind die unteren Ecken, R liegt senkrecht über Q, T senkrecht über P und S auf der Mittellinie ganz oben. Das Dreieck RST ist grau markiert.](fig:faltung)
+    prompt: Begründen Sie, warum das in der obigen Abbildung grau markierte Dreieck $RST$ rechtwinkelig ist.
+    type: self_assessed
+    solution: |
+      ![Rechteck mit dem grauen Dreieck. Im kleinen Dreieck links oben sind die waagrechte und die senkrechte Seite jeweils mit a/2 beschriftet; der Winkel α liegt an der Mitte der oberen Kante zwischen dieser Kante und der schrägen Faltlinie.](fig:loesung-dreieck)
+
+      Da das kleine linke Dreieck (siehe obige Skizze) gleichschenkelig und rechtwinkelig ist, gilt für den eingezeichneten Winkel $\alpha = 45°$. Dasselbe gilt auch im kongruenten Dreieck rechts, und somit gilt für den Winkel an der Spitze des markierten Dreiecks: $180° - 2 \cdot \alpha = 90°$.
+    topic: "2.5"
+    suggested: [topic]
+  - id: d3
+    text: Der Papierflieger soll nach der ersten Faltung bemalt werden.
+    prompt: |
+      Erstellen Sie mithilfe von $a$ eine Formel zur Berechnung des Flächeninhalts $A$ des Fünfecks $PQRST$.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = (a \cdot \sqrt{2} \cdot a) - \left(\dfrac{a}{2}\right)^2 = \sqrt{2} \cdot a^2 - \dfrac{a^2}{4}$
+    topic: "2.5"
+    suggested: [topic]
+  - id: d4
+    text: Bei Papier im DIN-A4-Format ist die kürzere Seite 210 mm lang.
+    prompt: Berechnen Sie den Flächeninhalt des Fünfecks $PQRST$ für ein Papier im DIN-A4-Format in cm².
+    type: number
+    sentence: __1__ cm²
+    correct: [513..513.5]
+    solution: |
+      $A = \sqrt{2} \cdot 21^2 - \dfrac{21^2}{4} = 513,41...$
+
+      Der Flächeninhalt der zu bemalenden Fläche beträgt rund 513 cm².
+    topic: "2.5"
+    suggested: [topic, range]

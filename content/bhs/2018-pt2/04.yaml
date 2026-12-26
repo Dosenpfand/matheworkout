@@ -1,0 +1,86 @@
+title: Eisenbahn
+text: |
+  In der nachstehenden Abbildung ist ein sogenannter Bildfahrplan für Züge zwischen Altheim und Burghausen dargestellt. Die Züge fahren dabei – vereinfacht betrachtet – mit konstanter Geschwindigkeit.
+
+  ![Diagramm mit der Zeit nach Mitternacht in h von 10 bis 18 und der Entfernung von Altheim in km (gemessen auf der Zugstrecke) von 0 (Altheim) bis 200 (Burghausen). Vier Strecken sind eingezeichnet. Zug Nr. 1: von (11|0) über (14|120) nach (16|200). Zug Nr. 2: von der Höhe 200 kurz vor 11 über (11|180) und (12|120) nach (14|0). Zug Nr. 3: von (12|0) über (13|60) und (14|120) bis zur Höhe 200 kurz nach 15. Zug Nr. 4: von der Höhe 200 kurz vor 15 über (16|120) und (17|60) nach (18|0).](fig:bildfahrplan)
+figures:
+  bildfahrplan: {page: 10, box: [112, 198, 522, 443]}
+  loesung-bildfahrplan: {from: LO, page: 8, box: [94, 431, 502, 676]}
+items:
+  - id: a1
+    text: |
+      Zug Nr. 3 fährt um 12:00 Uhr in Altheim ab.
+      Zug Nr. 4 fährt um 14:40 Uhr in Burghausen ab.
+      Auf der Fahrt zu ihren Zielbahnhöfen begegnen die beiden Züge einander.
+    prompt: Lesen Sie aus dem obigen Bildfahrplan ab, wann und wie weit von Burghausen entfernt die beiden Züge einander begegnen.
+    type: number
+    sentence: |
+      Uhrzeit: __1__ : __2__ Uhr
+      Entfernung von Burghausen: __3__ km
+    correct: [15, 0, 20]
+    solution: Die beiden Züge begegnen einander um 15:00 Uhr, 20 km von Burghausen entfernt.
+    topic: "3.8"
+    suggested: [topic]
+  - id: b1
+    prompt: Argumentieren Sie, dass die Züge Nr. 2 und Nr. 4 mit der gleichen Geschwindigkeit fahren.
+    type: self_assessed
+    solution: |
+      Die beiden Züge benötigen für die Strecke Burghausen–Altheim gleich lang, sie fahren also mit der gleichen Geschwindigkeit.
+
+      *oder:*
+
+      Die zugehörigen Geraden im Bildfahrplan haben die gleiche Steigung.
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Fahrt eines Zuges Nr. 5 soll im Bildfahrplan durch einen Ausschnitt des Graphen der Funktion $s$ beschrieben werden.
+
+      $s(t) = -80 \cdot t + 1\,160$
+
+      $t$ … Zeit nach Mitternacht in h
+      $s(t)$ … Entfernung von Altheim zur Zeit $t$ in km
+    prompt: Bestimmen Sie die Uhrzeit, zu der Zug Nr. 5 in Burghausen abfährt.
+    type: number
+    sentence: "Uhrzeit: __1__ : __2__ Uhr"
+    correct: [12, 0]
+    solution: |
+      $s(t) = 200$
+
+      *oder:*
+
+      $-80 \cdot t + 1\,160 = 200$
+      $t = \dfrac{200 - 1\,160}{-80} = 12$
+
+      Zug Nr. 5 fährt um 12 Uhr in Burghausen ab.
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    prompt: Zeichnen Sie im obigen Bildfahrplan den Funktionsgraphen für $s$ zwischen Altheim und Burghausen ein.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist für Zug Nr. 5 die Strecke von (12|200) nach (14,5|0).](fig:loesung-bildfahrplan)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Eine Eisenbahnstrecke hat eine Länge von 200 km. Nach einer Sanierung der Gleise können die Züge mit einer um 10 km/h höheren Geschwindigkeit fahren. Die Fahrzeit wird dadurch um eine halbe Stunde vermindert.
+      Zur Verdeutlichung sind die Angaben in der nachstehenden Tabelle dargestellt.
+      $t$ ist dabei die Fahrzeit vor der Sanierung in Stunden.
+
+      | | Streckenlänge in km | Geschwindigkeit in km/h | Fahrzeit in h |
+      |:---|:---:|:---:|:---:|
+      | nach der Sanierung | 200 | $\left(\dfrac{200}{t} + 10\right)$ | $\left(t - \dfrac{1}{2}\right)$ |
+    prompt: Berechnen Sie $t$.
+    type: number
+    sentence: $t =$ __1__ h
+    correct: [3.4..3.43]
+    solution: |
+      $200 = \left(\dfrac{200}{t} + 10\right) \cdot \left(t - \dfrac{1}{2}\right)$
+
+      Berechnung mittels Technologieeinsatz:
+      $t_1 = 3,422...$
+      ($t_2 = -2,922...$)
+
+      Die Fahrzeit vor der Sanierung betrug etwa 3,42 h.
+    topic: "2.9"
+    suggested: [topic, range]

@@ -1,0 +1,71 @@
+title: Qualitätstest bei Objektiven
+text: Um das Objektiv einer Digitalkamera zu testen, fotografiert man eine genormte Tafel (Test-Chart) mit einem Test-Motiv und lässt das Foto von einer speziellen Software auswerten.
+figures:
+  aufbau: {page: 14, box: [150, 229, 470, 468]}
+  stern: {page: 15, box: [74, 84, 550, 188]}
+  abschnitt: {page: 15, box: [228, 261, 396, 321]}
+items:
+  - id: a1
+    text: |
+      Eine Fotografin möchte ihr neues Objektiv testen. Dazu verwendet sie folgenden Aufbau:
+
+      ![Unten liegt waagrecht das Test-Chart. Senkrecht über seiner Mitte befindet sich die Kamera mit Objektiv. Links und rechts oberhalb des Test-Charts steht je ein Scheinwerfer. Der linke Scheinwerfer, das linke Ende des Test-Charts und die Mitte des Test-Charts bilden ein Dreieck: x ist die Entfernung vom Scheinwerfer zum linken Ende, y die Entfernung vom Scheinwerfer zur Mitte und z die Entfernung vom linken Ende zur Mitte. Der Winkel α liegt bei der Mitte des Test-Charts zwischen y und z.](fig:aufbau)
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung von $x$ aus $y$, $z$ und $\alpha$.
+
+      $x =$ ?
+    type: self_assessed
+    solution: $x = \sqrt{y^2 + z^2 - 2 \cdot y \cdot z \cdot \cos(\alpha)}$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: a2
+    text: |
+      Bei einem bestimmten Test gilt:
+      $\alpha = 45°$
+      $x = 121$ cm
+      $z = 70$ cm
+    prompt: Berechnen Sie die Entfernung $y$.
+    points: 2
+    type: number
+    sentence: $y =$ __1__ cm
+    correct: [159.9..160]
+    solution: |
+      $\gamma$ … Winkel gegenüber von $z$
+      $\beta$ … Winkel gegenüber von $y$
+
+      $\dfrac{121}{\sin(45°)} = \dfrac{70}{\sin(\gamma)} \quad \Rightarrow \quad \gamma = 24,1...°$
+
+      $\beta = 180° - 45° - 24,1...° = 110,8...°$
+
+      $\dfrac{y}{\sin(110,8...°)} = \dfrac{121}{\sin(45°)} \quad \Rightarrow \quad y = 159,9...$
+
+      Die Entfernung $y$ beträgt rund 160 cm.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein beliebtes Motiv für solche Test-Charts ist ein spezieller Stern:
+
+      ![Zwei Bilder nebeneinander. Links der ganze Stern: ein Kreis aus vielen schmalen, abwechselnd schwarzen und weißen Abschnitten, die vom Mittelpunkt zum Rand führen. Rechts die Detailansicht: drei schwarze und dazwischen zwei weiße Abschnitte, die nach rechts zu einer gemeinsamen Spitze hin immer schmäler werden.](fig:stern)
+
+      Ein Stern besteht aus einzelnen Abschnitten, die abwechselnd schwarz und weiß sind. Jeder dieser Abschnitte kann näherungsweise als Dreieck mit folgenden Abmessungen beschrieben werden:
+
+      ![Dreieck mit zwei gleich langen Seiten a, die rechts in einer Spitze zusammentreffen. An der Spitze liegt zwischen den beiden Seiten der Winkel α. Die dritte Seite steht links senkrecht.](fig:abschnitt)
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Flächeninhalts $A$ des obigen Dreiecks aus $a$ und $\alpha$.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = \dfrac{a^2 \cdot \sin(\alpha)}{2}$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b2
+    text: Ein ganzer Stern besteht aus $n$ weißen und $n$ schwarzen Abschnitten.
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Winkels $\alpha$ aus $n$.
+
+      $\alpha =$ ?
+    type: self_assessed
+    solution: $\alpha = \dfrac{360°}{2 \cdot n}$
+    topic: "2.5"
+    suggested: [topic]
