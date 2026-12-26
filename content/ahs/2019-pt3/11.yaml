@@ -1,0 +1,22 @@
+title: Verzinsung
+text: |
+  Ein Kapital $K_0$ wird auf einem Sparbuch mit 1 % p. a. (pro Jahr) verzinst.
+
+  Für die nachstehende Aufgabenstellung gilt die Annahme, dass allfällige Steuern oder Gebühren nicht gesondert berücksichtigt werden müssen und dass keine weiteren Einzahlungen oder Auszahlungen erfolgen.
+items:
+  - prompt: Berechnen Sie, in wie vielen Jahren sich das Kapital $K_0$ bei gleichbleibendem Zinssatz verdoppelt.
+    type: number
+    sentence: in __1__ Jahren
+    correct: [69..70]
+    solution: |
+      *mögliche Vorgehensweise:*
+
+      $2 \cdot K_0 = K_0 \cdot 1,01^n$
+      $2 = 1,01^n$
+      $\ln(2) = \ln(1,01) \cdot n$
+      $n = \dfrac{\ln(2)}{\ln(1,01)} = 69,66... \approx 69,7$
+
+      Das Kapital $K_0$ verdoppelt sich nach ca. 69,7 Jahren.
+
+      *Toleranzintervall: [69 Jahre; 70 Jahre]*
+    topic: FA 5.5

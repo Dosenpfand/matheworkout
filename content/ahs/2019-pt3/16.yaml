@@ -1,0 +1,31 @@
+title: Graphen von Ableitungsfunktionen
+text: Unten stehend sind die vier Graphen der Funktionen $f_1$ bis $f_4$ sowie die Graphen von sechs Funktionen (A bis F) abgebildet.
+figures:
+  graph-1: {page: 18, box: [129, 258, 250, 349]}
+  graph-2: {page: 18, box: [129, 352, 250, 444]}
+  graph-3: {page: 18, box: [129, 447, 250, 538]}
+  graph-4: {page: 18, box: [129, 541, 250, 633]}
+  a: {page: 18, box: [367, 258, 488, 349]}
+  b: {page: 18, box: [367, 352, 488, 444]}
+  c: {page: 18, box: [367, 447, 488, 538]}
+  d: {page: 18, box: [367, 541, 488, 633]}
+  e: {page: 18, box: [367, 636, 488, 727]}
+  f: {page: 18, box: [367, 730, 488, 821]}
+items:
+  - prompt: Ordnen Sie den vier Graphen der Funktionen $f_1$ bis $f_4$ jeweils denjenigen Graphen (aus A bis F) zu, der die Ableitung dieser Funktion darstellt.
+    type: match
+    rows:
+      - "![Der Graph von f₁ besteht aus zwei Ästen. Der linke Ast liegt unterhalb der x-Achse, beginnt links nahe der x-Achse und fällt entlang der senkrechten Achse steil nach unten. Der rechte Ast liegt oberhalb der x-Achse, kommt entlang der senkrechten Achse steil von oben und nähert sich rechts der x-Achse.](fig:graph-1)"
+      - "![Der Graph von f₂ besteht aus zwei Ästen, die beide unterhalb der x-Achse liegen und zueinander symmetrisch zur senkrechten Achse sind. Außen liegen sie nahe der x-Achse, zur senkrechten Achse hin verlaufen sie steil nach unten.](fig:graph-2)"
+      - "![Der Graph von f₃ liegt nur rechts der senkrechten Achse. Er kommt entlang der senkrechten Achse steil von unten, schneidet die x-Achse und verläuft dann oberhalb der x-Achse immer flacher nach rechts oben.](fig:graph-3)"
+      - "![Der Graph von f₄ liegt zur Gänze oberhalb der x-Achse. Er beginnt links nahe der x-Achse, schneidet die senkrechte Achse oberhalb des Ursprungs und verläuft dann immer steiler nach rechts oben.](fig:graph-4)"
+    options:
+      - "![Der Graph liegt zur Gänze oberhalb der x-Achse. Er beginnt links nahe der x-Achse, schneidet die senkrechte Achse oberhalb des Ursprungs und verläuft dann immer steiler nach rechts oben.](fig:a)"
+      - "![Der Graph besteht aus zwei Ästen, die beide oberhalb der x-Achse liegen und zueinander symmetrisch zur senkrechten Achse sind. Außen liegen sie nahe der x-Achse, zur senkrechten Achse hin verlaufen sie steil nach oben.](fig:b)"
+      - "![Der Graph besteht aus zwei Ästen. Der linke Ast liegt unterhalb der x-Achse, beginnt links nahe der x-Achse und fällt zur senkrechten Achse hin steil nach unten. Der rechte Ast liegt oberhalb der x-Achse, kommt nahe der senkrechten Achse steil von oben und nähert sich rechts der x-Achse.](fig:c)"
+      - "![Der Graph besteht aus zwei Ästen, die beide unterhalb der x-Achse liegen und zueinander symmetrisch zur senkrechten Achse sind. Außen liegen sie nahe der x-Achse, zur senkrechten Achse hin verlaufen sie steil nach unten.](fig:d)"
+      - "![Der Graph liegt nur rechts der senkrechten Achse. Er kommt entlang der senkrechten Achse steil von oben, schneidet die x-Achse und verläuft dann unterhalb der x-Achse immer flacher nach rechts unten.](fig:e)"
+      - "![Der Graph liegt nur rechts der senkrechten Achse und zur Gänze oberhalb der x-Achse. Er kommt entlang der senkrechten Achse steil von oben und nähert sich rechts der x-Achse.](fig:f)"
+    correct: [D, C, F, A]
+    topic: AN 3.2
+    suggested: [topic]

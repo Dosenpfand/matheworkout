@@ -1,0 +1,19 @@
+title: Verkehrsunfallstatistik
+text: |
+  Die nachstehenden Angaben beziehen sich auf Straßenverkehrsunfälle im Zeitraum von 2014 bis 2016.
+
+  $A$ … Anzahl der Straßenverkehrsunfälle im Jahr 2014, davon $a$ % mit Personenschaden
+  $B$ … Anzahl der Straßenverkehrsunfälle im Jahr 2015, davon $b$ % mit Personenschaden
+  $C$ … Anzahl der Straßenverkehrsunfälle im Jahr 2016, davon $c$ % mit Personenschaden
+items:
+  - prompt: |
+      Geben Sie einen Term für die Gesamtanzahl $N$ der Straßenverkehrsunfälle mit Personenschaden im Zeitraum von 2014 bis 2016 an.
+
+      $N =$ ?
+    type: self_assessed
+    solution: |
+      $N = \dfrac{A \cdot a}{100} + \dfrac{B \cdot b}{100} + \dfrac{C \cdot c}{100}$
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]

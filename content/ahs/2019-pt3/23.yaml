@@ -1,0 +1,35 @@
+title: Drei Würfe mit einem Kegel
+text: |
+  Wirft man einen Kegel, kann dieser entweder auf der Mantelfläche oder auf der Grundfläche zu liegen kommen.
+
+  Die Wahrscheinlichkeit dafür, dass dieser Kegel auf der Grundfläche zu liegen kommt, beträgt bei jedem Wurf unabhängig von den anderen Würfen 30 %.
+
+  Der Kegel wird im Zuge eines Zufallsexperiments dreimal geworfen. Die Zufallsvariable $X$ beschreibt, wie oft der Kegel dabei auf der Grundfläche zu liegen kommt.
+
+  Die unten stehende Tabelle soll die Wahrscheinlichkeitsverteilung der Zufallsvariablen $X$ angeben.
+
+  | $X$ | Wahrscheinlichkeit (gerundet) |
+  |:---:|:---:|
+  | 0 | 0,343 |
+  | 1 | 0,441 |
+  | 2 | ? |
+  | 3 | ? |
+items:
+  - prompt: Ergänzen Sie die fehlenden Werte.
+    type: number
+    sentence: |
+      Wahrscheinlichkeit für $X = 2$: __1__
+      Wahrscheinlichkeit für $X = 3$: __2__
+    correct: [0.18..0.19, 0.02..0.03]
+    solution: |
+      | $X$ | Wahrscheinlichkeit (gerundet) |
+      |:---:|:---:|
+      | 0 | 0,343 |
+      | 1 | 0,441 |
+      | 2 | **0,189** |
+      | 3 | **0,027** |
+
+      *Toleranzintervall für den ersten Wert: [0,18; 0,19]*
+      *Toleranzintervall für den zweiten Wert: [0,02; 0,03]*
+    topic: WS 3.2
+    suggested: [topic]

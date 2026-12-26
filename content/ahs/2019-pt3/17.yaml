@@ -1,0 +1,16 @@
+title: Eigenschaften einer Polynomfunktion
+text: Es sei $f\colon \mathbb{R} \to \mathbb{R}$ eine Polynomfunktion und $a, b \in \mathbb{R}$ mit $a < b$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen des jeweils richtigen Satzteils so, dass jedenfalls eine korrekte Aussage entsteht.
+    type: gaps
+    sentence: Wenn für alle $x \in (a;\ b)$ __1__ gilt, dann ist die Funktion $f$ im Intervall $(a;\ b)$ __2__.
+    options:
+      - - $f(x) > 0$
+        - $f'(x) < 0$
+        - $f''(x) > 0$
+      - - streng monoton fallend
+        - rechtsgekrümmt (negativ gekrümmt)
+        - streng monoton steigend
+    correct: [2, 1]
+    topic: AN 3.3
+    suggested: [topic]

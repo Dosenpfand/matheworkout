@@ -1,0 +1,22 @@
+title: Bestimmte Integrale
+text: |
+  Nachstehend ist der Graph einer Polynomfunktion $f$ mit den Nullstellen $x_1 = -1$, $x_2 = 0$, $x_3 = 2$ und $x_4 = 4$ dargestellt.
+  Für die mit $A_1$, $A_2$ und $A_3$ gekennzeichneten Flächeninhalte gilt:
+  $A_1 = 0,4$, $A_2 = 1,5$ und $A_3 = 3,2$.
+
+  ![Koordinatensystem, waagrecht x mit den Werten −1 bis 4, senkrecht f(x) ohne Skalierung. Der Graph von f schneidet die x-Achse bei −1, 0, 2 und 4. Zwischen −1 und 0 verläuft er oberhalb, zwischen 0 und 2 unterhalb und zwischen 2 und 4 oberhalb der x-Achse, sonst unterhalb. Drei Flächen zwischen dem Graphen und der x-Achse sind grau: A₁ zwischen −1 und 0, A₂ zwischen 0 und 2, A₃ zwischen 2 und 4.](fig:graph)
+figures:
+  graph: {page: 20, box: [225, 208, 395, 360]}
+items:
+  - prompt: Kreuzen Sie die beiden Gleichungen an, die wahre Aussagen sind.
+    type: choice
+    pick: 2
+    options:
+      - $\displaystyle\int_{-1}^2 f(x)\,\mathrm{d}x = 1,9$
+      - $\displaystyle\int_0^4 f(x)\,\mathrm{d}x = 1,7$
+      - $\displaystyle\int_{-1}^4 f(x)\,\mathrm{d}x = 5,1$
+      - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x = 1,5$
+      - $\displaystyle\int_2^4 f(x)\,\mathrm{d}x = 3,2$
+    correct: [2, 5]
+    topic: AN 4.3
+    suggested: [topic]

@@ -1,0 +1,14 @@
+title: Sinusfunktion
+text: Gegeben ist eine Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot \sin\left(\dfrac{\pi \cdot x}{b}\right)$ mit $a, b \in \mathbb{R}^+$.
+figures:
+  graph: {page: 14, box: [92, 240, 528, 445]}
+  loesung: {from: LO, page: 15, box: [92, 163, 528, 370]}
+items:
+  - prompt: |
+      Ergänzen Sie in der nachstehenden Abbildung $a$ und $b$ auf der jeweils entsprechenden Achse so, dass der abgebildete Graph dem Graphen der Funktion $f$ entspricht.
+
+      ![Koordinatensystem mit Gitter ohne Zahlen, waagrecht x, senkrecht f(x); Angaben in Kästchen vom Ursprung aus. Der Graph von f ist eine Sinuskurve durch den Ursprung. Hochpunkte liegen 6 links und 2 oben, 2 rechts und 2 oben sowie 10 rechts und 2 oben. Tiefpunkte liegen 2 links und 2 unten sowie 6 rechts und 2 unten. Die x-Achse wird 4 links, im Ursprung, 4 rechts und 8 rechts geschnitten.](fig:graph)
+    type: self_assessed
+    solution: "![Auf der senkrechten Achse ist a zwei Kästchen über dem Ursprung eingetragen, in der Höhe der Hochpunkte. Auf der x-Achse ist b vier Kästchen rechts vom Ursprung eingetragen, an der ersten positiven Nullstelle.](fig:loesung)"
+    topic: FA 6.3
+    suggested: [topic]

@@ -1,0 +1,14 @@
+title: Konzentration eines Arzneistoffs
+text: |
+  Einer Patientin wird täglich um 8:00 Uhr ein Arzneistoff intravenös verabreicht.
+  Die Konzentration des Arzneistoffs im Blut der Patientin am Tag $t$ unmittelbar vor der Verabreichung des Arzneistoffs wird mit $c_t$ bezeichnet ($c_t$ in Milligramm/Liter).
+
+  Für $t \in \mathbb{N}$ gilt: $c_{t+1} = 0,3 \cdot (c_t + 4)$
+items:
+  - prompt: Interpretieren Sie den in der Gleichung auftretenden Zahlenwert $4$ im gegebenen Kontext unter Verwendung der entsprechenden Einheit.
+    type: self_assessed
+    solution: |
+      *mögliche Interpretation:*
+
+      Durch die Verabreichung des Arzneistoffs erhöht sich dessen Konzentration im Blut der Patientin um 4 mg/L.
+    topic: AN 1.4

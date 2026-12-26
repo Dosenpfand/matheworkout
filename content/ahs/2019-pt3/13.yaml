@@ -1,0 +1,20 @@
+title: Differenzenquotient und Differenzialquotient
+text: |
+  Nachstehend ist der Graph einer Polynomfunktion $f$ zweiten Grades abgebildet. Zusätzlich sind vier Punkte auf dem Graphen mit den $x$-Koordinaten $x_1$, $x_2$, $x_3$ und $x_4$ eingezeichnet.
+
+  ![Koordinatensystem ohne Skalierung, waagrecht x, senkrecht f(x). Der Graph von f ist eine nach oben geöffnete Parabel, die zur Gänze oberhalb der x-Achse liegt. In Einheiten der Zeichnung liegen die vier Punkte ungefähr bei x₁ = 2,9 in der Höhe 3,6, bei x₂ = 7,4 in der Höhe 3,1, bei x₃ = 11,7 in der Höhe 5,8 und bei x₄ = 17,5 in der Höhe 14,6. Der tiefste Punkt der Parabel liegt zwischen x₁ und x₂ ungefähr bei 5,9 in der Höhe 2,9.](fig:graph)
+figures:
+  graph: {page: 15, box: [165, 178, 460, 399]}
+items:
+  - prompt: Kreuzen Sie die beiden auf die Funktion $f$ zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Der Differenzenquotient für das Intervall $[x_1;\ x_2]$ ist kleiner als der Differenzialquotient an der Stelle $x_1$.
+      - Der Differenzenquotient für das Intervall $[x_1;\ x_3]$ ist kleiner als der Differenzialquotient an der Stelle $x_3$.
+      - Der Differenzenquotient für das Intervall $[x_1;\ x_4]$ ist kleiner als der Differenzialquotient an der Stelle $x_2$.
+      - Der Differenzenquotient für das Intervall $[x_2;\ x_4]$ ist größer als der Differenzialquotient an der Stelle $x_2$.
+      - Der Differenzenquotient für das Intervall $[x_3;\ x_4]$ ist größer als der Differenzialquotient an der Stelle $x_4$.
+    correct: [2, 4]
+    topic: AN 1.2
+    suggested: [topic]

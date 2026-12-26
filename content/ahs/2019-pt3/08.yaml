@@ -1,0 +1,18 @@
+title: Funktionale Zusammenhänge
+text: |
+  Gegeben ist die Gleichung $w = \dfrac{y \cdot z^2}{2 \cdot x}$ mit $w, x, y, z \in \mathbb{R}^+$.
+
+  Die gegebene Gleichung beschreibt funktionale Zusammenhänge zwischen zwei Variablen, wenn die beiden anderen Variablen als konstant angenommen werden.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Betrachtet man $z$ in Abhängigkeit von $x$, so ist $z\colon \mathbb{R}^+ \to \mathbb{R}^+, \, x \mapsto z(x)$ eine Exponentialfunktion.
+      - Betrachtet man $w$ in Abhängigkeit von $z$, so ist $w\colon \mathbb{R}^+ \to \mathbb{R}^+, \, z \mapsto w(z)$ eine quadratische Funktion.
+      - Betrachtet man $w$ in Abhängigkeit von $x$, so ist $w\colon \mathbb{R}^+ \to \mathbb{R}^+, \, x \mapsto w(x)$ eine lineare Funktion.
+      - Betrachtet man $y$ in Abhängigkeit von $z$, so ist $y\colon \mathbb{R}^+ \to \mathbb{R}^+, \, z \mapsto y(z)$ eine Polynomfunktion vom Grad 2.
+      - Betrachtet man $x$ in Abhängigkeit von $y$, so ist $x\colon \mathbb{R}^+ \to \mathbb{R}^+, \, y \mapsto x(y)$ eine lineare Funktion.
+    correct: [2, 5]
+    topic: FA 1.2
+    suggested: [topic]

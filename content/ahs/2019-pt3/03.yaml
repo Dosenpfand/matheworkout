@@ -1,0 +1,22 @@
+title: Löwenrudel
+text: |
+  Ein Rudel von Löwen besteht aus Männchen und Weibchen. Die Anzahl der Männchen in diesem Rudel wird mit $m$ bezeichnet, jene der Weibchen mit $w$.
+
+  Die beiden nachstehenden Gleichungen enthalten Informationen über dieses Rudel.
+
+  $m + w = 21$
+
+  $4 \cdot m + 1 = w$
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die auf dieses Rudel zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - In diesem Rudel sind mehr Männchen als Weibchen.
+      - Die Anzahl der Weibchen ist mehr als viermal so groß wie die Anzahl der Männchen.
+      - Die Anzahl der Männchen ist um 1 kleiner als die Anzahl der Weibchen.
+      - Insgesamt sind mehr als 20 Löwen (Männchen und Weibchen) in diesem Rudel.
+      - Das Vierfache der Anzahl der Männchen ist um 1 größer als die Anzahl der Weibchen.
+    correct: [2, 4]
+    topic: AG 2.5
+    suggested: [topic]

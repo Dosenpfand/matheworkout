@@ -1,0 +1,17 @@
+title: Bruttogehalt und Nettogehalt
+text: |
+  Auf der Website des Finanzministeriums findet man einen Brutto-Netto-Rechner, der für jedes monatliche Bruttogehalt das entsprechende Nettogehalt berechnet.
+
+  Folgende Tabelle gibt Auskunft über einige Gehälter:
+
+  | Bruttogehalt in € | $1\,500$ | $2\,000$ | $2\,500$ |
+  |:---|:---:|:---:|:---:|
+  | Nettogehalt in € | $1\,199$ | $1\,483$ | $1\,749$ |
+items:
+  - prompt: Zeigen Sie unter Verwendung der in der obigen Tabelle angeführten Werte, dass zwischen dem Bruttogehalt und dem Nettogehalt kein linearer Zusammenhang besteht.
+    type: self_assessed
+    solution: |
+      *mögliche Vorgehensweise:*
+
+      Es besteht kein linearer Zusammenhang, da die gleiche Zunahme des Bruttogehalts (jeweils € 500) nicht die gleiche Erhöhung des Nettogehalts (€ 284 bzw. € 266) bewirkt.
+    topic: FA 2.5

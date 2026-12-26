@@ -1,0 +1,81 @@
+title: Aufzugsfahrt
+text: |
+  Die Geschwindigkeiten von Personenaufzügen können sich je nach Bauart und Gebäudehöhe sehr stark unterscheiden.
+
+  Die nachstehende Abbildung zeigt das Zeit-Beschleunigung-Diagramm für eine 20 s dauernde Aufzugsfahrt. Zu Beginn und am Ende der Fahrt steht der Aufzug still. Die Zeit $t$ wird in Sekunden, die Beschleunigung $a(t)$ in m/s² angegeben. Die Beschleunigungswerte wurden mithilfe eines Sensors ermittelt und der Verlauf der Beschleunigung wurde mit einer differenzierbaren Funktion $a$ modelliert.
+
+  ![Koordinatensystem mit Gitter, waagrecht t von 0 bis 20, senkrecht a(t) von −1 bis 1 mit Linien alle 0,1. Der Graph von a beginnt bei (0|0), steigt s-förmig bis (1,5|0,6), verläuft waagrecht bis (2|0,6) und fällt s-förmig bis (3,5|0). Danach liegt er bis (17|0) auf der t-Achse. Dann fällt er bis zum Tiefpunkt bei ungefähr (18,5|−0,75) und steigt wieder bis (20|0).](fig:beschleunigung)
+figures:
+  beschleunigung: {page: 30, box: [70, 272, 545, 430]}
+items:
+  - id: a1
+    prompt: Geben Sie für jeden im Folgenden genannten Abschnitt der dargestellten Aufzugsfahrt das entsprechende Zeitintervall an.
+    type: number
+    sentence: |
+      Aufzug bremst ab: [ __1__ s; __2__ s]
+      Aufzug fährt mit konstanter Geschwindigkeit: [ __3__ s; __4__ s]
+    correct: [16.7..17.3, 19.7..20.3, 3.2..3.8, 16.7..17.3]
+    solution: |
+      Aufzug bremst ab: [17 s; 20 s]
+      Aufzug fährt mit konstanter Geschwindigkeit: [3,5 s; 17 s]
+
+      *Abweichungen von bis zu $\pm 0,3$ s bei den Intervallgrenzen sind als richtig zu werten.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: a2
+    text: Kim behauptet, dass die Geschwindigkeit des Aufzugs im Zeitintervall [1,5 s; 2 s] konstant bleibt.
+    prompt: Geben Sie an, ob Kim recht hat, und begründen Sie Ihre Entscheidung.
+    type: self_assessed
+    solution: Kim hat nicht recht, da die Beschleunigung in diesem Zeitintervall konstant und positiv ist und somit die Geschwindigkeit gleichmäßig (linear) zunimmt.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    prompt: Ermitteln Sie anhand der gegebenen Abbildung näherungsweise die Höchstgeschwindigkeit $v_\text{max}$ während der dargestellten Aufzugsfahrt.
+    type: number
+    sentence: $v_\text{max} \approx$ __1__ m/s
+    correct: [1..1.4]
+    solution: |
+      $\dfrac{3,5 + 0,5}{2} \cdot 0,6 = 1,2 \Rightarrow v_\text{max} \approx 1,2$ m/s
+
+      *Toleranzintervall: [1 m/s; 1,4 m/s]*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    text: Der Graph der Funktion $a$ schließt mit der $t$-Achse in den Zeitintervallen $[0;\ 3,5]$ und $[17;\ 20]$ jeweils ein Flächenstück ein.
+    prompt: Begründen Sie, warum im gegebenen Kontext die Inhalte dieser beiden Flächenstücke gleich groß sein müssen.
+    type: self_assessed
+    solution: Die Inhalte der beiden Flächenstücke müssen gleich groß sein, da die Geschwindigkeitszunahme während der Beschleunigungsphase gleich groß wie die Geschwindigkeitsabnahme während des Abbremsvorgangs sein muss.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Produzent von Aufzugsanlagen plant die Herstellung eines neuen Aufzugs.
+      Die Beschleunigung dieses Aufzugs wird in den ersten 3 Sekunden durch die differenzierbare Funktion $a_1\colon [0;\ 3] \to \mathbb{R}$ mit
+
+      $a_1(t) = \begin{cases} 0,6 \cdot t^2 \cdot (3 - 2 \cdot t) & \text{für } 0 \leq t < 1 \\ 0,6 & \text{für } 1 \leq t < 2 \\ 0,6 \cdot (t - 3)^2 \cdot (2 \cdot t - 3) & \text{für } 2 \leq t \leq 3 \end{cases}$
+
+      beschrieben ($t$ in s, $a_1(t)$ in m/s²).
+    prompt: Berechnen Sie die Geschwindigkeitszunahme dieses Aufzugs im Zeitintervall $[0;\ 3]$.
+    type: number
+    sentence: __1__ m/s
+    correct: [1.1..1.3]
+    solution: |
+      $\displaystyle\int_0^1 0,6 \cdot t^2 \cdot (3 - 2 \cdot t)\,\mathrm{d}t + \int_1^2 0,6\,\mathrm{d}t + \int_2^3 0,6 \cdot (t - 3)^2 \cdot (2 \cdot t - 3)\,\mathrm{d}t = 1,2$
+
+      Im Zeitintervall $[0;\ 3]$ beträgt die Geschwindigkeitszunahme 1,2 m/s.
+
+      *Toleranzintervall: [1,1; 1,3]*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c2
+    text: Für den Verlauf der Fahrt müssen bestimmte Bedingungen für die Beschleunigung eingehalten werden. Der sogenannte *Ruck*, die momentane Änderungsrate der Beschleunigung, soll bei einer Fahrt mit einem Aufzug Werte zwischen $-1$ m/s³ und $1$ m/s³ annehmen.
+    prompt: Überprüfen Sie, ob dieser Aufzug bei $t = 1$ die angeführten Bedingungen für den Ruck einhält.
+    type: self_assessed
+    solution: |
+      *mögliche Vorgehensweise:*
+
+      $a_1'(t) = 0$ für alle $t \in [1;\ 2) \Rightarrow a_1'(1) = 0$
+      Zum Zeitpunkt $t = 1$ beträgt die momentane Änderungsrate der Beschleunigung 0 m/s³.
+      Die angeführten Bedingungen sind bei $t = 1$ eingehalten.
+    topic: AN 1.3
+    suggested: [topic]

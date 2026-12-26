@@ -1,0 +1,19 @@
+title: Parallele Gerade durch einen Punkt
+text: |
+  Im nachstehenden Koordinatensystem ist eine Gerade $g$ abgebildet. Die gekennzeichneten Punkte der Geraden $g$ haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit Gitter, x von −5 bis 5, y von −4 bis 4. Die Gerade g steigt von links unten nach rechts oben. Auf ihr sind die Punkte (2|2) und (5|4) gekennzeichnet.](fig:gerade)
+figures:
+  gerade: {page: 7, box: [140, 180, 480, 453]}
+items:
+  - prompt: |
+      Geben Sie eine Parameterdarstellung einer zu $g$ parallelen Geraden $h$ durch den Punkt $(3 \mid -1)$ an.
+
+      $h\colon X =$ ?
+    type: self_assessed
+    solution: |
+      $h\colon X = \begin{pmatrix} 3 \\ -1 \end{pmatrix} + t \cdot \begin{pmatrix} 3 \\ 2 \end{pmatrix}$ mit $t \in \mathbb{R}$
+
+      *„$t \in \mathbb{R}$“ muss nicht angegeben sein. Äquivalente Parameterdarstellungen der Geraden $h$ sind als richtig zu werten.*
+    topic: AG 3.4
+    suggested: [topic]

@@ -1,0 +1,19 @@
+title: Räumliches Sehen
+text: |
+  Betrachtet man einen Gegenstand, so schließen die Blickrichtungen der beiden Augen einen Winkel $\varepsilon$ ein. In der nachstehend dargestellten Situation hat der Gegenstand $G$ zu den beiden Augen $A_1$ und $A_2$ den gleichen Abstand $g$. Der Augenabstand wird mit $d$ bezeichnet.
+
+  ![Dreieck mit den Eckpunkten A₁ (links unten), A₂ (links oben) und G (rechts). Die senkrechte Seite zwischen A₁ und A₂ ist mit d beschriftet, die beiden Seiten von A₁ nach G und von A₂ nach G sind jeweils mit g beschriftet. Eine strichlierte waagrechte Linie führt von G zur Seite d und steht im rechten Winkel auf diese. Der Winkel des Dreiecks beim Eckpunkt G ist mit ε beschriftet.](fig:dreieck)
+figures:
+  dreieck: {page: 8, box: [130, 198, 490, 333]}
+items:
+  - prompt: |
+      Geben Sie den Abstand $g$ in Abhängigkeit vom Augenabstand $d$ und vom Winkel $\varepsilon$ an.
+
+      $g =$ ?
+    type: self_assessed
+    solution: |
+      $g = \dfrac{d}{2 \cdot \sin\left(\frac{\varepsilon}{2}\right)}$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]

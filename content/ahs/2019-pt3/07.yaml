@@ -1,0 +1,20 @@
+title: Gewinnfunktion
+text: |
+  Die unten stehende Abbildung zeigt eine lineare Kostenfunktion $K\colon x \mapsto K(x)$ und eine lineare Erlösfunktion $E\colon x \mapsto E(x)$ mit $x \in [0;\ 6]$.
+
+  Für die Gewinnfunktion $G\colon x \mapsto G(x)$ gilt für alle $x \in [0;\ 6]$: $G(x) = E(x) - K(x)$.
+figures:
+  graphen: {page: 9, box: [215, 272, 410, 692]}
+  loesung: {from: LO, page: 10, box: [215, 162, 410, 583]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung den Graphen von $G$ ein.
+
+      ![Koordinatensystem mit Gitter, x von 0 bis 6, senkrecht K(x), E(x), G(x) von −8 bis 8. Der Graph von K ist eine Strecke, die bei (0|3) beginnt und durch (5|6) verläuft. Der Graph von E ist eine Strecke, die bei (0|0) beginnt und durch (5|6) verläuft. Beide Strecken enden bei x = 6.](fig:graphen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von G ist eine steigende Strecke, die bei (0|−3) beginnt, durch (5|0) verläuft und bei x = 6 endet.](fig:loesung)
+
+      *$G$ muss eine lineare Funktion sein, deren Graph durch die beiden Punkte $(0 \mid -3)$ und $(5 \mid 0)$ verläuft.*
+    topic: FA 1.7
+    suggested: [topic]

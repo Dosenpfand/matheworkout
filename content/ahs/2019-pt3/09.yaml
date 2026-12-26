@@ -1,0 +1,21 @@
+title: Graph zeichnen
+text: |
+  Von einer linearen Funktion $f$ sind nachstehende Eigenschaften bekannt:
+
+  - Die Steigung von $f$ ist $-0,4$.
+  - Der Funktionswert von $f$ an der Stelle $2$ ist $1$.
+figures:
+  achsen: {page: 11, box: [95, 276, 525, 702]}
+  loesung: {from: LO, page: 12, box: [95, 164, 525, 590]}
+items:
+  - prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen von $f$ auf dem Intervall $[-7;\ 7]$ ein.
+
+      ![Leeres Koordinatensystem mit Gitter, x von −8 bis 8, senkrecht f(x) von −8 bis 8.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f ist eine fallende Strecke von (−7|4,6) nach (7|−1). Sie verläuft durch die Punkte (−3|3) und (2|1).](fig:loesung)
+
+      *Der Graph von $f$ muss durch die Punkte $(-3 \mid 3)$ und $(2 \mid 1)$ verlaufen.*
+    topic: FA 2.1
+    suggested: [topic]

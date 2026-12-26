@@ -1,0 +1,27 @@
+title: Histogramm
+text: |
+  Ein Betrieb hat insgesamt 200 Beschäftigte. In der nachstehenden Tabelle sind die Stundenlöhne dieser Beschäftigten in Klassen zusammengefasst.
+
+  | Stundenlohn $x$ in Euro | Anzahl der Beschäftigten |
+  |:---:|:---:|
+  | $6 \leq x < 10$ | 20 |
+  | $10 \leq x < 15$ | 80 |
+  | $15 \leq x < 20$ | 60 |
+  | $20 \leq x \leq 30$ | 40 |
+
+  Der Flächeninhalt eines Rechtecks im unten stehenden Histogramm ist der relative Anteil der Beschäftigten in der jeweiligen Klasse.
+figures:
+  histogramm: {page: 21, box: [105, 454, 515, 646]}
+  loesung: {from: LO, page: 22, box: [105, 160, 510, 351]}
+items:
+  - prompt: |
+      Ergänzen Sie im nachstehenden Histogramm die fehlende Säule so, dass die obigen Daten dargestellt sind.
+
+      ![Histogramm, waagrecht x in Euro von 0 bis 35, senkrecht 0 % bis 20 % in Schritten von 2 %. Eingezeichnet sind drei Säulen: von 6 bis 10 mit der Höhe 2,5 % und der Beschriftung 10 %, von 10 bis 15 mit der Höhe 8 % und der Beschriftung 40 %, von 15 bis 20 mit der Höhe 6 % und der Beschriftung 30 %.](fig:histogramm)
+    type: self_assessed
+    solution: |
+      ![Zusätzlich eingezeichnet ist eine Säule von 20 bis 30 mit der Höhe 2 % und der Beschriftung 20 %.](fig:loesung)
+
+      *Die Beschriftung „20 %“ muss nicht angegeben sein.*
+    topic: WS 1.2
+    suggested: [topic]

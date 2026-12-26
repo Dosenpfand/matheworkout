@@ -1,0 +1,20 @@
+title: Quadratische Gleichung
+text: Gegeben ist die quadratische Gleichung $x^2 + r \cdot x + s = 0$ in $x \in \mathbb{R}$ mit $r, s \in \mathbb{R}$.
+items:
+  - prompt: Ordnen Sie den vier Lösungsfällen jeweils diejenige Aussage über die Parameter $r$ und $s$ (aus A bis F) zu, bei der stets der jeweilige Lösungsfall vorliegt.
+    type: match
+    rows:
+      - Die quadratische Gleichung hat keine reelle Lösung.
+      - Die quadratische Gleichung hat nur eine reelle Lösung $x = -\dfrac{r}{2}$.
+      - Die quadratische Gleichung hat die reellen Lösungen $x_1 = 0$ und $x_2 = -r$.
+      - Die quadratische Gleichung hat die reellen Lösungen $x_1 = -\sqrt{-s}$ und $x_2 = \sqrt{-s}$.
+    options:
+      - $\dfrac{r^2}{4} = s$
+      - $\dfrac{r^2}{4} - s > 0$ mit $r, s \neq 0$
+      - $r \in \mathbb{R}, \; s > 0$
+      - $r = 0, \; s < 0$
+      - $r \neq 0, \; s = 0$
+      - $r = 0, \; s > 0$
+    correct: [F, A, E, D]
+    topic: AG 2.3
+    suggested: [topic]

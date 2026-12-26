@@ -1,0 +1,12 @@
+title: Bewegung
+text: |
+  Ein Körper startet seine geradlinige Bewegung zum Zeitpunkt $t = 0$.
+  Die Funktion $v$ ordnet jedem Zeitpunkt $t$ die Geschwindigkeit $v(t)$ des Körpers zum Zeitpunkt $t$ zu ($t$ in s, $v(t)$ in m/s).
+items:
+  - prompt: Interpretieren Sie die Gleichung $v'(3) = 1$ im gegebenen Kontext unter Verwendung der entsprechenden Einheit.
+    type: self_assessed
+    solution: |
+      *mögliche Interpretation:*
+
+      Zum Zeitpunkt $t = 3$ beträgt die Beschleunigung des Körpers 1 m/s².
+    topic: AN 1.3

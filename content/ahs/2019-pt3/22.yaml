@@ -1,0 +1,11 @@
+title: Basketball
+text: |
+  Martin und Sebastian werfen beim Basketball nacheinander je einmal in Richtung des Korbes.
+  Martin trifft mit der Wahrscheinlichkeit $0,7$ in den Korb und Sebastian trifft mit der Wahrscheinlichkeit $0,8$ (unabhängig davon, ob Martin getroffen hat) in den Korb.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit dafür, dass dabei genau einer der beiden Spieler in den Korb trifft.
+    type: number
+    sentence: __1__
+    correct: [0.38]
+    solution: $0,7 \cdot 0,2 + 0,3 \cdot 0,8 = 0,38$
+    topic: WS 2.3

@@ -1,0 +1,105 @@
+title: E-Book
+text: |
+  Ein Buch in digitaler Form wird als *E-Book* (von engl. *electronic book*) bezeichnet.
+
+  Die beiden folgenden auf Deutschland bezogenen Grafiken stellen Schätzwerte für die Entwicklung des Markts für E-Books dar:
+
+  ![Säulendiagramm „Umsatz im Markt für E-Books“ in Millionen Euro: 2015: 349, 2016: 446, 2017: 550, 2018: 659, 2019: 773, 2020: 869.](fig:umsatz)
+
+  ![Liniendiagramm „Nutzer im Markt für E-Books“ in Millionen: 2015: 7, 2016: 7,8, 2017: 8,2, 2018: 8,5, 2019: 8,8, 2020: 9,1.](fig:nutzer)
+
+  *Quelle: http://www.e-book-news.de/20-prozent-wachstum-pro-jahr-statista-sieht-deutschen-e-book-markt-im-aufwind/ [19.06.2019] (adaptiert).*
+figures:
+  umsatz: {page: 32, box: [180, 218, 430, 370]}
+  nutzer: {page: 32, box: [180, 383, 430, 534]}
+items:
+  - id: a1
+    prompt: Berechnen Sie für den geschätzten Umsatz pro Nutzer in Deutschland die absolute und die relative Änderung für den Zeitraum von 2015 bis 2020.
+    type: number
+    sentence: |
+      absolute Änderung: € __1__
+      relative Änderung: __2__
+    correct: [44..47, 0.88..0.95]
+    solution: |
+      Umsatz pro Nutzer 2015: rund € 49,86
+      Umsatz pro Nutzer 2020: rund € 95,49
+
+      absolute Änderung: € 45,63
+      relative Änderung: $0,9155$
+
+      *Andere Schreibweisen der Lösungen sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall für die absolute Änderung: [44; 47]*
+      *Toleranzintervall für die relative Änderung: [0,88; 0,95]*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie den Differenzenquotienten des geschätzten Umsatzes pro Nutzer in Deutschland für den Zeitraum von 2015 bis 2020.
+    type: number
+    sentence: € __1__ pro Jahr
+    correct: [8.9..9.4]
+    solution: |
+      Differenzenquotient für das Intervall $[2015;\ 2020]$: rund € 9,13 pro Jahr
+
+      *Toleranzintervall: [8,90; 9,40]*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die geschätzte Steigerung des Umsatzes im Markt für E-Books von 349 Millionen Euro im Jahr 2015 auf 869 Millionen Euro im Jahr 2020 wird in der oben angeführten Quelle wie folgt beschrieben:
+
+      „20 Prozent Wachstum pro Jahr“
+    prompt: Geben Sie an, wie die Umsatzschätzung $U(2017)$ für das Jahr 2017 hätte lauten müssen, wenn der Umsatz ausgehend vom Schätzwert von 2015 tatsächlich jährlich um 20 % zugenommen hätte.
+    type: number
+    sentence: $U(2017) =$ __1__ Millionen Euro
+    correct: [502..503]
+    solution: |
+      $U(2017) = U(2015) \cdot 1,2^2$
+      $U(2017) = 502,56$ Millionen Euro
+
+      *Toleranzintervall: [502 Millionen Euro; 503 Millionen Euro]*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      Jemand beschreibt die geschätzte Steigerung des Umsatzes im Markt für E-Books von 349 Millionen Euro im Jahr 2015 auf 869 Millionen Euro im Jahr 2020 wie folgt:
+
+      „$a$ Millionen Euro Wachstum pro Jahr“
+    prompt: Berechnen Sie $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [104]
+    solution: $a = \dfrac{869 - 349}{5} = 104$
+    topic: AN 1.3
+    suggested: [topic]
+  - id: c1
+    text: "Im Jahr 2015 betrug die Einwohnerzahl von Deutschland ungefähr 82,18 Millionen, jene von Österreich ungefähr 8,58 Millionen. Jemand stellt sich die folgende Frage: „Wie groß ist die Anzahl der Personen aus Österreich, die im Jahr 2015 schon E-Book-Nutzer waren?“"
+    prompt: Beantworten Sie diese Frage unter der Annahme, dass Österreich im Jahr 2015 den gleichen (geschätzten) Anteil an E-Book-Nutzern wie Deutschland hatte.
+    type: number
+    sentence: "Anzahl: __1__ Personen"
+    correct: [720000..780000]
+    solution: |
+      *mögliche Vorgehensweise:*
+
+      $8,58 \cdot \dfrac{7}{82,18} = 0,7308347... \approx 0,730835$
+      Anzahl: $730\,835$ Personen
+
+      *Toleranzintervall: [$720\,000$; $780\,000$]*
+    topic: WS 2.2
+    suggested: [topic]
+  - id: c2
+    text: |
+      Im Jahr 2020 werden 500 Personen aus Österreich zufällig ausgewählt.
+      Die als binomialverteilt angenommene Zufallsvariable $X$ gibt die Anzahl der Personen aus dieser Auswahl an, die E-Book-Nutzer sind. Dabei wird die Wahrscheinlichkeit, dass eine Person E-Book-Nutzer ist, mit 12 % angenommen.
+    prompt: Berechnen Sie die Wahrscheinlichkeit dafür, dass mindestens 50 E-Book-Nutzer in dieser Auswahl sind.
+    type: number
+    sentence: __1__
+    correct: [0.9..0.95]
+    solution: |
+      *mögliche Vorgehensweise:*
+
+      $n = 500$, $p = 12$ %
+      $P(X \geq 50) = 0,9287... \approx 0,929$
+
+      *Toleranzintervall: [0,90; 0,95]*
+    topic: WS 3.2
+    suggested: [topic]
