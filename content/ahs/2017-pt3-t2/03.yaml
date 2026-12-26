@@ -1,0 +1,119 @@
+title: Human Development Index
+text: |
+  Der Human Development Index ($\mathit{HDI}$) der Vereinten Nationen ist ein Wohlstandsindikator für Länder, der eine Messung des Entwicklungsstandes des jeweiligen Landes ermöglichen sollte.
+  Der $\mathit{HDI}$ beinhaltet drei dimensionslose Größen (Lebenserwartungsindex ($\mathit{LEI}$), Bildungsindex ($\mathit{BI}$) und Einkommensindex ($\mathit{EI}$)) und wird mit der Formel $\mathit{HDI} = \sqrt[3]{\mathit{LEI} \cdot \mathit{BI} \cdot \mathit{EI}}$ berechnet.
+  Dimensionslos bedeutet, dass diese Größen keine Einheiten haben.
+
+  Für die Berechnung der Indizes $\mathit{LEI}$ und $\mathit{EI}$ gilt seit 2010:
+
+  $\mathit{LEI} = \dfrac{\mathit{LE} - 20}{85 - 20}$, wobei $\mathit{LE}$ die Lebenserwartung zum Zeitpunkt der Geburt in Jahren beschreibt
+
+  $\mathit{EI} = \dfrac{\ln(B) - \ln(100)}{\ln(75\,000) - \ln(100)}$, wobei $B$ das Bruttonationaleinkommen pro Kopf in US-Dollar (immer zu Jahresbeginn) beschreibt
+
+  Das Entwicklungsprogramm der Vereinten Nationen unterteilt die Länder nach dem Wert des $\mathit{HDI}$ seit 2009 in vier Entwicklungskategorien:
+
+  | Entwicklungskategorie eines Landes | Wert des $\mathit{HDI}$ |
+  |:---:|:---:|
+  | $E_1$ | $\geq 0,8$ |
+  | $E_2$ | $[0,7;\ 0,8)$ |
+  | $E_3$ | $[0,55;\ 0,7)$ |
+  | $E_4$ | $< 0,55$ |
+
+  *Datenquelle: Deutsche Gesellschaft für die Vereinten Nationen (Hrsg.): Bericht über die menschliche Entwicklung 2015. Arbeit und menschliche Entwicklung. Berlin: Berliner Wissenschafts-Verlag 2015, S. 240.*
+
+  Der $\mathit{HDI}$ einer Region in einem bestimmten Jahr ergibt sich aus dem arithmetischen Mittel der $\mathit{HDI}$s der zu dieser Region zählenden Länder.
+
+  Die Entwicklung des $\mathit{HDI}$ verschiedener Regionen zwischen 1980 und 2011 ist nachstehend abgebildet.
+
+  ![Liniendiagramm, waagrecht das Jahr von 1980 bis 2011, senkrecht der Wert des HDI von 0,35 bis 0,75. Ungefähre Werte für 1980, 1990, 2000 und 2010: Europa und Zentralasien 0,64, 0,68, 0,69 und 0,75; Lateinamerika und Karibik 0,61, 0,62, 0,68 und 0,73; arabische Staaten 0,44, 0,52, 0,58 und 0,64; Ostasien und Pazifik 0,43, 0,50, 0,58 und 0,67; Südasien 0,36, 0,42, 0,47 und 0,54; Subsahara-Afrika 0,37, 0,38, 0,40 und 0,46. Zwischen diesen Jahren verlaufen die Linien annähernd geradlinig.](fig:regionen)
+
+  *Datenquelle: https://de.wikipedia.org/wiki/Index_der_menschlichen_Entwicklung#/media/File:Human-Development-Index-Trends-2011.svg [08.06.2017].*
+figures:
+  regionen: {page: 8, box: [58, 581, 390, 829]}
+  einkommen: {page: 9, box: [144, 174, 470, 404]}
+items:
+  - id: a1
+    text: |
+      Für Österreich wurde im *Human Development Report* für das Jahr 2013 die Lebenserwartung mit $\mathit{LE} = 81,1$ Jahren und der Bildungsindex mit $\mathit{BI} = 0,819$ angegeben.
+
+      Die nachstehende Abbildung zeigt für die Jahre 2000 bis 2013 (jeweils zu Jahresbeginn) das Bruttonationaleinkommen Österreichs pro Kopf in US-Dollar.
+
+      ![Liniendiagramm „Bruttonationaleinkommen Österreichs pro Kopf in US-Dollar“, waagrecht Monat/Jahr von 01/00 bis 01/13, senkrecht US-Dollar von 25.000 bis 47.500 mit Hilfslinien im Abstand 2.500. Ungefähre Werte jeweils im Jänner: 2000 29 300, 2001 29 400, 2002 31 100, 2003 32 100, 2004 33 700, 2005 34 600, 2006 37 900, 2007 39 100, 2008 40 700, 2009 41 400, 2010 42 100, 2011 44 500, 2012 45 100, 2013 45 400.](fig:einkommen)
+
+      *Datenquelle: http://www.factfish.com/de/statistik/bruttonationaleinkommen [08.06.2017].*
+    prompt: Ermitteln Sie für das Jahr 2013 den $\mathit{HDI}$ von Österreich ($= \mathit{HDI}_{2013}$)!
+    type: number
+    sentence: $\mathit{HDI}_{2013} =$ __1__
+    correct: [0.88..0.91]
+    solution: |
+      $\mathit{LEI} = \dfrac{81,1 - 20}{85 - 20} = 0,94$
+
+      $\mathit{EI} \approx \dfrac{\ln(45\,400) - \ln(100)}{\ln(75\,000) - \ln(100)} \approx 0,924$
+
+      $\mathit{HDI}_{2013} = \sqrt[3]{0,94 \cdot 0,819 \cdot 0,924} \approx 0,893$
+
+      *Toleranzintervall: $[0,88;\ 0,91]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: FA 1.8
+    suggested: [topic]
+  - id: a2
+    text: Der $\mathit{HDI}$ von Österreich für das Jahr 2013 ($\mathit{HDI}_{2013}$) war um ca. 2,5 % größer als der $\mathit{HDI}$ von Österreich für das Jahr 2008 ($\mathit{HDI}_{2008}$).
+    prompt: Geben Sie eine Gleichung an, die diesen Zusammenhang beschreibt, und berechnen Sie den $\mathit{HDI}_{2008}$!
+    type: self_assessed
+    solution: |
+      $\mathit{HDI}_{2013} = \mathit{HDI}_{2008} \cdot 1,025$
+      $\mathit{HDI}_{2008} \approx 0,871$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+      *Toleranzintervall: $[0,85;\ 0,89]$*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b1
+    text: Die jährliche Entwicklung des $\mathit{HDI}$ der Region „arabische Staaten“ kann im Zeitraum von 1980 bis 2010 näherungsweise durch eine lineare Funktion $H$ mit der Gleichung $H(t) = k \cdot t + d$ mit $k, d \in \mathbb{R}$ und $t$ in Jahren beschrieben werden, wobei $H(0)$ dem Wert des Jahres 1980 entspricht.
+    prompt: Bestimmen Sie die Werte der Parameter $k$ und $d$!
+    type: number
+    sentence: |
+      $k =$ __1__
+      $d =$ __2__
+    correct: [0.005..0.01, 0.43..0.45]
+    solution: |
+      $k = \dfrac{0,64 - 0,44}{30} = 0,006\dot{6}$
+      $d = 0,44$
+
+      *Toleranzintervall für $k$: $[0,005;\ 0,01]$*
+      *Toleranzintervall für $d$: $[0,43;\ 0,45]$*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    prompt: Begründen Sie anhand der entsprechenden Abbildung, in welcher Region/in welchen Regionen die mittlere jährliche Zunahme des $\mathit{HDI}$ im Zeitraum von 1980 bis 2010 am ehesten jener der Region „arabische Staaten“ entsprach!
+    type: self_assessed
+    solution: |
+      In der Region „Südasien“ entsprach die mittlere jährliche Zunahme des $\mathit{HDI}$ im Zeitraum 1980 bis 2010 am ehesten jener der Region „arabische Staaten“.
+
+      Mögliche Begründung:
+      Die Sekanten durch die Punkte $(1980 \mid 0,44)$ und $(2010 \mid 0,64)$ sowie $(1980 \mid 0,36)$ und $(2010 \mid 0,54)$ verlaufen annähernd parallel zueinander.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: c1
+    prompt: Ermitteln Sie aus der entsprechenden Abbildung diejenige Jahreszahl, ab der die Region „Lateinamerika und Karibik“ die Entwicklungskategorie $E_2$ aufweist!
+    type: number
+    sentence: ab dem Jahr __1__
+    correct: [2003..2005]
+    solution: |
+      Ab dem Jahr 2004 weist die Region „Lateinamerika und Karibik“ die Entwicklungskategorie $E_2$ auf.
+
+      *Toleranzintervall: $[2003;\ 2005]$*
+    topic: FA 1.4
+    suggested: [topic]
+  - id: c2
+    prompt: Gilt ab diesem Zeitpunkt sicher, dass ungefähr die Hälfte der zu dieser Region zählenden Länder eine Entwicklungskategorie $E_2$ aufweist? Begründen Sie Ihre Antwort!
+    type: self_assessed
+    solution: |
+      Nein, es gilt nicht als sicher, dass ab diesem Zeitpunkt ungefähr die Hälfte der zu dieser Region zählenden Länder die Entwicklungskategorie $E_2$ aufweist.
+
+      Mögliche Begründung:
+      Wenn eine sehr kleine Anzahl an Ländern mit sehr hohen $\mathit{HDI}$-Werten einer großen Anzahl an Ländern mit niedrigen $\mathit{HDI}$-Werten ($< 0,7$) gegenübersteht, kann dennoch das arithmetische Mittel der $\mathit{HDI}$s größer als 0,7 sein, ohne dass ungefähr die Hälfte der zu dieser Region zählenden Länder die Entwicklungskategorie $E_2$ aufweist.
+
+      *Andere korrekte Begründungen (z. B. anhand sinnvoller Zahlenbeispiele oder mit der Feststellung, dass das arithmetische Mittel nicht notwendigerweise der Median sein muss) sind ebenfalls als richtig zu werten.*
+    topic: WS 1.4
+    suggested: [topic]

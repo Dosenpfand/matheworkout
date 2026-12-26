@@ -1,0 +1,86 @@
+title: Dichtefunktion und Verteilungsfunktion
+text: |
+  Es sei $X$ eine Zufallsvariable, für die sich die Wahrscheinlichkeit, dass $X$ in einem Intervall $I$ liegt, mithilfe einer sogenannten Dichtefunktion $f$ folgendermaßen ermitteln lässt:
+
+  $P(a \leq X \leq b) = \displaystyle\int_a^b f(x)\,\mathrm{d}x$ für alle $a, b \in I$ mit $a \leq b$
+
+  In diesem Fall gilt für die Verteilungsfunktion $F$: $F(x) = P(X \leq x)$ für alle $x \in \mathbb{R}$, d. h. insbesondere $F(b) - F(a) = P(a \leq X \leq b)$ für $a, b \in I$ und $a \leq b$.
+
+  Die nachstehende Grafik zeigt den Graphen einer Dichtefunktion $f$ mit $f(x) = k \cdot \sin(x)$ für $x \in [0;\ c]$, wobei $k \in \mathbb{R}$, $k > 0$ und $f(c) = 0$ gilt. Für $x \notin [0;\ c]$ gilt: $f(x) = 0$.
+
+  ![Koordinatensystem, senkrecht f(x) mit einem Teilstrich bei 1, auf der x-Achse ist die Stelle c markiert. Der Graph von f ist ein Bogen oberhalb der x-Achse, der bei 0 beginnt und bei c endet. Der Hochpunkt liegt in der Mitte dazwischen, deutlich unterhalb der Höhe des Teilstrichs 1.](fig:dichte)
+figures:
+  dichte: {page: 10, box: [162, 304, 458, 453]}
+  dichte-c: {page: 11, box: [165, 177, 459, 326]}
+  loesung-a: {from: LO, page: 8, box: [163, 221, 458, 367]}
+  loesung-c: {from: LO, page: 9, box: [174, 124, 468, 273]}
+items:
+  - id: a1
+    prompt: |
+      Geben Sie für die gegebene Dichtefunktion $f$ den Funktionswert $F(0)$ der zugehörigen Verteilungsfunktion $F$ an und begründen Sie, warum $F(c) = 1$ ist!
+
+      $F(0) =$ ?
+    type: self_assessed
+    solution: |
+      $F(0) = 0$
+      $F(c) = 1$ bzw. $P(X \leq c) = 1$, d. h., die Wahrscheinlichkeit, dass $X$ einen Wert kleiner gleich $c$ annimmt, beträgt 100 %, da $f(x) = 0$ für $x > c$.
+    topic: WS 3.1
+    suggested: [topic]
+  - id: a2
+    prompt: Skizzieren Sie in der oben stehenden Grafik den Graphen der zugehörigen Verteilungsfunktion $F$ und beschreiben Sie das Krümmungsverhalten von $F$ im Intervall $[0;\ c]$!
+    type: self_assessed
+    solution: |
+      ![Zusätzlich zum Graphen von f ist der Graph von F eingezeichnet: Er beginnt bei 0 waagrecht auf der x-Achse, steigt zuerst immer steiler, schneidet den Graphen von f in dessen Hochpunkt, steigt danach immer flacher und erreicht bei c den Wert 1.](fig:loesung-a)
+
+      Bis zum lokalen Maximum von $f$ ist die Funktion $F$ linksgekrümmt, danach ist die Funktion $F$ rechtsgekrümmt.
+
+      *Die Skizze ist als korrekt zu betrachten, wenn das korrekte Krümmungsverhalten des Graphen von $F$ in der Skizze klar erkennbar ist und die Wendestelle von $F$ dabei bei $x = \dfrac{c}{2}$ liegt. Für $x > c$ muss der Graph von $F$, sofern er in diesem Bereich skizziert ist, waagrecht verlaufen.*
+    topic: AN 3.2
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie an, durch welche Eigenschaft von $f$ der Wert des Parameters $k$ festgelegt ist, und berechnen Sie den Wert von $k$!
+    type: self_assessed
+    solution: |
+      Der Wert von $k$ ist durch die Eigenschaft $F(c) = 1$ festgelegt, d. h., der Inhalt der vom Graphen von $f$ und der $x$-Achse im Intervall $[0;\ c]$ eingeschlossenen Fläche muss 1 sein.
+      Da die rechte Nullstelle bei $x = \pi$ liegt und somit $c = \pi$ ist, muss gelten:
+      $\displaystyle\int_0^\pi k \cdot \sin(x)\,\mathrm{d}x = 1 \Rightarrow k = 0,5$.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Geben Sie einen Term der zugehörigen Verteilungsfunktion $F$ im Intervall $[0;\ c]$ an!
+
+      $F(x) =$ ?
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $F(x) = -0,5 \cdot \cos(x) + C$
+      $F(0) = 0 \Rightarrow C = 0,5$
+      $F(x) = -0,5 \cdot \cos(x) + 0,5$
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: AN 3.1
+    suggested: [topic]
+  - id: c1
+    text: "Für ein Ereignis $E$ gilt: $P(E) = 1 - P(X \\leq c - a)$ für ein beliebiges $a \\in [0;\\ c]$."
+    prompt: Beschreiben Sie dieses Ereignis $E$ verbal!
+    type: self_assessed
+    solution: Das Ereignis $E$ beschreibt, dass die Zufallsvariable $X$ einen Wert annimmt, der größer (oder gleich) $c - a$ ist.
+    topic: WS 2.1
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Stellen Sie für $a \leq \dfrac{c}{2}$ die Wahrscheinlichkeit $P(a \leq X \leq c - a)$ in nachstehender Grafik als Fläche dar und begründen Sie den Zusammenhang $P(a \leq X \leq c - a) = 1 - 2 \cdot P(X \leq a)$ anhand dieser Darstellung!
+
+      ![Koordinatensystem, senkrecht f(x) mit einem Teilstrich bei 1, auf der x-Achse ist die Stelle c markiert. Der Graph von f ist ein Bogen oberhalb der x-Achse von 0 bis c mit dem Hochpunkt in der Mitte dazwischen.](fig:dichte-c)
+    type: self_assessed
+    solution: |
+      ![Auf der x-Achse sind die Stellen a und c − a markiert, die gleich weit von der Mitte zwischen 0 und c entfernt sind. Die Fläche zwischen dem Graphen von f und der x-Achse von a bis c − a ist grau gefüllt.](fig:loesung-c)
+
+      Mögliche Begründung:
+      Wegen der Symmetrie der Dichtefunktion gilt: $P(X \leq a) = P(X \geq c - a)$.
+      Aus $F(c) = 1$ folgt: $P(a \leq X \leq c - a) = 1 - P(X \leq a) - P(X \geq c - a) = 1 - 2 \cdot P(X \leq a)$.
+
+      *Die beiden Grenzen müssen symmetrisch zur Stelle des Maximums der Funktion $f$ liegen. Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]

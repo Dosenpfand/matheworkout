@@ -1,0 +1,99 @@
+title: Ansteigende Straße
+text: |
+  Ein Auto legt auf einem ansteigenden, kurvenfreien Straßenabschnitt in einem bestimmten Zeitintervall den Weg zwischen den Punkten $A$ und $B$ zurück. Der Höhenverlauf dieses Straßenabschnitts zwischen $A$ und $B$ bezogen auf das Niveau des Punktes $A$ wird durch den Graphen einer Polynomfunktion $h$ in Abhängigkeit von $x$ modelliert. Dabei ist $x$ die waagrechte Entfernung des (punktförmig modellierten) Autos vom Ausgangspunkt $A$ und $h(x)$ die jeweilige Höhe der Position des Autos über dem Niveau des Punktes $A$ ($h(x)$ in m, $x$ in m). In diesem Modell haben die Punkte $A$ und $B$ die Koordinaten $A = (0 \mid 0)$ und $B = (60 \mid 10)$.
+
+  ![Koordinatensystem mit Gitter, waagrecht x in m von −5 bis 65, senkrecht h(x) in m mit Beschriftung bei 10. Der Graph von h steigt vom Punkt A = (0|0) bis zum Punkt B = (60|10) und verläuft dabei fast geradlinig.](fig:hoehe)
+
+  Eine Gleichung der Funktion $h$ lautet:
+  $h(x) = \dfrac{1}{64\,800} \cdot (-x^3 + 120 \cdot x^2 + 7\,200 \cdot x)$ für $x \in [0;\ 60]$
+figures:
+  hoehe: {page: 6, box: [156, 257, 464, 397]}
+  loesung: {from: LO, page: 4, box: [175, 343, 445, 510]}
+items:
+  - id: a1
+    prompt: Geben Sie den Wert des Differenzenquotienten der Funktion $h$ im Intervall $[0;\ 60]$ an und interpretieren Sie diesen Wert im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      $\dfrac{h(60) - h(0)}{60 - 0} = \dfrac{10 - 0}{60} = \dfrac{1}{6} = 0,1\dot{6} \approx 0,17$
+
+      Mögliche Interpretation:
+      Die Straße steigt von $A$ nach $B$ pro Meter in waagrechter Richtung im Mittel um ca. 17 cm in senkrechter Richtung an.
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,16;\ 0,17]$ bzw. [16 %; 17 %]*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: a2
+    text: "Eine Person behauptet: „Wenn ein (beliebiger) ansteigender Straßenabschnitt durch eine Polynomfunktion dritten Grades modelliert werden kann, deren Wendestelle im betreffenden Abschnitt liegt, so handelt es sich bei dieser Wendestelle um diejenige Stelle, an der die Straße am steilsten verläuft.“"
+    prompt: Geben Sie an, ob diese Behauptung mit Sicherheit zutrifft, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Die Behauptung trifft nicht zu.
+
+      Mögliche Begründungen:
+      Die Wendestelle einer Funktion 3. Grades kann auch derjenigen Stelle entsprechen, an der der Anstieg minimal ist.
+
+      ![Koordinatensystem ohne Skala mit zwei Graphen, deren steigender Abschnitt jeweils durchgezogen und deren Fortsetzung strichliert ist. Der Graph von f steigt zuerst immer steiler und nach dem Wendepunkt W_f immer flacher. Der Graph von g steigt zuerst immer flacher und nach dem Wendepunkt W_g immer steiler.](fig:loesung)
+
+      $W_f$ … Wendepunkt der Funktion $f$, in dem die Steigung der Tangente maximal ist
+      $W_g$ … Wendepunkt der Funktion $g$, in dem die Steigung der Tangente minimal ist
+
+      *oder:*
+
+      $f(x) = x^3$ … Die Funktion $f$ hat eine Wendestelle, an der die Steigung der Tangente minimal ist.
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: Ein Neubau der Straße ist geplant, wobei die Straße zwischen $A$ und $B$ nach dem Neubau eine konstante Steigung aufweisen soll.
+    prompt: Bestimmen Sie eine Gleichung der Funktion $h_1$, die den Verlauf der neuen Straße zwischen $A$ und $B$ beschreibt, wobei $h_1(x)$ wieder die Höhe (in m) der Position des Autos über dem Niveau des Punktes $A$ ist!
+    type: self_assessed
+    solution: |
+      $h_1(x) = \dfrac{1}{6} \cdot x$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+      *Toleranzintervall für den Wert der Steigung der linearen Funktion $h_1$: $[0,16;\ 0,17]$*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie denjenigen Winkel $\alpha$, unter dem die neu gebaute Straße (bezüglich der Horizontalen) ansteigt!
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [9..10]
+    solution: |
+      $\tan(\alpha) = \dfrac{1}{6} \Rightarrow \alpha \approx 9,5°$
+
+      *Die Einheit „Grad“ muss nicht angeführt sein.*
+      *Toleranzintervall: $[9°;\ 10°]$*
+      *Eine korrekte Angabe der Lösung in einer anderen Einheit ist ebenfalls als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei einer Fahrt ins Gebirge entsteht ein unangenehmer Druck auf das Trommelfell, den viele Menschen als ein „Verschlagen“ der Ohren beschreiben. Man kann annehmen, dass bei einer Person im Auto dieses unangenehme Druckgefühl auftritt, wenn die momentane Änderungsrate der Höhe einen Wert von 4 m/s überschreitet.
+
+      Die Funktion $g$ mit $g(t) = \dfrac{1}{5} \cdot t^2 + t$ modelliert die Position des Autos über dem Niveau von $A$ während der Fahrt von $A = (0 \mid 0)$ nach $B = (60 \mid 10)$ in Abhängigkeit von der Zeit. Dabei beschreibt $g(t)$, in welcher Höhe sich das Auto zum Zeitpunkt $t$ befindet ($g(t)$ in Metern; $t$ in Sekunden gemessen ab dem Zeitpunkt, in dem sich das Auto im Punkt $A$ befindet).
+    prompt: Berechnen Sie, wie viele Sekunden die Fahrt von $A$ nach $B$ dauert!
+    type: number
+    sentence: Die Fahrt dauert __1__ Sekunden.
+    correct: [5]
+    solution: |
+      $g(t) = 10 \Leftrightarrow t^2 + 5 \cdot t - 50 = 0 \Rightarrow t_1 = 5$, $(t_2 = -10)$
+      Die Fahrt von $A$ nach $B$ dauert 5 Sekunden.
+    topic: FA 4.3
+    suggested: [topic]
+  - id: c2
+    prompt: Geben Sie an, ob die momentane Änderungsrate der Höhe während dieser Zeitspanne einen Wert von 4 m/s überschreitet, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Die maximale momentane Änderungsrate der Höhe im Zeitintervall [0 s; 5 s] beträgt 3 m/s, also überschreitet die momentane Änderungsrate der Höhe während dieser Zeitspanne einen Wert von 4 m/s nicht.
+
+      Mögliche Begründung:
+      $g'(t) = 0,4 \cdot t + 1$
+      Die momentane Änderungsrate der Höhe ist im Intervall [0 s; 5 s] streng monoton steigend, also liegt ihr maximaler Wert an der Stelle $t = 5$.
+      $g'(5) = 3$
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: AN 1.3
+    suggested: [topic]

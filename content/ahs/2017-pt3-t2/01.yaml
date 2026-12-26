@@ -1,0 +1,79 @@
+title: Funktion
+text: Gegeben ist eine quadratische Funktion $f$ mit $f(x) = a \cdot x^2 + b \cdot x + c$ mit den Koeffizienten $a, b, c \in \mathbb{R}$.
+figures:
+  achsen: {page: 5, box: [208, 403, 412, 628]}
+  loesung: {from: LO, page: 2, box: [208, 580, 412, 745]}
+items:
+  - id: a1
+    prompt: Bestimmen Sie die Koordinaten desjenigen Punktes $P$ des Graphen einer solchen Funktion $f$, in dem der Anstieg der Tangente an den Graphen der Funktion $f$ den Wert $b$ hat, und geben Sie weiters eine (allgemeine) Gleichung dieser Tangente $t$ an!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $f'(x) = 2 \cdot a \cdot x + b$
+      $f'(0) = b$
+      $x_P = 0$, $f(x_P) = c \Rightarrow P = (0 \mid c)$
+
+      Steigung der Tangente: $b$
+      Abschnitt auf der senkrechten Achse: $c$
+      $\Rightarrow t(x) = b \cdot x + c$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AN 2.1
+    suggested: [topic]
+  - id: a2
+    text: Der Graph einer solchen Funktion $f$ verläuft durch den Punkt $A = (-1 \mid 20)$ und hat im Punkt $P$ eine Tangente $t$ mit $t(x) = 9 \cdot x + 4$.
+    prompt: Geben Sie für diese Funktion $f$ die Werte von $a$, $b$ und $c$ an!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [25, 9, 4]
+    solution: |
+      $b = 9$ und $c = 4$
+      $f(-1) = a - 9 + 4 = 20 \Rightarrow a = 25$
+      $\Rightarrow a = 25$, $b = 9$, $c = 4$
+    topic: FA 4.3
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie $a$ in Abhängigkeit von $b$ und $c$ so an, dass die Funktion $f$ genau eine Nullstelle hat!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $b^2 - 4 \cdot a \cdot c = 0$
+      $\Rightarrow a = \dfrac{b^2}{4 \cdot c}$
+    topic: AG 2.3
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Skizzieren Sie im nachstehenden Koordinatensystem einen möglichen Graphen einer solchen Funktion $f$ mit genau einer Nullstelle und $a > 0$, $b > 0$, $c > 0$!
+
+      ![Leeres Koordinatensystem ohne Skala, waagrecht x, senkrecht f(x).](fig:achsen)
+    type: self_assessed
+    solution: |
+      Mögliche Skizze:
+
+      ![Nach oben offene Parabel, deren Scheitel links der senkrechten Achse auf der x-Achse liegt. Sie schneidet die senkrechte Achse oberhalb der x-Achse.](fig:loesung)
+
+      *Der Scheitel muss erkennbar auf der negativen $x$-Achse liegen und die Parabel muss nach oben geöffnet sein.*
+    topic: FA 4.4
+    suggested: [topic]
+  - id: c1
+    prompt: Geben Sie für $a = 16$ und $c = 9$ sowohl die Stelle des lokalen Extremums der Funktion $f$ als auch den zugehörigen Funktionswert in Abhängigkeit von $b$ an!
+    type: self_assessed
+    solution: |
+      $f(x) = 16 \cdot x^2 + b \cdot x + 9$
+      $f'(x) = 32 \cdot x + b = 0 \Rightarrow$ Stelle des lokalen Extremums: $x_E = -\dfrac{b}{32}$
+
+      Funktionswert an der Stelle $x_E$: $f\left(-\dfrac{b}{32}\right) = 9 - \dfrac{b^2}{64}$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c2
+    prompt: Zeigen Sie, dass dieser Extrempunkt unabhängig von der Wahl von $b$ auf dem Graphen der Funktion $g$ mit $g(x) = 9 - 16 \cdot x^2$ liegt!
+    type: self_assessed
+    solution: |
+      $g\left(-\dfrac{b}{32}\right) = 9 - 16 \cdot \dfrac{b^2}{32^2} = 9 - \dfrac{b^2}{64}$, dieser Ausdruck stimmt mit dem Funktionswert an der Stelle des lokalen Extremums der Funktion $f$ überein.
+
+      *Andere korrekte Nachweise sind ebenfalls als richtig zu werten.*
+    topic: FA 1.4
+    suggested: [topic]
