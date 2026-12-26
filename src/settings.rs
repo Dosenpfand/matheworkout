@@ -8,6 +8,9 @@ pub struct Settings {
     pub base_url: String,
     /// Protects the registration; without it there is no captcha
     pub hcaptcha: Option<Hcaptcha>,
+    /// Lets `content_import` take questions that nobody approved, in production too
+    #[serde(default)]
+    pub import_unapproved: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]

@@ -3,7 +3,10 @@ use std::collections::BTreeMap;
 use loco_rs::{environment::Environment, prelude::*};
 use sea_orm::{DatabaseTransaction, DbBackend, Statement, TransactionTrait, Value};
 
-use crate::content::{self, Exam, ReviewStatus, Topics};
+use crate::{
+    content::{self, Exam, ReviewStatus, Topics},
+    settings::Settings,
+};
 
 pub struct ContentImport;
 
@@ -13,13 +16,14 @@ impl Task for ContentImport {
         TaskInfo {
             name: "content_import".to_string(),
             detail: "Copy the questions from content/ to the database. \
-                In production only what was approved at /review"
+                In production only what was approved at /review, except on a demo"
                 .to_string(),
         }
     }
 
     async fn run(&self, ctx: &AppContext, _vars: &task::Vars) -> Result<()> {
-        let approved_only = ctx.environment == Environment::Production;
+        let approved_only =
+            ctx.environment == Environment::Production && !Settings::load(ctx)?.import_unapproved;
         let report = import(&ctx.db, approved_only).await?;
         println!("{report:?}");
         Ok(())

@@ -23,9 +23,28 @@ In production it only takes tasks that were approved at `/review`.
 Make a registered user the first admin with `cargo loco task make_admin email:a@b.at`;
 admins give roles to others at `/admin/users`.
 
-Settings that production needs are read from the environment, see `config/production.yaml`:
-`HOST` (the public address, e.g. `https://matheworkout.at`), `HCAPTCHA_SITE_KEY`, `HCAPTCHA_SECRET`,
-the database, session secret and mail server. Without the `hcaptcha` block, registration has no captcha.
+## Deploy
+
+```sh
+docker build -t matheworkout .
+docker run -d --env-file production.env -p 5150:5150 matheworkout
+```
+
+On start, the container migrates the database, imports the questions and runs the server on port 5150.
+A web server in front has to do HTTPS and set `X-Forwarded-For`. `/_readiness` tells whether the site works.
+
+Settings are read from the environment, see `config/production.yaml`:
+
+| Variable | |
+|---|---|
+| `HOST` | public address, e.g. `https://matheworkout.at` |
+| `DATABASE_URL` | `postgres://user:password@host:5432/name` |
+| `SESSION_SECRET` | `openssl rand -hex 64`; changing it signs everyone out |
+| `MAILER_HOST`, `MAILER_PORT`, `MAILER_USER`, `MAILER_PASSWORD` | mail server with STARTTLS, port 587 by default |
+| `HCAPTCHA_SITE_KEY`, `HCAPTCHA_SECRET` | captcha of the registration |
+| `DEMO` | `true` for a test site: shows questions that nobody approved, no captcha, mail without encryption and sign-in |
+
+The test site neu.matheworkout.at runs this image, see [home-server](https://github.com/Dosenpfand/home-server).
 
 ## Test
 

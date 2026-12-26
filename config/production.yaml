@@ -7,8 +7,12 @@
 # secret or a localhost database is worse than one that refuses to boot.
 #
 # The variables this file requires:
-#   DATABASE_URL, SESSION_SECRET, HOST, and the MAILER_* / REDIS_URL set below,
-#   depending on which features you generated.
+#   HOST, DATABASE_URL, SESSION_SECRET, MAILER_HOST, and unless DEMO is "true"
+#   MAILER_USER, MAILER_PASSWORD, HCAPTCHA_SITE_KEY and HCAPTCHA_SECRET.
+#
+# DEMO=true is for a public test site: it shows questions that nobody approved
+# yet, registration has no captcha, and mails go to a server like Mailpit,
+# without encryption and sign-in.
 
 # Application logging configuration
 logger:
@@ -76,8 +80,8 @@ workers:
 queue:
   kind: Postgres
   
-  # Postgres connection URI. Commonly the same value as DATABASE_URL.
-  uri: <%= get_env(name="QUEUE_URL") %>
+  # Postgres connection URI
+  uri: <%= get_env(name="DATABASE_URL") %>
   # Dangerously flush all data in the queue table on startup. dangerous operation, make sure that you using this flag only on dev environments or test mode
   dangerously_flush: false
   
@@ -93,10 +97,14 @@ mailer:
     # SMTP server port
     port: <%= get_env(name="MAILER_PORT", default="587") %>
     # Use secure connection (SSL/TLS).
+    <% if get_env(name="DEMO", default="false") == "true" %>
+    secure: false
+    <% else %>
     secure: true
     auth:
       user: <%= get_env(name="MAILER_USER") %>
       password: <%= get_env(name="MAILER_PASSWORD") %>
+    <% endif %>
     # Override the SMTP hello name (default is the machine's hostname)
     # hello_name:
 
@@ -144,6 +152,10 @@ auth:
 settings:
   # Without the port that `server` listens on: links go through the proxy.
   base_url: <%= get_env(name="HOST") %>
+  <% if get_env(name="DEMO", default="false") == "true" %>
+  import_unapproved: true
+  <% else %>
   hcaptcha:
     site_key: <%= get_env(name="HCAPTCHA_SITE_KEY") %>
     secret: <%= get_env(name="HCAPTCHA_SECRET") %>
+  <% endif %>
