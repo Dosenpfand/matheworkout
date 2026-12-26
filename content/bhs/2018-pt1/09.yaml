@@ -1,0 +1,90 @@
+title: Würfel
+figures:
+  treppe: {page: 21, box: [110, 125, 515, 272]}
+items:
+  - id: a1
+    text: |
+      Das im Folgenden beschriebene Spiel wird mit herkömmlichen fairen Spielwürfeln gespielt, bei denen die Augenzahlen 1 bis 6 jeweils mit gleicher Wahrscheinlichkeit als Würfelergebnis auftreten.
+
+      Es werden 2 Spielwürfel gleichzeitig geworfen und es wird deren Augensumme bestimmt. Nun sollen die zugehörigen Wahrscheinlichkeiten ermittelt werden.
+    prompt: |
+      Tragen Sie die entsprechenden Wahrscheinlichkeiten in die nachstehende Tabelle ein.
+
+      | Augensumme | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Wahrscheinlichkeit | | | | | | | | | | | |
+    type: number
+    sentence: |
+      Augensumme 2: __1__
+      Augensumme 3: __2__
+      Augensumme 4: __3__
+      Augensumme 5: __4__
+      Augensumme 6: __5__
+      Augensumme 7: __6__
+      Augensumme 8: __7__
+      Augensumme 9: __8__
+      Augensumme 10: __9__
+      Augensumme 11: __10__
+      Augensumme 12: __11__
+    correct: [0.027..0.03, 0.055..0.06, 0.08..0.084, 0.11..0.112, 0.138..0.14, 0.166..0.17, 0.138..0.14, 0.11..0.112, 0.08..0.084, 0.055..0.06, 0.027..0.03]
+    solution: |
+      | Augensumme | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Wahrscheinlichkeit | $\dfrac{1}{36}$ | $\dfrac{2}{36}$ | $\dfrac{3}{36}$ | $\dfrac{4}{36}$ | $\dfrac{5}{36}$ | $\dfrac{6}{36}$ | $\dfrac{5}{36}$ | $\dfrac{4}{36}$ | $\dfrac{3}{36}$ | $\dfrac{2}{36}$ | $\dfrac{1}{36}$ |
+    topic: "5.3"
+    suggested: [topic, range]
+  - id: a2
+    text: |
+      Es wird Ihnen nun folgendes Spiel vorgeschlagen:
+
+      Sie gewinnen, wenn die Augensumme 5, 6, 7 oder 8 beträgt.
+      oder
+      Sie gewinnen mit allen übrigen Augensummen.
+    prompt: Ermitteln Sie, welche der beiden Möglichkeiten die höhere Gewinnwahrscheinlichkeit hat.
+    type: self_assessed
+    solution: |
+      $P($„Augensumme ist 5, 6, 7 oder 8“$) = \dfrac{4 + 5 + 6 + 5}{36} = \dfrac{20}{36}$
+
+      $P($„übrige Augensummen“$) = 1 - \dfrac{20}{36} = \dfrac{16}{36}$
+
+      Die Wahrscheinlichkeit, eine Augensumme 5, 6, 7 oder 8 zu erhalten, ist größer.
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Mit Würfeln wird eine Treppe gebaut:
+
+      ![Drei Treppen aus Würfeln für n = 1, n = 2 und n = 3. Jede Treppe ist 3 Würfel breit. Bei n = 1 besteht sie aus einer Ebene, die 1 Würfel tief ist. Bei n = 2 kommt darunter eine zweite Ebene dazu, die 2 Würfel tief ist. Bei n = 3 kommt darunter eine dritte Ebene dazu, die 3 Würfel tief ist. Die Ebenen sind von oben nach unten als 1., 2. und 3. Ebene beschriftet; die unterste Ebene ist jeweils grau.](fig:treppe)
+
+      Das obige Bauschema soll auf diese Art fortgesetzt werden.
+    prompt: Erstellen Sie ein rekursives Bildungsgesetz, mit dem man die Anzahl der Würfel in der $n$-ten Ebene berechnen kann.
+    type: self_assessed
+    solution: $a_1 = 3$ und $a_{n+1} = a_n + 3$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b2
+    prompt: Bestimmen Sie, wie viele Würfel in der 7. Ebene liegen.
+    type: number
+    sentence: __1__ Würfel
+    correct: [21]
+    solution: $a_7 = 21$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: b3
+    text: |
+      Die Anzahl $s_n$ der Würfel, die für eine solche Treppe aus $n$ Ebenen insgesamt benötigt wird, kann mithilfe der folgenden Formel bestimmt werden:
+
+      $s_n = 1,5 \cdot (n^2 + n)$
+    prompt: Berechnen Sie, aus wie vielen Ebenen eine solche Treppe besteht, wenn man insgesamt 360 Würfel verbaut.
+    type: number
+    sentence: __1__ Ebenen
+    correct: [15]
+    solution: |
+      $360 = 1,5 \cdot (n^2 + n)$
+
+      Berechnung mittels Technologieeinsatz:
+      $n_1 = 15$, $(n_2 = -16)$
+
+      Die Treppe besteht aus 15 Ebenen, wenn man insgesamt 360 Würfel verbaut.
+    topic: "2.9"
+    suggested: [topic]

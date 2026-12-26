@@ -1,0 +1,86 @@
+title: Wiener Öffis
+text: Wien betreibt das fünftgrößte Straßenbahnnetz weltweit und das fünftgrößte U-Bahn-Netz in der Europäischen Union. Seit 1995 steigt die Zahl der Passagiere ständig an.
+figures:
+  ubahn: {page: 23, box: [78, 130, 525, 348]}
+  venn: {page: 23, box: [180, 442, 435, 626]}
+  loesung-venn: {from: LO, page: 16, box: [236, 332, 385, 448]}
+items:
+  - id: a1
+    text: |
+      | Jahr | 2002 | 2005 | 2008 | 2011 |
+      |:---|:---:|:---:|:---:|:---:|
+      | Fahrgastzahl der Wiener Linien in Millionen | 722,4 | 746,8 | 803,7 | 875,0 |
+    prompt: |
+      Interpretieren Sie das Ergebnis der folgenden Berechnung im gegebenen Sachzusammenhang:
+
+      $\dfrac{875,0 - 722,4}{722,4} \approx 0,21$
+    type: self_assessed
+    solution: Die Fahrgastzahl der Wiener Linien im Jahr 2011 ist um rund 21 % größer als jene im Jahr 2002.
+    topic: "1.5"
+    suggested: [topic]
+  - id: a2
+    text: Es wird angenommen, dass der Zusammenhang zwischen der Zeit $t$ in Jahren und der Fahrgastzahl der Wiener Linien in Millionen pro Jahr näherungsweise durch eine lineare Funktion beschrieben werden kann.
+    prompt: Ermitteln Sie eine Gleichung der zugehörigen linearen Regressionsfunktion. Wählen Sie $t = 0$ für das Jahr 2002.
+    type: self_assessed
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $f(t) = 17,157 \cdot t + 709,77 \quad$ *(Koeffizienten gerundet)*
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a3
+    prompt: Ermitteln Sie mithilfe dieser Regressionsfunktion eine Prognose für die Fahrgastzahl im Jahr 2018.
+    type: number
+    sentence: __1__ Millionen Fahrgäste
+    correct: [984..985]
+    solution: |
+      $f(16) = 984,27...$
+
+      Im Jahr 2018 sind nach diesem Modell rund 984,3 Millionen Fahrgäste zu erwarten.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Im Folgenden ist ein kleiner Ausschnitt des Wiener U-Bahn-Netzes abgebildet:
+
+      ![Netzplan mit den Linien U1, U2 und U4. Haltestellen in der Reihenfolge entlang der Linie: U1: Kaisermühlen-VIC, Donauinsel, Vorgartenstraße, Praterstern, Nestroyplatz, Schwedenplatz. U2: Schottentor, Schottenring, Taborstraße, Praterstern, Messe-Prater, Krieau. U4: Friedensbrücke, Roßauer Lände, Schottenring, Schwedenplatz.](fig:ubahn)
+
+      Die Mengen der Haltestellen der Linien U1, U2 und U4, die in diesem Ausschnitt dargestellt sind, werden mit U1, U2 bzw. U4 bezeichnet.
+    prompt: |
+      Tragen Sie in jeden Teilbereich des nachstehenden Diagramms die entsprechende Anzahl an Haltestellen für den abgebildeten Ausschnitt des Wiener U-Bahn-Netzes ein.
+
+      ![Venn-Diagramm aus drei einander überlappenden Ellipsen U1 (links oben), U2 (rechts oben) und U4 (unten). Im Teilbereich, der nur zu U4 gehört, steht bereits die Zahl 2. Die anderen sechs Teilbereiche sind leer.](fig:venn)
+    type: number
+    sentence: |
+      Teilbereich nur in U1: __1__
+      Teilbereich nur in U2: __2__
+      Teilbereich in U1 und U2, aber nicht in U4: __3__
+      Teilbereich in U1 und U4, aber nicht in U2: __4__
+      Teilbereich in U2 und U4, aber nicht in U1: __5__
+      Teilbereich in der Mitte (in U1, U2 und U4): __6__
+    correct: [4, 4, 1, 1, 1, 0]
+    solution: "![Nur U1: 4; nur U2: 4; nur U4: 2; U1 und U2 ohne U4: 1; U1 und U4 ohne U2: 1; U2 und U4 ohne U1: 1; alle drei: 0.](fig:loesung-venn)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Geben Sie die Namen derjenigen Haltestellen an, die in der folgenden Menge liegen:
+
+      $\text{U1} \backslash (\text{U2} \cup \text{U4})$
+    type: self_assessed
+    solution: Dies sind die Haltestellen *Kaisermühlen-VIC*, *Donauinsel*, *Vorgartenstraße* und *Nestroyplatz*.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b3
+    text: Aus dem abgebildeten Ausschnitt des Wiener U-Bahn-Netzes wird eine Haltestelle zufällig ausgewählt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit dafür, dass es sich um eine Haltestelle handelt, die an mehr als einer U-Bahn-Linie liegt.
+    type: number
+    sentence: __1__
+    correct: [0.23..0.231]
+    solution: |
+      $E$ … eine zufällig ausgewählte Haltestelle liegt an mehr als einer U-Bahn-Linie
+
+      $P(E) = \dfrac{3}{13} = 0,230...$
+
+      Die Wahrscheinlichkeit beträgt rund 23 %.
+    topic: "5.3"
+    suggested: [topic, range]

@@ -1,0 +1,80 @@
+title: Abrissbirnen
+text: Abrissbirnen sind kugel- oder birnenförmige Werkzeuge zum Abreißen von Gebäuden.
+figures:
+  abrissbirne: {page: 17, box: [160, 404, 465, 648]}
+items:
+  - id: a1
+    text: Eine Abrissbirne hat die Form einer Kugel mit dem Durchmesser $d$. Die Masse $m$ und die Dichte $\varrho$ der Kugel sind bekannt. Die Masse ist das Produkt von Volumen und Dichte.
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Durchmessers $d$ aus $m$ und $\varrho$.
+
+      $d =$ ?
+    type: self_assessed
+    solution: |
+      $V = \dfrac{4 \cdot r^3 \cdot \pi}{3}; \quad V = \dfrac{m}{\varrho} \quad \Rightarrow \quad r = \sqrt[3]{\dfrac{3 \cdot m}{4 \cdot \pi \cdot \varrho}} \quad \Rightarrow \quad d = \sqrt[3]{\dfrac{6 \cdot m}{\pi \cdot \varrho}}$ *oder* $d = 2 \cdot \sqrt[3]{\dfrac{3 \cdot m}{4 \cdot \pi \cdot \varrho}}$
+    topic: "2.6"
+    suggested: [topic]
+  - id: a2
+    text: "Eine einfache Regel besagt: „Um die Masse einer Kugel zu verdoppeln, ist ihr Durchmesser um rund ein Viertel zu vergrößern.“"
+    prompt: Zeigen Sie allgemein, dass diese Regel richtig ist.
+    type: self_assessed
+    solution: |
+      $d_{\text{neu}}$ … Durchmesser bei doppelter Masse
+
+      $d_{\text{neu}} = \sqrt[3]{\dfrac{6 \cdot 2 \cdot m}{\pi \cdot \varrho}} = \sqrt[3]{2} \cdot \underbrace{\sqrt[3]{\dfrac{6 \cdot m}{\pi \cdot \varrho}}}_{= d} = \sqrt[3]{2} \cdot d \approx 1,26 \cdot d$
+
+      Der Durchmesser ist daher um rund 26 % (also um rund ein Viertel) zu vergrößern.
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    points: 2
+    text: |
+      Eine andere Abrissbirne kann als Körper modelliert werden, der durch Rotation des Graphen der Polynomfunktion $f$ mit $f(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2 + d \cdot x + e$ um die $x$-Achse entsteht.
+
+      ![Koordinatensystem mit x in dm und f(x) in dm, ohne Zahlen. Der Graph von f beginnt im Punkt A im Ursprung, steigt über den Punkt B, verläuft dann fast waagrecht, steigt weiter bis zum Punkt C, dem höchsten Punkt des Graphen, und fällt steil bis zum Punkt D auf der x-Achse. Strichliert ist das Spiegelbild dieses Bogens an der x-Achse eingezeichnet. Links von A und rechts von D ist der Graph punktiert nach unten fortgesetzt.](fig:abrissbirne)
+
+      Dabei gilt:
+      $A = (0|0)$, $B = (1,1|2,2)$, $C = (9,4|5,1)$, $D = (12|0)$
+      Im Punkt $C$ hat die Abrissbirne den größten Durchmesser.
+    prompt: Erstellen Sie mithilfe der Informationen zu $A$, $B$, $C$ und $D$ ein Gleichungssystem zur Berechnung der Koeffizienten der Polynomfunktion $f$.
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot x^4 + b \cdot x^3 + c \cdot x^2 + d \cdot x + e$
+      $f'(x) = 4 \cdot a \cdot x^3 + 3 \cdot b \cdot x^2 + 2 \cdot c \cdot x + d$
+
+      I: $f(0) = 0$
+      II: $f(1,1) = 2,2$
+      III: $f(9,4) = 5,1$
+      IV: $f(12) = 0$
+      V: $f'(9,4) = 0$
+
+      *oder:*
+
+      I: $a \cdot 0^4 + b \cdot 0^3 + c \cdot 0^2 + d \cdot 0 + e = 0$
+      II: $a \cdot 1,1^4 + b \cdot 1,1^3 + c \cdot 1,1^2 + d \cdot 1,1 + e = 2,2$
+      III: $a \cdot 9,4^4 + b \cdot 9,4^3 + c \cdot 9,4^2 + d \cdot 9,4 + e = 5,1$
+      IV: $a \cdot 12^4 + b \cdot 12^3 + c \cdot 12^2 + d \cdot 12 + e = 0$
+      V: $4 \cdot a \cdot 9,4^3 + 3 \cdot b \cdot 9,4^2 + 2 \cdot c \cdot 9,4 + d = 0$
+
+      *Ein Punkt für die Gleichungen mithilfe der Koordinaten der Punkte, ein Punkt für die Gleichung mithilfe der 1. Ableitung.*
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie die Koeffizienten von $f$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+      $e =$ __5__
+    correct: [-0.0067..-0.0066, 0.146..0.147, -1.05..-1.04, 2.98..2.99, 0]
+    solution: |
+      Berechnung der Koeffizienten mittels Technologieeinsatz:
+      $a = -0,0066...$
+      $b = 0,1461...$
+      $c = -1,0476...$
+      $d = 2,9843...$
+      $e = 0$
+    topic: B_P_4.1
+    suggested: [topic, range]

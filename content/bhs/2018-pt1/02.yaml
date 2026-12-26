@@ -1,0 +1,88 @@
+title: Altenpflege
+figures:
+  aufzug: {page: 8, box: [225, 360, 400, 575]}
+  rampe: {page: 9, box: [175, 491, 452, 580]}
+items:
+  - id: a1
+    text: |
+      Katharina und Georg arbeiten als Pflegekräfte in einem Heim. Sie bekommen das gleiche monatliche Grundgehalt. Im Februar lag in diesem Heim ein besonderer Arbeitsbedarf vor. Georg leistete 14 Überstunden, Katharina leistete 46 Überstunden. Ihr jeweiliges Gesamtentgelt setzt sich aus dem Grundgehalt und der Abgeltung für die geleisteten Überstunden zusammen. Jede Überstunde wird dabei gleich abgegolten.
+
+      Das Gesamtentgelt von Georg betrug im Februar € 2.617, jenes von Katharina betrug € 3.433.
+    prompt: Ermitteln Sie das Grundgehalt und die Abgeltung für eine Überstunde.
+    type: number
+    sentence: |
+      Grundgehalt: € __1__
+      Abgeltung für eine Überstunde: € __2__
+    correct: [2260, 25.5]
+    solution: |
+      $x$ … Grundgehalt in €
+      $y$ … Abgeltung für eine Überstunde in €
+
+      $x + 14 \cdot y = 2\,617$
+      $x + 46 \cdot y = 3\,433$
+
+      Berechnung mittels Technologieeinsatz:
+      $x = 2\,260, y = 25,50$
+
+      Das Grundgehalt beträgt € 2.260, die Abgeltung für eine Überstunde € 25,50.
+    topic: "2.7"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Der Aufzug eines Pflegeheims hat eine rechteckige Grundfläche mit einer Länge von 4 m und einer Breite von 2,8 m. Ein Pflegebett fährt auf beweglichen Rollen und hat die Außenmaße 2,4 m × 1,1 m (siehe nachstehende nicht maßstabgetreue Abbildung).
+
+      ![Aufzug-Innenraum von oben gesehen: ein Rechteck mit der Breite 2,8 m und der Länge 4 m. Darin steht schräg das Bett, ein grau gefülltes Rechteck mit den Seitenlängen 1,1 m und 2,4 m. Ein kreisförmiger Pfeil in der Mitte des Betts zeigt die Drehung an.](fig:aufzug)
+    prompt: Überprüfen Sie nachweislich, ob der Aufzug breit genug ist, damit das Bett – wie oben skizziert – um 180° gedreht werden kann.
+    type: self_assessed
+    solution: |
+      Länge der Diagonalen des Bettes $d$:
+      $d = \sqrt{1,1^2 + 2,4^2} = 2,640...$
+
+      Die Länge der Diagonalen beträgt rund 2,64 m. Da die Diagonale kürzer als die Liftbreite ist, kann das Bett im Lift um 180° gedreht werden.
+    topic: "2.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die nachstehende Tabelle zeigt die Anzahl der Hausbesuche pro Jahr durch mobile Dienste im Rahmen der Altenpflege in Oberösterreich sowie deren prozentuellen Anstieg jeweils im Vergleich zur Anzahl 2 Jahre davor.
+
+      | Jahr | Anzahl der Hausbesuche pro Jahr | prozentueller Anstieg (gerundet) |
+      |:---:|:---:|:---:|
+      | 1994 | 498 086 | |
+      | 1996 | 589 168 | 18,3 % |
+      | 1998 | 802 146 | 36,1 % |
+      | 2000 | 1 017 793 | 26,9 % |
+      | 2002 | 1 176 665 | 15,6 % |
+      | 2004 | 1 360 543 | 15,6 % |
+
+      Der prozentuelle Anstieg der Anzahl der Hausbesuche pro Jahr betrug sowohl von 2000 auf 2002 als auch von 2002 auf 2004 jeweils rund 15,6 %.
+    prompt: Erklären Sie in Worten, warum sich die absolute Änderung der Anzahl der Hausbesuche pro Jahr von 2000 auf 2002 von jener von 2002 auf 2004 unterscheidet, obwohl die prozentuellen Anstiege in den jeweiligen Zeitintervallen gleich sind.
+    type: self_assessed
+    solution: |
+      Die absolute Änderung der Anzahl der Hausbesuche pro Jahr unterscheidet sich, da verschiedene Grundwerte für die Berechnung der prozentuellen Anstiege herangezogen werden.
+
+      *Ein Nachweis, dass die absoluten Änderungen nicht gleich sind, ist für die Punktevergabe nicht ausreichend.*
+    topic: "1.5"
+    suggested: [topic]
+  - id: c2
+    prompt: Interpretieren Sie das Ergebnis der Berechnung $\dfrac{1\,360\,543 - 498\,086}{2004 - 1994} \approx 86\,246$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die Anzahl der Hausbesuche pro Jahr ist im Zeitintervall von 1994 bis 2004 durchschnittlich um rund 86 246 pro Jahr gestiegen.
+    topic: "4.2"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Eine Rampe der Länge $x$ überwindet 3 Stufen. Jede Stufe hat die Höhe $h$ und die Breite $b$.
+
+      ![Treppe mit 3 Stufen von der Seite, die nach rechts hinunterführt. Jede Stufe hat die Höhe h und die Breite b. Die Rampe mit der Länge x beginnt an der vorderen Kante der obersten Stufe und führt geradlinig nach rechts unten bis zum Boden. Die Strecke y liegt auf dem Boden und reicht vom Fuß der untersten Stufe bis zum unteren Ende der Rampe. Der Winkel α liegt am unteren Ende der Rampe zwischen Rampe und Boden.](fig:rampe)
+    prompt: Kreuzen Sie die auf den dargestellten Sachverhalt zutreffende Formel an.
+    type: choice
+    pick: 1
+    options:
+      - $x = \dfrac{2 \cdot b}{\cos(\alpha)}$
+      - $x = \dfrac{3 \cdot h \cdot \sin(\alpha)}{2 \cdot b}$
+      - $x = (2 \cdot b + y) \cdot \tan(\alpha)$
+      - $x = \dfrac{2 \cdot b + y}{\cos(\alpha)}$
+      - $x = \dfrac{3 \cdot h + \sin(\alpha)}{2 \cdot b}$
+    correct: [4]
+    topic: "2.12"
+    suggested: [topic]

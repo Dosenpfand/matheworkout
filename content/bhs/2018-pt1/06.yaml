@@ -1,0 +1,69 @@
+title: Flussläufe und Pegelstände
+figures:
+  flussbett: {page: 16, box: [88, 426, 552, 576]}
+items:
+  - id: a1
+    text: |
+      Während eines Hochwassers wurde über den Zeitraum von einer Woche der Pegelstand eines Flusses ermittelt. Den Messergebnissen zufolge kann der zeitliche Verlauf des Pegelstands näherungsweise durch die Funktion $p$ beschrieben werden:
+
+      $p(t) = -3,5 \cdot 10^{-6} \cdot t^3 + 6,3 \cdot 10^{-4} \cdot t^2 - 0,011 \cdot t + 7,661 \quad$ mit $\quad 0 \leq t \leq 168$
+
+      $t$ … Zeit in h
+      $p(t)$ … Pegelstand zur Zeit $t$ in m
+    prompt: Berechnen Sie die Abweichung des höchsten Pegelstands während des Hochwassers vom „üblichen“ Pegelstand von 2,5 m.
+    type: number
+    sentence: __1__ m
+    correct: [6.9..6.92]
+    solution: |
+      Berechnung des Hochpunkts $H$ von $p$ im gegebenen Intervall mittels Technologieeinsatz:
+      $p'(t) = 0 \quad \Rightarrow \quad H = (110,52...|9,41...)$
+
+      Abweichung: $9,41... - 2,5 = 6,91...$
+
+      Die Abweichung betrug rund 6,9 m.
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: a2
+    text: "Zur Zeit $t_1$ gilt: $p''(t_1) = 0$"
+    prompt: Interpretieren Sie die Bedeutung von $t_1$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Zur Zeit $t_1$ ist der Pegelstand am stärksten gestiegen.
+    topic: "4.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Auf einem annähernd geradlinig verlaufenden Abschnitt eines Flusses soll das Flussbett verbreitert und vertieft werden. In der nachstehenden Abbildung ist das Flussbett im Querschnitt dargestellt.
+
+      ![Koordinatensystem mit x in m und y in m. Zwei nach oben offene Parabelbögen liegen unterhalb der x-Achse und symmetrisch zur y-Achse; beide enden links und rechts auf der x-Achse. Der strichlierte Graph von f ist an der x-Achse 30 m breit. Der durchgezogene Graph von h ist dort 35 m breit und verläuft unterhalb des Graphen von f; sein tiefster Punkt liegt auf der y-Achse, 3 m unter der x-Achse.](fig:flussbett)
+
+      $f$ … Profillinie des ursprünglichen Flussbetts
+      $h$ … Profillinie des neuen Flussbetts
+
+      $f$ und $h$ sind Polynomfunktionen 2. Grades mit zur $y$-Achse symmetrischen Graphen.
+
+      Ein Teilstück des Flussbetts mit der Länge $L$ (in m) wird ausgebaggert.
+    prompt: |
+      Interpretieren Sie unter Angabe der entsprechenden Einheit, was mit dem folgenden Ausdruck im gegebenen Sachzusammenhang berechnet wird:
+
+      $2 \cdot \left|\displaystyle\int_0^{17,5} h(x) \, \mathrm{d}x - \displaystyle\int_0^{15} f(x) \, \mathrm{d}x\right| \cdot L$
+    type: self_assessed
+    solution: Mit dem Ausdruck wird das Volumen des dabei anfallenden Aushubs in m³ berechnet.
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    prompt: Erstellen Sie mithilfe der obigen Abbildung eine Gleichung der Funktion $h$.
+    type: self_assessed
+    solution: |
+      $h(x) = a \cdot x^2 + b$
+      $h(0) = -3$
+      $h(17,5) = 0$
+
+      *oder:*
+
+      $-3 = a \cdot 0^2 + b$
+      $0 = a \cdot 17,5^2 + b$
+
+      Berechnung mittels Technologieeinsatz:
+      $h(x) = \dfrac{12}{1\,225} \cdot x^2 - 3$
+    topic: "3.4"
+    suggested: [topic]

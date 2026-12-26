@@ -1,0 +1,81 @@
+title: Pizzalieferdienst
+text: Eine Pizzeria liefert Pizzen auf Bestellung aus. Die Kunden sollen möglichst schnell beliefert werden, damit die Pizzen bei der Zustellung noch heiß sind.
+figures:
+  boxplot: {page: 13, box: [125, 146, 485, 255]}
+  dichte: {page: 13, box: [83, 495, 538, 663]}
+  loesung-dichte: {from: LO, page: 9, box: [83, 483, 538, 686]}
+items:
+  - id: a1
+    text: |
+      Für 100 Pizzen wurden die Zustellzeiten erhoben und in 6 Klassen eingeteilt:
+
+      | Klasse | Zustellzeit in Minuten | Klassenmitte | absolute Häufigkeit |
+      |:---:|:---:|:---:|:---:|
+      | 1 | $[0; 10[$ | 5 | 4 |
+      | 2 | $[10; 20[$ | 15 | 48 |
+      | 3 | $[20; 30[$ | 25 | 27 |
+      | 4 | $[30; 40[$ | 35 | 11 |
+      | 5 | $[40; 50[$ | 45 | 5 |
+      | 6 | $[50; 60[$ | 55 | 5 |
+    prompt: Geben Sie an, in welcher Klasse der Median der Zustellzeiten liegt.
+    type: number
+    sentence: Klasse __1__
+    correct: [2]
+    solution: Der Median liegt in der Klasse 2.
+    topic: "5.2"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Mithilfe der Klassenmitten können das arithmetische Mittel $\overline{x}$ und die Standardabweichung $s$ der Zustellzeiten näherungsweise berechnet werden.
+      Es gilt: $\overline{x} = 23$ min
+    prompt: Kreuzen Sie denjenigen Ausdruck an, mit dem die zugehörige Standardabweichung $s$ der Zustellzeiten berechnet werden kann.
+    type: choice
+    pick: 1
+    options:
+      - $\sqrt{\dfrac{(5 - 23) + (15 - 23) + (25 - 23) + (35 - 23) + (45 - 23) + (55 - 23)}{6}}$
+      - $\sqrt{\dfrac{(5 - 23)^2 + (15 - 23)^2 + (25 - 23)^2 + (35 - 23)^2 + (45 - 23)^2 + (55 - 23)^2}{6}}$
+      - $\sqrt{\dfrac{(5 - 23)^2 \cdot 4 + (15 - 23)^2 \cdot 48 + (25 - 23)^2 \cdot 27 + (35 - 23)^2 \cdot 11 + (45 - 23)^2 \cdot 5 + (55 - 23)^2 \cdot 5}{6}}$
+      - $\sqrt{\dfrac{(5 - 23)^2 \cdot 4 + (15 - 23)^2 \cdot 48 + (25 - 23)^2 \cdot 27 + (35 - 23)^2 \cdot 11 + (45 - 23)^2 \cdot 5 + (55 - 23)^2 \cdot 5}{100}}$
+      - $\sqrt{\dfrac{(4 - 23)^2 \cdot 5 + (48 - 23)^2 \cdot 15 + (27 - 23)^2 \cdot 25 + (11 - 23)^2 \cdot 35 + (5 - 23)^2 \cdot 45 + (5 - 23)^2 \cdot 55}{100}}$
+    correct: [4]
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei einer statistischen Erhebung wurde die Temperatur der gelieferten Pizzen untersucht. Die erhobenen Daten sind im folgenden Boxplot dargestellt:
+
+      ![Boxplot über einer Achse für die Temperatur in °C mit Gitterlinien im Abstand von 2. Minimum 27, unteres Quartil 41, Median 48, oberes Quartil 52, Maximum 63.](fig:boxplot)
+
+      Es wird auf Basis dieses Boxplots behauptet: „Mindestens 80 % der gelieferten Pizzen haben eine Temperatur von über 45 °C.“
+    prompt: Argumentieren Sie anhand des obigen Boxplots, dass diese Behauptung falsch ist.
+    type: self_assessed
+    solution: Es gilt, dass mindestens 25 % der Werte kleiner oder gleich $q_1 = 41$ °C sind. Daher können nicht mindestens 80 % der gelieferten Pizzen eine Temperatur von über 45 °C haben.
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Masse der Pizzen ist annähernd normalverteilt mit dem Erwartungswert $\mu = 480$ g.
+
+      In der nachstehenden Darstellung der Dichtefunktion ist diejenige Fläche markiert, die der Wahrscheinlichkeit entspricht, dass die Masse einer zufällig ausgewählten Pizza zwischen 480 g und 520 g liegt.
+
+      ![Glockenkurve über einer Achse für die Masse in g von 380 bis 580. Der höchste Punkt liegt bei 480. Die Fläche unter der Kurve zwischen 480 und 520 ist schraffiert und mit 0,4234 beschriftet.](fig:dichte)
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung die Wahrscheinlichkeit, dass eine zufällig ausgewählte Pizza eine Masse von mindestens 520 g hat.
+    type: number
+    sentence: __1__
+    correct: [0.076..0.077]
+    solution: |
+      Wegen der Symmetrie der Glockenkurve gilt:
+      $P(X \geq 520) = 0,5 - 0,4234 = 0,0766$
+
+      $X$ … Masse in g
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    prompt: Skizzieren Sie in der obigen Abbildung den Graphen der Dichtefunktion einer Normalverteilung mit einem Erwartungswert von 520 g und einer kleineren Standardabweichung als jener der gegebenen Dichtefunktion.
+    type: self_assessed
+    solution: |
+      ![Zusätzlich eingezeichnet ist eine zweite Glockenkurve mit dem höchsten Punkt bei 520. Sie ist höher und schmäler als die gegebene Kurve.](fig:loesung-dichte)
+
+      *Maximumstelle bei 520 g, Glockenkurve höher und schmäler als in der gegebenen Darstellung.*
+    topic: "5.6"
+    suggested: [topic]

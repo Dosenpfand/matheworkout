@@ -1,0 +1,76 @@
+title: Fallschirmsprung
+text: |
+  Bei einem Fallschirmsprung wurde der zeitliche Verlauf der Geschwindigkeit eines Fallschirmspringers aufgezeichnet. Im nachstehenden Diagramm wird diese Geschwindigkeit für die ersten 80 Sekunden nach dem Absprung veranschaulicht.
+
+  ![Diagramm mit der Zeit nach dem Absprung in s von 0 bis 80 und der Geschwindigkeit in m/s von 0 bis 60; Gitterlinien jeweils im Abstand von 10. Der Graph beginnt im Punkt (0|0) und steigt gekrümmt an. Abgelesen etwa: (2,5|18), (5|36), (7,5|46), (10|50). Von 11 s bis 55 s schwankt die Geschwindigkeit nur leicht um 53 m/s. Danach fällt der Graph steil bis etwa (60|7) und verläuft bis 80 s waagrecht.](fig:geschwindigkeit)
+figures:
+  geschwindigkeit: {page: 6, box: [103, 198, 525, 425]}
+  loesung-flaeche: {from: LO, page: 4, box: [110, 286, 532, 509]}
+items:
+  - id: a1
+    text: |
+      In den ersten Sekunden nach dem Absprung gilt für den Fallschirmspringer annähernd das Fallgesetz:
+
+      $s(t) = \dfrac{g}{2} \cdot t^2$
+
+      $t$ … Zeit nach dem Absprung in s
+      $s(t)$ … Fallstrecke zur Zeit $t$ in m
+      $g$ … Erdbeschleunigung, $g = 9,81$ m/s²
+    prompt: Berechnen Sie mithilfe des Fallgesetzes die Geschwindigkeit des Fallschirmspringers 1,5 Sekunden nach dem Absprung.
+    type: number
+    sentence: __1__ m/s
+    correct: [14.7..14.72]
+    solution: |
+      $s'(t) = v(t) = g \cdot t$
+      $v(1,5) = 9,81 \cdot 1,5 = 14,715$
+
+      Gemäß dem Fallgesetz beträgt die Geschwindigkeit 1,5 Sekunden nach dem Absprung rund 14,72 m/s.
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: b1
+    text: 55 Sekunden nach dem Absprung zieht der Fallschirmspringer die Reißleine, der Fallschirm öffnet sich.
+    prompt: Schätzen Sie den Flächeninhalt zwischen der Geschwindigkeitskurve und der Zeitachse im Intervall [0 s; 55 s] ab.
+    type: number
+    sentence: "Flächeninhalt: __1__"
+    correct: [2400..2900]
+    solution: |
+      Näherungsweises Ermitteln des Flächeninhalts durch Dreiecke und Vierecke:
+
+      ![Die Fläche unter der Geschwindigkeitskurve von 0 s bis 55 s ist grau markiert und in drei Teile zerlegt: ein Dreieck von 0 s bis 5 s mit der Höhe 36, ein Trapez von 5 s bis 10 s mit den parallelen Seiten 36 und 53 und ein Rechteck von 10 s bis 55 s mit der Höhe 53.](fig:loesung-flaeche)
+
+      $A \approx \dfrac{36 \cdot 5}{2} + \dfrac{(53 + 36) \cdot 5}{2} + 53 \cdot 45 = 2\,697,5$
+      *Toleranzbereich:* $[2\,400; 2\,900]$
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie die Bedeutung dieses Flächeninhalts im gegebenen Sachzusammenhang unter Angabe der entsprechenden Einheit.
+    type: self_assessed
+    solution: Der Flächeninhalt entspricht der Fallstrecke in den ersten 55 Sekunden in Metern.
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Der Höhenmesser des Fallschirmspringers zeigt 60 Sekunden nach dem Absprung eine Meereshöhe von 1 300 Metern an. Ab dieser Meereshöhe sinkt der Fallschirmspringer jeweils 100 Meter in 14 Sekunden.
+      Dabei soll die Meereshöhe des Fallschirmspringers (in Metern) in Abhängigkeit von der Zeit $t$ (in Sekunden) durch eine Funktion $h$ beschrieben werden.
+    prompt: Erstellen Sie eine Gleichung der Funktion $h$. Wählen Sie $t = 0$ für den Zeitpunkt 60 Sekunden nach dem Absprung.
+    type: self_assessed
+    solution: |
+      $h(t) = 1\,300 - \dfrac{100}{14} \cdot t$
+
+      $t$ … Zeit in s
+      $h(t)$ … Meereshöhe des Fallschirmspringers zur Zeit $t$ in m
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    text: Der Fallschirmspringer landet auf einem Feld, das auf einer Meereshöhe von 350 Metern liegt.
+    prompt: Berechnen Sie, wie lange der gesamte Fallschirmsprung (vom Absprung bis zur Landung) dauert.
+    type: number
+    sentence: __1__ Sekunden
+    correct: [193]
+    solution: |
+      $350 = 1\,300 - \dfrac{100}{14} \cdot t \quad \Rightarrow \quad t = 133$
+      $133 + 60 = 193$
+
+      Der Fallschirmsprung dauert vom Absprung bis zur Landung insgesamt 193 Sekunden.
+    topic: "3.2"
+    suggested: [topic]

@@ -1,0 +1,76 @@
+title: Die Genussformel
+text: "Der Physiker Werner Gruber erklärt in seinem Buch *Die Genussformel* (Salzburg: Ecowin, 2008) die kleinen chemischen und physikalischen Tricks der großen Köchinnen und Köche. Dabei werden auch mathematische Zusammenhänge betrachtet."
+items:
+  - id: a1
+    text: |
+      In der *Genussformel* betrachtet Gruber den Genuss beim Essen als messbare Größe mit Werten von 0 (kein Genuss) bis 1 (maximaler Genuss). Für die Abhängigkeit des Genusses von der Anzahl der Geschmacksrichtungen auf einem Teller gibt Gruber folgende Funktion $G$ an:
+
+      $G(n) = e^{-\frac{(n - 3)^2}{0,2746}}$
+
+      $n$ … Anzahl der unterschiedlichen Geschmacksrichtungen auf dem Teller
+      $G(n)$ … Genuss bei $n$ unterschiedlichen Geschmacksrichtungen auf dem Teller
+    prompt: Ermitteln Sie diejenige Anzahl an unterschiedlichen Geschmacksrichtungen, bei der man laut Gruber den maximalen Genuss hat.
+    type: number
+    sentence: __1__ unterschiedliche Geschmacksrichtungen
+    correct: [3]
+    solution: |
+      $G(n) = 1$:
+      $e^{-\frac{(n - 3)^2}{0,2746}} = 1 \quad \Rightarrow \quad n = 3$
+    topic: "2.10"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für die optimale Bratdauer einer Gans gibt Gruber folgende Werte an:
+
+      | Masse der Gans in Kilogramm | Bratdauer in Minuten |
+      |:---:|:---:|
+      | 2,0 | 104 |
+      | 3,0 | 136 |
+      | 3,8 | 159 |
+    prompt: Zeigen Sie mithilfe des Differenzenquotienten, dass zwischen Masse und Bratdauer kein exakter linearer Zusammenhang vorliegt.
+    type: self_assessed
+    solution: |
+      Für die jeweiligen Differenzenquotienten gilt:
+
+      $\dfrac{136 - 104}{3,0 - 2,0} = 32 \quad$ bzw. $\quad \dfrac{159 - 136}{3,8 - 3,0} = 28,75 \quad$ bzw. $\quad \dfrac{159 - 104}{3,8 - 2,0} = 30,55...$
+
+      Es liegt kein linearer Zusammenhang vor, weil die Differenzenquotienten nicht gleich sind.
+
+      *Für die Punktevergabe ist es nicht erforderlich, alle 3 angegebenen Differenzenquotienten zu ermitteln.*
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Ei einer bestimmten Größe wird gekocht. Der zeitliche Verlauf der Innentemperatur wird mithilfe der Funktion $T$ modelliert:
+
+      $T(t) = 100 - 192 \cdot e^{-\frac{25 \cdot t}{81}} \quad$ mit $\quad t \geq 3$
+
+      $t$ … Kochzeit in min
+      $T(t)$ … Innentemperatur zur Zeit $t$ in °C
+    prompt: Berechnen Sie, nach welcher Kochzeit eine Innentemperatur von 84 °C erreicht wird.
+    type: number
+    sentence: __1__ min
+    correct: [8..8.1]
+    solution: |
+      $84 = 100 - 192 \cdot e^{-\frac{25 \cdot t}{81}}$
+
+      Berechnung mittels Technologieeinsatz:
+      $t = 8,0...$
+
+      Nach etwa 8 Minuten hat das Ei eine Innentemperatur von 84 °C.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: c2
+    text: Die Potenz $e^{-\frac{25 \cdot t}{81}}$ wird in Wurzelschreibweise und mit positiver Hochzahl dargestellt.
+    prompt: Kreuzen Sie die zutreffende Darstellung an.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{1}{\sqrt[81]{e^{25 \cdot t}}}$
+      - $\sqrt[81]{e^{25 \cdot t}}$
+      - $-\sqrt[81]{e^{25 \cdot t}}$
+      - $-\sqrt[25]{e^{81 \cdot t}}$
+      - $\dfrac{1}{\sqrt[25]{e^{81 \cdot t}}}$
+    correct: [1]
+    topic: "2.2"
+    suggested: [topic]

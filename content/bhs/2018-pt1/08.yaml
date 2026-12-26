@@ -1,0 +1,90 @@
+title: Höhe der Wolkenuntergrenze
+text: Die Höhe der Wolkenuntergrenze kann auf verschiedene Arten näherungsweise bestimmt werden.
+figures:
+  loesung-skizze: {from: LO, page: 13, box: [265, 168, 370, 285]}
+  wolke: {page: 19, box: [163, 187, 440, 396]}
+  loesung-winkel: {from: LO, page: 14, box: [165, 50, 445, 258]}
+items:
+  - id: a1
+    text: |
+      Die Höhe der Wolkenuntergrenze wurde früher mithilfe eines Nachtwolkenscheinwerfers bestimmt. Folgende Anweisung musste man dabei befolgen:
+
+      „Platzieren Sie auf einer horizontalen Ebene den Scheinwerfer in einem Punkt $P$ so, dass sein Lichtstrahl senkrecht nach oben gerichtet ist.
+      Dort erzeugt er auf der Wolkenuntergrenze in der Höhe $h$ einen punktförmigen Lichtfleck $L$.
+      Begeben Sie sich in einen anderen Punkt $Q$ dieser Ebene und messen Sie die Streckenlänge $\overline{PQ}$.
+      Messen Sie den Höhenwinkel $\alpha$, unter dem der Lichtfleck $L$ nun von Punkt $Q$ aus gesehen wird.“
+    prompt: Veranschaulichen Sie den beschriebenen Sachverhalt mithilfe einer Skizze. Beschriften Sie $P$, $Q$, $L$, $h$ und $\alpha$ in dieser Skizze.
+    type: self_assessed
+    solution: "![Rechtwinkeliges Dreieck mit den Eckpunkten Q (links unten), P (rechts unten) und L (senkrecht über P). Der rechte Winkel liegt bei P, der Winkel α bei Q zwischen den Strecken QP und QL. Die Strecke PL ist mit h beschriftet.](fig:loesung-skizze)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Erstellen Sie eine Formel, mit deren Hilfe man die Höhe der Wolkenuntergrenze $h$ mit den gemessenen Größen bestimmen kann.
+
+      $h =$ ?
+    type: self_assessed
+    solution: $h = \overline{PQ} \cdot \tan(\alpha)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein *Ceilometer* ist ein Messgerät, mit dem man aufgrund einer Lichtlaufzeitmessung die Höhe der Wolkenuntergrenze bestimmen kann. Dabei gilt:
+
+      $h = \dfrac{c \cdot t}{2}$
+
+      $h$ … Höhe der Wolkenuntergrenze in m
+      $t$ … Lichtlaufzeit in s
+      $c \approx 300\,000\,000$ m/s … Lichtgeschwindigkeit
+
+      Das Gerät misst eine Lichtlaufzeit von 10 μs.
+    prompt: Kreuzen Sie denjenigen Ausdruck an, mit dem die Höhe der Wolkenuntergrenze $h$ in Metern korrekt ermittelt wird.
+    type: choice
+    pick: 1
+    options:
+      - $\dfrac{300 \cdot 10^{-6} \cdot 10 \cdot 10^{-6}}{2}$
+      - $\dfrac{300 \cdot 10^6 \cdot 10 \cdot 10^{-9}}{2}$
+      - $\dfrac{3 \cdot 10^{-8} \cdot 10^5}{2}$
+      - $\dfrac{3 \cdot 10^8 \cdot 10 \cdot 10^9}{2}$
+      - $\dfrac{3 \cdot 10^8 \cdot 10^{-5}}{2}$
+    correct: [5]
+    topic: "1.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Eine Wolke wirft einen 150 m langen Schatten auf den Erdboden. Von $A$ aus sieht man die Wolke unter dem Sehwinkel $\alpha = 4°$. Der Einfallswinkel der parallelen Sonnenstrahlen gegenüber der Horizontalen beträgt $\beta = 30°$.
+
+      Die folgende Abbildung stellt diese Situation vereinfacht und nicht maßstabgetreu dar:
+
+      ![Auf dem waagrechten Erdboden liegen links der Punkt A und 150 m rechts davon der Punkt B. Zwei zueinander parallele Sonnenstrahlen treffen von rechts oben schräg auf den Boden, einer in A, der andere in B. Zwischen den beiden Strahlen liegt die Wolke; der Strahl durch A berührt sie links oben, der Strahl durch B rechts unten im Punkt C. Von A verläuft außerdem eine Strecke zum Punkt C. Die Höhe h ist der senkrechte Abstand zwischen dem Erdboden und dem Punkt C.](fig:wolke)
+    prompt: Tragen Sie die gegebenen Winkel $\alpha$ und $\beta$ in die obige Abbildung ein.
+    type: self_assessed
+    solution: "![Der Winkel α = 4° liegt bei A zwischen dem Sonnenstrahl durch A und der Strecke AC. Der Winkel β = 30° liegt bei B zwischen dem Erdboden rechts von B und dem Sonnenstrahl durch B. Zusätzlich eingetragen sind der Winkel 26° bei A zwischen dem Erdboden und der Strecke AC sowie der Winkel 4° bei C zwischen den Strecken AC und BC.](fig:loesung-winkel)"
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie die Entfernung $\overline{BC}$.
+    type: number
+    sentence: $\overline{BC} =$ __1__ m
+    correct: [942..943]
+    solution: |
+      $\dfrac{\overline{BC}}{\sin(26°)} = \dfrac{150}{\sin(4°)}$
+
+      $\overline{BC} = \dfrac{150}{\sin(4°)} \cdot \sin(26°) = 942,6...$
+
+      Die Entfernung $\overline{BC}$ beträgt rund 943 m.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c3
+    prompt: Berechnen Sie die Höhe $h$.
+    type: number
+    sentence: $h =$ __1__ m
+    correct: [471..471.5]
+    solution: |
+      $\sin(\beta) = \dfrac{h}{\overline{BC}}$
+
+      $h = \overline{BC} \cdot \sin(\beta) = 471,3...$
+
+      Die Höhe $h$ beträgt rund 471 m.
+    topic: "2.12"
+    suggested: [topic, range]

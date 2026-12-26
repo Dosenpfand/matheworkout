@@ -1,0 +1,50 @@
+title: Wahlmöglichkeiten beim Fliegen
+figures:
+  baum: {page: 14, box: [86, 382, 552, 588]}
+  loesung-baum: {from: LO, page: 10, box: [86, 174, 552, 380]}
+items:
+  - id: a1
+    text: |
+      Beim Buchen eines Fluges kann man zwischen der Economy Class ($E$) und der Business Class ($B$) wählen. In jeder der beiden Klassen muss man entweder einen Fensterplatz ($F$), einen Platz am Gang ($G$) oder einen Platz in der Mitte ($M$) wählen.
+
+      Erfahrungsgemäß wählen 90 % der Fluggäste die Economy Class, die übrigen 10 % wählen die Business Class.
+
+      Von den Fluggästen der Business Class wünschen sich 80 % einen Fensterplatz und 10 % einen Platz in der Mitte.
+
+      Von den Fluggästen der Economy Class wünschen sich 75 % einen Fensterplatz und 15 % einen Platz am Gang.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm, in dem alle Kästchen leer sind. Die erste Stufe hat 2 Äste, die jeweils zu einem Kästchen führen. Von jedem dieser Kästchen gehen in der zweiten Stufe 3 Äste zu je einem weiteren Kästchen. Neben jedem der 8 Äste steht ein kleines leeres Kästchen.](fig:baum)
+    type: self_assessed
+    solution: |
+      ![Erste Stufe: links B mit 0,1, rechts E mit 0,9. Zweite Stufe nach B: F mit 0,8, G mit 0,1, M mit 0,1. Zweite Stufe nach E: F mit 0,75, G mit 0,15, M mit 0,10.](fig:loesung-baum)
+
+      *Die Reihenfolge der Äste ist beliebig; zum Beispiel kann $E$ auch links und $B$ rechts stehen.*
+    topic: "5.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass sich ein zufällig ausgewählter Fluggast einen Fensterplatz wünscht.
+    type: number
+    sentence: __1__
+    correct: [0.755..0.76]
+    solution: $P($„Fensterplatz“$) = 0,1 \cdot 0,8 + 0,9 \cdot 0,75 = 0,755$
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Auf einem Flug mit Verpflegung steht auch ein vegetarisches Gericht zur Auswahl. Die Wahrscheinlichkeit, dass ein Fluggast das vegetarische Gericht wählt, beträgt $p$. Die Wahl jedes Fluggastes wird unabhängig von jener der anderen Fluggäste getroffen.
+
+      Die Wahrscheinlichkeit, dass mindestens einer der insgesamt $n$ Fluggäste das vegetarische Gericht wählt, beträgt 99 %.
+    prompt: Kreuzen Sie die für diesen Zusammenhang zutreffende Gleichung an.
+    type: choice
+    pick: 1
+    options:
+      - $1 - (1 - p)^n = 0,99$
+      - $(1 - p)^n = 0,99$
+      - $1 - (1 - p)^n = 0,01$
+      - $1 - p^n = 0,01$
+      - $1 - p^n = 0,99$
+    correct: [1]
+    topic: "5.5"
+    suggested: [topic]
