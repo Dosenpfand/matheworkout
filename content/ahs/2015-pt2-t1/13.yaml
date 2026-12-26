@@ -1,0 +1,23 @@
+title: Differenzen- und Differenzialquotient
+text: |
+  Gegeben ist eine Polynomfunktion $f$ zweiten Grades. In der nachstehenden Abbildung sind der Graph dieser Funktion im Intervall $[0;\ x_3]$ sowie eine Sekante $s$ und eine Tangente $t$ dargestellt. Die Stellen $x_0$ und $x_3$ sind Nullstellen, $x_1$ ist eine lokale Extremstelle von $f$.
+  Weiters ist die Tangente $t$ im Punkt $(x_2 \mid f(x_2))$ parallel zur eingezeichneten Sekante $s$.
+
+  ![Der Graph von f ist ein nach unten offener Parabelbogen oberhalb der x-Achse, der bei x₀ = 0 beginnt und bei x₃ endet. Auf der x-Achse liegen der Reihe nach x₀, x₁, x₂ und x₃. Die Sekante s verläuft durch die Punkte des Graphen an den Stellen x₁ und x₃. Die Tangente t berührt den Graphen an der Stelle x₂. s und t sind als parallel gekennzeichnet.](fig:graph)
+figures:
+  graph: {page: 17, box: [107, 213, 516, 450]}
+items:
+  - prompt: |
+      Welche der folgenden Aussagen sind für die in der Abbildung dargestellte Funktion $f$ richtig?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $f'(x_0) = f'(x_3)$
+      - $f'(x_1) = 0$
+      - $\dfrac{f(x_3) - f(x_1)}{x_3 - x_1} = f'(x_2)$
+      - $f'(x_0) = 0$
+      - $\dfrac{f(x_1) - f(x_3)}{x_1 - x_3} > 0$
+    correct: [2, 3]
+    topic: AN 1.2
+    suggested: [topic]

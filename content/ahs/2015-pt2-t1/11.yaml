@@ -1,0 +1,21 @@
+title: Exponentialfunktion
+text: |
+  Gegeben ist der Graph einer Exponentialfunktion $f$ mit $f(x) = a \cdot b^x$ mit $a, b \in \mathbb{R}^+$ durch die Punkte $P = (0 \mid 25)$ und $Q = (1 \mid 20)$.
+
+  ![Koordinatensystem mit Gitter, x von −1 bis 11, senkrecht f(x) von 0 bis 30. Der Graph von f fällt von links oben durch die Punkte P = (0|25) und Q = (1|20) und nähert sich nach rechts der x-Achse.](fig:graph)
+figures:
+  graph: {page: 15, box: [97, 182, 523, 435]}
+items:
+  - prompt: Geben Sie eine Funktionsgleichung der dargestellten Exponentialfunktion $f$ an!
+    type: self_assessed
+    solution: |
+      $f(x) = 25 \cdot 0,8^x$
+
+      *oder:*
+
+      $f(x) = 25 \cdot e^{\ln(0,8) \cdot x}$
+
+      *Äquivalente Funktionsgleichungen sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall für $\ln(0,8)$: $[-0,23;\ -0,22]$*
+    topic: FA 5.2
+    suggested: [topic]

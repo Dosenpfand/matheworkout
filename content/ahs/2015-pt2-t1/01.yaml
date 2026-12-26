@@ -1,0 +1,16 @@
+title: Gleichungen
+text: Gegeben sind fünf Gleichungen in der Unbekannten $x$.
+items:
+  - prompt: |
+      Welche dieser Gleichungen besitzt/besitzen zumindest eine reelle Lösung?
+      Kreuzen Sie die zutreffende(n) Gleichung(en) an!
+    type: choice
+    options:
+      - $2x = 2x + 1$
+      - $x = 2x$
+      - $x^2 + 1 = 0$
+      - $x^2 = -x$
+      - $x^3 = -1$
+    correct: [2, 4, 5]
+    topic: AG 1.2
+    suggested: [topic]

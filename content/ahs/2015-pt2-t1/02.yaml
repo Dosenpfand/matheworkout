@@ -1,0 +1,24 @@
+title: Gleichungssystem
+text: |
+  Eine Teilmenge der Lösungsmenge einer linearen Gleichung wird durch die nachstehende Abbildung dargestellt. Die durch die Gleichung beschriebene Gerade $g$ verläuft durch die Punkte $P_1$ und $P_2$, deren Koordinaten jeweils ganzzahlig sind.
+
+  ![Koordinatensystem mit Gitter, x von −2 bis 7, y von −1 bis 6. Die Gerade g fällt von links nach rechts und verläuft durch die Punkte P₁ = (0|3) und P₂ = (6|0).](fig:gerade)
+figures:
+  gerade: {page: 6, box: [138, 198, 482, 457]}
+items:
+  - prompt: |
+      Die lineare Gleichung und eine zweite lineare Gleichung bilden ein lineares Gleichungssystem.
+
+      Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Hat die zweite lineare Gleichung die Form __1__, so __2__.
+    options:
+      - - $2x + y = 1$
+        - $x + 2y = 8$
+        - $y = 5$
+      - - hat das Gleichungssystem unendlich viele Lösungen
+        - ist die Lösungsmenge des Gleichungssystems $L = \{(-2 \mid 4)\}$
+        - hat das Gleichungssystem keine Lösung
+    correct: [2, 3]
+    topic: AG 2.5
+    suggested: [topic]

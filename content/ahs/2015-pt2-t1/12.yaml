@@ -1,0 +1,25 @@
+title: Sinusfunktion
+text: Gegeben sind die Graphen von vier Funktionen der Form $f(x) = a \cdot \sin(b \cdot x)$ mit $a, b \in \mathbb{R}$.
+figures:
+  f1: {page: 16, box: [70, 232, 300, 372]}
+  f2: {page: 16, box: [70, 376, 300, 517]}
+  f3: {page: 16, box: [70, 521, 300, 661]}
+  f4: {page: 16, box: [70, 665, 300, 806]}
+items:
+  - prompt: Ordnen Sie jedem Graphen den dazugehörigen Funktionsterm (aus A bis F) zu!
+    type: match
+    rows:
+      - "![Der Graph von f₁ verläuft durch (0|0), den höchsten Punkt (π/6|2), (π/3|0), (π/2|−2) und (2π/3|0). Weitere höchste Punkte liegen bei (5π/6|2) und (3π/2|2).](fig:f1)"
+      - "![Der Graph von f₂ verläuft durch (0|0), (π/3|0,5), den höchsten Punkt (π|1) und (2π|0).](fig:f2)"
+      - "![Der Graph von f₃ verläuft durch (0|0), den höchsten Punkt (π/2|1,5), (π|0), den tiefsten Punkt (3π/2|−1,5) und (2π|0).](fig:f3)"
+      - "![Der Graph von f₄ verläuft durch (0|0), den höchsten Punkt (π/4|1,5), (π/2|0), (3π/4|−1,5) und (π|0). Weitere höchste Punkte liegen bei (−3π/4|1,5) und (5π/4|1,5).](fig:f4)"
+    options:
+      - $\sin(x)$
+      - $1,5 \cdot \sin(x)$
+      - $\sin(0,5x)$
+      - $1,5 \cdot \sin(2x)$
+      - $2 \cdot \sin(0,5x)$
+      - $2 \cdot \sin(3x)$
+    correct: [F, C, B, D]
+    topic: FA 6.3
+    suggested: [topic]

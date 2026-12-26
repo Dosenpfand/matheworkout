@@ -1,0 +1,11 @@
+title: Normalvektor
+text: Gegeben sind die beiden Punkte $A = (-2 \mid 1)$ und $B = (3 \mid -1)$.
+items:
+  - prompt: Geben Sie einen Vektor $\vec{n}$ an, der auf den Vektor $\overrightarrow{AB}$ normal steht!
+    type: self_assessed
+    solution: |
+      $\vec{n} = \begin{pmatrix} 2 \\ 5 \end{pmatrix}$
+
+      *Jeder Vektor $\vec{n}$ mit $\vec{n} = c \cdot \begin{pmatrix} 2 \\ 5 \end{pmatrix}$ mit $c \in \mathbb{R},\ c \neq 0$ ist ebenfalls als richtig zu werten.*
+    topic: AG 3.5
+    suggested: [topic]

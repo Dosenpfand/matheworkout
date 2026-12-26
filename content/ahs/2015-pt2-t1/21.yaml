@@ -1,0 +1,22 @@
+title: Rote und blaue Kugeln
+text: |
+  In einem Behälter befinden sich 15 rote Kugeln und 18 blaue Kugeln. Die Kugeln sind bis auf ihre Farbe nicht unterscheidbar. Es sollen nun in einem Zufallsexperiment zwei Kugeln nacheinander gezogen werden, wobei die erste Kugel nach dem Ziehen nicht zurückgelegt wird und es auf die Reihenfolge der Ziehung ankommt.
+
+  Die Buchstaben $r$ und $b$ haben folgende Bedeutung:
+
+  $r$ … das Ziehen einer roten Kugel
+  $b$ … das Ziehen einer blauen Kugel
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Ein Grundraum $G$ für dieses Zufallsexperiment lautet __1__, und __2__ ist ein Ereignis.
+    options:
+      - - $G = \{r, b\}$
+        - $G = \{(r, r), (r, b), (b, b)\}$
+        - $G = \{(r, r), (r, b), (b, r), (b, b)\}$
+      - - die Wahrscheinlichkeit, dass genau eine blaue Kugel gezogen wird,
+        - jede Teilmenge des Grundraumes
+        - $b$
+    correct: [3, 2]
+    topic: WS 2.1
+    suggested: [topic]

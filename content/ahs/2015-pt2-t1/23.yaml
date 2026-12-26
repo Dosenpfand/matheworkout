@@ -1,0 +1,19 @@
+title: Gewinn beim Glücksrad
+text: |
+  Das unten abgebildete Glücksrad ist in acht gleich große Sektoren unterteilt, die mit gleicher Wahrscheinlichkeit auftreten. Für einmaliges Drehen des Glücksrades muss ein Einsatz von 5 € gezahlt werden. Die Gewinne, die ausbezahlt werden, wenn das Glücksrad im entsprechenden Sektor stehen bleibt, sind auf dem Glücksrad abgebildet.
+
+  ![Glücksrad mit acht gleich großen Sektoren. Beschriftung im Uhrzeigersinn, von oben beginnend: 5 €, 0 €, 10 €, 0 €, 5 €, 0 €, 15 €, 0 €.](fig:gluecksrad)
+figures:
+  gluecksrad: {page: 27, box: [210, 224, 410, 423]}
+items:
+  - prompt: Das Glücksrad wird einmal gedreht. Berechnen Sie den entsprechenden Erwartungswert des Reingewinns $G$ (in Euro) aus der Sicht des Betreibers des Glücksrades! Der Reingewinn ist die Differenz aus Einsatz und Auszahlungsbetrag.
+    type: number
+    sentence: __1__ Euro
+    correct: [0.62..0.63]
+    solution: |
+      $G = 5 - \left(\dfrac{1}{4} \cdot 5 + \dfrac{1}{8} \cdot 10 + \dfrac{1}{8} \cdot 15\right) = \dfrac{5}{8} \Rightarrow G \approx$ € 0,63
+
+      *Die Einheit muss nicht angeführt sein.*
+      *Toleranzintervall: $[0,62;\ 0,63]$*
+    topic: WS 3.1
+    suggested: [topic]

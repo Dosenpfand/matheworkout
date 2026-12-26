@@ -1,0 +1,22 @@
+title: Schnittpunkt einer Geraden mit der $x$-Achse
+text: |
+  Gegeben ist folgende Parameterdarstellung einer Geraden $g$:
+
+  $g\colon X = \begin{pmatrix} 1 \\ -5 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 7 \end{pmatrix}$ mit $t \in \mathbb{R}$
+items:
+  - prompt: Geben Sie die Koordinaten des Schnittpunktes $S$ der Geraden $g$ mit der $x$-Achse an!
+    type: number
+    sentence: $S = ($ __1__ $|$ __2__ $)$
+    correct: [1.70..1.72, 0]
+    solution: |
+      Mögliche Berechnung:
+      $\begin{cases} 1 + t = x \\ -5 + 7t = 0 \end{cases}$
+
+      $\Rightarrow t = \dfrac{5}{7},\ x = \dfrac{12}{7}$
+
+      $\Rightarrow S = \left(\dfrac{12}{7} \,\middle|\, 0\right)$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall für die erste Koordinate: $[1,70;\ 1,72]$*
+    topic: AG 3.4
+    suggested: [topic]

@@ -1,0 +1,22 @@
+title: Stammfunktion einer konstanten Funktion
+text: |
+  In der nachstehenden Abbildung ist der Graph einer konstanten Funktion $f$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht f(x) von −4 bis 4. Der Graph von f ist eine waagrechte Gerade in der Höhe −2.](fig:graph)
+figures:
+  graph: {page: 19, box: [191, 161, 429, 388]}
+  achsen: {page: 19, box: [191, 468, 429, 698]}
+  loesung: {from: LO, page: 16, box: [191, 157, 429, 385]}
+items:
+  - prompt: |
+      Der Graph einer Stammfunktion $F$ von $f$ verläuft durch den Punkt $P = (1 \mid 1)$.
+      Zeichnen Sie den Graphen der Stammfunktion $F$ im nachstehenden Koordinatensystem ein!
+
+      ![Leeres Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht F(x) von −4 bis 4.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von F ist eine fallende Gerade durch die Punkte (0|3), (1|1) und (3|−3).](fig:loesung)
+
+      *Die lineare Stammfunktion $F$ muss durch den Punkt $P = (1 \mid 1)$ verlaufen und die Steigung $-2$ haben.*
+    topic: AN 3.2
+    suggested: [topic]

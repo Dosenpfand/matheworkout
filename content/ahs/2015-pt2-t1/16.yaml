@@ -1,0 +1,21 @@
+title: Graph einer Ableitungsfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Ableitungsfunktion $f'$ einer Funktion $f$.
+  Die Funktion $f'$ ist eine Polynomfunktion zweiten Grades.
+
+  ![Koordinatensystem mit Gitter, x von −5 bis 10, senkrecht f'(x) von −3 bis 5. Der Graph von f' ist eine nach oben offene Parabel durch die Punkte (−4|5), (−2|−1), (0|−3), (2|−1) und (4|5). Der tiefste Punkt ist (0|−3).](fig:graph)
+figures:
+  graph: {page: 20, box: [95, 178, 525, 438]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Funktion $f$ ist eine Polynomfunktion dritten Grades.
+      - Die Funktion $f$ ist im Intervall $[0;\ 4]$ streng monoton steigend.
+      - Die Funktion $f$ ist im Intervall $[-4;\ -3]$ streng monoton fallend.
+      - Die Funktion $f$ hat an der Stelle $x = 0$ eine Wendestelle.
+      - Die Funktion $f$ ist im Intervall $[-4;\ 4]$ links gekrümmt.
+    correct: [1, 4]
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,14 @@
+title: Augensumme beim Würfeln
+text: Zwei unterscheidbare, faire Würfel mit den Augenzahlen 1, 2, 3, 4, 5, 6 werden gleichzeitig geworfen und die Augensumme wird ermittelt. Das Ereignis, dass die Augensumme durch 5 teilbar ist, wird mit $E$ bezeichnet. (Ein Würfel ist „fair“, wenn die Wahrscheinlichkeit, nach einem Wurf nach oben zu zeigen, für alle sechs Seitenflächen gleich groß ist.)
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit des Ereignisses $E$!
+    type: number
+    sentence: $P(E) =$ __1__
+    correct: [0.19..0.2]
+    solution: |
+      $P(E) = \dfrac{7}{36}$
+
+      *Andere Schreibweisen des Ergebnisses (als Dezimalzahl oder in Prozent) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervalle: $[0,19;\ 0,20]$ bzw. [19 %; 20 %]*
+    topic: WS 2.3
+    suggested: [topic]

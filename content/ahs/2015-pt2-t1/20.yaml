@@ -1,0 +1,15 @@
+title: Statistische Kennzahlen
+text: Gegeben ist eine Liste mit $n$ natürlichen Zahlen $a_1, a_2, \ldots, a_n$.
+items:
+  - prompt: Welche statistischen Kennzahlen der Liste bleiben gleich, wenn jeder Wert der Liste um 1 erhöht wird? Kreuzen Sie die beiden zutreffenden Antworten an!
+    type: choice
+    pick: 2
+    options:
+      - arithmetisches Mittel
+      - Standardabweichung
+      - Spannweite
+      - Median
+      - Modus
+    correct: [2, 3]
+    topic: WS 1.3
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Integrationsregeln
+text: Zwei der nachstehend angeführten Gleichungen sind für alle Polynomfunktionen $f$ und bei beliebiger Wahl der Integrationsgrenzen $a$ und $b$ (mit $a < b$) richtig.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Gleichungen an!
+    type: choice
+    pick: 2
+    options:
+      - $\displaystyle\int_a^b (f(x) + x)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x + \int_a^b x\,\mathrm{d}x$
+      - $\displaystyle\int_a^b f(2 \cdot x)\,\mathrm{d}x = \dfrac{1}{2} \cdot \int_a^b f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_a^b (1 - f(x))\,\mathrm{d}x = x - \int_a^b f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_a^b (f(x) + 2)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x + 2$
+      - $\displaystyle\int_a^b (3 \cdot f(x))\,\mathrm{d}x = 3 \cdot \int_a^b f(x)\,\mathrm{d}x$
+    correct: [1, 5]
+    topic: AN 4.2
+    suggested: [topic]

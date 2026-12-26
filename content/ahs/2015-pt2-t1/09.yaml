@@ -1,0 +1,23 @@
+title: Potenzfunktion
+text: |
+  In der nachstehenden Abbildung ist der Graph einer Potenzfunktion $f$ vom Typ $f(x) = a \cdot x^z$ mit $a \in \mathbb{R};\ a \neq 0;\ z \in \mathbb{Z}$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, x von −3 bis 3, senkrecht f(x) von −3 bis 2. Der Graph von f besteht aus zwei Ästen, die unterhalb der x-Achse liegen. Der linke Ast verläuft durch (−2|−0,25) und (−1|−1), der rechte durch (1|−1) und (2|−0,25). Zur senkrechten Achse hin verlaufen beide Äste steil nach unten.](fig:graph)
+figures:
+  graph: {page: 13, box: [109, 180, 511, 508]}
+items:
+  - prompt: |
+      Eine der nachstehenden Gleichungen ist eine Gleichung dieser Funktion $f$.
+      Kreuzen Sie die zutreffende Gleichung an!
+    type: choice
+    pick: 1
+    options:
+      - $f(x) = 2x^{-4}$
+      - $f(x) = -x^{-2}$
+      - $f(x) = -x^2$
+      - $f(x) = -x^{-1}$
+      - $f(x) = x^{-2}$
+      - $f(x) = x^{-1}$
+    correct: [2]
+    topic: FA 3.1
+    suggested: [topic]

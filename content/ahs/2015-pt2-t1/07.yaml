@@ -1,0 +1,36 @@
+title: Bewegung
+text: |
+  Ein Körper wird entlang einer Geraden bewegt.
+  Die Entfernungen des Körpers (in Metern) vom Ausgangspunkt seiner Bewegung nach $t$ Sekunden sind in der nachstehenden Tabelle angeführt.
+
+  | Zeit (in Sekunden) | zurückgelegter Weg (in Metern) |
+  |:---:|:---:|
+  | 0 | 0 |
+  | 3 | 20 |
+  | 6 | 50 |
+  | 10 | 70 |
+
+  Der Bewegungsablauf des Körpers weist folgende Eigenschaften auf:
+
+  - (positive) Beschleunigung im Zeitintervall $[0;\ 3)$ aus dem Stillstand bei $t = 0$
+  - konstante Geschwindigkeit im Zeitintervall $[3;\ 6]$
+  - Bremsen (negative Beschleunigung) im Zeitintervall $(6;\ 10]$ bis zum Stillstand bei $t = 10$
+figures:
+  achsen: {page: 11, box: [138, 501, 485, 818]}
+  loesung: {from: LO, page: 8, box: [154, 161, 473, 452]}
+items:
+  - prompt: |
+      Zeichnen Sie den Graphen einer möglichen Zeit-Weg-Funktion $s$, die den beschriebenen Sachverhalt modelliert, in das nachstehende Koordinatensystem!
+
+      ![Leeres Koordinatensystem mit Gitter, waagrecht t von 0 bis 10, senkrecht s(t) von 0 bis 70.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von s beginnt bei (0|0) mit waagrechter Tangente, steigt immer steiler werdend bis (3|20), verläuft dann geradlinig bis (6|50) und steigt danach immer flacher werdend bis (10|70), wo er eine waagrechte Tangente hat.](fig:loesung)
+
+      Folgende Aspekte müssen erkennbar sein:
+
+      - der Graph verläuft durch die in der Tabelle angegebenen Punkte
+      - $s'(0) = s'(10) = 0$
+      - linksgekrümmt in $[0;\ 3)$, rechtsgekrümmt in $(6;\ 10]$ und linearer Verlauf in $[3;\ 6]$
+    topic: FA 1.5
+    suggested: [topic]

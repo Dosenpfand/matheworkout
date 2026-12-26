@@ -1,0 +1,14 @@
+title: Ableitung einer Winkelfunktion
+text: |
+  Eine Gleichung einer Funktion $f$ lautet:
+
+  $f(x) = 5 \cdot \cos(x) + \sin(3 \cdot x)$
+items:
+  - prompt: Geben Sie eine Gleichung der Ableitungsfunktion $f'$ der Funktion $f$ an!
+    type: self_assessed
+    solution: |
+      $f'(x) = -5 \cdot \sin(x) + 3 \cdot \cos(3 \cdot x)$
+
+      *Äquivalente Funktionsgleichungen sind ebenfalls als richtig zu werten.*
+    topic: AN 2.1
+    suggested: [topic]

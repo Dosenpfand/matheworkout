@@ -1,0 +1,8 @@
+title: Durchflussrate
+text: In einem Wasserrohr wird durch einen Sensor die Durchflussrate (= Durchflussmenge pro Zeiteinheit) gemessen. Die Funktion $D$ ordnet jedem Zeitpunkt $t$ die Durchflussrate $D(t)$ zu. Dabei wird $t$ in Minuten und $D(t)$ in Litern pro Minute angegeben.
+items:
+  - prompt: Geben Sie die Bedeutung der Zahl $\displaystyle\int_{60}^{120} D(t)\,\mathrm{d}t$ im vorliegenden Kontext an!
+    type: self_assessed
+    solution: Der Ausdruck beschreibt die durch das Rohr geflossene Wassermenge (in Litern) vom Zeitpunkt $t = 60$ bis zum Zeitpunkt $t = 120$.
+    topic: AN 4.3
+    suggested: [topic]

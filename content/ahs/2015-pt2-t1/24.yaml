@@ -1,0 +1,21 @@
+title: Sammelwahrscheinlichkeit bei Überraschungseiern
+text: |
+  Ein italienischer Süßwarenhersteller stellt Überraschungseier her. Das Ei besteht aus Schokolade. Im Inneren des Eies befindet sich in einer gelben Kapsel ein Spielzeug oder eine Sammelfigur. Der Hersteller wirbt für die Star-Wars-Sammelfiguren mit dem Slogan „Wir sind jetzt mit dabei, in jedem 7. Ei!“.
+
+  ![Werbebild „Twistheads Star Wars“ mit der Aufschrift „Wen verbindet die Macht? Jetzt in jedem 7. Ei“. Vor einem Sternenhimmel sind zehn Sammelfiguren mit großen Köpfen abgebildet.](fig:werbung)
+
+  *Bildquelle: http://www.eierlei.de/images/news/main_news/strawars_0294968706.jpg [26.05.2015]*
+figures:
+  werbung: {page: 28, box: [162, 217, 458, 438], trim: false}
+items:
+  - prompt: Peter kauft in einem Geschäft zehn Überraschungseier aus dieser Serie. Berechnen Sie die Wahrscheinlichkeit, dass Peter mindestens eine Star-Wars-Sammelfigur erhält!
+    type: number
+    sentence: __1__
+    correct: [0.78..0.79]
+    solution: |
+      $1 - \left(\dfrac{6}{7}\right)^{10}$
+
+      *Andere Schreibweisen des Ergebnisses (als Dezimalzahl, in Prozent) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervalle: $[0,78;\ 0,79]$ bzw. [78 %; 79 %]*
+    topic: WS 3.2
+    suggested: [topic]

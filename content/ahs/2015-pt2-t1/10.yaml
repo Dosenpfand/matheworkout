@@ -1,0 +1,15 @@
+title: Eigenschaften einer Polynomfunktion
+text: Eine reelle Funktion $f$ mit $f(x) = ax^3 + bx^2 + cx + d$ (mit $a, b, c, d \in \mathbb{R}$ und $a \neq 0$) heißt Polynomfunktion dritten Grades.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Jede Polynomfunktion dritten Grades hat immer zwei Nullstellen.
+      - Jede Polynomfunktion dritten Grades hat genau eine Wendestelle.
+      - Jede Polynomfunktion dritten Grades hat mehr Nullstellen als lokale Extremstellen.
+      - Jede Polynomfunktion dritten Grades hat mindestens eine lokale Maximumstelle.
+      - Jede Polynomfunktion dritten Grades hat höchstens zwei lokale Extremstellen.
+    correct: [2, 5]
+    topic: FA 4.4
+    suggested: [topic]

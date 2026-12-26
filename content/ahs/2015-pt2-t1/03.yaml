@@ -1,0 +1,17 @@
+title: Vektoren
+text: In der unten stehenden Abbildung sind die Vektoren $\vec{a}$, $\vec{b}$ und $\vec{c}$ als Pfeile dargestellt.
+figures:
+  vektoren: {page: 7, box: [146, 222, 474, 565]}
+  loesung: {from: LO, page: 4, box: [182, 162, 438, 422]}
+items:
+  - prompt: |
+      Stellen Sie den Vektor $\vec{d} = \vec{a} + \vec{b} - 2 \cdot \vec{c}$ als Pfeil dar!
+
+      ![Raster mit drei Pfeilen, die vom selben Punkt ausgehen: Vektor a ein Kästchen nach links und drei nach oben, Vektor b drei nach rechts und eines nach unten, Vektor c eines nach links und zwei nach unten.](fig:vektoren)
+    type: self_assessed
+    solution: |
+      ![Vom gemeinsamen Ausgangspunkt aus sind a, b und zweimal −c aneinandergehängt. Der Pfeil d zeigt vom Ausgangspunkt vier Kästchen nach rechts und sechs nach oben.](fig:loesung)
+
+      *Der Lösungspfeil kann auch von anderen Ausgangspunkten aus gezeichnet werden.*
+    topic: AG 3.3
+    suggested: [topic]
