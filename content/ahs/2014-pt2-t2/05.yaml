@@ -1,0 +1,84 @@
+title: Lottozahlen
+text: |
+  Beim österreichischen Zahlenlotto sind 45 Kugeln mit den Zahlen von 1 bis 45 beschriftet.
+  Bei einer Lottoziehung werden zufällig und ohne Zurücklegen 6 der 45 Kugeln aus der „Lottotrommel“ entnommen. Die Wahrscheinlichkeit, dass eine bestimmte Zahl im Rahmen einer Lottoziehung (6 aus 45) gezogen wird, beträgt $\dfrac{6}{45}$.
+
+  Ein Zufallsexperiment habe genau zwei Ausgänge: Ein Ereignis $A$ tritt mit einer gewissen Wahrscheinlichkeit ein oder es tritt nicht ein.
+  Das empirische Gesetz der großen Zahlen besagt nun Folgendes: Bei einer hinreichend großen Anzahl von Durchführungen dieses Experiments stabilisieren sich die relativen Häufigkeiten $h_r(A)$ bei einem Wert, der der Wahrscheinlichkeit $P(A)$ für das Ereignis $A$ entspricht.
+
+  Abbildung 1 zeigt die absoluten Ziehungshäufigkeiten der Zahlen 1 bis 45 bei den 104 Ziehungen im Kalenderjahr 2010.
+  Abbildung 2 zeigt die absoluten Ziehungshäufigkeiten der Zahlen 1 bis 45 bei $2\,056$ Ziehungen vom 1.1.1986 bis zum 27.11.2011.
+
+  Abbildung 1:
+
+  ![Säulendiagramm der Ziehungshäufigkeiten vom 01.01.2010 bis 31.12.2010, 104 Ziehungen, 624 Zahlen, minimal 5-mal, maximal 19-mal, Mittel 14-mal. Zahl und Häufigkeit: 1: 14; 2: 13; 3: 16; 4: 14; 5: 13; 6: 16; 7: 14; 8: 5; 9: 15; 10: 19; 11: 15; 12: 17; 13: 14; 14: 10; 15: 12; 16: 10; 17: 13; 18: 16; 19: 12; 20: 14; 21: 9; 22: 14; 23: 14; 24: 13; 25: 14; 26: 16; 27: 7; 28: 15; 29: 13; 30: 14; 31: 18; 32: 11; 33: 13; 34: 19; 35: 15; 36: 14; 37: 12; 38: 13; 39: 19; 40: 14; 41: 10; 42: 15; 43: 18; 44: 17; 45: 15.](fig:abbildung-1)
+
+  Abbildung 2:
+
+  ![Säulendiagramm „Ziehungshäufigkeiten bei 2056 Ziehungen“, senkrechte Achse von 240 bis 320. Zahl und Häufigkeit: 1: 261; 2: 257; 3: 302; 4: 268; 5: 288; 6: 266; 7: 283; 8: 264; 9: 266; 10: 270; 11: 267; 12: 264; 13: 258; 14: 262; 15: 257; 16: 287; 17: 291; 18: 271; 19: 263; 20: 263; 21: 259; 22: 264; 23: 263; 24: 272; 25: 281; 26: 296; 27: 277; 28: 262; 29: 287; 30: 268; 31: 284; 32: 268; 33: 253; 34: 263; 35: 250; 36: 284; 37: 279; 38: 283; 39: 310; 40: 277; 41: 265; 42: 307; 43: 316; 44: 288; 45: 272.](fig:abbildung-2)
+figures:
+  abbildung-1: {page: 11, box: [106, 422, 530, 732]}
+  abbildung-2: {page: 12, box: [84, 72, 540, 298]}
+items:
+  - id: a1
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Ziehung der Gewinnzahlen 3, 12, 19, 25, 36, 41 bei einer Lottoziehung ist gleich wahrscheinlich wie die Ziehung der Gewinnzahlen 1, 2, 3, 4, 5, 6.
+      - Eine Zahl, die bei einer Lottoziehung gezogen wurde, wird bei der darauffolgenden Lottoziehung mit einer Wahrscheinlichkeit kleiner als $\dfrac{6}{45}$ erneut gezogen.
+      - Im Kalenderjahr 2010 war die Wahrscheinlichkeit, die Zahl 8 zu ziehen, bei manchen Ziehungen kleiner als $\dfrac{6}{45}$.
+      - Die Wahrscheinlichkeit, dass die Zahl 17 als erste Zahl gezogen wird, beträgt bei jeder Ziehung $\dfrac{1}{45}$.
+      - Die Wahrscheinlichkeit, dass die Zahl 32 bei einer Ziehung als zweite Zahl gezogen wird, beträgt $\dfrac{1}{44}$.
+    correct: [1, 4]
+    topic: WS 2.3
+    suggested: [topic]
+  - id: a2
+    prompt: Stellen Sie eine der falschen Aussagen zur Ziehungswahrscheinlichkeit richtig!
+    type: self_assessed
+    solution: |
+      Richtigstellung:
+
+      - Eine Zahl, die bei einer Lottoziehung gezogen wurde, wird bei der darauffolgenden Lottoziehung mit einer Wahrscheinlichkeit von $\dfrac{6}{45}$ erneut gezogen.
+      - Im Kalenderjahr 2010 war die Wahrscheinlichkeit, die Zahl 8 zu ziehen, bei jeder Ziehung gleich $\dfrac{6}{45}$.
+      - Die Wahrscheinlichkeit, dass die Zahl 32 bei einer Ziehung als zweite Zahl gezogen wird, beträgt $\dfrac{1}{45}$.
+
+      *Verlangt ist eine (sinngemäß) korrekte Richtigstellung einer der drei falschen Aussagen.*
+    topic: WS 2.3
+    suggested: [topic]
+  - id: b1
+    prompt: Ermitteln Sie die relative Ziehungshäufigkeit der Zahl 10 im Kalenderjahr 2010!
+    type: number
+    sentence: __1__
+    correct: [0.18..0.183]
+    solution: |
+      Die relative Ziehungshäufigkeit der Zahl 10 im Kalenderjahr 2010 beträgt $\dfrac{19}{104} \approx 0,183$.
+
+      *Das Ergebnis kann in Bruch-, Dezimal- oder Prozentschreibweise angegeben werden.*
+    topic: WS 1.1
+    suggested: [topic, range]
+  - id: b2
+    prompt: Zeigen Sie, dass die Ziehungshäufigkeiten der Zahl 10 in den Abbildungen 1 und 2 mit dem empirischen Gesetz der großen Zahlen im Einklang stehen!
+    type: self_assessed
+    solution: Bei $2\,056$ Ziehungen hat sich die relative Häufigkeit $\left(\dfrac{270}{2\,056} \approx 0,131\right)$ der theoretischen Ziehungswahrscheinlichkeit von $\dfrac{6}{45} \approx 0,133$ im Vergleich zu den 104 Ziehungen des Kalenderjahres 2010 angenähert.
+    topic: WS 2.2
+    suggested: [topic]
+  - id: c1
+    prompt: Überprüfen Sie anhand von Abbildung 2, bei welchen Zahlen die absolute Ziehungshäufigkeit bei den $2\,056$ Ziehungen um mehr als das Doppelte der Standardabweichung vom Erwartungswert abweicht!
+    type: self_assessed
+    solution: |
+      $\mu = 2\,056 \cdot \dfrac{6}{45} \approx 274$
+      $\sigma = \sqrt{2\,056 \cdot \dfrac{6}{45} \cdot \dfrac{39}{45}} \approx 15$
+
+      $\mu - 2\sigma \approx 243$
+      $\mu + 2\sigma \approx 305$
+
+      Bei allen Zahlen, die höchstens 243-mal oder mindestens 305-mal gezogen wurden, weicht die Ziehungshäufigkeit um mehr als $2\sigma$ vom Erwartungswert ab. Dies trifft auf die Zahlen 39, 42 und 43 zu.
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c2
+    prompt: Geben Sie an, welche Verteilung Sie für die Berechnungen verwendet haben, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: Es wurde die Binomialverteilung verwendet, da es um Anzahlen geht („absolute Ziehungshäufigkeit“), es nur zwei mögliche Ausgänge bei einer Lottoziehung gibt (eine bestimmte Zahl wurde gezogen oder sie wurde nicht gezogen) und weil die Ziehungswahrscheinlichkeit von Ziehung zu Ziehung gleich bleibt.
+    topic: WS 3.3
+    suggested: [topic]

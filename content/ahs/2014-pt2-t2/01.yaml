@@ -1,0 +1,63 @@
+title: Länderporträt Gambia
+text: |
+  Gambia ist eine Republik in Westafrika, die an den Ufern des Gambiaflusses liegt. Mit Ausnahme eines kurzen Küstenabschnittes an der Mündung des Flusses in den Atlantischen Ozean wird Gambia vollständig vom Staat Senegal umschlossen. Mit einer Fläche von ungefähr $11\,000$ Quadratkilometern ist das Land einer der kleinsten Staaten des afrikanischen Kontinents.
+  Das untenstehende Diagramm gibt Auskunft über die Bevölkerungsentwicklung in Gambia seit dem Jahr 1950. Die durchgezogene Linie beschreibt die Bevölkerungszahl von 1950 bis 2010 in Millionen Einwohnerinnen/Einwohnern. Die Punkte der gepunkteten Linie geben das jährliche Bevölkerungswachstum von 1983 bis 2010 in Prozent an.
+
+  ![Diagramm, waagrecht die Jahre 1950 bis 2010, linke Achse Bevölkerungszahl von 0 bis 2,0 Millionen, rechte Achse Bevölkerungswachstum von 0 % bis 4,5 %. Ungefähre Bevölkerungszahl in Millionen: 1950 0,27; 1960 0,35; 1970 0,49; 1980 0,67; 1990 0,95; 2000 1,37; 2010 1,83. Ungefähres Bevölkerungswachstum in Prozent: 1983 3,23; 1984 3,34; 1985 3,45; 1986 3,55; 1987 3,63; 1988 3,71; 1989 3,78; 1990 3,84; 1991 3,86; 1992 3,87; 1993 3,88; 1994 3,79; 1995 3,69; 1996 3,60; 1997 3,51; 1998 3,42; 1999 3,34; 2000 3,26; 2001 3,18; 2002 3,10; 2003 3,03; 2004 2,97; 2005 2,90; 2006 2,84; 2007 2,78; 2008 2,73; 2009 2,67; 2010 2,61.](fig:bevoelkerung)
+
+  *Quelle: http://upload.wikimedia.org/wikipedia/commons/2/25/Gambia_Demographie_dt_1950-2010.png [08.08.2013]*
+figures:
+  bevoelkerung: {page: 5, box: [52, 290, 555, 576]}
+items:
+  - id: a1
+    text: Um eine Prognose für die weitere Entwicklung der Bevölkerungszahl machen zu können, wird angenommen, dass die Wachstumsrate aus dem Jahr 2010 in den nachfolgenden Jahren konstant bleibt.
+    prompt: Berechnen Sie näherungsweise mithilfe der Bevölkerungszahl des Jahres 2010, wie viele Jahre nach 2010 die Bevölkerungszahl von Gambia den Wert von 2,2 Mio. Einwohnerinnen/Einwohnern unter dieser Annahme übersteigen wird!
+    type: number
+    sentence: __1__ Jahre
+    correct: [6.5..8.2]
+    solution: |
+      Ansatz: $2,2 = a \cdot b^t$, wobei der Wert für $a$ aus dem Intervall $[1,8;\ 1,85]$ und der Wert für $b$ aus dem Intervall $[1,025;\ 1,027]$ gewählt werden muss.
+      Das Ergebnis für $t$ liegt demnach im Intervall $[6,5;\ 8,2]$.
+    topic: FA 5.2
+    suggested: [topic]
+  - id: a2
+    prompt: Betrachten Sie den Graphen des Bevölkerungswachstums und entscheiden Sie, in welchen vier aufeinanderfolgenden Jahren von 1983 bis 2010 sich die Bevölkerungszahl am besten durch eine einzige Exponentialfunktion beschreiben lässt! Begründen Sie Ihre Antwort!
+    type: self_assessed
+    solution: |
+      Für die Jahre 1990 bis 1993 lässt sich die Bevölkerungszahl am besten durch eine einzige Exponentialfunktion beschreiben, da die Prozentwerte des Bevölkerungswachstums annähernd konstant sind.
+
+      *Die Lösung muss inhaltlich der Lösungserwartung entsprechen. Alle Vierjahresintervalle zwischen 1989 und 1994 sind (im Hinblick auf die Ablesegenauigkeit) zulässig.*
+    topic: FA 5.6
+    suggested: [topic]
+  - id: b1
+    text: Unter der Bevölkerungsdichte eines Landes versteht man die mittlere Anzahl der Einwohner/innen pro km². In Österreich lag dieser Wert im Jahr 2010 bei 100 Einwohnerinnen/Einwohnern pro km².
+    prompt: Berechnen Sie für das Jahr 2010, um wie viel Prozent die Bevölkerungsdichte in Gambia größer war als in Österreich!
+    type: number
+    sentence: um __1__ %
+    correct: [63..70]
+    solution: |
+      Ansatz: $\dfrac{a \cdot 1\,000\,000}{11\,000}$, wobei der Wert für $a$ aus dem Intervall $[1,8;\ 1,85]$ gewählt werden muss.
+      Das Ergebnis für die Bevölkerungsdichte liegt demnach im Intervall $[163,6;\ 168,2]$.
+
+      Die Antwort auf die Frage, um wie viel Prozent die Bevölkerungsdichte in Gambia größer war als in Österreich, muss daher im Intervall [63 %; 70 %] liegen.
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b2
+    text: |
+      Für den Zeitraum 1950–1990 lässt sich die Bevölkerungszahl $N(t)$ (in Mio. Einwohnerinnen/Einwohnern) von Gambia annähernd durch die Gleichung
+
+      $N(t) = 0,2806 \cdot e^{0,03 \cdot t}$
+
+      beschreiben. Dabei wird $t$ in Jahren ab 1950 gemessen.
+    prompt: Deuten Sie den Faktor 0,2806 im Hinblick auf die Bevölkerungszahl in Gambia und bestimmen Sie die Bevölkerungsdichte von Gambia für das Jahr 1973 nach diesem Modell!
+    type: self_assessed
+    solution: |
+      Der Faktor 0,2806 beschreibt die Bevölkerungszahl in Gambia im Jahr 1950 (in Mio. Einwohner/innen).
+
+      $\dfrac{N(23) \cdot 1\,000\,000}{11\,000} \approx 50,86$
+
+      Die Bevölkerungsdichte von Gambia für das Jahr 1973 liegt bei ca. 50,86 Einwohner/innen/km².
+
+      *Lösungsintervall: $[50;\ 51]$. Die Interpretation des Faktors muss sinngemäß der Lösungserwartung entsprechen.*
+    topic: FA 5.3
+    suggested: [topic]

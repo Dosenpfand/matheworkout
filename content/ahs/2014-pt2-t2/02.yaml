@@ -1,0 +1,68 @@
+title: Kosten und Erlös
+text: |
+  Die für einen Betrieb anfallenden Gesamtkosten bei der Produktion einer Ware können annähernd durch eine Polynomfunktion $K$ beschrieben werden. Die lineare Funktion $E$ gibt den Erlös (Umsatz) in Abhängigkeit von der Stückzahl $x$ an.
+  Die Stückzahl $x$ wird in Mengeneinheiten [ME] angegeben, die Produktionskosten $K(x)$ und der Erlös $E(x)$ werden in Geldeinheiten [GE] angegeben.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von 0 bis 21, senkrecht E(x) und K(x) von 0 bis 1500. Der Graph von E ist eine Gerade durch (0|0), (5|400), (10|800) und (15|1200). Der Graph von K verläuft durch (0|100), (2|160), (4|200), (8|300), (10|400), (14|800) und (17|1360). Der Punkt (4|200) auf dem Graphen von K ist markiert und mit „Kostenkehre“ beschriftet. Die beiden Graphen schneiden einander bei x = 2 und ungefähr x = 17.](fig:graphen)
+
+  Man spricht von einer Kostendegression, wenn der Produktionskostenzuwachs bei einer Erhöhung der Anzahl der erzeugten Mengeneinheiten immer kleiner wird.
+  Man spricht von einer Kostenprogression, wenn der Produktionskostenzuwachs bei einer Erhöhung der Anzahl der erzeugten Mengeneinheiten immer größer wird.
+figures:
+  graphen: {page: 7, box: [98, 232, 512, 532]}
+items:
+  - id: a1
+    prompt: Berechnen Sie den durchschnittlichen Kostenanstieg pro zusätzlich produzierter Mengeneinheit im Intervall $[10;\ 14]$!
+    type: number
+    sentence: __1__ GE/ME
+    correct: [100]
+    solution: |
+      $K(10) = 400$, $K(14) = 800$, $\dfrac{K(14) - K(10)}{14 - 10} = 100$
+
+      Der durchschnittliche Kostenanstieg beträgt im Intervall [10 ME; 14 ME] 100 GE/ME.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie dasjenige Intervall an, in dem ein degressiver Kostenverlauf vorliegt!
+    type: number
+    sentence: "[__1__; __2__]"
+    correct: [0, 4]
+    solution: |
+      Kostendegression im Intervall: $[0;\ 4)$
+
+      *Es sind sowohl offene, geschlossene als auch halboffene Intervalle zulässig.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie den Verkaufspreis pro Mengeneinheit an!
+    type: number
+    sentence: __1__ GE
+    correct: [80]
+    solution: Der Verkaufspreis beträgt 80 GE pro ME.
+    topic: FA 2.3
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      Stellen Sie eine Gleichung der Erlösfunktion $E$ auf!
+
+      $E(x) =$ ?
+    type: self_assessed
+    solution: $E(x) = 80 \cdot x$
+    topic: FA 2.2
+    suggested: [topic]
+  - id: c1
+    prompt: Interpretieren Sie die $x$-Koordinaten der Schnittpunkte des Graphen der Kostenfunktion $K$ mit dem Graphen der Erlösfunktion $E$ und geben Sie die Bedeutung des Bereichs zwischen den beiden Schnittpunkten für das Unternehmen an!
+    type: self_assessed
+    solution: |
+      Die Kosten und der Erlös sind gleich hoch, daher wird kein Gewinn erzielt. Die $x$-Koordinaten der Schnittpunkte geben die Gewinnschwellen an. Bei einer Menge $x$, die sich zwischen den beiden Gewinnschwellen befindet, macht das Unternehmen Gewinn.
+
+      *Sinngemäß gleichwertige Aussagen sind als richtig zu werten.*
+    topic: FA 1.6
+    suggested: [topic]
+  - id: c2
+    prompt: Geben Sie den Gewinn an, wenn 10 Mengeneinheiten produziert und verkauft werden!
+    type: number
+    sentence: __1__ GE
+    correct: [400]
+    solution: $K(10) = 400$, $E(10) = 800$; das Unternehmen macht einen Gewinn von 400 GE.
+    topic: FA 1.4
+    suggested: [topic]

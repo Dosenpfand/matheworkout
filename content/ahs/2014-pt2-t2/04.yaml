@@ -1,0 +1,53 @@
+title: Baumwachstum
+text: |
+  Beim Wachstum von Bäumen wird die Zunahme der Höhe, des Durchmessers, der Grundfläche, des Volumens und der Baumkronenhöhe des Baumes beobachtet.
+  Die untenstehende Abbildung zeigt einen typischen Verlauf des Graphen einer Wachstumsgeschwindigkeitsfunktion von Bäumen. Die vier eingezeichneten Punkte markieren Wendepunkte des Graphen der Wachstumsgeschwindigkeitsfunktion $i$.
+  Beim Höhenwachstum des Baumes werden vier Phasen unterschieden. Auf die Jugendphase $J$ ($0 \leq t \leq t_1$) folgt die Hauptphase $H$ ($t_1 \leq t \leq t_2$), darauf folgt die Altersphase $A$ ($t_2 \leq t \leq t_3$) und schließlich die Senilitätsphase $S$. $t$ ist das Lebensalter des Baumes in Jahren. $i(t)$ wird in Metern pro Jahr angegeben.
+
+  ![Graph von i in einem Koordinatensystem ohne Zahlen, waagrecht t in Jahren, senkrecht i(t) in m/Jahr. Auf der t-Achse sind t₁, t₂ und t₃ markiert, die Abschnitte dazwischen sind mit J, H, A und S beschriftet. Misst man waagrecht in Vielfachen von t₁ und senkrecht in Vielfachen von i(t₁), dann verläuft der Graph ungefähr durch (0|0), (1|1), (1,5|1,7), (1,9|1,85), (2,2|1,8), (2,6|1,6), (3,5|1,35), (4,2|1,3), (5|1,2), (5,8|0,95) und (7,3|0,55). Dabei liegt t₂ bei 2,6 und t₃ bei 5,8. Punkte sind bei 1, 2,6, 4,2 und 5,8 eingezeichnet.](fig:wachstum)
+
+  *Quelle: http://www.wsl.ch/forest/waldman/vorlesung/ww_tk32.ehtml [21.05.2014] (adaptiert)*
+figures:
+  wachstum: {page: 9, box: [125, 300, 498, 560]}
+  markieren: {page: 10, box: [124, 112, 500, 370]}
+  loesung: {from: LO, page: 6, box: [130, 370, 492, 617]}
+items:
+  - id: a1
+    prompt: Bestimmen Sie anhand der Abbildung, in welcher der vier Wachstumsphasen sich ein längerer Zeitraum befindet, in welchem die Höhe des Baumes annähernd linear zunimmt, und begründen Sie Ihre Auswahl!
+    type: self_assessed
+    solution: |
+      Im mittleren Bereich der Altersphase nimmt die Höhe des Baumes annähernd linear zu, weil der Höhenzuwachs pro Jahr annähernd konstant ist.
+
+      *Verlangt sind die Nennung der Altersphase (bzw. die Markierung der betreffenden Stelle im Graphen) und die sinngemäß richtige Begründung, dass die Höhe des Baumes dann linear zunimmt, wenn $i$ waagrecht verläuft, d. h. der Höhenzuwachs konstant ist.*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie unter Verwendung der Wachstumsgeschwindigkeitsfunktion $i$ einen mathematischen Ausdruck an, der die Höhe des Baumes am Beginn der Senilitätsphase (also zum Zeitpunkt $t_3$) beschreibt!
+    type: self_assessed
+    solution: |
+      Höhe des Baumes am Beginn der Senilitätsphase: $\displaystyle\int_0^{t_3} i(t)\,\mathrm{d}t$
+
+      *Verlangt ist das richtige Anschreiben des Integrals (inkl. Grenzen und Integrationsvariable).*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    prompt: |
+      Markieren Sie in der nachstehenden Abbildung diejenige Stelle $t^*$ auf der $t$-Achse (in der Hauptphase $H$), für die $i'(t^*) = 0$ gilt! Formulieren Sie eine Aussage über das Höhenwachstum des Baumes an der Stelle $t^*$!
+
+      ![Derselbe Graph von i wie in der Einleitung, mit den Stellen t₁, t₂ und t₃ auf der t-Achse und den Abschnitten J, H, A und S.](fig:markieren)
+    type: self_assessed
+    solution: |
+      ![Der Graph von i, vom höchsten Punkt zwischen t₁ und t₂ führt eine senkrechte Strecke zur t-Achse. Dort ist die Stelle t* markiert, etwas näher bei t₂ als bei t₁.](fig:loesung)
+
+      Zu diesem Zeitpunkt ($t^*$) ist die Wachstumsgeschwindigkeit des Baumes größer als zu den Zeitpunkten davor und danach.
+
+      *Die Maximumstelle muss (auf der $t$-Achse!) erkennbar gekennzeichnet sein. Aus der formulierten Aussage muss klar hervorgehen, dass der Baum zu diesem Zeitpunkt am schnellsten wächst.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b2
+    text: Während der Jugendphase ist die Wachstumsgeschwindigkeitsfunktion $i$ monoton steigend, während der Altersphase ist $i$ monoton fallend.
+    prompt: Interpretieren Sie dieses Monotonieverhalten im Hinblick auf das Höhenwachstum des Baumes!
+    type: self_assessed
+    solution: Solange $i$ monoton steigt (Jugendphase), wächst der Baum immer schneller, d. h., die Höhenzunahme pro Jahr wird größer. Wenn $i$ monoton fällt (Altersphase), nimmt die Wachstumsgeschwindigkeit ab, d. h., der Baum wächst immer langsamer.
+    topic: AN 1.3
+    suggested: [topic]

@@ -1,0 +1,59 @@
+title: Bakterienkultur
+text: |
+  Eine Petrischale hat die Form eines oben offenen, geraden Drehzylinders geringer Höhe.
+
+  In einer Petrischale mit einem Durchmesser von 55 mm wird eine Bakterienkultur gezüchtet.
+  Die von Bakterien bedeckte Fläche $A(t)$ in Abhängigkeit von der Zeit $t$ wird modellhaft durch $A(t) = 3 \cdot 1,05^t$ beschrieben. Dabei ist die Zeit $t$ in Stunden und die Fläche $A(t)$ in Quadratmillimetern angegeben.
+items:
+  - id: a1
+    prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Gemäß dem gegebenen Wachstumsprozess bedecken die Bakterien am Beginn eine Fläche von __1__, und diese Fläche nimmt pro Stunde um __2__ zu.
+    options:
+      - - 1,05 mm²
+        - 3 mm²
+        - $3 \cdot 1,05$ mm²
+      - - 1,05 %
+        - 3 %
+        - 5 %
+    correct: [2, 3]
+    topic: FA 5.3
+    suggested: [topic]
+  - id: a2
+    prompt: Beschreiben Sie, an welche Grenzen das gegebene exponentielle Wachstumsmodell für die von der Bakterienkultur bedeckte Fläche stößt!
+    type: self_assessed
+    solution: |
+      Dem vorliegenden exponentiellen Wachstum bzgl. der Fläche der Bakterienkultur wird durch die Größe der Petrischale (ca. $2\,376$ mm²) eine Grenze gesetzt.
+
+      *Korrekt sind alle Antworten, die erläutern, dass kein unbeschränktes Wachstum innerhalb der Petrischale möglich ist.*
+    topic: FA 5.6
+    suggested: [topic]
+  - id: b1
+    prompt: Berechnen Sie, nach wie vielen Stunden sich die Fläche der Bakterienkultur verdoppelt hat!
+    type: number
+    sentence: nach __1__ Stunden
+    correct: [14..15]
+    solution: |
+      Verdoppelungszeit: $t = \dfrac{\ln(2)}{\ln(1,05)} \approx 14,21$
+      Die Verdoppelungszeit beträgt ca. 14 Stunden.
+
+      *Toleranzintervall: $[14;\ 15]$*
+    topic: FA 5.5
+    suggested: [topic]
+  - id: b2
+    prompt: Erklären und begründen Sie mithilfe der durchgeführten Rechnung oder allgemein, welche Auswirkung eine Änderung der anfangs von Bakterien bedeckten Fläche auf die Verdoppelungszeit für diese Fläche hat!
+    type: self_assessed
+    solution: |
+      Bei der Berechnung der Verdoppelungszeit $t$ sieht man, dass das Ergebnis vom Anfangswert $A(0) = 3$ unabhängig ist (er fällt durch Gleichungsumformungen weg), z. B.:
+
+      $2 \cdot 3 = 3 \cdot 1,05^t \quad \vert : 3$
+      $2 = 1,05^t$
+      $t = \dfrac{\ln(2)}{\ln(1,05)}$
+
+      *oder:*
+
+      Wenn in jeder Stunde gleich viele Prozent dazukommen, dann dauert es immer – also unabhängig von der Anfangsmenge – gleich lang, bis 100 % dazugekommen sind.
+
+      *Auch andere Berechnungen mit einer Variablen (z. B.: $a$ anstelle von 1,05, $A(0)$ anstelle von 3) oder selbst anderer Bezeichnung für $A(t)$ (z. B.: $N(t)$), die die Unabhängigkeit von $t$ vom Anfangswert (hier $A(0)$) zeigen, gelten als richtig.*
+    topic: FA 5.5
+    suggested: [topic]
