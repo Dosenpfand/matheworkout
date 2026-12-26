@@ -1,0 +1,81 @@
+title: Hallenbad
+text: |
+  Das örtliche Hallenbad einer kleinen Gemeinde veröffentlicht Anfang 2008 in der Gemeindezeitschrift eine Statistik über die jährlichen Besucherzahlen und die Anzahl der offenen Tage für die letzten acht Jahre:
+
+  | Jahr | 2000 | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 |
+  |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+  | Besucherzahlen | $33\,200$ | $32\,500$ | $34\,000$ | $33\,500$ | $33\,200$ | $33\,100$ | $32\,900$ | $32\,500$ |
+  | offene Tage | 197 | 192 | 200 | 195 | 193 | 190 | 186 | 180 |
+
+  Das Hallenbad bedarf einer Renovierung. Im Gemeinderat steht nun die Entscheidung an, ob Geld in das Hallenbad investiert oder das Hallenbad geschlossen werden soll.
+  Im Vorfeld der Entscheidung veröffentlichen zwei örtliche Gemeinderatsparteien – Partei $A$ und Partei $B$ – folgende Diagramme in ihren Parteizeitschriften:
+
+  Partei $A$:
+
+  ![Liniendiagramm „Besucherzahlen 2000 - 2007“. Waagrechte Achse mit den Jahren 1999 bis 2008, senkrechte Achse von 0 bis 40000 in Schritten von 5000. Eingezeichnet sind die Werte der Jahre 2000 bis 2007 aus der Tabelle; alle Punkte liegen zwischen 32500 und 34000.](fig:partei-a)
+
+  Partei $B$:
+
+  ![Liniendiagramm „Besucherzahlen 2000 - 2007“. Waagrechte Achse mit den Jahren 2001 bis 2008. Senkrechte Achse mit den Beschriftungen 0, 32400, 32800, 33200, 33600 und 34000 in gleichen Abständen; zwischen 0 und 32400 ist ein Unterbrechungszeichen. Eingezeichnete Punkte: 2002: 34000, 2003: 33500, 2004: 33200, 2005: 33100, 2006: 32900, 2007: 32500.](fig:partei-b)
+figures:
+  partei-a: {page: 6, box: [174, 370, 446, 582]}
+  partei-b: {page: 6, box: [184, 582, 436, 820]}
+items:
+  - id: a1
+    prompt: |
+      Geben Sie für jede Partei eine passende Botschaft an, die mit dem jeweiligen Diagramm bezogen auf die Entwicklung der Besucherzahlen transportiert werden soll!
+
+      Partei $A$: ?
+      Partei $B$: ?
+    points: 2
+    type: self_assessed
+    solution: |
+      Partei $A$: Das Hallenbad muss renoviert werden, da die Besucherzahlen über die letzten Jahre annähernd konstant geblieben sind.
+      Partei $B$: Das Hallenbad soll nicht renoviert werden, da die Besucherzahlen in den letzten Jahren stark abgenommen haben.
+
+      *Ein Punkt für eine richtige Aussage zu Partei $A$.*
+      *Ein Punkt für eine richtige Aussage zu Partei $B$.*
+      *Zulässig sind auch andere Formulierungen, die den Kern der Aussagen treffen.*
+    topic: WS 1.1
+    suggested: [topic]
+  - id: b1
+    text: Partei $B$ hat bei der grafischen Darstellung verschiedene Manipulationen eingesetzt, um die Entwicklung der Besucherzahlen aus ihrer Sicht darzustellen.
+    prompt: Beschreiben Sie zwei dieser angewandten Manipulationen!
+    points: 2
+    type: self_assessed
+    solution: |
+      1) Die senkrechte Achse beginnt bei null, allerdings ist der erste Abschnitt bis zum ersten Skalierungswert verkürzt dargestellt.
+      2) Änderung/„Verfeinerung“ der Skalierung
+      3) Die $x$-Achsen-Skala beginnt mit 2002, daher fällt „der ansteigende Teil“ in der Graphik weg (vgl. Anstieg der Besucherzahlen lt. Partei $A$).
+
+      *Je ein Punkt für eine (sinngemäß) korrekt angeführte Manipulation.*
+    topic: WS 1.1
+    suggested: [topic]
+  - id: c1
+    prompt: Ermitteln Sie die Besucherzahlen pro Öffnungstag (gerundet auf eine Nachkommastelle) für die entsprechenden Jahre!
+    type: number
+    sentence: |
+      Besucher/innen pro Tag:
+      2000: __1__
+      2001: __2__
+      2002: __3__
+      2003: __4__
+      2004: __5__
+      2005: __6__
+      2006: __7__
+      2007: __8__
+    correct: [168.5, 169.3, 170, 171.8, 172, 174.2, 176.9, 180.6]
+    solution: |
+      | Jahr | 2000 | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Besucher/innen pro Tag | 168,5 | 169,3 | 170,0 | 171,8 | 172,0 | 174,2 | 176,9 | 180,6 |
+
+      *Die Angabe einer Null nach dem Komma (z. B.: 170,0) kann entfallen.*
+    topic: WS 1.1
+    suggested: [topic]
+  - id: c2
+    prompt: Formulieren Sie eine dazu passende Aussage in Bezug auf die bevorstehende Entscheidung im Gemeinderat!
+    type: self_assessed
+    solution: Investitionen in das Hallenbad lohnen sich, denn in den letzten acht Jahren stieg die Zahl der täglichen Besucher/innen jedes Jahr an.
+    topic: WS 1.1
+    suggested: [topic]

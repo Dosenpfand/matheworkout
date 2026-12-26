@@ -1,0 +1,56 @@
+title: Grenzkosten
+text: |
+  Unter den Gesamtkosten eines Betriebes versteht man alle Ausgaben (z. B. Löhne, Miete, Strom, Kosten für Rohstoffe usw.), die für die Produktion anfallen.
+  Mit mathematischen Mitteln können die Kostenverläufe beschrieben werden, die für Betriebe strategische Entscheidungshilfen sind.
+
+  Die Gleichung der Gesamtkostenfunktion $K$ eines bestimmten Produkts lautet:
+
+  $K(x) = 0,001x^3 - 0,09x^2 + 2,8x + 5$
+
+  $x$ … produzierte Stückanzahl
+items:
+  - id: a1
+    text: Die Stückkostenfunktion $\overline{K}$ beschreibt die Gesamtkosten pro Stück bei einer Produktionsmenge von $x$ Stück.
+    prompt: |
+      Geben Sie eine Gleichung der Stückkostenfunktion $\overline{K}$ für das oben beschriebene Produkt an!
+
+      $\overline{K}(x) =$ ?
+    type: self_assessed
+    solution: |
+      $\overline{K}(x) = \dfrac{0,001 \cdot x^3 - 0,09 \cdot x^2 + 2,8 \cdot x + 5}{x} = 0,001 \cdot x^2 - 0,09 \cdot x + 2,8 + 5 \cdot x^{-1}$
+
+      *Der Funktionsterm muss nicht vereinfacht werden.*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Stückkosten bei einer Produktion von 100 Stück!
+    type: number
+    sentence: "Stückkosten: __1__"
+    correct: [3.85]
+    solution: |
+      $\overline{K}(100) = 3,85$
+
+      *Sollte die Stückkostenfunktion zwar im Ansatz richtig, aber in der Vereinfachung fehlerhaft berechnet worden sein, jedoch der Funktionswert dann korrekt berechnet worden sein, ist dieser Punkt zu geben.*
+    topic: FA 1.4
+    suggested: [topic]
+  - id: b1
+    text: Der Wert der Grenzkostenfunktion $K'$ an einer bestimmten Stelle $x$ wird als Kostenzuwachs bei der Steigerung der Produktion um ein Stück interpretiert. Diese betriebswirtschaftliche Interpretation ist im Allgemeinen mathematisch nicht exakt.
+    prompt: Geben Sie das mathematisch korrekte Änderungsmaß an, das der angestrebten Interpretation entspricht!
+    type: self_assessed
+    solution: |
+      Der Differenzenquotient $\dfrac{K(x + 1) - K(x)}{(x + 1) - x} = K(x + 1) - K(x)$ bzw. die absolute Änderung $K(x + 1) - K(x)$ wäre mathematisch korrekt (anstatt des Differenzialquotienten).
+
+      *Eine der beiden Möglichkeiten muss zumindest begrifflich angeführt sein. Die formale Definition des Differenzenquotienten kann gegebenenfalls nachgesehen werden.*
+
+      *Anmerkung: Der betriebswirtschaftlich eigentlich genutzte Differenzialquotient gibt die momentane Änderungsrate an einer bestimmten Stelle an. Die betriebswirtschaftliche Interpretation bezieht sich aber auf eine Änderungsrate (= Kostenzuwachs) bei einer Produktionssteigerung um eine Gütereinheit – also eigentlich auf die Änderungsrate in einem Intervall $[x;\ x + 1]$, weswegen die Verwendung des Differenzenquotienten bzw. der absoluten Änderung mathematisch korrekt ist. (Geometrisch wird die Sekantensteigung durch die Tangentensteigung ersetzt.)*
+    topic: AN 1.2
+    suggested: [topic]
+  - id: b2
+    prompt: Für welche Art von Kostenfunktionen ist die betriebswirtschaftliche Interpretation der Grenzkostenfunktion gleichzeitig auch mathematisch exakt? Geben Sie diesen Funktionstyp an!
+    type: self_assessed
+    solution: |
+      Für eine lineare Kostenfunktion ist die betriebswirtschaftliche Interpretation der Grenzkostenfunktion gleichzeitig auch mathematisch exakt.
+
+      *Auch graphische Überlegungen – ein Graph einer linearen Funktion – gelten als richtige Antwort.*
+    topic: FA 2.4
+    suggested: [topic]

@@ -1,0 +1,64 @@
+title: Sportwagen
+text: Ein Sportwagen wird von 0 m/s auf 28 m/s (≈ 100 km/h) in ca. 4 Sekunden beschleunigt. $v(t)$ beschreibt die Geschwindigkeit in Metern/Sekunde während des Beschleunigungsvorganges in Abhängigkeit von der Zeit $t$ in Sekunden. Die Geschwindigkeit lässt sich durch die Funktionsgleichung $v(t) = -0,5t^3 + 3,75t^2$ angeben.
+items:
+  - id: a1
+    prompt: |
+      Geben Sie die Funktionsgleichung zur Berechnung der momentanen Beschleunigung $a(t)$ zum Zeitpunkt $t$ an!
+
+      $a(t) =$ ?
+    type: self_assessed
+    solution: |
+      $a(t) = v'(t) = -1,5 \cdot t^2 + 7,5 \cdot t$
+
+      *Auch die Berechnung über den Differenzenquotienten mit korrektem Grenzwertübergang ist zulässig.*
+    topic: AN 2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die momentane Beschleunigung zum Zeitpunkt $t = 2$!
+    type: number
+    sentence: $a(2) =$ __1__ m/s²
+    correct: [9]
+    solution: |
+      $a(2) = -1,5 \cdot 2^2 + 7,5 \cdot 2 = 9 \Rightarrow a(2) = 9$ m/s²
+
+      *Sollte $a(t)$ im Ansatz richtig (aber fehlerhaft) aufgestellt worden sein, die Berechnung aber in weiterer Folge korrekt sein, dann ist dieser Punkt zu geben.*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie einen Ausdruck zur Berechnung des in den ersten 4 Sekunden zurückgelegten Weges an!
+    type: self_assessed
+    solution: |
+      $s(4) = \displaystyle\int_0^4 v(t)\,\mathrm{d}t = \displaystyle\int_0^4 (-0,5 \cdot t^3 + 3,75 \cdot t^2)\,\mathrm{d}t$
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie diesen Weg $s(4)$ (in Metern)!
+    type: number
+    sentence: $s(4) =$ __1__ m
+    correct: [48]
+    solution: |
+      $s(4) = \displaystyle\int_0^4 (-0,5 \cdot t^3 + 3,75 \cdot t^2)\,\mathrm{d}t = \left.\left(-0,125 \cdot t^4 + 1,25 \cdot t^3\right)\right|_0^4 = 48 \Rightarrow s(4) = 48$ m
+
+      *Sollte das bestimmte Integral im Ansatz richtig (aber fehlerhaft) aufgestellt worden sein, die Berechnung aber in weiterer Folge korrekt sein, dann ist dieser Punkt zu geben.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: Angenommen, dieser Sportwagen beschleunigt – anders als ursprünglich angegeben – gleichmäßig in 4 Sekunden von 0 m/s auf 28 m/s. Nun wird mit $v_1(t)$ die Geschwindigkeit des Sportwagens nach $t$ Sekunden bezeichnet.
+    prompt: Geben Sie an, welcher funktionale Zusammenhang zwischen $v_1$ und $t$ vorliegt!
+    type: self_assessed
+    solution: |
+      Es liegt ein linearer funktionaler Zusammenhang vor.
+
+      *Ein Punkt, wenn erkannt wurde, dass ein linearer Zusammenhang vorliegt, und dieser angegeben wurde (entweder textlich oder auch in Form einer Funktionsgleichung). Dieser Punkt ist auch zu geben, wenn zwar ein linearer Zusammenhang erkannt wurde, aber die Funktionsgleichung falsch aufgestellt wurde.*
+    topic: FA 2.5
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Ermitteln Sie die Funktionsgleichung für $v_1$!
+
+      $v_1(t) =$ ?
+    type: self_assessed
+    solution: |
+      $v_1(t) = \dfrac{28}{4} \cdot t + 0 = 7 \cdot t$
+    topic: FA 2.2
+    suggested: [topic]

@@ -1,0 +1,60 @@
+title: Zustandsgleichung idealer Gase
+text: |
+  Die Formel $p \cdot V = n \cdot R \cdot T$ beschreibt modellhaft den Zusammenhang zwischen dem Druck $p$, dem Volumen $V$, der Stoffmenge $n$ und der absoluten Temperatur $T$ eines idealen Gases und wird *thermische Zustandsgleichung idealer Gase* genannt. $R$ ist eine Konstante.
+  Das Gas befindet sich in einem geschlossenen Gefäß, in dem die Zustandsgrößen $p$, $V$ und $T$ verändert werden können. Die Stoffmenge $n$ bleibt konstant.
+figures:
+  graph1: {page: 8, box: [172, 373, 400, 513]}
+  graph2: {page: 8, box: [172, 522, 400, 663]}
+  graph3: {page: 8, box: [172, 672, 400, 812]}
+  graph4: {page: 9, box: [172, 151, 400, 291]}
+  graph5: {page: 9, box: [172, 300, 400, 440]}
+items:
+  - id: a1
+    prompt: Führen Sie alle Möglichkeiten an, die zu einer Verdopplung des Drucks führen, wenn jeweils eine der Zustandsgrößen verändert wird und die anderen Größen konstant bleiben!
+    type: self_assessed
+    solution: |
+      Volumen halbieren oder Temperatur verdoppeln.
+
+      *Beide Möglichkeiten müssen angegeben werden.*
+    topic: FA 1.8
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Genau zwei der folgenden Graphen stellen die Abhängigkeit zweier Zustandsgrößen gemäß dem oben genannten Zusammenhang richtig dar. Kreuzen Sie diese beiden Graphen an!
+      Beachten Sie: Die im Diagramm nicht angeführten Größen sind jeweils konstant.
+    type: choice
+    pick: 2
+    options:
+      - "![Waagrechte Achse V, senkrechte Achse p(V), ohne Zahlen. Der Graph ist eine gekrümmte, fallende Linie: Er kommt knapp rechts der senkrechten Achse steil von oben, wird immer flacher und nähert sich der waagrechten Achse.](fig:graph1)"
+      - "![Waagrechte Achse T, senkrechte Achse V(T), ohne Zahlen. Der Graph ist eine steigende Gerade, die auf der senkrechten Achse oberhalb des Ursprungs beginnt.](fig:graph2)"
+      - "![Waagrechte Achse V, senkrechte Achse p(V), ohne Zahlen. Der Graph ist eine fallende gerade Strecke von einem Punkt der senkrechten Achse zu einem Punkt der waagrechten Achse.](fig:graph3)"
+      - "![Waagrechte Achse p, senkrechte Achse V(p), ohne Zahlen. Der Graph ist eine gekrümmte, fallende Linie: Er beginnt in einem Punkt auf der senkrechten Achse, wird immer flacher und endet knapp über der waagrechten Achse.](fig:graph4)"
+      - "![Waagrechte Achse T, senkrechte Achse p(T), ohne Zahlen. Der Graph ist eine steigende Gerade, die im Ursprung beginnt.](fig:graph5)"
+    correct: [1, 5]
+    topic: FA 1.2
+    suggested: [topic]
+  - id: b1
+    text: Bei gleichbleibender Stoffmenge und gleichbleibender Temperatur kann das Volumen des Gases durch Änderung des Drucks variiert werden.
+    prompt: |
+      Begründen Sie, warum die *mittlere* Änderung des Drucks in Abhängigkeit vom Volumen
+
+      $\dfrac{p(V_2) - p(V_1)}{V_2 - V_1}$
+
+      für jedes Intervall $[V_1;\ V_2]$ mit $V_1 \neq V_2$ ein negatives Ergebnis liefert!
+    type: self_assessed
+    solution: |
+      Mögliche Begründungen:
+      Der Druck nimmt mit steigendem Volumen ab. Die Funktion ist streng monoton fallend.
+
+      $\left.\begin{array}{r} p(V_2) < p(V_1) \\ V_2 > V_1 \end{array}\right\}$ Daher ist der Quotient negativ.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie jene Funktionsgleichung, die die *momentane* Änderung des Druckes in Abhängigkeit vom Volumen des Gases beschreibt!
+    type: self_assessed
+    solution: |
+      $p'(V) = -\dfrac{n \cdot R \cdot T}{V^2}$ beschreibt die momentane Druckänderung.
+
+      *Die Schreibweise $p'(V)$ muss nicht verwendet werden. Wichtig ist, dass der Funktionsterm stimmt und eine funktionale Schreibweise verwendet wird.*
+    topic: AN 2.1
+    suggested: [topic]
