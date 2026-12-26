@@ -1,7 +1,7 @@
 use axum::http::StatusCode;
 use loco_rs::{app::AppContext, TestServer};
 use matheworkout::{
-    models::{answers, avatars, items, learning_groups, users, videos},
+    models::{answers, avatars, items, learning_groups, users},
     tasks::content_import::import,
 };
 use sea_orm::{ActiveModelTrait, EntityTrait, IntoActiveModel, PaginatorTrait};
@@ -124,7 +124,7 @@ async fn new_users_return_to_the_invitation() {
 }
 
 #[tokio::test]
-async fn admins_manage_users_videos_and_questions() {
+async fn admins_manage_users_and_questions() {
     with_app(|request, ctx| async move {
         import(&ctx.db, false).await.unwrap();
         let admin = setup(&request, &ctx, "student").await;
@@ -143,23 +143,6 @@ async fn admins_manage_users_videos_and_questions() {
             assert_eq!(reload(&ctx, user).await.unwrap().role, expected);
         }
         visit(&request, "/admin/groups").await;
-
-        let video = |url: &'static str| {
-            let form = [("name", "Ableiten"), ("category", "nspire"), ("url", url)];
-            request.post("/admin/videos").form(&form)
-        };
-        video("https://example.com/abc").await;
-        video("https://youtu.be/abc?t=9").await;
-        let videos = videos::Entity::find().all(&ctx.db).await.unwrap();
-        assert_eq!(videos.len(), 1);
-        assert!(visit(&request, "/videos").await.contains("abc?start=9"));
-        post(
-            &request,
-            &format!("/admin/videos/{}/delete", videos[0].id),
-            &[],
-        )
-        .await;
-        assert!(!visit(&request, "/videos").await.contains("abc?start=9"));
 
         // A hidden question stays hidden when the content is imported again.
         let item = items::Model::find_active_by_key(&ctx.db, QUESTION)
@@ -189,8 +172,6 @@ async fn public_pages_need_no_account() {
     with_app(|request, _ctx| async move {
         for path in [
             "/",
-            "/videos",
-            "/taschenrechner",
             "/support",
             "/imprint",
             "/data_protection",

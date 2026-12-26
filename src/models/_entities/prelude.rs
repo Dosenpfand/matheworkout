@@ -19,4 +19,3 @@ pub use super::tasks::Entity as Tasks;
 pub use super::topics::Entity as Topics;
 pub use super::user_achievements::Entity as UserAchievements;
 pub use super::users::Entity as Users;
-pub use super::videos::Entity as Videos;

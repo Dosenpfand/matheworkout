@@ -48,34 +48,12 @@ document.addEventListener("htmx:responseError", (event) => {
 });
 document.addEventListener("htmx:sendError", () => alert("Keine Verbindung. Bitte versuche es noch einmal."));
 
-// Videos load only after the visitor agreed, once for all of them.
-const YOUTUBE_CONSENT = "youtube-consent";
-
-function loadVideos() {
-  for (const box of document.querySelectorAll("[data-video]")) {
-    const frame = document.createElement("iframe");
-    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}`;
-    frame.title = "YouTube-Video";
-    frame.loading = "lazy";
-    frame.allowFullscreen = true;
-    box.replaceChildren(frame);
-    delete box.dataset.video;
-  }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (localStorage.getItem(YOUTUBE_CONSENT)) loadVideos();
-});
+// Left over from when videos were embedded.
+localStorage.removeItem("youtube-consent");
 
 document.addEventListener("click", (event) => {
   const { target } = event;
-  if (target.closest("[data-video] button")) {
-    localStorage.setItem(YOUTUBE_CONSENT, "yes");
-    loadVideos();
-  } else if (target.closest("[data-revoke-youtube]")) {
-    localStorage.removeItem(YOUTUBE_CONSENT);
-    alert("Die Einwilligung ist widerrufen.");
-  } else if (target.closest("[data-print]")) {
+  if (target.closest("[data-print]")) {
     print();
   } else if (target.matches("[data-copy]")) {
     const field = target.parentElement.querySelector("[data-select]");

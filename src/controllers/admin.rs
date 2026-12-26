@@ -7,10 +7,7 @@ use serde_json::json;
 
 use super::roles::Admin;
 use crate::{
-    models::{
-        avatars, exams, items, learning_groups, reports, users,
-        videos::{self, CATEGORIES},
-    },
+    models::{avatars, exams, items, learning_groups, reports, users},
     views::layout::{date, encode, flash, page},
 };
 
@@ -26,13 +23,6 @@ struct SearchQuery {
 #[derive(Debug, Deserialize)]
 struct RoleParams {
     role: String,
-}
-
-#[derive(Debug, Deserialize)]
-struct VideoParams {
-    name: String,
-    category: String,
-    url: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -137,62 +127,6 @@ async fn groups(
         .collect();
     let data = json!({ "groups": groups });
     page(&v, session, Some(&user), "admin/groups.html", data)
-}
-
-#[debug_handler]
-async fn videos_index(
-    ViewEngine(v): ViewEngine<TeraView>,
-    Admin(user): Admin,
-    session: Session,
-    State(ctx): State<AppContext>,
-) -> Result<Response> {
-    let videos: Vec<_> = videos::Model::list(&ctx.db)
-        .await?
-        .iter()
-        .map(|video| {
-            let category = CATEGORIES.iter().find(|(key, _)| *key == video.category);
-            json!({
-                "id": video.id,
-                "name": video.name,
-                "category": category.map(|(_, title)| title),
-                "url": format!("https://youtu.be/{}?t={}", video.youtube_id, video.start),
-            })
-        })
-        .collect();
-    let data = json!({ "videos": videos, "categories": CATEGORIES });
-    page(&v, session, Some(&user), "admin/videos.html", data)
-}
-
-#[debug_handler]
-async fn create_video(
-    Admin(_user): Admin,
-    session: Session,
-    State(ctx): State<AppContext>,
-    Form(params): Form<VideoParams>,
-) -> Result<Response> {
-    let created = videos::Model::create(&ctx.db, &params.name, &params.category, &params.url).await;
-    let session = match created {
-        Ok(video) => flash(
-            session,
-            "success",
-            &format!("„{}“ hinzugefügt.", video.name),
-        )?,
-        Err(ModelError::Message(problem)) => flash(session, "danger", &problem)?,
-        Err(err) => return Err(err.into()),
-    };
-    Ok((session, format::redirect("/admin/videos")?).into_response())
-}
-
-#[debug_handler]
-async fn delete_video(
-    Admin(_user): Admin,
-    session: Session,
-    Path(id): Path<i64>,
-    State(ctx): State<AppContext>,
-) -> Result<Response> {
-    videos::Entity::delete_by_id(id).exec(&ctx.db).await?;
-    let session = flash(session, "success", "Video gelöscht.")?;
-    Ok((session, format::redirect("/admin/videos")?).into_response())
 }
 
 /// Hidden questions, and those of one task to hide.
@@ -307,9 +241,6 @@ pub fn routes() -> Routes {
         .add("/users/{id}/role", post(change_role))
         .add("/users/{id}/avatar/delete", post(delete_avatar))
         .add("/groups", get(groups))
-        .add("/videos", get(videos_index))
-        .add("/videos", post(create_video))
-        .add("/videos/{id}/delete", post(delete_video))
         .add("/questions", get(questions))
         .add("/questions/{id}", post(hide_question))
         .add("/reports", get(reports_index))

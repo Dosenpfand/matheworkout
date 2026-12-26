@@ -234,11 +234,6 @@ main:not(:has(.question .btn-primary, .question [name=verdict])) .go-on { backgr
 }
 
 /* Pages */
-.video-notice { font-size: .95rem; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; padding: 1rem; text-align: center; background: var(--bs-tertiary-bg); border-radius: var(--bs-border-radius); overflow-y: auto; }
-/* The notice needs more room than a small video has. */
-.video[data-video] { height: auto; aspect-ratio: auto; }
-.video[data-video]::before { display: none; }
-.video[data-video] > .video-notice { position: static; border: 1px solid var(--bs-border-color); background: #fff; }
 .legal div { margin-bottom: .75rem; }
 .results th[scope=row] { white-space: nowrap; }
 @media (max-width: 575.98px) { .sample .results :is(th, td) { padding-inline: .25rem; } }

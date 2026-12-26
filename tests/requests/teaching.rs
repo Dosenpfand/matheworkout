@@ -121,7 +121,6 @@ async fn students_cannot_open_teacher_or_admin_pages() {
             "/print?exam=1".to_string(),
             "/admin/users".to_string(),
             "/admin/groups".to_string(),
-            "/admin/videos".to_string(),
             "/admin/questions".to_string(),
         ] {
             let status = request.get(&path).await.status_code();
