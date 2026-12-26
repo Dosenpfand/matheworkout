@@ -1,0 +1,63 @@
+title: Kondensator
+text: |
+  Ein Kondensator ist ein elektrisches Bauelement, mit dem elektrische Ladung und die daraus resultierende elektrische Energie gespeichert werden kann.
+  Eine einfache Form des Kondensators ist der sogenannte *Plattenkondensator*. Er besteht aus zwei einander gegenüberliegenden elektrisch leitfähigen Flächen, die als *Kondensatorplatten* bezeichnet werden.
+
+  Das Verhältnis zwischen der gespeicherten Ladung $Q$ und der an die Kondensatorplatten angelegten (Gleich-)Spannung $U$ wird als Kapazität $C$ bezeichnet.
+
+  Es gilt $C = \dfrac{Q}{U}$, wobei $C$ in der Einheit Farad angegeben wird.
+figures:
+  koordinatensystem: {page: 6, box: [155, 412, 490, 645]}
+  loesung: {from: LO, page: 4, box: [143, 170, 480, 405]}
+items:
+  - id: a1
+    text: Ein Kondensator mit einer bestimmten Kapazität $C$ wird bis zur Ladungsmenge $Q_1$ aufgeladen, die gemessene Spannung $U(Q_1)$ hat dann den Wert $U_1$.
+    prompt: |
+      Skizzieren Sie in der nachstehenden Abbildung die Spannung $U$ beim Ladevorgang am Kondensator in Abhängigkeit von der Ladung $Q$!
+
+      ![Leeres Koordinatensystem mit Raster. Auf der waagrechten Achse (Q) ist 7 Kästchen rechts vom Ursprung Q₁ markiert, auf der senkrechten Achse (U(Q)) ist 5 Kästchen über dem Ursprung U₁ markiert.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      ![Der Graph von U ist eine Strecke vom Ursprung zum Punkt (Q₁|U₁).](fig:loesung)
+    topic: FA 2.6
+    suggested: [topic]
+  - id: a2
+    text: |
+      Die in diesem Kondensator gespeicherte Energie $W$ kann mithilfe der Formel $W = \displaystyle\int_0^{Q_1} U(Q)\,\mathrm{d}Q$ berechnet werden.
+    prompt: Geben Sie eine Formel für die gespeicherte Energie $W$ in Abhängigkeit von $U_1$ und $C$ an!
+    type: self_assessed
+    solution: |
+      $W = \displaystyle\int_0^{Q_1} U(Q)\,\mathrm{d}Q = \dfrac{1}{2} \cdot U_1 \cdot Q_1 = \dfrac{1}{2} \cdot C \cdot U_1^2$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei einem Ladevorgang kann die Spannung zwischen den Kondensatorplatten als Funktion $U$ in Abhängigkeit von der Zeit $t$ durch $U(t) = U^* \cdot \left(1 - e^{-\frac{t}{\tau}}\right)$ beschrieben werden. Dabei ist $U^* > 0$ die an den Kondensator angelegte Spannung und $\tau > 0$ eine für den Ladevorgang charakteristische Konstante. Der Ladevorgang beginnt zum Zeitpunkt $t = 0$.
+
+      Die Zeit, nach der die Spannung $U(t)$ zwischen den Kondensatorplatten 99 % der angelegten Spannung $U^*$ beträgt, wird als *Ladezeit* bezeichnet.
+    prompt: Bestimmen Sie die Ladezeit eines Kondensators in Abhängigkeit von $\tau$!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $0,99 \cdot U^* = U^* \cdot \left(1 - e^{-\frac{t}{\tau}}\right)$
+      $0,01 = e^{-\frac{t}{\tau}}$
+
+      Ladezeit: $t = -\tau \cdot \ln(0,01)$ bzw. $t = \tau \cdot \ln(100)$
+
+      *Äquivalente Schreibweisen der Lösung sind als richtig zu werten.*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie eine Formel für die momentane Änderungsrate der Spannung zwischen den Kondensatorplatten in Abhängigkeit von $t$ an und zeigen Sie mithilfe dieser Formel, dass die Spannung während des Ladevorgangs ständig steigt!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $U'(t) = \dfrac{e^{-\frac{t}{\tau}} \cdot U^*}{\tau}$
+      Es gilt: $U^* > 0$, $\tau > 0$, $e^{-\frac{t}{\tau}} > 0 \Rightarrow U'(t) > 0$ für alle $t \geq 0$.
+      Da $U'(t) > 0$ für alle $t \geq 0$ gilt, ist $U$ während des Ladevorgangs streng monoton steigend.
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AN 3.3
+    suggested: [topic]

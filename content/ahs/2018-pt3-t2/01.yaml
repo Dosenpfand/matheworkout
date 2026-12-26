@@ -1,0 +1,80 @@
+title: Polynomfunktion dritten Grades
+text: |
+  Gegeben ist eine Polynomfunktion dritten Grades $f_t$ mit $f_t(x) = \dfrac{1}{t} \cdot x^3 - 2 \cdot x^2 + t \cdot x$. Für den Parameter $t$ gilt: $t \in \mathbb{R}$ und $t \neq 0$.
+items:
+  - id: a1
+    prompt: Geben Sie die lokalen Extremstellen von $f_t$ in Abhängigkeit von $t$ an!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $f_t'(x) = \dfrac{3}{t} \cdot x^2 - 4 \cdot x + t$
+      $3 \cdot x^2 - 4 \cdot t \cdot x + t^2 = 0 \Rightarrow x_1 = \dfrac{t}{3};\ x_2 = t$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: a2
+    text: An der Stelle $x = t$ gelten für die Funktion $f_t$ die Gleichungen $f_t(t) = 0$, $f_t'(t) = 0$ und $f_t''(t) = 2$.
+    prompt: Beschreiben Sie den Verlauf des Graphen von $f_t$ bei $x = t$!
+    type: self_assessed
+    solution: |
+      Mögliche Beschreibung:
+      An der Stelle $x = t$ hat $f_t$ eine Nullstelle und ein lokales Minimum.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie diejenige Stelle $x_0$ in Abhängigkeit von $t$ an, an der sich das Krümmungsverhalten von $f_t$ ändert!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $f_t''(x) = \dfrac{6}{t} \cdot x - 4$
+      $f_t''(x) = 0 \Rightarrow x_0 = \dfrac{2}{3} \cdot t$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b2
+    prompt: Weisen Sie rechnerisch nach, dass das Krümmungsverhalten des Graphen von $f_t$ an der Stelle $x = 0$ unabhängig von der Wahl des Parameters $t$ ist!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $f_t''(0) = \dfrac{6}{t} \cdot 0 - 4 = -4$
+      Die zweite Ableitungsfunktion hat an der Stelle $x = 0$ den Wert $-4$ und ist somit unabhängig vom Parameter $t$.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Funktion $A$ beschreibt in Abhängigkeit von $t$ mit $t > 0$ den Flächeninhalt derjenigen Fläche, die vom Graphen der Funktion $f_t$ und von der $x$-Achse im Intervall $[0;\ t]$ begrenzt wird. Die Funktion $A\colon \mathbb{R}^+ \to \mathbb{R}_0^+,\ t \mapsto A(t)$, ist eine Polynomfunktion.
+    prompt: Geben Sie den Funktionsterm und den Grad von $A$ an!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $A(t) = \displaystyle\int_0^t f_t(x)\,\mathrm{d}x = \dfrac{t^3}{4} - \dfrac{2 \cdot t^3}{3} + \dfrac{t^3}{2} = \dfrac{t^3}{12}$
+      Die Funktion $A$ ist eine Funktion dritten Grades.
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c2
+    prompt: |
+      Geben Sie das Verhältnis $A(t) : A(2 \cdot t)$ an!
+    type: number
+    sentence: "$A(t) : A(2 \\cdot t) =$ __1__"
+    correct: [0.125]
+    solution: |
+      $A(t) : A(2 \cdot t) = 1 : 8$
+    topic: FA 3.2
+    suggested: [topic]
+  - id: d1
+    prompt: Zeigen Sie rechnerisch, dass $f_{-1}(x) = f_1(-x)$ für alle $x \in \mathbb{R}$ gilt!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $f_{-1}(x) = -x^3 - 2 \cdot x^2 - x$
+      $f_1(-x) = (-x)^3 - 2 \cdot (-x)^2 + (-x) = -x^3 - 2 \cdot x^2 - x \Rightarrow f_{-1}(x) = f_1(-x)$
+    topic: FA 1.4
+    suggested: [topic]
+  - id: d2
+    prompt: Erläutern Sie, wie der Graph der Funktion $f_{-1}$ aus dem Graphen der Funktion $f_1$ hervorgeht!
+    type: self_assessed
+    solution: |
+      Mögliche Erläuterung:
+      Wird der Graph der Funktion $f_1$ an der senkrechten Achse gespiegelt, so erhält man den Graphen der Funktion $f_{-1}$.
+    topic: FA 1.5
+    suggested: [topic]

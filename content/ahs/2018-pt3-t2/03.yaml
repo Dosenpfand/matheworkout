@@ -1,0 +1,102 @@
+title: Vermögensverteilung
+text: |
+  Das gesamte Vermögen eines Landes ist häufig sehr ungleich auf die Bevölkerung verteilt. Eine im Jahr 2012 durchgeführte Erhebung der Europäischen Zentralbank (EZB) lieferte Daten für eine Abschätzung, welcher Anteil der österreichischen Bevölkerung über welches Vermögen (in Millionen Euro) verfügt. Die Ergebnisse der darauf basierenden Studie sind in Abbildung 1 dargestellt. Beispielsweise bedeutet der Schwellenwert bei 20 %, dass die vermögensschwächsten 20 % der österreichischen Bevölkerung ein Vermögen von maximal € 6.086 besitzen.
+  Im Jahr 2012 betrug die Bevölkerungszahl von Österreich ca. 8,45 Millionen Einwohner/innen.
+
+  Die sogenannte *Lorenz-Kurve $L$* (vgl. Abbildung 2) veranschaulicht, welcher relative Anteil der Bevölkerung welchen relativen Anteil des Gesamtvermögens besitzt. So besitzen laut der EZB-Studie die vermögensschwächsten 80 % der österreichischen Bevölkerung nur ca. 23 % des gesamten Vermögens.
+
+  Abbildung 1:
+
+  ![Kurve der Schwellenwerte in Mio. Euro (senkrechte Achse, 0 bis über 15) in Abhängigkeit vom relativen Anteil der Bevölkerung (waagrechte Achse, 0 % bis 100 %, Teilstriche alle 5 %). Angegeben sind die Schwellenwerte bei 20 %: € 6.086, bei 40 %: € 34.731, bei 60 %: € 139.614 und bei 80 %: € 310.837. Waagrechte strichlierte Linien sind bei 0,5 und bei 1 Mio. Euro eingezeichnet. Die Kurve verläuft lange knapp über der waagrechten Achse, schneidet beide Linien zwischen 85 % und 100 % und steigt bei 100 % fast senkrecht über 15 Mio. Euro an. Die Fläche unter der Kurve ist grau markiert.](fig:schwellenwerte)
+
+  Abbildung 2:
+
+  ![Diagramm mit dem relativen Anteil der Bevölkerung (waagrechte Achse) und dem relativen Anteil des Gesamtvermögens (senkrechte Achse), jeweils von 0 % bis 100 %. Eine Gerade von (0 %|0 %) nach (100 %|100 %) ist mit „45°-Linie: absolute Gleichverteilung“ beschriftet. Darunter verläuft die Lorenz-Kurve L von (0 %|0 %) zuerst sehr flach, dann immer steiler durch den strichliert markierten Punkt (80 %|23 %) nach (100 %|100 %). Die Fläche A zwischen der Geraden und der Kurve ist grau markiert.](fig:lorenz)
+
+  *Quelle: Eckerstorfer, Paul, Johannes Halak et al.: Vermögen in Österreich. Bericht zum Forschungsprojekt „Reichtum im Wandel“. Linz: Johannes-Kepler-Universität Linz 2013, S. 12–13. http://media.arbeiterkammer.at/PDF/Vermoegen_in_Oesterreich.pdf [17.10.2014] (adaptiert).*
+
+  Der Gini-Koeffizient ist ein Maß für die Ungleichverteilung des Vermögens in einem Land. Er entspricht dem Quotienten aus dem Inhalt der markierten Fläche $A$ (zwischen der 45°-Linie und der Lorenz-Kurve $L$) und dem Flächeninhalt desjenigen Dreiecks, das durch die Eckpunkte (0 % | 0 %), (100 % | 0 %) und (100 % | 100 %) festgelegt ist.
+  Laut EZB-Studie hatte der Gini-Koeffizient für Österreich für das Jahr 2012 den Wert 0,76.
+figures:
+  schwellenwerte: {page: 8, box: [138, 338, 480, 572]}
+  lorenz: {page: 8, box: [192, 581, 428, 789]}
+  skizze: {page: 9, box: [192, 454, 428, 661]}
+  loesung: {from: LO, page: 6, box: [258, 490, 504, 712]}
+items:
+  - id: a1
+    prompt: Ermitteln Sie mithilfe von Abbildung 1, wie viele Personen in Österreich im Jahr 2012 ein Vermögen von mindestens einer Million Euro besaßen!
+    type: number
+    sentence: "Anzahl der Personen: __1__"
+    correct: [338000..507000 or 0.04..0.06]
+    solution: |
+      Im Jahr 2012 hatten in Österreich ca. $422\,500$ Personen (laut Abbildung 1: ca. 5 % der Bevölkerung) ein Vermögen von mindestens einer Million Euro.
+
+      *Auch die Angabe des richtigen relativen Anteils ist als richtig zu werten.*
+      *Toleranzintervalle: $[338\,000;\ 507\,000]$ bzw. [4 %; 6 %]*
+    topic: WS 1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie unter der vereinfachenden Annahme, dass die Schwellenwerte im Intervall [20 %; 40 %] annähernd linear zunehmen, einen Näherungswert des Schwellenwerts bei 25 %!
+    type: number
+    sentence: € __1__
+    correct: [13200..13325]
+    solution: |
+      Mögliche Vorgehensweise:
+      $6\,086 + \dfrac{34\,731 - 6\,086}{4} = 13\,247,25$
+      Der Näherungswert für den Schwellenwert bei 25 % liegt bei ca. € 13.247.
+
+      *Toleranzintervall: [€ 13.200; € 13.325]*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b1
+    prompt: Ermitteln Sie, welchen relativen Anteil am Gesamtvermögen die vermögensstärksten 10 % der österreichischen Bevölkerung besitzen!
+    type: number
+    sentence: __1__
+    correct: [0.58..0.62]
+    solution: |
+      Die vermögensstärksten 10 % der österreichischen Bevölkerung besitzen ca. 60 % des Vermögens.
+
+      *Toleranzintervall: [58 %; 62 %]*
+    topic: FA 1.4
+    suggested: [topic]
+  - id: b2
+    text: |
+      Laut einer Studie der Universität Linz aus dem Jahr 2013 besitzen die vermögensstärksten 10 % der österreichischen Bevölkerung einen deutlich größeren relativen Anteil am Gesamtvermögen, als es in der EZB-Studie behauptet wurde.
+
+      Unter Berücksichtigung der Studie der Universität Linz erhält man eine andere Lorenz-Kurve $L^*$ als die abgebildete Lorenz-Kurve $L$.
+    prompt: |
+      Skizzieren Sie in der nachstehenden Abbildung einen möglichen Verlauf einer solchen Lorenz-Kurve $L^*$!
+
+      ![Dasselbe Diagramm wie in Abbildung 2 mit der 45°-Linie, der Lorenz-Kurve L und der grau markierten Fläche A, ohne die strichlierten Hilfslinien.](fig:skizze)
+    type: self_assessed
+    solution: |
+      Möglicher Verlauf von $L^*$:
+
+      ![Die Kurve L* verläuft wie L von (0 %|0 %) nach (100 %|100 %), liegt dazwischen aber unterhalb von L.](fig:loesung)
+
+      *Der Funktionswert an der Stelle 90 % muss kleiner als 42 % sein und die Funktion muss monoton steigend sein.*
+    topic: FA 1.5
+    suggested: [topic]
+  - id: c1
+    text: Die Lorenz-Kurve wird im Intervall $[0;\ 1]$ durch eine reelle Funktion in Abhängigkeit von $x$ modelliert, wobei $x$ den relativen Anteil der Bevölkerung angibt.
+    prompt: Berechnen Sie den Gini-Koeffizienten für ein Land $S$, dessen Lorenz-Kurve für das Jahr 2012 durch die Funktion $L_1$ mit $L_1(x) = 0,9 \cdot x^5 + 0,08 \cdot x^2 + 0,02 \cdot x$ im Intervall $[0;\ 1]$ beschrieben werden kann!
+    type: number
+    sentence: __1__
+    correct: [0.62..0.63]
+    solution: |
+      Mögliche Vorgehensweise:
+      $0,5 - \displaystyle\int_0^1 L_1(x)\,\mathrm{d}x = 0,31\dot{3}$
+      $\dfrac{0,31\dot{3}}{0,5} \approx 0,63$
+
+      Der Gini-Koeffizient für das Jahr 2012 hatte für das Land $S$ etwa den Wert 0,63.
+
+      *Toleranzintervall: $[0,62;\ 0,63]$*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c2
+    prompt: Vergleichen Sie Ihr Ergebnis mit dem Gini-Koeffizienten für Österreich für das Jahr 2012 und geben Sie an, ob das Gesamtvermögen in diesem Jahr in Österreich oder im Land $S$ gleichmäßiger auf die Bevölkerung verteilt war!
+    type: self_assessed
+    solution: |
+      Der Gini-Koeffizient für das Jahr 2012 war für das Land $S$ niedriger als jener für Österreich. Das bedeutet, dass in diesem Jahr das Gesamtvermögen im Land $S$ gleichmäßiger auf die Bevölkerung verteilt war als in Österreich.
+    topic: AN 4.3
+    suggested: [topic]

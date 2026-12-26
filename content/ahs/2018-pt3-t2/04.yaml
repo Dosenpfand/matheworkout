@@ -1,0 +1,101 @@
+title: Wahlhochrechnung
+text: |
+  Es gibt unterschiedliche mathematische Methoden, um auf das Wahlverhalten von Wählerinnen und Wählern bei bevorstehenden Wahlen zu schließen. Eine gängige Methode ist die Erhebung und Auswertung der Daten einer Stichprobe. In einem anderen Verfahren werden sogenannte *Regressionsgeraden* ermittelt, mit deren Hilfe eine relativ genaue Hochrechnung möglich ist. Zur Bestimmung dieser Regressionsgeraden benötigt man die Ergebnisse einer sogenannten *Vergleichswahl*, die idealerweise zeitnah erfolgte.
+
+  Die $4\,150$ Wahlberechtigten eines bestimmten Ortes mit fünf Wahlbezirken konnten sich bei einer Bürgermeisterwahl zwischen den Kandidaten $A$ und $B$ entscheiden. Alle Wahlberechtigten gaben ihre Stimme ab und es gab keine ungültigen Stimmen. Nach der Auszählung der Stimmen von vier der fünf Wahlbezirke liegt folgendes Zwischenergebnis vor:
+
+  Tabelle 1: Bürgermeisterwahl
+
+  | | 1. Wahlbezirk | 2. Wahlbezirk | 3. Wahlbezirk | 4. Wahlbezirk | 5. Wahlbezirk |
+  |:---|:---:|:---:|:---:|:---:|:---:|
+  | Kandidat $A$ | 443 | 400 | 462 | 343 | nicht gezählt |
+  | Kandidat $B$ | 332 | 499 | 466 | 227 | nicht gezählt |
+  | Wahlberechtigte | 775 | 899 | 928 | 570 | 978 |
+
+  Der relative Stimmenanteil für Kandidat $A$ für die ersten vier Wahlbezirke bei dieser Bürgermeisterwahl wird mit $h$ bezeichnet.
+items:
+  - id: a1
+    prompt: Geben Sie an, wie viele Stimmen für Kandidat $A$ im 5. Wahlbezirk zu erwarten sind, wenn man $h$ als Schätzwert für den relativen Stimmenanteil für diesen Kandidaten in diesem Wahlbezirk verwendet!
+    type: number
+    sentence: __1__ Stimmen
+    correct: [500..510]
+    solution: |
+      $\dfrac{1\,648}{3\,172} \approx 0,52$
+
+      Für Kandidat $A$ sind ca. 52 % von 978 Stimmen, also ca. 509 Stimmen, zu erwarten.
+
+      *Toleranzintervall: $[500;\ 510]$*
+    topic: WS 2.2
+    suggested: [topic]
+  - id: a2
+    text: Im 4. Wahlbezirk weicht das Ergebnis für Kandidat $A$ am stärksten von $h$ ab.
+    prompt: Geben Sie diese Abweichung in Prozentpunkten an!
+    type: number
+    sentence: __1__ Prozentpunkte
+    correct: [8..9]
+    solution: |
+      relativer Stimmenanteil für Kandidat $A$ im 4. Wahlbezirk: $\dfrac{343}{570} \approx 0,6$
+      Der relative Stimmenanteil weicht im 4. Wahlbezirk um ca. 8 Prozentpunkte von $h$ ab.
+
+      *Toleranzintervall: $[8;\ 9]$*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die nachstehende Tabelle zeigt das Ergebnis einer Vergleichswahl.
+
+      Tabelle 2: Vergleichswahl
+
+      | | 1. Wahlbezirk | 2. Wahlbezirk | 3. Wahlbezirk | 4. Wahlbezirk | 5. Wahlbezirk | gesamt |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Kandidat $A$ | 390 | 416 | 409 | 383 | 478 | $2\,076$ |
+      | Kandidat $B$ | 385 | 483 | 519 | 187 | 500 | $2\,074$ |
+      | Wahlberechtigte | 775 | 899 | 928 | 570 | 978 | $4\,150$ |
+
+      Die Variable $x$ sei die Anzahl der Stimmen für Kandidat $A$ bei der Vergleichswahl, die Variable $y$ die Anzahl der Stimmen für Kandidat $A$ bei der Bürgermeisterwahl. Damit erhält man für den Kandidaten $A$ für die Ergebnisse aus dem 1., 2., 3. und 4. Wahlbezirk vier Punkte in einem kartesischen Koordinatensystem.
+      Die Regressionsgerade $g\colon y = 1,5462 \cdot x - 205,71$ verläuft nun durch diese „Punktwolke“ so, dass ein linearer Zusammenhang zwischen den beiden Variablen $x$ und $y$ gut beschrieben wird.
+    prompt: Berechnen Sie mithilfe der Regressionsgeraden $g$ die erwartete Anzahl an Stimmen bei der Bürgermeisterwahl für den Kandidaten $A$ im 5. Wahlbezirk!
+    type: number
+    sentence: __1__ Stimmen
+    correct: [530..540]
+    solution: |
+      $1,5462 \cdot 478 - 205,71 \approx 533$
+
+      Bei der Hochrechnung mithilfe der Regressionsgeraden $g$ erhält Kandidat $A$ im 5. Wahlbezirk ca. 533 Stimmen bei der Bürgermeisterwahl.
+
+      *Toleranzintervall: [530 Stimmen; 540 Stimmen]*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    prompt: Interpretieren Sie den Wert der Steigung der Regressionsgeraden $g$ im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretation:
+      Der Wert der Steigung von $g$ gibt an, dass Kandidat $A$ pro zusätzlicher Stimme bei der Vergleichswahl ca. 1,55 Stimmen mehr bei der Bürgermeisterwahl erwarten kann.
+    topic: FA 2.2
+    suggested: [topic]
+  - id: c1
+    text: Bei einer österreichweiten Wahl kann ein Kandidat $C$ gewählt werden. Aus einer vorhergehenden Wahl ist bekannt, dass der Stimmenanteil $h$ für Kandidat $A$ bei der Bürgermeisterwahl in den Wahlbezirken 1 bis 4 repräsentativ für den Stimmenanteil für Kandidat $C$ bei der österreichweiten Wahl ist.
+    prompt: Ermitteln Sie anhand des Stimmenanteils $h$ ein symmetrisches 95-%-Konfidenzintervall für den unbekannten Stimmenanteil für Kandidat $C$!
+    type: number
+    sentence: "[ __1__ ; __2__ ]"
+    correct: [0.5..0.503, 0.536..0.54]
+    solution: |
+      $0,52 \pm 1,96 \cdot \sqrt{\dfrac{0,52 \cdot 0,48}{3\,172}} \approx 0,52 \pm 0,017 \Rightarrow [0,503;\ 0,537]$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall für den unteren Wert: $[0,500;\ 0,503]$*
+      *Toleranzintervall für den oberen Wert: $[0,536;\ 0,540]$*
+    topic: WS 4.1
+    suggested: [topic]
+  - id: c2
+    text: |
+      Nach Auszählung aller Stimmen bei der österreichweiten Wahl hat der Kandidat $C$ 61 % der Stimmen erhalten. Damit liegt dieser Stimmenanteil außerhalb des davor ermittelten symmetrischen 95-%-Konfidenzintervalls.
+
+      Hätte man als Konfidenzniveau 90 % gewählt, so hätte man ein Konfidenzintervall mit einer anderen Breite erhalten.
+    prompt: Geben Sie an, ob der tatsächliche Stimmenanteil für Kandidat $C$ in diesem Konfidenzintervall enthalten wäre, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Ein symmetrisches 90-%-Konfidenzintervall hat bei gleicher Stichprobengröße sowie gleichem Stichprobenanteil und der Verwendung derselben Berechnungsmethode eine geringere Breite als das symmetrische 95-%-Konfidenzintervall, daher wäre das Ergebnis auch nicht im symmetrischen 90-%-Konfidenzintervall enthalten.
+    topic: WS 4.1
+    suggested: [topic]
