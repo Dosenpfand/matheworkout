@@ -1,0 +1,71 @@
+title: Kfz-Bestand
+text: |
+  Die nachstehende Tabelle gibt den Kraftfahrzeug-Bestand (Kfz-Bestand) in Österreich für ausgewählte Jahre im Zeitraum von 1992 bis 2012 jeweils zum Jahresende an.
+
+  | Ende des Jahres … | Kfz-Bestand in Millionen |
+  |:---:|:---:|
+  | 1992 | 4,5 |
+  | 1997 | 5,2 |
+  | 2002 | 5,4 |
+  | 2007 | 5,8 |
+  | 2012 | 6,3 |
+
+  *Datenquelle: Statistik Austria (Hrsg.): Statistisches Jahrbuch Österreichs 2015. Wien: Verlag Österreich 2014, S. 446.*
+items:
+  - id: a1
+    text: Die zeitliche Entwicklung des Kfz-Bestands soll mit den Daten der obigen Tabelle durch eine lineare Regressionsfunktion $K$ beschrieben werden.
+    prompt: Ermitteln Sie eine Gleichung dieser linearen Regressionsfunktion. Wählen Sie $t = 0$ für das Ende des Jahres 1992.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+
+      $K(t) = 0,084 \cdot t + 4,6$
+
+      $t$ … Zeit in Jahren, $t = 0$ für das Ende des Jahres 1992
+      $K(t)$ … Kfz-Bestand zur Zeit $t$ in Millionen
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie den Wert der Steigung dieser Funktion im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Gemäß diesem Modell nimmt der Kfz-Bestand um 84 000 Kraftfahrzeuge pro Jahr zu.
+    topic: "3.2"
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie, nach welcher Zeit gemäß diesem Modell mit einem Kfz-Bestand von 8 Millionen zu rechnen ist.
+    type: number
+    sentence: __1__ Jahre nach dem Ende des Jahres 1992
+    correct: [40.4..40.5]
+    solution: |
+      $K(t) = 8$ *oder* $0,084 \cdot t + 4,6 = 8$
+      $t = 40,47...$
+
+      Gemäß diesem Modell ist nach etwa 40,5 Jahren mit einem Kfz-Bestand von 8 Millionen zu rechnen.
+
+      *Die Lösung kann entweder als Zeit nach Ende des Jahres 1992 oder als Kalenderjahr angegeben werden.*
+    topic: "2.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Um die zeitliche Entwicklung des Kfz-Bestands mit einem anderen mathematischen Modell zu beschreiben, wurden, ausgehend von den Daten der obigen Tabelle, die nachstehenden Berechnungen durchgeführt.
+
+      $\sqrt[20]{\dfrac{6,3}{4,5}} = 1,0169...$
+
+      $1,0169... - 1 = 0,0169... \approx 1,7\ \%$
+    prompt: Interpretieren Sie die Bedeutung der berechneten Zahl 1,7 % im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Gemäß diesem Modell nimmt der Kfz-Bestand pro Jahr um rund 1,7 % zu.
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    text: |
+      Jemand berechnet weiters:
+
+      $2 = 1,0169...^t$
+
+      $t = \dfrac{\ln(2)}{\ln(1,0169...)} = 41,20... \approx 41,2$
+    prompt: Interpretieren Sie die Bedeutung der berechneten Zahl 41,2 im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Gemäß diesem Modell verdoppelt sich der Kfz-Bestand nach (jeweils) rund 41,2 Jahren.
+    topic: "3.5"
+    suggested: [topic]

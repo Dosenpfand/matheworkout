@@ -1,0 +1,69 @@
+title: Wandern
+figures:
+  seehoehe: {page: 6, box: [150, 511, 490, 700]}
+  gehzeit: {page: 7, box: [125, 110, 510, 338]}
+items:
+  - id: a1
+    text: |
+      Um die Gehzeit für eine Wanderung zu ermitteln, kann die folgende Faustregel angewendet werden:
+      „Die Höhendifferenz in Metern dividiert man durch 400, die Horizontalentfernung in Kilometern dividiert man durch 4.
+      Addiert man diese beiden Ergebnisse, so erhält man die Gehzeit in Stunden.“
+    prompt: |
+      Übertragen Sie diese Faustregel in eine Formel für die Gehzeit $t$. Verwenden Sie dabei die folgenden Bezeichnungen:
+
+      $h$ … Höhendifferenz in m
+      $x$ … Horizontalentfernung in km
+      $t$ … Gehzeit in h
+
+      $t =$ ?
+    type: self_assessed
+    solution: $t = \dfrac{h}{400} + \dfrac{x}{4}$
+    topic: "2.6"
+    suggested: [topic]
+  - id: a2
+    text: Jemand legt bei einer Wanderung eine Horizontalentfernung von 6,7 km zurück und benötigt dafür eine Gehzeit von 3 h 15 min.
+    prompt: Berechnen Sie die dabei überwundene Höhendifferenz mithilfe der angegebenen Faustregel.
+    type: number
+    sentence: __1__ m
+    correct: [630]
+    solution: |
+      $3,25 = \dfrac{h}{400} + \dfrac{6,7}{4} \quad \Rightarrow \quad h = 630$
+
+      Gemäß der Faustregel wird bei dieser Wanderung eine Höhendifferenz von 630 m überwunden.
+    topic: "2.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist der Höhenverlauf während einer 3-stündigen Wanderung dargestellt.
+
+      ![Diagramm mit der Zeit in Stunden von 0 bis 3 und der Seehöhe in Metern von 0 bis 1 800. Abgelesen etwa: 500 m am Beginn, 650 m nach 0,5 Stunden, 900 m nach 1 Stunde, 1 080 m nach 1,5 Stunden, 1 100 m nach 2 Stunden, 1 350 m nach 2,5 Stunden und 1 650 m nach 3 Stunden. Zwischen etwa 1,5 und 1,9 Stunden verläuft der Graph waagrecht.](fig:seehoehe)
+    prompt: Ermitteln Sie die mittlere Änderungsrate der Seehöhe in Abhängigkeit von der Zeit für die gesamte Wanderung. Geben Sie das Ergebnis mit der zugehörigen Einheit an.
+    type: self_assessed
+    solution: |
+      $\dfrac{1\,650 - 500}{3} = 383,33...$
+
+      Die mittlere Änderungsrate beträgt rund 383 m/h.
+      *Toleranzbereich:* [360 m/h; 400 m/h]
+    topic: "4.2"
+    suggested: [topic]
+  - id: b2
+    text: "Jemand behauptet: „Nach etwa 1,5 Stunden wurde eine Pause eingelegt. Das erkennt man daran, dass der Graph während der Pause waagrecht verläuft.“"
+    prompt: Argumentieren Sie, dass diese Behauptung nicht zwingend richtig sein muss.
+    type: self_assessed
+    solution: Es kann auch sein, dass sich der Wanderer/die Wanderin auf konstanter Höhe („eben“) bewegt hat.
+    topic: "3.1"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei der Besteigung eines bestimmten Berges ist die Gesamtgehzeit indirekt proportional zu dem durchschnittlichen überwundenen Höhenunterschied in Metern pro Stunde (siehe nachstehende Abbildung).
+
+      ![Diagramm mit dem durchschnittlichen überwundenen Höhenunterschied in Metern pro Stunde von 0 bis 900 und der Gesamtgehzeit in Stunden von 0 bis 9. Der Graph fällt immer schwächer und verläuft durch die Punkte (100|8), (200|4), (400|2) und (800|1).](fig:gehzeit)
+    prompt: Lesen Sie aus der obigen Abbildung ab, welcher Höhenunterschied bei dieser Besteigung insgesamt überwunden werden muss.
+    type: number
+    sentence: __1__ m
+    correct: [800]
+    solution: |
+      Ablesen der Koordinaten eines beliebigen Punktes des Funktionsgraphen, z. B. $(800 \mid 1)$:
+      Es werden insgesamt 800 Höhenmeter überwunden.
+    topic: "3.3"
+    suggested: [topic]

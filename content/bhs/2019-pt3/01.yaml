@@ -1,0 +1,50 @@
+title: Flüssigkeitsbehälter
+figures:
+  gefaess: {page: 3, box: [275, 180, 365, 335]}
+  raum: {page: 3, box: [250, 432, 390, 560]}
+items:
+  - id: a1
+    text: |
+      Das nachstehend abgebildete zylindrische Gefäß mit der Höhe $h = 16$ dm fasst bei Befüllung bis 10 cm unter den oberen Rand 1 200 L.
+
+      ![Stehender Drehzylinder. In der Grundfläche und in der Deckfläche ist jeweils der Durchmesser d eingezeichnet. Die Höhe h verbindet die Mittelpunkte der beiden Kreise und steht im rechten Winkel auf die Grundfläche.](fig:gefaess)
+    prompt: Berechnen Sie den Durchmesser $d$ des Gefäßes.
+    type: number
+    sentence: $d =$ __1__ dm
+    correct: [10..10.1]
+    solution: |
+      $1\,200 = \left(\dfrac{d}{2}\right)^2 \cdot \pi \cdot 15$
+
+      $d = \sqrt{\dfrac{1\,200 \cdot 4}{15 \cdot \pi}} = 10,09...$
+
+      Der Durchmesser beträgt rund 10,1 dm.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein Raum hat eine quadratische Grundfläche mit der Seitenlänge $a$. Es werden darin 4 zylindrische Gefäße mit gleichem Außendurchmesser gelagert (siehe nachstehende Abbildung, Ansicht von oben).
+
+      ![Quadrat mit der Seitenlänge a. Darin liegen 4 gleich große weiße Kreise, zwei oben und zwei unten. Benachbarte Kreise berühren einander, und jeder Kreis berührt zwei Seiten des Quadrats. Die Fläche des Quadrats außerhalb der Kreise ist grau.](fig:raum)
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Inhalts $A$ der grau markierten Fläche aus der Seitenlänge $a$.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = a^2 - 4 \cdot \left(\dfrac{a}{4}\right)^2 \cdot \pi$
+    topic: "2.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Ein Flüssigkeitsbehälter wird befüllt. Dabei kann die Flüssigkeitsmenge im Flüssigkeitsbehälter in Abhängigkeit von der Füllzeit näherungsweise durch die Funktion $F$ beschrieben werden.
+
+      $F(t) = 1\,100 - 800 \cdot e^{-0,02 \cdot t}$
+
+      $t$ … Füllzeit in min
+      $F(t)$ … Flüssigkeitsmenge im Flüssigkeitsbehälter zur Füllzeit $t$ in L
+
+      Die Gleichung $900 = 1\,100 - 800 \cdot e^{-0,02 \cdot t}$ wird nach $t$ gelöst.
+    prompt: Beschreiben Sie die Bedeutung der Lösung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Es wird diejenige Füllzeit berechnet, zu der sich 900 L Flüssigkeit im Flüssigkeitsbehälter befinden.
+    topic: "2.10"
+    suggested: [topic]

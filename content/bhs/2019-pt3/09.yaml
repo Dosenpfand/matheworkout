@@ -1,0 +1,57 @@
+title: Straßenbahn
+figures:
+  geschwindigkeit: {page: 19, box: [138, 178, 520, 370]}
+  gleise: {page: 20, box: [135, 90, 505, 305]}
+items:
+  - id: a1
+    text: |
+      Eine Straßenbahn fährt von einer Haltestelle los. Ihr Geschwindigkeitsverlauf für die ersten 45 Sekunden ist im nachstehenden Geschwindigkeit-Zeit-Diagramm dargestellt.
+
+      ![Graph von v über der Zeit t in s von 0 bis 45; v(t) in m/s. Der Graph beginnt im Ursprung und steigt zuerst immer stärker bis zum Punkt (10|v_A), dann geradlinig bis zum Punkt (30|v_B) und danach immer schwächer bis zur Zeit 45. Auf der senkrechten Achse sind nur 0, v_A und v_B beschriftet.](fig:geschwindigkeit)
+
+      $t$ … Zeit in s
+      $v(t)$ … Geschwindigkeit zur Zeit $t$ in m/s
+
+      Die Geschwindigkeit der Straßenbahn nimmt im Zeitintervall $[10; 30]$ linear zu.
+    prompt: Interpretieren Sie die Bedeutung der Steigung dieser linearen Funktion im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die Steigung der linearen Funktion entspricht der Beschleunigung der Straßenbahn im betrachteten Zeitintervall.
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung der Geschwindigkeit der Straßenbahn 15 Sekunden nach Beginn der Fahrt aus $v_A$ und $v_B$.
+
+      $v(15) =$ ?
+    type: self_assessed
+    solution: $v(15) = v_A + \dfrac{v_B - v_A}{4}$
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    points: 2
+    text: |
+      In der nachstehenden Abbildung sind 2 geradlinige Gleise, die im Punkt $A$ bzw. im Punkt $B$ enden, modellhaft in der Ansicht von oben dargestellt.
+
+      ![Koordinatensystem mit x in km und y in km. Das erste Gleis verläuft von links kommend auf der x-Achse und endet im Punkt A = (1|0). Das zweite Gleis beginnt im Punkt B = (5|4) und verläuft geradlinig nach rechts oben durch die Punkte (6|5), (7|6) und (8|7).](fig:gleise)
+
+      Diese Gleise sollen durch ein Gleisstück knickfrei verbunden werden. „Knickfrei“ bedeutet, dass die entsprechenden Funktionen an den Stellen, an denen sie zusammenstoßen, den gleichen Funktionswert und die gleiche Steigung haben.
+
+      Diese Gleisverbindung soll durch eine Polynomfunktion $g$ mit $g(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ modelliert werden ($x, g(x)$ in km).
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der Funktion $g$.
+    type: self_assessed
+    solution: |
+      $g'(x) = 3 \cdot a \cdot x^2 + 2 \cdot b \cdot x + c$
+
+      $g(1) = 0$
+      $g(5) = 4$
+      $g'(1) = 0$
+      $g'(5) = 1$
+
+      *oder:*
+
+      $a \cdot 1^3 + b \cdot 1^2 + c \cdot 1 + d = 0$
+      $a \cdot 5^3 + b \cdot 5^2 + c \cdot 5 + d = 4$
+      $3 \cdot a \cdot 1^2 + 2 \cdot b \cdot 1 + c = 0$
+      $3 \cdot a \cdot 5^2 + 2 \cdot b \cdot 5 + c = 1$
+    topic: B_P_4.1
+    suggested: [topic]

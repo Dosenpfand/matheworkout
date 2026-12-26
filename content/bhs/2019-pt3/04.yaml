@@ -1,0 +1,61 @@
+title: Entwicklung von Katzen und Hunden
+figures:
+  alter: {page: 8, box: [120, 190, 520, 475]}
+items:
+  - id: a1
+    text: |
+      Viele Tiere altern schneller als Menschen. Ein 9 Jahre alter großer Hund ist beispielsweise etwa so „alt“ wie ein 80-jähriger Mensch. Für einige Haustiere ist der Zusammenhang zwischen Tieralter und Menschenalter in der nachstehenden Abbildung dargestellt.
+
+      ![Diagramm mit dem Tieralter in Jahren von 0 bis 20 und dem Menschenalter in Jahren von 0 bis 120. Alle drei Graphen beginnen im Ursprung. Kleiner Hund: steigt über etwa (1|20) bis (2|29), danach geradlinig durch etwa (10|60) und (15|80) bis (20|100). Katze: steigt über etwa (1|15) bis (2|25), danach geradlinig durch etwa (6|40), (11|60) und (16|80) bis (20|95). Großer Hund: verläuft durch etwa (1|12), (2|21), (3|30), (7|64) und (10|90) bis (13|116).](fig:alter)
+
+      Für eine Katze kann der Zusammenhang zwischen dem Tieralter in Jahren und dem Menschenalter in Jahren in einem bestimmten Bereich durch eine lineare Funktion $K$ beschrieben werden:
+
+      $K(t) = k \cdot t + d$
+
+      $t$ … Tieralter in Jahren mit $t \geq 2$
+      $K(t)$ … das dem Tieralter $t$ der Katze entsprechende Menschenalter in Jahren
+    prompt: Erstellen Sie unter Zuhilfenahme von 2 Punkten aus der obigen Grafik eine Gleichung der linearen Funktion $K$ für $t \geq 2$.
+    type: self_assessed
+    solution: |
+      Ablesen von 2 Punkten aus der Abbildung – beispielsweise: $(6 \mid 40)$ und $(11 \mid 60)$
+
+      $k = \dfrac{60 - 40}{11 - 6} = 4$
+      $40 = 4 \cdot 6 + d \quad \Rightarrow \quad d = 16$
+      $K(t) = 4 \cdot t + 16 \quad$ mit $\quad t \geq 2$
+
+      *Toleranzbereich beim Ermitteln der Parameter im Rahmen der Ablesegenauigkeit der verwendeten Punkte*
+    topic: "3.2"
+    suggested: [topic]
+  - id: a2
+    text: |
+      Für einen kleinen Hund kann dieser Zusammenhang durch eine lineare Funktion $H$ modelliert werden:
+
+      $H(t) = k_1 \cdot t + d_1$
+
+      $t$ … Tieralter in Jahren mit $t \geq 2$
+      $H(t)$ … das dem Tieralter $t$ des kleinen Hundes entsprechende Menschenalter in Jahren
+    prompt: Geben Sie an, welcher Zusammenhang zwischen den Parametern $k$ und $k_1$ besteht. Begründen Sie Ihre Antwort mithilfe der obigen Abbildung.
+    type: self_assessed
+    solution: Die beiden Parameter $k$ und $k_1$ sind gleich, weil die beiden Funktionsgraphen (für $t \geq 2$) parallel verlaufen.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Bei einer Studie wurde die Körpermasse von ausgewachsenen Katzen einer bestimmten Rasse als annähernd normalverteilt mit einem Erwartungswert von $\mu = 3,6$ kg und einer Standardabweichung von $\sigma = 0,7$ kg angenommen.
+      Die schwersten 10 % der ausgewachsenen Katzen wurden in dieser Studie als übergewichtig bezeichnet.
+    prompt: Bestimmen Sie diejenige Körpermasse, ab der eine ausgewachsene Katze in dieser Studie als übergewichtig bezeichnet wurde.
+    type: number
+    sentence: __1__ kg
+    correct: [4.49..4.5]
+    solution: |
+      $X$ … Körpermasse in kg
+
+      Normalverteilung mit $\mu = 3,6$ kg und $\sigma = 0,7$ kg:
+      $P(X \geq a) = 0,1$
+
+      Berechnung mittels Technologieeinsatz:
+      $a = 4,49...$
+
+      Ab einer Körpermasse von rund 4,5 kg wurde eine ausgewachsene Katze in dieser Studie als übergewichtig bezeichnet.
+    topic: "5.6"
+    suggested: [topic, range]

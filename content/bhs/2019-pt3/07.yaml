@@ -1,0 +1,96 @@
+title: Roborowski-Zwerghamster
+figures:
+  boxplot: {page: 15, box: [155, 100, 485, 212]}
+items:
+  - id: a1
+    text: |
+      Die durchschnittliche Körpermasse von Zwerghamstern wird bei der Geburt mit 1,2 g angegeben, nach 1 Woche mit 4,3 g, nach 2 Wochen mit 8,7 g, nach 3 Wochen mit 12,5 g und nach 4 Wochen mit 14,2 g.
+
+      Die zeitliche Entwicklung der durchschnittlichen Körpermasse von Zwerghamstern soll für die ersten 4 Lebenswochen näherungsweise durch eine Polynomfunktion 3. Grades $f$ beschrieben werden.
+    prompt: Ermitteln Sie mithilfe von Regression eine Gleichung dieser Polynomfunktion 3. Grades $f$. Wählen Sie $t = 0$ für den Zeitpunkt der Geburt.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+
+      $f(t) = -0,28 \cdot t^3 + 1,46 \cdot t^2 + 1,95 \cdot t + 1,19 \quad$ *(Koeffizienten gerundet)*
+
+      $t$ … Zeit in Wochen
+      $f(t)$ … durchschnittliche Körpermasse zur Zeit $t$ in g
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    text: "Zur Zeit $t_1$ gilt: $f''(t_1) = 0$ und $f'(t_1) > 0$"
+    prompt: Interpretieren Sie die Bedeutung der Stelle $t_1$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Zur Zeit $t_1$ tritt die größte Zunahme der durchschnittlichen Körpermasse auf.
+    topic: "4.4"
+    suggested: [topic]
+  - id: a3
+    text: 3,5 Wochen nach der Geburt hat ein Zwerghamster 62 % der durchschnittlichen Körpermasse eines ausgewachsenen Zwerghamsters.
+    prompt: Bestimmen Sie mithilfe der Funktion $f$, welche durchschnittliche Körpermasse ein ausgewachsener Zwerghamster gemäß diesem Modell hat.
+    type: number
+    sentence: __1__ g
+    correct: [22..22.5]
+    solution: |
+      $f(3,5) = 13,73...$
+      $\dfrac{13,73...}{0,62} = 22,15...$
+
+      Ein ausgewachsener Zwerghamster hat gemäß diesem Modell eine durchschnittliche Körpermasse von rund 22,2 g.
+    topic: "1.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die täglich aufgenommene Nahrungsmenge eines ausgewachsenen Zwerghamsters hängt von seiner Körpermasse ab.
+
+      Die folgende Formel gibt näherungsweise den Zusammenhang zwischen der täglich aufgenommenen Nahrungsmenge $N$ und der Körpermasse $M$ an:
+
+      $N = 1,422 \cdot \ln(M) - 1,78$
+
+      $N$ … täglich aufgenommene Nahrungsmenge in g
+      $M$ … Körpermasse in g
+    prompt: Berechnen Sie die täglich aufgenommene Nahrungsmenge bei einer Körpermasse von 30 g.
+    type: number
+    sentence: __1__ g
+    correct: [3.05..3.1]
+    solution: |
+      $N = 1,422 \cdot \ln(30) - 1,78 = 3,05...$
+
+      Ein 30 g schwerer Zwerghamster nimmt täglich rund 3,1 g Futter auf.
+    topic: B_P_3.3
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Formen Sie die Formel nach $M$ um.
+
+      $M =$ ?
+    type: self_assessed
+    solution: |
+      $N + 1,78 = 1,422 \cdot \ln(M)$
+
+      $\dfrac{N + 1,78}{1,422} = \ln(M)$
+
+      $M = e^{\frac{N + 1,78}{1,422}}$
+    topic: "2.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im nachstehenden Boxplot sind die Kopf-Rumpf-Längen einer Zwerghamsterpopulation dargestellt.
+
+      ![Boxplot über einer Achse für die Kopf-Rumpf-Länge in cm von 5 bis 9,5. Die linke Linie beginnt bei 5,5, die Box reicht von 6,5 bis etwa 8,3, der Strich in der Box liegt bei 7 und die rechte Linie endet bei 9.](fig:boxplot)
+    prompt: Ermitteln Sie die Spannweite.
+    type: number
+    sentence: __1__ cm
+    correct: [3.5]
+    solution: |
+      $9 - 5,5 = 3,5$
+
+      Die Spannweite beträgt 3,5 cm.
+    topic: "5.2"
+    suggested: [topic]
+  - id: c2
+    text: "Jemand behauptet: „Es gibt in dieser Zwerghamsterpopulation mindestens 1 Zwerghamster mit einer Kopf-Rumpf-Länge von 7 cm.“"
+    prompt: Argumentieren Sie, dass diese Behauptung nicht zwingend richtig sein muss.
+    type: self_assessed
+    solution: Wenn es sich bei dieser Zwerghamsterpopulation um eine gerade Anzahl an Zwerghamstern handelt, so wird der Median (7 cm) als arithmetisches Mittel der beiden mittleren Werte (einer geordneten Liste) berechnet und muss somit nicht bei einem der Zwerghamster auftreten.
+    topic: "5.2"
+    suggested: [topic]

@@ -1,0 +1,80 @@
+title: Baumhaus
+text: Eine Familie plant, ein Baumhaus aus Holz zu errichten. Der Baum dafür steht in einem horizontalen Teil des Gartens.
+figures:
+  fenster: {page: 10, box: [195, 336, 435, 536]}
+  platten: {page: 11, box: [118, 76, 525, 135]}
+  querschnitt: {page: 11, box: [180, 180, 465, 357]}
+  loesung-querschnitt: {from: LO, page: 9, box: [180, 365, 465, 537]}
+  einheitskreis: {page: 11, box: [170, 440, 475, 717]}
+  loesung-einheitskreis: {from: LO, page: 9, box: [170, 545, 475, 820]}
+items:
+  - id: a1
+    text: Eine 3,2 m lange Leiter wird angelehnt und reicht dann vom Boden genau bis zum Einstieg ins Baumhaus in einer Höhe von 2,8 m.
+    prompt: Berechnen Sie denjenigen Winkel, unter dem die Leiter gegenüber dem horizontalen Boden geneigt ist.
+    type: number
+    sentence: __1__ °
+    correct: [61..61.1]
+    solution: |
+      $\arcsin\left(\dfrac{2,8}{3,2}\right) = 61,0...°$
+
+      Der Winkel beträgt rund 61°.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    points: 2
+    text: |
+      Die Fenster des Baumhauses sollen eine spezielle Form haben (siehe grau markierte Fläche in der nachstehenden Abbildung).
+
+      ![Koordinatensystem mit x in cm und f(x) in cm. Strichliert eingezeichnet ist ein Quadrat von 0 bis 40 auf beiden Achsen. Der Graph von f beginnt bei (0|40), fällt bis etwa (9|31), steigt bis etwa (27|40) und fällt dann bis etwa (40|20). Die Fläche zwischen dem Graphen und der x-Achse von 0 bis 40 ist grau.](fig:fenster)
+
+      Die obere Begrenzungslinie des Fensters kann näherungsweise durch den Graphen der Funktion $f$ beschrieben werden.
+
+      $f(x) = -0,003 \cdot x^3 + 0,164 \cdot x^2 - 2,25 \cdot x + 40 \quad$ mit $\quad 0 \leq x \leq 40$
+
+      $x, f(x)$ … Koordinaten in cm
+    prompt: Berechnen Sie, um wie viel Prozent die Fensterfläche in der dargestellten Form kleiner als die Fensterfläche eines quadratischen Fensters mit der Seitenlänge 40 cm ist.
+    type: number
+    sentence: __1__ %
+    correct: [13.8..14]
+    solution: |
+      Flächeninhalt zwischen den Achsen und dem Graphen der Funktion in cm²:
+      $\displaystyle\int_0^{40} f(x) \, \mathrm{d}x = 1\,378,66...$
+
+      Flächeninhalt des Quadrats in cm²: $A = 1\,600$
+
+      prozentueller Unterschied: $\dfrac{1\,378,66... - 1\,600}{1\,600} = -0,1383...$
+
+      Die Fensterfläche ist um rund 13,8 % kleiner als die Fensterfläche eines quadratischen Fensters mit der Seitenlänge 40 cm.
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Das Baumhaus wird mit gewellten Kunststoffplatten überdacht.
+
+      ![Schräge Ansicht einer gewellten Platte. Der vordere Rand ist eine gleichmäßige Wellenlinie, von der parallele Linien nach rechts oben verlaufen.](fig:platten)
+
+      Dem Querschnitt liegt der Graph der Funktion $f$ mit $f(x) = \cos(x)$ zugrunde. Dieser ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit x in rad und f(x), ohne Zahlen außer 0. Der Graph von f beginnt auf der senkrechten Achse in einem Hochpunkt, fällt zu einem Tiefpunkt, steigt zu einem weiteren Hochpunkt und fällt zu einem weiteren Tiefpunkt. Eine strichlierte waagrechte Linie über der x-Achse schneidet den Graphen dreimal. Vom ersten und vom dritten Schnittpunkt führt jeweils eine senkrechte Linie nach unten. Ein waagrechter Pfeil mit einem leeren Kästchen reicht von der einen senkrechten Linie bis zur anderen.](fig:querschnitt)
+    prompt: Tragen Sie in der obigen Abbildung die fehlende Zahl in das dafür vorgesehene Kästchen ein.
+    type: number
+    sentence: "Kästchen: __1__"
+    correct: [6.28..6.3]
+    solution: |
+      $2 \cdot \pi = 6,28...$
+
+      ![Im Kästchen steht 2 · π.](fig:loesung-querschnitt)
+    topic: "3.10"
+    suggested: [topic, range]
+  - id: c2
+    text: |
+      In der nachstehenden Abbildung ist ein Winkel $\alpha$ im Einheitskreis dargestellt.
+
+      ![Einheitskreis im Koordinatensystem mit x und y. Der Winkel α liegt beim Ursprung zwischen der positiven x-Achse und einer Strecke, die zu einem Punkt auf dem Kreis im ersten Quadranten führt. Dieser Punkt liegt bei etwa (0,94|0,33).](fig:einheitskreis)
+    prompt: |
+      Zeichnen Sie im obigen Einheitskreis denjenigen Winkel $\beta$ ein, für den gilt:
+      $\sin(\beta) = \sin(\alpha)$ mit $\beta \neq \alpha$ und $0° \leq \beta \leq 360°$.
+    type: self_assessed
+    solution: "![Eine strichlierte waagrechte Linie führt vom Punkt auf dem Kreis im ersten Quadranten zu einem gleich hohen Punkt auf dem Kreis im zweiten Quadranten. Der Winkel β liegt beim Ursprung zwischen der positiven x-Achse und der Strecke zu diesem zweiten Punkt.](fig:loesung-einheitskreis)"
+    topic: "3.10"
+    suggested: [topic]

@@ -1,0 +1,75 @@
+title: Lieblingsfarbe
+figures:
+  saeulen: {page: 4, box: [190, 462, 445, 712]}
+  loesung-saeulen: {from: LO, page: 5, box: [195, 498, 452, 748]}
+  farben: {page: 5, box: [135, 110, 500, 300]}
+items:
+  - id: a1
+    text: |
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person Rosa als Lieblingsfarbe nennt, beträgt 13 %.
+      25 zufällig ausgewählte Personen werden nach ihrer Lieblingsfarbe gefragt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass genau 3 der 25 Personen Rosa als Lieblingsfarbe nennen.
+    type: number
+    sentence: __1__
+    correct: [0.236..0.24]
+    solution: |
+      $X$ … Anzahl derjenigen Personen, die Rosa als Lieblingsfarbe nennen
+
+      Binomialverteilung mit $n = 25$ und $p = 0,13$:
+      Berechnung mittels Technologieeinsatz:
+      $P(X = 3) = 0,2360...$
+
+      Mit einer Wahrscheinlichkeit von rund 23,6 % nennen genau 3 der 25 befragten Personen Rosa als Lieblingsfarbe.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person Orange als Lieblingsfarbe nennt, beträgt 7 %.
+      Unter $n$ befragten Personen soll mit einer Wahrscheinlichkeit von mindestens 90 % mindestens 1 Person sein, die Orange als Lieblingsfarbe nennt.
+    prompt: Berechnen Sie die Anzahl $n$ derjenigen Personen, die dafür mindestens befragt werden müssen.
+    type: number
+    sentence: $n =$ __1__
+    correct: [32]
+    solution: |
+      $X$ … Anzahl derjenigen Personen, die Orange als Lieblingsfarbe nennen
+
+      Binomialverteilung mit $p = 0,07$:
+      $P(X \geq 1) = 0,9$
+      $1 - P(X = 0) = 0,9$
+      $1 - 0,93^n = 0,9$
+
+      Berechnung mittels Technologieeinsatz:
+      $n = 31,7...$
+
+      Es müssen mindestens 32 Personen befragt werden.
+    topic: "5.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die binomialverteilte Zufallsvariable $X$ beschreibt die Anzahl derjenigen Personen unter 10 Befragten, die Lila als Lieblingsfarbe nennen. Die Wahrscheinlichkeitsfunktion dieser Zufallsvariablen ist in der nachstehenden Abbildung dargestellt.
+
+      ![Säulendiagramm mit k von 0 bis 10 und P(X = k) von 0,00 bis 0,40 in Schritten von 0,05. Beschriftete Säulen: 0,22 bei k = 0, 0,36 bei k = 1, 0,11 bei k = 3, 0,03 bei k = 4 und 0,01 bei k = 5. Bei k = 2 und bei k = 6 bis 10 ist keine Säule eingezeichnet.](fig:saeulen)
+
+      Die Wahrscheinlichkeit, dass unter 10 Befragten maximal 3 Befragte Lila als Lieblingsfarbe nennen, beträgt 96 %.
+    prompt: Zeichnen Sie in der obigen Abbildung die fehlende Säule für $P(X = 2)$ ein.
+    type: self_assessed
+    solution: |
+      $P(X = 2) = 0,96 - (0,22 + 0,36 + 0,11) = 0,27$
+
+      ![Dasselbe Säulendiagramm mit einer zusätzlichen Säule der Höhe 0,27 bei k = 2.](fig:loesung-saeulen)
+
+      Toleranzbereich für die Höhe der Säule: $[0,25; 0,30]$
+
+      *Für die Punktevergabe ist es nicht erforderlich, den Wert von* $P(X = 2)$ *anzugeben.*
+    topic: "5.5"
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die Schüler/innen einer Schule wurden nach ihren Lieblingsfarben gefragt. In der nachstehenden Abbildung ist dargestellt, wie viel Prozent der Befragten die jeweilige Farbe als Lieblingsfarbe genannt haben.
+
+      ![Balkendiagramm der Lieblingsfarben: Gelb 11 %, Schwarz 16 %, Grün 18 %, Rot 19 %, Blau 40 %.](fig:farben)
+    prompt: Beschreiben Sie, woran man erkennen kann, dass man auch mehr als eine Lieblingsfarbe nennen durfte.
+    type: self_assessed
+    solution: Addiert man die Prozentsätze für alle Lieblingsfarben, so erhält man ein Ergebnis, das größer als 100 % ist.
+    topic: "5.1"
+    suggested: [topic]

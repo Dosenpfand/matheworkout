@@ -1,0 +1,126 @@
+title: Regenschirm
+figures:
+  schirm: {page: 16, box: [185, 210, 440, 375]}
+  flaechenteil: {page: 17, box: [225, 92, 415, 347]}
+  baum: {page: 18, box: [90, 195, 550, 418]}
+  loesung-baum: {from: LO, page: 14, box: [92, 52, 555, 272]}
+items:
+  - id: a1
+    text: |
+      An den Enden eines Regenschirms ist eine 110 cm lange Schnur befestigt. Der Schirm ist so an einen Haken $C$ gehängt, dass die beiden Schnurabschnitte einen Winkel von 120° einschließen. Der Punkt $A$ ist 25 cm weit vom Haken $C$ entfernt. (Siehe nachstehende nicht maßstabgetreue Skizze.)
+
+      ![Dreieck ABC: Der Regenschirm ist die Seite von A (links) nach B (rechts unten). Der Haken C liegt oben. Die Schnur verläuft von A über C nach B. Der Winkel bei C ist mit 120° beschriftet.](fig:schirm)
+    prompt: Berechnen Sie die Länge $\overline{AB}$ des Regenschirms.
+    type: number
+    sentence: $\overline{AB} =$ __1__ cm
+    correct: [99.8..100]
+    solution: |
+      $\overline{AB} = \sqrt{\overline{AC}^2 + \overline{BC}^2 - 2 \cdot \overline{AC} \cdot \overline{BC} \cdot \cos(120°)} = \sqrt{25^2 + 85^2 - 2 \cdot 25 \cdot 85 \cdot \cos(120°)} = 99,8...$
+
+      Der Regenschirm ist rund 100 cm lang.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: a2
+    points: 2
+    text: Derselbe Regenschirm wird nun so aufgehängt, dass die beiden Schnurabschnitte einen rechten Winkel einschließen. Dadurch ändert sich die Länge der Schnurabschnitte.
+    prompt: Berechnen Sie, welche Entfernungen der Punkt $A$ in diesem Fall vom Haken $C$ haben kann.
+    type: number
+    sentence: |
+      kleinere Entfernung: __1__ cm
+      größere Entfernung: __2__ cm
+    correct: [10.5..10.8, 99.2..99.5]
+    solution: |
+      $x$ … neue Streckenlänge $\overline{AC}$
+      $x^2 + (110 - x)^2 = \overline{AB}^2$
+
+      Lösung mittels Technologieeinsatz:
+      $x_1 = 10,69...$
+      $x_2 = 99,30...$
+
+      Der Punkt $A$ ist nun rund 10,7 cm oder rund 99,3 cm vom Haken $C$ entfernt.
+    topic: "2.9"
+    suggested: [topic, range]
+  - id: b1
+    points: 2
+    text: |
+      Die Bespannung des Regenschirms besteht aus Flächenteilen, die jeweils durch 2 Geraden und den Graphen der Funktion $f$ begrenzt werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x in cm und f(x) in cm. Zwei Strecken führen vom Punkt (0|70) nach unten zu den beiden Schnittpunkten des Graphen von f mit der x-Achse, einer links und einer rechts der senkrechten Achse. Der Graph von f ist ein flacher, nach oben gewölbter Bogen zwischen diesen beiden Punkten. Die Fläche zwischen den beiden Strecken und dem Graphen von f ist grau.](fig:flaechenteil)
+
+      Für die Funktion $f$ gilt:
+
+      $f(x) = -\dfrac{1}{98} \cdot x^2 + 2$
+
+      $x, f(x)$ … Koordinaten in cm
+    prompt: Berechnen Sie den Flächeninhalt des grau markierten Flächenteils.
+    type: number
+    sentence: __1__ cm²
+    correct: [942..943]
+    solution: |
+      Berechnung der Nullstellen:
+      $f(x) = 0$ *oder* $-\dfrac{1}{98} \cdot x^2 + 2 = 0$
+      $x_{1,2} = \pm 14$
+
+      Berechnung des Flächeninhalts:
+      $A = 70 \cdot 14 - \displaystyle\int_{-14}^{14} f(x) \, \mathrm{d}x = 942,66...$
+
+      Der Flächeninhalt beträgt rund 942,7 cm².
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Für einen Kunsthandwerksmarkt werden Regenschirme angefertigt.
+
+      Bei der Herstellung der Regenschirme treten unabhängig voneinander 2 Arten von Fehlern auf. Man weiß aus Erfahrung:
+
+      - Bei durchschnittlich 1 von 5 Regenschirmen treten Fehler bei den Nähten auf.
+      - Bei durchschnittlich 30 % der Regenschirme treten Fehler im Muster auf.
+    prompt: |
+      Ergänzen Sie die Wahrscheinlichkeiten im nachstehenden Baumdiagramm.
+
+      ![Zweistufiges Baumdiagramm mit leeren Kästchen an allen sechs Ästen. Erste Stufe: links Fehler bei den Nähten, rechts kein Fehler bei den Nähten. Zweite Stufe, jeweils nach beiden Ergebnissen: links Fehler im Muster, rechts kein Fehler im Muster.](fig:baum)
+    type: number
+    sentence: |
+      Kästchen oben links: __1__
+      Kästchen oben rechts: __2__
+      Kästchen unten, von links nach rechts: __3__, __4__, __5__, __6__
+    correct: [0.2, 0.8, 0.3, 0.7, 0.3, 0.7]
+    solution: "![Erste Stufe: Fehler bei den Nähten 0,2, kein Fehler bei den Nähten 0,8. Zweite Stufe, jeweils nach beiden Ergebnissen: Fehler im Muster 0,3, kein Fehler im Muster 0,7.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Regenschirme, die beide Fehler aufweisen („III. Wahl“), werden um € 2 pro Stück verkauft.
+      Regenschirme, die nur einen von beiden Fehlern aufweisen („II. Wahl“), werden um € 15 pro Stück verkauft.
+      Regenschirme, die keinen Fehler aufweisen („I. Wahl“), werden um € 30 pro Stück verkauft.
+    prompt: |
+      Vervollständigen Sie die nachstehende Tabelle.
+
+      | | I. Wahl | II. Wahl | III. Wahl |
+      |:---|:---:|:---:|:---:|
+      | Einnahmen pro Regenschirm in Euro | 30 | 15 | 2 |
+      | Wahrscheinlichkeit | | | |
+    type: number
+    sentence: |
+      Wahrscheinlichkeit für I. Wahl: __1__
+      Wahrscheinlichkeit für II. Wahl: __2__
+      Wahrscheinlichkeit für III. Wahl: __3__
+    correct: [0.56, 0.38, 0.06]
+    solution: |
+      | | I. Wahl | II. Wahl | III. Wahl |
+      |:---|:---:|:---:|:---:|
+      | Einnahmen pro Regenschirm in Euro | 30 | 15 | 2 |
+      | Wahrscheinlichkeit | $0,8 \cdot 0,7 = 0,56$ | $0,2 \cdot 0,7 + 0,8 \cdot 0,3 = 0,38$ | $0,2 \cdot 0,3 = 0,06$ |
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: c3
+    prompt: Berechnen Sie den Erwartungswert für die Einnahmen pro verkauftem Regenschirm.
+    type: number
+    sentence: € __1__
+    correct: [22.62]
+    solution: |
+      $30 \cdot 0,56 + 15 \cdot 0,38 + 2 \cdot 0,06 = 22,62$
+
+      Der Erwartungswert für die Einnahmen pro verkauftem Regenschirm beträgt € 22,62.
+    topic: B_P_5.2
+    suggested: [topic]
