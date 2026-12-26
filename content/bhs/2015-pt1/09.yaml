@@ -1,0 +1,52 @@
+title: Flächeninhalt eines Parallelogramms
+text: |
+  Ein Grundstück hat die Gestalt eines Parallelogramms $ABCD$. Zur Berechnung des Flächeninhalts dieses Grundstücks stehen folgende Formeln zur Verfügung:
+
+  (1) $A = a \cdot h_a$
+  (2) $A = a \cdot b \cdot \sin(\alpha)$
+
+  Entnehmen Sie die Bezeichnungen der nachstehenden, nicht maßstabgetreuen Skizze.
+
+  ![Parallelogramm mit den Eckpunkten A (links unten), B (rechts unten), C (rechts oben) und D (links oben). Die untere Seite AB ist mit a beschriftet, die linke Seite AD mit b. Der Winkel α liegt bei A zwischen den Seiten a und b. Die Höhe hₐ ist als senkrechte Strecke zwischen den Seiten AB und CD eingezeichnet, mit einem rechten Winkel auf der Seite a.](fig:parallelogramm)
+figures:
+  parallelogramm: {page: 20, box: [100, 285, 515, 465]}
+items:
+  - id: a1
+    prompt: Erklären Sie, warum diese beiden Formeln gleichwertig sind.
+    type: self_assessed
+    solution: |
+      Zeichnet man die Höhe $h_a$ im Eckpunkt $D$ ein, so entsteht ein rechtwinkeliges Dreieck.
+      In diesem gilt: $\sin(\alpha) = \dfrac{h_a}{b}$.
+      $h_a = b \cdot \sin(\alpha)$
+      $A = a \cdot h_a = a \cdot b \cdot \sin(\alpha)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: "Für das Grundstück werden folgende Maße angegeben: $b = 52,7$ m, $\\alpha = 53°$, $A = 4\\,133$ m²."
+    prompt: Berechnen Sie die Länge der Seite $a$.
+    type: number
+    sentence: $a =$ __1__ m
+    correct: [98.1..98.2]
+    solution: $a = \dfrac{A}{b \cdot \sin(\alpha)} = 98,19... \quad \Rightarrow \quad a \approx 98,2$ m
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie die Länge der Diagonale $BD$.
+    type: number
+    sentence: $\overline{BD} =$ __1__ m
+    correct: [78.6..78.7]
+    solution: $\overline{BD} = \sqrt{a^2 + b^2 - 2 \cdot a \cdot b \cdot \cos(\alpha)} = 78,68... \quad \Rightarrow \quad \overline{BD} \approx 78,7$ m
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c1
+    text: Die Länge der Seite $a$ wird verdreifacht und die Länge der zugehörigen Höhe $h_a$ halbiert.
+    prompt: Ermitteln Sie die Änderung des Flächeninhalts in Prozent.
+    type: number
+    sentence: "Änderung: __1__ %"
+    correct: [50]
+    solution: |
+      $A_{\text{neu}} = 3 \cdot a \cdot \dfrac{h_a}{2} = 1,5 \cdot a \cdot h_a = 1,5 \cdot A_{\text{alt}}$
+
+      Der neue Flächeninhalt ist um 50 % größer als der alte.
+    topic: "2.6"
+    suggested: [topic]

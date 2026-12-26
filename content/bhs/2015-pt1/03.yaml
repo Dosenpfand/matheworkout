@@ -1,0 +1,70 @@
+title: Halbwertszeit des Wissens
+text: |
+  Das zu einem bestimmten Zeitpunkt erworbene Wissen verliert im Laufe der Zeit aufgrund gesellschaftlicher Veränderungen, technologischer Neuerungen etc. an Aktualität und Gültigkeit („Relevanz“). Die nachstehende Abbildung beschreibt die Abnahme der Relevanz des Wissens in verschiedenen Fachbereichen. Für jedes Jahr wird angegeben, wie viel Prozent des ursprünglichen Wissens noch relevant sind.
+
+  ![Diagramm mit der Zeit in Jahren von 0 bis 23 (Gitterlinien im Abstand von 1) und der Relevanz des Wissens in Prozent von 0 bis 100 (Gitterlinien im Abstand von 10). Vier fallende Graphen beginnen im Punkt (0|100). Schulwissen: eine Gerade durch (8|80) und (20|50). Hochschulwissen: gekrümmt durch etwa (10|50) und (20|25). Technologiewissen: gekrümmt durch etwa (3|50), (6|25) und (10|10). IT-Fachwissen: gekrümmt durch etwa (1|50) und (2|25), ab etwa 9 Jahren fast auf der Zeitachse.](fig:relevanz)
+figures:
+  relevanz: {page: 6, box: [75, 228, 535, 511]}
+  loesung-relevanz: {from: LO, page: 6, box: [140, 165, 480, 380]}
+items:
+  - id: a1
+    text: Man geht davon aus, dass die Relevanz des beruflichen Fachwissens exponentiell abfällt und eine Halbwertszeit von 5 Jahren hat.
+    prompt: Zeichnen Sie in die Abbildung der Angabe den Verlauf der Relevanz des beruflichen Fachwissens im Intervall $[0; 15]$ ein.
+    type: self_assessed
+    solution: |
+      ![Zusätzlich eingezeichnet ist der Graph für das berufliche Fachwissen: eine gekrümmte, fallende Linie von (0|100) über (5|50) und (10|25) bis (15|12,5).](fig:loesung-relevanz)
+
+      *Dabei müssen die Werte nach 5, 10 bzw. 15 Jahren als 50 %, 25 % bzw. 12,5 % erkennbar sein.*
+    topic: "3.5"
+    suggested: [topic]
+  - id: b1
+    text: Die Relevanz von Technologiewissen nimmt mit einer Halbwertszeit von 3 Jahren exponentiell ab.
+    prompt: Stellen Sie diejenige Exponentialfunktion auf, die die Relevanz des Technologiewissens in Abhängigkeit von der Zeit beschreibt.
+    type: self_assessed
+    solution: |
+      Aufstellen der Exponentialfunktion:
+      $T(t) = 100 \cdot 2^{-\frac{t}{3}}$
+
+      $t$ … Zeit in Jahren
+      $T(t)$ … Relevanz des Technologiewissens zur Zeit $t$ in Prozent der anfänglichen Relevanz des Wissens
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, nach welcher Zeit die Relevanz des Technologiewissens auf 1 % der anfänglichen Relevanz abgesunken ist.
+    type: number
+    sentence: nach __1__ Jahren
+    correct: [19.9..20]
+    solution: |
+      Berechnung mittels Technologieeinsatz:
+      $1 = 100 \cdot 2^{-\frac{t}{3}} \quad \Rightarrow \quad t = 19,9... \approx 20$
+
+      Nach rund 20 Jahren ist die Relevanz des Technologiewissens auf 1 % der anfänglichen Relevanz gesunken.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Relevanz des Hochschulwissens lässt sich durch folgende Funktion $N$ beschreiben:
+
+      $N(t) = 100 \cdot e^{-0,0693 \cdot t}$
+
+      $t$ … Zeit in Jahren
+      $N(t)$ … Relevanz des Hochschulwissens zur Zeit $t$ in % des anfänglichen Hochschulwissens
+    prompt: Berechnen Sie, um wie viel Prozent die Relevanz des Hochschulwissens nach 7 Jahren bereits abgenommen hat.
+    type: number
+    sentence: um __1__ %
+    correct: [38..38.5]
+    solution: |
+      $100 - N(7) = 100 - 100 \cdot e^{-0,0693 \cdot 7} = 38,4... \approx 38$
+
+      Die Relevanz des Hochschulwissens hat um rund 38 % abgenommen.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: d1
+    text: Die Relevanz des Schulwissens kann in den ersten Jahrzehnten durch eine lineare Funktion beschrieben werden.
+    prompt: Lesen Sie aus der Abbildung in der Angabe die Steigung dieser linearen Funktion ab.
+    type: number
+    sentence: "Steigung: __1__"
+    correct: [-2.5]
+    solution: $k = -\dfrac{5}{2}$
+    topic: "3.2"
+    suggested: [topic]

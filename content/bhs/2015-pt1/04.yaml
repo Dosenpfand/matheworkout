@@ -1,0 +1,62 @@
+title: Gold
+text: Das Edelmetall Gold gilt als besonders wertvoll, weil es selten vorkommt, leicht zu Schmuck verarbeitet werden kann und sehr beständig ist.
+figures:
+  goldfoerderung: {page: 8, box: [105, 508, 512, 740]}
+items:
+  - id: a1
+    text: |
+      Der *World Gold Council*, eine globale Lobby-Organisation der Goldminenindustrie, schätzt die bis zum Jahr 2012 weltweit geförderte Goldmenge auf rund $1,713 \cdot 10^8$ Kilogramm (kg).
+      Gold hat eine Dichte von 19,3 Gramm pro Kubikzentimeter (g/cm³). Die Masse ist das Produkt von Volumen und Dichte.
+
+      Stellen Sie sich vor, dass die gesamte weltweit geförderte Goldmenge in einen Würfel gegossen wird.
+    prompt: Berechnen Sie die Kantenlänge dieses Würfels in Metern.
+    type: number
+    sentence: __1__ m
+    correct: [20.7..20.71]
+    solution: |
+      Kantenlänge des Würfels: $a = \sqrt[3]{V} = \sqrt[3]{\dfrac{1,713 \cdot 10^{11}\ \text{g}}{19,3\ \frac{\text{g}}{\text{cm}^3}}} = 2\,070,4...$ cm
+
+      Der Würfel hat eine Kantenlänge von rund 20,7 Metern.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Gold kommt in der Natur auch in der Form von Nuggets (Goldklumpen) vor. Es wird in der Einheit *Feinunze* (oz) gehandelt, die einer Masse von 31,1035 Gramm (g) reinen Goldes entspricht.
+
+      Gesucht ist der Wert $W$ eines Nuggets in Euro, wenn folgende Größen bekannt sind:
+
+      $m$ … Masse des Nuggets in Gramm (g)
+      $p$ … Preis in Euro für eine Feinunze Gold
+    prompt: |
+      Erstellen Sie eine Formel für $W$.
+
+      $W =$ ?
+    type: self_assessed
+    solution: $W = \dfrac{m \cdot p}{31,1035}$
+    topic: "2.6"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die nachstehende Grafik zeigt die weltweite jährliche Förderung von Gold ab dem Jahr 1900 in Tonnen.
+
+      ![Liniendiagramm „Weltweite Goldförderung ab 1900“ mit den Jahren von 1900 bis 2020 und den Tonnen pro Jahr von 0 bis 2 500; waagrechte Gitterlinien im Abstand von 100. Abgelesen etwa: 1900: 400, 1910: 700, 1920: 510, 1930: 650, 1940: 1 300, 1950: 880, 1960: 1 190, 1970: 1 480, 1980: 1 210, 1990: 2 180, 2000: 2 590, 2010: 2 550. Die Linie endet 2011 bei 2 700.](fig:goldfoerderung)
+
+      *Quelle: https://commons.wikimedia.org/wiki/File:Goldfoerderung.png [29.08.2013] (adaptiert)*
+    prompt: Lesen Sie aus der obigen Grafik ab, in welchem Jahrzehnt die weltweite Förderung absolut am stärksten gestiegen ist.
+    type: number
+    sentence: zwischen __1__ und __2__
+    correct: [1980..1981, 1989..1990]
+    solution: Die weltweite jährliche Förderung ist zwischen 1980 und 1990 absolut am stärksten gestiegen.
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: d1
+    text: "In einer Zeitung wird folgende Analyse veröffentlicht: „Der Wert der Ein-Unzen-Krugerrand-Goldmünze ist im Jahr 2010 um 20 % gestiegen. Im Jahr 2011 stieg der Wert nochmals um 10 %. Also ist der Wert der Münze in diesen beiden Jahren insgesamt um 30 % gestiegen.“"
+    prompt: Begründen Sie, warum diese Aussage über die Wertentwicklung nicht richtig ist.
+    type: self_assessed
+    solution: |
+      Die angegebenen Prozentsätze dürfen nicht addiert werden, weil sie sich nicht auf denselben Grundwert beziehen.
+      Der Wert der Goldmünze ist um den Faktor $1,2 \cdot 1,1 = 1,32$ gestiegen, also um 32 %.
+
+      *Richtig ist die Begründung, warum die angegebene Wertsteigerung nicht richtig ist, oder die Angabe des richtigen Prozentsatzes.*
+    topic: "1.5"
+    suggested: [topic]

@@ -1,0 +1,69 @@
+title: Brettspiele
+text: |
+  Beim Würfeln mit einem fairen Spielwürfel treten die Augenzahlen 1 bis 6 jeweils mit gleicher Wahrscheinlichkeit auf.
+
+  ![Zeichnung eines Spielwürfels; zu sehen sind vorne die Augenzahl 6, links 4 und oben 2.](fig:wuerfel)
+figures:
+  wuerfel: {page: 17, box: [472, 132, 550, 208]}
+  loesung-baum: {from: LO, page: 10, box: [180, 178, 440, 360]}
+  loesung-baum-leer: {from: LO, page: 10, box: [180, 178, 440, 360], hide: [[240, 203, 248, 222], [331, 208, 339, 227], [317, 254, 325, 273], [377, 259, 385, 278], [356, 298, 365, 317], [405, 301, 413, 321], [404, 307, 406, 313], [376, 264, 378, 270]]}
+items:
+  - id: a1
+    text: |
+      Bei einem Brettspiel wird zu Beginn des Spiels mit einem fairen Spielwürfel gewürfelt.
+      Um das Spiel beginnen zu können, muss man einen Sechser würfeln. In einem Durchgang hat man maximal 3 Versuche zur Verfügung. Sobald man einen Sechser gewürfelt hat, ist die nächste Spielerin/der nächste Spieler an der Reihe.
+    prompt: Stellen Sie alle möglichen Ausgänge („Sechser“ oder „kein Sechser“) für einen Durchgang für eine Spielerin/einen Spieler in einem Baumdiagramm dar.
+    type: self_assessed
+    solution: "![Dreistufiges Baumdiagramm. Vom Start führt ein Ast zu „Sechser“ und ein Ast zu „kein Sechser“ (durchgestrichener Sechser). Nach „Sechser“ endet der Baum. Nach „kein Sechser“ folgen in der zweiten und ebenso in der dritten Stufe wieder zwei Äste: einer zu „Sechser“ und einer zu „kein Sechser“.](fig:loesung-baum-leer)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Tragen Sie die entsprechenden Wahrscheinlichkeiten in das Baumdiagramm ein.
+    type: self_assessed
+    solution: |
+      ![Dreistufiges Baumdiagramm. In jeder Stufe steht beim Ast zu „Sechser“ 1/6 und beim Ast zu „kein Sechser“ 5/6.](fig:loesung-baum)
+
+      In jeder Stufe steht beim Ast zu „Sechser“ die Wahrscheinlichkeit $\dfrac{1}{6}$ und beim Ast zu „kein Sechser“ die Wahrscheinlichkeit $\dfrac{5}{6}$.
+    topic: "5.4"
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass eine Spielerin/ein Spieler in einem Durchgang das Spiel beginnen kann.
+    points: 2
+    type: number
+    sentence: __1__
+    correct: [0.42..0.422]
+    solution: |
+      gesuchte Wahrscheinlichkeit: $\dfrac{1}{6} + \dfrac{5}{6} \cdot \dfrac{1}{6} + \dfrac{5}{6} \cdot \dfrac{5}{6} \cdot \dfrac{1}{6} = \dfrac{91}{216} \approx 42,1$ %
+
+      *Ein Punkt für einen richtigen Ansatz, ein Punkt für die richtige Berechnung.*
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Bei einem Brettspiel wird mit einem fairen Spielwürfel gewürfelt und man rückt mit der Spielfigur so viele Felder vor, wie die gewürfelte Augenzahl angibt. Würfelt man im ersten Wurf einen Sechser, so würfelt man ein zweites Mal und rückt die dabei gewürfelte Augenzahl zusätzlich vor.
+      Die Zufallsvariable $X$ beschreibt die Anzahl der Felder, die man vorrücken darf.
+    prompt: Stellen Sie eine Tabelle auf, der man alle möglichen Werte dieser Zufallsvariablen $X$ und die zugehörigen Wahrscheinlichkeiten entnehmen kann.
+    points: 2
+    type: self_assessed
+    solution: |
+      | $x_i$ | 1 | 2 | 3 | 4 | 5 | 7 | 8 | 9 | 10 | 11 | 12 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | $P(X = x_i)$ | $\dfrac{1}{6}$ | $\dfrac{1}{6}$ | $\dfrac{1}{6}$ | $\dfrac{1}{6}$ | $\dfrac{1}{6}$ | $\dfrac{1}{36}$ | $\dfrac{1}{36}$ | $\dfrac{1}{36}$ | $\dfrac{1}{36}$ | $\dfrac{1}{36}$ | $\dfrac{1}{36}$ |
+
+      *Ein Punkt für die richtige und vollständige Angabe der Werte der Zufallsvariablen, ein Punkt für die richtige und vollständige Berechnung der zugehörigen Wahrscheinlichkeiten.*
+    topic: B_P_5.2
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie den Erwartungswert von $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [4.08..4.1]
+    solution: $E(X) = \dfrac{15}{6} + \dfrac{57}{36} \approx 4,08$
+    topic: B_P_5.2
+    suggested: [topic, range]
+  - id: b3
+    prompt: Interpretieren Sie die Bedeutung des Erwartungswertes in diesem Sachzusammenhang.
+    type: self_assessed
+    solution: Der Erwartungswert gibt an, um wie viele Felder man im Mittel vorrücken darf, wenn man oft spielt.
+    topic: B_P_5.2
+    suggested: [topic]

@@ -1,0 +1,75 @@
+title: Ganzkörperhyperthermie
+text: |
+  Bei einem Therapieverfahren wird die Körpertemperatur bewusst stark erhöht (künstliches Fieber). Die nachstehende Grafik dokumentiert näherungsweise den Verlauf des künstlichen Fiebers bei einer solchen Behandlung.
+
+  ![Graph von f; waagrecht die Zeit in h von 0 bis 5, senkrecht die Körpertemperatur in °C von 36 bis 42. Der Graph beginnt bei etwa (0|36,6), steigt bis zu einem Hochpunkt und fällt danach. Abgelesen etwa: (1|37,9), (2|39,8), (3|41,2), (4|41,1), (5|38,4).](fig:koerpertemperatur)
+
+  Die Funktion $f$ beschreibt den Zusammenhang zwischen Zeit und Körpertemperatur:
+
+  $f(t) = -0,18 \cdot t^3 + 0,85 \cdot t^2 + 0,6 \cdot t + 36,6$
+
+  $t$ … Zeit in Stunden (h) mit $0 \leq t \leq 5$
+  $f(t)$ … Körpertemperatur zur Zeit $t$ in °C
+figures:
+  koerpertemperatur: {page: 5, box: [288, 138, 570, 345]}
+items:
+  - id: a1
+    prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem die Körpertemperatur 37 °C beträgt.
+    type: number
+    sentence: $t =$ __1__ h
+    correct: [0.42..0.43]
+    solution: |
+      $-0,18 \cdot t^3 + 0,85 \cdot t^2 + 0,6 \cdot t + 36,6 = 37$
+
+      Lösung der Gleichung mittels Technologieeinsatz: $t = 0,429... \quad \Rightarrow \quad t \approx 0,43$ h
+    topic: "2.11"
+    suggested: [topic, range]
+  - id: b1
+    prompt: Dokumentieren Sie, wie die maximale Körpertemperatur im angegebenen Zeitintervall mithilfe der Differenzialrechnung berechnet werden kann.
+    type: self_assessed
+    solution: |
+      Dazu muss das Maximum der Funktion $f$ ermittelt werden: Man berechnet die Nullstellen der 1. Ableitung $f'$. Dann berechnet man die Funktionswerte an diesen Stellen und den Randstellen. Die größte dieser Zahlen ist der maximale Funktionswert.
+
+      *In der Grafik ist klar zu erkennen, dass der Extremwert der maximalen Körpertemperatur entspricht. Daher sind eine Überprüfung mithilfe der 2. Ableitung und eine Überprüfung der Randstellen nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic]
+  - id: b2
+    prompt: Begründen Sie, warum der Graph einer Polynomfunktion 3. Grades höchstens 2 Extrempunkte haben kann.
+    type: self_assessed
+    solution: Die 1. Ableitung einer Polynomfunktion 3. Grades ist eine quadratische Funktion. Eine quadratische Funktion hat höchstens 2 Nullstellen. Daher kann der Graph der Polynomfunktion 3. Grades nur höchstens 2 Extrempunkte haben.
+    topic: "4.4"
+    suggested: [topic]
+  - id: c1
+    prompt: Berechnen Sie den Zeitpunkt der maximalen Temperaturzunahme.
+    points: 2
+    type: number
+    sentence: $t =$ __1__ h
+    correct: [1.57..1.6]
+    solution: |
+      Die stärkste Temperaturzunahme erfolgt an der Maximumstelle von $f'$:
+      $f''(t) = -1,08t + 1,7$
+      $-1,08t + 1,7 = 0 \quad \Rightarrow \quad t = 1,57... \approx 1,6$
+
+      Rund 1,6 Stunden nach Beginn der Therapie ist die Temperaturzunahme am größten.
+
+      *In der Grafik ist klar zu erkennen, dass an der Stelle der maximalen Temperaturänderung eine Temperaturzunahme vorliegt. Daher ist eine rechnerische Überprüfung, ob an der berechneten Stelle eine Zu- oder Abnahme erfolgt, nicht erforderlich.*
+
+      *Ein Punkt für die Ermittlung der Wendestelle als Modell, ein Punkt für die korrekte Berechnung des Zeitpunktes.*
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: d1
+    text: |
+      Die mittlere Körpertemperatur $\overline{f}$ während der 5 Stunden andauernden Behandlung soll ermittelt werden.
+
+      Die mittlere Körpertemperatur in einem Zeitintervall $[t_1; t_2]$ ist:
+      $\overline{f} = \dfrac{1}{t_2 - t_1} \displaystyle\int_{t_1}^{t_2} f(t) \, \mathrm{d}t$
+    prompt: Berechnen Sie die mittlere Körpertemperatur $\overline{f}$ im Intervall $[0; 5]$.
+    type: number
+    sentence: $\overline{f} =$ __1__ °C
+    correct: [39.5..39.6]
+    solution: |
+      $\overline{f} = \dfrac{1}{5} \cdot \displaystyle\int_0^5 f(t) \, \mathrm{d}t = 39,55... \approx 39,6$
+
+      Die mittlere Körpertemperatur beträgt rund 39,6 °C.
+    topic: "4.8"
+    suggested: [topic, range]

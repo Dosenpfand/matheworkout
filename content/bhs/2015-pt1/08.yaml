@@ -1,0 +1,61 @@
+title: Füllstandmessung
+text: |
+  Ein Wasserauffanggefäß hat die Form zweier übereinandergestellter gleich hoher Zylinder.
+  Es wird durch einen konstanten Zufluss von 1 Liter pro Sekunde befüllt.
+  Der nachstehende Graph der Funktion $h$ beschreibt die Füllhöhe des Gefäßes in Abhängigkeit von der Zeit.
+
+  ![Koordinatensystem mit t in s von 0 bis 16 und h(t) in dm von 0 bis 5. Der Graph besteht aus zwei Strecken: von (0|0) nach (8|4) und von (8|4) nach (16|5). Auf der senkrechten Achse ist die Höhe 4 mit h₁ und die Höhe 5 mit h₂ beschriftet.](fig:graph)
+
+  Es stehen 2 Gefäße entsprechend der folgenden Abbildung zur Auswahl (Gefäß $B$ entspricht dem „umgedrehten“ Gefäß $A$):
+
+  ![Zwei Gefäße, jeweils im Querschnitt und als räumliche Zeichnung. Gefäß A: unten ein breiter Zylinder, darauf ein schmaler Zylinder. Gefäß B: unten ein schmaler Zylinder, darauf ein breiter Zylinder. In beiden Gefäßen reicht die Höhe h₁ vom Boden bis zum oberen Ende des unteren Zylinders und die Höhe h₂ vom Boden bis zum Wasserspiegel, der ein Stück höher im oberen Zylinder liegt.](fig:gefaesse)
+figures:
+  graph: {page: 18, box: [62, 212, 555, 461]}
+  gefaesse: {page: 18, box: [135, 503, 485, 730]}
+  koordinatensystem: {page: 19, box: [80, 230, 570, 478]}
+  loesung-graph: {from: LO, page: 11, box: [72, 230, 560, 478]}
+items:
+  - id: a1
+    text: Der oben stehende Graph gibt die Füllhöhe $h$ eines der beiden Gefäße richtig wieder.
+    prompt: Begründen Sie, warum das Gefäß $B$ zum angegebenen Graphen passt.
+    type: self_assessed
+    solution: Im Intervall $[0; 8]$ steigt der Füllstand schneller als im Intervall $[8; 16]$. Bei einer kleinen Querschnittsfläche steigt der Füllstand schneller. Folglich wird bei dem dargestellten Füllprozess zuerst der Zylinder mit der kleineren Querschnittsfläche befüllt, also Gefäß $B$.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Das Gefäß $A$ wird mit demselben konstanten Zufluss bis zu einer Höhe von 5 dm befüllt.
+      Die Funktion $h$ beschreibt die Füllhöhe des Gefäßes in Abhängigkeit von der Zeit.
+
+      $t$ … Zeit in Sekunden (s)
+      $h(t)$ … Füllhöhe zur Zeit $t$ in Dezimetern (dm)
+    prompt: |
+      Zeichnen Sie den Graphen dieser Funktion in das unten stehende Koordinatensystem ein.
+
+      ![Leeres Koordinatensystem mit t in s von 0 bis 36 (Gitterlinien im Abstand von 2) und h(t) in dm von 0 bis 5 (Gitterlinien im Abstand von 1). Auf der senkrechten Achse ist die Höhe 4 mit h₁ und die Höhe 5 mit h₂ beschriftet.](fig:koordinatensystem)
+    points: 2
+    type: self_assessed
+    solution: |
+      ![Der Graph besteht aus zwei Strecken: von (0|0) nach (32|4) und von (32|4) nach (34|5).](fig:loesung-graph)
+
+      *Ein Punkt für den ersten Abschnitt (bis 32 s), ein Punkt für den zweiten Abschnitt (ab 32 s).*
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: Bei der Befüllung mit einem konstanten Zufluss von 1 Liter pro Sekunde wird der untere Zylinder des Gefäßes $B$ innerhalb von 8 Sekunden bis zur Höhe $h_1 = 4$ dm befüllt.
+    prompt: Berechnen Sie den Radius dieses Zylinders.
+    points: 2
+    type: number
+    sentence: __1__ dm
+    correct: [0.79..0.8]
+    solution: |
+      Bei einem konstanten Zufluss von 1 Liter pro Sekunde sind nach 8 Sekunden insgesamt 8 Liter zugeflossen.
+
+      $V = r^2 \cdot \pi \cdot h$
+      $8 = r^2 \cdot \pi \cdot 4$
+
+      $r = \sqrt{\dfrac{2}{\pi}} = 0,79... \quad \Rightarrow \quad r \approx 0,8$ dm
+
+      *Ein Punkt für den richtigen Ansatz (Volumen als Produkt von Zeit und Zufluss), ein Punkt für die richtige Berechnung des Radius.*
+    topic: "2.5"
+    suggested: [topic, range]

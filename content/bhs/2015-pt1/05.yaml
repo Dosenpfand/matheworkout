@@ -1,0 +1,39 @@
+title: Stadtturm
+figures:
+  stadtturm: {page: 10, box: [150, 180, 510, 370]}
+items:
+  - id: a1
+    text: |
+      Von einer neuen Parkanlage sieht man die Spitze des 51 m hohen Stadtturms unter dem Höhenwinkel $\alpha = 38,2°$.
+
+      ![Auf einer waagrechten Strecke liegen von links nach rechts die Punkte P (Parkanlage), B und F. Senkrecht über F liegt der Punkt S; die Strecke FS ist mit „Stadtturm“ beschriftet, bei F ist ein rechter Winkel. Von P und von B führt je eine Strecke zum Punkt S. Der Winkel α liegt bei P zwischen den Strecken PF und PS, der Winkel 2α liegt bei B zwischen den Strecken BF und BS.](fig:stadtturm)
+    prompt: Berechnen Sie, um wie viel Meter man sich dem Stadtturm entlang der Strecke $\overline{PF}$ nähern muss, damit dieser unter dem doppelten Höhenwinkel zu sehen ist (siehe oben stehende Skizze).
+    points: 2
+    type: number
+    sentence: um __1__ m
+    correct: [52.4..52.5]
+    solution: |
+      $\dfrac{51}{\tan(\alpha)} - \dfrac{51}{\tan(2\alpha)} = 52,471... \approx 52,47$
+
+      Man muss sich um rund 52,47 m annähern.
+
+      *Ein Punkt für die Verwendung eines richtigen Modells, ein Punkt für die richtige Berechnung der Streckenlänge* $\overline{PB}$.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: Der Stadtturm mit einer Höhe $h$ wirft zu einem bestimmten Zeitpunkt einen Schatten der Länge $b$.
+    prompt: Stellen Sie eine Formel zur Berechnung des Höhenwinkels, unter dem die Sonne zu diesem Zeitpunkt in dieser Stadt erscheint, auf.
+    type: self_assessed
+    solution: |
+      Der Höhenwinkel $\alpha$ $(0° < \alpha < 90°)$ kann bestimmt werden durch:
+
+      $\alpha = \arctan\left(\dfrac{h}{b}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: Der 51 m hohe Stadtturm hat die Form eines Quaders mit quadratischer Grundfläche; die Seitenlänge dieses Quadrats beträgt 4 m. Zwei gegenüberliegende Seitenwände des Stadtturms sollen mit Glasplatten verkleidet werden. Pro Quadratmeter beträgt die Masse der verwendeten Glasplatten 30 Kilogramm.
+    prompt: Dokumentieren Sie, wie Sie die Gesamtmasse der Glasverkleidung in Tonnen berechnen können.
+    type: self_assessed
+    solution: Die einzukleidende Fläche setzt sich aus 2 Rechtecken (Seitenlängen 51 m und 4 m) zusammen. Um die Gesamtmasse der Glasverkleidung in Tonnen zu erhalten, muss der Gesamt-Flächeninhalt dieser beiden Rechtecke in Quadratmetern mit der Masse von 30 Kilogramm pro Quadratmeter multipliziert und anschließend durch 1 000 dividiert werden.
+    topic: "2.5"
+    suggested: [topic]
