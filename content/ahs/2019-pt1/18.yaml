@@ -1,0 +1,22 @@
+title: Flächeninhalte
+text: |
+  Die unten stehende Abbildung zeigt den Graphen der Funktion $f\colon \mathbb{R} \to \mathbb{R}$ und zwei markierte Flächenstücke.
+
+  Der Graph der Funktion $f$, die $x$-Achse und die Gerade $g$ mit der Gleichung $x = a$ schließen das Flächenstück ***I*** mit dem Inhalt $A_1$ ein.
+  Der Graph der Funktion $f$, die $x$-Achse und die Gerade $h$ mit der Gleichung $x = b$ schließen das Flächenstück ***II*** mit dem Inhalt $A_2$ ein.
+
+  ![Koordinatensystem ohne Skala, waagrecht x, senkrecht f(x). Der Graph von f fällt durch den Ursprung bis zu einem Tiefpunkt, steigt dann, schneidet die x-Achse zwischen a und b, erreicht vor b einen Hochpunkt, fällt wieder und schneidet die x-Achse rechts von b. Die senkrechten Geraden g und h verlaufen durch a und b auf der positiven x-Achse. Das Flächenstück I liegt zwischen a und der Nullstelle unterhalb der x-Achse, das größere Flächenstück II zwischen der Nullstelle und b oberhalb der x-Achse.](fig:flaechen)
+figures:
+  flaechen: {page: 20, box: [170, 259, 448, 558]}
+items:
+  - prompt: |
+      Geben Sie das bestimmte Integral $\displaystyle\int_a^b f(x)\,\mathrm{d}x$ mithilfe der Flächeninhalte $A_1$ und $A_2$ an!
+
+      $\displaystyle\int_a^b f(x)\,\mathrm{d}x =$ ?
+    type: self_assessed
+    solution: |
+      $\displaystyle\int_a^b f(x)\,\mathrm{d}x = A_2 - A_1$
+
+      *Äquivalente Ausdrücke sind als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]

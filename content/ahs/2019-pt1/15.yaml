@@ -1,0 +1,17 @@
+title: Werte einer Ableitungsfunktion
+text: Gegeben ist die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = 3 \cdot e^x$.
+items:
+  - prompt: |
+      Die nachstehenden Aussagen beziehen sich auf Eigenschaften der Funktion $f$ bzw. deren Ableitungsfunktion $f'$.
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Es gibt eine Stelle $x \in \mathbb{R}$ mit $f'(x) = 2$.
+      - "Für alle $x \\in \\mathbb{R}$ gilt: $f'(x) > f'(x + 1)$."
+      - "Für alle $x \\in \\mathbb{R}$ gilt: $f'(x) = 3 \\cdot f(x)$."
+      - Es gibt eine Stelle $x \in \mathbb{R}$ mit $f'(x) = 0$.
+      - "Für alle $x \\in \\mathbb{R}$ gilt: $f'(x) \\geq 0$."
+    correct: [1, 5]
+    topic: AN 2.1
+    suggested: [topic]

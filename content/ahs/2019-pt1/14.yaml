@@ -1,0 +1,24 @@
+title: Kapitalwachstum
+text: |
+  Ein Kapital von € 100.000 wird mit einem fixen jährlichen Zinssatz angelegt. Die nachstehende Tabelle gibt Auskunft über den Verlauf des Kapitals in den ersten drei Jahren. Dabei beschreibt $x_n$ das Kapital nach $n$ Jahren ($n \in \mathbb{N}$).
+
+  | $n$ in Jahren | $x_n$ in Euro |
+  |:---:|:---|
+  | 0 | $100\,000$ |
+  | 1 | $103\,000$ |
+  | 2 | $106\,090$ |
+  | 3 | $109\,272,7$ |
+items:
+  - prompt: |
+      Stellen Sie eine Gleichung zur Bestimmung des Kapitals $x_{n+1}$ aus dem Kapital $x_n$ auf!
+
+      $x_{n+1} =$ ?
+    type: self_assessed
+    solution: |
+      mögliche Vorgehensweise:
+      $\dfrac{x_1}{x_0} = \dfrac{103\,000}{100\,000} = 1,03$
+      $x_{n+1} = x_n \cdot 1,03$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AN 1.4
+    suggested: [topic]

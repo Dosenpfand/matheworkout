@@ -1,0 +1,21 @@
+title: Trefferwahrscheinlichkeit
+text: |
+  Bei einem Training wirft eine Basketballspielerin einen Ball sechsmal hintereinander zum Korb. Fällt der Ball in den Korb, spricht man von einem Treffer. Die Trefferwahrscheinlichkeit dieser Spielerin beträgt bei jedem Wurf 0,85 (unabhängig von den anderen Würfen).
+items:
+  - prompt: Ordnen Sie den vier Ereignissen jeweils denjenigen Term (aus A bis F) zu, der die Wahrscheinlichkeit des Eintretens dieses Ereignisses beschreibt!
+    type: match
+    rows:
+      - Die Spielerin trifft genau einmal.
+      - Die Spielerin trifft höchstens einmal.
+      - Die Spielerin trifft mindestens einmal.
+      - Die Spielerin trifft genau zweimal.
+    options:
+      - $1 - 0,85^6$
+      - $0,15^6 + \dbinom{6}{1} \cdot 0,85^1 \cdot 0,15^5$
+      - $1 - 0,15^6$
+      - $0,85^6 + \dbinom{6}{1} \cdot 0,85^5 \cdot 0,15^1$
+      - $6 \cdot 0,85 \cdot 0,15^5$
+      - $\dbinom{6}{2} \cdot 0,85^2 \cdot 0,15^4$
+    correct: [E, B, C, F]
+    topic: WS 3.2
+    suggested: [topic]

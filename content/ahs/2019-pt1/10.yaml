@@ -1,0 +1,19 @@
+title: Verlauf einer Polynomfunktion vierten Grades
+text: Es gibt Polynomfunktionen vierten Grades, die genau drei Nullstellen $x_1$, $x_2$ und $x_3$ mit $x_1, x_2, x_3 \in \mathbb{R}$ und $x_1 < x_2 < x_3$ haben.
+figures:
+  achsen: {page: 12, box: [170, 270, 450, 545]}
+  loesung: {from: LO, page: 13, box: [175, 195, 445, 413]}
+items:
+  - prompt: |
+      Skizzieren Sie im nachstehenden Koordinatensystem im Intervall $[-4;\ 4]$ den Verlauf des Graphen einer solchen Funktion $f$ mit allen drei Nullstellen im Intervall $[-3;\ 3]$!
+
+      ![Leeres Koordinatensystem ohne Gitter, waagrecht x, senkrecht f(x). Auf der waagrechten Achse sind −4, −3, 3 und 4 markiert, die senkrechte Achse hat keine Skala.](fig:achsen)
+    type: self_assessed
+    solution: |
+      mögliche Lösung:
+
+      ![Der Graph von f kommt bei x = −4 von unten, schneidet die x-Achse knapp rechts von −3, steigt bis zu einem Hochpunkt, fällt wieder und berührt die x-Achse etwas rechts vom Ursprung von oben. Danach steigt er bis zu einem zweiten Hochpunkt, schneidet die x-Achse knapp vor 3 und fällt bis x = 4 steil ab.](fig:loesung)
+
+      Alle drei Nullstellen müssen im Intervall $[-3;\ 3]$ liegen und genau eine der drei Nullstellen muss eine lokale Extremstelle sein. Der Verlauf des Graphen soll vor der ersten Nullstelle und nach der dritten Nullstelle klar erkennbar sein.
+    topic: FA 4.4
+    suggested: [topic]

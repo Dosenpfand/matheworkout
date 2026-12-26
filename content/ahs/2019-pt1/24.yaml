@@ -1,0 +1,13 @@
+title: Konfidenzintervall
+text: Jemand möchte den unbekannten Anteil $p$ derjenigen Wählerinnen und Wähler ermitteln, die bei einer Wahl für den Kandidaten $A$ stimmen werden, und beauftragt ein Meinungsforschungsinstitut damit, diesen Anteil $p$ zu schätzen. Im Zuge dieser Schätzung werden 200 Stichproben mit jeweils gleichem Umfang ermittelt. Für jede dieser Stichproben wird das entsprechende 95-%-Konfidenzintervall berechnet.
+items:
+  - prompt: Berechnen Sie die erwartete Anzahl derjenigen Intervalle, die den unbekannten Anteil $p$ enthalten!
+    type: number
+    sentence: __1__
+    correct: [190]
+    solution: |
+      mögliche Vorgehensweise:
+      $200 \cdot 0,95 = 190$
+
+      Die erwartete Anzahl ist 190.
+    topic: WS 4.1

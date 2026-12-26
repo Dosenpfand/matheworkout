@@ -1,0 +1,22 @@
+title: Dreieck
+text: |
+  Gegeben ist nachstehendes Dreieck mit den Seitenlängen $r$, $s$ und $t$.
+
+  ![Dreieck mit den Seiten r, s und t. Die Seite t liegt oben waagrecht. Am linken Ende von t beginnt die kurze Seite r, am rechten Ende die lange Seite s; r und s treffen einander unten. Der Winkel zwischen r und t beträgt 70°, der Winkel zwischen r und s ist als rechter Winkel gekennzeichnet.](fig:dreieck)
+figures:
+  dreieck: {page: 8, box: [185, 165, 430, 265]}
+items:
+  - prompt: Berechnen Sie das Verhältnis $\dfrac{r}{t}$ für dieses Dreieck!
+    type: number
+    sentence: $\dfrac{r}{t} =$ __1__
+    correct: [0.3..0.4]
+    solution: |
+      $\dfrac{r}{t} = \cos(70°)$
+
+      *oder:*
+
+      $\dfrac{r}{t} \approx 0,34$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,3;\ 0,4]$*
+    topic: AG 4.1

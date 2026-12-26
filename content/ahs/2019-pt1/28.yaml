@@ -1,0 +1,108 @@
+title: Wings for Life World Run
+text: |
+  Der *Wings for Life World Run* ist ein in vielen Ländern zur gleichen Zeit stattfindender Volkslauf. Eine Besonderheit dieses Laufs ist, dass keine vorgegebene Distanz zurückgelegt werden muss.
+
+  Es starten alle Läufer/innen weltweit gleichzeitig um 11:00 UTC (koordinierte Weltzeit). Vom jeweiligen Startpunkt startet 30 Minuten später ein Auto, das sogenannte *Catcher-Car*, und fährt die Strecke ab. Dabei erhöht sich die Geschwindigkeit des Autos nach einem vorgegebenen Zeitplan. Für jede teilnehmende Person endet der Lauf, wenn sie vom Catcher-Car überholt wird. Das Ergebnis für eine teilnehmende Person ist die Länge derjenigen Strecke, die diese Person bis zum Zeitpunkt des Überholens durch das Catcher-Car zurückgelegt hat.
+
+  Für die Geschwindigkeiten des Catcher-Cars wurden bis zum Jahr 2018 folgende Werte vorgegeben (diese dienen modellhaft als Grundlage für die Bearbeitung der folgenden Aufgabenstellungen):
+
+  | Uhrzeit | Geschwindigkeit |
+  |:---:|:---:|
+  | von 11:30 bis 12:30 | 15 km/h |
+  | von 12:30 bis 13:30 | 16 km/h |
+  | von 13:30 bis 14:30 | 17 km/h |
+  | von 14:30 bis 15:30 | 20 km/h |
+  | von 15:30 bis 16:30 | 20 km/h |
+  | ab 16:30 | 35 km/h |
+items:
+  - id: a1
+    text: |
+      Eine Person läuft mit konstanter Geschwindigkeit, bis sie vom Catcher-Car überholt wird. Diese Person wird während der 15-km/h-Phase des Catcher-Cars überholt.
+      Die Laufzeit $t$ der Person hängt von der Geschwindigkeit $v$ der Person ab.
+    prompt: |
+      Geben Sie einen Term an, mit dem $t$ bei Kenntnis von $v$ berechnet werden kann (mit $t$ in h und $v$ in km/h)!
+
+      $t =$ ?
+    type: self_assessed
+    solution: |
+      möglicher Term:
+      $v \cdot t = 15 \cdot (t - 0,5) \Rightarrow t = \dfrac{7,5}{15 - v}$
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: a2
+    text: Im Jahr 2016 betrug die (konstante) Geschwindigkeit einer Person bei diesem Lauf 9 km/h. Ein Jahr später war ihre (konstante) Geschwindigkeit bei diesem Lauf um 10 % höher.
+    prompt: Geben Sie an, um wie viel Prozent sich dadurch die Streckenlänge erhöhte, die diese Person zurücklegte, bis sie vom Catcher-Car überholt wurde!
+    type: number
+    sentence: Die zurückgelegte Streckenlänge erhöhte sich dadurch um ca. __1__ %.
+    correct: [29..30]
+    solution: |
+      mögliche Vorgehensweise:
+      $s = v \cdot t$
+      $s = v \cdot \dfrac{7,5}{15 - v}$
+      $v = 9$ km/h: $s = 11,25$ km
+      $v = 9,9$ km/h: $s \approx 14,559$ km
+      $\dfrac{14,559}{11,25} \approx 1,294$
+
+      Die zurückgelegte Streckenlänge erhöhte sich dadurch um ca. 29,4 %.
+
+      *Toleranzintervall: [29 %; 30 %]*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Eine bestimmte gut trainierte Person läuft während der ersten Stunde mit einer konstanten Geschwindigkeit und benötigt dabei pro Kilometer 5 Minuten. Anschließend wird sie langsamer. Ab diesem Zeitpunkt (also für $t \geq 1$) kann ihre Geschwindigkeit mithilfe der Funktion $v$ in Abhängigkeit von der gelaufenen Zeit modelliert werden. Für die Geschwindigkeit $v(t)$ gilt:
+
+      $v(t) = 12 \cdot 0,7^{t-1}$ mit $t$ in h und $v(t)$ in km/h
+    prompt: Deuten Sie den Ausdruck $12 + \displaystyle\int_1^b v(t)\,\mathrm{d}t$ mit $b \geq 1$ im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      mögliche Deutung:
+      Der Ausdruck beschreibt die Streckenlänge, die die Person bis zum Zeitpunkt $t = b$ zurücklegt.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie die Uhrzeit, zu der das Catcher-Car diese Person überholt!
+    type: number
+    sentence: "Uhrzeit: __1__ : __2__ UTC"
+    correct: [12, 52..53]
+    solution: |
+      mögliche Vorgehensweise:
+      $12 + \displaystyle\int_1^b v(t)\,\mathrm{d}t = 15 + 16 \cdot (b - 1,5) \Rightarrow b \approx 1,878$
+
+      Die Laufzeit der Person bis zum Zeitpunkt des Überholens beträgt ca. 1 h 53 min.
+      Uhrzeit: 12:53 UTC
+
+      *Auch 12:52 UTC ist als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Eine Gruppe von Läuferinnen und Läufern wird während der 20-km/h-Phase des Catcher-Cars überholt. Juri schließt aus dieser Information, dass diese Gruppe nicht weniger als 40 km und nicht mehr als 88 km zurückgelegt hat, bis sie vom Catcher-Car überholt wurde.
+      Leo meint zu dieser Behauptung: „Deine Aussage ist wahr, aber ich könnte ein kleineres Intervall nennen, das ebenso zutrifft.“
+    prompt: Geben Sie an, ob die Behauptung von Leo stimmt, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Die Behauptung von Leo stimmt.
+
+      mögliche Begründung:
+      Das Catcher-Car legt bis zum Beginn der 20-km/h-Phase 48 km zurück, daher muss der Läufer zumindest 48 km zurückgelegt haben. Das Catcher-Car legt innerhalb der 20-km/h-Phase weitere 40 km zurück, bevor es die 35-km/h-Phase startet. Daher legt der Läufer höchstens 88 km zurück, wenn er in dieser Phase überholt wird. Somit ist es Leo möglich, ein kleineres Intervall anzugeben. (Das kleinstmögliche Intervall beträgt [48 km; 88 km].)
+
+      *Die Begründung ist ausreichend, wenn aus ihr klar hervorgeht, dass die Breite des Intervalls durch Vergrößerung der linken Intervallgrenze verringert werden kann, die Angabe eines konkreten Intervalls ist dafür nicht erforderlich.*
+    topic: FA 1.7
+  - id: c2
+    text: In Wien legte 2017 die schnellste Teilnehmerin eine Strecke von 51,72 km zurück, bis sie vom Catcher-Car überholt wurde.
+    prompt: Berechnen Sie ihre durchschnittliche Geschwindigkeit $\overline{v}$!
+    type: number
+    sentence: $\overline{v} =$ __1__ km/h
+    correct: [13.5..14.5]
+    solution: |
+      Die Teilnehmerin wurde während der 20-km/h-Phase des Catcher-Cars überholt.
+
+      $t = 3,5 + \dfrac{3,72}{20} = 3,686$ h
+      $\overline{v} = \dfrac{51,72}{3,686} \approx 14,03$ km/h
+
+      *Toleranzintervall: $[13,5;\ 14,5]$*
+    topic: AN 1.3
+    suggested: [topic]

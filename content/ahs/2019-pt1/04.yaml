@@ -1,0 +1,23 @@
+title: Eckpunkte eines Quaders
+text: |
+  In der nachstehenden Abbildung ist ein Quader dargestellt. Die Eckpunkte $A$, $B$, $C$ und $E$ sind beschriftet.
+
+  ![Schrägbild eines Quaders. Von der Grundfläche sind drei Eckpunkte beschriftet: A links, B vorne und C rechts; der vierte Eckpunkt der Grundfläche liegt hinten und ist unbeschriftet, die drei von ihm ausgehenden Kanten sind strichliert. E liegt senkrecht über A. Die drei anderen Eckpunkte der Deckfläche sind unbeschriftet.](fig:quader)
+figures:
+  quader: {page: 6, box: [195, 182, 402, 375]}
+  loesung: {from: LO, page: 7, box: [205, 163, 415, 372]}
+items:
+  - text: |
+      Für weitere Eckpunkte $R$, $S$ und $T$ des Quaders gilt:
+
+      $R = E + \overrightarrow{AB}$
+
+      $S = A + \overrightarrow{AE} + \overrightarrow{BC}$
+
+      $T = E + \overrightarrow{BC} - \overrightarrow{AE}$
+    prompt: Beschriften Sie in der oben stehenden Abbildung klar erkennbar die Eckpunkte $R$, $S$ und $T$!
+    type: self_assessed
+    solution: |
+      ![Derselbe Quader mit den zusätzlichen Beschriftungen R, S und T. R liegt senkrecht über B. T ist der hintere Eckpunkt der Grundfläche, S liegt senkrecht über T.](fig:loesung)
+    topic: AG 3.3
+    suggested: [topic]

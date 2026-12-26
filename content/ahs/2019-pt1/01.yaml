@@ -1,0 +1,17 @@
+title: Rechenoperationen
+text: "Für zwei ganze Zahlen $a, b$ mit $a < 0$ und $b < 0$ gilt: $b = 2 \\cdot a$."
+items:
+  - prompt: |
+      Welche der nachstehenden Berechnungen haben stets eine natürliche Zahl als Ergebnis?
+      Kreuzen Sie die beiden zutreffenden Berechnungen an!
+    type: choice
+    pick: 2
+    options:
+      - $a + b$
+      - "$b : a$"
+      - "$a : b$"
+      - $a \cdot b$
+      - $b - a$
+    correct: [2, 4]
+    topic: AG 1.1
+    suggested: [topic]

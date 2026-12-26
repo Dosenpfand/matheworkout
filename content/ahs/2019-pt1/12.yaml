@@ -1,0 +1,21 @@
+title: Graphen zweier Winkelfunktionen
+text: |
+  Die nachstehende Abbildung zeigt die Graphen der Funktionen $f_1\colon \mathbb{R} \to \mathbb{R}$ und $f_2\colon \mathbb{R} \to \mathbb{R}$ mit $f_1(x) = a_1 \cdot \sin(b_1 \cdot x)$ sowie $f_2(x) = a_2 \cdot \sin(b_2 \cdot x)$ mit $a_1, a_2, b_1, b_2 > 0$.
+
+  ![Koordinatensystem mit Gitter ohne Zahlen, waagrecht x, senkrecht f₁(x) und f₂(x). Beide Graphen gehen durch den Ursprung und steigen dort. Der Graph von f₁ (durchgezogen) hat Hochpunkte 1 und 5 Kästchen rechts vom Ursprung in der Höhe von 2 Kästchen und Tiefpunkte 3 und 7 Kästchen rechts vom Ursprung, 2 Kästchen unter der x-Achse. Der Graph von f₂ (strichliert) hat Hochpunkte rund 0,7, rund 3,3 und 6 Kästchen rechts vom Ursprung in der Höhe von 3 Kästchen und Tiefpunkte 2, rund 4,7 und rund 7,3 Kästchen rechts vom Ursprung, 3 Kästchen unter der x-Achse.](fig:graphen)
+figures:
+  graphen: {page: 14, box: [105, 182, 517, 512]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Für die Parameterwerte gilt __1__ und __2__.
+    options:
+      - - $a_2 < a_1$
+        - $a_1 \leq a_2 \leq 2 \cdot a_1$
+        - $a_2 > 2 \cdot a_1$
+      - - $b_2 < b_1$
+        - $b_1 \leq b_2 \leq 2 \cdot b_1$
+        - $b_2 > 2 \cdot b_1$
+    correct: [2, 2]
+    topic: FA 6.3
+    suggested: [topic]

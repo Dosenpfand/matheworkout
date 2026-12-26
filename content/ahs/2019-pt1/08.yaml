@@ -1,0 +1,28 @@
+title: Arbeitslosenrate
+text: |
+  Ein Politiker, der die erfolgreiche Arbeitsmarktpolitik einer Regierungspartei hervorheben möchte, sagt: „Die Zunahme der Arbeitslosenrate verringerte sich während des ganzen Jahres.“
+  Ein Politiker der Opposition sagt darauf: „Die Arbeitslosenrate ist während des ganzen Jahres gestiegen.“
+figures:
+  graph-1: {page: 10, box: [99, 343, 248, 490]}
+  graph-2: {page: 10, box: [99, 494, 248, 640]}
+  graph-3: {page: 10, box: [99, 644, 248, 791]}
+  graph-4: {page: 10, box: [334, 343, 483, 490]}
+  graph-5: {page: 10, box: [334, 494, 483, 640]}
+  graph-6: {page: 10, box: [334, 644, 483, 791]}
+items:
+  - text: Die Entwicklung der Arbeitslosenrate während dieses Jahres kann durch eine Funktion $f$ in Abhängigkeit von der Zeit modelliert werden.
+    prompt: |
+      Welcher der nachstehenden Graphen stellt die Entwicklung der Arbeitslosenrate während dieses Jahres dar, wenn die Aussagen beider Politiker zutreffen?
+      Kreuzen Sie den zutreffenden Graphen an!
+    type: choice
+    pick: 1
+    options:
+      - "![Der Graph von f beginnt in mittlerer Höhe waagrecht und verläuft dann bogenförmig nach oben, immer steiler.](fig:graph-1)"
+      - "![Der Graph von f beginnt oben auf der senkrechten Achse und verläuft bogenförmig nach unten, zuerst steil und dann immer flacher.](fig:graph-2)"
+      - "![Der Graph von f beginnt in mittlerer Höhe und verläuft bogenförmig nach oben, zuerst steil und dann immer flacher.](fig:graph-3)"
+      - "![Der Graph von f beginnt in mittlerer Höhe und verläuft nach oben, zuerst steil, dann flach und am Ende wieder steil.](fig:graph-4)"
+      - "![Der Graph von f beginnt in mittlerer Höhe und verläuft s-förmig nach oben, zuerst flach, dann steil und am Ende wieder flach.](fig:graph-5)"
+      - "![Der Graph von f beginnt oben auf der senkrechten Achse waagrecht und verläuft dann bogenförmig nach unten, immer steiler.](fig:graph-6)"
+    correct: [3]
+    topic: FA 1.5
+    suggested: [topic]

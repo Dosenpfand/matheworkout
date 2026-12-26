@@ -1,0 +1,19 @@
+title: Lawinengefahr
+text: |
+  In den Wintermonaten wird täglich vom Lawinenwarndienst der sogenannte *Lawinenlagebericht* veröffentlicht. Dieser enthält unter anderem eine Einschätzung der Lawinengefahr entsprechend den fünf Gefahrenstufen.
+
+  In einer bestimmten Region wurden im Winter 2013/14 Aufzeichnungen über die Gefahrenstufen geführt. Die Aufzeichnungen listen in einer Datenliste alle Tage auf, an denen eine der Gefahrenstufen 1 bis 4 galt. (Für die Gefahrenstufe 5 gibt es in dieser Datenliste keinen Eintrag, da diese Gefahrenstufe im betrachteten Zeitraum nicht auftrat.)
+  Die nachstehende Abbildung zeigt den relativen Anteil der Tage mit einer entsprechenden Gefahrenstufe.
+
+  ![Kreisdiagramm mit vier Sektoren ohne Zahlenangaben. Die Trennlinien liegen, im Uhrzeigersinn von oben gemessen, bei 0°, rund 93°, rund 297° und rund 356°. Die Sektoren sind in dieser Reihenfolge mit Gefahrenstufe 1, Gefahrenstufe 2, Gefahrenstufe 3 und Gefahrenstufe 4 beschriftet.](fig:kreisdiagramm)
+figures:
+  kreisdiagramm: {page: 22, box: [176, 308, 436, 450]}
+items:
+  - prompt: Begründen Sie, warum die Gefahrenstufe 2 der Median der Datenliste (die der obigen Abbildung zugrunde liegt) sein muss!
+    type: self_assessed
+    solution: |
+      mögliche Begründung:
+      Der Zentriwinkel des Sektors für „Gefahrenstufe 2“ ist größer als 180°. Das bedeutet, dass mehr als 50 % der Einträge in der zugrunde liegenden Datenliste Tage mit „Gefahrenstufe 2“ sind. Daher beträgt der Median 2.
+
+      *Andere richtige Begründungen (z. B. grafische Begründungen) sind ebenfalls als richtig zu werten.*
+    topic: WS 1.4

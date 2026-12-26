@@ -1,0 +1,20 @@
+title: Ungleichungen lösen
+text: |
+  Gegeben sind zwei lineare Ungleichungen.
+
+  $\text{I:}\quad 7 \cdot x + 67 > -17$
+  $\text{II:}\quad -25 - 4 \cdot x > 7$
+items:
+  - prompt: |
+      Gesucht sind alle reellen Zahlen $x$, die beide Ungleichungen erfüllen.
+      Geben Sie die Menge dieser Zahlen als Intervall an!
+    type: self_assessed
+    solution: |
+      mögliche Vorgehensweise:
+      $\text{I:}\quad 7 \cdot x + 67 > -17 \Rightarrow x > -12$
+      $\text{II:}\quad -25 - 4 \cdot x > 7 \Rightarrow x < -8$
+
+      Menge aller reellen Zahlen $x$, die beide Ungleichungen erfüllen: $(-12;\ -8)$
+
+      *Andere Schreibweisen der Lösungsmenge sind ebenfalls als richtig zu werten. Die Angabe eines halboffenen oder geschlossenen Intervalls ist nicht richtig.*
+    topic: AG 2.4

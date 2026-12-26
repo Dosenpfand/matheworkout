@@ -1,0 +1,33 @@
+title: Freizeitverhalten von Jugendlichen
+text: |
+  Es wurden 400 Jugendliche zu ihrem Freizeitverhalten befragt. Von allen Befragten gaben 330 an, Mitglied in einem Sportverein zu sein, 146 gaben an, ein Instrument zu spielen, und 98 gaben an, sowohl Mitglied in einem Sportverein zu sein als auch ein Instrument zu spielen.
+
+  Das Ergebnis dieser Befragung ist in der nachstehenden Tabelle eingetragen.
+
+  | | spielt Instrument | spielt kein Instrument | gesamt |
+  |:---|:---:|:---:|:---:|
+  | Mitglied in Sportverein | 98 | $\boxed{\phantom{mm}}$ | 330 |
+  | kein Mitglied in Sportverein | $\boxed{\phantom{mm}}$ | $\boxed{\phantom{mm}}$ | $\boxed{\phantom{mm}}$ |
+  | gesamt | 146 | $\boxed{\phantom{mm}}$ | 400 |
+items:
+  - prompt: Geben Sie die relative Häufigkeit $h$ der befragten Jugendlichen an, die weder Mitglied in einem Sportverein sind noch ein Instrument spielen!
+    type: number
+    sentence: $h =$ __1__
+    correct: [0.05..0.06]
+    solution: |
+      mögliche Vorgehensweise:
+
+      | | spielt Instrument | spielt kein Instrument | gesamt |
+      |:---|:---:|:---:|:---:|
+      | Mitglied in Sportverein | 98 | **232** | 330 |
+      | kein Mitglied in Sportverein | **48** | **22** | **70** |
+      | gesamt | 146 | **254** | 400 |
+
+      Es haben 22 Jugendliche angegeben, dass sie weder Mitglied in einem Sportverein sind noch ein Instrument spielen.
+
+      $h = \dfrac{22}{400} = 0,055$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten. Die angeführte Tabelle muss nicht ausgefüllt sein.*
+      *Toleranzintervall: $[0,05;\ 0,06]$ bzw. [5 %; 6 %]*
+    topic: WS 1.1
+    suggested: [topic]

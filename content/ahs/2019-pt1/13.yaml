@@ -1,0 +1,31 @@
+title: Kriminalstatistik 2010–2011
+text: |
+  Die nachstehende Tabelle gibt an, wie viele Kriminalfälle in jedem Bundesland in Österreich in den Jahren 2010 und 2011 angezeigt wurden.
+
+  | Bundesland | angezeigte Kriminalfälle 2010 | angezeigte Kriminalfälle 2011 |
+  |:---|---:|---:|
+  | Burgenland | $9\,306$ | $10\,391$ |
+  | Kärnten | $30\,192$ | $29\,710$ |
+  | Niederösterreich | $73\,146$ | $78\,634$ |
+  | Oberösterreich | $66\,141$ | $67\,477$ |
+  | Salzburg | $29\,382$ | $30\,948$ |
+  | Steiermark | $55\,167$ | $55\,472$ |
+  | Tirol | $44\,185$ | $45\,944$ |
+  | Vorarlberg | $20\,662$ | $20\,611$ |
+  | Wien | $207\,564$ | $200\,820$ |
+
+  *Quelle: http://www.bmi.gv.at/cms/BK/publikationen/krim_statistik/files/2011/KrimStat_Entwicklung_2011.pdf [24.10.2016].*
+items:
+  - prompt: Geben Sie für das Burgenland die relative Änderung der angezeigten Kriminalfälle im Jahr 2011 im Vergleich zum Jahr 2010 an!
+    type: number
+    sentence: __1__
+    correct: [0.11..0.12]
+    solution: |
+      mögliche Vorgehensweise:
+      $\dfrac{10\,391 - 9\,306}{9\,306} \approx 0,117$
+
+      Die relative Änderung beträgt ca. 0,117.
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,11;\ 0,12]$ bzw. [11 %; 12 %]*
+    topic: AN 1.1

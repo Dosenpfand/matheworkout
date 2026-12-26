@@ -1,0 +1,20 @@
+title: Funktionen zuordnen
+text: |
+  Gegeben ist die Formel $F = \dfrac{a^2 \cdot b}{c^n} + d$ mit $a, b, c, d \in \mathbb{R}$, $n \in \mathbb{N}$ und $c \neq 0$, $n \neq 0$.
+
+  Nimmt man an, dass eine der Größen $a$, $b$, $c$, $d$ oder $n$ variabel ist und die anderen Größen konstant sind, so kann $F$ als Funktion in Abhängigkeit von der variablen Größe interpretiert werden.
+items:
+  - prompt: |
+      Welche der unten angegebenen Zuordnungen beschreiben (mit geeignetem Definitions- und Wertebereich) eine lineare Funktion?
+      Kreuzen Sie die beiden zutreffenden Zuordnungen an!
+    type: choice
+    pick: 2
+    options:
+      - $a \mapsto \dfrac{a^2 \cdot b}{c^n} + d$
+      - $b \mapsto \dfrac{a^2 \cdot b}{c^n} + d$
+      - $c \mapsto \dfrac{a^2 \cdot b}{c^n} + d$
+      - $d \mapsto \dfrac{a^2 \cdot b}{c^n} + d$
+      - $n \mapsto \dfrac{a^2 \cdot b}{c^n} + d$
+    correct: [2, 4]
+    topic: FA 1.2
+    suggested: [topic]

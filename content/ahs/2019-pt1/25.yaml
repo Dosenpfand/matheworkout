@@ -1,0 +1,148 @@
+title: Zuverlässigkeit eines Systems
+text: |
+  Ein System ist im Folgenden eine Maschine, die aus mehreren Bauteilen besteht. Jedes Bauteil dieses Systems kann mit einer gewissen Wahrscheinlichkeit korrekt funktionieren oder ausfallen. Wenn einzelne Bauteile eines Systems ausfallen, hängt es von der Bauart des Systems ab, ob das gesamte System weiter funktioniert oder ob es ausfällt.
+
+  Unter der *Zuverlässigkeit eines Bauteils* versteht man die Wahrscheinlichkeit dafür, dass das Bauteil korrekt funktioniert, also nicht ausfällt. Das gilt jeweils für eine bestimmte Zeitdauer und unter bestimmten Bedingungen.
+
+  Unter der *Zuverlässigkeit eines Systems* versteht man die Wahrscheinlichkeit dafür, dass das System korrekt funktioniert, also nicht ausfällt. (Es wird modellhaft angenommen, dass Ausfälle von Bauteilen voneinander unabhängig sind.) Die entsprechende Gegenwahrscheinlichkeit heißt Ausfallwahrscheinlichkeit.
+
+  Man unterscheidet zwei einfache Typen von Systemen:
+
+  Seriensysteme:
+
+  ![Schaltbild: Auf einer waagrechten Leitung liegen zwei leere Kästchen hintereinander.](fig:serie)
+
+  Ein Seriensystem funktioniert genau dann, wenn alle Bauteile funktionieren.
+
+  Parallelsysteme:
+
+  ![Schaltbild: Eine Leitung teilt sich in zwei Zweige, die danach wieder zusammenlaufen. In jedem der beiden Zweige liegt ein leeres Kästchen.](fig:parallel)
+
+  Ein Parallelsystem funktioniert genau dann, wenn mindestens ein Bauteil funktioniert.
+figures:
+  serie: {page: 28, box: [205, 355, 425, 392]}
+  parallel: {page: 28, box: [215, 412, 415, 483]}
+  system-a: {page: 28, box: [219, 544, 435, 580]}
+  system-b: {page: 29, box: [220, 106, 420, 176]}
+  system-c: {page: 29, box: [140, 391, 497, 462]}
+  system-d: {page: 29, box: [175, 467, 465, 538]}
+items:
+  - id: a1
+    text: |
+      Gegeben ist das System $A$:
+
+      ![Schaltbild von System A: Auf einer waagrechten Leitung liegen die Bauteile T₁ und T₂ hintereinander.](fig:system-a)
+
+      Das Bauteil $T_1$ hat die Zuverlässigkeit $p_1$ und das Bauteil $T_2$ hat die Zuverlässigkeit $p_2$.
+
+      Betrachten Sie die Zuverlässigkeit des Systems $A$ als Funktion $z_A$ von $p_1$ und $p_2$.
+    prompt: |
+      Geben Sie $z_A(p_1, p_2)$ an!
+
+      $z_A(p_1, p_2) =$ ?
+    type: self_assessed
+    solution: |
+      $z_A(p_1, p_2) = p_1 \cdot p_2$
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic]
+  - id: a2
+    text: Bei einem anderen System gleicher Bauart haben die Bauteile jeweils die gleiche Zuverlässigkeit $p_1 = p_2 = 0,7$. Die Ausfallwahrscheinlichkeit dieses Systems soll auf ein Viertel der aktuellen Ausfallwahrscheinlichkeit gesenkt werden.
+    prompt: Geben Sie an, welchen Wert die Zuverlässigkeit $p_\text{neu}$ (für jedes der beiden Bauteile) annehmen muss!
+    type: number
+    sentence: $p_\text{neu} =$ __1__
+    correct: [0.93..0.94]
+    solution: |
+      mögliche Vorgehensweise:
+      $1 - p_\text{neu}^{\,2} = \dfrac{1 - 0,7^2}{4}$
+      $p_\text{neu} = \sqrt{0,8725} \approx 0,934$
+
+      *Toleranzintervall: $[0,93;\ 0,94]$ bzw. [93 %; 94 %]*
+    topic: WS 2.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Gegeben ist das System $B$:
+
+      ![Schaltbild von System B: Eine Leitung teilt sich in zwei Zweige, die danach wieder zusammenlaufen. Im oberen Zweig liegt das Bauteil T₁, im unteren Zweig das Bauteil T₂.](fig:system-b)
+
+      Die beiden Bauteile $T_1$ und $T_2$ haben jeweils die gleiche Zuverlässigkeit $p$.
+
+      Betrachten Sie die Zuverlässigkeit des Systems $B$ als Funktion $z_B$ von $p$.
+    prompt: |
+      Geben Sie $z_B(p)$ an!
+
+      $z_B(p) =$ ?
+    type: self_assessed
+    solution: |
+      $z_B(p) = 1 - (1 - p)^2$
+
+      *Äquivalente Terme sind als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic]
+  - id: b2
+    prompt: Zeigen Sie rechnerisch, dass die Funktion $z_B$ auf dem Intervall $(0;\ 1)$ streng monoton steigend ist!
+    type: self_assessed
+    solution: |
+      mögliche Vorgehensweisen:
+      Der Funktionsterm $1 - (1 - p)^2 = -(p - 1)^2 + 1$ ist dahingehend zu deuten, dass die durch $f(x) = x^2$ beschriebene Grundparabel durch Einsetzen von $x = (p - 1)$ um eine Einheit nach rechts verschoben wird, wegen des Minus vor der Klammer an der horizontalen Achse gespiegelt und durch die Addition von 1 um eine Einheit nach oben geschoben wird.
+      Damit liegt der Scheitelpunkt bei $(1 \mid 1)$ und $z_B$ ist im Intervall $(0;\ 1)$ streng monoton steigend.
+
+      *oder:*
+
+      $z_B'(p) = 2 \cdot (1 - p) > 0$ für alle $p \in (0;\ 1)$
+
+      *oder:*
+
+      $z_B = 1 - (1 - p)^2$
+      $(1 - p)$ ist für $p \in (0;\ 1)$ positiv und streng monoton fallend, daher auch $(1 - p)^2$.
+      Damit ist $1 - (1 - p)^2$ für $p \in (0;\ 1)$ streng monoton steigend.
+
+      *Andere richtige Nachweise (z. B. grafische Nachweise) sind ebenfalls als richtig zu werten.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c1
+    text: |
+      Gegeben sind die Systeme $C$ und $D$:
+
+      System $C$:
+
+      ![Schaltbild von System C: Zwei Parallelschaltungen liegen hintereinander. In der ersten liegt im oberen Zweig T₁ und im unteren Zweig T₃, in der zweiten im oberen Zweig T₂ und im unteren Zweig T₄.](fig:system-c)
+
+      System $D$:
+
+      ![Schaltbild von System D: Eine Leitung teilt sich in zwei Zweige, die am Ende wieder zusammenlaufen. Im oberen Zweig liegen T₁ und T₂ hintereinander, im unteren Zweig T₃ und T₄ hintereinander.](fig:system-d)
+
+      Jedes der Bauteile $T_1$, $T_2$, $T_3$ und $T_4$ hat die gleiche Zuverlässigkeit $p$.
+
+      Die Zuverlässigkeit $z_C$ des Systems $C$ ist eine Funktion von $p$ und wird durch die Funktionsgleichung $z_C(p) = p^4 - 4 \cdot p^3 + 4 \cdot p^2$ beschrieben.
+    prompt: Ermitteln Sie den Quotienten $\dfrac{1 - z_C(0,9)}{1 - z_C(0,8)}$ und interpretieren Sie diesen Wert für das System $C$!
+    type: self_assessed
+    solution: |
+      $\dfrac{1 - z_C(0,9)}{1 - z_C(0,8)} \approx 0,254$
+
+      mögliche Interpretation:
+      Bei Erhöhung der Zuverlässigkeit der Bauteile von 0,8 auf 0,9 sinkt die Ausfallwahrscheinlichkeit des Systems auf etwa ein Viertel des ursprünglichen Wertes.
+
+      *Toleranzintervall: $[0,25;\ 0,26]$ bzw. [25 %; 26 %]*
+    topic: FA 4.3
+    suggested: [topic]
+  - id: c2
+    text: Die Zuverlässigkeit $z_D$ des Systems $D$ ist eine Funktion von $p$.
+    prompt: |
+      Begründen Sie, warum $z_C(p) > z_D(p)$ für alle $p \in (0;\ 1)$ gilt!
+      Verwenden Sie dazu entweder eine Funktionsgleichung von $z_D$ oder begründen Sie anhand der Bauart der Systeme $C$ und $D$.
+    type: self_assessed
+    solution: |
+      mögliche Begründungen:
+      $z_D(p) = 2 \cdot p^2 \cdot (1 - p^2) + p^4$
+      $z_D(p) = 2 \cdot p^2 - p^4$
+
+      Der Graph der Funktion $z_C$ verläuft für alle $p \in (0;\ 1)$ oberhalb des Graphen der Funktion $z_D$.
+
+      *oder:*
+
+      Bei allen Kombinationen, bei denen System $D$ funktioniert, funktioniert auch System $C$. Außerdem funktioniert System $C$ auch dann, wenn nur $T_1$ und $T_4$ bzw. nur $T_2$ und $T_3$ funktionieren.
+    topic: WS 2.3
+    suggested: [topic]

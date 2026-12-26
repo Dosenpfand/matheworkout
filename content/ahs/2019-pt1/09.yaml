@@ -1,0 +1,17 @@
+title: Wasserbehälter
+text: |
+  In einem quaderförmigen Wasserbehälter steht eine Flüssigkeit 40 cm hoch. Diese Flüssigkeit fließt ab dem Öffnen des Ablaufs in 8 Minuten vollständig ab.
+
+  Eine lineare Funktion $h$ mit $h(t) = k \cdot t + d$ beschreibt für $t \in [0;\ 8]$ die Höhe (in cm) des Flüssigkeitspegels im Wasserbehälter $t$ Minuten ab dem Öffnen des Ablaufs.
+items:
+  - prompt: Bestimmen Sie die Werte $k$ und $d$!
+    type: number
+    sentence: |
+      $k =$ __1__
+      $d =$ __2__
+    correct: [-5, 40]
+    solution: |
+      $k = -5$
+      $d = 40$
+    topic: FA 2.2
+    suggested: [topic]

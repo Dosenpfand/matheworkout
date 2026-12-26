@@ -1,0 +1,22 @@
+title: Parameterdarstellung einer Geraden
+text: |
+  In der nachstehenden Abbildung ist eine Gerade $g$ dargestellt. Die gekennzeichneten Punkte der Geraden $g$ haben ganzzahlige Koordinaten.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von −5 bis 5, senkrecht y von −5 bis 5. Eine fallende Gerade g verläuft durch die beiden gekennzeichneten Punkte (−1|1) und (5|−3).](fig:gerade)
+figures:
+  gerade: {page: 7, box: [150, 180, 470, 505]}
+items:
+  - prompt: |
+      Vervollständigen Sie folgende Parameterdarstellung der Geraden $g$ durch Angabe der Werte für $a$ und $b$ mit $a, b \in \mathbb{R}$!
+
+      $g\colon X = \begin{pmatrix} a \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 3 \\ b \end{pmatrix}$ mit $t \in \mathbb{R}$
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [-4, -2]
+    solution: |
+      $a = -4$
+      $b = -2$
+    topic: AG 3.4
+    suggested: [topic]

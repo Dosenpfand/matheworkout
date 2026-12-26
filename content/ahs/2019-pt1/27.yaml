@@ -1,0 +1,112 @@
+title: Vornamen in Österreich
+text: |
+  Seit Jahrzehnten erhebt die Statistik Austria, das statistische Amt der Republik Österreich, die Vornamen, die Eltern ihren Kindern geben. Dabei betrachtet das Amt nur den ersten Vornamen (falls ein Kind mehrere Vornamen hat). Außerdem werden gewisse gleichlautende oder von der gleichen Herkunft stammende Vornamen wie etwa *Sophie*, *Sofie* und *Sofia* zu einem Vornamen zusammengefasst.
+
+  Seit vielen Jahren zählen *Anna* und *Lukas* zu den beliebtesten Vornamen. Von den im Jahr 2015 geborenen Kindern ($40\,777$ Mädchen, $43\,604$ Buben) erhielten $2\,144$ Mädchen den Vornamen *Anna* und $1\,511$ Buben den Vornamen *Lukas*.
+items:
+  - id: a1
+    text: Für eine statistische Erhebung werden 30 Mädchen und 30 Buben aus dem Geburtenjahrgang 2015 nach dem Zufallsprinzip ausgewählt.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass in dieser Stichprobe mindestens ein Mädchen Anna heißt!
+    type: number
+    sentence: __1__
+    correct: [0.8..0.81]
+    solution: |
+      mögliche Vorgehensweise:
+      Zufallsvariable $X$ … Anzahl der Mädchen mit dem Vornamen *Anna*
+
+      Aufgrund der großen Grundgesamtheit kann die Zufallsvariable $X$ als binomialverteilt angenähert werden.
+      $n = 30$
+      $p = \dfrac{2\,144}{40\,777} \approx 0,0526$
+      $P(X \geq 1) = 1 - P(X = 0) = 1 - \left(1 - \dfrac{2\,144}{40\,777}\right)^{30} \approx 0,80217$
+      (Ergebnis bei Verwendung der hypergeometrischen Verteilung: $\approx 0,80229$)
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,80;\ 0,81]$*
+    topic: WS 3.2
+  - id: a2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass in dieser Stichprobe mindestens ein Mädchen Anna und mindestens ein Bub Lukas heißt!
+    type: number
+    sentence: __1__
+    correct: [0.52..0.53]
+    solution: |
+      mögliche Vorgehensweise:
+      $\left(1 - \left(1 - \dfrac{2\,144}{40\,777}\right)^{30}\right) \cdot \left(1 - \left(1 - \dfrac{1\,511}{43\,604}\right)^{30}\right) \approx 0,52370$
+      (Ergebnis bei Verwendung der hypergeometrischen Verteilung: $\approx 0,52388$)
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,52;\ 0,53]$*
+    topic: WS 3.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im Jahr 1995 betrug der relative Anteil der zehn beliebtesten Vornamen für Buben 37,07 %. Im Jahr 2005 lag er bei 24,28 %. Im Jahr 2015 betrug er 20,91 %.
+
+      Diese Entwicklung des relativen Anteils der zehn beliebtesten Vornamen für Buben wird mit einer quadratischen Funktion $f$ modelliert mit $f(t) = a \cdot t^2 + b \cdot t + c$ mit $a, b, c \in \mathbb{R}$ und $a \neq 0$. Dabei gibt $t$ die Anzahl der Jahre ab 1995 an, es gilt also $f(0) = 0,3707$.
+    prompt: Bestimmen Sie die Werte von $a$, $b$ und $c$ und geben Sie eine Funktionsgleichung von $f$ an!
+    type: number
+    sentence: |
+      $f(t) = a \cdot t^2 + b \cdot t + c$ mit
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+    correct: [0.0004..0.0005, -0.02..-0.01, 0.3707]
+    solution: |
+      mögliche Vorgehensweise:
+      $f(0) = 0,3707 \Rightarrow c = 0,3707$
+      $f(10) = 0,2428 \Rightarrow 100 \cdot a + 10 \cdot b + 0,3707 = 0,2428$
+      $f(20) = 0,2091 \Rightarrow 400 \cdot a + 20 \cdot b + 0,3707 = 0,2091$
+      $a = 0,000471$
+      $b = -0,0175$
+      $f(t) = 0,000471 \cdot t^2 - 0,0175 \cdot t + 0,3707$
+
+      *Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+      *Toleranzintervall für $a$: $[0,0004;\ 0,0005]$*
+      *Toleranzintervall für $b$: $[-0,02;\ -0,01]$*
+    topic: FA 4.3
+    suggested: [topic]
+  - id: b2
+    prompt: |
+      In welchem Jahr unterschreitet der relative Anteil der zehn beliebtesten Vornamen für Buben in diesem Modell zum ersten Mal ein Drittel?
+      Geben Sie die entsprechende Jahreszahl an!
+    type: number
+    sentence: im Jahr __1__
+    correct: [1997 or 1998]
+    solution: |
+      mögliche Vorgehensweise:
+      $f(t) < \dfrac{1}{3} \Rightarrow 2,274 < t < 34,88$
+      also $t > 2,274$
+
+      Bei dieser Modellierung unterschreitet der relative Anteil der zehn beliebtesten Bubennamen zum ersten Mal im Jahr 1998 ein Drittel.
+
+      *Die Angabe der Jahreszahl kann je nach Rundung der Koeffizienten $a$ und $b$ variieren.*
+    topic: FA 4.3
+    suggested: [topic, range]
+  - id: c1
+    text: Die Zufallsvariable $X$ modelliert die Anzahl der im Jahr 2015 in Oberösterreich geborenen Mädchen, die den Vornamen *Anna* erhielten. Diese wird binomialverteilt mit den Parametern $n = 7\,041$ und $p = 0,0526$ angenommen.
+    prompt: Berechnen Sie den Erwartungswert $\mu$ und die Standardabweichung $\sigma$ dieser Zufallsvariablen $X$!
+    type: number
+    sentence: |
+      $\mu \approx$ __1__
+      $\sigma \approx$ __2__
+    correct: [370..371, 18..19]
+    solution: |
+      $\mu \approx 370,4$
+      $\sigma \approx 18,7$
+
+      *Toleranzintervalle: $[370;\ 371]$ bzw. $[18;\ 19]$*
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c2
+    text: |
+      Tatsächlich wurde für Mädchen der Vorname *Anna* im Jahr 2015 in allen neun Bundesländern am häufigsten gewählt, wobei der prozentuelle Anteil in Oberösterreich am größten war. In Oberösterreich wurden $7\,041$ Mädchen im Jahr 2015 geboren. Davon erhielten 494 den Vornamen *Anna*.
+
+      Es gilt $494 - \mu = c \cdot \sigma$ für ein $c \in \mathbb{R}^+$.
+    prompt: Berechnen Sie $c$ und deuten Sie den Wert von $c$ im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      $c = \dfrac{494 - \mu}{\sigma} \approx 6,6$
+
+      mögliche Deutung:
+      In Oberösterreich weicht der prozentuelle Anteil der im Jahr 2015 geborenen Mädchen, die den Vornamen *Anna* erhielten, mehr als 6 Standardabweichungen vom Erwartungswert $\mu$ ab. Damit weicht dieser Anteil signifikant von $\mu$ ab.
+    topic: WS 3.1
+    suggested: [topic]

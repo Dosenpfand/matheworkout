@@ -1,0 +1,23 @@
+title: Anhalteweg
+text: |
+  Schülerinnen und Schüler einer Fahrschule lernen die nachstehende Formel für die näherungsweise Berechnung des Anhaltewegs $s$. Dabei ist $v$ die Geschwindigkeit des Fahrzeugs ($s$ in m, $v$ in km/h).
+
+  $s = \dfrac{v}{10} \cdot 3 + \left(\dfrac{v}{10}\right)^2$
+
+  Bei „Fahren auf Sicht“ muss man jederzeit die Geschwindigkeit so wählen, dass man innerhalb der Sichtweite anhalten kann. „Sichtweite“ bezeichnet dabei die Länge des Streckenabschnitts, den man sehen kann.
+items:
+  - prompt: Berechnen Sie die maximal zulässige Geschwindigkeit bei einer Sichtweite von 25 m!
+    type: number
+    sentence: Die maximal zulässige Geschwindigkeit beträgt $\approx$ __1__ km/h.
+    correct: [37..38]
+    solution: |
+      mögliche Vorgehensweise:
+      $25 = \dfrac{v}{10} \cdot 3 + \left(\dfrac{v}{10}\right)^2$
+      $v^2 + 30 \cdot v - 2\,500 = 0$
+      $v_1 = -15 + \sqrt{2\,725} \approx 37,2$ $\quad (v_2 = -15 - \sqrt{2\,725})$
+
+      Die maximal zulässige Geschwindigkeit beträgt $\approx$ 37,2 km/h.
+
+      *Toleranzintervall: $[37;\ 38]$*
+    topic: AG 2.3
+    suggested: [topic]
