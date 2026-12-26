@@ -1,0 +1,69 @@
+title: Tennis
+text: Im Rahmen der Nachwuchsförderung wurden die Leistungen der Teilnehmer eines Knaben-Tennisturniers genauer beobachtet.
+figures:
+  boxplot: {page: 7, box: [126, 231, 490, 432]}
+  aufschlag: {page: 7, box: [150, 598, 474, 756]}
+items:
+  - id: a1
+    text: |
+      Für die Auswertung der Daten der Aufschlaggeschwindigkeit der Teilnehmer wurde der nachstehende Boxplot erstellt.
+
+      ![Boxplot über einer Achse für die Aufschlaggeschwindigkeit in km/h von 50 bis 220 mit Gitterlinien im Abstand von 10. Der linke Strich liegt bei 75, die Box reicht von 120 bis 150, der Strich in der Box liegt bei 130, der rechte Strich bei 190.](fig:boxplot)
+    prompt: Lesen Sie diejenige Aufschlaggeschwindigkeit ab, die von (mindestens) 25 % der Teilnehmer nicht übertroffen wurde.
+    type: number
+    sentence: __1__ km/h
+    correct: [120]
+    solution: "Aufschlaggeschwindigkeit, die von (mindestens) 25 % der Teilnehmer nicht übertroffen wurde: 120 km/h"
+    topic: "5.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Lesen Sie den Quartilsabstand ab.
+    type: number
+    sentence: __1__ km/h
+    correct: [30]
+    solution: "Quartilsabstand: 30 km/h"
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein Spieler trifft beim Aufschlag den Ball in einer Höhe von 2,3 m im Punkt $A$ genau über der Mitte der Grundlinie. Er visiert den Punkt $B$ (Mitte der Aufschlaglinie) an. Um nicht ins Netz zu gehen, muss der Ball das Netz in einer Höhe von mindestens 1 Meter (über dem Boden) überqueren.
+      Die Flugbahn des Tennisballes beim Aufschlag kann modellhaft mittels einer Gerade beschrieben werden.
+
+      ![Tennisplatz in Schrägansicht. Rechts liegt die Grundlinie, senkrecht über ihrer Mitte in der Höhe 2,3 m der Punkt A. In der Mitte des Platzes steht das Netz, links davon verläuft die Aufschlaglinie mit dem Punkt B auf dem Boden. Eine gerade Linie verbindet A und B. Waagrechte Abstände von links nach rechts: von der Aufschlaglinie zum Netz 6,4 m, vom Netz zu einer strichlierten Linie rechts davon 6,4 m und von dieser Linie zur Grundlinie 5,5 m.](fig:aufschlag)
+    prompt: Überprüfen Sie nachweislich, ob der Ball bei diesem Aufschlag über das Netz geht.
+    type: self_assessed
+    solution: |
+      ähnliche Dreiecke:
+
+      $\dfrac{2,3}{6,4 + 6,4 + 5,5} = \dfrac{h}{6,4}$
+
+      $h = 0,80...$ m $\approx 0,8$ m
+
+      Der Ball ist beim Netz in einer Höhe von rund 0,8 m. Somit geht der Ball ins Netz.
+    topic: "2.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Mithilfe einer Videoanalyse wird ein Grundlinienschlag modelliert.
+      Die Flugbahn zwischen dem Abschlagpunkt und dem Punkt, in dem der Ball auf dem Boden aufkommt, kann durch die Funktion $f$ beschrieben werden:
+
+      $f(x) = -\dfrac{1}{50} \cdot x^2 + \dfrac{2}{5} \cdot x + \dfrac{21}{50} \quad$ mit $\quad x \geq 0$
+
+      $x$ … horizontale Entfernung zum Abschlagpunkt in Metern (m)
+      $f(x)$ … Höhe des Balles über dem Boden in m
+    prompt: Berechnen Sie den Steigungswinkel im Abschlagpunkt.
+    type: number
+    sentence: __1__°
+    correct: [21.8..22]
+    solution: |
+      $f'(0) = \dfrac{2}{5}$
+
+      $\arctan\left(\dfrac{2}{5}\right) = 21,801...° \approx 21,80°$
+    topic: "4.2"
+    suggested: [topic, range]
+  - id: c2
+    prompt: Interpretieren Sie die Bedeutung der obigen Zahl $\dfrac{21}{50}$ für die Flugbahn.
+    type: self_assessed
+    solution: Der Ball befindet sich im Abschlagpunkt in einer Höhe von $\dfrac{21}{50}$ Metern.
+    topic: "3.4"
+    suggested: [topic]

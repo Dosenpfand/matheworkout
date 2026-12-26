@@ -1,0 +1,62 @@
+title: Schwangerschaft
+text: Nach der Ausbildung der inneren Organe verwendet man für das ungeborene Kind den Begriff *Fötus*.
+figures:
+  masse: {page: 12, box: [128, 525, 515, 786]}
+items:
+  - id: a1
+    text: |
+      Bei Ultraschalluntersuchungen wird die Scheitel-Steiß-Länge (SSL) von Föten bestimmt. In der nachstehenden Tabelle sind die durchschnittlichen Längen in Zentimetern (cm) in der jeweiligen Schwangerschaftswoche angegeben:
+
+      | Schwangerschaftswoche | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | SSL in cm | 4,1 | 5,4 | 7,4 | 8,7 | 10,1 | 11,9 | 13,3 | 14,1 | 14,8 | 16,2 |
+    prompt: Ermitteln Sie die Gleichung der zugehörigen Regressionsgeraden. (Die Länge soll in Abhängigkeit von der Schwangerschaftswoche beschrieben werden.)
+    type: self_assessed
+    solution: |
+      Ermittlung der Gleichung der Regressionsgeraden mittels Technologieeinsatz:
+      $y = 1,36 \cdot x - 10,42$
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Interpretieren Sie die Steigung der Regressionsgeraden in diesem Sachzusammenhang.
+    type: self_assessed
+    solution: Gemäß dem Modell nimmt die Scheitel-Steiß-Länge durchschnittlich rund 1,36 cm pro Woche zu.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die zunehmende Masse eines Fötus kann näherungsweise durch die Funktion $m$ beschrieben werden:
+
+      $m(t) = \dfrac{4\,900}{1 + 681 \cdot e^{-0,185 \cdot t}} \quad$ mit $\quad 15 \leq t \leq 40$
+
+      $t$ … Zeit seit Beginn der Schwangerschaft in Wochen
+      $m(t)$ … Masse des Fötus zur Zeit $t$ in Gramm (g)
+
+      Der Graph dieser Funktion ist in der nachstehenden Abbildung dargestellt:
+
+      ![Graph von m; waagrecht die Zeit in Wochen von 0 bis 50, senkrecht die Masse in Gramm von 0 bis 5000. Der Graph ist gekrümmt und steigt durchgehend. Er ist von 15 bis 40 Wochen durchgezogen, davor und danach strichliert. Abgelesen etwa: 100 bei 15 Wochen, 300 bei 20 Wochen, 1300 bei 30 Wochen, 3500 bei 40 Wochen und 4600 bei 50 Wochen.](fig:masse)
+    prompt: Berechnen Sie die Masse des Fötus zum Zeitpunkt $t = 25$.
+    type: number
+    sentence: __1__ g
+    correct: [638..639]
+    solution: |
+      $m(25) = 638,3... \approx 638$
+
+      Die Masse des Fötus zum Zeitpunkt $t = 25$ beträgt rund 638 g.
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie denjenigen Zeitpunkt, zu dem die Massezunahme des Fötus am größten ist.
+    points: 2
+    type: number
+    sentence: $t =$ __1__ Wochen
+    correct: [35.2..35.3]
+    solution: |
+      Die stärkste Massezunahme erfolgt an der Wendestelle $m''(t) = 0$.
+      Lösung dieser Gleichung mittels Technologieeinsatz: $t = 35,26... \approx 35,3$
+
+      Nach etwa 35,3 Wochen ist die Massezunahme am größten.
+
+      *In der Grafik ist klar zu erkennen, dass an der Wendestelle die größte Massezunahme vorliegt. Eine rechnerische Überprüfung, ob an der berechneten Stelle eine Zu- oder Abnahme erfolgt, sowie eine Überprüfung der Randstellen ist daher nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic, range]

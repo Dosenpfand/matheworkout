@@ -1,0 +1,45 @@
+title: Produktion von Rucksäcken
+text: |
+  Bei der Produktion von Rucksäcken treten erfahrungsgemäß 3 verschiedene Fehlerarten unabhängig voneinander auf.
+
+  $P($„Nahtfehler“$) = 2\,\%$
+  $P($„Reißverschlussdefekt“$) = 3\,\%$
+  $P($„Farbfehler“$) = 1\,\%$
+items:
+  - id: a1
+    text: Ein Rucksack wird zufällig ausgewählt und überprüft. Die Wahrscheinlichkeit für ein Ereignis $E$ wird mit $P(E) = 0,02 \cdot 0,97 \cdot 0,99$ berechnet.
+    prompt: Geben Sie ein Ereignis an, dessen Wahrscheinlichkeit so berechnet wird.
+    type: self_assessed
+    solution: |
+      Es wird die Wahrscheinlichkeit für das Ereignis berechnet, dass ein zufällig kontrollierter Rucksack Nahtfehler, aber keine der beiden anderen Fehlerarten aufweist.
+
+      *Es muss auch klar erkennbar sein, dass die beiden anderen Fehlerarten nicht auftreten.*
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass ein zufällig ausgewählter Rucksack mindestens 1 dieser 3 Fehlerarten aufweist.
+    type: number
+    sentence: __1__
+    correct: [0.0589..0.059]
+    solution: $P($„mindestens 1 Fehler“$) = 1 - P($„kein Fehler“$) = 1 - 0,98 \cdot 0,97 \cdot 0,99 = 0,0589... \approx 5,9\,\%$
+    topic: "5.4"
+    suggested: [topic, range]
+  - id: b2
+    prompt: Erklären Sie, warum die Berechnung mittels Gegenwahrscheinlichkeit hier weniger aufwendig ist.
+    type: self_assessed
+    solution: |
+      Bei der Berechnung der Wahrscheinlichkeit, dass ein zufällig ausgewählter Rucksack mindestens 1 dieser 3 Fehler aufweist, muss bei der Verwendung der Gegenwahrscheinlichkeit nur 1 Ereignis, nämlich das Ereignis, dass kein Fehler auftritt, betrachtet werden.
+      Bei einer direkten Berechnung müssten die Wahrscheinlichkeiten für eine Vielzahl von Ereignissen berechnet und addiert werden.
+    topic: "5.4"
+    suggested: [topic]
+  - id: c1
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass in einer Zufallsstichprobe von 100 Stück weniger als 3 Rucksäcke mit Reißverschlussdefekt vorhanden sind.
+    points: 2
+    type: number
+    sentence: __1__
+    correct: [0.419..0.42]
+    solution: |
+      Berechnung mittels Binomialverteilung: $n = 100$ und $p = 0,03$
+      $P(X < 3) = 0,41977... \approx 41,98\,\%$
+    topic: "5.5"
+    suggested: [topic, range]

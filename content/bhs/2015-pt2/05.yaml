@@ -1,0 +1,53 @@
+title: Leistung einer Solaranlage
+items:
+  - id: a1
+    text: |
+      Die Leistung einer Solaranlage lässt sich näherungsweise mithilfe der Funktion $P$ beschreiben:
+
+      $P(t) = \dfrac{7}{648} \cdot t^4 - \dfrac{7}{27} \cdot t^3 + a \cdot t^2 \quad$ mit $\quad 0 \leq t \leq 12$
+
+      $t$ … Zeit in Stunden (h), wobei $t = 0$ der Uhrzeit 7 Uhr entspricht
+      $P(t)$ … Leistung zur Zeit $t$ in Kilowatt (kW)
+
+      Die Leistung ist um 13 Uhr am höchsten.
+    prompt: Berechnen Sie den Koeffizienten $a$.
+    points: 2
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.55..1.56]
+    solution: |
+      $P'(6) = 0$
+
+      $0 = \dfrac{7}{162} \cdot 6^3 - \dfrac{7}{9} \cdot 6^2 + 2 \cdot a \cdot 6$
+
+      $a = \dfrac{14}{9}$
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Eine andere Solaranlage wird an einem bestimmten Tag von 7 Uhr bis 19 Uhr betrieben und ihre Leistung durch die Funktion $P$ beschrieben, wobei gilt:
+
+      $P(t) = 0,007 \cdot t^4 - 0,165 \cdot t^3 + 0,972 \cdot t^2 + 1,221 \quad$ mit $\quad 0 \leq t \leq 12$
+
+      $t$ … Zeit in Stunden (h), wobei $t = 0$ der Uhrzeit 7 Uhr entspricht
+      $P(t)$ … Leistung der Solaranlage zur Zeit $t$ in kW
+
+      Die in einem Zeitintervall von der Solaranlage gelieferte Energie wird mithilfe des Integrals der Leistung in diesem Zeitintervall berechnet.
+    prompt: Berechnen Sie die an diesem Tag von der Solaranlage gelieferte Energie.
+    type: number
+    sentence: __1__ kWh
+    correct: [67.5..67.53]
+    solution: |
+      $\displaystyle\int_0^{12} (0,007 \cdot t^4 - 0,165 \cdot t^3 + 0,972 \cdot t^2 + 1,221) \, \mathrm{d}t = 67,5288$
+
+      Die Solaranlage liefert an diesem Tag rund 67,53 kWh Energie.
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: c1
+    prompt: Begründen Sie mithilfe der Differenzialrechnung, warum eine Polynomfunktion 3. Grades genau 1 Wendestelle hat.
+    type: self_assessed
+    solution: |
+      An der Wendestelle $x_0$ einer Funktion $f$ gilt stets: $f''(x_0) = 0$.
+      Die 2. Ableitung einer Polynomfunktion 3. Grades ist eine lineare Funktion, die genau 1 Nullstelle mit Vorzeichenwechsel hat. Daher hat die Polynomfunktion 3. Grades genau 1 Wendestelle.
+    topic: "4.4"
+    suggested: [topic]

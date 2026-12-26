@@ -1,0 +1,106 @@
+title: Segeln
+text: Die Entfernungen werden beim Segeln in nautischen Meilen (NM) angegeben. Die davon abgeleitete Geschwindigkeitseinheit nautische Meilen pro Stunde wird *Knoten* genannt.
+figures:
+  umrundung: {page: 10, box: [248, 282, 385, 418]}
+  kurs: {page: 10, box: [206, 550, 434, 746]}
+  loesung-kurs: {from: LO, page: 9, box: [190, 354, 448, 588]}
+items:
+  - id: a1
+    text: |
+      Ein Segelboot fährt, nachdem es vom Punkt $P$ gestartet ist und die Boje $A$ passiert hat, zur Boje $B$. Von dort fährt es zum Punkt $P$ zurück (siehe nachstehende nicht maßstabgetreue Skizze).
+
+      Die folgenden Abmessungen sind bekannt: $\alpha = 63°$, $\overline{PA} = 3,3$ NM und $\overline{AB} = 2,7$ NM.
+
+      ![Dreieck mit den Eckpunkten P (oben), A (rechts unten) und B (links unten). Der Winkel α liegt bei A zwischen den Seiten AP und AB, der Winkel β liegt bei B zwischen den Seiten BA und BP.](fig:umrundung)
+    prompt: Berechnen Sie die Entfernung zwischen der Boje $B$ und dem Punkt $P$.
+    type: number
+    sentence: __1__ NM
+    correct: [3.17..3.2]
+    solution: |
+      $\overline{BP} = \sqrt{3,3^2 + 2,7^2 - 2 \cdot 3,3 \cdot 2,7 \cdot \cos(63°)} = 3,176... \approx 3,18$
+
+      Die Entfernung zwischen der Boje $B$ und dem Punkt $P$ beträgt rund 3,18 NM.
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: a2
+    prompt: Berechnen Sie die Dauer dieser Umrundung, wenn das Segelboot mit einer mittleren Geschwindigkeit von 6,8 Knoten fährt.
+    type: number
+    sentence: __1__ Stunden
+    correct: [1.34..1.36]
+    solution: |
+      $\overline{PA} + \overline{AB} + \overline{BP} = 9,176...$ NM
+
+      $t = \dfrac{9,176...}{6,8} = 1,349... \approx 1,35$
+
+      Die Umrundung dauert etwa 1,35 Stunden.
+    topic: "2.6"
+    suggested: [topic, range]
+  - id: a3
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung der Entfernung zwischen der Boje $B$ und dem Punkt $P$ auf, wenn anstatt der Entfernung $\overline{AB}$ der Winkel $\beta$ bekannt wäre.
+
+      $\overline{BP} =$ ?
+    type: self_assessed
+    solution: |
+      Sinussatz: $\dfrac{\overline{PA}}{\sin(\beta)} = \dfrac{\overline{BP}}{\sin(\alpha)} \quad \Rightarrow \quad \overline{BP} = \dfrac{\overline{PA} \cdot \sin(\alpha)}{\sin(\beta)}$
+    topic: B_P_2.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Ein Segelboot startet im Punkt $R$ und fährt geradlinig zur Boje $C$. Dort findet eine Kursänderung statt, um eine weitere Boje $D$ zu erreichen.
+
+      ![Koordinatensystem mit x in NM von −0,5 bis 2,5 und y in NM von −1 bis 1,5; Gitterlinien jeweils im Abstand von 0,5. Der Vektor c ist als Pfeil vom Punkt R = (0,5|1,5) zum Punkt C = (1,5|−0,5) eingezeichnet.](fig:kurs)
+    prompt: Lesen Sie die Koordinaten des Vektors $\vec{c}$ ab.
+    type: number
+    sentence: |
+      $\vec{c} = \begin{pmatrix} x \\ y \end{pmatrix}$ mit $x =$ __1__ und $y =$ __2__
+    correct: [1, -2]
+    solution: $\vec{c} = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Zeichnen Sie die Boje $D$ ein, die ausgehend von der Boje $C$ mit dem Vektor $\vec{d} = \begin{pmatrix} -1 \\ -0,5 \end{pmatrix}$ angefahren wird.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet ist der Vektor d als Pfeil vom Punkt C = (1,5|−0,5) zur Boje D = (0,5|−1).](fig:loesung-kurs)"
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b3
+    prompt: Berechnen Sie das Skalarprodukt $\vec{c} \cdot \vec{d}$.
+    type: number
+    sentence: $\vec{c} \cdot \vec{d} =$ __1__
+    correct: [0]
+    solution: $\vec{c} \cdot \vec{d} = \begin{pmatrix} 1 \\ -2 \end{pmatrix} \cdot \begin{pmatrix} -1 \\ -0,5 \end{pmatrix} = 0$
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: b4
+    prompt: Interpretieren Sie dieses Skalarprodukt geometrisch.
+    type: self_assessed
+    solution: Die beiden Vektoren $\vec{c}$ und $\vec{d}$ stehen normal aufeinander.
+    topic: B_P_2.1
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Vortriebskraft $F_\text{V}$ beim Segeln lässt sich mit folgender Formel annähernd berechnen:
+
+      $F_\text{V} = \dfrac{A \cdot \varrho \cdot v_\text{W}^2}{4}$
+
+      $F_\text{V}$ … Vortriebskraft in Newton (N)
+      $A$ … Segelfläche in m²
+      $v_\text{W}$ … Windgeschwindigkeit am Segel in m/s
+      $\varrho$ … Dichte der Luft ($\varrho = 1,225$ kg/m³)
+    prompt: Berechnen Sie, wie groß die Segelfläche sein muss, damit bei einer Windgeschwindigkeit von 5 m/s eine Vortriebskraft von 153 N erreicht wird.
+    type: number
+    sentence: __1__ m²
+    correct: [19.9..20]
+    solution: |
+      $A = \dfrac{4 \cdot F_\text{V}}{1,225 \cdot v_\text{W}^2} = \dfrac{4 \cdot 153}{1,225 \cdot 5^2} = 19,9... \approx 20$
+
+      Die Segelfläche muss dazu rund 20 m² betragen.
+    topic: "2.6"
+    suggested: [topic, range]
+  - id: c2
+    prompt: Geben Sie an, wie sich die Vortriebskraft verändert, wenn sich die Windgeschwindigkeit verdoppelt und die anderen Parameter konstant bleiben.
+    type: self_assessed
+    solution: Eine Verdoppelung der Windgeschwindigkeit führt zu einer Vervierfachung der Vortriebskraft.
+    topic: "2.6"
+    suggested: [topic]

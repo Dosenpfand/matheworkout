@@ -1,0 +1,84 @@
+title: Vergnügungspark
+text: Ein kürzlich eröffneter Vergnügungspark ist ein beliebtes Ausflugsziel in der Region.
+figures:
+  torbogen: {page: 3, box: [128, 346, 494, 532]}
+  hochschaubahn: {page: 3, box: [196, 656, 412, 814]}
+  kino: {page: 4, box: [172, 148, 446, 390]}
+items:
+  - id: a1
+    text: |
+      Beim Eingang zum Vergnügungspark steht ein Torbogen. Dieser wird durch einen Teil des Graphen der Funktion mit folgender Gleichung beschrieben:
+
+      $y = 9 - x^2$
+
+      $x, y$ … Koordinaten in Metern (m)
+
+      Dabei wird der ebene Boden durch die $x$-Achse beschrieben.
+
+      Bei einer Parade muss ein 4 Meter hoher Festwagen durch den Torbogen geschoben werden. Nach oben hin muss ein senkrechter Minimalabstand von 10 cm eingehalten werden (siehe Skizze – nicht maßstabgetreu).
+
+      ![Koordinatensystem mit x in m und y in m. Der Torbogen ist ein nach unten offener Bogen, der die x-Achse bei −3 und 3 trifft und seinen höchsten Punkt auf der y-Achse hat. Darunter steht der Festwagen als graues Rechteck mit der Breite b und der Höhe 4 m, symmetrisch zur y-Achse. Von seiner linken und seiner rechten oberen Ecke ist jeweils der senkrechte Abstand zum Torbogen mit 10 cm beschriftet.](fig:torbogen)
+    prompt: Berechnen Sie, welche Breite $b$ der Festwagen maximal haben darf.
+    type: number
+    sentence: $b =$ __1__ m
+    correct: [4.4..4.43]
+    solution: |
+      $4,1 = 9 - x^2$
+      $x^2 = 4,9$
+      $x = \pm 2,213...$
+
+      Der Festwagen darf rund 4,42 m breit sein.
+    topic: "2.9"
+    suggested: [topic, range]
+  - id: a2
+    text: Vor der Parade wird das Tor mit einer Folie verschlossen.
+    prompt: Berechnen Sie den Flächeninhalt der dazu benötigten Folie.
+    type: number
+    sentence: __1__ m²
+    correct: [36]
+    solution: |
+      $\displaystyle\int_{-3}^{3} (9 - x^2) \, \mathrm{d}x = 36$
+
+      Der Flächeninhalt der benötigten Folie beträgt 36 m².
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Eine der Hauptattraktionen ist die Hochschaubahn. Ein Teilstück kann durch die Polynomfunktion modelliert werden, deren Graph in der folgenden Abbildung zu sehen ist:
+
+      ![Koordinatensystem mit x- und y-Achse ohne Zahlen. Der Graph verläuft durch den Ursprung, steigt zuerst steil an, fällt danach, bleibt dabei oberhalb der x-Achse und steigt am rechten Rand wieder steil an.](fig:hochschaubahn)
+    prompt: Erklären Sie, welchen Grad diese Polynomfunktion mindestens haben muss.
+    type: self_assessed
+    solution: |
+      Diese Polynomfunktion hat im dargestellten Intervall 2 lokale Extremstellen. Somit muss die 1. Ableitung dieser Funktion 2 Nullstellen haben, also mindestens eine Polynomfunktion 2. Grades sein. Somit muss die gegebene Polynomfunktion mindestens Grad 3 haben.
+
+      *oder:*
+
+      Eine Gerade parallel zur $x$-Achse hat 3 Schnittpunkte mit dem Graphen der Funktion. Somit muss die gegebene Polynomfunktion mindestens Grad 3 haben.
+
+      *oder:*
+
+      Der Graph ist keine Gerade und keine Parabel. Somit muss die gegebene Polynomfunktion mindestens Grad 3 haben.
+    topic: "3.4"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im Vergnügungspark gibt es ein Kino.
+
+      Fiona sitzt $a$ Meter von der Leinwand entfernt (Punkt $F$). Der Höhenwinkel zum unteren Ende der Leinwand (Punkt $Q$) wird mit $\alpha$ bezeichnet, der Höhenwinkel zum oberen Ende der Leinwand (Punkt $P$) wird mit $\beta$ bezeichnet.
+
+      ![Dreieck mit den Eckpunkten S (links unten), F (rechts unten) und P (senkrecht über S); bei S ist ein rechter Winkel. Die waagrechte Strecke SF hat die Länge a. Der Punkt Q liegt auf der Strecke SP; die Strecke QP hat die Länge h. Von F führt je eine Linie zu Q und zu P. Beide Winkel haben ihren Scheitel in F und beginnen bei der Strecke FS: α reicht bis zur Linie FQ, β bis zur Linie FP.](fig:kino)
+    prompt: |
+      Erstellen Sie eine Formel für die Berechnung der Höhe $h$ der Leinwand aus $a$, $\alpha$ und $\beta$.
+
+      $h =$ ?
+    type: self_assessed
+    solution: |
+      rechtwinkeliges Dreieck $FPS$: $\tan(\beta) = \dfrac{\overline{SP}}{a} \quad \Rightarrow \quad \overline{SP} = a \cdot \tan(\beta)$
+
+      rechtwinkeliges Dreieck $FQS$: $\tan(\alpha) = \dfrac{\overline{SQ}}{a} \quad \Rightarrow \quad \overline{SQ} = a \cdot \tan(\alpha)$
+
+      $h = \overline{SP} - \overline{SQ}$
+      $h = a \cdot \tan(\beta) - a \cdot \tan(\alpha) = a \cdot (\tan(\beta) - \tan(\alpha))$
+    topic: "2.12"
+    suggested: [topic]

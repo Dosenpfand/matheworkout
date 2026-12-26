@@ -1,0 +1,116 @@
+title: Minigolf
+figures:
+  bahn: {page: 13, box: [118, 208, 524, 510]}
+  geschwindigkeit: {page: 14, box: [126, 198, 516, 424]}
+  achse: {page: 15, box: [92, 328, 550, 382]}
+  loesung-dichte: {from: LO, page: 12, box: [92, 562, 550, 682]}
+items:
+  - id: a1
+    text: |
+      Ein Minigolfball soll von der horizontalen Abschlagfläche auf eine höhergelegene horizontale Plattform gerollt werden. Der Verlauf der Bahn kann näherungsweise durch eine Polynomfunktion 3. Grades $f$ beschrieben werden. Diese Bahn soll in den Punkten $A$ und $B$ knickfrei auf die jeweilige Ebene führen (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x in m von 0 bis 3 und f(x) in m von 0 bis 1,4. Der Graph von f führt vom Punkt A = (0|0) gekrümmt ansteigend durch den Punkt (1,5|0,6) zum Punkt B = (3|1,2). Rechts von B setzt sich die Bahn als waagrechte Strecke auf der Höhe 1,2 fort.](fig:bahn)
+    prompt: Geben Sie an, welche Steigung die Bahn in den Punkten $A$ und $B$ haben muss.
+    type: number
+    sentence: |
+      Steigung im Punkt $A$: __1__
+      Steigung im Punkt $B$: __2__
+    correct: [0, 0]
+    solution: Die Steigung der Bahn muss in den Punkten $A$ und $B$ null sein.
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    prompt: Erstellen Sie ein Gleichungssystem zur Berechnung der Koeffizienten der Funktion $f$.
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$
+
+      I. $f'(0) = 0$
+      II. $f'(3) = 0$
+      III. $f(0) = 0$
+      IV. $f(3) = 1,2$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: a3
+    prompt: Berechnen Sie die Koeffizienten der Funktion $f$.
+    type: number
+    sentence: |
+      $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ mit
+      $a =$ __1__
+      $b =$ __2__
+      $c =$ __3__
+      $d =$ __4__
+    correct: [-0.089..-0.088, 0.4, 0, 0]
+    solution: |
+      Lösen des Gleichungssystems mittels Technologieeinsatz:
+      $a = -\dfrac{4}{45}$; $b = \dfrac{2}{5}$; $c = 0$; $d = 0$
+    topic: B_P_4.1
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In der nachstehenden Abbildung ist das Geschwindigkeit-Zeit-Diagramm eines Balles auf einer Minigolfbahn dargestellt. Während der ersten Sekunde hat der Ball eine konstante Geschwindigkeit. Danach kann die abnehmende Geschwindigkeit näherungsweise durch die Funktion $v$ beschrieben werden:
+
+      $v(t) = \dfrac{1}{245} \cdot (16 \cdot t^3 - 132 \cdot t^2 + 216 \cdot t + 243) \quad$ mit $\quad 1 \leq t \leq 4,5$
+
+      $t$ … Zeit in Sekunden (s)
+      $v(t)$ … Geschwindigkeit zum Zeitpunkt $t$ in Metern pro Sekunde (m/s)
+
+      ![Diagramm mit der Zeit in s von 0 bis 5 (Gitterlinien im Abstand von 0,5) und der Geschwindigkeit in m/s von 0 bis 1,4 (Gitterlinien im Abstand von 0,2). Der Graph verläuft waagrecht von (0|1,4) bis (1|1,4) und fällt danach gekrümmt bis zum Punkt (4,5|0).](fig:geschwindigkeit)
+    prompt: Lesen Sie die Geschwindigkeit des Balles während der ersten Sekunde ab.
+    type: number
+    sentence: __1__ m/s
+    correct: [1.4]
+    solution: "Geschwindigkeit des Balles während der ersten Sekunde: 1,4 m/s"
+    topic: "3.1"
+    suggested: [topic]
+  - id: b2
+    prompt: Erklären Sie, was die momentane Änderungsrate der Funktion $v$ zu einem bestimmten Zeitpunkt $t_0$ in diesem Sachzusammenhang angibt.
+    type: self_assessed
+    solution: Die momentane Änderungsrate der Funktion $v$ zum Zeitpunkt $t_0$ ist die Beschleunigung des Balles zu diesem Zeitpunkt.
+    topic: "4.2"
+    suggested: [topic]
+  - id: b3
+    prompt: Berechnen Sie den zurückgelegten Weg des Balles in den ersten 4,5 Sekunden.
+    points: 2
+    type: number
+    sentence: __1__ m
+    correct: [3.85]
+    solution: |
+      Der zurückgelegte Weg entspricht dem Flächeninhalt unter dem Graphen im Intervall $[0; 4,5]$.
+
+      Flächeninhalt des Rechtecks: $A_1 = 1,4 \cdot 1 = 1,4$
+
+      Flächeninhalt unter dem Graphen der Polynomfunktion im Intervall $[1; 4,5]$: $A_2 = \displaystyle\int_1^{4,5} v(t) \, \mathrm{d}t = 2,45$
+
+      $A = A_1 + A_2 = 3,85$
+
+      Der zurückgelegte Weg des Balles beträgt 3,85 m.
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: Die Masse von Minigolfbällen eines bestimmten Typs ist normalverteilt mit dem Erwartungswert $\mu = 41$ g und der Standardabweichung $\sigma = 0,1$ g. Wenn ein Minigolfball mehr als 41,25 g wiegt, wird er aussortiert.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass ein zufällig ausgewählter Minigolfball aussortiert wird.
+    type: number
+    sentence: __1__
+    correct: [0.006..0.0063]
+    solution: $P($„Minigolfball wird aussortiert“$) = 1 - P(X < 41,25) = 0,0062... \approx 0,6\,\%$
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c2
+    prompt: |
+      Zeichnen Sie den Graphen der Dichtefunktion dieser Normalverteilung in die unten stehende Abbildung ein. Berücksichtigen Sie dabei den Erwartungswert und die Standardabweichung.
+
+      ![Leere waagrechte Achse für die Masse in g, beschriftet von 40,5 bis 41,6 im Abstand von 0,1.](fig:achse)
+    type: self_assessed
+    solution: |
+      ![Glockenkurve über der Achse für die Masse in g. Der höchste Punkt liegt bei 41, die Wendepunkte liegen bei 40,9 und 41,1. Unter etwa 40,7 und über etwa 41,3 verläuft die Kurve fast auf der Achse.](fig:loesung-dichte)
+
+      *Die Glockenkurve muss mit Maximum an der Stelle* $\mu$ *und Wendepunkten an den Stellen* $\mu \pm \sigma$ *erkennbar sein.*
+    topic: "5.6"
+    suggested: [topic]
+  - id: c3
+    prompt: Beschreiben Sie, wie sich eine kleinere Standardabweichung auf den Graphen der Dichtefunktion auswirken würde.
+    type: self_assessed
+    solution: Bei einer kleineren Standardabweichung wäre die Gauß’sche Glockenkurve schmäler und höher.
+    topic: "5.6"
+    suggested: [topic]

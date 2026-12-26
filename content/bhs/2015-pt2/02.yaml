@@ -1,0 +1,73 @@
+title: Luftdruck – Höhenformel
+text: Der Luftdruck nimmt mit zunehmender Höhe über dem Meeresspiegel (Seehöhe) ab. Der Zusammenhang kann durch Exponentialfunktionen oder näherungsweise durch lineare Funktionen beschrieben werden.
+items:
+  - id: a1
+    text: |
+      Ein Modell zur Beschreibung des Zusammenhangs zwischen der Höhe über dem Meeresspiegel und dem Luftdruck ist die *barometrische Höhenformel*:
+
+      $p(h) = p_0 \cdot e^{-\frac{h}{7\,991}}$
+
+      $h$ … Höhe über dem Meeresspiegel in Metern (m)
+      $p(h)$ … Luftdruck in der Höhe $h$ in Hektopascal (hPa)
+    prompt: Zeigen Sie, dass $p_0$ der Luftdruck auf der Höhe des Meeresspiegels ist.
+    type: self_assessed
+    solution: $p(0) = p_0 \cdot e^{-\frac{0}{7\,991}} = p_0 \cdot 1 = p_0$
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie diejenige Seehöhe, bei der der Luftdruck genau die Hälfte von $p_0$ beträgt.
+    points: 2
+    type: number
+    sentence: __1__ m
+    correct: [5538..5540]
+    solution: |
+      $\dfrac{p_0}{2} = p_0 \cdot e^{-\frac{h}{7\,991}}$
+
+      $h = 7\,991 \cdot \ln(2) = 5\,538,9...$
+
+      Bei einer Seehöhe von rund 5 539 m beträgt der Luftdruck genau die Hälfte von $p_0$.
+    topic: "2.10"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Ein vereinfachtes Modell des Zusammenhangs zwischen der Höhe über dem Meeresspiegel und dem Luftdruck nimmt eine konstante Abnahme des Luftdrucks um 10 hPa pro 100 Höhenmeter an. Der Luftdruck auf Höhe des Meeresspiegels beträgt rund 1 013 hPa.
+
+      Verwenden Sie die folgenden Bezeichnungen:
+
+      $h$ … Höhe über dem Meeresspiegel in m
+      $f(h)$ … Luftdruck in der Höhe $h$ in hPa
+    prompt: |
+      Stellen Sie die Gleichung der Funktion $f$ auf, die diesen Zusammenhang im vereinfachten Modell beschreibt.
+
+      $f(h) =$ ?
+    type: self_assessed
+    solution: $f(h) = 1\,013 - \dfrac{1}{10} \cdot h$
+    topic: "3.2"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Zu Beginn des Jahres 2013 wurden im Schigebiet Kaprun-Kitzsteinhorn folgende Werte für den Luftdruck gemessen:
+
+      | Seehöhe | Luftdruck |
+      |:---:|:---:|
+      | 990 m | 1 040 hPa |
+      | 1 980 m | 930 hPa |
+    prompt: Bestimmen Sie mithilfe eines linearen Modells aus diesen Daten den Luftdruck in einer Höhe von 1 300 m über dem Meeresspiegel.
+    points: 2
+    type: number
+    sentence: __1__ hPa
+    correct: [1005..1006]
+    solution: |
+      Modellierung durch eine lineare Funktion $g$ mit $g(x) = a \cdot x + b$:
+      $1\,040 = a \cdot 990 + b$
+      $930 = a \cdot 1\,980 + b$
+
+      $g(x) = -\dfrac{1}{9} \cdot x + 1\,150$
+
+      $g(1\,300) = \dfrac{9\,050}{9} \approx 1\,006$
+
+      Der Luftdruck in einer Höhe von 1 300 m über dem Meeresspiegel beträgt rund 1 006 hPa.
+
+      *Richtiger Ansatz z. B. mithilfe einer linearen Funktion bzw. ähnlicher Dreiecke.*
+    topic: "3.2"
+    suggested: [topic, range]
