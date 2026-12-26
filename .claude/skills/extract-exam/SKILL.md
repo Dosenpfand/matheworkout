@@ -18,7 +18,8 @@ task, plus SVG figures in `assets/static/figures/`.
    scrambled there and ticks are missing.
 3. Write `exam.yaml` (`date: 2026-05-11`) and `01.yaml`, `02.yaml` …
 4. `uv run tools/extract/figures.py <key>`, then look at the figures
-   (`rsvg-convert`). It reports boxes that cut something off.
+   (`rsvg-convert`). It reports boxes that cut something off. `trim: false` next
+   to `box` keeps the pale edges of a photo.
 5. `uv run tools/extract/check.py <key>` and `cargo loco task content_check`.
    Explain or fix every line of the first; the second must be clean.
 6. Second look by a fresh agent ([`agents.md`](agents.md) has the brief) that compares `/review` (or the YAML) with the

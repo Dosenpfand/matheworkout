@@ -9,6 +9,7 @@
 A figure is `name: {page: 8, box: [x0, y0, x1, y1]}`, in the pixels of the
 ruler on the sheets; `from: LO` takes it from the solutions. The box may be
 generous: it is trimmed to what is drawn. Ink crossing its edge is reported.
+`trim: false` keeps the box as it is, for photos with pale edges.
 """
 
 import re
@@ -122,7 +123,10 @@ def crop(booklet: Booklet, task: str, name: str, spec: dict) -> str | None:
     source, page = spec.get("from", "AU"), spec["page"]
     label = f"{booklet.key} {task}-{name}"
     try:
-        (x0, y0, x1, y1), cut = trim(booklet, source, page, spec["box"])
+        if spec.get("trim", True):
+            (x0, y0, x1, y1), cut = trim(booklet, source, page, spec["box"])
+        else:
+            (x0, y0, x1, y1), cut = spec["box"], []
     except ValueError as e:
         return f"{label}: {e}"
     # Never beyond the box: a table border may be right behind it.
