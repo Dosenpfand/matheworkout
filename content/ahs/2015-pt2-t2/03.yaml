@@ -1,0 +1,79 @@
+title: Lorenz-Kurve
+text: |
+  Der US-amerikanische Statistiker Max Otto Lorenz entwickelte im Jahr 1905 zur Veranschaulichung von Einkommensverteilungen die Lorenz-Kurve. Für die Darstellung der Lorenz-Kurve ordnet man die Haushalte eines Staates nach der Höhe ihres Einkommens.
+  Die Lorenz-Kurve gibt für jeden Prozentsatz der Haushalte an, wie viel Prozent des Volkseinkommens auf ihn entfallen. So steht jeder Punkt $P = (x \mid y)$ auf der Kurve für folgende Aussage: „Die unteren $x$ % aller Haushalte beziehen $y$ % des Gesamteinkommens.“ Die nachstehende Abbildung zeigt die Lorenz-Kurve von Österreich für das Jahr 2009.
+
+  ![Quadratisches Diagramm, waagrecht Haushalte in Prozent, senkrecht Einkommen in Prozent, jeweils bis 100. Die Diagonale von links unten nach rechts oben ist mit „Gleichverteilung“ beschriftet. Darunter verläuft die Lorenz-Kurve, ebenfalls von links unten nach rechts oben. Die Fläche dazwischen ist grau. Auf der Kurve ist der Punkt P = (x|y) bei etwa 65 % der Haushalte und 38 % des Einkommens markiert.](fig:oesterreich)
+
+  *Quelle: http://diepresse.com/home/wirtschaft/economist/446997/Sozialbericht_Einkommen-in-Oesterreich-ungleicher-verteilt [26.05.2015] (bearbeitet)*
+
+  Nehmen Sie an, dass die Lorenz-Kurve eines Landes durch die Funktion $f$ mit
+
+  $f(x) = 4 \cdot 10^{-7} \cdot x^4 + 2 \cdot 10^{-3} \cdot x^2 + 4 \cdot 10^{-1} \cdot x$
+
+  und die Gleichverteilungsgerade durch die Funktion $g$ mit
+
+  $g(x) = x$
+
+  modelliert werden können ($x$ in %; $f(x)$ in %; $g(x)$ in %). Die nachstehende Abbildung zeigt die Graphen der Funktionen $f$ und $g$. Der charakteristische „Bauch“ der Lorenz-Kurve unterhalb der Diagonalen ist ein Maß für die Ungleichverteilung der Einkommen. Er ist in der Abbildung schraffiert dargestellt.
+
+  ![Koordinatensystem, waagrecht Haushalte in Prozent von 0 bis 100, senkrecht Einkommen in Prozent von 0 bis 100. Der Graph von g ist die Strecke von (0|0) nach (100|100). Der Graph von f verläuft ebenfalls von (0|0) nach (100|100), dazwischen aber unterhalb von g. Die Fläche zwischen den beiden Graphen ist schraffiert.](fig:modell)
+figures:
+  oesterreich: {page: 9, box: [175, 280, 430, 526]}
+  modell: {page: 10, box: [170, 54, 449, 324]}
+items:
+  - id: a1
+    prompt: Berechnen Sie, wie viel Prozent des Gesamteinkommens auf die reichsten 20 % der Haushalte des Landes entfallen!
+    type: number
+    sentence: __1__ %
+    correct: [38..39]
+    solution: |
+      $100 - f(80) = 38,816$
+
+      Es entfallen ca. 38,8 % des Gesamteinkommens auf die reichsten 20 % der Haushalte.
+
+      *Äquivalente Schreibweisen des Ergebnisses (als Bruch oder Dezimalzahl) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervalle: [38 %; 39 %] bzw. $[0,38;\ 0,39]$*
+    topic: FA 4.3
+    suggested: [topic]
+  - id: a2
+    prompt: Zeigen Sie mithilfe der Differenzialrechnung, dass die Funktion $f$ im Intervall $[0;\ 100]$ linksgekrümmt ist!
+    type: self_assessed
+    solution: |
+      $f(x) = 4 \cdot 10^{-7} \cdot x^4 + 2 \cdot 10^{-3} \cdot x^2 + 4 \cdot 10^{-1} \cdot x$
+      $f'(x) = 1,6 \cdot 10^{-6} \cdot x^3 + 4 \cdot 10^{-3} \cdot x + 4 \cdot 10^{-1}$
+      $f''(x) = 4,8 \cdot 10^{-6} \cdot x^2 + 4 \cdot 10^{-3}$
+
+      Die Funktion $f$ ist linksgekrümmt, weil: $f''(x) = 4,8 \cdot 10^{-6} \cdot x^2 + 4 \cdot 10^{-3} > 0$ für alle $x \in [0;\ 100]$.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: Der Gini-Koeffizient ist der Anteil der schraffierten Fläche an der Fläche zwischen der Gleichverteilungsgeraden und der $x$-Achse im Intervall $[0;\ 100]$.
+    prompt: Berechnen Sie den Gini-Koeffizienten des Landes mit der Lorenz-Kurve $f$!
+    type: number
+    sentence: __1__
+    correct: [0.30..0.31]
+    solution: |
+      $A_1 = \displaystyle\int_0^{100} f(x)\,\mathrm{d}x = 3\,466,\dot{6}$
+
+      $A_2 = \dfrac{100 \cdot 100}{2} = 5\,000$
+
+      $\dfrac{A_2 - A_1}{A_2} = \dfrac{1\,533,\dot{3}}{5\,000} = 0,30\dot{6} \approx 0,31$
+
+      Der Gini-Koeffizient für das Land mit der Lorenz-Kurve $f$ beträgt 0,31.
+
+      *Toleranzintervall: $[0,30;\ 0,31]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie den Gini-Koeffizienten für einen Staat an, in dem alle Haushalte gleich viel verdienen!
+    type: number
+    sentence: __1__
+    correct: [0]
+    solution: |
+      $\dfrac{0}{5\,000} = 0$
+
+      Der Wert des Gini-Koeffizienten für einen Staat, in dem alle Haushalte gleich viel verdienen, beträgt 0.
+    topic: AN 4.3
+    suggested: [topic]

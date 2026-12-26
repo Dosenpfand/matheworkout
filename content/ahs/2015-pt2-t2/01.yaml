@@ -1,0 +1,89 @@
+title: Die Bedeutung der Parameter in der Funktionsgleichung einer Polynomfunktion
+text: Betrachtet werden Polynomfunktionen $f$ mit $f(x) = x^2 + b \cdot x + 16$ ($b \in \mathbb{R}$).
+items:
+  - id: a1
+    text: Der Graph einer solchen Funktion $f$ verläuft durch den Punkt $P = (-1 \mid 7)$.
+    prompt: Bestimmen Sie den Parameter $b$ dieser Funktion $f$!
+    type: number
+    sentence: $b =$ __1__
+    correct: [10]
+    solution: |
+      $7 = (-1)^2 + b \cdot (-1) + 16 \Rightarrow -10 = -b$
+      $b = 10$
+    topic: FA 4.3
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie die Steigung dieser Funktion $f$ an der Stelle $x = -1$ an!
+    type: number
+    sentence: __1__
+    correct: [8]
+    solution: $f'(-1) = 2 \cdot (-1) + 10 = 8$
+    topic: AN 2.1
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie an, welcher allgemeine Zusammenhang zwischen der Extremstelle $x_\text{E}$ einer solchen Funktion $f$ und dem Parameter $b$ besteht!
+    type: self_assessed
+    solution: |
+      $f'(x) = 2 \cdot x + b \Rightarrow 2 \cdot x_\text{E} + b = 0$
+
+      *oder:*
+
+      $x_\text{E} = -\dfrac{b}{2}$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie alle Werte des Parameters $b$, für die $f(x_\text{E}) = -9$ gilt!
+    type: self_assessed
+    solution: |
+      $f\left(-\dfrac{b}{2}\right) = -9 \Rightarrow \dfrac{b^2}{4} - \dfrac{b^2}{2} + 16 = -9$
+      $\Rightarrow b = \pm 10$
+
+      *Es müssen beide Werte für $b$ angegeben sein.*
+    topic: AG 2.3
+    suggested: [topic]
+  - id: c1
+    prompt: Für bestimmte Werte von $b$ liegt der Tiefpunkt des Graphen von $f$ auf einer der Koordinatenachsen. Bestimmen Sie diese Tiefpunkte!
+    type: self_assessed
+    solution: |
+      Mögliche Bestimmung der Tiefpunkte:
+
+      Tiefpunkt des Graphen von $f$ liegt auf der $x$-Achse $\Rightarrow$ Die Funktion $f$ besitzt genau eine reelle Nullstelle.
+      $f(x) = 0 \Rightarrow x_{1, 2} = -\dfrac{b}{2} \pm \sqrt{\left(-\dfrac{b}{2}\right)^2 - 16}$
+      $\Rightarrow \left(-\dfrac{b}{2}\right)^2 - 16 = 0 \Rightarrow b_1 = -8,\ b_2 = 8$
+      $\Rightarrow x_1 = 4,\ x_2 = -4 \Rightarrow T_1 = (4 \mid 0),\ T_2 = (-4 \mid 0)$
+
+      Tiefpunkt des Graphen von $f$ liegt auf der senkrechten Achse
+      $\Rightarrow b = 0 \Rightarrow T_3 = (0 \mid 16)$
+
+      *Es müssen alle drei Tiefpunkte angegeben sein.*
+    topic: FA 4.4
+    suggested: [topic]
+  - id: c2
+    prompt: Der Graph der Polynomfunktion $g$ zweiten Grades geht durch diese Punkte. Bestimmen Sie eine Funktionsgleichung für $g$!
+    type: self_assessed
+    solution: |
+      $g(x) = a \cdot x^2 + c$
+      $g(0) = 16,\ c = 16$
+      $g(4) = 0 \Rightarrow 16 \cdot a + 16 = 0 \Rightarrow a = -1 \Rightarrow g(x) = -x^2 + 16$
+
+      *Äquivalente Funktionsgleichungen sind ebenfalls als richtig zu werten.*
+    topic: FA 4.3
+    suggested: [topic]
+  - id: d1
+    text: Auf dem Graphen einer solchen Funktion $f$ liegt der Punkt $Q = (2 \mid f(2))$.
+    prompt: |
+      Drücken Sie den Funktionswert $f(2)$ in Abhängigkeit vom Parameter $b$ aus!
+
+      $f(2) =$ ?
+    type: self_assessed
+    solution: $f(2) = 2^2 + 2 \cdot b + 16 = 2 \cdot b + 20$
+    topic: FA 1.4
+    suggested: [topic]
+  - id: d2
+    prompt: Die Tangente im Punkt $Q$ an den Graphen der Funktion $f$ schneidet die senkrechte Achse in einem Punkt $R$. Zeigen Sie mittels einer Rechnung, dass die Lage dieses Punktes $R$ von der Wahl von $b$ unabhängig ist!
+    type: self_assessed
+    solution: |
+      Die Lage der Tangente ergibt sich aus $f(2) = f'(2) \cdot 2 + d$.
+      Daraus folgt: $2 \cdot b + 20 = (4 + b) \cdot 2 + d$ und daraus $d = 12$, daher ist die Lage des Punktes $R$ unabhängig von $b$.
+    topic: AN 2.1
+    suggested: [topic]
