@@ -1,20 +1,25 @@
 {% extends "base.html" %}
 {% block width %}{% endblock width %}
 {% block content %}
-<div class="hero squared">
+<div class="hero">
   <div class="container">
     <div class="row gx-lg-5 gy-5 align-items-center">
       <div class="col-lg-6">
-        <h1>Übe für die Mathematik-Matura</h1>
-        <p class="lead my-4">Echte Aufgaben der österreichischen Zentralmatura, mit sofortiger Auswertung und Lösungen.
-          Kostenlos, weil Bildung ein Grundrecht ist.</p>
-        <a class="btn btn-primary btn-lg me-2" href="/register">Registrieren</a> <a
-          class="btn btn-outline-secondary btn-lg" href="/login">Anmelden</a>
-        <p class="text-body-secondary mt-4 mb-0">{{ ahs.questions }} Fragen aus {{ ahs.exams }} AHS-Prüfungen und
-          {{ bhs.questions }} Fragen aus {{ bhs.exams }} BHS-Prüfungen</p>
+        <div class="book-label">
+          <h1>Übe für die Mathematik-Matura</h1>
+          <p class="lead my-4">Echte Aufgaben aus {{ ahs.exams }} AHS- und {{ bhs.exams }} BHS-Prüfungen der österreichischen
+            Zentralmatura, mit sofortiger Auswertung und Lösungen. Kostenlos, weil Bildung ein Grundrecht ist.</p>
+          <div class="d-flex flex-wrap gap-2"><a class="btn btn-primary btn-lg" href="/register">Registrieren</a> <a
+              class="btn btn-outline-secondary btn-lg" href="/login">Anmelden</a></div>
+          <dl class="book-lines">
+            <div><dt>AHS</dt><dd>{{ ahs.tasks }} Aufgaben mit {{ ahs.questions }} Fragen</dd></div>
+            <div><dt>BHS</dt><dd>{{ bhs.tasks }} Aufgaben mit {{ bhs.questions }} Fragen</dd></div>
+          </dl>
+        </div>
       </div>
       <figure class="col-lg-6 mb-0">
         <div class="panel sample exam-text">
+          <span class="red-pen sample-comment" aria-hidden="true">Sehr gut!</span>
           <p>Datenliste A: 21, 27, 27, 29, 31, 33, 36, 36, 43<br>Datenliste B als Boxplot:</p>
           <img src="/static/figures/ahs/2024-pt1/19-boxplot.svg"
             alt="Boxplot mit linkem Ende 21, Box von 27 bis 36, Strich in der Box bei 33 und rechtem Ende 44">
@@ -76,7 +81,7 @@
     </div>
   </div>
 </section>
-<section class="band is-white" id="matura-modus">
+<section class="band board" id="matura-modus">
   <div class="container">
     <div class="row gx-lg-5 gy-4 align-items-center">
       <div class="col-lg-6">
@@ -85,7 +90,7 @@
           die Uhr stresst, blendest du sie aus.</p>
         <p>Lösungen siehst du erst nach dem Abgeben. Dann bekommst du Punkte und Note nach dem offiziellen
           Beurteilungsschlüssel und siehst zu jeder Aufgabe, was richtig gewesen wäre.</p>
-        <a class="btn btn-primary" href="/register">Kostenlos registrieren</a>
+        <a class="btn btn-light" href="/register">Kostenlos registrieren</a>
       </div>
       <figure class="col-lg-6 mb-0">
         <div class="panel sample">
@@ -93,7 +98,7 @@
               AHS Haupttermin 2025</strong><span class="text-body-secondary">3 h 52 min</span></div>
           <div class="d-flex flex-wrap column-gap-5 row-gap-3 mb-4">
             <div>
-              <div class="figure-large">Gut</div>27 bis 31 Punkte
+              <div class="figure-large"><span class="red-pen grade">Gut</span></div>27 bis 31 Punkte
             </div>
             <div>
               <div class="figure-large">29</div>von 36 Punkten

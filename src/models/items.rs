@@ -52,6 +52,7 @@ const REPEAT: &str = "
 #[derive(Debug, FromQueryResult)]
 pub struct SchoolCount {
     pub school: String,
+    pub tasks: i64,
     pub questions: i64,
     pub exams: i64,
 }
@@ -183,7 +184,8 @@ impl Model {
     /// # Errors
     /// When the query fails.
     pub async fn count_by_school(db: &DatabaseConnection) -> ModelResult<Vec<SchoolCount>> {
-        let sql = "SELECT e.school, count(*) AS questions, count(DISTINCT e.date) AS exams
+        let sql = "SELECT e.school, count(DISTINCT t.id) AS tasks, count(*) AS questions,
+                count(DISTINCT e.date) AS exams
             FROM items i JOIN tasks t ON t.id = i.task_id JOIN exams e ON e.id = t.exam_id
             WHERE i.active GROUP BY e.school";
         super::select(db, sql, []).await

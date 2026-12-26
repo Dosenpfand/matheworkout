@@ -1,5 +1,6 @@
 @font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("/static/vendor/plex/ibm-plex-sans-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 100 700; font-display: swap; src: url("/static/vendor/plex/ibm-plex-sans-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: Caveat; font-weight: 700; font-display: swap; src: url("/static/vendor/caveat/caveat-bold.woff2") format("woff2"); }
 
 /* The greens of the logo; Bootstrap takes its colours from here. */
 :root, [data-bs-theme=light] {
@@ -62,13 +63,24 @@ a { text-underline-offset: .15em; text-decoration-thickness: .06em; }
 .panel > :last-child { margin-bottom: 0; }
 .panel > h2:first-child, .panel-title { font-size: 1.2rem; margin-bottom: .9rem; }
 .panel + .panel { margin-top: 1.25rem; }
-.squared { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem; }
 body:has(main.form-width) { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, linear-gradient(90deg, var(--grid) 1px, var(--ground) 1px) 0 0 / 1.5rem 1.5rem; }
 
 /* Start page */
-.hero { margin-top: -2rem; padding-block: clamp(2rem, 6vw, 5rem); border-bottom: 1px solid var(--bs-border-color); background-color: #fff; }
-.hero h1 { font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.4rem); line-height: 1.08; letter-spacing: -.025em; }
-.sample { box-shadow: 0 .5rem 2rem rgba(20, 60, 44, .1); }
+/* Squared paper; text stands on a label, never on the lines. */
+.hero { margin-top: -2rem; padding-block: clamp(1.5rem, 6vw, 4.5rem); border-bottom: 1px solid var(--bs-border-color); background: linear-gradient(#cfe0d7 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, linear-gradient(90deg, #cfe0d7 1px, #fff 1px) 0 0 / 1.5rem 1.5rem; }
+.hero figcaption { width: fit-content; padding: .1rem .6rem; background: #fff; border-radius: var(--bs-border-radius-sm); }
+.book-label .lead { text-wrap: balance; }
+.book-label { padding: clamp(1.5rem, 4vw, 2.25rem); background: #fff; border: 2px solid var(--brand); border-radius: 1rem; outline: 1px solid var(--brand); outline-offset: -.6rem; }
+.book-lines { margin: 1.75rem 0 0; }
+.book-lines div { display: flex; align-items: baseline; gap: .75rem; border-bottom: 1px solid #9db3a8; }
+.book-lines div + div { margin-top: .5rem; }
+.book-lines dt { font-size: .9rem; font-weight: 600; color: var(--bs-secondary-color); }
+.book-lines dd { margin: 0; font: 700 clamp(1.3rem, 1rem + 1.6vw, 1.6rem)/1.2 Caveat, cursive; color: #24457e; }
+.red-pen { font-family: Caveat, cursive; font-weight: 700; color: #c4302b; }
+.sample-comment { position: absolute; top: 2.9rem; right: 1.25rem; font-size: 2.1rem; line-height: 1.1; rotate: -7deg; }
+.grade { display: inline-block; margin: -.3rem 0 .2rem -.6rem; padding: .1rem .9rem .2rem; border: 2.5px solid; border-radius: 48% 52% 55% 45% / 60% 48% 52% 40%; font-size: 2.6rem; line-height: 1; letter-spacing: 0; rotate: -4deg; }
+.hero h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem); line-height: 1.08; letter-spacing: -.025em; }
+.sample { position: relative; box-shadow: 0 .5rem 2rem rgba(20, 60, 44, .1); }
 .sample .choices { font-size: 1rem; }
 
 .sample-choices li { display: flex; justify-content: space-between; padding: .4rem .75rem; border: 1px solid #b9c7bf; border-radius: var(--bs-border-radius); }
@@ -78,6 +90,9 @@ body:has(main.form-width) { background: linear-gradient(var(--grid) 1px, transpa
 .band { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .band.is-white { background: #fff; border-block: 1px solid var(--bs-border-color); }
 .band h2:not(.h4) { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); margin-bottom: 1rem; }
+/* A school blackboard in its wooden frame */
+.board { background: radial-gradient(60% 90% at 25% 30%, rgba(255, 255, 255, .07), transparent), radial-gradient(50% 70% at 80% 75%, rgba(255, 255, 255, .05), transparent), #1d4a3a; border-block: .7rem solid #b98d5b; box-shadow: inset 0 .3rem .5rem rgba(0, 0, 0, .25); color: #f1f5ee; }
+.board .panel { color: var(--bs-body-color); }
 main:has(.band) + .site-footer { margin-top: 0; border-top: 0; }
 
 .avatar { flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; background: var(--brand-tint); color: var(--brand); font-size: .8rem; font-weight: 600; line-height: 1; }

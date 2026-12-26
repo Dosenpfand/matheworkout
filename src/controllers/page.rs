@@ -111,6 +111,7 @@ async fn index(
         let count = |school: &str| {
             let found = counts.iter().find(|c| c.school == school);
             json!({
+                "tasks": found.map_or(0, |c| c.tasks),
                 "questions": found.map_or(0, |c| c.questions),
                 "exams": found.map_or(0, |c| c.exams),
             })
