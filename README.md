@@ -14,6 +14,9 @@ docker run -d --name matheworkout-mail -p 1025:1025 -p 8025:8025 axllent/mailpit
 cargo loco start --server-and-worker   # http://localhost:5150, mail at http://localhost:8025
 ```
 
+The Word export needs [`pandoc`](https://pandoc.org) and `rsvg-convert` (Debian: `pandoc librsvg2-bin`), in production too.
+Its styles come from `tools/word/reference.py`.
+
 Load the questions with `cargo loco task content_import`; run it again after changing `content/`.
 In production it only takes tasks that were approved at `/review`.
 

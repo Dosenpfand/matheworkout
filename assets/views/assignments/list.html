@@ -7,7 +7,7 @@
       <td class="wide-only">{{ a.group | default(value="–", boolean=true) }}</td>
       <td class="wide-only">{{ a.starts_on }}</td><td>{{ a.due_on }}</td>
       <td>{% if student %}{{ a.solved }} von {% endif %}{{ a.total }}</td>
-      {% if not student %}<td class="wide-only text-end text-nowrap"><a class="btn btn-outline-secondary btn-sm" href="/print?assignment={{ a.id }}">Drucken / PDF</a> <a class="btn btn-outline-secondary btn-sm" href="/assignments/{{ a.id }}/edit#teilen">Teilen</a></td>{% endif %}
+      {% if not student %}<td class="wide-only text-end text-nowrap"><a class="btn btn-outline-secondary btn-sm" href="/print?assignment={{ a.id }}">Drucken / PDF / Word</a> <a class="btn btn-outline-secondary btn-sm" href="/assignments/{{ a.id }}/edit#teilen">Teilen</a></td>{% endif %}
     </tr>{% endfor %}
   </tbody>
 </table></div>

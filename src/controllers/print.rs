@@ -1,8 +1,9 @@
-//! Whole exams, topics and assignments on paper, for teachers.
-use axum::extract::Query;
+//! Whole exams, topics and assignments on paper or as a Word file, for teachers.
+use axum::{extract::Query, http::header};
 use loco_rs::{auth::session::Session, prelude::*};
+use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::Deserialize;
-use serde_json::json;
+use serde_json::{json, Value};
 
 use super::roles::Teacher;
 use crate::{
@@ -10,9 +11,10 @@ use crate::{
     models::{
         assignments, exams,
         items::{self, Scope},
-        tasks, topics,
+        tasks, topics, users,
     },
     views::layout::page,
+    word,
 };
 
 #[derive(Debug, Deserialize)]
@@ -24,16 +26,10 @@ struct PrintQuery {
     solutions: bool,
 }
 
-#[debug_handler]
-async fn show(
-    ViewEngine(v): ViewEngine<TeraView>,
-    Teacher(user): Teacher,
-    session: Session,
-    Query(query): Query<PrintQuery>,
-    State(ctx): State<AppContext>,
-) -> Result<Response> {
+/// Everything the page and the Word file show.
+async fn load(ctx: &AppContext, user: &users::Model, query: &PrintQuery) -> Result<Value> {
     let (scope, heading, link) = if let Some(id) = query.assignment {
-        let assignment = assignments::Model::find_owned(&ctx.db, &user, id).await?;
+        let assignment = assignments::Model::find_owned(&ctx.db, user, id).await?;
         (
             Scope::Assignment(id),
             assignment.name,
@@ -93,15 +89,52 @@ async fn show(
             "items": views,
         }));
     }
-    let data = json!({
+    Ok(json!({
         "heading": heading,
         "tasks": rows,
         "solutions": query.solutions,
         "link": link,
-    });
+    }))
+}
+
+#[debug_handler]
+async fn show(
+    ViewEngine(v): ViewEngine<TeraView>,
+    Teacher(user): Teacher,
+    session: Session,
+    Query(query): Query<PrintQuery>,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let data = load(&ctx, &user, &query).await?;
     page(&v, session, Some(&user), "print/show.html", data)
 }
 
+#[debug_handler]
+async fn download(
+    ViewEngine(v): ViewEngine<TeraView>,
+    Teacher(user): Teacher,
+    Query(query): Query<PrintQuery>,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let data = load(&ctx, &user, &query).await?;
+    let file = word::from_html(&v.render("print/word.html", &data)?).await?;
+    let mut name = data["heading"].as_str().unwrap_or_default().to_string();
+    if query.solutions {
+        name.push_str(", Lösungen");
+    }
+    let name = utf8_percent_encode(&name, NON_ALPHANUMERIC);
+    let headers = [
+        (header::CONTENT_TYPE, word::CONTENT_TYPE.to_string()),
+        (
+            header::CONTENT_DISPOSITION,
+            format!("attachment; filename=\"aufgaben.docx\"; filename*=UTF-8''{name}.docx"),
+        ),
+    ];
+    Ok((headers, file).into_response())
+}
+
 pub fn routes() -> Routes {
-    Routes::new().add("/print", get(show))
+    Routes::new()
+        .add("/print", get(show))
+        .add("/print.docx", get(download))
 }

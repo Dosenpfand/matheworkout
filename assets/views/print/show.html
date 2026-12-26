@@ -4,9 +4,10 @@
 {% block content %}
 <div class="d-flex flex-wrap gap-2 mb-4 d-print-none">
   <button class="btn btn-primary" type="button" data-print>Drucken oder als PDF speichern</button>
+  <a class="btn btn-outline-secondary" href="/print.docx?{{ link }}{% if solutions %}&amp;solutions=true{% endif %}">Als Word-Datei</a>
   {% if solutions %}<a class="btn btn-outline-secondary" href="/print?{{ link }}">Ohne Lösungen</a>{% else %}<a class="btn btn-outline-secondary" href="/print?{{ link }}&amp;solutions=true">Mit Lösungen</a>{% endif %}
 </div>
-<p class="d-print-none text-body-secondary">Für eine PDF-Datei wählst du im Druckfenster statt eines Druckers „Als PDF speichern“.</p>
+<p class="d-print-none text-body-secondary">Für eine PDF-Datei wählst du im Druckfenster statt eines Druckers „Als PDF speichern“. Die Word-Datei kannst du bearbeiten, auch die Formeln.</p>
 {% if not solutions %}<p class="print-name">Name: <span></span> Datum: <span></span></p>{% endif %}
 <h1 class="mb-4">{{ heading }}{% if solutions %}, Lösungen{% endif %}</h1>
 {% for task in tasks %}

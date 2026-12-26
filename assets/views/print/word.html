@@ -1,0 +1,41 @@
+{# Source of the Word file, not a page: see src/word.rs. The styles named here are in assets/word/reference.docx. #}
+{% set letters = ["A", "B", "C", "D", "E", "F", "G", "H"] %}
+<html lang="de-AT"><head><title>{{ heading }}{% if solutions %}, Lösungen{% endif %}</title></head><body>
+{% if not solutions %}<p>Name: ________________________________________ Datum: ____________________</p>{% endif %}
+{% for task in tasks %}
+<h1>{{ task.title }}</h1>
+<div data-custom-style="Quelle"><p>{{ task.exam }}, Aufgabe {{ task.number }}</p></div>
+{% if task.text %}{{ task.text | safe }}{% endif %}
+{% for item in task.items %}{% set question = item.question %}{% set solution = item.solution %}
+{% if question.part %}<h2>{{ question.part }})</h2>{% endif %}
+{% if question.text %}{{ question.text | safe }}{% endif %}
+{% if item.active and question.kind != "self_assessed" %}<div data-custom-style="Frage">{% else %}<div>{% endif %}{% if question.number %}<p><strong>{{ question.number }})</strong> <!--join-->{% endif %}{{ question.prompt | safe }}</div>
+{% if item.active %}
+{% if question.kind == "choice" %}
+<table data-custom-style="Antworten"><colgroup><col style="width: 6%"><col style="width: 94%"></colgroup><tbody>
+{% for option in question.options[0] %}<tr><td>{% if solution and loop.index in solution.correct %}☒{% else %}☐{% endif %}</td><td>{{ option | safe }}</td></tr>
+{% endfor %}</tbody></table>
+{% elif question.kind == "gaps" %}
+<p>{% for text in question.sentence %}{{ text | safe }}{% if not loop.last %}________ ({{ loop.index }}){% endif %}{% endfor %}</p>
+{% for options in question.options %}{% set gap = loop.index %}
+<div data-custom-style="Frage"><p>({{ gap }})</p></div>
+<table data-custom-style="Antworten"><colgroup><col style="width: 6%"><col style="width: 94%"></colgroup><tbody>
+{% for option in options %}<tr><td>{% if solution and solution.correct[gap - 1] == loop.index %}☒{% else %}☐{% endif %}</td><td>{{ option | safe }}</td></tr>
+{% endfor %}</tbody></table>
+{% endfor %}
+{% elif question.kind == "match" %}
+<table><colgroup><col style="width: 88%"><col style="width: 12%"></colgroup><tbody>
+{% for row in question.rows %}<tr><td>{{ row | safe }}</td><td>{% if solution %}<strong>{{ letters[solution.correct[loop.index0] - 1] }}</strong>{% endif %}</td></tr>
+{% endfor %}</tbody></table>
+<p></p>
+<table data-custom-style="Antworten"><colgroup><col style="width: 6%"><col style="width: 94%"></colgroup><tbody>
+{% for option in question.options[0] %}<tr><td><strong>{{ letters[loop.index0] }}</strong></td><td>{{ option | safe }}</td></tr>
+{% endfor %}</tbody></table>
+{% elif question.kind == "number" %}
+<p>{% for text in question.sentence %}{{ text | safe }}{% if not loop.last %}{% if solution %}<strong>{{ solution.ranges[loop.index0] }}</strong>{% else %}______________{% endif %}{% endif %}{% endfor %}</p>
+{% endif %}
+{% if solution and solution.text %}<div data-custom-style="Loesung Titel"><p>Lösung</p></div><div data-custom-style="Loesung">{{ solution.text | safe }}</div>{% endif %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+</body></html>

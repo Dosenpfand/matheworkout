@@ -12,4 +12,5 @@ pub mod settings;
 pub mod spreadsheet;
 pub mod tasks;
 pub mod views;
+pub mod word;
 pub mod workers;

@@ -275,6 +275,49 @@ async fn print_view_shows_solutions_only_on_request() {
     .await;
 }
 
+#[tokio::test]
+async fn word_files_for_teachers() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let id = assignment(&ctx).await.id;
+        ctx.db
+            .execute_unprepared("UPDATE assignments SET name = 'Übung <1> & \"2\"'")
+            .await
+            .unwrap();
+        let mut sizes = vec![];
+        for path in [
+            format!("/print.docx?assignment={id}"),
+            format!("/print.docx?assignment={id}&solutions=true"),
+            "/print.docx?exam=1".to_string(),
+        ] {
+            let res = request.get(&path).await;
+            assert_eq!(res.status_code(), StatusCode::OK, "{path}");
+            // A zip archive, as every docx is
+            assert!(res.as_bytes().starts_with(b"PK"), "{path}");
+            sizes.push(res.as_bytes().len());
+        }
+        assert_ne!(sizes[0], sizes[1]);
+        let res = request
+            .get(&format!("/print.docx?assignment={id}&solutions=true"))
+            .await;
+        let name = res.header("content-disposition");
+        let name = name.to_str().unwrap();
+        assert!(
+            name.ends_with("''%C3%9Cbung%20%3C1%3E%20%26%20%222%22%2C%20L%C3%B6sungen.docx"),
+            "{name}"
+        );
+
+        let other = register_user(&ctx, "other@example.com", "teacher").await;
+        let student = register_user(&ctx, "student@example.com", "student").await;
+        for user in [&other, &student] {
+            sign_in_as(&request, user).await;
+            let res = request.get(&format!("/print.docx?assignment={id}")).await;
+            assert_ne!(res.status_code(), StatusCode::OK);
+        }
+    })
+    .await;
+}
+
 async fn upload(request: &TestServer, csv: String) -> String {
     let body = format!(
         "--XX\r\nContent-Disposition: form-data; name=\"file\"; filename=\"klasse.csv\"\r\n\

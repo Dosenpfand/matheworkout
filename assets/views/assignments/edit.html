@@ -6,7 +6,7 @@
   <h1 class="mb-0">{{ form.name }}</h1>
   <div class="d-flex flex-wrap gap-2">
     <a class="btn btn-outline-secondary" href="/assignments/{{ id }}">Ansicht für Schüler:innen</a>
-    <a class="btn btn-outline-secondary" href="/print?assignment={{ id }}">Drucken / PDF</a>
+    <a class="btn btn-outline-secondary" href="/print?assignment={{ id }}">Drucken / PDF / Word</a>
     <a class="btn btn-outline-secondary" href="#teilen">Teilen</a>
     <form method="post" action="/assignments/{{ id }}/duplicate"><button class="btn btn-outline-secondary">Duplizieren</button></form>
   </div>
