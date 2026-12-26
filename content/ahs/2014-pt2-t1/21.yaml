@@ -1,0 +1,14 @@
+title: Adventkalender
+text: In einem Adventkalender wurden versehentlich 4 der 24 vorhandenen Fenster nicht befüllt.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass Sie beim Öffnen des dritten Fensters das erste leere Fenster vorfinden!
+    type: number
+    sentence: __1__
+    correct: [0.12..0.13]
+    solution: |
+      $\dfrac{20}{24} \cdot \dfrac{19}{23} \cdot \dfrac{4}{22} = \dfrac{95}{759} \approx 0,1252 \approx 12,5\ \%$
+
+      *Jede der angeführten Schreibweisen des Ergebnisses (als Bruch, Dezimalzahl oder in Prozenten) ist als richtig zu werten.*
+      *Toleranzintervall: $[0,12;\ 0,13]$ bzw. [12 %; 13 %]*
+    topic: WS 2.3
+    suggested: [topic]

@@ -1,0 +1,17 @@
+title: Vektoraddition
+text: Gegeben sind die beiden Vektoren $\vec{a}$ und $\vec{b}$.
+figures:
+  vektoren: {page: 8, box: [80, 238, 545, 700]}
+  loesung: {from: LO, page: 5, box: [100, 178, 520, 595]}
+items:
+  - prompt: |
+      Stellen Sie im untenstehenden Koordinatensystem den Vektor $\vec{s}$ mit $\vec{s} = 2 \cdot \vec{a} + \vec{b}$ als Pfeil dar!
+
+      ![Koordinatensystem mit Gitter, x von −5 bis 6, y von −5 bis 6. Der Pfeil a führt vom Ursprung zum Punkt (1|2), der Pfeil b vom Ursprung zum Punkt (3|−2).](fig:vektoren)
+    type: self_assessed
+    solution: |
+      ![Vom Ursprung aus sind zwei Pfeile a hintereinander bis (2|4) gezeichnet, daran schließt der Pfeil b an, der bei (5|2) endet. Der Pfeil s = 2 · a + b führt vom Ursprung direkt zum Punkt (5|2). Zusätzlich ist der Pfeil b vom Ursprung zum Punkt (3|−2) eingezeichnet.](fig:loesung)
+
+      *Die Lösung ist dann als richtig zu werten, wenn der Vektor $\vec{s} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}$ richtig dargestellt ist. Die Spitze des Vektors $\vec{s}$ muss korrekt und klar erkennbar eingezeichnet sein. Als Ausgangspunkt kann ein beliebiger Punkt gewählt werden. Die Summanden müssen nicht dargestellt werden.*
+    topic: AG 3.3
+    suggested: [topic]

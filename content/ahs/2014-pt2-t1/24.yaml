@@ -1,0 +1,17 @@
+title: Binomialverteilte Zufallsvariable
+text: In einer Urne befinden sich sieben weiße und drei rote Kugeln, die gleich groß und durch Tasten nicht unterscheidbar sind. Jemand nimmt, ohne hinzusehen, Kugeln aus der Urne.
+items:
+  - prompt: |
+      In welchen der folgenden Fälle ist die Zufallsvariable $X$ binomialverteilt?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $X$ beschreibt die Anzahl der roten Kugeln bei dreimaligem Ziehen, wenn jede entnommene Kugel wieder zurückgelegt wird.
+      - $X$ beschreibt die Anzahl der weißen Kugeln bei viermaligem Ziehen, wenn die entnommenen Kugeln nicht zurückgelegt werden.
+      - $X$ beschreibt die Anzahl der weißen Kugeln bei fünfmaligem Ziehen, wenn jede entnommene Kugel wieder zurückgelegt wird.
+      - $X$ beschreibt die Anzahl der Züge, bis die erste rote Kugel gezogen wird, wenn jede entnommene Kugel wieder zurückgelegt wird.
+      - $X$ beschreibt die Anzahl der Züge, bis alle weißen Kugeln gezogen wurden, wenn die entnommenen Kugeln nicht zurückgelegt werden.
+    correct: [1, 3]
+    topic: WS 3.3
+    suggested: [topic]

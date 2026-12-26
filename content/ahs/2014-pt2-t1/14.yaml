@@ -1,0 +1,16 @@
+title: Beschleunigungsfunktion bestimmen
+text: |
+  Der Weg $s(t)$, den ein Körper in der Zeit $t$ zurücklegt, wird in einem bestimmten Zeitintervall durch
+
+  $s(t) = \dfrac{t^3}{6} + 5 \cdot t^2 + 5 \cdot t$
+
+  beschrieben ($s(t)$ in Metern, $t$ in Sekunden).
+items:
+  - prompt: |
+      Geben Sie die Funktion $a$ an, die die Beschleunigung dieses Körpers in Abhängigkeit von der Zeit $t$ beschreibt!
+
+      $a(t) =$ ?
+    type: self_assessed
+    solution: $a(t) = t + 10$
+    topic: AN 2.1
+    suggested: [topic]

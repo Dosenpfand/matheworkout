@@ -1,0 +1,20 @@
+title: Parameterdarstellung von Geraden
+text: |
+  Gegeben ist eine Gerade $g$:
+
+  $g\colon X = \begin{pmatrix} 4 \\ 1 \\ 2 \end{pmatrix} + s \cdot \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}$ mit $s \in \mathbb{R}$
+items:
+  - prompt: |
+      Welche der folgenden Geraden $h_i$ ($i = 1, 2, \ldots, 5$) mit $t_i \in \mathbb{R}$ ($i = 1, 2, \ldots, 5$) sind parallel zu $g$?
+      Kreuzen Sie die beiden zutreffenden Antworten an!
+    type: choice
+    pick: 2
+    options:
+      - $h_1\colon X = \begin{pmatrix} 8 \\ 2 \\ 4 \end{pmatrix} + t_1 \cdot \begin{pmatrix} -3 \\ 1 \\ 2 \end{pmatrix}$
+      - $h_2\colon X = \begin{pmatrix} 3 \\ 4 \\ -7 \end{pmatrix} + t_2 \cdot \begin{pmatrix} 4 \\ -6 \\ 2 \end{pmatrix}$
+      - $h_3\colon X = \begin{pmatrix} 4 \\ 1 \\ 2 \end{pmatrix} + t_3 \cdot \begin{pmatrix} -2 \\ 1 \\ -2 \end{pmatrix}$
+      - $h_4\colon X = \begin{pmatrix} 3 \\ 5 \\ -1 \end{pmatrix} + t_4 \cdot \begin{pmatrix} -2 \\ 3 \\ -1 \end{pmatrix}$
+      - $h_5\colon X = \begin{pmatrix} 1 \\ 2 \\ 4 \end{pmatrix} + t_5 \cdot \begin{pmatrix} 1 \\ 2 \\ -3 \end{pmatrix}$
+    correct: [2, 4]
+    topic: AG 3.4
+    suggested: [topic]

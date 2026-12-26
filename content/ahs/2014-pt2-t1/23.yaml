@@ -1,0 +1,17 @@
+title: Binomialverteilung
+text: In der untenstehenden Abbildung ist die Wahrscheinlichkeitsverteilung einer binomialverteilten Zufallsvariablen $X$ mit den Parametern $n = 6$ und $p = 0,5$ durch ein Säulendiagramm (Säulenbreite = 1) dargestellt. $\mu$ bezeichnet den Erwartungswert von $X$.
+figures:
+  verteilung: {page: 27, box: [140, 266, 500, 482]}
+  loesung: {from: LO, page: 24, box: [125, 180, 470, 392]}
+items:
+  - prompt: |
+      Schraffieren Sie diejenigen Rechtecksflächen, die $P(X > \mu)$ veranschaulichen!
+
+      ![Säulendiagramm, waagrecht k von 0 bis 8, senkrecht P(X = k) von 0 bis 0,35. Ungefähre Höhen der Säulen: k = 0: 0,02; k = 1: 0,09; k = 2: 0,23; k = 3: 0,31; k = 4: 0,23; k = 5: 0,09; k = 6: 0,02. Bei 7 und 8 sind keine Säulen.](fig:verteilung)
+    type: self_assessed
+    solution: |
+      ![Dasselbe Säulendiagramm, die Säulen für k = 4, 5 und 6 sind dunkel ausgefüllt.](fig:loesung)
+
+      *Jede Lösung, die den Bereich $P(X > 3)$ farbig hervorhebt oder deutlich kennzeichnet, ist als richtig zu werten.*
+    topic: WS 3.2
+    suggested: [topic]

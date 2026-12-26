@@ -1,0 +1,15 @@
+title: Statistische Kennzahlen
+text: Um Aussagen über die Daten einer statistischen Erhebung treffen zu können, gibt es bestimmte statistische Kennzahlen.
+items:
+  - prompt: Welche der folgenden statistischen Kennzahlen geben Auskunft darüber, wie stark die erhobenen Daten streuen? Kreuzen Sie die beiden zutreffenden Kennzahlen an!
+    type: choice
+    pick: 2
+    options:
+      - Median
+      - Spannweite
+      - Modus
+      - empirische Varianz
+      - arithmetisches Mittel
+    correct: [2, 4]
+    topic: WS 1.3
+    suggested: [topic]

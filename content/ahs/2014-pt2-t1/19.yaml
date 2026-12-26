@@ -1,0 +1,22 @@
+title: Computer- und Videospiele
+text: |
+  Computer- und Videospiele müssen vor ihrer Markteinführung ein Einstufungsverfahren durchlaufen, bei dem festgelegt wird, welches Mindestalter für den Erwerb des Spiels erreicht sein muss. Im Jahr 2009 wurden $3\,100$ Spiele dieser Einstufung unterzogen. Im Jahr 2008 waren es um 114 Spiele weniger. Die nachstehende Graphik stellt die Ergebnisse der Auswertungen dar.
+
+  ![Säulendiagramm „Verteilung der Freigaben für die Jahre 2008 und 2009“ mit zwei Säulen je Kategorie. Ohne Altersbeschränkung: 2008 48,6 %, 2009 52,5 %. Ab 6 Jahren: 2008 14,5 %, 2009 12,7 %. Ab 12 Jahren: 2008 19,5 %, 2009 17,5 %. Ab 16 Jahren: 2008 10,8 %, 2009 10,4 %. Keine Jugendfreigabe: 2008 5,2 %, 2009 5,8 %. Keine Kennzeichnung: 2008 1,4 %, 2009 1,1 %.](fig:freigaben)
+
+  *Datenquelle: http://www.usk.de/pruefverfahren/statistik/jahresbilanz-2009/ [21.05.2014]*
+figures:
+  freigaben: {page: 23, box: [128, 222, 500, 447]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Anzahl der im Jahr 2009 ohne Altersbeschränkung freigegebenen Spiele hat sich im Vergleich zum Jahr 2008 um etwa 10 % verringert.
+      - Die Anzahl der in der Kategorie „freigegeben ab 16 Jahren“ eingestuften Spiele ist in den beiden Jahren 2008 und 2009 nahezu gleich.
+      - Im Jahr 2008 wurde annähernd jedes dritte Spiel für Kinder ab 6 Jahren freigegeben.
+      - Im Jahr 2009 wurden weniger als 500 Spiele der Kategorie „freigegeben ab 12 Jahren“ zugeordnet.
+      - Im Jahr 2008 erhielt etwa jedes zwanzigste Spiel keine Jugendfreigabe.
+    correct: [2, 5]
+    topic: WS 1.1
+    suggested: [topic]

@@ -1,0 +1,14 @@
+title: Eigenschaften einer linearen Funktion
+text: Eine Funktion $f$ wird durch die Funktionsgleichung $f(x) = k \cdot x + d$ mit $k, d \in \mathbb{R}$ und $k \neq 0$ beschrieben.
+items:
+  - prompt: Kreuzen Sie die für $f$ zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - $f$ kann lokale Extremstellen besitzen.
+      - $f(x + 1) = f(x) + k$
+      - $f$ besitzt immer genau eine Nullstelle.
+      - $\dfrac{f(x_2) - f(x_1)}{x_2 - x_1} = k$ für $x_1 \neq x_2$
+      - Die Krümmung des Graphen der Funktion $f$ ist null.
+    correct: [2, 3, 4, 5]
+    topic: FA 2.4
+    suggested: [topic]

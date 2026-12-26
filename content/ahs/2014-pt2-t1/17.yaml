@@ -1,0 +1,15 @@
+title: Extremstelle
+text: Die Ermittlung lokaler Extremstellen einer Polynomfunktion $f$ erfolgt häufig mithilfe der Differenzialrechnung.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die stets zutreffend sind!
+    type: choice
+    pick: 2
+    options:
+      - Wenn $x_0$ eine lokale Extremstelle von $f$ ist, dann wechselt die Funktion an der Stelle $x_0$ das Krümmungsverhalten.
+      - Wenn $x_0$ eine lokale Extremstelle von $f$ ist, dann ist $f''(x_0) = 0$.
+      - Wenn die Funktion $f$ bei $x_0$ das Monotonieverhalten ändert, dann liegt bei $x_0$ eine lokale Extremstelle von $f$.
+      - Wenn $x_0$ eine lokale Extremstelle von $f$ ist, dann ist $f'(x_0) = 0$.
+      - Wenn $x_0$ eine lokale Extremstelle von $f$ ist, dann ist $f'(x)$ für $x < x_0$ immer negativ und für $x > x_0$ immer positiv.
+    correct: [3, 4]
+    topic: AN 3.3
+    suggested: [topic]

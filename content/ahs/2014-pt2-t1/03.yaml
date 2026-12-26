@@ -1,0 +1,10 @@
+title: Quadratische Gleichung
+text: Gegeben ist die quadratische Gleichung $(x - 7)^2 = 3 + c$ mit der Variablen $x \in \mathbb{R}$ und dem Parameter $c \in \mathbb{R}$.
+items:
+  - prompt: Geben Sie den Wert des Parameters $c$ so an, dass diese quadratische Gleichung in $\mathbb{R}$ genau eine Lösung hat!
+    type: number
+    sentence: $c =$ __1__
+    correct: [-3]
+    solution: $c = -3$
+    topic: AG 2.3
+    suggested: [topic]

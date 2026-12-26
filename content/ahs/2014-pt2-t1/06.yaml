@@ -1,0 +1,24 @@
+title: Steigungswinkel
+text: |
+  Das nachstehend abgebildete Verkehrszeichen besagt, dass eine Straße auf einer horizontalen Entfernung von 100 m um 7 m an Höhe gewinnt.
+
+  ![Dreieckiges Verkehrszeichen mit der Aufschrift „7 %“. Unter der Aufschrift ist ein schwarzes rechtwinkeliges Dreieck mit waagrechter Grundlinie zu sehen, dessen obere Kante nach rechts ansteigt.](fig:verkehrszeichen)
+figures:
+  verkehrszeichen: {page: 10, box: [200, 183, 425, 380]}
+items:
+  - prompt: Geben Sie eine Formel zur Berechnung des Gradmaßes des Steigungswinkels $\alpha$ dieser Straße an!
+    type: self_assessed
+    solution: |
+      $\tan(\alpha) = \dfrac{7}{100}$
+
+      *oder:*
+
+      $\alpha = \arctan\left(\dfrac{7}{100}\right)$
+
+      *oder:*
+
+      $\alpha = \tan^{-1}\left(\dfrac{7}{100}\right)$
+
+      *Korrekte äquivalente Schreibweisen sind als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]

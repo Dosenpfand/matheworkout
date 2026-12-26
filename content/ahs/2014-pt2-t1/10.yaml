@@ -1,0 +1,24 @@
+title: Vergleich dreier Geraden
+text: |
+  In der untenstehenden Graphik sind drei Geraden $g_1$, $g_2$ und $g_3$ dargestellt. Es gilt:
+
+  $g_1\colon y = k_1 \cdot x + d_1$
+  $g_2\colon y = k_2 \cdot x + d_2$
+  $g_3\colon y = k_3 \cdot x + d_3$
+
+  ![Koordinatensystem mit Gitter, x von −3 bis 5, y von −3 bis 4. Die Gerade g₁ verläuft durch (0|0) und (3|4), die Gerade g₂ durch (−3|0), (0|1) und (3|2), die Gerade g₃ durch (−2|0), (0|−1) und (4|−3).](fig:geraden)
+figures:
+  geraden: {page: 14, box: [122, 232, 500, 566]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $k_1 < k_2$
+      - $d_3 > d_2$
+      - $k_2 > k_3$
+      - $k_3 < k_1$
+      - $d_1 < d_3$
+    correct: [3, 4]
+    topic: FA 2.3
+    suggested: [topic]

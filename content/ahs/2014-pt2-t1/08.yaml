@@ -1,0 +1,20 @@
+title: Eigenschaften von Funktionen zuordnen
+text: "Gegeben sind vier Funktionstypen. Für alle unten angeführten Funktionen gilt: $a \\neq 0$; $b \\neq 0$; $a, b \\in \\mathbb{R}$."
+items:
+  - prompt: Ordnen Sie den vier Funktionstypen jeweils die passende Eigenschaft (aus A bis F) zu!
+    type: match
+    rows:
+      - lineare Funktion $f$ mit $f(x) = a \cdot x + b$
+      - Exponentialfunktion $f$ mit $f(x) = a \cdot b^x$ ($b > 0$, $b \neq 1$)
+      - Wurzelfunktion $f$ mit $f(x) = a \cdot x^{\frac{1}{2}} + b$
+      - Sinusfunktion $f$ mit $f(x) = a \cdot \sin(b \cdot x)$
+    options:
+      - Die Funktion $f$ ist für $a > 0$ und $0 < b < 1$ streng monoton fallend.
+      - Die Funktion $f$ besitzt genau drei Nullstellen.
+      - Die Funktion $f$ besitzt in jedem Punkt die gleiche Steigung.
+      - Der Graph der Funktion $f$ besitzt einen Wendepunkt im Ursprung.
+      - Die Funktion $f$ ist für $b = 2$ konstant.
+      - Die Funktion $f$ ist nur für $x \geq 0$ definiert.
+    correct: [C, A, F, D]
+    topic: FA 1.9
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Aussagen über Zahlenmengen
+text: Untenstehend sind fünf Aussagen über Zahlen aus den Zahlenmengen $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ und $\mathbb{R}$ angeführt.
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die korrekt sind!
+    type: choice
+    pick: 2
+    options:
+      - Reelle Zahlen mit periodischer oder endlicher Dezimaldarstellung sind rationale Zahlen.
+      - Die Differenz zweier natürlicher Zahlen ist stets eine natürliche Zahl.
+      - Alle Wurzelausdrücke der Form $\sqrt{a}$ für $a \in \mathbb{R}$ und $a > 0$ sind stets irrationale Zahlen.
+      - Zwischen zwei verschiedenen rationalen Zahlen $a, b$ existiert stets eine weitere rationale Zahl.
+      - Der Quotient zweier negativer ganzer Zahlen ist stets eine positive ganze Zahl.
+    correct: [1, 4]
+    topic: AG 1.1
+    suggested: [topic]

@@ -1,0 +1,19 @@
+title: Ableitung
+text: |
+  In der nachstehenden Abbildung ist der Graph der 1. Ableitungsfunktion $f'$ einer Polynomfunktion $f$ dargestellt.
+
+  ![Graph von f′, eine nach unten offene Parabel, x von −6 bis 6, senkrecht f′(x) von −2 bis 5. Der Graph verläuft durch (−4|0), (−2|3), (0|4), (2|3) und (4|0).](fig:graph)
+figures:
+  graph: {page: 20, box: [135, 180, 485, 416]}
+items:
+  - prompt: |
+      Bestimmen Sie, an welchen Stellen die Funktion $f$ im Intervall $(-5;\ 5)$ jedenfalls lokale Extrema hat!
+      Die für die Bestimmung relevanten Punkte mit ganzzahligen Koordinaten können der Abbildung entnommen werden.
+    type: self_assessed
+    solution: |
+      An den Stellen $x_1 = -4$ und $x_2 = 4$ hat $f$ lokale Extrema.
+
+      *Eine Schreibweise wie z. B. $x = \pm 4$ ist auch zulässig.*
+      *Die Aufgabe ist falsch gelöst, wenn nur eine der beiden lokalen Extremstellen angegeben ist.*
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,14 @@
+title: Quadratische Funktion
+text: Eine quadratische Funktion $f$ der Form $f(x) = a \cdot x^2 + b$ mit $a, b \in \mathbb{R}$ und $a \neq 0$ ist gegeben.
+items:
+  - prompt: Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - "Der Graph der Funktion $f$ hat zwei verschiedene reelle Nullstellen, wenn gilt: $a > 0$ und $b < 0$."
+      - Der Graph der Funktion $f$ mit $b = 0$ berührt die $x$-Achse in der lokalen Extremstelle.
+      - Der Graph der Funktion $f$ mit $b > 0$ berührt die $x$-Achse im Ursprung.
+      - Für $a < 0$ hat der Graph der Funktion $f$ einen Hochpunkt.
+      - "Für die lokale Extremstelle $x_s$ der Funktion $f$ gilt immer: $x_s = b$."
+    correct: [1, 2, 4]
+    topic: FA 3.3
+    suggested: [topic]

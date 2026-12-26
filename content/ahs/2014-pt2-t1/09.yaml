@@ -1,0 +1,13 @@
+title: Steigung des Graphen einer linearen Funktion
+text: "Gegeben ist eine Gleichung einer Geraden $g$ in der Ebene: $3 \\cdot x + 5 \\cdot y = 15$."
+items:
+  - prompt: Geben Sie die Steigung des Graphen der dieser Gleichung zugeordneten linearen Funktion an!
+    type: number
+    sentence: __1__
+    correct: [-0.6]
+    solution: |
+      Die Steigung der zugeordneten linearen Funktion beträgt $-\dfrac{3}{5}$.
+
+      *Wird die Steigung der linearen Funktion z. B. mit $k$ oder mit $f'(x)$ bezeichnet, so ist dies als richtig zu werten. Jede korrekte Schreibweise des Ergebnisses (als äquivalenter Bruch oder als Dezimalzahl) ist als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]

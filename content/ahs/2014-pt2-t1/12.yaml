@@ -1,0 +1,21 @@
+title: Graph einer quadratischen Funktion
+text: |
+  Gegeben ist der Graph einer Funktion $g$ mit $g(x) = a \cdot x^2 + b$ mit $a, b \in \mathbb{Z}$ und $a \neq 0$.
+
+  ![Graph von g, eine nach oben offene Parabel, x von −4 bis 4, senkrecht g(x) von −2 bis 5. Der Graph verläuft durch (−1|2), (0|−1) und (1|2).](fig:graph)
+figures:
+  graph: {page: 16, box: [165, 178, 460, 462]}
+items:
+  - prompt: Geben Sie die Parameter $a$ und $b$ so an, dass sie zum abgebildeten Graphen von $g$ passen!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [2.9..3.1, -1.1..-0.9]
+    solution: |
+      $a = 3$
+      $b = -1$
+
+      *Toleranzintervalle: $a \in [2,9;\ 3,1]$; $b \in [-1,1;\ -0,9]$*
+    topic: FA 3.2
+    suggested: [topic]

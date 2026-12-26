@@ -1,0 +1,20 @@
+title: Differenzenquotient – Differenzialquotient
+text: |
+  Gegeben ist der Graph einer Polynomfunktion $f$:
+
+  ![Graph von f, x von −5 bis 5, senkrecht f(x) von −3 bis 5. Der Graph kommt von links oben und verläuft ungefähr durch (−3,7|0), (−3|−2,9), (−2,8|−3), (−2|−1,5), (−1,5|0), (−1|1,7), (0|3), (1|1,8), (1,8|0), (2,4|−0,9) und (3|0), danach verläuft er nach rechts oben.](fig:graph)
+figures:
+  graph: {page: 17, box: [125, 178, 485, 473]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $\dfrac{f(3) - f(-3)}{6} = 0$
+      - $\dfrac{f(3) - f(0)}{3} < 0$
+      - $f'(3) = 0$
+      - $f'(-2) > 0$
+      - $f'(-1) = f'(1)$
+    correct: [2, 4]
+    topic: AN 1.2
+    suggested: [topic]

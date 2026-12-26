@@ -1,0 +1,13 @@
+title: Geschwindigkeitsfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen einer Funktion $v$, die die Geschwindigkeit $v(t)$ in Abhängigkeit von der Zeit $t$ ($t$ in Sekunden) modelliert.
+
+  ![Graph von v, waagrecht t von −1 bis 11, senkrecht v(t) von 0 bis 100. Der Graph verläuft durch (0|100), (2|96), (4|84), (5|75), (6|64), (8|36) und (10|0). Die Fläche zwischen dem Graphen und der t-Achse ist von t = 0 bis t = 10 grau ausgefüllt.](fig:graph)
+figures:
+  graph: {page: 22, box: [95, 180, 525, 424]}
+items:
+  - prompt: Geben Sie an, was die Aussage $\displaystyle\int_0^5 v(t)\,\mathrm{d}t > \int_5^{10} v(t)\,\mathrm{d}t$ im vorliegenden Kontext bedeutet!
+    type: self_assessed
+    solution: Die zurückgelegte Wegstrecke ist in den ersten 5 Sekunden größer als in den zweiten 5 Sekunden.
+    topic: AN 4.3
+    suggested: [topic]

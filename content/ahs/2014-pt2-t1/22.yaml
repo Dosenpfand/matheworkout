@@ -1,0 +1,15 @@
+title: Binomialkoeffizient
+text: Betrachtet wird der Binomialkoeffizient $\dbinom{6}{2}$.
+items:
+  - prompt: Kreuzen Sie die beiden Aufgabenstellungen an, die mit der Rechnung $\dbinom{6}{2} = 15$ gelöst werden können!
+    type: choice
+    pick: 2
+    options:
+      - Gegeben sind sechs verschiedene Punkte einer Ebene, von denen nie mehr als zwei auf einer Geraden liegen. Wie viele Möglichkeiten gibt es, zwei Punkte auszuwählen, um jeweils eine Gerade durchzulegen?
+      - An einem Wettrennen nehmen sechs Personen teil. Wie viele Möglichkeiten gibt es für den Zieleinlauf, wenn nur die ersten beiden Plätze relevant sind?
+      - Von sechs Kugeln sind vier rot und zwei blau. Sie unterscheiden sich nur durch ihre Farbe. Wie viele Möglichkeiten gibt es, die Kugeln in einer Reihe anzuordnen?
+      - Sechs Mädchen einer Schulklasse kandidieren für das Amt der Klassensprecherin. Die Siegerin der Wahl soll Klassensprecherin werden, die Zweitplatzierte deren Stellvertreterin. Wie viele Möglichkeiten gibt es für die Vergabe der beiden Ämter?
+      - Wie viele sechsstellige Zahlen können aus den Ziffern 6 und 2 gebildet werden?
+    correct: [1, 3]
+    topic: WS 2.4
+    suggested: [topic]

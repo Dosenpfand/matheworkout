@@ -1,0 +1,20 @@
+title: Definitionsmengen
+text: Es sind vier Terme und sechs Mengen (A bis F) gegeben.
+items:
+  - prompt: Ordnen Sie den vier Termen jeweils die entsprechende größtmögliche Definitionsmenge $D_A, D_B, \ldots, D_F$ in der Menge der reellen Zahlen zu!
+    type: match
+    rows:
+      - $\ln(x + 1)$
+      - $\sqrt{1 - x}$
+      - $\dfrac{2x}{x \cdot (x + 1)^2}$
+      - $\dfrac{2x}{x^2 + 1}$
+    options:
+      - $D_A = \mathbb{R}$
+      - $D_B = (1;\ \infty)$
+      - $D_C = (-1;\ \infty)$
+      - $D_D = \mathbb{R} \backslash \{-1;\ 0\}$
+      - $D_E = (-\infty;\ 1)$
+      - $D_F = (-\infty;\ 1]$
+    correct: [C, F, D, A]
+    topic: AG 1.2
+    suggested: [topic]
