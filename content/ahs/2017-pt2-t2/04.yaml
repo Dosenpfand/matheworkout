@@ -1,0 +1,75 @@
+title: Wachstumskurve von Kindern
+text: |
+  Um die Entwicklung der Körperhöhe und der Masse eines Kindes kontrollieren zu können, sind im Mutter-Kind-Pass die Perzentilenkurven für Körperhöhe (Größe) und Masse angegeben (Körperhöhe in cm, Masse in kg). Perzentile teilen die Körperhöhen und Massen der Kinder in Prozent-Bereiche auf. Liegt ein Wert auf dem 10. Wachstumsperzentil, so sind 10 % der Kinder des ausgewählten Alters kleiner oder gleich dem angegebenen Wert und 90 % größer oder gleich dem angegebenen Wert.
+  Es ist üblich, alle Werte zwischen dem 3. und dem 97. Perzentil als „normal“ zu bezeichnen.
+  Das folgende Diagramm zeigt die Wachstums- und Körpermassekurven für Buben im Alter von 0 bis 18 Jahren:
+
+  ![Diagramm mit zwei Kurvenscharen, waagrecht das Alter von 0 bis 20 Jahren, senkrecht oben die Körperhöhe bis 190 cm, unten die Körpermasse ab 0 kg. Jede Schar besteht aus sieben Kurven für das 3., 10., 25., 50., 75., 90. und 97. Perzentil, die mit 18 Jahren enden. Ungefähre Körperhöhen auf dem 50. Perzentil: 131 cm mit 8 Jahren, 136 cm mit 9, 141,5 cm mit 10, 146 cm mit 11, 152 cm mit 12, 158,5 cm mit 13, 166 cm mit 14, 171,5 cm mit 15, 175 cm mit 16, 178 cm mit 17 und 180 cm mit 18 Jahren. Ungefähre Körperhöhen mit 8 Jahren: 3. Perzentil 120 cm, 10. Perzentil 124,5 cm, 25. Perzentil 128 cm, 75. Perzentil 134 cm, 90. Perzentil 138 cm, 97. Perzentil 140,5 cm. Ungefähre Körpermassen mit 8 Jahren: 3. Perzentil 20 kg, 50. Perzentil 26 kg, 97. Perzentil 35 kg.](fig:wachstumskurven)
+
+  *Quelle: http://www.grosswuchs.de/WachstumTabelleJ.htm [21.05.2014].*
+figures:
+  wachstumskurven: {page: 11, box: [140, 292, 486, 774]}
+items:
+  - id: a1
+    text: Ein Schularzt untersucht eine zufällige Stichprobe von 8-jährigen Buben aus seinem Schulbezirk und erhebt unter anderem deren Körpermassen (in kg). Anhand der Ergebnisse dieser Messung erstellt er für den Anteil der 8-jährigen Buben aus seinem Schulbezirk, deren Körpermasse im „Normalbereich“ [20 kg; 35 kg] liegt, das symmetrische Konfidenzintervall $[0,8535;\ 0,9465]$ mit dem Konfidenzniveau $\gamma = 0,95$.
+    prompt: Geben Sie den Unterschied des der Berechnung zugrundeliegenden Stichprobenanteils zum Anteil der 8-jährigen Buben mit einer Körpermasse im „Normalbereich“ laut Diagramm in Prozentpunkten an!
+    type: number
+    sentence: __1__ Prozentpunkte
+    correct: [4]
+    solution: |
+      Stichprobenanteil: 0,9
+      Anteil laut Diagramm: 0,94
+      Unterschied: 4 Prozentpunkte
+    topic: WS 4.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Anzahl der bei dieser Stichprobe gemessenen 8-jährigen Buben!
+    type: number
+    sentence: __1__ Buben
+    correct: [155..165]
+    solution: |
+      Mögliche Berechnung:
+      $0,9465 = 0,9 + 1,96 \cdot \sqrt{\dfrac{0,9 \cdot (1 - 0,9)}{n}} \Rightarrow n \approx 160$ Buben
+
+      *Toleranzintervall: [155 Buben; 165 Buben]*
+    topic: WS 4.1
+    suggested: [topic]
+  - id: b1
+    text: Angenommen, für ein bestimmtes Kind sind die Körperhöhen $g(1)$, $g(2)$, $g(3)$, … zum ersten, zweiten, dritten usw. Geburtstag bekannt.
+    prompt: Geben Sie verbal oder als Formel an, wie sich die durchschnittliche Wachstumsgeschwindigkeit dieses Kindes in dem dreijährigen Zeitraum zwischen dem 6. und dem 9. Geburtstag bestimmen lässt!
+    type: self_assessed
+    solution: |
+      Die durchschnittliche Wachstumsgeschwindigkeit in diesem Zeitraum entspricht einem Drittel der Größenzunahme.
+
+      *oder:*
+
+      $\dfrac{g(9) - g(6)}{3}$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b2
+    text: Betrachten Sie das Größenwachstum auf dem 50. Perzentil nach dem 8. Lebensjahr.
+    prompt: Geben Sie das ungefähre Alter von Buben an, bei dem deren momentane Wachstumsgeschwindigkeit am größten ist!
+    type: number
+    sentence: ca. __1__ Jahre
+    correct: [12..14]
+    solution: |
+      Das ungefähre Alter von Buben, bei dem deren momentane Wachstumsgeschwindigkeit am größten ist, liegt bei ca. 13 Jahren.
+
+      *Die Einheit „Jahre“ muss nicht angeführt sein.*
+      *Toleranzintervall: [12 Jahre; 14 Jahre]*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c1
+    prompt: Geben Sie an, welcher statistischen Kennzahl derjenige Wert entspricht, den man auf dem 50. Perzentil ablesen kann!
+    type: self_assessed
+    solution: Die statistische Kennzahl, die demjenigen Wert entspricht, den man auf dem 50. Perzentil ablesen kann, ist der Median.
+    topic: WS 1.3
+    suggested: [topic]
+  - id: c2
+    prompt: Erläutern Sie, welche Schwierigkeiten auftreten, wenn man aus dem angegebenen Diagramm ein Kastenschaubild (Boxplot) zur Darstellung der Körperhöhen von 8-jährigen Buben erstellen möchte!
+    type: self_assessed
+    solution: Die Schwierigkeiten bestehen darin, dass man zwar das 1. und das 3. Quartil sowie den Median, jedoch weder Minimum noch Maximum ablesen kann (und auch keine Informationen bezüglich Ausreißern hat).
+    topic: WS 1.2
+    suggested: [topic]

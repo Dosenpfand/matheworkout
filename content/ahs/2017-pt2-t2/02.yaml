@@ -1,0 +1,116 @@
+title: Schwimmzonen
+text: |
+  Wegen der großen Anzahl an Motorbooten, Jetskis etc. hat man an einigen Stränden spezielle Schwimmzonen eingerichtet.
+  Alle in dieser Aufgabe beschriebenen Schwimmzonen sind mit je zwei Bojen und einem 180 Meter langem Seil an einem nahezu geraden Strand angelegt.
+
+  ![Skizze einer trapezförmigen Schwimmzone. Unten verläuft waagrecht der Strand, darüber liegen nebeneinander Boje 1 und Boje 2. Das strichpunktierte Seil führt vom Strand schräg zu Boje 1, von dort parallel zum Strand zu Boje 2 und schräg zurück zum Strand.](fig:schwimmzone)
+figures:
+  schwimmzone: {page: 7, box: [210, 206, 412, 304]}
+  rechteck: {page: 7, box: [220, 355, 420, 441]}
+  trapez: {page: 7, box: [220, 622, 420, 720]}
+  winkel: {page: 8, box: [220, 94, 420, 182]}
+  flaecheninhalt: {page: 8, box: [155, 333, 485, 546]}
+items:
+  - id: a1
+    text: |
+      Gegeben ist eine rechteckige Schwimmzone ($x$ in Metern).
+
+      ![Skizze: Das Seil verläuft vom Strand im rechten Winkel zu Boje 1, parallel zum Strand zu Boje 2 und im rechten Winkel zurück zum Strand. Die beiden Seilabschnitte zwischen Strand und Boje sind jeweils mit x beschriftet.](fig:rechteck)
+    prompt: Zeigen Sie, dass für den Flächeninhalt $A(x)$ einer derartigen Schwimmzone die Gleichung $A(x) = 180 \cdot x - 2 \cdot x^2$ gilt!
+    type: self_assessed
+    solution: |
+      $A(x) = x \cdot (180 - 2 \cdot x) = 180 \cdot x - 2 \cdot x^2$
+
+      *Andere korrekte Nachweise sind ebenfalls als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie die Länge, die Breite und den Flächeninhalt derjenigen Schwimmzone, die den größten Flächeninhalt aufweist!
+    type: number
+    sentence: |
+      Länge $=$ __1__ m
+      Breite $=$ __2__ m
+      Flächeninhalt $=$ __3__ m²
+    correct: [90, 45, 4050]
+    solution: |
+      Mögliche Vorgehensweise:
+      $A'(x) = 180 - 4 \cdot x = 0 \Rightarrow x = 45$
+      ($A''(45) = -4 < 0 \Rightarrow$ lokales Maximum
+      Aus $A''(x) < 0$ für alle $x$ folgt, dass $A$ rechtsgekrümmt ist und das lokale Maximum daher ein globales Maximum ist.)
+
+      Länge $= 90$ m
+      Breite $= 45$ m
+      Flächeninhalt $= 4\,050$ m²
+
+      *Der Nachweis für das Vorliegen eines Maximums ist nicht erforderlich.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Gegeben sind trapezförmige Schwimmzonen ($x$ und $h$ in Metern).
+
+      ![Skizze: Die beiden schrägen Seilabschnitte zwischen Strand und Boje sind jeweils mit x beschriftet. Von jeder Boje führt eine strichlierte Strecke h im rechten Winkel zum Strand. Der Seilabschnitt zwischen Boje 1 und Boje 2 verläuft parallel zum Strand und ist kürzer als der Strandabschnitt zwischen den beiden Seilenden.](fig:trapez)
+
+      Um den Flächeninhalt einer solchen trapezförmigen Schwimmzone berechnen zu können, kann die Formel $A(x, h) = h \cdot \left(180 - 2 \cdot x + \sqrt{x^2 - h^2}\right)$ herangezogen werden.
+    prompt: Geben Sie alle Werte an, die $x$ annehmen darf, wenn $h$ 40 m lang ist!
+    type: number
+    sentence: $x \in [$ __1__ ; __2__ $]$
+    correct: [40, 90]
+    solution: |
+      alle Werte, die $x$ bei $h = 40$ m annehmen darf: $x \in [40;\ 90]$
+
+      *Andere Schreibweisen des Intervalls (offen oder halboffen) sowie korrekte formale oder verbale Beschreibungen sind ebenfalls als richtig zu werten.*
+    topic: FA 1.8
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie alle Werte an, die $h$ annehmen darf, wenn $x$ 50 m lang ist!
+    type: number
+    sentence: $h \in [$ __1__ ; __2__ $]$
+    correct: [0, 50]
+    solution: |
+      alle Werte, die $h$ bei $x = 50$ m annehmen darf: $h \in [0;\ 50]$
+
+      *Andere Schreibweisen des Intervalls (offen oder halboffen) sowie korrekte formale oder verbale Beschreibungen sind ebenfalls als richtig zu werten.*
+    topic: FA 1.8
+    suggested: [topic]
+  - id: c1
+    text: |
+      Gegeben sind trapezförmige Schwimmzonen, bei denen alle drei Seilabschnitte gleich lang sind ($x$ und $h$ in Metern).
+
+      ![Skizze: Alle drei Seilabschnitte (Strand – Boje 1, Boje 1 – Boje 2, Boje 2 – Strand) sind mit x beschriftet. Von jeder Boje führt eine strichlierte Strecke h im rechten Winkel zum Strand. Der Winkel α liegt bei Boje 1 zwischen dem schrägen Seilabschnitt x und der Strecke h.](fig:winkel)
+
+      Der Flächeninhalt $A(\alpha)$ einer derartigen Schwimmzone kann in Abhängigkeit vom Winkel $\alpha$ beschrieben werden ($A(\alpha)$ in m², $\alpha$ in Grad).
+    prompt: |
+      Stellen Sie eine Formel auf, mit deren Hilfe der Flächeninhalt einer solchen Schwimmzone in Abhängigkeit vom Winkel $\alpha$ berechnet werden kann!
+
+      $A(\alpha) =$ ?
+    type: self_assessed
+    solution: |
+      $A(\alpha) = 3\,600 \cdot \cos(\alpha) + 3\,600 \cdot \cos(\alpha) \cdot \sin(\alpha)$
+
+      *oder:*
+
+      $A(\alpha) = 3\,600 \cdot \cos(\alpha) + 1\,800 \cdot \sin(2 \cdot \alpha)$
+
+      *Andere korrekte Formeln sind ebenfalls als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]
+  - id: c2
+    text: |
+      In der nachstehenden Abbildung sind die Werte der Flächeninhalte für den jeweiligen Winkel $\alpha$ dargestellt.
+
+      ![Graph, waagrecht Winkel α in Grad von 0 bis 90, senkrecht Flächeninhalt in m² von 0 bis 5000. Der Graph verläuft ungefähr durch (0|3600), (10|4160), (20|4530), (30|4680), (40|4530), (50|4090), (60|3360), (70|2390), (80|1240) und (90|0).](fig:flaecheninhalt)
+    prompt: Es soll eine Schwimmzone mit größtmöglichem Flächeninhalt angelegt werden. Berechnen Sie unter Zuhilfenahme der obigen Abbildung diejenige Länge, die sich dabei für den Strandabschnitt, von dem aus man die Schwimmzone betreten kann, ergibt!
+    type: number
+    sentence: __1__ m
+    correct: [115..125]
+    solution: |
+      Mögliche Vorgehensweise:
+      größtmöglicher Flächeninhalt: bei $\alpha = 30°$
+      $30 + 60 + 30 = 120$
+      Der Strandabschnitt ist dabei 120 m lang.
+
+      *Die Einheit „m“ muss nicht angeführt sein.*
+      *Toleranzintervall: [115 m; 125 m]*
+    topic: AG 4.1
+    suggested: [topic]

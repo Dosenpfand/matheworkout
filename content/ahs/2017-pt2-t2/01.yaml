@@ -1,0 +1,95 @@
+title: Aktivität und Altersbestimmung
+text: |
+  Beim Zerfall eines radioaktiven Stoffes nimmt die Anzahl der noch nicht zerfallenen Atomkerne exponentiell ab und lässt sich näherungsweise durch eine Funktion $N$ mit $N(t) = N_0 \cdot e^{-\lambda \cdot t}$ beschreiben. Dabei ist $N_0$ die Anzahl der Atomkerne zum Zeitpunkt $t = 0$, $N(t)$ die Anzahl der noch nicht zerfallenen Atomkerne zum Zeitpunkt $t \geq 0$ und $\lambda$ die sogenannte Zerfallskonstante.
+
+  Die Aktivität $A(t)$ ist der Absolutbetrag der momentanen Änderungsrate der Funktion $N$ zum Zeitpunkt $t$. Sie wird in Becquerel (Bq) gemessen. Eine Aktivität von 1 Bq entspricht einem radioaktiven Zerfall pro Sekunde.
+
+  Bei radioaktiven Stoffen nimmt die Aktivität ebenfalls exponentiell ab und kann durch eine Funktion $A$ mit $A(t) = A_0 \cdot e^{-\lambda \cdot t}$ modelliert werden. Dabei ist $A_0$ die Aktivität zum Zeitpunkt $t = 0$ und $A(t)$ die Aktivität zum Zeitpunkt $t \geq 0$.
+figures:
+  graph: {page: 6, box: [188, 203, 455, 446]}
+  loesung: {from: LO, page: 3, box: [188, 175, 455, 416]}
+items:
+  - id: a1
+    prompt: Geben Sie eine Formel an, mit der die Anzahl der Atomkerne $N_0$ aus der gemessenen Aktivität $A_0$ berechnet werden kann!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $A(t) = |N'(t)| = \lambda \cdot N_0 \cdot e^{-\lambda \cdot t}$
+      $A_0 = \lambda \cdot N_0$
+
+      $N_0 = \dfrac{A_0}{\lambda}$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AN 2.1
+    suggested: [topic]
+  - id: a2
+    text: Eine Probe von ²³⁸U (Uran-238) hat zum Zeitpunkt $t = 0$ eine Aktivität von 17 Bq. Die Zerfallskonstante von ²³⁸U hat den Wert $\lambda \approx 4,92 \cdot 10^{-18}$ pro Sekunde.
+    prompt: Bestimmen Sie die Anzahl der ²³⁸U-Atomkerne zum Zeitpunkt $t = 0$ in der Probe!
+    type: number
+    sentence: __1__ Atomkerne
+    correct: [3.4e+18..3.5e+18]
+    solution: |
+      $N_0 = \dfrac{A_0}{\lambda} = \dfrac{17}{4,92 \cdot 10^{-18}} \approx 3,46 \cdot 10^{18}$
+
+      Zum Zeitpunkt $t = 0$ befinden sich ca. $3,46 \cdot 10^{18}$ Atomkerne von ²³⁸U in der Probe.
+
+      *Toleranzintervall: [$3,4 \cdot 10^{18}$ Atomkerne; $3,5 \cdot 10^{18}$ Atomkerne]*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Mithilfe des Anteils des in einer Probe enthaltenen Kohlenstoffisotops ¹⁴C kann das Alter der Probe ermittelt werden. Durch den Stoffwechsel hat sich zwischen der Bildung und dem radioaktiven Zerfall des Isotops sowohl in der Atmosphäre als auch in lebenden Organismen eine Gleichgewichtskonzentration von ¹⁴C bzw. eine Aktivität von ca. 0,267 Bq pro Gramm Kohlenstoff eingestellt. Mit dem Absterben eines Organismus (z. B. eines Baumes) endet die Aufnahme von ¹⁴C. Der ¹⁴C-Anteil nimmt ab diesem Zeitpunkt exponentiell (mit der Zerfallskonstante $\lambda \approx 1,21 \cdot 10^{-4}$ pro Jahr) ab und damit nimmt auch die Aktivität exponentiell ab.
+
+      Ein Fundstück aus Holz hat einen Kohlenstoffanteil von 25 Gramm und eine Aktivität von ca. 4 Bq.
+    prompt: Geben Sie an, vor wie vielen Jahren dieses Holz abgestorben ist!
+    type: number
+    sentence: vor ca. __1__ Jahren
+    correct: [4225..4240]
+    solution: |
+      Mögliche Vorgehensweise:
+      lebender Organismus: $A_0 = 25 \cdot 0,267 = 6,675$ Bq für 25 g Kohlenstoff
+      $4 = 6,675 \cdot e^{-1,21 \cdot 10^{-4} \cdot t}$
+      $t \approx 4\,232$ Jahre
+
+      *Toleranzintervall: [$4\,225$ Jahre; $4\,240$ Jahre]*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie an, ob zum Zeitpunkt des Fundes mehr oder weniger als die Hälfte der ursprünglich vorhandenen ¹⁴C-Atomkerne zerfallen ist, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $\tau$ … Halbwertszeit
+      $\dfrac{N_0}{2} = N_0 \cdot e^{-\lambda \cdot \tau}$
+      $\ln(2) = \lambda \cdot \tau$
+      $\tau = \dfrac{\ln(2)}{\lambda} \approx 5\,730$
+
+      Zum Zeitpunkt des Fundes sind weniger als die Hälfte der ursprünglich vorhandenen Atomkerne zerfallen, da die Halbwertszeit von ¹⁴C ca. $5\,730$ Jahre beträgt, das Holz aber erst vor ca. $4\,232$ Jahren abgestorben ist.
+
+      *Andere korrekte Begründungen (z. B. über das Absinken der Aktivität) sind ebenfalls als richtig zu werten.*
+    topic: FA 5.5
+    suggested: [topic]
+  - id: c1
+    text: Die Funktion $N$ kann auch in der Form $N(t) = N_0 \cdot 0,5^{\frac{t}{c}}$ mit $c \in \mathbb{R}^+$ angegeben werden.
+    prompt: Geben Sie an, welcher Zusammenhang zwischen der Konstanten $c$ und der Halbwertszeit $\tau$ eines radioaktiven Stoffes besteht!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $\dfrac{1}{2} = \dfrac{N(\tau)}{N_0} = \dfrac{N_0 \cdot 0,5^{\frac{\tau}{c}}}{N_0} = 0,5^{\frac{\tau}{c}} \Leftrightarrow \dfrac{\tau}{c} = 1 \Leftrightarrow \tau = c$
+
+      Die Konstante $c$ entspricht der Halbwertszeit eines radioaktiven Stoffes.
+    topic: FA 5.5
+    suggested: [topic]
+  - id: c2
+    text: In der unten stehenden Abbildung ist der Graph einer Funktion $N$ mit $N(t) = N_0 \cdot 0,5^{\frac{t}{c}}$ mit $c \in \mathbb{R}^+$ dargestellt.
+    prompt: |
+      Zeichnen Sie den Verlauf des Graphen einer Funktion $N_\text{neu}$ mit $N_\text{neu}(t) = N_0 \cdot 0,5^{\frac{t}{c_\text{neu}}}$ mit $c_\text{neu} \in \mathbb{R}^+$ in diese Abbildung ein, wenn $c_\text{neu} < c$ gelten soll!
+
+      ![Koordinatensystem ohne Skala, waagrecht t, senkrecht N(t) und N_neu(t). Der Graph von N beginnt auf der senkrechten Achse bei N₀ und fällt nach rechts immer flacher werdend. Am rechten Rand liegt er noch etwas oberhalb der t-Achse, in ungefähr einem Achtel der Höhe von N₀.](fig:graph)
+    type: self_assessed
+    solution: |
+      ![Der Graph von N_neu beginnt ebenfalls auf der senkrechten Achse bei N₀, fällt aber anfangs steiler und verläuft danach zwischen dem Graphen von N und der t-Achse. Auch er wird nach rechts immer flacher.](fig:loesung)
+
+      *Der skizzierte Graph muss den Punkt $(0 \mid N_0)$ enthalten, zwischen dem Graphen der Funktion $N$ und der Zeitachse liegen und als Graph einer (streng) monoton fallenden linksgekrümmten Funktion erkennbar sein.*
+    topic: FA 5.3
+    suggested: [topic]
