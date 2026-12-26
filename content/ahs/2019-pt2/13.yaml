@@ -1,0 +1,10 @@
+title: Differenzenquotient
+text: Der Graph einer Funktion $f$ verläuft durch die Punkte $P = (-1\,|\,2)$ und $Q = (3\,|\,f(3))$.
+items:
+  - prompt: Bestimmen Sie $f(3)$ so, dass der Differenzenquotient von $f$ im Intervall $[-1;\ 3]$ den Wert 1 hat.
+    type: number
+    sentence: $f(3) =$ __1__
+    correct: [6]
+    solution: $f(3) = 6$
+    topic: AN 1.2
+    suggested: [topic]

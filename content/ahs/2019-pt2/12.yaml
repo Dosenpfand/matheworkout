@@ -1,0 +1,13 @@
+title: Periodenlänge
+text: Gegeben ist die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = \dfrac{1}{3} \cdot \sin\left(\dfrac{3 \cdot \pi}{4} \cdot x\right)$.
+items:
+  - prompt: Bestimmen Sie die Länge der (kleinsten) Periode $p$ der Funktion $f$.
+    type: number
+    sentence: $p =$ __1__
+    correct: [2.6..2.7]
+    solution: |
+      $p = \dfrac{8}{3}$
+
+      *Toleranzintervall: $[2,6;\ 2,7]$*
+    topic: FA 6.4
+    suggested: [topic]

@@ -1,0 +1,19 @@
+title: Eigenschaften einer Polynomfunktion dritten Grades
+text: |
+  Gegeben ist eine Polynomfunktion $f$ dritten Grades. An den beiden Stellen $x_1$ und $x_2$ mit $x_1 < x_2$ gelten folgende Bedingungen:
+
+  $f'(x_1) = 0$ und $f''(x_1) < 0$
+  $f'(x_2) = 0$ und $f''(x_2) > 0$
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die für die Funktion $f$ auf jeden Fall zutreffen.
+    type: choice
+    pick: 2
+    options:
+      - $f(x_1) > f(x_2)$
+      - Es gibt eine weitere Stelle $x_3$ mit $f'(x_3) = 0$.
+      - Im Intervall $[x_1;\ x_2]$ gibt es eine Stelle $x_3$ mit $f(x_3) > f(x_1)$.
+      - Im Intervall $[x_1;\ x_2]$ gibt es eine Stelle $x_3$ mit $f''(x_3) = 0$.
+      - Im Intervall $[x_1;\ x_2]$ gibt es eine Stelle $x_3$ mit $f'(x_3) > 0$.
+    correct: [1, 4]
+    topic: AN 3.3
+    suggested: [topic]

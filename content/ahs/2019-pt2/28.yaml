@@ -1,0 +1,54 @@
+title: Kino
+text: |
+  Ein Kino hat drei Säle. Im ersten Saal sind 185 Sitzplätze, im zweiten Saal 94 und im dritten Saal 76.
+
+  Neue Filme starten üblicherweise an einem Donnerstag. Der Kinobetreiber nimmt modellhaft an, dass an so einem Donnerstag bei einer Vorstellung eines neuen Films in allen drei Sälen jeder einzelne Sitzplatz mit einer Wahrscheinlichkeit von 95 % belegt ist.
+items:
+  - id: a1
+    text: Es sei $X$ eine binomialverteilte Zufallsvariable mit den Parametern $n = 355$ und $p = 0,95$.
+    prompt: Beschreiben Sie die Bedeutung des Terms $1 - P(X < 350)$ im gegebenen Kontext.
+    type: self_assessed
+    solution: |
+      mögliche Beschreibung:
+      Der Term beschreibt die Wahrscheinlichkeit, dass bei einer Vorstellung eines neuen Films (in allen drei Sälen zusammen) mindestens 350 Sitzplätze belegt sind.
+    topic: WS 3.2
+    suggested: [topic]
+  - id: a2
+    text: Zum Schulschluss mietet eine Schule alle drei Säle für denselben Film zur selben Beginnzeit. Alle Sitzplätze werden vergeben, jede Besucherin/jeder Besucher bekommt ein Ticket für einen bestimmten Sitzplatz in einem der drei Säle. Alle Tickets haben zusätzlich zur Platznummer noch eine fortlaufende, jeweils unterschiedliche Losnummer. Unmittelbar vor der Vorstellung werden zwei Losnummern ausgelost. Die beiden Personen, die die entsprechenden Tickets besitzen, erhalten jeweils eine große Portion Popcorn.
+    prompt: Geben Sie die Wahrscheinlichkeit an, dass diese beiden Personen Tickets für denselben Saal haben.
+    type: number
+    sentence: __1__
+    correct: [0.385..0.386 or 0.39]
+    solution: |
+      Anzahl der Sitzplätze insgesamt: 355
+
+      $P = \dfrac{185}{355} \cdot \dfrac{184}{354} + \dfrac{94}{355} \cdot \dfrac{93}{354} + \dfrac{76}{355} \cdot \dfrac{75}{354} \approx 0,3858 = 38,58\,\%$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic, range]
+  - id: b1
+    text: Der Betreiber des Kinos möchte wissen, wie zufrieden seine Kundschaft mit dem gebotenen Service (Buffet, Sauberkeit etc.) ist. Bei einer Umfrage geben von 628 Besucherinnen und Besuchern 515 Besucher/innen an, dass sie mit dem gebotenen Service im Kino insgesamt zufrieden sind.
+    prompt: Bestimmen Sie auf Basis dieser Befragung ein symmetrisches 95-%-Konfidenzintervall für den relativen Anteil aller Besucher/innen dieses Kinos, die mit dem gebotenen Service insgesamt zufrieden sind.
+    type: number
+    sentence: "[ __1__ ; __2__ ]"
+    correct: [0.76..0.8, 0.83..0.86]
+    solution: |
+      mögliche Vorgehensweise:
+      $n = 628$, $h = \dfrac{515}{628} \approx 0,82$
+
+      $0,82 \pm 1,96 \cdot \sqrt{\dfrac{0,82 \cdot 0,18}{628}} \approx 0,82 \pm 0,03 \Rightarrow [0,79;\ 0,85]$
+
+      *Andere Schreibweisen des Ergebnisses (als Bruch oder in Prozent) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall für den unteren Wert: $[0,76;\ 0,80]$*
+      *Toleranzintervall für den oberen Wert: $[0,83;\ 0,86]$*
+    topic: WS 4.1
+  - id: b2
+    text: Bei einer zweiten Befragung werden viermal so viele Personen befragt, wobei der relative Anteil der mit dem gebotenen Service insgesamt zufriedenen Besucher/innen wieder genauso groß wie bei der ersten Befragung ist.
+    prompt: Geben Sie an, wie sich diese Vergrößerung der Stichprobe konkret auf die Breite des aus der ersten Befragung ermittelten symmetrischen 95-%-Konfidenzintervalls auswirkt.
+    type: self_assessed
+    solution: |
+      mögliche Interpretation:
+      Eine Erhöhung der Anzahl der Befragten auf das Vierfache führt (bei gleichem relativem Anteil $h$) zu einer Halbierung der Breite des Konfidenzintervalls.
+    topic: WS 4.1
+    suggested: [topic]

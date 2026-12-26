@@ -1,0 +1,20 @@
+title: Kerzenhöhe
+text: Eine brennende Kerze, die vor $t$ Stunden angezündet wurde, hat die Höhe $h(t)$. Für die Höhe der Kerze gilt dabei näherungsweise $h(t) = a \cdot t + b$ mit $a, b \in \mathbb{R}$.
+items:
+  - prompt: Geben Sie für jeden der Koeffizienten $a$ und $b$ an, ob er positiv, negativ oder genau null sein muss.
+    type: gaps
+    sentence: |
+      $a$ muss __1__ sein.
+      $b$ muss __2__ sein.
+    options:
+      - - positiv
+        - negativ
+        - genau null
+      - - positiv
+        - negativ
+        - genau null
+    correct: [2, 1]
+    solution: |
+      $a < 0$
+      $b > 0$
+    topic: FA 2.2

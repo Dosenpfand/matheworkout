@@ -1,0 +1,16 @@
+title: Gleichung einer Geraden aufstellen
+text: |
+  Die Punkte $A = (7\,|\,6)$, $M = (-1\,|\,7)$ und $N = (8\,|\,1)$ sind gegeben.
+  Eine Gerade $g$ verläuft durch den Punkt $A$ und steht normal auf die Verbindungsgerade durch die Punkte $M$ und $N$.
+items:
+  - prompt: Geben Sie eine Gleichung der Geraden $g$ an.
+    type: self_assessed
+    solution: |
+      $g\colon 3 \cdot x - 2 \cdot y = 9$
+
+      *oder:*
+
+      $g\colon X = \begin{pmatrix} 7 \\ 6 \end{pmatrix} + t \cdot \begin{pmatrix} 6 \\ 9 \end{pmatrix}$ mit $t \in \mathbb{R}$
+
+      *„$t \in \mathbb{R}$“ muss nicht angegeben sein. Äquivalente Gleichungen bzw. äquivalente Parameterdarstellungen der Geraden $g$ sind als richtig zu werten.*
+    topic: AG 3.4

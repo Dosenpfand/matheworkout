@@ -1,0 +1,13 @@
+title: Spielkarten
+text: |
+  Fünf Spielkarten (drei Könige und zwei Damen) werden gemischt und verdeckt auf einen Tisch gelegt. Laura dreht während eines Spieldurchgangs nacheinander die Karten einzeln um und lässt sie aufgedeckt liegen, bis die erste Dame aufgedeckt ist.
+
+  Die Zufallsvariable $X$ gibt die Anzahl der am Ende eines Spieldurchgangs aufgedeckten Spielkarten an.
+items:
+  - prompt: Berechnen Sie den Erwartungswert der Zufallsvariablen $X$.
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [2]
+    solution: $E(X) = 1 \cdot \dfrac{2}{5} + 2 \cdot \dfrac{3}{5} \cdot \dfrac{2}{4} + 3 \cdot \dfrac{3}{5} \cdot \dfrac{2}{4} \cdot \dfrac{2}{3} + 4 \cdot \dfrac{3}{5} \cdot \dfrac{2}{4} \cdot \dfrac{1}{3} = 2$
+    topic: WS 3.1
+    suggested: [topic]

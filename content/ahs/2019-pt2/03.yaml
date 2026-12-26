@@ -1,0 +1,15 @@
+title: Darstellung im Koordinatensystem
+text: |
+  Im nachstehenden Koordinatensystem sind der Vektor $\vec{v}$ sowie die Punkte $A$ und $B$ dargestellt. Die Komponenten des dargestellten Vektors $\vec{v}$ und die Koordinaten der beiden Punkte $A$ und $B$ sind ganzzahlig.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von −3 bis 9, senkrecht y von −1 bis 9. Eingezeichnet sind die Punkte A = (8|3) und B = (−2|8) sowie der Vektor v als Pfeil vom Punkt (1|3) zum Punkt (3|2).](fig:vektor)
+figures:
+  vektor: {page: 5, box: [145, 192, 478, 474]}
+items:
+  - prompt: Bestimmen Sie den Wert des Parameters $t$ so, dass die Gleichung $B = A + t \cdot \vec{v}$ erfüllt ist.
+    type: number
+    sentence: $t =$ __1__
+    correct: [-5]
+    solution: $t = -5$
+    topic: AG 3.3
+    suggested: [topic]

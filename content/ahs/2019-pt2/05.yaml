@@ -1,0 +1,15 @@
+title: Drehkegel
+text: Gegeben ist ein Drehkegel mit einer Höhe von 6 cm. Der Winkel zwischen der Kegelachse und der Erzeugenden (Mantellinie) beträgt 32°.
+items:
+  - prompt: Berechnen Sie den Radius $r$ der Grundfläche des Drehkegels.
+    type: number
+    sentence: $r \approx$ __1__ cm
+    correct: [3.7..4]
+    solution: |
+      mögliche Vorgehensweise:
+      $r = \tan(32°) \cdot 6$
+      $r \approx 3,7$ cm
+
+      *Toleranzintervall: $[3,7;\ 4,0]$*
+    topic: AG 4.1
+    suggested: [topic]

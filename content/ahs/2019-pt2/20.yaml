@@ -1,0 +1,13 @@
+title: Datenliste
+text: |
+  Gegeben ist die nachstehende geordnete Datenliste. Einer der Werte ist $k$ mit $k \in \mathbb{R}$.
+
+  $1, 2, 3, 5, k, 8, 8, 8, 9, 10$
+items:
+  - prompt: Geben Sie den Wert $k$ so an, dass das arithmetische Mittel der gesamten Datenliste den Wert 6 annimmt.
+    type: number
+    sentence: $k =$ __1__
+    correct: [6]
+    solution: $k = 6$
+    topic: WS 1.4
+    suggested: [topic]

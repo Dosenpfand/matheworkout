@@ -1,0 +1,18 @@
+title: Lineares Gleichungssystem
+text: |
+  Gegeben ist ein lineares Gleichungssystem in den Variablen $x_1$ und $x_2$. Es gilt: $a, b \in \mathbb{R}$.
+
+  $\text{I:}\quad 3 \cdot x_1 - 4 \cdot x_2 = a$
+  $\text{II:}\quad b \cdot x_1 + x_2 = a$
+items:
+  - prompt: Bestimmen Sie die Werte der Parameter $a$ und $b$ so, dass für die Lösungsmenge des Gleichungssystems $L = \{(2;\ -2)\}$ ist.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [14, 8]
+    solution: |
+      $a = 14$
+      $b = 8$
+    topic: AG 2.5
+    suggested: [topic]

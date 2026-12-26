@@ -1,0 +1,15 @@
+title: Zahlenmengen
+text: Zwischen Zahlenmengen bestehen bestimmte Beziehungen.
+items:
+  - prompt: Kreuzen Sie die beiden wahren Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - $\mathbb{Z}^+ \subseteq \mathbb{N}$
+      - $\mathbb{C} \subseteq \mathbb{Z}$
+      - $\mathbb{N} \subseteq \mathbb{R}^-$
+      - $\mathbb{R}^+ \subseteq \mathbb{Q}$
+      - $\mathbb{Q} \subseteq \mathbb{C}$
+    correct: [1, 5]
+    topic: AG 1.1
+    suggested: [topic]

@@ -1,0 +1,31 @@
+title: Geschwindigkeit und Beschleunigung
+text: Die nachstehenden Abbildungen zeigen die Graphen von vier Beschleunigungsfunktionen ($a_1, a_2, a_3, a_4$) und von sechs Geschwindigkeitsfunktionen ($v_1, v_2, v_3, v_4, v_5, v_6$) in Abhängigkeit von der Zeit $t$.
+figures:
+  a-1: {page: 17, box: [153, 264, 243, 402]}
+  a-2: {page: 17, box: [153, 406, 243, 544]}
+  a-3: {page: 17, box: [153, 548, 243, 685]}
+  a-4: {page: 17, box: [153, 689, 243, 827]}
+  v-1: {page: 17, box: [377, 264, 467, 355]}
+  v-2: {page: 17, box: [377, 358, 467, 449]}
+  v-3: {page: 17, box: [377, 453, 467, 544]}
+  v-4: {page: 17, box: [377, 547, 467, 638]}
+  v-5: {page: 17, box: [377, 641, 467, 733]}
+  v-6: {page: 17, box: [377, 736, 467, 827]}
+items:
+  - prompt: Ordnen Sie den vier Graphen von $a_1$ bis $a_4$ jeweils den zugehörigen Graphen von $v_1$ bis $v_6$ (aus A bis F) zu.
+    type: match
+    rows:
+      - "![Der Graph von a₁ ist eine Strecke, die im Ursprung beginnt und oberhalb der t-Achse steigt.](fig:a-1)"
+      - "![Der Graph von a₂ ist eine Strecke, die oben auf der senkrechten Achse beginnt und bis zur t-Achse fällt.](fig:a-2)"
+      - "![Der Graph von a₃ ist eine Strecke, die unterhalb des Ursprungs auf der senkrechten Achse beginnt und bis zur t-Achse steigt.](fig:a-3)"
+      - "![Der Graph von a₄ ist eine waagrechte Strecke unterhalb der t-Achse.](fig:a-4)"
+    options:
+      - "![Der Graph von v₁ beginnt im Ursprung und steigt bogenförmig, zuerst steil und dann immer flacher, bis er am Ende waagrecht verläuft.](fig:v-1)"
+      - "![Der Graph von v₂ ist eine waagrechte Strecke oberhalb der t-Achse.](fig:v-2)"
+      - "![Der Graph von v₃ beginnt oben auf der senkrechten Achse und fällt bogenförmig, zuerst steil und dann immer flacher, bis er am Ende die t-Achse erreicht.](fig:v-3)"
+      - "![Der Graph von v₄ beginnt im Ursprung waagrecht und steigt bogenförmig immer steiler.](fig:v-4)"
+      - "![Der Graph von v₅ ist eine Strecke, die im Ursprung beginnt und steigt.](fig:v-5)"
+      - "![Der Graph von v₆ ist eine Strecke, die oben auf der senkrechten Achse beginnt und bis zur t-Achse fällt.](fig:v-6)"
+    correct: [D, A, C, F]
+    topic: AN 3.2
+    suggested: [topic]

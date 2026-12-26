@@ -1,0 +1,25 @@
+title: Parabeln
+text: |
+  Die Graphen von Funktionen $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot x^2$ mit $a \in \mathbb{R} \setminus \{0\}$ sind Parabeln. Für $a = 1$ erhält man den oft als *Normalparabel* bezeichneten Graphen. Je nach Wert des Parameters $a$ erhält man Parabeln, die im Vergleich zur Normalparabel „steiler“ oder „flacher“ bzw. „nach unten offen“ oder „nach oben offen“ sind.
+
+  ![Koordinatensystem mit Gitter, waagrecht x von −5 bis 5, senkrecht f(x) von −5 bis 5. Vier Parabeln haben ihren Scheitel im Ursprung. „Normalparabel nach oben offen“: durch (−2|4), (−1|1), (1|1) und (2|4). „steiler“: nach oben offen, schmäler als die Normalparabel, durch (−1|3) und (1|3). „flacher“: nach oben offen, breiter als die Normalparabel, durch (−4|2) und (4|2). „Normalparabel nach unten offen“: durch (−2|−4), (−1|−1), (1|−1) und (2|−4).](fig:parabeln)
+figures:
+  parabeln: {page: 12, box: [158, 210, 462, 512]}
+items:
+  - prompt: Nachstehend sind vier Parabeln beschrieben. Ordnen Sie den vier Beschreibungen jeweils diejenige Bedingung (aus A bis F) zu, die der Parameter $a$ erfüllen muss.
+    type: match
+    rows:
+      - Die Parabel ist im Vergleich zur Normalparabel „flacher“ und „nach oben offen“.
+      - Die Parabel ist im Vergleich zur Normalparabel weder „flacher“ noch „steiler“, aber „nach unten offen“.
+      - Die Parabel ist im Vergleich zur Normalparabel „steiler“ und „nach unten offen“.
+      - Die Parabel ist im Vergleich zur Normalparabel „steiler“ und „nach oben offen“.
+    options:
+      - $a < -1$
+      - $a = -1$
+      - $-1 < a < 0$
+      - $0 < a < 1$
+      - $a = 1$
+      - $a > 1$
+    correct: [D, B, A, F]
+    topic: FA 3.3
+    suggested: [topic]

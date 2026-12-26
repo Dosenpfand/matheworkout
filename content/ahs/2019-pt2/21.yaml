@@ -1,0 +1,13 @@
+title: Ziehungswahrscheinlichkeit
+text: In einem Behälter befinden sich fünf Kugeln. Zwei Kugeln werden nacheinander ohne Zurücklegen gezogen (dabei wird angenommen, dass jede Ziehung von zwei Kugeln die gleiche Wahrscheinlichkeit hat). Zwei der fünf Kugeln im Behälter sind blau, die anderen Kugeln sind rot. Mit $p$ wird die Wahrscheinlichkeit bezeichnet, beim zweiten Zug eine blaue Kugel zu ziehen.
+items:
+  - prompt: Geben Sie die Wahrscheinlichkeit $p$ an.
+    type: number
+    sentence: $p =$ __1__
+    correct: [0.4]
+    solution: |
+      $p = \dfrac{2}{5} \cdot \dfrac{1}{4} + \dfrac{3}{5} \cdot \dfrac{1}{2} = \dfrac{2}{5}$
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic]

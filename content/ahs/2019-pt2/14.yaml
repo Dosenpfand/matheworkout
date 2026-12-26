@@ -1,0 +1,17 @@
+title: Ableitungsfunktion und Stammfunktion
+text: Es sei $f\colon \mathbb{R} \to \mathbb{R}$ eine Polynomfunktion.
+items:
+  - prompt: |
+      Zwei der folgenden Aussagen über die Funktion $f$ treffen auf jeden Fall zu.
+      Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Die Funktion $f$ hat genau eine Stammfunktion $F$.
+      - Die Funktion $f$ hat genau eine Ableitungsfunktion $f'$.
+      - "Ist $F$ eine Stammfunktion von $f$, so gilt: $f' = F$."
+      - "Ist $F$ eine Stammfunktion von $f$, so gilt: $F'' = f'$."
+      - "Ist $F$ eine Stammfunktion von $f$, so gilt: $\\displaystyle\\int_0^1 F(x)\\,\\mathrm{d}x = f(1) - f(0)$."
+    correct: [2, 4]
+    topic: AN 3.1
+    suggested: [topic]

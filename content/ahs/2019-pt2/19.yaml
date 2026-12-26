@@ -1,0 +1,15 @@
+title: PKW-Dichte
+text: |
+  In 32 europäischen Ländern wurde die Anzahl der Personenkraftwagen (PKWs) pro $1\,000$ Einwohner/innen erhoben. Aus diesen Daten ist das nachstehende Histogramm erstellt worden. Dabei sind die absoluten Häufigkeiten der Länder als Flächeninhalte von Rechtecken dargestellt.
+
+  ![Histogramm, waagrecht Anzahl der PKWs pro 1 000 Einwohner/innen von 0 bis 700, senkrecht von 0 bis 0,10. Höhen der Rechtecke: von 0 bis 200: 0,025; von 200 bis 300: 0,06; von 300 bis 400: 0,06; von 400 bis 500: 0,09; von 500 bis 700: 0,03.](fig:histogramm)
+figures:
+  histogramm: {page: 21, box: [150, 203, 465, 448]}
+items:
+  - prompt: Geben Sie an, in wie vielen Ländern die Anzahl der PKWs pro $1\,000$ Einwohner/innen zwischen 500 und 700 PKWs liegt.
+    type: number
+    sentence: Anzahl der Länder = __1__
+    correct: [6]
+    solution: Anzahl der Länder = 6
+    topic: WS 1.1
+    suggested: [topic]

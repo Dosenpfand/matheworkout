@@ -1,0 +1,20 @@
+title: Winkel mit gleichem Sinuswert
+text: |
+  Gegeben sei eine reelle Zahl $c$ mit $0 < c < 1$. Für die zwei unterschiedlichen Winkel $\alpha$ und $\beta$ soll gelten: $\sin(\alpha) = \sin(\beta) = c$.
+  Dabei soll $\alpha$ ein spitzer Winkel und $\beta$ ein Winkel aus dem Intervall $(0°;\ 360°)$ sein.
+items:
+  - prompt: |
+      Welche Beziehung besteht zwischen den Winkeln $\alpha$ und $\beta$?
+      Kreuzen Sie die zutreffende Beziehung an.
+    type: choice
+    pick: 1
+    options:
+      - $\alpha + \beta = 90°$
+      - $\alpha + \beta = 180°$
+      - $\alpha + \beta = 270°$
+      - $\alpha + \beta = 360°$
+      - $\beta - \alpha = 270°$
+      - $\beta - \alpha = 180°$
+    correct: [2]
+    topic: AG 4.2
+    suggested: [topic]

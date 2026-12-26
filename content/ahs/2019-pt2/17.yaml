@@ -1,0 +1,10 @@
+title: Bestimmen eines Koeffizienten
+text: Gegeben ist die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot x^2 + 2$ mit $a \in \mathbb{R}$.
+items:
+  - prompt: Geben Sie den Wert des Koeffizienten $a$ so an, dass die Gleichung $\displaystyle\int_0^1 f(x)\,\mathrm{d}x = 1$ erfüllt ist.
+    type: number
+    sentence: $a =$ __1__
+    correct: [-3]
+    solution: $a = -3$
+    topic: AN 4.2
+    suggested: [topic]

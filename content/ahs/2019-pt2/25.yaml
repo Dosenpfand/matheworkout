@@ -1,0 +1,123 @@
+title: Bremsvorgang
+text: |
+  Der Bremsweg $s_\text{B}$ ist die Länge derjenigen Strecke, die ein Fahrzeug ab dem Wirksamwerden der Bremsen bis zum Stillstand zurücklegt. Entscheidend für den Bremsweg sind die Fahrgeschwindigkeit $v_0$ des Fahrzeugs zu Beginn des Bremsvorgangs und die Bremsverzögerung $b$. Der Bremsweg $s_\text{B}$ kann mit der Formel $s_\text{B} = \dfrac{v_0^{\,2}}{2 \cdot b}$ berechnet werden ($v_0$ in m/s, $b$ in m/s², $s_\text{B}$ in m).
+
+  Der Anhalteweg $s_\text{A}$ berücksichtigt zusätzlich zum Bremsweg den während der Reaktionszeit $t_\text{R}$ zurückgelegten Weg. Dieser sogenannte *Reaktionsweg* $s_\text{R}$ kann mit der Formel $s_\text{R} = v_0 \cdot t_\text{R}$ berechnet werden ($v_0$ in m/s, $t_\text{R}$ in s, $s_\text{R}$ in m).
+
+  Der Anhalteweg $s_\text{A}$ ist gleich der Summe aus Reaktionsweg $s_\text{R}$ und Bremsweg $s_\text{B}$.
+figures:
+  graph-1: {page: 28, box: [107, 460, 228, 584]}
+  graph-2: {page: 28, box: [107, 587, 228, 711]}
+  graph-3: {page: 28, box: [107, 714, 228, 838]}
+  graph-4: {page: 28, box: [351, 460, 472, 584]}
+  graph-5: {page: 28, box: [351, 587, 472, 711]}
+  graph-6: {page: 28, box: [351, 714, 472, 838]}
+items:
+  - id: a1
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung der Fahrgeschwindigkeit $v_0$ in Abhängigkeit vom Bremsweg $s_\text{B}$ und von der Bremsverzögerung $b$ auf.
+
+      $v_0 =$ ?
+    type: self_assessed
+    solution: |
+      $v_0 = \sqrt{2 \cdot b \cdot s_\text{B}}$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: a2
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an.
+    type: choice
+    pick: 2
+    options:
+      - Der Reaktionsweg $s_\text{R}$ ist direkt proportional zur Fahrgeschwindigkeit $v_0$.
+      - Der Bremsweg $s_\text{B}$ ist direkt proportional zur Fahrgeschwindigkeit $v_0$.
+      - Der Bremsweg $s_\text{B}$ ist indirekt proportional zur Bremsverzögerung $b$.
+      - Der Anhalteweg $s_\text{A}$ ist direkt proportional zur Fahrgeschwindigkeit $v_0$.
+      - Der Anhalteweg $s_\text{A}$ ist direkt proportional zur Reaktionszeit $t_\text{R}$.
+    correct: [1, 3]
+    topic: FA 2.6
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die oft in Fahrschulen verwendeten Formeln für die näherungsweise Berechnung des Reaktions- und des Bremswegs (jeweils in m) lauten:
+
+      $s_\text{R} = \dfrac{v_0}{10} \cdot 3$ und $s_\text{B} = \left(\dfrac{v_0}{10}\right)^2$ mit $v_0$ in km/h und $s_\text{R}$ bzw. $s_\text{B}$ in m
+    prompt: Zeigen Sie anhand geeigneter Umformungen, dass die für die näherungsweise Berechnung des Reaktionswegs verwendete Formel für eine Reaktionszeit von etwa einer Sekunde annähernd die gleichen Ergebnisse wie die Formel für $s_\text{R}$ aus der Einleitung liefert.
+    type: self_assessed
+    solution: |
+      mögliche Umformungen:
+      $s_\text{R} = v_0 \cdot t_\text{R}$
+
+      Für $v_0$ in m/s und $t_\text{R} = 1$ Sekunde gilt: $s_\text{R} = v_0$
+      Für $v_0$ in km/h und $t_\text{R} = 1$ Sekunde gilt: $s_\text{R} = \dfrac{v_0}{3,6} = v_0 \cdot 0,278... \approx v_0 \cdot 0,3 = \dfrac{v_0}{10} \cdot 3$
+
+      Daher liefern diese beiden Formeln annähernd die gleichen Ergebnisse.
+    topic: AG 2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Berechnen Sie, welcher Wert für die Bremsverzögerung bei der Näherungsformel für den Bremsweg angenommen wird.
+    type: number
+    sentence: __1__ m/s²
+    correct: [3.8..4]
+    solution: |
+      mögliche Vorgehensweise:
+      $s_\text{B} = \dfrac{v_0^{\,2}}{2 \cdot b}$ mit $v_0$ in m/s $\Rightarrow s_\text{B} = \dfrac{v_0^{\,2}}{2 \cdot b} \cdot \dfrac{1}{3,6^2} = \dfrac{v_0^{\,2}}{25,92 \cdot b}$ mit $v_0$ in km/h
+
+      $\dfrac{v_0^{\,2}}{25,92 \cdot b} = \dfrac{v_0^{\,2}}{100} \Rightarrow b \approx 3,9$ m/s²
+
+      Bei der Näherungsformel wird eine Bremsverzögerung von ca. 3,9 m/s² angenommen.
+
+      *Toleranzintervall: [3,8 m/s²; 4 m/s²]*
+    topic: AG 2.1
+    suggested: [topic]
+  - id: c1
+    text: Es kann eine Bremsverzögerung $b$ von 8 m/s² bei trockener Fahrbahn, von 6 m/s² bei nasser Fahrbahn und von höchstens 4 m/s² bei Schneefahrbahn angenommen werden.
+    prompt: Geben Sie denjenigen Bruchteil an, um den bei gleicher Fahrgeschwindigkeit der Bremsweg bei nasser Fahrbahn länger als bei trockener Fahrbahn ist.
+    type: number
+    sentence: um __1__
+    correct: [0.33..0.334]
+    solution: |
+      $\dfrac{\frac{v_0^{\,2}}{2 \cdot 6}}{\frac{v_0^{\,2}}{2 \cdot 8}} = \dfrac{8}{6} = \dfrac{4}{3}$
+
+      Bei nasser Fahrbahn ist der Bremsweg um $\dfrac{1}{3}$ länger als der Bremsweg bei trockener Fahrbahn.
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+    topic: AN 1.1
+    suggested: [topic, range]
+  - id: c2
+    text: Ein Fahrzeug fährt mit einer Geschwindigkeit von $v_0 = 20$ m/s. Der Anhalteweg ist bei Schneefahrbahn länger als bei trockener Fahrbahn.
+    prompt: Ermitteln Sie unter der Annahme $t_\text{R} = 1$ s für diese beiden Fahrbahnzustände den Mindestwert für die absolute Zunahme des Anhaltewegs.
+    type: number
+    sentence: __1__ m
+    correct: [25]
+    solution: |
+      mögliche Vorgehensweise:
+      Anhalteweg bei trockener Fahrbahn: $s_\text{A} = 20 \cdot 1 + \dfrac{20^2}{2 \cdot 8} = 45$ m
+      Mindestwert für den Anhalteweg bei Schneefahrbahn: $s_\text{A} = 20 \cdot 1 + \dfrac{20^2}{2 \cdot 4} = 70$ m
+
+      Der Anhalteweg nimmt (bei $v_0 = 20$ m/s und $t_\text{R} = 1$ s) bei Schneefahrbahn um mindestens 25 m zu.
+    topic: AN 1.1
+    suggested: [topic]
+  - id: d1
+    text: Das Wirksamwerden der Bremsen eines Fahrzeugs beginnt zum Zeitpunkt $t = 0$. Die Geschwindigkeit $v(t)$ des Fahrzeugs kann für das Zeitintervall $[0;\ 3]$ durch die Funktion $v$ modelliert werden, die Beschleunigung $a(t)$ durch die Funktion $a$ und der in diesem Zeitintervall zurückgelegte Weg $s(t)$ durch die Funktion $s$ ($v(t)$ in m/s, $a(t)$ in m/s², $s(t)$ in m, $t$ in s).
+    prompt: Interpretieren Sie die Bedeutung des bestimmten Integrals $\displaystyle\int_0^3 v(t)\,\mathrm{d}t$ im gegebenen Kontext.
+    type: self_assessed
+    solution: Das bestimmte Integral $\displaystyle\int_0^3 v(t)\,\mathrm{d}t$ beschreibt den zurückgelegten Weg (in Metern) im Zeitintervall $[0;\ 3]$.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: d2
+    text: Jede der sechs nachstehenden Abbildungen zeigt – jeweils im Zeitintervall $[0;\ 3]$ – den Graphen einer Beschleunigungsfunktion $a$, den Graphen einer Geschwindigkeitsfunktion $v$ und den Graphen einer Wegfunktion $s$.
+    prompt: Kreuzen Sie diejenige Abbildung an, die drei zusammengehörige Graphen eines drei Sekunden dauernden Bremsvorgangs zeigt.
+    type: choice
+    pick: 1
+    options:
+      - "![Der Graph von a ist eine waagrechte Strecke oberhalb der t-Achse. Der Graph von v ist eine Strecke, die im Ursprung beginnt und steigt. Der Graph von s beginnt im Ursprung waagrecht und steigt immer steiler.](fig:graph-1)"
+      - "![Der Graph von a ist eine waagrechte Strecke oberhalb der t-Achse. Der Graph von v ist eine Strecke, die auf der senkrechten Achse in der Höhe von a beginnt und steigt. Der Graph von s beginnt im Ursprung waagrecht und steigt immer steiler.](fig:graph-2)"
+      - "![Der Graph von a ist eine waagrechte Strecke unterhalb der t-Achse. Der Graph von v ist eine Strecke, die im Ursprung beginnt und steigt. Der Graph von s beginnt im Ursprung waagrecht und steigt immer steiler.](fig:graph-3)"
+      - "![Der Graph von a ist eine waagrechte Strecke unterhalb der t-Achse. Der Graph von v ist eine Strecke, die oben auf der senkrechten Achse beginnt und bei t = 3 die t-Achse erreicht. Der Graph von s beginnt im Ursprung waagrecht und steigt immer steiler.](fig:graph-4)"
+      - "![Der Graph von a ist eine waagrechte Strecke oberhalb der t-Achse. Der Graph von v ist eine Strecke, die oben auf der senkrechten Achse beginnt und bei t = 3 die t-Achse erreicht. Der Graph von s beginnt im Ursprung steil und steigt immer flacher, bis er bei t = 3 waagrecht verläuft.](fig:graph-5)"
+      - "![Der Graph von a ist eine waagrechte Strecke unterhalb der t-Achse. Der Graph von v ist eine Strecke, die oben auf der senkrechten Achse beginnt und bei t = 3 die t-Achse erreicht. Der Graph von s beginnt im Ursprung steil und steigt immer flacher, bis er bei t = 3 waagrecht verläuft.](fig:graph-6)"
+    correct: [6]
+    topic: AN 3.2
+    suggested: [topic]

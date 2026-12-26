@@ -1,0 +1,80 @@
+title: Fibonacci-Zahlen und der Goldene Schnitt
+text: |
+  Die sogenannten *Fibonacci-Zahlen* werden für $n \in \mathbb{N}$ und $n > 2$ durch die Differenzengleichung $f(n) = f(n - 1) + f(n - 2)$ mit den Startwerten $f(1) = 1$ und $f(2) = 1$ definiert.
+
+  Das Verhältnis $f(n) : f(n - 1)$ nähert sich für große Werte von $n$ dem *Goldenen Schnitt* $\phi = \dfrac{1 + \sqrt{5}}{2}$ an.
+items:
+  - id: a1
+    prompt: |
+      Geben Sie dasjenige $n$ an, für das das Verhältnis $f(n) : f(n - 1)$ erstmals auf zwei Nachkommastellen mit dem Goldenen Schnitt $\phi$ übereinstimmt.
+    type: number
+    sentence: $n =$ __1__
+    correct: [8]
+    solution: |
+      mögliche Vorgehensweise:
+      $\phi = \dfrac{1 + \sqrt{5}}{2} \approx 1,618$
+
+      | $n$ | $f(n)$ | $f(n) : f(n - 1)$ |
+      |:---|:---|:---|
+      | 1 | 1 | – |
+      | 2 | 1 | 1 |
+      | 3 | 2 | 2 |
+      | 4 | 3 | 1,5 |
+      | 5 | 5 | 1,666… |
+      | 6 | 8 | 1,6 |
+      | 7 | 13 | 1,625 |
+      | 8 | 21 | 1,615… |
+
+      Für $n = 8$ stimmt das Verhältnis $f(n) : f(n - 1)$ erstmals auf zwei Nachkommastellen mit $\phi$ überein.
+    topic: AN 1.4
+  - id: a2
+    text: |
+      Für Fibonacci-Zahlen gilt für $k \in \mathbb{N}$ und $k > 2$ folgende Gleichung:
+
+      $f(n + k) = f(n - 1) \cdot f(k) + f(n) \cdot f(k + 1)$
+    prompt: Zeigen Sie die Gültigkeit dieser Gleichung für $n = 3$ und $k = 5$.
+    type: self_assessed
+    solution: |
+      mögliche Vorgehensweise:
+      $n = 3,\ k = 5 \Rightarrow f(8) = f(2) \cdot f(5) + f(3) \cdot f(6)$
+
+      $21 = 1 \cdot 5 + 2 \cdot 8$
+      $21 = 21$ w. A.
+    topic: AN 1.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      Eine Möglichkeit zur näherungsweisen Bestimmung von Fibonacci-Zahlen durch einen einfachen expliziten Ausdruck ist die Approximation $f(n) \approx g(n) = \dfrac{1}{\sqrt{5}} \cdot \left(\dfrac{1 + \sqrt{5}}{2}\right)^n$ mit $n \in \mathbb{N} \setminus \{0\}$.
+
+      Die Zahl $832\,040$ ist eine Fibonacci-Zahl, das heißt, es gibt ein $n \in \mathbb{N}$ mit $f(n) = 832\,040$ bzw. $g(n) \approx 832\,040$.
+    prompt: Bestimmen Sie dieses $n$.
+    type: number
+    sentence: $n =$ __1__
+    correct: [30]
+    solution: |
+      mögliche Vorgehensweise:
+      $g(n) = \dfrac{1}{\sqrt{5}} \cdot \left(\dfrac{1 + \sqrt{5}}{2}\right)^n \approx 832\,040 \Rightarrow n = 30$
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      Eine exakte explizite Möglichkeit zur Berechnung der Fibonacci-Zahlen $f(n)$ ist die Formel von Moivre/Binet:
+
+      $f(n) = \dfrac{1}{\sqrt{5}} \cdot (x_1^{\,n} - x_2^{\,n})$
+
+      Dabei sind $x_1 = \phi$ und $x_2$ die Lösungen der Gleichung $x^2 + a \cdot x - 1 = 0$ mit $a \in \mathbb{R}$.
+    prompt: Berechnen Sie $a$ und $x_2$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $x_2 =$ __2__
+    correct: [-1, -0.62..-0.6]
+    solution: |
+      mögliche Vorgehensweise:
+      $\left(\dfrac{1 + \sqrt{5}}{2}\right)^2 + a \cdot \dfrac{1 + \sqrt{5}}{2} - 1 = 0 \Rightarrow a = -1$
+
+      Lösen der Gleichung $x^2 - x - 1 = 0$: $x_1 = \dfrac{1 + \sqrt{5}}{2} = \phi$ und $x_2 = \dfrac{1 - \sqrt{5}}{2}$ $(\approx -0,618)$
+
+      *Toleranzintervall für $x_2$: $[-0,62;\ -0,60]$*
+    topic: AG 2.3
+    suggested: [topic]

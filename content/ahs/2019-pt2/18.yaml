@@ -1,0 +1,19 @@
+title: Wurfhöhe eines Körpers
+text: |
+  Ein Körper wird aus einer Höhe von 1 m über dem Erdboden senkrecht nach oben geworfen.
+  Die Geschwindigkeit des Körpers nach $t$ Sekunden wird modellhaft durch die Funktion $v$ mit $v(t) = 15 - 10 \cdot t$ beschrieben ($v(t)$ in Metern pro Sekunde, $t$ in Sekunden).
+items:
+  - prompt: Geben Sie diejenige Höhe (in Metern) über dem Erdboden an, in der sich der Körper nach 2 s befindet.
+    type: number
+    sentence: __1__ m
+    correct: [11]
+    solution: |
+      mögliche Vorgehensweise:
+      $v(t) = 15 - 10 \cdot t$
+      $s(t) = 15 \cdot t - 5 \cdot t^2 + h_0$
+      $s(0) = 1 = h_0$
+      $s(t) = 15 \cdot t - 5 \cdot t^2 + 1$
+      $s(2) = 30 - 20 + 1 = 11$
+
+      Der Körper befindet sich nach 2 s in einer Höhe von 11 m über dem Erdboden.
+    topic: AN 4.3

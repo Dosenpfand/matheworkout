@@ -1,0 +1,15 @@
+title: Schwingung einer Saite
+text: |
+  Die Frequenz $f$ der Grundschwingung einer Saite eines Musikinstruments kann mithilfe der nachstehenden Formel berechnet werden.
+
+  $f = \dfrac{1}{2 \cdot l} \cdot \sqrt{\dfrac{F}{\varrho \cdot A}}$
+
+  $l$ … Länge der Saite
+  $A$ … Querschnittsfläche der Saite
+  $\varrho$ … Dichte des Materials der Saite
+  $F$ … Kraft, mit der die Saite gespannt ist
+items:
+  - prompt: Geben Sie an, wie die Länge $l$ einer Saite zu ändern ist, wenn die Saite mit einer doppelt so hohen Frequenz schwingen soll und die anderen Größen ($F, \varrho, A$) dabei konstant gehalten werden.
+    type: self_assessed
+    solution: Wenn die anderen Größen ($F, \varrho, A$) konstant gehalten werden, ist die Länge $l$ einer Saite zu halbieren, damit die Saite mit einer doppelt so hohen Frequenz schwingt.
+    topic: FA 1.8
