@@ -1,0 +1,72 @@
+title: Muskelkraft
+text: |
+  Muskeln werden in ihrer Funktion oft mit (metallischen) Federn verglichen. Im Gegensatz zur Federkraft hängt die Muskelkraft auch von der Geschwindigkeit ab, mit der ein Muskel kontrahiert (d. h. aktiv verkürzt bzw. angespannt) wird.
+
+  Diese Beziehung kann modellhaft durch die Formel $F = \dfrac{c}{v + b} - a$ beschrieben werden.
+
+  Dabei beschreibt $F$ den unter idealen Bedingungen möglichen Betrag (in Newton) der Muskelkraft bei vorgegebener Kontraktionsgeschwindigkeit $v$ (in Metern pro Sekunde). Die Parameter $a$ (in N), $b$ (in m/s) und $c$ (in Watt) sind positive reelle Größen, die die Eigenschaften eines Muskels beschreiben.
+
+  Die oben angeführte Formel kann als Funktionsgleichung einer Funktion $F$ aufgefasst werden, durch die die Kraft $F(v)$ in Abhängigkeit von der Geschwindigkeit $v$ der Muskelkontraktion beschrieben wird. Die Werte von $a$, $b$ und $c$ sind dabei für einen bestimmten Muskel konstant.
+
+  Der Graph der Funktion $F$ ist nachstehend abgebildet.
+
+  ![Graph von F, waagrecht v in m/s von 0 bis 2,5, senkrecht F(v) in N von 0 bis 3000. Der Graph beginnt auf der senkrechten Achse knapp unterhalb von 3000 und fällt immer flacher werdend etwa durch (0,5|1100), (1|540), (1,5|275) und (2|115) bis zur waagrechten Achse, die er knapp rechts von 2,5 erreicht.](fig:kraft)
+figures:
+  kraft: {page: 8, box: [135, 395, 492, 712]}
+  leistung: {page: 9, box: [135, 358, 505, 622]}
+  loesung: {from: LO, page: 5, box: [135, 78, 505, 343]}
+items:
+  - id: a1
+    prompt: Geben Sie mithilfe der Grafik den Wert $F(0)$ und dessen Bedeutung im gegebenen Kontext an!
+    type: self_assessed
+    solution: |
+      $F(0) \approx 2\,900$ N
+
+      $F(0)$ gibt den Wert derjenigen Kraft an, die der Muskel bei einer Kontraktionsgeschwindigkeit von $v = 0$ aufbringt.
+
+      *Die Einheit „Newton“ muss nicht angeführt sein.*
+      *Toleranzintervall: [$2\,750$ N; $3\,000$ N]*
+    topic: FA 1.4
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie an, ob durch die Funktion $F$ eine indirekte Proportionalität zwischen $F$ und $v$ beschrieben wird, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Zwischen $F$ und $v$ wird keine indirekte Proportionalität beschrieben.
+
+      Mögliche Begründung:
+      Eine Verdoppelung der Kontraktionsgeschwindigkeit $v$ führt nicht zu einer Halbierung der Muskelkraft $F$.
+    topic: FA 3.4
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für die Leistung, die ein Muskel aufbringen kann, gilt die Formel $P = F \cdot v$.
+
+      Diese Formel kann bei konstanter Kraft $F$ als Funktion $P$ aufgefasst werden, durch die die Leistung $P(v)$ in Abhängigkeit von der Geschwindigkeit $v$ der Muskelkontraktion beschrieben wird ($P(v)$ in W, $v$ in m/s und $F$ in N).
+
+      In der nachstehenden Abbildung sind für einen bestimmten Muskel die Graphen der Funktion $P$ und der Funktion $F$ jeweils in Abhängigkeit von der Geschwindigkeit $v$ der Muskelkontraktion dargestellt.
+
+      ![Graphen von F und P, waagrecht v in m/s von 0 bis 2,75, senkrecht F(v) in N und P(v) in W von 0 bis 1000. Abgelesene Punkte von F: (0,5|1090), (0,75|760), (1|540), (1,25|385), (1,5|275), (1,75|185), (2|115) und (2,25|60). Abgelesene Punkte von P: (0|0), (0,25|420), (0,5|548), (0,75|570), (1|540), (1,25|485), (1,5|410), (1,75|325), (2|230) und (2,25|130). Beide Graphen erreichen die waagrechte Achse knapp rechts von 2,5.](fig:leistung)
+    prompt: Ermitteln Sie mithilfe der Grafik näherungsweise den Wert derjenigen Kraft (in N), die zu einer maximalen Leistung dieses Muskels führt!
+    type: number
+    sentence: __1__ N
+    correct: [650..950]
+    solution: |
+      ![Dieselbe Abbildung mit zwei zusätzlichen Geraden: Eine waagrechte Tangente berührt den Graphen von P im Hochpunkt bei v ≈ 0,7. Die senkrechte Gerade durch diesen Punkt schneidet den Graphen von F in der Höhe von ungefähr 800.](fig:loesung)
+
+      Bei ungefähr 800 N erreicht der Muskel seine maximale Leistung.
+
+      *Toleranzintervall: [650 N; 950 N]*
+    topic: FA 1.4
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie mithilfe der Grafik näherungsweise den Wert der Geschwindigkeit $v_1$ der Muskelkontraktion, für den $P'(v_1) = 0$ gilt!
+    type: number
+    sentence: $v_1 =$ __1__ m/s
+    correct: [0.6..0.9]
+    solution: |
+      $v_1 \approx 0,7$ m/s
+
+      *Toleranzintervall: [0,6 m/s; 0,9 m/s]*
+    topic: AN 3.3
+    suggested: [topic]

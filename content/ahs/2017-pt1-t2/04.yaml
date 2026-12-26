@@ -1,0 +1,104 @@
+title: Buccolam
+text: |
+  Buccolam ist ein flüssiges Arzneimittel zur Behandlung akuter, länger anhaltender Krampfanfälle bei Personen, die mindestens drei Monate alt und jünger als 18 Jahre sind (im Folgenden „Kinder“). Es enthält als Wirkstoff Midazolam, ein stark wirksames Beruhigungsmittel.
+  Im Rahmen einer klinischen Studie wurde Buccolam 440 Kindern mit Krampfanfällen verabreicht. Bei 22 Kindern traten dabei als Nebenwirkung Übelkeit und Erbrechen auf. Bei 308 Kindern verschwanden sichtbare Zeichen der Krampfanfälle innerhalb von 10 Minuten nach Verabreichung des Medikaments.
+items:
+  - id: a1
+    text: |
+      Es gibt vier Arten von Buccolam-Spritzen mit der dem jeweiligen Altersbereich entsprechenden Midazolam-Dosis:
+
+      | Altersbereich | Midazolam-Dosis | Farbe des Etiketts |
+      |:---|:---|:---|
+      | bis < 1 Jahr | 2,5 mg | Gelb |
+      | 1 Jahr bis < 5 Jahre | 5 mg | Blau |
+      | 5 Jahre bis < 10 Jahre | 7,5 mg | Violett |
+      | 10 Jahre bis < 18 Jahre | 10 mg | Orange |
+
+      *Datenquelle: http://www.ema.europa.eu/docs/de_DE/document_library/EPAR_-_Product_Information/human/002267/WC500112310.pdf [02.12.2016].*
+
+      Diese Spritzen beinhalten je nach Altersbereich eine Lösung mit der entsprechenden Midazolam-Dosis. Zum Beispiel beinhalten die Spritzen mit gelbem Etikett eine Lösung mit einem Volumen von 0,5 ml.
+      Allgemein besteht zwischen dem Volumen $V$ (in ml) einer Lösung und der Midazolam-Dosis $D$ (in mg) ein direkt proportionaler Zusammenhang.
+    prompt: Beschreiben Sie den Zusammenhang zwischen dem Volumen $V$ einer Lösung und der Midazolam-Dosis $D$ mithilfe einer Gleichung!
+    type: self_assessed
+    solution: |
+      $V(D) = 0,2 \cdot D$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: FA 2.6
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie an, ob zwischen dem Alter (in Jahren) der Patientin/des Patienten und der zu verabreichenden Midazolam-Dosis ein linearer Zusammenhang besteht, und begründen Sie Ihre Entscheidung anhand der in der obigen Tabelle angegebenen Daten!
+    type: self_assessed
+    solution: |
+      Zwischen dem Alter (in Jahren) der Patientin/des Patienten und der zu verabreichenden Midazolam-Dosis besteht kein linearer Zusammenhang.
+
+      Mögliche Begründung:
+      Bei einem linearen Zusammenhang würden z. B. 3-jährige Kinder eine niedrigere Dosis als 4-jährige Kinder erhalten. Laut Tabelle ist dies nicht der Fall.
+
+      *Andere korrekte Begründungen (z. B. mithilfe einer Skizze oder mit einem Hinweis auf das Vorliegen einer unstetigen Funktion) sind ebenfalls als richtig zu werten.*
+    topic: FA 2.5
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die relative Häufigkeit $H$ von Nebenwirkungen nach Verabreichung eines Medikaments wird folgendermaßen klassifiziert:
+
+      | | |
+      |:---|:---|
+      | häufig | $0,01 \leq H < 0,1$ |
+      | gelegentlich | $0,001 \leq H < 0,01$ |
+      | selten | $0,0001 \leq H < 0,001$ |
+      | sehr selten | $H < 0,0001$ |
+
+      *Datenquelle: https://www.vfa.de/de/patienten/patientenratgeber/ratgeber031.html [02.12.2016] (adaptiert).*
+    prompt: Geben Sie an, wie die relative Häufigkeit von Nebenwirkungen der Art „Übelkeit und Erbrechen“ bei der Verabreichung von Buccolam gemäß der in der Einleitung erwähnten klinischen Studie klassifiziert werden müsste!
+    type: choice
+    pick: 1
+    options:
+      - häufig
+      - gelegentlich
+      - selten
+      - sehr selten
+    correct: [1]
+    solution: |
+      Da bei 22 von 440 Kindern die Nebenwirkung „Übelkeit und Erbrechen“ auftrat, beträgt die relative Häufigkeit $\dfrac{22}{440} = 0,05$.
+      Wegen $0,01 \leq 0,05 < 0,1$ würde sich für die Nebenwirkung „Übelkeit und Erbrechen“ die Klassifizierung „häufig“ ergeben.
+    topic: WS 1.3
+    suggested: [topic]
+  - id: b2
+    text: |
+      In der Packungsbeilage von Buccolam wird die Häufigkeit der Nebenwirkung „Hautausschlag“ mit „gelegentlich“ angegeben.
+      Die Zufallsvariable $X$ beschreibt, bei wie vielen von den 440 im Rahmen der Studie mit Buccolam behandelten Kindern die Nebenwirkung „Hautausschlag“ auftritt, und kann als binomialverteilte Zufallsvariable mit dem Parameter $p = 0,01$ sowie dem Erwartungswert $\mu$ und der Standardabweichung $\sigma$ angenommen werden.
+    prompt: Geben Sie an, bei wie vielen Kindern in der erwähnten Studie die Nebenwirkung „Hautausschlag“ auftreten darf, damit die Anzahl der davon betroffenen Kinder im Intervall $[\mu - \sigma;\ \mu + \sigma]$ liegt!
+    type: number
+    sentence: bei mindestens __1__ und höchstens __2__ Kindern
+    correct: [3, 6]
+    solution: |
+      Mögliche Vorgehensweise:
+      $\mu = 4,4 \quad \sigma \approx 2,09 \Rightarrow [\mu - \sigma;\ \mu + \sigma] \approx [2,31;\ 6,49]$
+
+      Die Nebenwirkung „Hautausschlag“ muss demnach bei mindestens drei und darf bei höchstens sechs Kindern der erwähnten Studie auftreten.
+    topic: WS 3.2
+    suggested: [topic]
+  - id: c1
+    text: Der tatsächliche Anteil derjenigen Patientinnen/Patienten, bei denen sichtbare Zeichen der Krampfanfälle innerhalb von 10 Minuten nach der Medikamentenverabreichung verschwinden, wird mit $p$ bezeichnet.
+    prompt: Ermitteln Sie für $p$ anhand der in der Einleitung angegebenen Daten der klinischen Studie ein symmetrisches Konfidenzintervall mit dem Konfidenzniveau $\gamma = 0,95$!
+    type: number
+    sentence: "[__1__; __2__]"
+    correct: [0.65..0.66, 0.74..0.75]
+    solution: |
+      $n = 440$, $h = 0,7$
+
+      $0,7 \pm 1,96 \cdot \sqrt{\dfrac{0,7 \cdot 0,3}{440}} \approx 0,7 \pm 0,04 \Rightarrow [0,66;\ 0,74]$
+
+      *Andere Schreibweisen des Ergebnisses (als Bruch oder in Prozent) sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall für den unteren Wert: $[0,65;\ 0,66]$*
+      *Toleranzintervall für den oberen Wert: $[0,74;\ 0,75]$*
+    topic: WS 4.1
+    suggested: [topic]
+  - id: c2
+    text: In einer anderen Studie zur Wirksamkeit von Buccolam wurden $n_1$ Kinder untersucht. Die Ergebnisse führten mit derselben Methodik zu dem symmetrischen Konfidenzintervall $[0,67;\ 0,73]$ mit dem Konfidenzniveau $\gamma_1$.
+    prompt: Begründen Sie, warum die Werte $n_1 < 400$ und $\gamma_1 = 0,99$ nicht die Grundlage zur Berechnung dieses Konfidenzintervalls gewesen sein können!
+    type: self_assessed
+    solution: Die Werte $n_1 < 400$ und $\gamma_1 = 0,99$ würden zu einem wesentlich breiteren Konfidenzintervall führen und können daher nicht die Grundlage zur Berechnung gewesen sein.
+    topic: WS 4.1
+    suggested: [topic]

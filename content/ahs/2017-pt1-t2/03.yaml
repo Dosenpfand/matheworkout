@@ -1,0 +1,115 @@
+title: Zerstörung des Tropenwaldes
+text: |
+  Unterschiedliche Studien befassen sich mit der Zerstörung des Tropenwaldes.
+
+  1992 wurde von einem Team um den US-amerikanischen Ökonomen Dennis Meadows die Studie *Die neuen Grenzen des Wachstums* veröffentlicht.
+
+  In dieser Studie wird der Tropenwaldbestand der Erde Ende 1990 mit 800 Millionen Hektar beziffert. Im Jahr 1990 wurden etwa 17 Millionen Hektar gerodet. Die nachstehenden drei „Katastrophenszenarien“ werden in der Studie entworfen:
+
+  Szenario 1: Die jährliche relative Abnahme von ca. 2,1 % bleibt konstant.
+  Szenario 2: Die Abholzung von 17 Millionen Hektar jährlich bleibt konstant.
+  Szenario 3: Der Betrag der Abholzungsrate (in Millionen Hektar pro Jahr) wächst exponentiell.
+
+  In der nachstehenden Abbildung 1 sind die Graphen der Funktionen $f_1$ und $f_3$ dargestellt, die den Waldbestand der Tropen entsprechend den oben angeführten Szenarien 1 und 3 beschreiben.
+
+  Die nachstehende Abbildung 2 zeigt den Graphen der Ableitungsfunktion $f_3'$ der in der Abbildung 1 dargestellten Funktion $f_3$.
+
+  Abbildung 1:
+
+  ![Graphen von f₁ und f₃, waagrecht Jahr t nach 1990 von 0 bis 70, senkrecht Tropenwaldbestand in Millionen Hektar von 0 bis 800. Abgelesene Punkte von f₁: (0|800), (10|650), (20|525), (30|425), (40|345), (50|280), (60|225) und (70|180). Abgelesene Punkte von f₃: (0|800), (5|710), (10|610), (15|495), (20|370), (25|230), (30|75) und (32|0).](fig:bestand)
+
+  Abbildung 2:
+
+  ![Graph von f₃′, waagrecht Jahr t nach 1990 von 0 bis 35, senkrecht Millionen Hektar/Jahr von −40 bis 0. Abgelesene Punkte: (0|−17), (5|−19), (10|−21,3), (20|−26,8), (25|−30), (30|−33,7) und (32|−35,2).](fig:rate)
+figures:
+  bestand: {page: 10, box: [55, 454, 342, 696]}
+  rate: {page: 10, box: [372, 456, 565, 664]}
+  loesung: {from: LO, page: 6, box: [266, 466, 552, 712]}
+items:
+  - id: a1
+    prompt: |
+      Ermitteln Sie die Funktionsgleichung von $f_1$, wobei die Variable $t$ die nach dem Jahr 1990 vergangene Zeit in Jahren angibt!
+
+      $f_1(t) =$ ?
+    type: self_assessed
+    solution: |
+      $f_1(t) = 800 \cdot 0,979^t$
+
+      *Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+    topic: FA 5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie, wann gemäß Szenario 1 der Tropenwaldbestand auf weniger als 100 Millionen Hektar gesunken sein wird!
+    type: number
+    sentence: nach ca. __1__ Jahren
+    correct: [93..104]
+    solution: |
+      $800 \cdot 0,979^t < 100 \Rightarrow t > 97,977...$
+
+      Nach Szenario 1 wird der Tropenwaldbestand nach ca. 98 Jahren auf weniger als 100 Millionen Hektar gesunken sein.
+
+      *Toleranzintervall: [93 Jahre; 104 Jahre]*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b1
+    prompt: |
+      Geben Sie die Gleichung derjenigen Funktion $f_2$ an, die den Bestand $t$ Jahre nach 1990 unter der Annahme einer konstanten Abnahme von 17 Millionen Hektar pro Jahr modelliert!
+
+      $f_2(t) =$ ?
+    type: self_assessed
+    solution: $f_2(t) = -17 \cdot t + 800$ (bzw. $f_2(t) = -17\,000\,000 \cdot t + 800\,000\,000$)
+    topic: FA 2.1
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie an, in welchem Jahr entsprechend diesem Modell der Tropenwald von der Erdoberfläche verschwinden würde, und zeichnen Sie den Graphen dieser Funktion in der Abbildung 1 ein!
+    type: self_assessed
+    solution: |
+      Entsprechend diesem Modell würde der Tropenwald im Laufe des Jahres 2037 verschwinden.
+
+      ![Abbildung 1 mit dem zusätzlichen Graphen von f₂: eine Gerade, die bei (0|800) beginnt, zwischen den Graphen von f₃ und f₁ fällt und die waagrechte Achse bei t ≈ 47 erreicht.](fig:loesung)
+
+      *Der Graph muss als Gerade erkennbar sein, die durch $(0 \mid 800)$ verläuft und deren Schnittpunkt mit der Zeitachse im Toleranzintervall $[45;\ 50]$ liegt.*
+      *Toleranzintervall für das gesuchte Jahr: $[2035;\ 2040]$*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: c1
+    text: Gehen Sie in den nachstehenden Aufgabenstellungen auf Meadows’ Annahme einer exponentiell zunehmenden Abholzungsrate ein und beantworten Sie mithilfe der gegebenen Abbildungen.
+    prompt: Geben Sie näherungsweise denjenigen Zeitpunkt $t_1$ an, zu dem die momentane Abholzungsrate auf ca. 24 Millionen Hektar pro Jahr angewachsen ist!
+    type: number
+    sentence: $t_1 =$ __1__
+    correct: [14..16 or 2004..2006]
+    solution: |
+      $t_1 \approx 15$ (also im Jahr 2005)
+
+      *Toleranzintervall: $[14;\ 16]$ bzw. $[2004;\ 2006]$*
+    topic: FA 1.4
+    suggested: [topic]
+  - id: c2
+    prompt: Bestimmen Sie näherungsweise den Wert des Integrals $\displaystyle\int_0^{t_1} f_3'(t)\,\mathrm{d}t$ durch Ablesen aus den Abbildungen und geben Sie seine Bedeutung im Zusammenhang mit der Abholzung der tropischen Wälder an!
+    type: self_assessed
+    solution: |
+      $\displaystyle\int_0^{t_1} f_3'(t)\,\mathrm{d}t \approx -300$ (bzw. $-300\,000\,000$)
+      In den 15 Jahren nach 1990 wurden ca. 300 Millionen Hektar Tropenwald gerodet.
+
+      *Auch der Betrag der Lösung ist als richtig zu werten.*
+      *Toleranzintervall: $[-350;\ -250]$ (bzw. $[-350\,000\,000;\ -250\,000\,000]$)*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: d1
+    text: Ein internationales Forscherteam um den Geografen Matthew Hansen von der University of Maryland hat mithilfe von Satellitenfotos die Veränderung des Baumbestands des Tropenwaldes von 2000 bis 2012 ermittelt. Dabei wurde festgestellt, dass in jedem Jahr durchschnittlich um $a$ Millionen Hektar ($a > 0$) mehr abgeholzt wurden als im Jahr davor.
+    prompt: Begründen Sie, warum das von Meadows entworfene Szenario 3 am ehesten den Beobachtungen von Matthew Hansen entspricht!
+    type: self_assessed
+    solution: Eine Übereinstimmung ist am ehesten mit dem Szenario 3 festzustellen, da dieses Modell ebenso von einer jährlich zunehmenden Abholzungsrate ausgeht.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: d2
+    text: Das Team von Hansen gibt für $a$ den Wert 0,2101 Millionen Hektar pro Jahr an.
+    prompt: Geben Sie an, ob die im Modell von Meadows für den Zeitraum 2000 bis 2012 vorhergesagten Änderungsraten der Abholzungsrate größer oder kleiner als die von Hansen beobachteten sind, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Das Modell von Meadows sagt für diesen Zeitraum eine deutlich größere Änderung der Abholzungsrate voraus.
+
+      Mögliche Begründung:
+      Der Betrag der Steigung der Funktion $f_3'$ ist im Zeitraum 2000 bis 2012 deutlich größer als 0,2101.
+    topic: AN 1.3
+    suggested: [topic]

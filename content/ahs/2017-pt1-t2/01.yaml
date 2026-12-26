@@ -1,0 +1,87 @@
+title: Quadratische Funktion
+text: Betrachtet werden quadratische Funktionen der Form $x \mapsto a \cdot x^2 + b \cdot x + c$ mit $a, b, c \in \mathbb{R}$ und $a \neq 0$. Die Wahl der Koeffizienten $a$, $b$ und $c$ beeinflusst verschiedene Eigenschaften wie Monotonie, Monotoniewechsel, Achsensymmetrie und Schnittpunkte mit den Achsen.
+figures:
+  achsen-f: {page: 6, box: [215, 314, 405, 509]}
+  loesung-f: {from: LO, page: 2, box: [220, 155, 420, 341]}
+  achsen-h: {page: 7, box: [215, 174, 405, 369]}
+  loesung-h: {from: LO, page: 3, box: [220, 80, 420, 276]}
+items:
+  - id: a1
+    text: Der Graph einer quadratischen Funktion $f$ ist symmetrisch zur senkrechten Achse und schneidet die $x$-Achse an den Stellen $x_1$ und $x_2$ mit $x_1 < x_2$. Es gilt $\displaystyle\int_{x_1}^{x_2} f(x)\,\mathrm{d}x = d$ mit $d \in \mathbb{R}^+$.
+    prompt: |
+      Veranschaulichen Sie den Wert $d$ mithilfe eines passenden Graphen einer solchen Funktion $f$ im nachstehenden Koordinatensystem!
+
+      ![Leeres Koordinatensystem mit Gitter ohne Zahlen, waagrecht x, senkrecht f(x), je etwa vier Kästchen in jede Richtung.](fig:achsen-f)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f ist eine nach unten offene, zur senkrechten Achse symmetrische Parabel. Sie schneidet die x-Achse bei x₁ drei Kästchen links und bei x₂ drei Kästchen rechts vom Ursprung, ihr Scheitel liegt drei Kästchen oberhalb des Ursprungs. Die Fläche zwischen dem Graphen und der x-Achse von x₁ bis x₂ ist schraffiert und mit d beschriftet.](fig:loesung-f)
+
+      *Der Graph von $f$ muss klar erkennbar die Form einer achsensymmetrischen und nach unten offenen Parabel haben.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie für jeden der Koeffizienten $a$, $b$ und $c$ dieser Funktion $f$ an, ob er positiv, negativ oder genau null sein muss!
+    type: gaps
+    sentence: |
+      Der Koeffizient $a$ muss __1__ sein.
+      Der Koeffizient $b$ muss __2__ sein.
+      Der Koeffizient $c$ muss __3__ sein.
+    options:
+      - [positiv, negativ, genau null]
+      - [positiv, negativ, genau null]
+      - [positiv, negativ, genau null]
+    correct: [2, 3, 1]
+    solution: $a < 0$, $b = 0$ und $c > 0$
+    topic: FA 3.3
+    suggested: [topic]
+  - id: b1
+    text: Der Graph einer quadratischen Funktion $g$ hat einen Tiefpunkt und an den Stellen $x_1 = 0$ und $x_2 > 0$ Schnittpunkte mit der $x$-Achse. Die Nullstelle $x_2$ lässt sich mithilfe der Koeffizienten der Funktion $g$ berechnen.
+    prompt: Stellen Sie eine entsprechende Formel auf!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $g(x) = a \cdot x^2 + b \cdot x$
+      $a \cdot x^2 + b \cdot x = 0 \Rightarrow (x_1 = 0),\ x_2 = -\dfrac{b}{a}$ mit $a > 0$ und $b < 0$
+
+      *Die Bedingungen $a > 0$ und $b < 0$ müssen nicht angeführt werden. Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 2.3
+    suggested: [topic]
+  - id: b2
+    text: Der Graph der Funktion $g$ begrenzt mit der $x$-Achse eine endliche Fläche.
+    prompt: Geben Sie ein bestimmtes Integral an, mit dessen Hilfe der Inhalt dieser endlichen Fläche berechnet werden kann!
+    type: self_assessed
+    solution: |
+      Mögliche Berechnung des gesuchten Flächeninhalts:
+      $\displaystyle\int_{-\frac{b}{a}}^0 g(x)\,\mathrm{d}x$
+
+      *oder:*
+
+      $-\displaystyle\int_0^{x_2} g(x)\,\mathrm{d}x$
+
+      *Äquivalente Ausdrücke sind als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: Für eine Stelle $k$ ($k \in \mathbb{R}$) des Graphen einer quadratischen Funktion $h$ gelten die Bedingungen $h(k) = 0$ und $h'(k) = 0$.
+    prompt: |
+      Skizzieren Sie einen möglichen Verlauf des Graphen von $h$ und kennzeichnen Sie die Stelle $k$ im nachstehenden Koordinatensystem!
+
+      ![Leeres Koordinatensystem mit Gitter ohne Zahlen, waagrecht x, senkrecht h(x), je etwa vier Kästchen in jede Richtung.](fig:achsen-h)
+    type: self_assessed
+    solution: |
+      Möglicher Graph von $h$:
+
+      ![Der Graph von h ist eine nach oben offene Parabel, deren Scheitel auf der x-Achse liegt, zwei Kästchen rechts vom Ursprung. Diese Stelle ist mit k beschriftet.](fig:loesung-h)
+
+      *Der Graph von $h$ muss die Form einer nach oben oder unten offenen Parabel haben und an der gekennzeichneten Stelle von $k$ müssen die Nullstelle und (somit) die Extremstelle der Funktion $h$ klar erkennbar sein, die Symmetrie bezüglich der Geraden $x = k$ muss erkennbar sein.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c2
+    prompt: Zeigen Sie rechnerisch, dass eine Funktion $h$ mit der Funktionsgleichung $h(x) = x^2 - 2 \cdot k \cdot x + k^2$ die Bedingungen $h(k) = 0$ und $h'(k) = 0$ erfüllt!
+    type: self_assessed
+    solution: |
+      $h(k) = k^2 - 2 \cdot k^2 + k^2 = 0 \Rightarrow h(k) = 0$
+      $h'(x) = 2 \cdot x - 2 \cdot k$
+      $h'(k) = 2 \cdot k - 2 \cdot k = 0 \Rightarrow h'(k) = 0$
+    topic: AN 2.1
+    suggested: [topic]
