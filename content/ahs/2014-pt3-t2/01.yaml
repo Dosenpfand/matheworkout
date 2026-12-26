@@ -1,0 +1,56 @@
+title: Krippenstein/five fingers
+text: |
+  Die Dachsteinseilbahn erschließt vom oberösterreichischen Ort Obertraun aus den nördlichen Teil des Dachsteinmassivs. Die Dachsteinseilbahn besteht aus drei Teilstrecken. Die erste Teilstrecke auf die Schönbergalm ist bereits seit 1951 in Betrieb. Die zweite Teilstrecke führt von der Schönbergalm zum Krippenstein. Von dort aus ist die Aussichtsplattform *five fingers* durch einen Fußweg erreichbar. Die dritte Teilstrecke führt vom Krippenstein weiter zur Gjaidalm.
+  Bei den folgenden Aufgabenstellungen werden Orte als Punkte modelliert.
+figures:
+  tragseil: {page: 5, box: [320, 275, 565, 508]}
+items:
+  - id: a1
+    text: |
+      Die Bergstation Krippenstein $K$ und die Schönbergalm $S$ sind durch eine Seilbahn verbunden. Der Verlauf des Tragseils wird, wie in der nachstehenden Abbildung dargestellt, modelliert. Dabei werden $x$ und $y$ in Metern gemessen.
+      Nach dieser Modellierung gilt: $K = (0 \mid 2\,100)$ und $S = (2\,160 \mid 1\,350)$.
+
+      ![Koordinatensystem ohne Zahlen, waagrecht x, senkrecht y. Der Punkt K liegt oben auf der y-Achse, der Punkt S rechts unten, noch oberhalb der x-Achse. K und S sind durch eine gerade Strecke verbunden. Dahinter ist ein Foto eingefügt, auf dem die Gondel einer Seilbahn vor einem verschneiten Berghang an dieser Strecke hängt.](fig:tragseil)
+    prompt: Bestimmen Sie den Steigungswinkel des Tragseils!
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [19..19.2]
+    solution: |
+      $\tan(\alpha) = \dfrac{750}{2\,160} \Rightarrow \alpha \approx 19,15°$ bzw. $\alpha \approx 0,3342$ rad
+
+      *Lösungsintervall: $[19°;\ 19,2°]$ bzw. $[0,33\ \text{rad};\ 0,335\ \text{rad}]$*
+    topic: AG 4.1
+    suggested: [topic]
+  - id: a2
+    prompt: An welcher Stelle gleicher Seehöhe wie $S$ müsste die Talstation $S'$ stehen, wenn das Tragseil mit 100 % Steigung verlaufen soll? Geben Sie die Koordinaten von $S'$ an!
+    type: number
+    sentence: $S' = ($ __1__ $\mid$ __2__ $)$
+    correct: [750, 1350]
+    solution: $S' = (750 \mid 1\,350)$
+    topic: AG 4.1
+    suggested: [topic]
+  - id: b1
+    text: "Mit zunehmender Höhe nimmt der Luftdruck exponentiell ab. Dabei gilt für die Höhe $h$ (gemessen in m über dem Meeresspiegel) und den Luftdruck $p$ (gemessen in mbar) näherungsweise der folgende funktionale Zusammenhang: $p(h) = 1\\,013,25 \\cdot e^{-0,000118 \\cdot h}$."
+    prompt: Berechnen Sie die prozentuelle Druckabnahme auf der Fahrt von der Schönbergalm (Seehöhe $1\,350$ m) bis zur Bergstation Krippenstein (Seehöhe $2\,100$ m)!
+    type: number
+    sentence: __1__ %
+    correct: [8.4..8.5 or -8.5..-8.4]
+    solution: |
+      $\dfrac{p(1\,350) - p(2\,100)}{p(1\,350)} \approx 0,085 = 8,5\ \%$
+
+      *Lösungsintervall: $[0,084;\ 0,085]$ bzw. [8,4 %; 8,5 %]*
+      *Lösungen aus dem Intervall $[-0,085;\ -0,084]$ bzw. [–8,5 %; –8,4 %] sind ebenso als richtig zu werten.*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - Die prozentuelle Druckabnahme pro Höhenmeter ist konstant.
+      - Bei einer Verdopplung der Höhe halbiert sich der Luftdruck.
+      - Die absolute Druckabnahme pro Höhenmeter ist konstant.
+      - Der zur Funktion $p$ gehörige Graph ist streng monoton fallend.
+      - Der zur Funktion $p$ gehörige Graph nähert sich asymptotisch der waagrechten Achse.
+    correct: [1, 4, 5]
+    topic: FA 5.4
+    suggested: [topic]

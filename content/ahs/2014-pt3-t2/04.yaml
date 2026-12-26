@@ -1,0 +1,48 @@
+title: Atmung
+text: |
+  Beim Ein- bzw. Ausatmen wird Luft in unsere Lungen gesaugt bzw. wieder aus ihnen herausgepresst. Ein Atemzyklus erstreckt sich über den gesamten Vorgang des einmaligen Einatmens und anschließenden Ausatmens. Während des Atemvorganges lässt sich das bewegte Luftvolumen messen. Der Luftstrom wird in Litern pro Sekunde angegeben.
+  Der Luftstrom $L(t)$ kann in Abhängigkeit von der Zeit $t$ ($t$ in Sekunden) näherungsweise durch die Sinusfunktion $L$ beschrieben werden. Ein Atemzyklus beginnt zum Zeitpunkt $t = 0$ mit dem Einatmen.
+  Nach einer Messung kann der Atemvorgang einer bestimmten Person modellhaft durch folgende Sinusfunktion beschrieben werden:
+
+  $L(t) = 0,6 \cdot \sin\left(\dfrac{\pi}{2} \cdot t\right)$
+items:
+  - id: a1
+    prompt: Ermitteln Sie die Periodenlänge der gegebenen Funktion $L$!
+    type: number
+    sentence: Die Periodenlänge beträgt __1__ Sekunden.
+    correct: [4]
+    solution: |
+      Die Periodenlänge beträgt 4 Sekunden.
+
+      *Es genügt die Angabe des gesuchten Wertes, eine Rechnung oder Zeichnung ist nicht erforderlich.*
+    topic: FA 6.4
+    suggested: [topic]
+  - id: a2
+    prompt: Erklären Sie die Bedeutung der Periodenlänge in Bezug auf den Atemvorgang!
+    type: self_assessed
+    solution: |
+      Die Periodenlänge gibt die Zeitdauer eines Atemzyklus (= einmal Einatmen und einmal Ausatmen) an.
+
+      *Zulässig sind auch andere sinngemäß richtige Antworten, die auf den Atemvorgang konkret Bezug nehmen. Ohne konkreten Bezug zum gegebenen Kontext ist die Antwort nicht als korrekt zu werten.*
+    topic: FA 6.4
+    suggested: [topic]
+  - id: b1
+    prompt: Berechnen Sie $\displaystyle\int_0^2 L(t)\,\mathrm{d}t$ und runden Sie das Ergebnis auf zwei Nachkommastellen!
+    type: number
+    sentence: $\displaystyle\int_0^2 L(t)\,\mathrm{d}t \approx$ __1__
+    correct: [0.76..0.8]
+    solution: |
+      $\displaystyle\int_0^2 L(t)\,\mathrm{d}t = \int_0^2 0,6 \cdot \sin\left(\dfrac{\pi}{2} \cdot t\right)\mathrm{d}t = \left.\left(-0,6 \cdot \dfrac{2}{\pi} \cdot \cos\left(\dfrac{\pi}{2} \cdot t\right)\right)\right|_0^2 \approx 0,76$
+
+      *Toleranzintervall: $[0,76;\ 0,80]$. Die Einheit muss beim Ergebnis nicht zwingend angeführt werden.*
+    topic: AN 4.2
+    suggested: [topic]
+  - id: b2
+    prompt: Beschreiben Sie für das in Diskussion stehende Problem, was mit dem oben stehenden mathematischen Ausdruck berechnet wird!
+    type: self_assessed
+    solution: |
+      Durch das bestimmte Integral wird das gesamte Luftvolumen (in Litern) berechnet, das während des Einatmens (in den ersten beiden Sekunden) in die Lunge strömt.
+
+      *Zulässig sind auch andere sinngemäß richtige Antworten, die auf den Atemvorgang konkret Bezug nehmen.*
+    topic: AN 4.3
+    suggested: [topic]

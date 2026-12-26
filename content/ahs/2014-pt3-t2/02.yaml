@@ -1,0 +1,128 @@
+title: CO₂-Gehalt der Atmosphäre
+text: |
+  Die Atmosphäre besteht zu ca. 78 % aus Stickstoff und zu ca. 21 % aus Sauerstoff. Kohlendioxid (CO₂) ist nur in Spuren vorhanden. Dennoch ist CO₂ zusammen mit Wasserdampf der Hauptverursacher des natürlichen Treibhauseffektes. Seit 250 Jahren ist der CO₂-Gehalt der Atmosphäre massiv gestiegen (siehe Abb. 1). Man vermutet, dass dadurch der Treibhauseffekt verstärkt wird.
+
+  ![Liniendiagramm „Kohlendioxid“, waagrecht die Jahre von 1750 bis 2000, senkrecht ppm von 260 bis 360. Die Linie verläuft ungefähr durch (1765|279), (1800|281), (1850|288), (1900|297), (1910|300), (1950|311), (1965|318) und endet kurz vor 1990 bei 351.](fig:kohlendioxid)
+  *Abb. 1: Aufzeichnungen der mittleren CO₂-Konzentration in der Atmosphäre von 1760 bis 1980*
+
+  ![Diagramm „Sauerstoffanteil der Erdatmosphäre im Verlauf der letzten 1000 Mio. Jahre“, waagrecht Millionen Jahre vor heute von 1000 links bis 0 rechts, senkrecht Sauerstoff in Vol. % von 0 bis 40. Die Linie verläuft ungefähr durch (1000|3), (800|3), (650|3), (600|6), (500|14), (400|18), (340|20), (280|35), (250|15), (200|21), (150|24), (110|24), (65|28), (10|20,5) und (0|21). Eine strichlierte waagrechte Linie liegt in der Höhe 21.](fig:sauerstoff)
+  *Abb. 2: Darstellung des Sauerstoffgehaltes in der Atmosphäre im Verlauf der letzten Milliarden Jahre*
+figures:
+  kohlendioxid: {page: 6, box: [170, 218, 446, 388]}
+  sauerstoff: {page: 6, box: [174, 422, 445, 622], trim: false}
+items:
+  - id: a1
+    prompt: Stellen Sie ein exponentielles Wachstumsgesetz der Form $K(t) = K_0 \cdot a^t$ auf, das die CO₂-Konzentration $K$ in Abhängigkeit von der Zeit $t$ in der Atmosphäre wiedergibt! Dabei gibt $t$ die seit 1950 vergangene Zeit in Jahren an; $K$ wird in ppm und $t$ in Jahren gemessen. Lesen Sie zur Bestimmung der Parameter $K_0$ und $a$ die auf Zehner gerundeten Konzentrationen der Jahre 1950 und 1980 (Endpunkt der Aufzeichnungen) aus der entsprechenden Grafik ab!
+    type: self_assessed
+    solution: |
+      $K(t) = 310 \cdot \left(\sqrt[30]{\dfrac{350}{310}}\right)^t$
+
+      *oder:*
+
+      $K(t) = 310 \cdot 1,004^t$
+
+      *Toleranzintervall für $a$: $[1,004;\ 1,0041]$*
+    topic: FA 5.1
+    suggested: [topic]
+  - id: a2
+    prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die CO₂-Konzentration steigt im beobachteten Zeitraum um ca. 0,4 % pro Jahr.
+      - Die CO₂-Konzentration steigt im beobachteten Zeitraum um ca. 4 ppm pro Jahr.
+      - Wäre der Wert von $a$ (bei gleichbleibendem Wert von $K_0$) doppelt so groß, so wäre auch der jährliche prozentuelle Zuwachs doppelt so groß.
+      - Für das Jahr 2010 werden nach diesem Wachstumsgesetz ca. 395 ppm prognostiziert.
+      - Wäre der Wert von $K_0$ (bei gleichbleibendem Wert von $a$) doppelt so groß, so wäre auch die Verdopplungszeit doppelt so groß.
+    correct: [1, 4]
+    topic: FA 5.3
+    suggested: [topic]
+  - id: b1
+    text: Von 1800 bis 1900 ist der CO₂-Gehalt der Atmosphäre annähernd linear gewachsen.
+    prompt: Stellen Sie einen funktionalen Zusammenhang $K(t)$ zwischen der CO₂-Konzentration $K$ (gemessen in ppm) und der Zeit $t$ (gemessen in Jahren) auf! Dabei gibt $t$ die seit 1800 vergangene Zeit in Jahren an. Lesen Sie die auf Zehner gerundeten notwendigen Daten aus der Grafik ab!
+    type: self_assessed
+    solution: |
+      1800: 280 ppm
+      1900: 300 ppm
+
+      $K(t) = k \cdot t + d$
+      $300 = k \cdot 100 + 280 \Rightarrow k = 0,2$
+
+      $K(t) = 0,2 \cdot t + 280$
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    prompt: Weisen Sie nach, dass der im Jahr 2010 tatsächlich gemessene CO₂-Wert von 390 ppm nicht das Ergebnis einer linearen Zunahme der historischen CO₂-Werte sein kann!
+    type: self_assessed
+    solution: $K(210) = 322$ ppm $\neq 390$ ppm
+    topic: FA 2.5
+    suggested: [topic]
+  - id: c1
+    text: Der Sauerstoffgehalt der Atmosphäre ist in den letzten $1\,000$ Mio. Jahren massiven Schwankungen unterworfen gewesen. Von 300 Mio. Jahren vor unserer Zeit bis 250 Mio. Jahren vor unserer Zeit hat der Sauerstoffgehalt annähernd linear abgenommen (siehe Abb. 2).
+    prompt: Berechnen Sie den Ausdruck $\dfrac{35 - 15}{300 - 250}$ und deuten Sie das Ergebnis in diesem Zusammenhang!
+    type: self_assessed
+    solution: |
+      Der Ausdruck besagt, dass im angegebenen Zeitraum der Sauerstoffgehalt um 0,4 Prozentpunkte pro 1 Million Jahre abnimmt.
+
+      *Der Punkt ist für die richtige Lösung und eine (sinngemäß) korrekte Deutung zu geben.*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: c2
+    prompt: Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - In den letzten $1\,000$ Mio. Jahren war der Sauerstoffgehalt der Atmosphäre meistens niedriger als heute.
+      - Vor 250 Mio. Jahren war der Sauerstoffgehalt am absolut geringsten.
+      - In den letzten 600 Mio. Jahren ist der Sauerstoffgehalt der Atmosphäre nie unter 5 Volumsprozent gefallen.
+      - Vor 200 Mio. Jahren war der Sauerstoffgehalt der Atmosphäre etwa so groß wie heute.
+      - Vor 900 Mio. Jahren lag der Sauerstoffgehalt der Atmosphäre um 15 Volumsprozent niedriger als heute.
+    correct: [1, 3, 4]
+    topic: FA 1.4
+    suggested: [topic]
+  - id: d1
+    text: Die Funktionsgleichung $y(t) = 0,000128 \cdot t^3 + 0,01344 \cdot t^2 + 0,2304 \cdot t$ beschreibt die absoluten Schwankungen des Sauerstoffgehalts bezogen auf den heutigen Wert $y(0) = 0$ in der Atmosphäre in den letzten 100 Mio. Jahren. Dabei wird $t$ in Mio. Jahren und $y$ in Volumsprozent angegeben.
+    prompt: Berechnen Sie, wann in diesem Zeitraum ein lokales Maximum des Sauerstoffgehaltes aufgetreten ist!
+    type: number
+    sentence: vor __1__ Mio. Jahren
+    correct: [60 or -60]
+    solution: |
+      $y'(t) = 0,000384t^2 + 0,02688t + 0,2304$
+      $y''(t) = 0,000768t + 0,02688$
+
+      $y'(t) = 0 \Rightarrow t_1 = -60,\ t_2 = -10$
+      $y''(-10) > 0 \Rightarrow$ Minimum
+      $y''(-60) < 0 \Rightarrow$ Maximum bei –60 Mio. Jahren
+      Vor 60 Millionen Jahren ist ein lokales Maximum des Sauerstoffgehaltes aufgetreten.
+
+      *Es genügt, als Lösung –60 Mio. Jahre anzugeben.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: d2
+    prompt: Weisen Sie nach, dass es sich wirklich um ein lokales Maximum handelt!
+    type: self_assessed
+    solution: |
+      $y''(t) = 0,000768t + 0,02688$
+      $y''(-60) < 0 \Rightarrow$ Maximum bei –60 Mio. Jahren
+
+      Alternative Möglichkeiten des Maximumnachweises:
+
+      Es wird nachgewiesen, dass die Ableitungsfunktion $y'(x)$ links vom lokalen Maximum positiv ist und dass sie rechts vom lokalen Maximum negativ ist.
+
+      *oder:*
+
+      Es wird nachgewiesen, dass gilt: $y(-60 - a) < y(-60)$ und $y(-60 + a) < y(-60)$ für eine reelle Zahl $a$.
+
+      *oder:*
+
+      Es wird argumentiert, dass bei einer Polynomfunktion dritten Grades mit positiven Koeffizienten die kleinere Nullstelle der ersten Ableitung eine lokale Maximumstelle ist.
+
+      *oder:*
+
+      Weil $y(-60) > y(-10)$ und $y$ ein Polynom 3. Grades ist, muss das lokale Maximum bei $t = -60$ liegen.
+
+      *oder:*
+
+      Es gilt: $\displaystyle\lim_{t \to -\infty} y(t) = -\infty$; $\displaystyle\lim_{t \to \infty} y(t) = \infty$; $y(-60) \approx 6,91$; $y(-10) \approx -1,09$.
+      Deshalb ist bei $t = -60$ ein lokales Maximum des Sauerstoffgehaltes.
+    topic: AN 3.3
+    suggested: [topic]

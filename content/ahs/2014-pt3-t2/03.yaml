@@ -1,0 +1,135 @@
+title: Verkehrsunfälle
+text: |
+  Die Verkehrsunfallstatistik in Österreich umfasst grundsätzlich alle Unfälle, die sich auf Österreichs Straßen mit öffentlichem Verkehr ereignen und bei denen Personen verletzt oder getötet werden.
+
+  Die bei Straßenverkehrsunfällen Verletzten und Getöteten werden unter dem Begriff *Verunglückte* zusammengefasst.
+
+  Einige der erhobenen Daten werden nachstehend in einer Tabelle und in zwei Grafiken angeführt.
+
+  | Jahr | Anzahl der Verkehrsunfälle mit Personenschaden | Kraftfahrzeugbestand zu Jahresende |
+  |:---:|:---:|:---:|
+  | 1961 | $42\,653$ | $1\,426\,043$ |
+  | 1971 | $52\,763$ | $2\,336\,520$ |
+  | 1981 | $46\,690$ | $3\,494\,065$ |
+  | 1991 | $46\,013$ | $4\,341\,042$ |
+  | 2001 | $43\,073$ | $5\,684\,244$ |
+  | 2011 | $35\,129$ | $6\,195\,207$ |
+
+  ![Liniendiagramm „Anzahl der bei Verkehrsunfällen Getöteten“, waagrecht das Jahr, senkrecht die Anzahl von 0 bis 3000. 1961: 1640, 1971: 2782, 1981: 1898, 1991: 1551, 2001: 958, 2011: 523.](fig:getoetete)
+
+  ![Säulendiagramm „Prozentueller Anteil der Getöteten an der Gesamtzahl der bei Verkehrsunfällen verunglückten Personen“, waagrecht das Jahr, senkrecht der Anteil in Prozent von 0 bis 4. 1961: 2,8, 1971: 3,7, 1981: 3,0, 1991: 2,5, 2001: 1,7, 2011: 1,1.](fig:anteil)
+
+  *Quelle: Statistik Austria*
+figures:
+  getoetete: {page: 8, box: [126, 428, 490, 616]}
+  anteil: {page: 8, box: [126, 620, 495, 800]}
+items:
+  - id: a1
+    prompt: Entnehmen Sie der entsprechenden Grafik, in welchem Zeitintervall die absolute und die relative Abnahme (in Prozent) der bei Verkehrsunfällen getöteten Personen jeweils am größten waren, und geben Sie die entsprechenden Werte an!
+    type: number
+    sentence: |
+      größte absolute Abnahme: von __1__ bis __2__, Wert: __3__
+      größte relative Abnahme: von __4__ bis __5__, Wert: __6__ %
+    correct: [1971, 1981, 884 or -884, 2001, 2011, 45..46 or -46..-45]
+    solution: |
+      Die größte absolute Abnahme fand im Zeitintervall von 1971 bis 1981 statt (–884), die größte relative Abnahme war in den Jahren von 2001 bis 2011 (–0,454 bzw. –45,4 %).
+
+      *Toleranzintervall für relative Abnahme: $[-0,46;\ -0,45]$ bzw. [–46 %; –45 %]; die Vorzeichen müssen nicht angegeben sein.*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: a2
+    text: Im vorliegenden Fall fand die größte relative Abnahme der Anzahl der bei Verkehrsunfällen Getöteten in einem anderen Zeitintervall statt als die größte absolute Abnahme.
+    prompt: Geben Sie eine mathematische Begründung an, warum die größte relative Abnahme und die größte absolute Abnahme einer Größe oder eines Prozesses nicht im gleichen Zeitintervall stattfinden müssen!
+    type: self_assessed
+    solution: |
+      Da für die Berechnung der relativen Abnahme einer Größe auch der Bezugswert entscheidend ist, müssen größte absolute Abnahme und größte relative Abnahme einer Größe oder eines Prozesses nicht im gleichen Zeitintervall stattfinden.
+
+      *Die Begründung kann auch anhand konkreter Zahlen erfolgen.*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: b1
+    text: Die Entwicklung des prozentuellen Anteils der Getöteten gemessen an der Gesamtzahl der bei Verkehrsunfällen verunglückten Personen kann für den Zeitraum von Beginn des Jahres 1971 bis Ende 2011 durch eine lineare Funktion $f$ angenähert werden, wobei die Variable $t$ die Anzahl der seit Ende 1970 vergangenen Jahre bezeichnet.
+    prompt: Ermitteln Sie eine Gleichung dieser Funktion $f$ auf Basis der Daten aus der entsprechenden Grafik im Zeitraum von Beginn des Jahres 1971 bis Ende 2011!
+    type: self_assessed
+    solution: |
+      $f(t) = -0,065t + 3,7$
+
+      *Der Punkt kann auch vergeben werden, wenn eine andere Variable als $t$ verwendet wird.*
+      *Toleranzintervall für den ersten Parameter: $[-0,08;\ -0,05]$*
+    topic: FA 2.2
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie den theoretisch größtmöglichen Zeitraum an, für den diese Funktion $f$ ein unter der Annahme eines gleichbleibenden Trends geeignetes Modell darstellt!
+    type: number
+    sentence: "Zeitraum in Jahren (oder Jahr, bis zu dem $f$ geeignet ist): __1__"
+    correct: [51..70 or 2022..2042]
+    solution: |
+      Diese Funktion kann höchstens 57 Jahre, also bis zum Beginn des Jahres 2028, zur Modellbildung herangezogen werden.
+
+      *Es genügt die Angabe der entsprechenden Zeitspanne und/oder des entsprechenden Jahres.*
+      *Toleranzintervalle: [51 Jahre; 70 Jahre], $[2022;\ 2042]$*
+    topic: FA 2.5
+    suggested: [topic]
+  - id: c1
+    text: Im Jahr 1976 wurde in Österreich die Gurtenpflicht eingeführt. Seit diesem Zeitpunkt ist man dazu verpflichtet, auf den vorderen Sitzen eines PKW oder Kombis den Sicherheitsgurt anzulegen. Durch die Einführung der Gurtenpflicht kam es zu einer deutlichen Abschwächung der Unfallfolgen.
+    prompt: Berechnen Sie auf Basis der Tabellenwerte für die Jahre 1971 und 1981 die durchschnittliche jährliche Abnahme der Anzahl der Unfälle mit Personenschaden!
+    type: number
+    sentence: __1__ Unfälle pro Jahr
+    correct: [600..610]
+    solution: |
+      Die Anzahl der Unfälle mit Personenschäden nahm durchschnittlich um 607,3 pro Jahr ab.
+
+      *Toleranzintervall: $[600;\ 610]$*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: c2
+    text: Ein „Gurtenmuffel“ behauptet, dass es auch schon vor der Einführung der Gurtenpflicht im Zeitraum zwischen 1961 und 1971 zu einer relativen Abnahme der Verkehrsunfälle mit Personenschaden kam.
+    prompt: Ermitteln Sie mithilfe des vorhandenen Datenmaterials Zahlen, die seine Aussage untermauern, und präzisieren Sie diese Aussage!
+    type: self_assessed
+    solution: |
+      Anzahl der Unfälle mit Personenschaden pro tausend KFZ:
+
+      - 1961: 30 (berechneter Wert liegt bei ≈ 29,9)
+      - 1971: 23 (berechneter Wert liegt bei ≈ 22,5)
+
+      Bezogen auf die Anzahl der zugelassenen KFZ hat die Anzahl der Unfälle mit Personenschaden also tatsächlich abgenommen.
+
+      *Die Aussage kann auch anhand der relativen Werte präzisiert werden.*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die nachstehende Tabelle enthält Daten über Verunglückte im Jahr 2011.
+
+      | Verkehrsart | Anzahl der Verletzten | Anzahl der Getöteten |
+      |:---|:---:|:---:|
+      | einspuriges KFZ | $8\,605$ | 85 |
+      | PKW | $24\,853$ | 290 |
+      | sonstige | $11\,567$ | 148 |
+
+      Jemand ist im Jahr 2011 bei einem Verkehrsunfall verunglückt.
+    prompt: Geben Sie die relative Häufigkeit als Schätzwert der Wahrscheinlichkeit, dass diese Person mit einem einspurigen KFZ oder einem PKW unterwegs war und den Unfall nicht überlebt hat, an!
+    type: number
+    sentence: __1__
+    correct: [0.008..0.0083]
+    solution: |
+      | Verkehrsart | Anzahl der Verletzten | Anzahl der Getöteten | Summe |
+      |:---|:---:|:---:|:---:|
+      | einspuriges KFZ | $8\,605$ | 85 | $8\,690$ |
+      | PKW | $24\,853$ | 290 | $25\,143$ |
+      | sonstige | $11\,567$ | 148 | $11\,715$ |
+      | **Summe** | $45\,025$ | 523 | $45\,548$ |
+
+      $\dfrac{(85 + 290)}{45\,548} \approx 0,008$
+
+      Die gesuchte Wahrscheinlichkeit beträgt ca. 0,8 %.
+
+      *Toleranzintervall: $[0,008;\ 0,0083]$ bzw. [0,8 %; 0,83 %]*
+    topic: WS 2.2
+    suggested: [topic]
+  - id: d2
+    prompt: Interpretieren Sie die mit $\dfrac{24\,853}{25\,143} \approx 0,99$ angegebene Wahrscheinlichkeit im vorliegenden Zusammenhang!
+    type: self_assessed
+    solution: Die Wahrscheinlichkeit, den Unfall zu überleben, wenn man mit einem PKW verunglückt, beträgt 99 %.
+    topic: WS 2.2
+    suggested: [topic]
