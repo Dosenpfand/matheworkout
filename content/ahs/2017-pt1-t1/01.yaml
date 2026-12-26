@@ -1,0 +1,17 @@
+title: Ganze Zahlen
+text: Es sei $a$ eine positive ganze Zahl.
+items:
+  - prompt: |
+      Welche der nachstehenden Ausdrücke ergeben für $a \in \mathbb{Z}^+$ stets eine ganze Zahl?
+      Kreuzen Sie die beiden zutreffenden Ausdrücke an!
+    type: choice
+    pick: 2
+    options:
+      - $a^{-1}$
+      - $a^2$
+      - $a^{\frac{1}{2}}$
+      - $3 \cdot a$
+      - $\dfrac{a}{2}$
+    correct: [2, 4]
+    topic: AG 1.1
+    suggested: [topic]

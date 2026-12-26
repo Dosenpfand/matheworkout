@@ -1,0 +1,24 @@
+title: Differenzengleichung
+text: |
+  Die nachstehende Tabelle enthält Werte einer Größe zum Zeitpunkt $n$ ($n \in \mathbb{N}$).
+
+  | $n$ | $x_n$ |
+  |:---:|:---:|
+  | 0 | 10 |
+  | 1 | 21 |
+  | 2 | 43 |
+  | 3 | 87 |
+
+  Die zeitliche Entwicklung dieser Größe kann durch eine Differenzengleichung der Form $x_{n+1} = a \cdot x_n + b$ beschrieben werden.
+items:
+  - prompt: Geben Sie die Werte der (reellen) Parameter $a$ und $b$ so an, dass damit das in der Tabelle angegebene zeitliche Verhalten beschrieben wird!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [2, 1]
+    solution: |
+      $a = 2$
+      $b = 1$
+    topic: AN 1.4
+    suggested: [topic]

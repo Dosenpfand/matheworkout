@@ -1,0 +1,16 @@
+title: Zylindervolumen
+text: |
+  Bei einem Drehzylinder wird der Radius des Grundkreises mit $r$ und die Höhe des Zylinders mit $h$ bezeichnet. Ist die Höhe des Zylinders konstant, dann beschreibt die Funktion $V$ mit $V(r) = r^2 \cdot \pi \cdot h$ die Abhängigkeit des Zylindervolumens vom Radius.
+figures:
+  achsen: {page: 11, box: [170, 278, 455, 615]}
+  loesung: {from: LO, page: 8, box: [170, 158, 455, 495]}
+items:
+  - prompt: |
+      Im nachstehenden Koordinatensystem ist der Punkt $P = (r_1 \mid V(r_1))$ eingezeichnet. Ergänzen Sie in diesem Koordinatensystem den Punkt $Q = (3 \cdot r_1 \mid V(3 \cdot r_1))$!
+
+      ![Koordinatensystem mit Gitter, waagrecht r, senkrecht V(r). Die waagrechte Achse reicht über neun Kästchen, die senkrechte über zwölf Kästchen. Der Punkt P liegt zwei Kästchen rechts und ein Kästchen oberhalb des Ursprungs; dort sind r₁ und V(r₁) an den Achsen beschriftet.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Zusätzlich zu P ist der Punkt Q eingezeichnet. Er liegt sechs Kästchen rechts und neun Kästchen oberhalb des Ursprungs.](fig:loesung)
+    topic: FA 3.2
+    suggested: [topic]

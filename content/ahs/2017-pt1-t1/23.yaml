@@ -1,0 +1,20 @@
+title: Grafische Deutung
+text: |
+  In nachstehender Abbildung ist die Dichtefunktion $f$ der approximierenden Normalverteilung einer binomialverteilten Zufallsvariablen $X$ dargestellt.
+
+  ![Glockenförmiger Graph der Dichtefunktion f, waagrechte Achse x mit Beschriftung von 50 bis 94 in Zweierschritten. Der höchste Punkt des Graphen liegt bei x = 70. Bei x = 64 verläuft eine senkrechte Strecke von der x-Achse bis zum Graphen. Die Fläche zwischen dem Graphen und der x-Achse ist rechts von dieser Strecke grau markiert.](fig:dichte)
+figures:
+  dichte: {page: 27, box: [115, 180, 512, 352]}
+items:
+  - prompt: Deuten Sie den Flächeninhalt der grau markierten Fläche im Hinblick auf die Berechnung einer Wahrscheinlichkeit!
+    type: self_assessed
+    solution: |
+      $P(X \geq 64)$
+
+      *oder:*
+
+      Der Flächeninhalt der dargestellten Fläche beschreibt die Wahrscheinlichkeit, dass die Zufallsvariable $X$ mindestens den Wert 64 annimmt.
+
+      *Auch die Deutungen $P(X > 64)$ bzw. $P(X \geq 65)$ oder $P(64 \leq X \leq b)$ mit $b \geq 85$ sind als richtig zu werten.*
+    topic: WS 3.4
+    suggested: [topic]

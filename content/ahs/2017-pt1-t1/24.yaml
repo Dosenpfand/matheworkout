@@ -1,0 +1,20 @@
+title: Wahlprognose
+text: |
+  Um den Stimmenanteil einer bestimmten Partei $A$ in der Grundgesamtheit zu schätzen, wird eine zufällig aus allen Wahlberechtigten ausgewählte Personengruppe befragt.
+
+  Die Umfrage ergibt für den Stimmenanteil ein 95-%-Konfidenzintervall von [9,8 %; 12,2 %].
+items:
+  - prompt: |
+      Welche der folgenden Aussagen sind in diesem Zusammenhang auf jeden Fall korrekt?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Wahrscheinlichkeit, dass eine zufällig ausgewählte wahlberechtigte Person die Partei $A$ wählt, liegt sicher zwischen 9,8 % und 12,2 %.
+      - Ein anhand der erhobenen Daten ermitteltes 90-%-Konfidenzintervall hätte eine geringere Intervallbreite.
+      - Unter der Voraussetzung, dass der Anteil der Partei-$A$-Wähler/innen in der Stichprobe gleich bleibt, würde eine Vergrößerung der Stichprobe zu einer Verkleinerung des 95-%-Konfidenzintervalls führen.
+      - 95 von 100 Personen geben an, die Partei $A$ mit einer Wahrscheinlichkeit von 11 % zu wählen.
+      - Die Wahrscheinlichkeit, dass die Partei $A$ einen Stimmenanteil von mehr als 12,2 % erhält, beträgt 5 %.
+    correct: [2, 3]
+    topic: WS 4.1
+    suggested: [topic]

@@ -1,0 +1,22 @@
+title: Koordinaten eines Punktes
+text: |
+  In der unten stehenden Abbildung ist der Punkt $P = (-3 \mid -2)$ dargestellt.
+
+  Die Lage des Punktes $P$ kann auch durch die Angabe des Abstands $r = \overline{OP}$ und die Größe des Winkels $\varphi$ eindeutig festgelegt werden.
+
+  ![Koordinatensystem mit Ursprung O und dem Punkt P im dritten Quadranten (links unten). Die Strecke OP ist mit r beschriftet. Der Winkel φ ist grau markiert und wird von der positiven x-Achse gegen den Uhrzeigersinn bis zur Strecke OP gemessen.](fig:winkel)
+figures:
+  winkel: {page: 10, box: [205, 208, 415, 420]}
+items:
+  - prompt: Berechnen Sie die Größe des Winkels $\varphi$!
+    type: number
+    sentence: $\varphi =$ __1__ °
+    correct: [213..214]
+    solution: |
+      Mögliche Berechnung:
+      $\tan(\varphi - 180°) = \dfrac{2}{3} \Rightarrow \varphi \approx 213,69°$
+
+      *Toleranzintervall: [213°; 214°]*
+      *Eine korrekte Angabe der Lösung in einer anderen Einheit ist ebenfalls als richtig zu werten.*
+    topic: AG 4.2
+    suggested: [topic]

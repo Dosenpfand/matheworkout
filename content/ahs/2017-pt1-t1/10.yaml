@@ -1,0 +1,25 @@
+title: Lineare Funktionen
+text: Gegeben sind die Graphen von vier verschiedenen linearen Funktionen $f$ mit $f(x) = k \cdot x + d$, wobei $k, d \in \mathbb{R}$.
+figures:
+  graph-1: {page: 14, box: [105, 264, 256, 399]}
+  graph-2: {page: 14, box: [105, 403, 256, 538]}
+  graph-3: {page: 14, box: [105, 542, 256, 677]}
+  graph-4: {page: 14, box: [105, 681, 256, 816]}
+items:
+  - prompt: Ordnen Sie den vier Graphen jeweils die entsprechende Aussage über die Parameter $k$ und $d$ (aus A bis F) zu!
+    type: match
+    rows:
+      - "![Gerade durch die Punkte (−2|−2,5), (0|−2) und (2|−1,5).](fig:graph-1)"
+      - "![Gerade durch die Punkte (−1|2,5), (0|1) und (2|−2).](fig:graph-2)"
+      - "![Gerade durch die Punkte (−3|2), (0|2) und (2|2).](fig:graph-3)"
+      - "![Gerade durch die Punkte (−2,5|0), (0|−1) und (2,5|−2).](fig:graph-4)"
+    options:
+      - $k = 0,\ d < 0$
+      - $k > 0,\ d > 0$
+      - $k = 0,\ d > 0$
+      - $k < 0,\ d < 0$
+      - $k > 0,\ d < 0$
+      - $k < 0,\ d > 0$
+    correct: [E, F, C, D]
+    topic: FA 2.3
+    suggested: [topic]

@@ -1,0 +1,18 @@
+title: Alarmanlagen
+text: |
+  Eine bestimmte Alarmanlage löst jeweils mit der Wahrscheinlichkeit 0,9 im Einbruchsfall Alarm aus.
+  Eine Familie lässt zwei dieser Anlagen in ihr Haus so einbauen, dass sie unabhängig voneinander Alarm auslösen.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit, dass im Einbruchsfall mindestens eine der beiden Anlagen Alarm auslöst!
+    type: number
+    sentence: __1__
+    correct: [0.99]
+    solution: |
+      Mögliche Berechnung:
+      $1 - 0,1^2 = 0,99$
+
+      Die Wahrscheinlichkeit, dass im Einbruchsfall mindestens eine der beiden Anlagen Alarm auslöst, liegt bei 0,99.
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic]

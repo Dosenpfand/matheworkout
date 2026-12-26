@@ -1,0 +1,12 @@
+title: Negative Funktionswerte
+text: Gegeben ist die Gleichung einer reellen Funktion $f$ mit $f(x) = x^2 - x - 6$. Einen Funktionswert $f(x)$ nennt man negativ, wenn $f(x) < 0$ gilt.
+items:
+  - prompt: Bestimmen Sie alle $x \in \mathbb{R}$, deren zugehöriger Funktionswert $f(x)$ negativ ist!
+    type: self_assessed
+    solution: |
+      Für alle $x \in (-2;\ 3)$ gilt:
+      $f(x) < 0$
+
+      *Andere korrekte Schreibweisen der Lösungsmenge oder eine korrekte verbale oder grafische Beschreibung der Lösungsmenge, aus der klar hervorgeht, dass die Endpunkte $-2$ und $3$ nicht inkludiert sind, sind ebenfalls als richtig zu werten.*
+    topic: FA 4.3
+    suggested: [topic]

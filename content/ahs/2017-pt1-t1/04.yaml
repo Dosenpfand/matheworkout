@@ -1,0 +1,23 @@
+title: Quader mit quadratischer Grundfläche
+text: |
+  Die nachstehende Abbildung zeigt einen Quader, dessen quadratische Grundfläche in der $xy$-Ebene liegt. Die Länge einer Grundkante beträgt 5 Längeneinheiten, die Körperhöhe beträgt 10 Längeneinheiten. Der Eckpunkt $D$ liegt im Koordinatenursprung, der Eckpunkt $C$ liegt auf der positiven $y$-Achse.
+
+  Der Eckpunkt $E$ hat somit die Koordinaten $E = (5 \mid 0 \mid 10)$.
+
+  ![Schrägbild des Quaders ABCDEFGH im räumlichen Koordinatensystem. Die Grundfläche ist das Quadrat ABCD: D liegt im Ursprung, A auf der positiven x-Achse, C auf der positiven y-Achse, B gegenüber von D. Die Deckfläche ist EFGH: E liegt über A, F über B, G über C und H über D auf der z-Achse.](fig:quader)
+figures:
+  quader: {page: 8, box: [215, 245, 395, 482]}
+items:
+  - prompt: Geben Sie die Koordinaten (Komponenten) des Vektors $\overrightarrow{HB}$ an!
+    type: number
+    sentence: |
+      erste Komponente: __1__
+      zweite Komponente: __2__
+      dritte Komponente: __3__
+    correct: [5, 5, -10]
+    solution: |
+      $\overrightarrow{HB} = \begin{pmatrix} 5 \\ 5 \\ -10 \end{pmatrix}$
+
+      *Andere Schreibweisen des Vektors sind ebenfalls als richtig zu werten.*
+    topic: AG 3.3
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Jugendgruppe
+text: Eine Jugendgruppe besteht aus 21 Jugendlichen. Für ein Spiel sollen Teams gebildet werden.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Der Binomialkoeffizient $\dbinom{21}{3}$ gibt an, __1__; sein Wert beträgt __2__.
+    options:
+      - - wie viele der 21 Jugendlichen in einem Team sind, wenn man drei gleich große Teams bildet
+        - wie viele verschiedene Möglichkeiten es gibt, aus den 21 Jugendlichen ein Dreierteam auszuwählen
+        - auf wie viele Arten drei unterschiedliche Aufgaben auf drei Mitglieder der Jugendgruppe aufgeteilt werden können
+      - - "7"
+        - $1\,330$
+        - $7\,980$
+    correct: [2, 2]
+    topic: WS 2.4
+    suggested: [topic]

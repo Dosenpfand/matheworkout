@@ -1,0 +1,20 @@
+title: Aussagen zu einer Zufallsvariablen
+text: |
+  Die Zufallsvariable $X$ kann nur die Werte 10, 20 und 30 annehmen. Die nachstehende Tabelle gibt die Wahrscheinlichkeitsverteilung von $X$ an, wobei $a$ und $b$ positive reelle Zahlen sind.
+
+  | $k$ | 10 | 20 | 30 |
+  |:---:|:---:|:---:|:---:|
+  | $P(X = k)$ | $a$ | $b$ | $a$ |
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Der Erwartungswert von $X$ ist 20.
+      - Die Standardabweichung von $X$ ist 20.
+      - $a + b = 1$
+      - $P(10 \leq X \leq 30) = 1$
+      - $P(X \leq 10) = P(X \geq 10)$
+    correct: [1, 4]
+    topic: WS 3.1
+    suggested: [topic]

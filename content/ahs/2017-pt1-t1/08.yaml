@@ -1,0 +1,18 @@
+title: Krümmungsverhalten einer Polynomfunktion
+text: Der Graph einer Polynomfunktion dritten Grades hat im Punkt $T = (-3 \mid 1)$ ein lokales Minimum, in $H = (-1 \mid 3)$ ein lokales Maximum und in $W = (-2 \mid 2)$ einen Wendepunkt.
+items:
+  - prompt: |
+      In welchem Intervall ist diese Funktion linksgekrümmt (positiv gekrümmt)?
+      Kreuzen Sie das zutreffende Intervall an!
+    type: choice
+    pick: 1
+    options:
+      - $(-\infty;\ 2)$
+      - $(-\infty;\ -2)$
+      - $(-3;\ -1)$
+      - $(-2;\ 2)$
+      - $(-2;\ \infty)$
+      - $(3;\ \infty)$
+    correct: [2]
+    topic: FA 1.5
+    suggested: [topic]

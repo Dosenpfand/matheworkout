@@ -1,0 +1,25 @@
+title: Tiefe eines Gerinnes
+text: |
+  Zur Vorbeugung vor Hochwässern wurde in einer Stadt ein Gerinne (Wasserlauf) angelegt.
+
+  Die Funktion $f$ beschreibt die Wassertiefe dieses Gerinnes bei einer Hochwasserentwicklung in Abhängigkeit von der Zeit $t$ an einer bestimmten Messstelle für das Zeitintervall $[0;\ 2]$.
+
+  Die Gleichung der Funktion $f$ lautet $f(t) = t^3 + 6 \cdot t^2 + 12 \cdot t + 8$ mit $t \in [0;\ 2]$.
+
+  Dabei wird $f(t)$ in dm und $t$ in Tagen gemessen.
+items:
+  - prompt: |
+      Geben Sie eine Gleichung der Funktion $g$ an, die die momentane Änderungsrate der Wassertiefe des Gerinnes (in dm pro Tag) in Abhängigkeit von der Zeit $t$ beschreibt!
+
+      $g(t) =$ ?
+    type: self_assessed
+    solution: |
+      $g(t) = 3 \cdot t^2 + 12 \cdot t + 12$
+
+      *oder:*
+
+      $g(t) = f'(t)$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AN 2.1
+    suggested: [topic]

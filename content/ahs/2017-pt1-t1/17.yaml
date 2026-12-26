@@ -1,0 +1,17 @@
+title: Grafisch differenzieren
+text: |
+  Gegeben ist der Graph einer Polynomfunktion dritten Grades $f$.
+
+  ![Graph von f im Koordinatensystem mit Gitter ohne Zahlen, abgelesen in Kästchen. An der x-Achse sind die Stellen x₁ = −7 und x₂ = 2 markiert. Der Graph verläuft durch (−7|−3), (−6|1,8), (−5|4,3), (−4|5), (−3|4,5), (−2|3,4), (−1|2,3), (0|1,8), (1|2,5) und (2|5).](fig:graph)
+figures:
+  graph: {page: 21, box: [158, 165, 462, 447]}
+  loesung: {from: LO, page: 18, box: [158, 162, 462, 443]}
+items:
+  - prompt: Skizzieren Sie in der gegebenen Grafik den Graphen der Ableitungsfunktion $f'$ im Intervall $[x_1;\ x_2]$ und markieren Sie gegebenenfalls die Nullstellen!
+    type: self_assessed
+    solution: |
+      ![Zusätzlich zu f ist der Graph von f′ zwischen x₁ und x₂ eingezeichnet: eine nach oben offene Parabel, die bei x₁ = −7 in der Höhe 6,3 beginnt, die x-Achse bei −4 und bei 0 schneidet, dazwischen ihren tiefsten Punkt bei (−2|−1,2) hat und bei x₂ = 2 in der Höhe 3,6 endet. Die beiden Nullstellen sind markiert.](fig:loesung)
+
+      *Der Graph der Funktion $f'$ muss erkennbar die Form einer nach oben offenen Parabel haben und die $x$-Achse an den beiden Stellen schneiden, bei denen die Funktion $f$ die Extremstellen hat. Der Graph einer entsprechenden Funktion $f'$, der über das Intervall $[x_1;\ x_2]$ hinaus gezeichnet ist, ist ebenfalls als richtig zu werten.*
+    topic: AN 3.2
+    suggested: [topic]

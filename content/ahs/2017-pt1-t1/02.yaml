@@ -1,0 +1,13 @@
+title: Kapital
+text: Ein Kapital $K$ wird 5 Jahre lang mit einem jährlichen Zinssatz von 1,2 % verzinst.
+items:
+  - prompt: |
+      Gegeben ist folgender Term:
+
+      $K \cdot 1,012^5 - K$
+
+      Geben Sie die Bedeutung dieses Terms im gegebenen Kontext an!
+    type: self_assessed
+    solution: Mithilfe dieses Terms kann der Kapitalzuwachs (die Summe der Zinsen) im Zeitraum von 5 Jahren berechnet werden.
+    topic: AG 2.1
+    suggested: [topic]

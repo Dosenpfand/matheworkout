@@ -1,0 +1,29 @@
+title: Leistungsverbesserung
+text: |
+  Drei Personen $A$, $B$ und $C$ absolvieren jeweils vor und nach einem Spezialtraining denselben Koordinationstest. In der nachstehenden Tabelle sind die dabei erreichten Punkte angeführt.
+
+  | | Person $A$ | Person $B$ | Person $C$ |
+  |:---|:---:|:---:|:---:|
+  | erreichte Punkte vor dem Spezialtraining | 5 | 15 | 20 |
+  | erreichte Punkte nach dem Spezialtraining | 8 | 19 | 35 |
+
+  Gute Leistungen sind durch hohe Punktezahlen gekennzeichnet. Wie aus der Tabelle ersichtlich ist, erreichen alle drei Personen nach dem Spezialtraining mehr Punkte als vorher.
+items:
+  - prompt: |
+      Wählen Sie aus den Personen $A$, $B$ und $C$ die beiden aus, die die nachstehenden Bedingungen erfüllen!
+
+      - Bei der ersten Person ist die absolute Änderung der Punktezahl größer als bei der zweiten.
+      - Bei der zweiten Person ist die relative Änderung der Punktezahl größer als bei der ersten Person.
+    type: gaps
+    sentence: |
+      erste Person: __1__
+      zweite Person: __2__
+    options:
+      - [Person $A$, Person $B$, Person $C$]
+      - [Person $A$, Person $B$, Person $C$]
+    correct: [2, 1]
+    solution: |
+      erste Person: Person $B$
+      zweite Person: Person $A$
+    topic: AN 1.1
+    suggested: [topic]

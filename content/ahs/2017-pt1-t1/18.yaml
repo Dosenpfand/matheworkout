@@ -1,0 +1,20 @@
+title: Wassermenge in einem Behälter
+text: |
+  In der nachstehenden Abbildung ist die momentane Änderungsrate $R$ der Wassermenge in einem Behälter (in m³/h) in Abhängigkeit von der Zeit $t$ dargestellt.
+
+  ![Graph von R, waagrecht t in h von 0 bis 8, senkrecht R(t) in m³/h von −1 bis 3. Der Graph ist eine Parabel durch die Punkte (0|3), (2|0), (4|−1), (6|0) und (8|3).](fig:graph)
+figures:
+  graph: {page: 22, box: [185, 185, 435, 343]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen über die Wassermenge im Behälter an!
+    type: choice
+    pick: 2
+    options:
+      - Zum Zeitpunkt $t = 6$ befindet sich weniger Wasser im Behälter als zum Zeitpunkt $t = 2$.
+      - Im Zeitintervall $(6;\ 8)$ nimmt die Wassermenge im Behälter zu.
+      - Zum Zeitpunkt $t = 2$ befindet sich kein Wasser im Behälter.
+      - Im Zeitintervall $(0;\ 2)$ nimmt die Wassermenge im Behälter ab.
+      - Zum Zeitpunkt $t = 4$ befindet sich am wenigsten Wasser im Behälter.
+    correct: [1, 2]
+    topic: AN 4.3
+    suggested: [topic]
