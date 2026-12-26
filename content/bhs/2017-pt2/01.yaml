@@ -1,0 +1,48 @@
+title: Wellness
+figures:
+  sanduhr: {page: 5, box: [505, 148, 565, 240]}
+  terrasse: {page: 5, box: [100, 333, 525, 556]}
+items:
+  - id: a1
+    text: |
+      In Saunen werden zur Zeitmessung meist Sanduhren verwendet.
+      Der Sand in einer solchen Sanduhr benötigt 15 Minuten, bis er von oben nach unten vollständig durchgerieselt ist. Pro Minute rieseln 4 Gramm Sand von oben nach unten.
+      Die gesamte Sandmenge befindet sich zu Beginn ($t = 0$) im oberen Teil der Sanduhr (siehe nachstehende Skizze).
+
+      ![Sanduhr aus zwei gleich großen Glaskolben, die in der Mitte durch eine enge Öffnung verbunden sind. Der gesamte Sand befindet sich im oberen Kolben, der untere ist leer.](fig:sanduhr)
+    prompt: Erstellen Sie eine Gleichung derjenigen linearen Funktion, die der Zeit $t$ in Minuten die Sandmenge im oberen Teil der Sanduhr in Gramm zuordnet.
+    type: self_assessed
+    solution: |
+      $s(t) = -4 \cdot t + 60$
+
+      $t$ … Zeit in min
+      $s(t)$ … Sandmenge zur Zeit $t$ in g
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im Außenbereich einer Sauna wird eine neue Terrasse mit folgender Grundfläche geplant (siehe Grafik):
+
+      ![Koordinatensystem mit x in Metern von 0 bis 17 und y in Metern von 0 bis 8. Die Terrasse liegt zwischen der x-Achse und einer Linie, die im Punkt (0|3) beginnt, waagrecht bis (3|3) verläuft, dann dem nach oben gewölbten Graphen von g über (8|8) bis (13|3) folgt und waagrecht bis (16|3) weiterführt. Links ist die Terrasse von der y-Achse begrenzt, rechts von der senkrechten Strecke von (16|3) nach (16|0).](fig:terrasse)
+
+      In dem gegebenen Koordinatensystem wird die Rundung der Terrasse im Intervall $[3; 13]$ durch den Graphen einer Funktion $g$ beschrieben.
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Flächeninhalts der Grundfläche der Terrasse, wenn die Funktion $g$ bekannt ist.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = 18 + \displaystyle\int_3^{13} g(x) \, \mathrm{d}x$
+    topic: "4.8"
+    suggested: [topic]
+  - id: b2
+    text: Für die Verlegung von Sandsteinfliesen auf der Terrasse werden 90 m² Fliesen eingekauft. Die Sandsteinfliesen kosten netto (ohne 20 % Umsatzsteuer) pro Quadratmeter € 56.
+    prompt: Berechnen Sie die Gesamtkosten für die Sandsteinfliesen inklusive Umsatzsteuer, wenn ein Preisnachlass von 3 % gewährt wird.
+    type: number
+    sentence: € __1__
+    correct: [5866.5..5867]
+    solution: |
+      $90 \cdot 56 \cdot 1,2 \cdot 0,97 = 5\,866,56$
+
+      Die Gesamtkosten betragen € 5.866,56.
+    topic: "1.5"
+    suggested: [topic, range]

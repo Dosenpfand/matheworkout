@@ -1,0 +1,84 @@
+title: Rolltreppen
+figures:
+  rolltreppe: {page: 16, box: [74, 237, 548, 453]}
+  treppe: {page: 17, box: [98, 110, 524, 364]}
+  geschwindigkeit: {page: 17, box: [188, 550, 438, 702]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Abbildung zeigt den schematischen Verlauf einer Rolltreppe. Dieser Verlauf setzt sich aus 2 Parabelstücken (Graphen der Funktionen $g$ und $h$) zwischen den Punkten $A$ und $B$ bzw. $C$ und $D$ sowie einem geradlinig verlaufenden Stück zwischen den Punkten $B$ und $C$ zusammen. Die Übergänge in den Punkten $B$ und $C$ erfolgen knickfrei (das bedeutet, dass die Funktionen an den Stellen, an denen sie zusammenstoßen, den gleichen Funktionswert und die gleiche Steigung haben).
+
+      ![Koordinatensystem mit der horizontalen Entfernung in cm und der Höhe in cm. Der Verlauf beginnt im Punkt A im Ursprung und führt auf dem Graphen von g, einer nach oben offenen Parabel, bis zum Punkt B an der Stelle 90. Von B verläuft er geradlinig steigend bis zum Punkt C an der Stelle 490. Von C führt er auf dem Graphen von h, einer nach unten offenen Parabel, bis zum Punkt D = (580|245). Die Graphen von g und h sind über diese Abschnitte hinaus strichliert fortgesetzt.](fig:rolltreppe)
+
+      Für die Funktion $g$ gilt:
+
+      $g(x) = \dfrac{1}{360} \cdot x^2$
+
+      $x$ … horizontale Entfernung von der Einstiegsstelle in cm
+      $g(x)$ … Höhe an der Stelle $x$ in cm
+    prompt: Zeigen Sie rechnerisch, dass die Funktion $g$ im Punkt $B$ eine Steigung von 50 % aufweist.
+    type: self_assessed
+    solution: |
+      $g'(x) = \dfrac{1}{180} \cdot x$
+      $g'(90) = 0,5$
+
+      Die Steigung beträgt also 50 %.
+    topic: "4.2"
+    suggested: [topic]
+  - id: a2
+    text: Bei der Ausstiegsstelle (Punkt $D$) verläuft die Rolltreppe waagrecht.
+    prompt: Stellen Sie ein Gleichungssystem auf, mit dem die Koeffizienten der Funktion $h$ mit $h(x) = a \cdot x^2 + b \cdot x + c$ ermittelt werden können.
+    points: 2
+    type: self_assessed
+    solution: |
+      $h(x) = a \cdot x^2 + b \cdot x + c$
+      $h'(x) = 2 \cdot a \cdot x + b$
+
+      $h(580) = 245$
+      $h'(580) = 0$
+      $h'(490) = 0,5$
+
+      *oder:*
+
+      $a \cdot 580^2 + b \cdot 580 + c = 245$
+      $2 \cdot a \cdot 580 + b = 0$
+      $2 \cdot a \cdot 490 + b = 0,5$
+
+      *Ein Punkt für die Gleichung mithilfe der Koordinaten des Punktes $D$, ein Punkt für die Gleichungen mithilfe der Informationen zur Steigung.*
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Parallel zu einer Rolltreppe verläuft eine Treppe.
+      Bei der Erneuerung der Treppe soll ein Treppenabsatz eingebaut werden (siehe nachstehende Abbildung).
+
+      ![Der ursprüngliche Verlauf der Treppe ist eine strichlierte Strecke von links unten nach rechts oben mit der waagrechten Länge b und der Höhe h. Der neue Treppenverlauf hat denselben Anfangspunkt und denselben Endpunkt und besteht aus drei Teilen: einer steigenden Strecke, einem waagrechten Absatz mit der Länge a und einer weiteren steigenden Strecke. Beide steigenden Strecken schließen mit der Waagrechten den Winkel β ein.](fig:treppe)
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Steigungswinkels $\beta$ aus $b$, $h$ und $a$.
+
+      $\beta =$ ?
+    type: self_assessed
+    solution: $\beta = \arctan\left(\dfrac{h}{b - a}\right)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b2
+    text: Der Steigungswinkel der ursprünglichen Treppe war kleiner als 45°.
+    prompt: Erklären Sie, welche Bedingung für $a$ gelten muss, damit auch $\beta$ kleiner als 45° ist.
+    type: self_assessed
+    solution: |
+      Ein Steigungswinkel von genau 45° würde bedeuten, dass $h$ und $b - a$ gleich lang sind.
+      $h = b - a \quad \Rightarrow \quad a = b - h$
+
+      Ist $a < b - h$, so ist der Winkel $\beta$ kleiner als 45°.
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im nachstehenden Diagramm sind die Graphen der Geschwindigkeit-Zeit-Funktionen $v_1$ und $v_2$ der Stufen zweier Rolltreppen dargestellt.
+
+      ![Koordinatensystem mit der Zeit t und der Geschwindigkeit v(t), ohne Zahlen. Die Graphen von v₁ (Rolltreppe 1) und v₂ (Rolltreppe 2) sind waagrechte Geraden, jener von v₁ liegt höher. Auf der t-Achse sind von links nach rechts die Zeitpunkte t₀, t₁ und t₂ markiert. Die Rechtecksfläche zwischen dem Graphen von v₁ und der t-Achse von t₀ bis t₁ ist schraffiert. Die Rechtecksfläche zwischen dem Graphen von v₂ und der t-Achse von t₀ bis t₂ ist grau.](fig:geschwindigkeit)
+    prompt: Interpretieren Sie, was es im gegebenen Sachzusammenhang bedeutet, dass die beiden gekennzeichneten Flächeninhalte gleich groß sind.
+    type: self_assessed
+    solution: Die Stufen von Rolltreppe 1 legen im Zeitintervall $[t_0; t_1]$ den gleichen Weg zurück wie die Stufen von Rolltreppe 2 im Zeitintervall $[t_0; t_2]$.
+    topic: "4.8"
+    suggested: [topic]

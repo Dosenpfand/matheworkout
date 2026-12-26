@@ -1,0 +1,53 @@
+title: Wechselkurse
+text: Für einen Urlaub außerhalb der Eurozone muss Geld in die entsprechende Landeswährung gewechselt werden.
+figures:
+  wechselkurs: {page: 7, box: [98, 101, 527, 371]}
+items:
+  - id: a1
+    text: |
+      Ein Wechselvorgang wird folgendermaßen durchgeführt:
+      Vom zu wechselnden Betrag $B$ in Euro wird eine fixe Gebühr $G$ in Euro abgezogen.
+      Der verbleibende Betrag wird mit dem Wechselkurs $w$ multipliziert und so erhält man den auszuzahlenden Betrag $F$ in der Fremdwährung.
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung von $F$ aus $B$, $G$ und $w$.
+
+      $F =$ ?
+    type: self_assessed
+    solution: $F = (B - G) \cdot w$
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für die bargeldlose Bezahlung in einem Urlaubsland außerhalb der Eurozone stehen einer Urlauberin zwei Umrechnungsmöglichkeiten $A$ und $B$ zur Verfügung.
+      Zur Umrechnung eines Fremdwährungsbetrags in den entsprechenden Eurobetrag werden modellhaft die nachstehenden linearen Funktionen verwendet:
+
+      Möglichkeit $A$: $E_A(F) = 0,134 \cdot F + 3,83$
+      Möglichkeit $B$: $E_B(F) = 0,135 \cdot F + 2,02$
+
+      $F$ … Betrag in der Fremdwährung
+      $E_A(F), E_B(F)$ … dem Fremdwährungsbetrag $F$ entsprechender Eurobetrag
+    prompt: Ermitteln Sie, für welche Beträge in der Fremdwährung die Bezahlung mit der Möglichkeit $A$ für die Urlauberin günstiger ist.
+    points: 2
+    type: self_assessed
+    solution: |
+      $0,134 \cdot F + 3,83 = 0,135 \cdot F + 2,02$
+
+      Berechnung mittels Technologieeinsatz: $F = 1\,810$
+
+      Für Beträge in der Fremdwährung, die größer als 1 810 sind, ist die Möglichkeit $A$ für die Urlauberin günstiger.
+
+      *Ein Punkt für die richtige Modellierung, ein Punkt für das richtige Ermitteln der Beträge.*
+    topic: "3.8"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Die Monatsmittel des Wechselkurses einer Fremdwährung gegenüber dem Euro sind für ein Jahr im unten stehenden Diagramm dargestellt.
+
+      ![Säulendiagramm mit einer senkrechten Achse für das Monatsmittel des Wechselkurses, beschriftet mit 7,56; 7,58; 7,60; 7,62; 7,64 und 7,66. Abgelesen etwa: Sept 7,588; Okt 7,619; Nov 7,630; Dez 7,634; Jan 7,633; Feb 7,655; Mrz 7,657; Apr 7,622; Mai 7,592; Jun 7,573; Jul 7,615; Aug 7,630. Die Säule für Oktober ist etwa doppelt so hoch gezeichnet wie jene für September.](fig:wechselkurs)
+
+      Jemand behauptet: „Das Monatsmittel des Wechselkurses im Monat Oktober war ungefähr doppelt so groß wie das Monatsmittel des Wechselkurses im Monat September, weil der entsprechende Balken im Diagramm ungefähr doppelt so hoch ist.“
+    prompt: Erklären Sie, warum diese Argumentation falsch ist.
+    type: self_assessed
+    solution: Diese Argumentation ist falsch, weil die Skalierung der $y$-Achse nicht bei 0 „beginnt“, sondern bei 7,56.
+    topic: "5.1"
+    suggested: [topic]

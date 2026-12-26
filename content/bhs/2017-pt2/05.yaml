@@ -1,0 +1,55 @@
+title: Maibaum aufstellen
+text: Ein Maibaum der Höhe $H$ steht senkrecht auf einem horizontalen Gelände.
+figures:
+  loesung-skizze: {from: LO, page: 8, box: [200, 174, 418, 328]}
+  maibaum: {page: 11, box: [238, 505, 478, 738]}
+items:
+  - id: a1
+    text: |
+      Ein Maibaum der Höhe $H$ wirft zu einem bestimmten Zeitpunkt einen 10,00 m langen Schatten. Die Sonne erscheint dabei unter dem Höhenwinkel $\alpha$.
+
+      Hans stellt sich so hin, dass sein Schatten an derselben Stelle endet wie jener des Maibaums. Hans ist 1,76 m groß und ist 8,50 m vom Maibaum entfernt.
+    prompt: Veranschaulichen Sie den Sachverhalt in einer Skizze, in der die gegebenen Größen sowie der Höhenwinkel $\alpha$ und die Höhe $H$ beschriftet sind.
+    type: self_assessed
+    solution: "![Rechtwinkeliges Dreieck. Links steht senkrecht der Maibaum mit der Höhe H. Vom Fuß des Maibaums führt der 10 m lange Schatten waagrecht nach rechts bis zur Spitze des Dreiecks; dort liegt zwischen dem Boden und der Verbindungslinie zur Spitze des Maibaums der Winkel α. Hans ist als senkrechte Strecke mit der Länge 1,76 m im Abstand von 8,50 m vom Maibaum eingezeichnet; sie reicht vom Boden bis zur Verbindungslinie.](fig:loesung-skizze)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie den Höhenwinkel $\alpha$.
+    type: number
+    sentence: $\alpha =$ __1__°
+    correct: [49.5..50]
+    solution: $\tan(\alpha) = \dfrac{1,76}{1,5} \quad \Rightarrow \quad \alpha = 49,55...° \approx 49,6°$
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Martin misst in einer horizontalen Entfernung von 50 m vom Maibaum den Höhenwinkel $\beta = 26,6°$ zur Spitze des Maibaums. Anschließend verkürzt er seine horizontale Entfernung auf die Hälfte.
+      Er behauptet, dass sich dadurch der Höhenwinkel zur Spitze verdoppelt hat.
+    prompt: Überprüfen Sie nachweislich, ob Martins Behauptung richtig ist.
+    type: self_assessed
+    solution: |
+      $\tan(26,6°) = \dfrac{H}{50} \quad \Rightarrow \quad H = 25,03...$
+
+      $\tan(\gamma) = \dfrac{H}{25} \quad \Rightarrow \quad \gamma = 45,04...° \approx 45,0°$
+
+      Die Behauptung stimmt also nicht, weil $2 \cdot 26,6° \neq 45,0°$.
+
+      *Auch eine richtige Argumentation mithilfe der allgemeinen Eigenschaften der Tangensfunktion ist zulässig.*
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Bei einem starken Unwetter knickt ein Maibaum der Höhe $H$ um.
+
+      Der geknickte Teil schließt mit dem horizontalen Boden einen Winkel $\gamma$ ein (siehe nachstehende nicht maßstabgetreue Skizze).
+
+      ![Auf dem waagrechten Boden steht links der senkrechte Maibaum. Seine ursprüngliche Spitze liegt in der Höhe H über dem Boden, die Knickstelle in der Höhe x. Von der Knickstelle führt der geknickte Teil geradlinig schräg nach rechts unten, die Spitze des Maibaums berührt dort den Boden. Der Winkel γ liegt an dieser Stelle zwischen dem Boden und dem geknickten Teil. Ein strichlierter Bogen führt von der ursprünglichen Spitze zur Spitze auf dem Boden.](fig:maibaum)
+    prompt: |
+      Stellen Sie eine Formel zur Berechnung von $x$ aus $H$ und $\gamma$ auf.
+
+      $x =$ ?
+    type: self_assessed
+    solution: $\sin(\gamma) = \dfrac{x}{H - x} \quad \Rightarrow \quad x = \dfrac{H \cdot \sin(\gamma)}{1 + \sin(\gamma)}$
+    topic: "2.12"
+    suggested: [topic]

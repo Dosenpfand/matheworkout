@@ -1,0 +1,67 @@
+title: Unter Wasser
+figures:
+  beleuchtung: {page: 10, box: [150, 280, 472, 522]}
+items:
+  - id: a1
+    text: Direkt unter der Wasseroberfläche beträgt der Druck 1 Bar. Der Druck nimmt mit zunehmender Wassertiefe gleichmäßig zu, und zwar um 1 Bar je 10 Meter Wassertiefe.
+    prompt: Berechnen Sie, in welcher Wassertiefe ein Druck von 3,9 Bar herrscht.
+    type: number
+    sentence: __1__ m
+    correct: [29]
+    solution: |
+      $3,9 = 1 + 0,1 \cdot x \quad \Rightarrow \quad x = 29$
+
+      In einer Wassertiefe von 29 Metern herrscht ein Druck von 3,9 Bar.
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Abnahme der Beleuchtungsstärke erfolgt unter Wasser exponentiell und kann näherungsweise durch die Funktion $f$ beschrieben werden. Der Graph von $f$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit der Wassertiefe x in Metern von 0 bis 36 und f(x) in Lux von 0 bis 55 000. Die Gitterlinien haben waagrecht den Abstand 2 und senkrecht den Abstand 5 000. Der Graph von f fällt und wird dabei immer flacher. Abgelesen: (0|50 000), (6|25 000), (8|20 000), (14|10 000). Bei x = 36 verläuft er knapp über der x-Achse.](fig:beleuchtung)
+    prompt: Lesen Sie aus der obigen Abbildung ab, in welcher Tiefe die Beleuchtungsstärke nur mehr 10 % ihres Anfangswerts beträgt.
+    type: number
+    sentence: __1__ m
+    correct: [19.5..20.5]
+    solution: |
+      In einer Tiefe von 20 Metern beträgt die Beleuchtungsstärke 5 000 Lux.
+
+      *Toleranzbereich: $[19,5; 20,5]$*
+    topic: "3.5"
+    suggested: [topic]
+  - id: b2
+    prompt: Erstellen Sie eine Gleichung der Funktion $f$.
+    type: self_assessed
+    solution: |
+      $f(x) = a \cdot b^x$
+      $a = 50\,000$
+      $5\,000 = 50\,000 \cdot b^{20} \quad \Rightarrow \quad b = \sqrt[20]{0,1} = 0,8912... \approx 0,891$
+      $f(x) = 50\,000 \cdot 0,891^x$
+
+      *Geringfügige Abweichungen aufgrund der Verwendung anderer Punkte sind zulässig.*
+    topic: "3.5"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Zur Ermittlung der Schallgeschwindigkeit unter Wasser wurde eine Messung durchgeführt.
+      Der Schall benötigte 0,4 Millisekunden, um eine Strecke der Länge 0,57 Meter zurückzulegen.
+    prompt: Berechnen Sie die Schallgeschwindigkeit in Metern pro Sekunde mit den Daten dieses Versuchs.
+    type: number
+    sentence: __1__ m/s
+    correct: [1425]
+    solution: $v = \dfrac{s}{t} = \dfrac{0,57}{0,4 \cdot 10^{-3}}$ m/s $= 1\,425$ m/s
+    topic: "1.3"
+    suggested: [topic]
+  - id: d1
+    text: Durch eine bestimmte Tauchermaske werden alle Gegenstände unter Wasser um ein Drittel größer wahrgenommen, als sie tatsächlich sind.
+    prompt: Ermitteln Sie, um wie viel Prozent die tatsächliche Größe kleiner als die wahrgenommene Größe ist.
+    type: number
+    sentence: um __1__ %
+    correct: [25]
+    solution: |
+      tatsächliche Größe: $x$
+      wahrgenommene Größe: $w = \dfrac{4}{3} \cdot x \quad \Rightarrow \quad x = \dfrac{3}{4} \cdot w$
+
+      Die tatsächliche Größe ist um 25 % kleiner als die wahrgenommene Größe.
+    topic: "1.5"
+    suggested: [topic]

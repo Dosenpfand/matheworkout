@@ -1,0 +1,88 @@
+title: Deiche an der Nordseeküste
+text: Um das Land vor Sturmfluten zu schützen, baut man Schutzwälle, sogenannte Deiche.
+figures:
+  deich: {page: 19, box: [76, 229, 546, 341]}
+  venn: {page: 19, box: [240, 604, 380, 710]}
+  loesung-venn: {from: LO, page: 13, box: [230, 382, 390, 502]}
+items:
+  - id: a1
+    text: |
+      Auf einer Informationstafel ist ein Deichquerschnitt skizziert (nicht maßstabgetreu). Der Deich hat eine Höhe von 6 m, die Deichkrone ist 5 m breit. Der Inhalt seiner Querschnittsfläche beträgt 192 m².
+
+      ![Trapezförmiger Deichquerschnitt. Die waagrechte Grundlinie ist mit „Breite des Deichs“ beschriftet, die kürzere, dazu parallele obere Seite mit „Deichkrone“. Der senkrechte Abstand dieser beiden Seiten ist mit „Höhe“ beschriftet. Die linke, flachere Seite ist die Außenböschung, die rechte, steilere Seite ist die Innenböschung. Der Winkel α liegt links unten zwischen der Grundlinie und der Außenböschung.](fig:deich)
+    prompt: Berechnen Sie die Breite dieses Deichs.
+    points: 2
+    type: number
+    sentence: __1__ m
+    correct: [59]
+    solution: |
+      $A = \dfrac{(c + d) \cdot h}{2}$
+
+      $A$ … Inhalt der Querschnittsfläche
+      $c$ … Breite der Deichkrone
+      $d$ … Breite des Deichs
+      $h$ … Höhe
+
+      $d = \dfrac{2 \cdot A}{h} - c = \dfrac{2 \cdot 192}{6} - 5 = 59$
+
+      Der Deich ist 59 m breit.
+
+      *Ein Punkt für den richtigen Ansatz, ein Punkt für die richtige Berechnung.*
+    topic: "2.5"
+    suggested: [topic]
+  - id: a2
+    text: Die Außenböschung ist 36,5 m lang.
+    prompt: Bestimmen Sie den Neigungswinkel $\alpha$ der Außenböschung.
+    type: number
+    sentence: $\alpha =$ __1__°
+    correct: [9.4..9.5]
+    solution: |
+      $\sin(\alpha) = \dfrac{6}{36,5} \quad \Rightarrow \quad \alpha = 9,461...°$
+
+      Der Winkel $\alpha$ beträgt rund 9,46°.
+    topic: "2.12"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      In einer Region werden die Deiche in Deichabschnitte unterteilt.
+
+      22 Deichabschnitte werden von Schafen beweidet, aber nicht gemäht.
+      60 Deichabschnitte werden gemäht, aber nicht von Schafen beweidet.
+      27 Deichabschnitte werden sowohl von Schafen beweidet als auch gemäht.
+      19 Deichabschnitte werden gar nicht gepflegt.
+
+      $D$ … Menge aller Deichabschnitte
+      $W$ … Menge der Deichabschnitte, die von Schafen beweidet werden
+      $M$ … Menge der Deichabschnitte, die gemäht werden
+
+      ![Mengendiagramm: ein Rechteck D, darin zwei einander überlappende Kreise, links W und rechts M.](fig:venn)
+    prompt: Kennzeichnen Sie $W \cap M$ im obigen Mengendiagramm.
+    type: self_assessed
+    solution: "![Der Bereich, in dem die Kreise W und M einander überlappen, ist schraffiert.](fig:loesung-venn)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b2
+    prompt: Beschreiben Sie die Bedeutung von $W \cap M$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Das sind die Deichabschnitte, die sowohl von Schafen beweidet als auch gemäht werden.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b3
+    prompt: Geben Sie die Menge derjenigen Deichabschnitte, die gar nicht gepflegt werden, in Mengensymbolik an.
+    type: self_assessed
+    solution: $D \backslash (W \cup M)$
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b4
+    prompt: Berechnen Sie, wie viel Prozent der Deichabschnitte gar nicht gepflegt werden.
+    type: number
+    sentence: __1__ %
+    correct: [14.8..15]
+    solution: |
+      $19 + 22 + 27 + 60 = 128$
+
+      $\dfrac{19}{128} = 0,148... \approx 15\,\%$
+
+      Rund 15 % der Deichabschnitte werden gar nicht gepflegt.
+    topic: "1.5"
+    suggested: [topic, range]

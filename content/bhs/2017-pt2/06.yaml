@@ -1,0 +1,54 @@
+title: Buchsbäume
+text: Buchsbäume werden in verschiedenen Sorten mit unterschiedlichem Höhenwachstum angeboten.
+figures:
+  sorte-a: {page: 12, box: [124, 308, 500, 606]}
+  loesung-sorte-a: {from: LO, page: 9, box: [140, 176, 486, 448]}
+  sorte-b: {page: 13, box: [196, 158, 426, 347]}
+items:
+  - id: a1
+    text: Ein bestimmter Buchsbaum der Sorte $A$ wuchs in den ersten 10 Jahren nach der Auspflanzung jeweils 3 cm pro Jahr. 4 Jahre nach der Auspflanzung hatte der Buchsbaum eine Höhe von 42 cm. Die Höhe des Buchsbaums in Abhängigkeit von der Zeit nach der Auspflanzung wird durch eine lineare Funktion $f$ beschrieben. Der Graph dieser Funktion ist im nachstehenden Koordinatensystem dargestellt. Dabei fehlt die Skalierung der vertikalen Achse.
+    prompt: |
+      Tragen Sie die fehlenden Werte in die dafür vorgesehenen Kästchen ein.
+
+      ![Koordinatensystem mit der Zeit nach der Auspflanzung in Jahren von 0 bis 10 und der Höhe in cm. Die vertikale Achse beginnt bei 0 und hat 10 gleich große Abschnitte ohne Zahlen. Der Graph von f ist eine steigende Strecke. Sie beginnt bei 0 Jahren auf dem 5. Teilstrich, liegt bei 4 Jahren auf dem 7. Teilstrich und endet bei 10 Jahren auf dem 10. Teilstrich. An der vertikalen Achse steht neben dem 5., dem 7. und dem 10. Teilstrich je ein leeres Kästchen.](fig:sorte-a)
+    type: number
+    sentence: |
+      oberes Kästchen: __1__
+      mittleres Kästchen: __2__
+      unteres Kästchen: __3__
+    correct: [60, 42, 30]
+    solution: "![Im oberen Kästchen steht 60, im mittleren 42 und im unteren 30.](fig:loesung-sorte-a)"
+    topic: "3.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In den ersten 12 Jahren nach der Auspflanzung kann die Höhe eines Buchsbaums der Sorte $B$ näherungsweise durch die Funktion $g$ beschrieben werden:
+
+      $g(t) = -0,053 \cdot t^3 + 0,98 \cdot t^2 + 0,872 \cdot t + 40 \quad$ mit $\quad 0 \leq t \leq 12$
+
+      $t$ … Zeit nach der Auspflanzung des Buchsbaums in Jahren
+      $g(t)$ … Höhe des Buchsbaums zur Zeit $t$ in cm
+
+      ![Koordinatensystem mit t in Jahren von 0 bis 12 und g(t) in cm von 0 bis 100. Der Graph von g steigt im gesamten Bereich, von (0|40) bis (12|100).](fig:sorte-b)
+    prompt: Berechnen Sie den Zeitpunkt des stärksten Höhenwachstums.
+    type: number
+    sentence: __1__ Jahre nach der Auspflanzung
+    correct: [6.1..6.2]
+    solution: |
+      Zeitpunkt des stärksten Höhenwachstums: $g''(t) = 0$
+      Berechnung mittels Technologieeinsatz: $t = 6,16... \approx 6,2$
+
+      Etwa 6,2 Jahre nach der Auspflanzung ist das Höhenwachstum am größten.
+
+      *In der Grafik ist klar zu erkennen, dass an der Wendestelle das stärkste Höhenwachstum vorliegt. Eine rechnerische Überprüfung des Steigungsverhaltens der Funktion an der berechneten Stelle sowie eine Überprüfung der Randstellen sind daher nicht erforderlich.*
+    topic: "4.4"
+    suggested: [topic, range]
+  - id: b2
+    prompt: |
+      Beschreiben Sie, was mit folgendem Ausdruck im gegebenen Sachzusammenhang berechnet wird:
+
+      $g(5) - g(0)$
+    type: self_assessed
+    solution: Mit dem Ausdruck $g(5) - g(0)$ wird der (absolute) Höhenzuwachs in cm in den ersten 5 Jahren nach der Auspflanzung berechnet.
+    topic: "4.2"
+    suggested: [topic]

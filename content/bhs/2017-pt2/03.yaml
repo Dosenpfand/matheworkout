@@ -1,0 +1,73 @@
+title: Äpfel
+figures:
+  boxplot: {page: 8, box: [105, 177, 516, 275]}
+  dichte: {page: 8, box: [125, 543, 496, 726]}
+items:
+  - id: a1
+    text: |
+      Die Äpfel einer Großlieferung wurden einzeln gewogen. Die Daten sind in Form eines Boxplots dargestellt:
+
+      ![Boxplot über einer Achse für die Masse in Gramm von 175 bis 255. Minimum 177, unteres Quartil 200, Median 217, oberes Quartil 230, Maximum 243.](fig:boxplot)
+
+      In der Fachliteratur wird ein Wert oft als „Ausreißer nach oben“ bezeichnet, wenn der Wert weiter als das 1,5-Fache des Interquartilsabstands rechts vom 3. Quartil liegt. Solche Ausreißer sind im obigen Boxplot nicht berücksichtigt.
+    prompt: Geben Sie an, ab welcher Masse ein Apfel als „Ausreißer nach oben“ bezeichnet wird.
+    type: number
+    sentence: __1__ g
+    correct: [275]
+    solution: |
+      Interquartilsabstand: $230 - 200 = 30$
+      3. Quartil: $230$
+      $230 + 1,5 \cdot 30 = 275$
+
+      Äpfel mit einer Masse von mehr als 275 g werden als „Ausreißer nach oben“ bezeichnet.
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: Die Masse von Äpfeln einer bestimmten Sorte ist annähernd normalverteilt mit einem Erwartungswert von 200 g und einer Standardabweichung von 50 g.
+    prompt: Berechnen Sie dasjenige um den Erwartungswert symmetrische Intervall, in dem die Masse eines zufällig ausgewählten Apfels mit einer Wahrscheinlichkeit von 90 % liegt.
+    type: number
+    sentence: |
+      untere Intervallgrenze: __1__ g
+      obere Intervallgrenze: __2__ g
+    correct: [117.7..118, 282..282.3]
+    solution: |
+      Berechnung des symmetrischen Intervalls mittels Technologieeinsatz:
+      $P(\mu - a < X < \mu + a) = 0,90 \quad \Rightarrow \quad [117,8; 282,2]$
+    topic: "5.6"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Masse der Äpfel in einer Lieferung ist annähernd normalverteilt mit einem Erwartungswert von 190 g.
+      In der nachstehenden Abbildung ist der Graph der zugehörigen Dichtefunktion dargestellt.
+
+      ![Glockenkurve über einer Achse für die Masse in Gramm von 160 bis 240. Der höchste Punkt liegt bei 190. Die Fläche unter der Kurve zwischen 180 und 200 ist grau und mit 0,7 beschriftet.](fig:dichte)
+    prompt: Interpretieren Sie die Bedeutung der markierten Fläche im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Ein zufällig ausgewählter Apfel hat mit einer Wahrscheinlichkeit von 70 % eine Masse zwischen 180 g und 200 g.
+    topic: "5.6"
+    suggested: [topic]
+  - id: c2
+    prompt: Ermitteln Sie mithilfe der obigen Abbildung, mit welcher Wahrscheinlichkeit ein zufällig ausgewählter Apfel eine Masse von mehr als 200 g hat.
+    type: number
+    sentence: __1__
+    correct: [0.15]
+    solution: |
+      Aufgrund der Symmetrie der Glockenkurve gilt:
+      $P(X > 200) = 15\,\%$
+    topic: "5.6"
+    suggested: [topic]
+  - id: d1
+    text: Aus Erfahrung ist bekannt, dass $\dfrac{1}{30}$ aller Äpfel einer Lieferung wurmstichig ist.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass in einer Zufallsstichprobe von 200 Äpfeln höchstens 5 Äpfel wurmstichig sind.
+    type: number
+    sentence: __1__
+    correct: [0.34..0.342]
+    solution: |
+      $X$ … Anzahl der wurmstichigen Äpfel
+
+      Binomialverteilung mit $n = 200$ und $p = \dfrac{1}{30}$
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X \leq 5) = 0,34133... \approx 34,13\,\%$
+    topic: "5.5"
+    suggested: [topic, range]
