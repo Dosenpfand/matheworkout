@@ -1,0 +1,121 @@
+title: Überlagerung von Schwingungen
+text: |
+  Ein Ton in der Musik kann im einfachsten Fall durch eine Sinusfunktion $s$ mit $s(t) = a \cdot \sin(b \cdot t)$ für $a, b \in \mathbb{R}^+$ beschrieben werden. Bei einer derartigen Sinusschwingung wird der maximale Funktionswert als Amplitude bezeichnet. Die Anzahl der Schwingungen pro Sekunde wird als Frequenz $f$ bezeichnet und in Hertz (Hz) angegeben.
+  Für die Frequenz $f$ gilt: $f = \dfrac{1}{T}$ (mit $T$ in Sekunden), wobei $T$ die (kleinste) Periodenlänge der jeweiligen Sinusschwingung ist ($T \in \mathbb{R}^+$).
+
+  Drei bestimmte Töne werden mithilfe der nachstehenden Funktionen $h_1$, $h_2$ und $h_3$ beschrieben. Die Zeit $t$ ($t \geq 0$) wird dabei in Millisekunden (ms) gemessen.
+
+  $h_1(t) = \sin(2 \cdot \pi \cdot t)$
+  $h_2(t) = \sin(2,5 \cdot \pi \cdot t)$
+  $h_3(t) = \sin(3 \cdot \pi \cdot t)$
+
+  Die Überlagerung mehrerer Töne bezeichnet man als Klang.
+  Die Funktion $h$ mit $h(t) = h_1(t) + h_2(t) + h_3(t)$ beschreibt einen Klang.
+
+  Der Schalldruck eines Tons ist zeitabhängig und kann durch die Funktion $p$ mit $p(t) = \overline{p} \cdot \sin(\omega \cdot t)$ beschrieben werden. Dabei sind $\overline{p}$ und $\omega$ Konstanten.
+  Der Schalldruck wird in der Einheit Pascal (Pa) angegeben.
+figures:
+  lautsprecher: {page: 7, box: [100, 121, 530, 325]}
+items:
+  - id: a1
+    prompt: Geben Sie für einen Ton, der mithilfe der Funktion $g$ mit $g(t) = \sin(c \cdot \pi \cdot t)$ mit $c \in \mathbb{R}^+$ und $t$ in ms beschrieben wird, eine Formel für die Periodenlänge $T$ (in ms) in Abhängigkeit von $c$ an!
+    type: self_assessed
+    solution: |
+      $T = \dfrac{2 \cdot \pi}{c \cdot \pi} \Rightarrow T = \dfrac{2}{c}$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: FA 6.4
+    suggested: [topic]
+  - id: a2
+    text: Der Effektivwert $p_\text{eff}$ des Schalldrucks einer Sinusschwingung mit der Periodenlänge $T$ (in ms) kann mit der Formel $p_\text{eff} = \sqrt{\dfrac{1}{T} \displaystyle\int_0^T p^2(t)\,\mathrm{d}t}$ berechnet werden.
+    prompt: Berechnen Sie den Effektivwert des Schalldrucks eines Tons, wenn $\overline{p} = 1$ und $\omega = 2 \cdot \pi$ gilt!
+    type: number
+    sentence: $p_\text{eff} \approx$ __1__ Pa
+    correct: [0.7..0.71]
+    solution: |
+      mögliche Vorgehensweise:
+      $T = \dfrac{2 \cdot \pi}{2 \cdot \pi} = 1$
+
+      $p_\text{eff} = \sqrt{\dfrac{1}{1} \displaystyle\int_0^1 \sin^2(2\pi \cdot t)\,\mathrm{d}t} = \dfrac{1}{\sqrt{2}} \Rightarrow p_\text{eff} \approx 0,71$ Pa
+
+      *Toleranzintervall: [0,7 Pa; 0,71 Pa]*
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    prompt: Geben Sie (z. B. unter Zuhilfenahme eines geeigneten Graphen) die (kleinste) Periodenlänge $T$ (in ms) der Funktion $h$ an!
+    type: number
+    sentence: $T =$ __1__ ms
+    correct: [3.9..4.1]
+    solution: |
+      $T = 4$ ms
+
+      *Toleranzintervall: [3,9 ms; 4,1 ms]*
+    topic: FA 6.4
+    suggested: [topic]
+  - id: b2
+    prompt: Geben Sie die Frequenz $f$ der Funktion $h$ in Hertz an!
+    type: number
+    sentence: $f =$ __1__ Hz
+    correct: [250]
+    solution: |
+      Frequenz von $h$: $\dfrac{1}{0,004} = 250$ Hz
+    topic: FA 6.4
+    suggested: [topic]
+  - id: c1
+    prompt: Geben Sie (z. B. unter Zuhilfenahme eines geeigneten Graphen) die Amplitude der Funktion $h$ und denjenigen Zeitpunkt $t \geq 0$ (in ms) an, zu dem die Amplitude erstmals erreicht wird!
+    type: number
+    sentence: |
+      Amplitude: __1__
+      $t \approx$ __2__ ms
+    correct: [2.85..2.95, 0.19..0.21]
+    solution: |
+      Amplitude von $h$: ca. 2,9 nach ca. 0,2 ms
+
+      *Toleranzintervalle: $[2,85;\ 2,95]$ bzw. [0,19 ms; 0,21 ms]*
+    topic: FA 1.5
+    suggested: [topic]
+  - id: c2
+    prompt: Begründen Sie, warum die Amplitude von $h$ nicht gleich der Summe der drei Amplituden der Funktionen $h_1$, $h_2$ und $h_3$ ist!
+    type: self_assessed
+    solution: |
+      mögliche Begründung:
+      Die Amplitude von $h$ ist nicht gleich der Summe der Amplituden von $h_1$, $h_2$ und $h_3$, da die drei Funktionen ihre maximalen Funktionswerte zu unterschiedlichen Zeitpunkten erreichen.
+    topic: FA 1.5
+    suggested: [topic]
+  - id: d1
+    text: |
+      Für ein angenehmes Raumklangerlebnis (z. B. in einem Heimkino) ist es günstig, wenn die fünf Lautsprecher eines Fünf-Kanal-Tonsystems wie in nachstehender linker Skizze dargestellt angeordnet sind (Ansicht von oben). Vereinfacht kann die Anordnung wie in nachstehender rechter Skizze in einem kartesischen Koordinatensystem (Einheit in Metern) dargestellt werden:
+
+      ![Linke Skizze: Der Hörer sitzt im Mittelpunkt eines Kreises, auf dem fünf Lautsprecher stehen: vorne in der Mitte Center, links und rechts davon Front-L und Front-R, seitlich etwas hinter dem Hörer Surround-L und Surround-R. Rechte Skizze: Der Punkt H liegt im Ursprung, die fünf Punkte liegen auf einem Kreis um H. C liegt auf der positiven y-Achse. Die Strecken von H zu L₁ (links) und R₁ (rechts) schließen mit HC jeweils einen Winkel von 30° ein. Der Winkel zwischen HL₁ und HL₂ und der Winkel zwischen HR₁ und HR₂ betragen jeweils 80°. L₂ und R₂ liegen unterhalb der x-Achse.](fig:lautsprecher)
+
+      *Quelle: https://de.wikipedia.org/wiki/5.1 [23.04.2018] (adaptiert).*
+
+      Jeder der fünf Lautsprecher ($C$, $L_1$, $L_2$, $R_1$, $R_2$) ist in diesem Fall 2 m vom Hörer ($H$) entfernt.
+      Der Punkt $H$ liegt im Koordinatenursprung.
+    prompt: Geben Sie die kartesischen Koordinaten von $R_1$ an!
+    type: number
+    sentence: $R_1 = ($ __1__ $\mid$ __2__ $)$
+    correct: [1, 1.7..1.75]
+    solution: |
+      $R_1 = (1 \mid \sqrt{3})$
+
+      mögliche Vorgehensweise:
+      $x(R_1) = 2 \cdot \cos(60°) = 2 \cdot \dfrac{1}{2} = 1$
+
+      $y(R_1) = 2 \cdot \sin(60°) = 2 \cdot \dfrac{\sqrt{3}}{2} = \sqrt{3}$
+
+      *Toleranzintervall für die $y$-Koordinate: $[1,7;\ 1,75]$*
+    topic: AG 4.2
+    suggested: [topic]
+  - id: d2
+    prompt: Geben Sie die Entfernung zwischen $L_2$ und $R_2$ an!
+    type: number
+    sentence: __1__ m
+    correct: [3.7..3.8]
+    solution: |
+      mögliche Vorgehensweise:
+      Entfernung zwischen $L_2$ und $R_2$ $= 2 \cdot x(R_2) = 2 \cdot 2 \cdot \cos(20°) \approx 3,76$ m
+
+      *Toleranzintervall: [3,7 m; 3,8 m]*
+    topic: AG 4.1
+    suggested: [topic]
