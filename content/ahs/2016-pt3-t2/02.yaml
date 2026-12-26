@@ -1,0 +1,69 @@
+title: Ebola
+text: |
+  Ebola ist eine durch Viren ausgelöste, ansteckende Krankheit. Die Ebola-Epidemie, die 2014 in mehreren Ländern Westafrikas ausbrach, gilt nach der Weltgesundheitsorganisation WHO als die bisher schwerste Ebola-Epidemie. Der Verlauf der Epidemie wurde von der WHO genau beobachtet und dokumentiert.
+
+  In der nachstehenden Tabelle ist ein Auszug der Dokumentation der WHO für die Staaten Guinea, Liberia und Sierra Leone für drei Tage im September 2014 dargestellt. Angeführt ist jeweils die Gesamtanzahl der Erkrankten.
+
+  | Datum | 6. September | 13. September | 20. September |
+  |:---|:---:|:---:|:---:|
+  | Gesamtanzahl der Erkrankten | $4\,269$ | $4\,963$ | $5\,843$ |
+
+  *Datenquelle: http://www.who.int/csr/disease/ebola/situation-reports/en/ [20.09.2014].*
+items:
+  - id: a1
+    prompt: Geben Sie die Bedeutung der Ausdrücke $4\,963 - 4\,269$ und $\dfrac{4\,963 - 4\,269}{4\,269}$ im gegebenen Kontext an!
+    type: self_assessed
+    solution: |
+      $4\,963 - 4\,269$ gibt die absolute Zunahme der Erkrankungen in dieser Woche an.
+
+      $\dfrac{4\,963 - 4\,269}{4\,269}$ gibt die relative Zunahme der Erkrankungen in dieser Woche an.
+    topic: AN 1.1
+    suggested: [topic]
+  - id: a2
+    text: Mithilfe dieser Ausdrücke kann auf Basis der Anzahl der Erkrankungen vom 6. September 2014 und vom 13. September 2014 die Anzahl der Erkrankungen vom 20. September 2014 vorhergesagt werden, wenn man ein lineares oder ein exponentielles Wachstumsmodell zugrunde legt.
+    prompt: Ermitteln Sie die Werte beider Wachstumsmodelle für den 20. September 2014, vergleichen Sie sie mit den tatsächlichen Daten und geben Sie an, welches der beiden Modelle zur Modellierung der Anzahl der Erkrankungen im betrachteten Zeitraum eher angemessen ist!
+    type: self_assessed
+    solution: |
+      prognostizierte Erkrankungen für den 20. September 2014:
+      lineares Modell: $4\,963 + (4\,963 - 4\,269) = 5\,657$
+      exponentielles Modell: $4\,963 \cdot \left(\dfrac{4\,963 - 4\,269}{4\,269} + 1\right) \approx 5\,770$
+
+      Das exponentielle Modell ist eher angemessen, da es näher beim tatsächlichen Wert von $5\,843$ Erkrankungen liegt.
+
+      *Toleranzintervall für den exponentiellen Wert: $[5\,450;\ 5\,960]$*
+    topic: FA 5.6
+    suggested: [topic]
+  - id: b1
+    text: |
+      Mitte September 2014 zitierte die *New York Times* die Behauptung von Wissenschaftlern, die Epidemie könne 12 bis 18 Monate dauern; es könne allein bis Mitte Oktober 2014 bereits $20\,000$ Infektionsfälle geben.
+
+      *Datenquelle: http://www.nytimes.com/2014/09/13/world/africa/us-scientists-see-long-fight-against-ebola.html [29.06.2016].*
+
+      Die zeitliche Entwicklung der Anzahl von Erkrankungsfällen bei einer Epidemie kann für einen beschränkten Zeitraum durch eine Exponentialfunktion beschrieben werden. Auf Basis der Anzahl der Erkrankten vom 6. September 2014 und vom 20. September 2014 soll die Anzahl der Erkrankungsfälle in Form einer Exponentialfunktion $f$ mit $f(t) = a \cdot b^t$ modelliert werden. Die Zeit $t$ wird dabei in Tagen ab dem 6. September 2014 gemessen, der Zeitpunkt $t = 0$ entspricht dem 6. September 2014.
+    prompt: Geben Sie den Wert von $b$ an!
+    type: number
+    sentence: $b =$ __1__
+    correct: [1.02..1.03]
+    solution: |
+      Mögliche Vorgehensweise:
+      $f(0) = 4\,269$
+      $f(14) = 5\,843 = 4\,269 \cdot b^{14}$
+      $b = \sqrt[14]{\dfrac{5\,843}{4\,269}} \approx 1,0227$
+
+      *Toleranzintervall: $[1,02;\ 1,03]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie, wie viele Tage nach dem 6. September 2014 die Anzahl der Erkrankten gemäß der Modellfunktion die Zahl $20\,000$ überschreitet, und vergleichen Sie Ihr Resultat mit der Aussage der Wissenschaftler!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      $t = \dfrac{\ln\left(\dfrac{20\,000}{4\,269}\right)}{\ln(1,0227)} \approx 68,80$, also am 69. Tag nach dem 6. September 2014. Dieser Zeitpunkt ist Mitte November.
+
+      Die Aussage der Wissenschaftler, es könne bis Mitte Oktober 2014 bereits $20\,000$ Erkrankungsfälle geben, erscheint daher (nach vorliegendem Modell) nicht gerechtfertigt.
+
+      *Toleranzintervall: $[68;\ 70]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: FA 5.2
+    suggested: [topic]

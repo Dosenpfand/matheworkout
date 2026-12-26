@@ -1,0 +1,70 @@
+title: Graphen von Polynomfunktionen dritten Grades
+text: |
+  Der Verlauf des Graphen einer Polynomfunktion $f$ dritten Grades mit der Funktionsgleichung $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ mit $a, b, c, d \in \mathbb{R}$, $a \neq 0$ hängt von den Werten der Koeffizienten $a, b, c, d$ ab.
+
+  Je nach Wahl der Werte für die Koeffizienten ergibt sich unter anderem die Anzahl und Lage der Nullstellen, Extremstellen und Wendestellen von $f$.
+items:
+  - id: a1
+    prompt: Wie viele lokale Extremstellen kann $f$ höchstens haben? Geben Sie die Anzahl an und begründen Sie Ihre Antwort mithilfe der Ableitungsfunktion von $f$!
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      Nur an denjenigen Stellen, an denen $f'(x) = 0$ ist, können lokale Extremstellen von $f$ liegen. Die Ableitungsfunktion $f'$ ist eine Polynomfunktion zweiten Grades. Da die quadratische Gleichung $f'(x) = 0$ maximal zwei Lösungen hat, kann die Funktion $f$ höchstens zwei Extremstellen haben.
+    topic: FA 4.4
+    suggested: [topic]
+  - id: a2
+    prompt: Zeigen Sie für den Spezialfall $a = 1$, $b = -3$, $c = 3$, $d = 0$, dass die Funktion $f$ keine lokale Extremstelle hat!
+    type: self_assessed
+    solution: |
+      Mögliche Vorgehensweise:
+      Die 1. Ableitung $f'(x) = 3x^2 - 6x + 3$ hat genau eine Nullstelle bei $x = 1$ und hat sowohl links als auch rechts von der Nullstelle positive Werte. Damit ist die Funktion $f$ auf ihrem gesamten Definitionsbereich streng monoton wachsend und hat keine Extremstelle.
+
+      *Andere korrekte Nachweise sind ebenfalls als richtig zu werten.*
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: Wenn für alle $x \in \mathbb{R}$ die Beziehung $f(-x) = -f(x)$ gilt, dann ist der Graph von $f$ symmetrisch bezüglich des Ursprungs.
+    prompt: Geben Sie diejenigen Werte an, die die Koeffizienten $b$ und $d$ annehmen müssen, damit der Graph von $f$ mit der Gleichung $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d$ symmetrisch bezüglich des Ursprungs ist!
+    type: number
+    sentence: |
+      $b =$ __1__
+      $d =$ __2__
+    correct: [0, 0]
+    solution: |
+      $b = 0$
+      $d = 0$
+    topic: FA 1.5
+    suggested: [topic]
+  - id: b2
+    prompt: Ermitteln Sie für eine solche Funktion $f$ den Wert des Integrals $\displaystyle\int_{-x_1}^{x_1} f(x)\,\mathrm{d}x$ für ein beliebiges $x_1 > 0$ und geben Sie eine Begründung für Ihre Lösung an!
+    type: self_assessed
+    solution: |
+      $\displaystyle\int_{-x_1}^{x_1} f(x)\,\mathrm{d}x = 0$
+
+      Mögliche Begründung:
+      Wegen der Symmetrie des Graphen von $f$ bezüglich des Ursprungs begrenzt der Graph von $f$ mit der $x$-Achse in den Intervallen $[-x_1;\ 0]$ und $[0;\ x_1]$ zwei gleich große Flächenstücke, von denen eines oberhalb und eines unterhalb der $x$-Achse liegt.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: c1
+    text: Der Graph von $f$ hat auf jeden Fall einen Wendepunkt.
+    prompt: |
+      Welcher der Koeffizienten $a, b, c, d$ ist ausschlaggebend dafür, dass der Wendepunkt der Funktion $f$ auf der senkrechten Koordinatenachse liegt?
+      Geben Sie diesen Koeffizienten und die zugehörige Bedingung an!
+    type: self_assessed
+    solution: |
+      $f''(x) = 0$
+      $6a \cdot x + 2b = 0$
+      $x = -\dfrac{b}{3a}$
+      $x = 0 \Rightarrow b = 0$
+    topic: AN 3.3
+    suggested: [topic]
+  - id: c2
+    prompt: Geben Sie eine zusätzliche Bedingung dafür an, dass der Graph von $f$ im Wendepunkt $W = (0 \mid f(0))$ eine zur $x$-Achse parallele Tangente hat!
+    type: self_assessed
+    solution: |
+      $f'(x) = 3a \cdot x^2 + c$
+      $f'(0) = 0 \Rightarrow c = 0$
+
+      *Die Aufgabe ist auch bei korrektem Ansatz als richtig gelöst zu werten.*
+    topic: AN 3.3
+    suggested: [topic]

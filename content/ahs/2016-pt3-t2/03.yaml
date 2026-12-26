@@ -1,0 +1,137 @@
+title: Nettomonatseinkommen
+text: |
+  Das Nettomonatseinkommen erwerbstätiger Personen hängt von sozioökonomischen Faktoren wie Alter, Staatsangehörigkeit, Schulbildung, Beschäftigungsausmaß und beruflicher Stellung ab. Die nachstehende Tabelle zeigt Daten zu den Nettomonatseinkommen unselbständig Erwerbstätiger in Österreich im Jahresdurchschnitt 2010 in Abhängigkeit von sozioökonomischen Faktoren. Alle folgenden Aufgabenstellungen beziehen sich auf diese Daten des Jahres 2010.
+
+  10 %, 25 %, 50 %, 75 % bzw. 90 % verdienen weniger als oder gleich viel wie … Euro
+
+  | Merkmale | unselbständig Erwerbstätige in $1\,000$ Personen | arithmetisches Mittel in Euro | 10 % | Quartile: 25 % | Quartile: 50 % (Median) | Quartile: 75 % | 90 % |
+  |:---|---:|---:|---:|---:|---:|---:|---:|
+  | **Insgesamt** | $3\,407,9$ | $1\,872,7$ | 665,0 | $1\,188,0$ | $1\,707,0$ | $2\,303,0$ | $3\,122,0$ |
+  | **Alter** | | | | | | | |
+  | 15–19 Jahre | 173,5 | 799,4 | 399,0 | 531,0 | 730,0 | $1\,020,0$ | $1\,315,0$ |
+  | 20–29 Jahre | 705,1 | $1\,487,0$ | 598,0 | $1\,114,0$ | $1\,506,0$ | $1\,843,0$ | $2\,175,0$ |
+  | 30–39 Jahre | 803,1 | $1\,885,7$ | 770,0 | $1\,252,0$ | $1\,778,0$ | $2\,306,0$ | $2\,997,0$ |
+  | 40–49 Jahre | $1\,020,4$ | $2\,086,1$ | 863,0 | $1\,338,0$ | $1\,892,0$ | $2\,556,0$ | $3\,442,0$ |
+  | 50–59 Jahre | 632,8 | $2\,205,0$ | 893,0 | $1\,394,0$ | $1\,977,0$ | $2\,779,0$ | $3\,710,0$ |
+  | 60+ Jahre | 73,0 | $2\,144,7$ | 258,0 | 420,0 | $1\,681,0$ | $3\,254,0$ | $4\,808,0$ |
+  | **Höchste abgeschlossene Schulbildung** | | | | | | | |
+  | Pflichtschule | 523,4 | $1\,183,0$ | 439,0 | 677,0 | $1\,104,0$ | $1\,564,0$ | $1\,985,0$ |
+  | Lehre | $1\,385,2$ | $1\,789,3$ | 833,0 | $1\,303,0$ | $1\,724,0$ | $2\,143,0$ | $2\,707,0$ |
+  | BMS | 454,4 | $1\,777,1$ | 733,0 | $1\,199,0$ | $1\,677,0$ | $2\,231,0$ | $2\,824,0$ |
+  | Höhere Schule | 557,2 | $2\,061,6$ | 590,0 | $1\,218,0$ | $1\,824,0$ | $2\,624,0$ | $3\,678,0$ |
+  | Universität | 487,7 | $2\,723,4$ | $1\,157,0$ | $1\,758,0$ | $2\,480,0$ | $3\,376,0$ | $4\,567,0$ |
+  | **Berufliche Stellung** | | | | | | | |
+  | Lehrlinge | 134,2 | 775,3 | 466,0 | 551,0 | 705,0 | 930,0 | $1\,167,0$ |
+  | Angestellte(r) | $1\,800,3$ | $2\,018,1$ | 705,0 | $1\,222,0$ | $1\,771,0$ | $2\,489,0$ | $3\,550,0$ |
+  | Arbeiter(in) | $1\,030,9$ | $1\,539,3$ | 627,0 | $1\,135,0$ | $1\,554,0$ | $1\,922,0$ | $2\,274,0$ |
+  | Beamte und Vertragsbedienstete | 442,5 | $2\,391,4$ | $1\,377,0$ | $1\,800,0$ | $2\,295,0$ | $2\,848,0$ | $3\,492,0$ |
+
+  *Datenquelle: Statistik Austria (Hrsg.) (2012). Arbeitsmarktstatistik. Jahresergebnisse 2011. Mikrozensus-Arbeitskräfteerhebung. Wien: Statistik Austria. S. 81 (adaptiert).*
+figures:
+  achsen: {page: 8, box: [155, 133, 480, 362]}
+  loesung: {from: LO, page: 5, box: [250, 168, 580, 397]}
+items:
+  - id: a1
+    prompt: |
+      Zeichnen Sie in der nachstehenden Grafik ein Diagramm, das die Medianeinkommen der 20- bis 59-Jährigen darstellt! Verwenden Sie dafür die auf die Hunderterstelle gerundeten Medianeinkommen.
+
+      ![Leeres Diagramm mit Gitter, waagrecht Alter mit den vier Abschnitten 20–29, 30–39, 40–49 und 50–59, senkrecht Euro von 1000 bis 2200 in Zweihunderterschritten.](fig:achsen)
+    type: self_assessed
+    solution: |
+      Mögliches Diagramm:
+
+      ![Säulendiagramm mit aneinandergrenzenden Säulen: 20–29 Jahre 1500 Euro, 30–39 Jahre 1800 Euro, 40–49 Jahre 1900 Euro, 50–59 Jahre 2000 Euro.](fig:loesung)
+    topic: WS 1.2
+    suggested: [topic]
+  - id: a2
+    prompt: Ist es anhand der Daten in der gegebenen Tabelle möglich, die Nettomonatseinkommen der 20- bis 29-Jährigen und der 30- bis 39-Jährigen in Boxplots (Kastenschaubildern) gegenüberzustellen? Begründen Sie Ihre Antwort!
+    type: self_assessed
+    solution: Die Gegenüberstellung der Nettomonatseinkommen in Boxplots (Kastenschaubildern) ist anhand der gegebenen Daten nicht möglich, da die niedrigsten und die höchsten Nettomonatseinkommen (Minimum und Maximum) in der Tabelle nicht angegeben sind.
+    topic: WS 1.2
+    suggested: [topic]
+  - id: b1
+    text: |
+      Jemand hat das arithmetische Mittel aller Nettomonatseinkommen anhand der arithmetischen Mittel der sechs Altersklassen folgendermaßen berechnet:
+
+      $\dfrac{799,4 + 1\,487,0 + 1\,885,7 + 2\,086,1 + 2\,205,0 + 2\,144,7}{6} \approx 1\,768,0$
+
+      In der gegebenen Tabelle ist allerdings für das arithmetische Mittel aller Einkommen der Wert $1\,872,7$ angegeben.
+    prompt: Begründen Sie, warum die oben angeführte Rechnung nicht das richtige Ergebnis liefert, und geben Sie den richtigen Ansatz für die Berechnung an!
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      Die angeführte Rechnung ist falsch, da die Anzahl der Erwerbstätigen in den einzelnen Altersklassen nicht berücksichtigt ist.
+
+      Ein richtiger Ansatz lautet:
+      $\dfrac{799,4 \cdot 173,5 + 1\,487 \cdot 705,1 + 1\,885,7 \cdot 803,1 + 2\,086,1 \cdot 1\,020,4 + 2\,205 \cdot 632,8 + 2\,144,7 \cdot 73}{3\,407,9}$
+    topic: WS 1.3
+    suggested: [topic]
+  - id: b2
+    text: Bei der Altersklasse 60+ ist das arithmetische Mittel der Nettomonatseinkommen deutlich (um fast € 500) größer als das Medianeinkommen dieser Altersklasse.
+    prompt: Geben Sie eine daraus ableitbare Schlussfolgerung im Hinblick auf sehr niedrige bzw. sehr hohe Nettomonatseinkommen in dieser Altersklasse an!
+    type: self_assessed
+    solution: |
+      Mögliche Begründung:
+      In der Altersklasse 60+ weichen die sehr hohen Nettomonatseinkommen viel stärker vom Medianeinkommen ab als die sehr niedrigen Einkommen.
+    topic: WS 1.4
+    suggested: [topic]
+  - id: c1
+    prompt: Geben Sie die Werte des 1. und des 3. Quartils der Nettomonatseinkommen der unselbständig Erwerbstätigen mit Pflichtschulabschluss als höchste abgeschlossene Schulbildung an!
+    type: number
+    sentence: |
+      1\. Quartil: __1__
+      3\. Quartil: __2__
+    correct: [677, 1564]
+    solution: |
+      1\. Quartil: € 677,0
+      3\. Quartil: € 1.564,0
+    topic: WS 1.1
+    suggested: [topic]
+  - id: c2
+    text: |
+      Der Interquartilsabstand ist die Differenz von 3. und 1. Quartil.
+      Ein Experte behauptet: „Mit zunehmender höchster abgeschlossener Schulbildung, die über einen Pflichtschulabschluss hinausgeht, nimmt auch der Interquartilsabstand der Nettomonatseinkommen zu.“
+    prompt: Verifizieren oder widerlegen Sie diese Behauptung und verwenden Sie dazu die Daten in der gegebenen Tabelle!
+    type: self_assessed
+    solution: |
+      Die Behauptung ist richtig, wie die folgenden Interquartilsabstände zeigen:
+      Lehrabschluss: € 840
+      BMS-Abschluss: € 1.032
+      Abschluss einer höheren Schule: € 1.406
+      Universitätsabschluss: € 1.618
+    topic: WS 1.3
+    suggested: [topic]
+  - id: d1
+    text: |
+      Die Daten in der gegebenen Tabelle zeigen, dass ungefähr 53 % der unselbständig Erwerbstätigen Angestellte und ungefähr 30 % Arbeiter/innen sind.
+      In einem Kommentar zum Arbeitsmarktbericht ist zu lesen: „Der relative Anteil der Angestellten ist um ungefähr 23 % höher als der relative Anteil der Arbeiter/innen.“
+    prompt: Ist diese Aussage richtig? Begründen Sie Ihre Antwort!
+    type: self_assessed
+    solution: |
+      Die Aussage ist nicht richtig.
+
+      Mögliche Begründungen:
+      Für diesen Vergleich muss der relative Anteil (in Prozent) der Arbeiter/innen als Grundwert verwendet werden.
+
+      *oder:*
+
+      In der Aussage wurde ein relativer Zuwachs (in Prozent) mit einem Zuwachs von Prozentpunkten verwechselt.
+
+      *Eine richtige Berechnung des relativen Anteils (ca. 75 % mehr Angestellte) ist auch als richtig zu werten.*
+    topic: AN 1.1
+    suggested: [topic]
+  - id: d2
+    prompt: |
+      Überprüfen Sie folgende Aussagen über Nettomonatseinkommen anhand der Daten in der gegebenen Tabelle!
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Angestellte verdienen im Durchschnitt um über € 500 mehr als Arbeiter/innen.
+      - Höchstens ein Viertel der Arbeiter/innen verdient mehr als € 1.922.
+      - Die Spannweite des Nettomonatseinkommens kann anhand der Daten in der Tabelle nicht exakt angegeben werden.
+      - Drei Viertel der Lehrlinge verdienen mindestens € 930.
+      - Genau die Hälfte der Beamten und Vertragsbediensteten verdient exakt € 1.800.
+    correct: [2, 3]
+    topic: WS 1.1
+    suggested: [topic]
