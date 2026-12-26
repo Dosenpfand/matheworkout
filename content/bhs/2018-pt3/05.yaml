@@ -1,0 +1,48 @@
+title: Medikamentenabbau
+text: Eine Ärztin verschreibt einem Patienten zur Behandlung seines Bluthochdrucks ein Medikament mit einer Wirkstoffmenge von 240 mg pro Tablette, welches im Körper exponentiell mit einer Halbwertszeit von 3 Stunden abgebaut wird. Man nimmt an, dass der Wirkstoff nach Einnahme einer Tablette sofort in das Blut übergeht.
+figures:
+  diagramm: {page: 9, box: [90, 305, 535, 633]}
+  loesung-diagramm: {from: LO, page: 8, box: [100, 183, 520, 465]}
+items:
+  - id: a1
+    points: 2
+    text: Ein Patient nimmt um 7 Uhr und um 19 Uhr jeweils eine Tablette ein.
+    prompt: |
+      Stellen Sie die Wirkstoffmenge des Medikaments im Körper des Patienten als Funktion der Zeit für die ersten 24 Stunden nach der ersten Einnahme in der unten stehenden Abbildung grafisch dar.
+
+      ![Leeres Koordinatensystem; waagrecht die Zeit nach der ersten Einnahme in h von 0 bis 24 (Gitterlinien im Abstand von 3), senkrecht die Wirkstoffmenge im Körper in mg von 0 bis 260 (Gitterlinien im Abstand von 20).](fig:diagramm)
+    type: self_assessed
+    solution: "![Der Graph beginnt bei (0|240) und fällt exponentiell über (3|120), (6|60) und (9|30) auf (12|15). Bei 12 Stunden springt er auf 255 und fällt dann wieder exponentiell über etwa (15|128), (18|64) und (21|32) auf etwa (24|16).](fig:loesung-diagramm)"
+    topic: "3.5"
+    suggested: [topic]
+  - id: b1
+    prompt: Argumentieren Sie, weshalb der Wirkstoff bei einmaliger Einnahme nach diesem Modell nach 24 Stunden nicht vollständig aus dem Körper verschwunden sein kann.
+    type: self_assessed
+    solution: |
+      Bei Verwendung des exponentiellen Modells sinkt die im Körper vorhandene Wirkstoffmenge theoretisch niemals auf null ab. Nach 24 Stunden sind 8 Halbwertszeiten vergangen, d. h., ein Anteil von $\left(\dfrac{1}{2}\right)^8 > 0$ befindet sich noch im Blut.
+    topic: "3.5"
+    suggested: [topic]
+  - id: c1
+    points: 2
+    text: Ein anderer Patient nimmt einmalig nur um 7 Uhr Früh 2 Tabletten ein. Das Medikament wirkt bei einer Mindestmenge von 50 mg, darunter ist seine Wirkung vernachlässigbar.
+    prompt: Bestimmen Sie, wie lange das Medikament wirkt.
+    type: number
+    sentence: __1__ Stunden
+    correct: [9.7..9.8]
+    solution: |
+      Modellierung durch eine Exponentialfunktion mit einer Halbwertszeit von 3 Stunden und einer Startmenge von 480 mg:
+
+      $N(t) = N_0 \cdot a^t$
+
+      $240 = 480 \cdot a^3$
+
+      $a = 0,5^{\frac{1}{3}} = 0,79370...$
+
+      $N(t) = 480 \cdot a^t$
+
+      Berechnung des Wirkungszeitraums:
+
+      $50 = 480 \cdot a^t$
+      $t = 9,7...$
+    topic: "3.5"
+    suggested: [topic, range]

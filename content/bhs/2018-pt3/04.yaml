@@ -1,0 +1,65 @@
+title: Scheunentor
+text: |
+  Ein Scheunentor besteht aus 2 symmetrischen Flügeln. Die Vorderseite des Scheunentors (Rechteck mit einem aufgesetzten Bogen) ist in der nachstehenden Abbildung vereinfacht dargestellt.
+
+  ![Rechteck, dessen obere Seite durch einen flachen, nach oben gewölbten Bogen ersetzt ist. Eine lotrechte Linie in der Mitte teilt das Tor in zwei gleich breite Flügel.](fig:tor)
+figures:
+  tor: {page: 8, box: [270, 184, 420, 305]}
+  bogen: {page: 8, box: [240, 347, 480, 560]}
+items:
+  - id: a1
+    text: |
+      Der Bogen des Scheunentors kann näherungsweise durch den Graphen einer quadratischen Funktion mit folgender Gleichung beschrieben werden (vergleiche nachstehende Abbildung):
+
+      $y = a \cdot x^2 + b$
+
+      $x, y$ … Koordinaten in m
+
+      ![Scheunentor im Koordinatensystem mit x in m und y in m. Die Unterseite liegt auf der x-Achse, die y-Achse verläuft durch die Mitte des Tors. Links und rechts der y-Achse ist das Tor jeweils 2,0 m breit. Die lotrechten Seiten sind 3,0 m hoch, der höchste Punkt des Bogens liegt auf der y-Achse um 0,4 m höher als die oberen Enden der Seiten.](fig:bogen)
+    prompt: Berechnen Sie die Koeffizienten $a$ und $b$.
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [-0.1, 3.4]
+    solution: |
+      Koordinatensystem in der Symmetrieachse:
+      $y(0) = 3,4\colon \quad 3,4 = b$
+      $y(2) = 3\colon \quad 3 = 4 \cdot a + 3,4 \quad \Rightarrow \quad a = -0,1$
+    topic: "3.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für ein anderes Scheunentor, dessen Flügel jeweils 2,5 m breit sind, lässt sich der Bogen näherungsweise durch den Graphen der quadratischen Funktion $f$ beschreiben:
+
+      $f(x) = -0,08 \cdot x^2 + 4$
+
+      $x$ … Koordinate in m
+      $f(x)$ … Höhe des Scheunentors an der Stelle $x$ in m
+    prompt: Berechnen Sie den Flächeninhalt der Vorderseite des Scheunentors.
+    type: number
+    sentence: __1__ m²
+    correct: [19.1..19.2]
+    solution: |
+      $A = 2 \cdot \displaystyle\int_0^{2,5} (-0,08 \cdot x^2 + 4) \, \mathrm{d}x = \dfrac{115}{6} \approx 19,17$
+
+      Der Flächeninhalt beträgt rund 19,17 m².
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Der Flächeninhalt der Vorderseite eines anderen Scheunentors beträgt 16 m². Das Scheunentor hat eine Dicke von 8 cm. Für die Stärke der Verankerung ist es wichtig, die Masse des Tors zu kennen.
+      Die Masse ist das Produkt aus Volumen und Materialdichte.
+      Die Materialdichte beträgt 0,7 kg/dm³.
+    prompt: Ermitteln Sie die Masse des Scheunentors in Tonnen.
+    type: number
+    sentence: __1__ t
+    correct: [0.896..0.9]
+    solution: |
+      Das Volumen $V$ ist das Produkt aus Flächeninhalt und Dicke: 16 m² = 1 600 dm²; 8 cm = 0,8 dm
+
+      $V = 1\,600\ \text{dm}^2 \cdot 0,8\ \text{dm} = 1\,280\ \text{dm}^3$
+      Masse des Scheunentors: $m = 0,7\ \text{kg/dm}^3 \cdot 1\,280\ \text{dm}^3 = 896\ \text{kg} = 0,896\ \text{t}$
+      Die Masse des Scheunentors beträgt 0,896 t.
+    topic: "1.3"
+    suggested: [topic, range]

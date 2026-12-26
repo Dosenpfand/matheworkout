@@ -1,0 +1,63 @@
+title: Staudamm
+figures:
+  querschnitt: {page: 16, box: [190, 240, 425, 463]}
+  exponentialfunktion: {page: 17, box: [130, 118, 490, 465]}
+  loesung-umkehrfunktion: {from: LO, page: 15, box: [130, 324, 490, 676]}
+items:
+  - id: a1
+    text: |
+      Ein Staudamm hat den unten – nicht maßstabgetreu – dargestellten Querschnitt mit den Punkten $P_1 = (10|50)$ und $P_2 = (20|0)$. Alle Angaben erfolgen in Metern. Der Verlauf zwischen den Punkten $P_1$ und $P_2$ wird durch den Graphen einer Funktion $f$ beschrieben:
+
+      $f(x) = a + b \cdot \ln(x)$
+
+      $x, f(x)$ … Koordinaten in m
+
+      ![Koordinatensystem mit x in m und f(x) in m. Die graue Fläche ist links durch die senkrechte Achse, unten durch die x-Achse, oben durch eine waagrechte Strecke in der Höhe 50 von der senkrechten Achse bis zum Punkt P₁ und rechts durch den Graphen von f begrenzt. Dieser fällt von P₁ nach rechts bis zum Punkt P₂ auf der x-Achse.](fig:querschnitt)
+    prompt: Stellen Sie ein Gleichungssystem auf, mit dem die Parameter $a$ und $b$ ermittelt werden können.
+    type: self_assessed
+    solution: |
+      I: $50 = a + b \cdot \ln(10)$
+      II: $0 = a + b \cdot \ln(20)$
+    topic: B_P_3.3
+    suggested: [topic]
+  - id: a2
+    text: |
+      Es wurden folgende Werte für $a$ bzw. $b$ ermittelt:
+      $a = 216,1$
+      $b = -72,1$
+    prompt: Berechnen Sie die Breite des Staudamms auf halber Höhe.
+    type: number
+    sentence: __1__ m
+    correct: [14.1..14.2]
+    solution: |
+      $25 = 216,1 - 72,1 \cdot \ln(x) \quad \Rightarrow \quad x = 14,16... \approx 14,2$
+      Die Breite in halber Höhe beträgt rund 14,2 m.
+    topic: B_P_3.3
+    suggested: [topic, range]
+  - id: a3
+    points: 2
+    prompt: Berechnen Sie den Inhalt der Querschnittsfläche des Staudamms (graue Fläche).
+    type: number
+    sentence: __1__ m²
+    correct: [722..722.4]
+    solution: |
+      $A = 10 \cdot 50 + \displaystyle\int_{10}^{20} (216,1 - 72,1 \cdot \ln(x)) \, \mathrm{d}x = 722,31... \approx 722,3$
+      Der Inhalt der Querschnittsfläche beträgt rund 722,3 m².
+    topic: "4.8"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Im unten stehenden Diagramm ist der Graph einer Exponentialfunktion $f_1$ eingezeichnet.
+
+      ![Koordinatensystem mit x und y jeweils von –5 bis 5, Gitterlinien im Abstand von 1. Der Graph von f₁ steigt immer steiler an. Er verläuft links knapp über der x-Achse, geht durch den Punkt (0|1) und verläuft etwa durch (–1|0,4), (1|2,7) und (1,6|5).](fig:exponentialfunktion)
+    prompt: Zeichnen Sie in diesem Diagramm den Graphen der zugehörigen Umkehrfunktion $f_2$ ein.
+    type: self_assessed
+    solution: "![Zusätzlich eingezeichnet sind strichpunktiert die Gerade y = x und der Graph von f₂. Dieser kommt rechts der y-Achse steil von unten, verläuft durch (1|0) und steigt immer flacher werdend etwa durch (2,7|1) und (5|1,6).](fig:loesung-umkehrfunktion)"
+    topic: B_P_3.3
+    suggested: [topic]
+  - id: b2
+    prompt: Beschreiben Sie, welche Bedeutung die Gerade $y = x$ für den Zusammenhang der Graphen der Funktionen $f_1$ und $f_2$ hat.
+    type: self_assessed
+    solution: Die Funktionsgraphen liegen symmetrisch zur Geraden $y = x$.
+    topic: B_P_3.3
+    suggested: [topic]

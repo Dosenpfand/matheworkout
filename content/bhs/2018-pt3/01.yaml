@@ -1,0 +1,62 @@
+title: Treppenlift
+text: Vielen Menschen fällt das Treppensteigen mit zunehmendem Alter immer schwerer. Ein Treppenlift kann das Überwinden der Treppe wieder erheblich erleichtern.
+figures:
+  treppe: {page: 5, box: [232, 188, 570, 424], hide: [[215, 375, 254, 408]]}
+  loesung-steigung: {from: LO, page: 4, box: [245, 325, 375, 486]}
+items:
+  - id: a1
+    text: |
+      Ein Treppenlift wird gebaut. Dafür muss eine Führungsschiene mit der Länge $l$ montiert werden (siehe nachstehende Abbildung).
+      Die Stufenhöhe $h$ und die Stufentiefe $t$ einer geradlinig verlaufenden Treppe stehen im Verhältnis $h : t = 3 : 4$.
+
+      Die Treppe besteht aus insgesamt 11 Stufen.
+      Die Führungsschiene des Lifts soll direkt auf den Stufen aufliegen.
+
+      ![Schrägbild einer Treppe, die von rechts unten nach links oben führt und auf einer ebenen Fläche steht. Bei der untersten Stufe sind die lotrechte Stufenhöhe h und die waagrechte Stufentiefe t eingezeichnet, sie schließen einen rechten Winkel ein. Die Führungsschiene ist eine Strecke, die an den vorderen Kanten aller Stufen anliegt und vom Boden bis zur obersten Stufe reicht. Ein Doppelpfeil parallel dazu gibt ihre Länge l an.](fig:treppe)
+    prompt: Stellen Sie eine Gleichung der Funktion auf, die die Länge der Führungsschiene in Abhängigkeit von der Stufentiefe beschreibt.
+    type: self_assessed
+    solution: |
+      $h : t = 3 : 4 \quad \Rightarrow \quad h = \dfrac{3}{4} \cdot t$
+
+      $\sqrt{t^2 + h^2} = \sqrt{t^2 + \left(\dfrac{3}{4} \cdot t\right)^2}$
+
+      $l(t) = 11 \cdot \sqrt{t^2 + \left(\dfrac{3}{4} \cdot t\right)^2}$
+
+      $t$ … Stufentiefe in cm
+      $l(t)$ … Länge der Führungsschiene bei einer Stufentiefe $t$ in cm
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: Ein Unternehmen bietet Treppenlifte an, die eine Steigung von 200 % überwinden können.
+    prompt: Stellen Sie anhand einer Skizze eine Steigung von 200 % dar.
+    type: self_assessed
+    solution: "![Rechtwinkeliges Dreieck mit der waagrechten Kathete 100 und der lotrechten Kathete 200. Die Hypotenuse steigt von links unten nach rechts oben an.](fig:loesung-steigung)"
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Frau Huber möchte in ihrem Haus einen Treppenlift einbauen lassen.
+      Folgende zwei Angebote stehen zur Wahl (mögliche Zinsen bleiben unberücksichtigt):
+      Angebot 1: ein Treppenlift zu einem Kaufpreis von € 9.480
+      Angebot 2: ein Treppenlift mit einer Einmalzahlung von € 300 und einer monatlichen Miete von € 60
+    prompt: Stellen Sie für beide Angebote je eine Funktionsgleichung auf, die die Kosten in Abhängigkeit von der Zeit in Monaten beschreibt.
+    type: self_assessed
+    solution: |
+      $K_1(t) = 9\,480$
+      $K_2(t) = 60 \cdot t + 300$
+
+      $t$ … Anzahl der Monate
+      $K_1(t), K_2(t)$ … Gesamtkosten nach $t$ Monaten in Euro
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    text: Frau Huber plant, in 10 Jahren ins Seniorenheim zu übersiedeln, und benötigt dann keinen Treppenlift mehr.
+    prompt: Überprüfen Sie nachweislich, ob Angebot 2 für Frau Huber unter dieser Annahme günstiger als Angebot 1 ist.
+    type: self_assessed
+    solution: |
+      $K_2(120) = 7\,500$
+      $7\,500 < 9\,480$
+
+      Wenn Frau Huber den Treppenlift nur für 10 Jahre benötigt, ist Angebot 2 günstiger.
+    topic: "3.2"
+    suggested: [topic]

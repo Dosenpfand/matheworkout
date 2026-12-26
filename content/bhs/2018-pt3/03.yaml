@@ -1,0 +1,61 @@
+title: Münzen
+text: Susi und Markus spielen mit fairen Münzen. Beim Werfen einer fairen Münze treten die beiden Ereignisse „Kopf“ und „Zahl“ jeweils mit gleicher Wahrscheinlichkeit auf.
+items:
+  - id: a1
+    text: |
+      Susi hat eine Schachtel mit 3 Ein-Euro-Münzen und 5 Zwei-Euro-Münzen.
+      Markus hat eine Schachtel mit 2 Ein-Euro-Münzen und 3 Zwei-Euro-Münzen.
+      Beide ziehen aus ihrer Schachtel zufällig jeweils 1 Münze.
+    prompt: Geben Sie diejenigen Möglichkeiten an, die zu einem Gesamtwert von € 3 führen (bei Susi und Markus zusammen).
+    type: self_assessed
+    solution: Die Möglichkeit, dass die Summe der gezogenen Münzen 3 Euro beträgt, besteht nur, wenn man entweder aus Susis Box 1 Ein-Euro-Münze und aus Markus’ Box 1 Zwei-Euro-Münze zieht oder aus Susis Box 1 Zwei-Euro-Münze und aus Markus’ Box 1 Ein-Euro-Münze zieht.
+    topic: "5.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass durch die beiden Ziehungen ein Gesamtwert von € 3 erzielt wird.
+    type: number
+    sentence: __1__
+    correct: [0.475]
+    solution: |
+      $P(S = 1 \text{ und } M = 2) = \dfrac{3}{8} \cdot \dfrac{3}{5}$
+
+      $P(S = 2 \text{ und } M = 1) = \dfrac{5}{8} \cdot \dfrac{2}{5}$
+
+      Die Summe dieser Wahrscheinlichkeiten ist die gesuchte Lösung:
+      $\dfrac{9}{40} + \dfrac{10}{40} = \dfrac{19}{40} = 47,5\ \%$
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Markus will eine Zwei-Euro-Münze 10-mal werfen.
+      Susi stellt die Frage: „Mit welcher Wahrscheinlichkeit erhalten wir mindestens 3-mal ‚Zahl‘?“
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass bei 10 Würfen mindestens 3-mal „Zahl“ geworfen wird.
+    type: number
+    sentence: __1__
+    correct: [0.945..0.95]
+    solution: |
+      Berechnung der Wahrscheinlichkeit mithilfe der Binomialverteilung: $n = 10$ und $p = 0,5$
+
+      $P(X \geq 3) = 0,9453... \approx 94,5\ \%$
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Susi und Markus beschäftigen sich mit der Wahrscheinlichkeit, mit der „Zahl“ beim wiederholten Werfen einer Münze auftritt. Dabei stoßen sie auf folgende Gleichung:
+
+      $P(X \geq 1) = 1 - 0,5^n = 0,9375$
+
+      $X$ … Anzahl der Würfe mit dem Ergebnis „Zahl“
+    prompt: Berechnen Sie $n$.
+    type: number
+    sentence: $n =$ __1__
+    correct: [4]
+    solution: $n = \dfrac{\ln(0,0625)}{\ln(0,5)} = 4$
+    topic: "5.5"
+    suggested: [topic]
+  - id: c2
+    prompt: Interpretieren Sie die Bedeutung der Zahl $n$ in diesem Zusammenhang.
+    type: self_assessed
+    solution: $n$ gibt an, wie oft man die Münze werfen muss, damit mit einer Wahrscheinlichkeit von 93,75 % mindestens 1-mal „Zahl“ geworfen wird.
+    topic: "5.5"
+    suggested: [topic]

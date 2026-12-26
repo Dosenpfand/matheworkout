@@ -1,0 +1,78 @@
+title: Bastelarbeit im Kindergarten
+text: |
+  Als Werkarbeit in einem Kindergarten sollen Katzenköpfe aus Modelliermasse gestaltet werden. Als Vorlage dazu dient eine Ausstechform. Die Begrenzungslinien dieser Ausstechform können durch die Graphen der Funktionen $f$ und $g$ beschrieben werden:
+
+  $f(x) = -0,5 \cdot x^4 + 1,8 \cdot x^2 + 5$
+  $g(x) = 0,8 \cdot x^2 + 1$
+
+  $x, f(x), g(x)$ … Koordinaten in cm
+
+  Die Graphen dieser Funktionen sind in der nachstehenden Abbildung dargestellt.
+
+  ![Koordinatensystem mit x in cm von –3 bis 3 und f(x), g(x) in cm von 0 bis 7. Zwei zur senkrechten Achse symmetrische Linien, die nicht beschriftet sind, begrenzen von x = –2 bis x = 2 eine Fläche und treffen einander in den Punkten (–2|4,2) und (2|4,2). Die untere Linie ist ein Bogen mit dem tiefsten Punkt (0|1). Die obere Linie hat bei x = 0 einen Tiefpunkt mit dem Wert 5 und links und rechts davon je einen Hochpunkt zwischen den Werten 6 und 7.](fig:katzenkopf)
+figures:
+  katzenkopf: {page: 11, box: [180, 282, 445, 575]}
+items:
+  - id: a1
+    prompt: Argumentieren Sie mithilfe der Funktionsgleichungen, dass der Graph der Funktion $f$ die obere Begrenzungslinie und der Graph der Funktion $g$ die untere Begrenzungslinie beschreibt (und nicht umgekehrt).
+    type: self_assessed
+    solution: |
+      Der Graph der Funktion $g$ ist eine (nach oben offene) quadratische Parabel, also die untere Begrenzungslinie.
+
+      *oder:*
+
+      $f(0) = 5$ und $g(0) = 1$
+
+      *Diese Aufgabenstellung erlaubt vielfältige Lösungsmöglichkeiten.*
+    topic: "3.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Modelliermasse erhält man in quaderförmigen Packungen mit folgenden Maßen:
+      (B) 95 mm × (T) 25 mm × (H) 200 mm
+    prompt: Berechnen Sie das Volumen einer Packung Modelliermasse in cm³.
+    type: number
+    sentence: __1__ cm³
+    correct: [475]
+    solution: |
+      Volumen einer Packung Modelliermasse in cm³:
+      $V = 9,5 \cdot 2,5 \cdot 20 = 475$
+
+      Das Volumen einer Packung Modelliermasse beträgt 475 cm³.
+    topic: "2.5"
+    suggested: [topic]
+  - id: b2
+    points: 2
+    text: Jedes Kind soll mithilfe der Form einen 2 cm dicken Katzenkopf ausstechen können.
+    prompt: Berechnen Sie, wie viele Packungen Modelliermasse man mindestens benötigt, damit alle 24 Kinder der Gruppe jeweils einen Katzenkopf basteln können.
+    type: number
+    sentence: mindestens __1__ Packungen
+    correct: [2]
+    solution: |
+      Volumen eines modellierten Katzenkopfes in cm³: $V = 2 \cdot \displaystyle\int_{-2}^{2} [f(x) - g(x)] \, \mathrm{d}x = \dfrac{448}{15} \approx 29,87$
+
+      Volumen von 24 modellierten Katzenköpfen in cm³: $24 \cdot \dfrac{448}{15} = 716,8$
+
+      Da eine Packung 475 cm³ beinhaltet, benötigt man also mindestens 2 Packungen Modelliermasse.
+    topic: "4.8"
+    suggested: [topic]
+  - id: c1
+    text: Um die Werkarbeit der Kinder schön verpacken zu können, sollen Schachteln mit rechteckiger Grundfläche gefaltet werden. Jeder Katzenkopf soll in eine solche Schachtel gelegt werden. Eine Seite der Schachtel-Grundfläche muss mindestens 4 cm lang sein.
+    prompt: Berechnen Sie die Mindestabmessung der anderen Seite der Grundfläche.
+    type: number
+    sentence: __1__ cm
+    correct: [5.62]
+    solution: |
+      Der Tiefpunkt $(0|1)$ von $g$ kann der Abbildung entnommen werden: $g(0) = 1$.
+
+      Berechnung der Maximumstellen von $f$:
+      $f'(x) = -2 \cdot x^3 + 3,6 \cdot x$
+
+      Lösung der Gleichung $f'(x) = 0$:
+      $x_1 = 0$ (Minimumstelle)
+      $x_{2, 3} = \pm\sqrt{1,8}$ (Maximumstellen)
+
+      Mindestabmessung in cm: $f(\sqrt{1,8}) - g(0) = \dfrac{281}{50} = 5,62$
+      Die andere Seite der Grundfläche muss mindestens 5,62 cm lang sein.
+    topic: "4.4"
+    suggested: [topic]

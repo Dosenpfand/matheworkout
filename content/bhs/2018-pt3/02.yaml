@@ -1,0 +1,47 @@
+title: Kurvenfahrt
+text: |
+  Ein Motorradfahrer durchfährt eine kreisförmig angelegte Kurve.
+  Die Formel für den Betrag der Fliehkraft lautet:
+
+  $F = \dfrac{m \cdot v^2}{r}$
+
+  $F$ … Betrag der Fliehkraft in Newton (N)
+  $m$ … Masse in kg (Motorrad und Fahrer)
+  $v$ … Geschwindigkeit des Motorradfahrers in m/s
+  $r$ … Radius der Kurve in m
+figures:
+  loesung-fliehkraft: {from: LO, page: 5, box: [160, 243, 460, 520]}
+items:
+  - id: a1
+    prompt: Erklären Sie anhand dieser Formel, wie sich $F$ ändert, wenn der Fahrer die Kurve mit doppelter Geschwindigkeit durchfährt.
+    type: self_assessed
+    solution: |
+      $(2 \cdot v)^2 = 4 \cdot v^2$
+      Das bedeutet: Wenn man mit doppelt so hoher Geschwindigkeit in eine Kurve mit dem Radius $r$ fährt, dann wird $F$ viermal so groß.
+    topic: "2.6"
+    suggested: [topic]
+  - id: b1
+    prompt: Stellen Sie $F$ in Abhängigkeit von $r$ im Intervall $[10; 140]$ grafisch dar, wenn $v = 20$ m/s und $m = 380$ kg beträgt.
+    type: self_assessed
+    solution: "![Koordinatensystem mit r in m und F(r) in N. Der Graph ist eine fallende, immer flacher werdende Linie von etwa (10|15 200) über (20|7 600), (40|3 800) und (80|1 900) bis etwa (140|1 100). Auf der senkrechten Achse ist zusätzlich der Bereich zwischen 1 900 und 3 800 markiert (Lösung der nächsten Teilaufgabe).](fig:loesung-fliehkraft)"
+    topic: "3.3"
+    suggested: [topic]
+  - id: b2
+    prompt: Kennzeichnen Sie auf der senkrechten Achse die Veränderung von $F$ bei der Halbierung des Radius von 80 m auf 40 m.
+    type: self_assessed
+    solution: "![Strichlierte Linien führen von r = 40 und r = 80 zum Graphen und von dort waagrecht zur senkrechten Achse. Dort ist die Strecke zwischen F(80) = 1 900 und F(40) = 3 800 dick markiert.](fig:loesung-fliehkraft)"
+    topic: "3.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Der Fahrer befährt eine Kurve mit gleichbleibendem Radius $r$ und gleichbleibender Geschwindigkeit $v$ einmal mit einem vollen Tank und einmal mit einem fast leeren Tank.
+      Die Masse mit einem vollen Tank beträgt 380 kg, die Masse mit einem fast leeren Tank beträgt 362 kg.
+    prompt: Berechnen Sie, um wie viel Prozent $F$ bei fast leerem Tank kleiner als bei vollem Tank ist.
+    type: number
+    sentence: um __1__ %
+    correct: [4.7..4.8 or 5]
+    solution: |
+      $18 : 380 = 0,047...$
+      $F$ ist bei einem fast leeren Tank um rund 5 % geringer als bei einem vollen Tank.
+    topic: "1.5"
+    suggested: [topic, range]

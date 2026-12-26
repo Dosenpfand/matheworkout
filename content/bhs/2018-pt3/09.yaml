@@ -1,0 +1,95 @@
+title: Tauchgang
+figures:
+  lichtstrahl: {page: 14, box: [210, 182, 430, 415]}
+  ablenkung: {page: 15, box: [155, 108, 465, 332]}
+  tauchtiefe: {page: 15, box: [75, 503, 565, 742]}
+  loesung-tauchtiefe: {from: LO, page: 13, box: [65, 592, 560, 830]}
+items:
+  - id: a1
+    text: |
+      Die nachstehende Grafik zeigt den Verlauf eines Lichtstrahls, der auf die Plexiglasscheibe einer Taucherbrille trifft. Das Lot ist hier eine Gerade, die normal auf die Plexiglasscheibe steht.
+
+      ![Die Plexiglasscheibe ist ein waagrechter grauer Streifen mit der Dicke d; darüber ist Wasser, darunter Luft. Der Lichtstrahl kommt von links oben aus dem Wasser und trifft auf die Oberseite der Scheibe. Durch diesen Punkt verläuft strichliert das lotrechte Lot. Der Winkel α liegt im Wasser zwischen Lichtstrahl und Lot. Im Plexiglas verläuft der Lichtstrahl steiler nach rechts unten; der Winkel β liegt dort zwischen Lot und Lichtstrahl. Die Strecke des Lichtstrahls von der Oberseite bis zur Unterseite der Scheibe hat die Länge s. Zwischen Lot und Unterseite ist ein rechter Winkel eingezeichnet.](fig:lichtstrahl)
+
+      $\alpha$ … Winkel zwischen Lichtstrahl und Lot im Wasser
+      $\beta$ … Winkel zwischen Lichtstrahl und Lot im Plexiglas
+
+      Der Zusammenhang zwischen $\alpha$ und $\beta$ kann folgendermaßen ausgedrückt werden:
+
+      $\sin(\alpha)$ verhält sich zu $\sin(\beta)$ wie 1,49 zu 1,33.
+    prompt: "Berechnen Sie den Winkel $\\beta$, wenn gilt: $\\alpha = 35°$."
+    type: number
+    sentence: $\beta =$ __1__°
+    correct: [30.7..30.8]
+    solution: |
+      $\dfrac{\sin(\alpha)}{\sin(\beta)} = \dfrac{1,49}{1,33}$
+
+      $\beta = 30,79...° \approx 30,8°$
+    topic: "3.10"
+    suggested: [topic, range]
+  - id: a2
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung der Länge $s$, wenn die Dicke $d$ und der Winkel $\beta$ bekannt sind.
+
+      $s =$ ?
+    type: self_assessed
+    solution: $s = \dfrac{d}{\cos(\beta)}$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die nachstehende nicht maßstabgetreue Grafik zeigt den Verlauf eines anderen Lichtstrahls, der auf die Plexiglasscheibe einer Taucherbrille trifft. Das Lot ist hier eine Gerade, die normal auf die Plexiglasscheibe steht.
+
+      ![Die Plexiglasscheibe ist ein waagrechter grauer Streifen; darüber ist Wasser, darunter Luft. Der Lichtstrahl trifft von links oben auf die Oberseite der Scheibe, durch diesen Punkt verläuft das lotrechte Lot. Von dort führen zwei Strecken nach rechts unten zur Unterseite der Scheibe: die steilere Strecke s und die flachere Strecke s′, die den Lichtstrahl geradlinig fortsetzt. Ihre Endpunkte auf der Unterseite sind durch die Strecke m verbunden. Im Dreieck aus s, s′ und m liegt der Winkel δ zwischen s und m und der Winkel γ zwischen s′ und m.](fig:ablenkung)
+
+      $s$ … Weg, den der Lichtstrahl im Plexiglas zurücklegt
+      $s'$ … Weg, den der Lichtstrahl ohne Ablenkung zurücklegen würde
+
+      Dabei gilt: $s = 4,52$ mm und $s' = 4,77$ mm. Außerdem kennt man den Winkel $\gamma = 57°$.
+    prompt: Berechnen Sie den stumpfen Winkel $\delta$.
+    type: number
+    sentence: $\delta =$ __1__°
+    correct: [117.7..117.8]
+    solution: |
+      Sinussatz:
+
+      $\dfrac{s}{\sin(\gamma)} = \dfrac{s'}{\sin(\delta)}$
+
+      $(\delta_1 = 62,25...°)$
+      $\delta_2 = 117,74...°$
+
+      *Wird der spitze Winkel nicht erwähnt und nur der stumpfe als Lösung angegeben, so ist dies ebenfalls richtig.*
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: b2
+    prompt: Berechnen Sie die Länge der Strecke $m$.
+    type: number
+    sentence: $m =$ __1__ mm
+    correct: [0.49..0.5]
+    solution: |
+      Winkel, den $s$ und $s'$ einschließen: $180° - \delta_2 - \gamma = 5,258...° \approx 5,26°$
+
+      Cosinussatz: $m^2 = s^2 + s'^2 - 2 \cdot s \cdot s' \cdot \cos(5,26°)$
+      $m = \sqrt{s^2 + s'^2 - 2 \cdot s \cdot s' \cdot \cos(5,26°)} = 0,493...$
+      $m \approx 0,49$ mm
+    topic: B_P_2.2
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Das nachstehende Diagramm zeigt, wie bei einem bestimmten Tauchgang aus 39 m Tiefe aufgetaucht wurde.
+
+      ![Diagramm; waagrecht die Zeit in min von 0 bis 35, senkrecht die Tiefe in m von 0 bis 45. Der Graph ist ein Streckenzug durch die Punkte (0|39), (3|9), (7|9), (8|6), (16|6), (17|3), (34|3) und (35|0).](fig:tauchtiefe)
+    prompt: Interpretieren Sie die waagrechten Abschnitte des Graphen im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die waagrechten Abschnitte sind diejenigen Zeitabschnitte, in denen die Taucherin/der Taucher auf gleicher Tiefe bleibt.
+    topic: "3.1"
+    suggested: [topic]
+  - id: c2
+    prompt: Markieren Sie im obigen Diagramm ein Zeitintervall, in dem die Auftauchgeschwindigkeit rund 10 m/min beträgt.
+    type: self_assessed
+    solution: |
+      Auftauchgeschwindigkeit 10 m/min:
+
+      ![Dasselbe Diagramm; auf der Zeitachse ist das Intervall von 0 bis 3 Minuten dick markiert.](fig:loesung-tauchtiefe)
+    topic: "4.2"
+    suggested: [topic]

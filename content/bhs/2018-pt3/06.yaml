@@ -1,0 +1,66 @@
+title: Statistische Verteilung der Körpermassen von 12-Jährigen
+figures:
+  boxplot: {page: 10, box: [135, 181, 490, 293]}
+  loesung-dichte: {from: LO, page: 10, box: [155, 325, 465, 505]}
+items:
+  - id: a1
+    text: |
+      Die Körpermassen von 12-jährigen Schülerinnen, die bei einer Stichprobe erhoben wurden, sind in folgendem Boxplot dargestellt:
+
+      ![Boxplot über einer Achse für die Körpermasse in kg von 28 bis 58. Der linke Whisker beginnt bei 30, die Box reicht von 39 bis 45, der Strich in der Box liegt bei 41, der rechte Whisker endet bei 54.](fig:boxplot)
+    prompt: Lesen Sie die beiden statistischen Kennzahlen *Median* und *3. Quartil* ab.
+    type: number
+    sentence: |
+      Median: __1__ kg
+      3. Quartil: __2__ kg
+    correct: [41, 45]
+    solution: |
+      Median: 41 kg
+      3. Quartil: 45 kg
+    topic: "5.2"
+    suggested: [topic]
+  - id: a2
+    text: "In einer Tageszeitung wird behauptet: „Die Stichprobe zeigt: Mehr als die Hälfte der 12-jährigen Schülerinnen ist schwerer als 42 kg.“"
+    prompt: Begründen Sie mithilfe des Boxplots, warum die Behauptung in der Tageszeitung falsch ist.
+    type: self_assessed
+    solution: Die Behauptung in der Tageszeitung ist falsch, weil 42 kg größer als der Median sind.
+    topic: "5.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Eine Schulärztin hat die Körpermassen von 10 Schülerinnen und Schülern aufgezeichnet (Angaben in kg):
+
+      | | | | | | | | | | |
+      |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | 37 | 34 | 38 | 48 | 68 | 38 | 40 | 48 | 38 | 47 |
+    prompt: Bestimmen Sie das arithmetische Mittel und den Median.
+    type: number
+    sentence: |
+      arithmetisches Mittel: __1__ kg
+      Median: __2__ kg
+    correct: [43.6, 39]
+    solution: |
+      Bestimmung der statistischen Kennzahlen mittels Technologieeinsatz:
+      – arithmetisches Mittel: 43,6 kg
+      – Median: 39 kg
+    topic: "5.2"
+    suggested: [topic]
+  - id: c1
+    text: Es kann davon ausgegangen werden, dass die Körpermassen von 12-jährigen Schülern österreichweit annähernd normalverteilt mit dem Erwartungswert $\mu = 42$ kg und der Standardabweichung $\sigma = 3,5$ kg sind.
+    prompt: Veranschaulichen Sie in einer Skizze der Dichtefunktion die Wahrscheinlichkeit, dass ein zufällig ausgewählter 12-jähriger Schüler eine Körpermasse von mehr als 45 kg hat.
+    type: self_assessed
+    solution: "![Glockenkurve über einer Achse für die Körpermasse in kg mit dem Hochpunkt bei 42. Die Fläche unter der Kurve rechts von 45 ist schraffiert.](fig:loesung-dichte)"
+    topic: "5.6"
+    suggested: [topic]
+  - id: c2
+    prompt: Berechnen Sie dasjenige symmetrische Intervall um $\mu$, in dem die Körpermasse eines zufällig ausgewählten 12-jährigen Schülers mit einer Wahrscheinlichkeit von 90 % liegt.
+    type: number
+    sentence: |
+      untere Grenze: __1__ kg
+      obere Grenze: __2__ kg
+    correct: [36.2..36.3, 47.7..47.8]
+    solution: |
+      Berechnung des Intervalls mittels Technologieeinsatz:
+      $P(\mu - a \leq X \leq \mu + a) = 0,9 \quad \Rightarrow \quad$ [36,2 kg; 47,8 kg]
+    topic: "5.6"
+    suggested: [topic, range]

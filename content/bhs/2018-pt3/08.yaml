@@ -1,0 +1,58 @@
+title: Puppenrutsche
+figures:
+  rutsche: {page: 13, box: [112, 282, 510, 573], trim: false}
+items:
+  - id: a1
+    points: 2
+    text: |
+      In der unten stehenden Abbildung ist eine Puppenrutsche dargestellt. Das seitliche Profil dieser Puppenrutsche kann annähernd durch eine Polynomfunktion 3. Grades $f$ modelliert werden:
+
+      $f(x) = a \cdot x^3 + b \cdot x^2 + c \cdot x + d \quad$ mit $\quad 0 \leq x \leq 24$
+
+      $x, f(x)$ … Koordinaten in cm
+
+      Der Graph der Funktion $f$ hat an den Stellen $x = 0$ und $x = 24$ jeweils eine horizontale Tangente.
+
+      ![Foto einer Puppenrutsche von der Seite, darüber ein Koordinatensystem mit x in cm von 0 bis 26 und f(x) in cm von –2 bis 18. Der Graph von f folgt der Rutsche; er fällt vom markierten Punkt (0|15) bis zum markierten Punkt (24|0). Außerhalb dieser beiden Punkte ist er strichliert fortgesetzt.](fig:rutsche)
+
+      *Bildquelle: http://www.spielzeug-truhe.de/artikel-277.htm [01.12.2014] (adaptiert).*
+    prompt: Stellen Sie ein Gleichungssystem auf, mit dem die Koeffizienten dieser Polynomfunktion berechnet werden können.
+    type: self_assessed
+    solution: |
+      I: $f(0) = 15$
+      II: $f(24) = 0$
+      III: $f'(0) = 0$
+      IV: $f'(24) = 0$
+
+      *oder:*
+
+      I: $d = 15$
+      II: $a \cdot 24^3 + b \cdot 24^2 + c \cdot 24 + d = 0$
+      III: $c = 0$
+      IV: $3 \cdot a \cdot 24^2 + 2 \cdot b \cdot 24 + c = 0$
+    topic: B_P_4.1
+    suggested: [topic]
+  - id: b1
+    points: 2
+    text: |
+      Das seitliche Profil einer anderen Spielzeugrutsche kann durch den Graphen der Funktion $g$ beschrieben werden:
+
+      $g(x) = \dfrac{1}{108} \cdot (x^3 - 18 \cdot x^2 + 864) \quad$ mit $\quad 0 \leq x \leq 12$
+
+      $x, g(x)$ … Koordinaten in cm
+    prompt: Berechnen Sie diejenige Stelle, an der die Rutsche am steilsten ist.
+    type: number
+    sentence: $x =$ __1__ cm
+    correct: [6]
+    solution: |
+      Berechnung der Wendestelle:
+      Lösen der Gleichung: $g''(x_0) = 0$
+      $x_0 = 6$ cm
+    topic: "4.4"
+    suggested: [topic]
+  - id: b2
+    prompt: Begründen Sie allgemein, warum der Graph einer Polynomfunktion 3. Grades höchstens 2 Extrempunkte haben kann.
+    type: self_assessed
+    solution: Die 1. Ableitung einer Polynomfunktion 3. Grades ist eine quadratische Funktion. Die Extremstellen der Polynomfunktion 3. Grades entsprechen den Nullstellen der 1. Ableitung. Eine quadratische Funktion hat höchstens 2 Nullstellen. Daher kann die Polynomfunktion 3. Grades höchstens 2 Extrempunkte haben.
+    topic: "4.4"
+    suggested: [topic]
