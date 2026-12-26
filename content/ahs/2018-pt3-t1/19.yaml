@@ -1,0 +1,23 @@
+title: Erwerbstätige
+text: |
+  Die nachstehende Grafik zeigt die Anzahl der im Jahr 2012 in Österreich Erwerbstätigen in drei Bereichen. Die Grafik weist die Daten nach Bundesländern getrennt aus.
+
+  ![Säulendiagramm „Erwerbstätige in Industrie, Bau und Handel 2012 nach Bundesländern“ mit drei Säulen je Bundesland. Näherungswerte in Tausend für Industrie, Bau und Handel: Burgenland 20, 15 und 22; Kärnten 46, 27 und 38; Niederösterreich 133, 73 und 119; Oberösterreich 174, 64 und 105; Salzburg 44, 25 und 46; Steiermark 125, 55 und 92; Tirol 57, 38 und 60; Vorarlberg 50, 17 und 30; Wien 67, 67 und 115.](fig:erwerbstaetige)
+
+  *Quelle: STATISTIK AUSTRIA, Mikrozensus-Arbeitskräfteerhebung 2012. Erstellt am 22.05.2013.*
+figures:
+  erwerbstaetige: {page: 23, box: [120, 182, 495, 474]}
+items:
+  - prompt: |
+      Welche der folgenden Aussagen lässt/lassen sich aus der Grafik für das Jahr 2012 ableiten?
+      Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - In jedem Bundesland gab es mehr Erwerbstätige im Handel als im Bau.
+      - In der Industrie hatte Oberösterreich (OÖ) mehr Erwerbstätige als jedes andere Bundesland.
+      - Wien (W) hatte mehr Erwerbstätige im Handel als in Industrie und Bau zusammen.
+      - Vorarlberg (Vbg.) hatte in allen drei Bereichen zusammen weniger Erwerbstätige als die Steiermark (Stmk.) alleine in der Industrie.
+      - Im Handel hatte Burgenland (Bgld.) weniger Erwerbstätige als jedes andere Bundesland.
+    correct: [1, 2, 4, 5]
+    topic: WS 1.1
+    suggested: [topic]

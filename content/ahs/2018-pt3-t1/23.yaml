@@ -1,0 +1,25 @@
+title: Pfandflaschen
+text: |
+  Die Rücklaufquote von Pfandflaschen einer bestimmten Sorte Mineralwasser beträgt 92 %.
+
+  In einem Monat werden $15\,000$ Pfandflaschen dieser Sorte Mineralwasser verkauft. Die Zufallsvariable $X$ gibt die Anzahl derjenigen Pfandflaschen an, die nicht mehr zurückgegeben werden. Die Zufallsvariable $X$ kann durch eine Normalverteilung approximiert werden.
+
+  Die nachstehende Abbildung stellt den Graphen der Dichtefunktion $f$ dieser Normalverteilung dar. Der Flächeninhalt der markierten Fläche beträgt ca. 0,27.
+
+  ![Glockenkurve f über einer x-Achse, die von 1040 bis 1360 beschriftet ist. Der höchste Punkt liegt bei 1200. Die Fläche zwischen der Kurve und der x-Achse ist rechts von 1220 grau markiert.](fig:dichte)
+figures:
+  dichte: {page: 27, box: [62, 276, 558, 455]}
+items:
+  - prompt: Deuten Sie den Wert 0,27 im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      Mögliche Deutungen:
+      Die Wahrscheinlichkeit, dass mehr als $1\,220$ Pfandflaschen dieser Sorte Mineralwasser nicht zurückgegeben werden, beträgt ca. 0,27 (bzw. ca. 27 %).
+
+      *oder:*
+
+      Die Wahrscheinlichkeit, dass mindestens $1\,220$ Pfandflaschen dieser Sorte Mineralwasser nicht zurückgegeben werden, beträgt ca. 0,27 (bzw. ca. 27 %).
+
+      *Andere korrekte Deutungen sind ebenfalls als richtig zu werten.*
+    topic: WS 3.4
+    suggested: [topic]

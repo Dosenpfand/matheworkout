@@ -1,0 +1,15 @@
+title: Zahlen und Zahlenmengen
+text: Nachstehend sind Aussagen über Zahlen und Zahlenmengen angeführt.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Es gibt mindestens eine Zahl, die in $\mathbb{N}$ enthalten ist, nicht aber in $\mathbb{Z}$.
+      - $-\sqrt{9}$ ist eine irrationale Zahl.
+      - Die Zahl 3 ist ein Element der Menge $\mathbb{Q}$.
+      - $\sqrt{-2}$ ist in $\mathbb{C}$ enthalten, nicht aber in $\mathbb{R}$.
+      - Die periodische Zahl $1,\dot{5}$ ist in $\mathbb{R}$ enthalten, nicht aber in $\mathbb{Q}$.
+    correct: [3, 4]
+    topic: AG 1.1
+    suggested: [topic]

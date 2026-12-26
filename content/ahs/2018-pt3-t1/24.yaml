@@ -1,0 +1,14 @@
+title: Telefonumfrage
+text: Bei einer repräsentativen Telefonumfrage mit 400 zufällig ausgewählten Personen erhält man für den relativen Anteil der Befürworter/innen von kürzeren Sommerferien den Wert 20 %.
+items:
+  - prompt: Zeigen Sie durch eine Rechnung, dass das Intervall [16,0 %; 24,0 %] ein symmetrisches 95-%-Konfidenzintervall für den relativen Anteil $p$ der Befürworter/innen in der gesamten Bevölkerung sein kann (wobei die Intervallgrenzen des Konfidenzintervalls gerundete Werte sind)!
+    type: self_assessed
+    solution: |
+      Möglicher rechnerischer Nachweis:
+      $0,2 \pm 1,96 \cdot \sqrt{\dfrac{0,2 \cdot 0,8}{400}} \approx 0,2 \pm 0,04 \Rightarrow$ [16 %; 24 %]
+
+      Das Intervall [16 %; 24 %] kann daher ein symmetrisches 95-%-Konfidenzintervall für den relativen Anteil $p$ der Befürworter/innen in der gesamten Bevölkerung sein.
+
+      *Andere korrekte rechnerische Nachweise sind ebenfalls als richtig zu werten.*
+    topic: WS 4.1
+    suggested: [topic]

@@ -1,0 +1,20 @@
+title: Eigenschaften einer Polynomfunktion dritten Grades
+text: |
+  Gegeben ist der Graph einer Polynomfunktion dritten Grades $f$. Die Stellen $x = -2$ und $x = 2$ sind Extremstellen von $f$.
+
+  ![Der Graph von f kommt von links unten, hat einen Hochpunkt bei etwa (−2|24), schneidet die senkrechte Achse bei etwa 8, hat einen Tiefpunkt bei etwa (2|−8) und verläuft dann nach rechts oben. Die x-Achse schneidet er bei etwa −3,8, 0,7 und 3,1.](fig:graph)
+figures:
+  graph: {page: 20, box: [182, 176, 438, 420]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $f'(0) = 0$
+      - $f''(1) > 0$
+      - $f'(-3) < 0$
+      - $f'(2) = 0$
+      - $f''(-2) > 0$
+    correct: [2, 4]
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,22 @@
+title: Veränderung eines Flüssigkeitsvolumens
+text: |
+  Das in einem Gefäß enthaltene Flüssigkeitsvolumen $V$ ändert sich im Laufe der Zeit $t$ im Zeitintervall $[t_0;\ t_4]$.
+
+  Die nachstehende Abbildung zeigt den Graphen der Funktion $V'$, die die momentane Änderungsrate des im Gefäß enthaltenen Flüssigkeitsvolumens in diesem Zeitintervall angibt.
+
+  ![Der Graph von V′ verläuft im gesamten Intervall oberhalb der t-Achse. Er beginnt bei t₀ auf etwa einem Drittel der Höhe des Hochpunkts, steigt bis zum Hochpunkt bei t₁, fällt über t₂ (etwa drei Viertel dieser Höhe) bis zu einem Tiefpunkt bei t₃ (etwa die Hälfte dieser Höhe) und steigt dann bis t₄ (etwa drei Viertel dieser Höhe).](fig:graph)
+figures:
+  graph: {page: 18, box: [205, 226, 418, 380]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Das Flüssigkeitsvolumen im Gefäß nimmt im Zeitintervall $[t_1;\ t_3]$ ab.
+      - Das Flüssigkeitsvolumen im Gefäß ist zum Zeitpunkt $t_2$ kleiner als zum Zeitpunkt $t_3$.
+      - Das Flüssigkeitsvolumen im Gefäß weist zum Zeitpunkt $t_3$ die niedrigste momentane Änderungsrate auf.
+      - Das Flüssigkeitsvolumen im Gefäß ist zum Zeitpunkt $t_4$ am größten.
+      - Das Flüssigkeitsvolumen im Gefäß ist zu den Zeitpunkten $t_2$ und $t_4$ gleich groß.
+    correct: [2, 4]
+    topic: AN 3.2
+    suggested: [topic]

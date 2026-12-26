@@ -1,0 +1,27 @@
+title: Eigenschaften von Funktionsgraphen
+text: Nachstehend sind Eigenschaften von Funktionen angeführt sowie charakteristische Ausschnitte von Funktionsgraphen abgebildet.
+figures:
+  a: {page: 11, box: [375, 249, 535, 336]}
+  b: {page: 11, box: [375, 339, 535, 427]}
+  c: {page: 11, box: [375, 430, 535, 517]}
+  d: {page: 11, box: [375, 520, 535, 607]}
+  e: {page: 11, box: [375, 610, 535, 697]}
+  f: {page: 11, box: [375, 699, 535, 787]}
+items:
+  - prompt: Ordnen Sie den vier Eigenschaften jeweils den passenden Graphen (aus A bis F) zu!
+    type: match
+    rows:
+      - Die Funktion ist auf ihrem gesamten Definitionsbereich monoton steigend.
+      - Die Funktion ist auf ihrem gesamten Definitionsbereich negativ gekrümmt (rechtsgekrümmt).
+      - Die Funktion ist auf dem Intervall $(-\infty;\ 0)$ positiv gekrümmt (linksgekrümmt).
+      - Die Funktion ist auf dem Intervall $(-\infty;\ 0)$ monoton fallend.
+    options:
+      - "![Der Graph von f₁ besteht aus zwei Ästen, die beide oberhalb der x-Achse liegen und zueinander symmetrisch zur senkrechten Achse sind. Außen liegen sie nahe der x-Achse, zur senkrechten Achse hin verlaufen sie steil nach oben.](fig:a)"
+      - "![Der Graph von f₂ besteht aus zwei Ästen. Der linke Ast liegt unterhalb der x-Achse, beginnt links nahe der x-Achse und verläuft zur senkrechten Achse hin steil nach unten. Der rechte Ast liegt oberhalb der x-Achse, kommt nahe der senkrechten Achse steil von oben und nähert sich rechts der x-Achse.](fig:b)"
+      - "![Der Graph von f₃ kommt von links unten, hat links der senkrechten Achse einen Hochpunkt oberhalb der x-Achse, verläuft durch den Ursprung, hat rechts davon einen Tiefpunkt unterhalb der x-Achse und verläuft dann nach rechts oben.](fig:c)"
+      - "![Der Graph von f₄ ist eine Wellenlinie durch den Ursprung mit abwechselnd Hochpunkten oberhalb und Tiefpunkten unterhalb der x-Achse. Links der senkrechten Achse liegen ein Hochpunkt und ein Tiefpunkt, rechts davon ebenso.](fig:d)"
+      - "![Der Graph von f₅ ist eine nach unten offene Parabel. Ihr Scheitel liegt auf der senkrechten Achse oberhalb der x-Achse.](fig:e)"
+      - "![Der Graph von f₆ kommt von links unten, verläuft im Ursprung waagrecht und danach nach rechts oben.](fig:f)"
+    correct: [F, E, A, B]
+    topic: FA 1.5
+    suggested: [topic]

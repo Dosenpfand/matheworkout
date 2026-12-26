@@ -1,0 +1,20 @@
+title: Darstellung von Zusammenhängen durch Gleichungen
+text: Viele Zusammenhänge können in der Mathematik durch Gleichungen ausgedrückt werden.
+items:
+  - prompt: Ordnen Sie den vier Beschreibungen eines möglichen Zusammenhangs zweier Zahlen $a$ und $b$ mit $a, b \in \mathbb{R}^+$ jeweils die entsprechende Gleichung (aus A bis F) zu!
+    type: match
+    rows:
+      - $a$ ist halb so groß wie $b$.
+      - $b$ ist 2 % von $a$.
+      - $a$ ist um 2 % größer als $b$.
+      - $b$ ist um 2 % kleiner als $a$.
+    options:
+      - $2 \cdot a = b$
+      - $2 \cdot b = a$
+      - $a = 1,02 \cdot b$
+      - $b = 0,02 \cdot a$
+      - $1,2 \cdot b = a$
+      - $b = 0,98 \cdot a$
+    correct: [A, D, C, F]
+    topic: AG 2.1
+    suggested: [topic]

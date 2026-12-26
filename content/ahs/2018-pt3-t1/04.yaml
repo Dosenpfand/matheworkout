@@ -1,0 +1,18 @@
+title: Parallele Geraden
+text: |
+  Gegeben sind die Parameterdarstellungen zweier Geraden $g\colon X = P + t \cdot \vec{u}$ und $h\colon X = Q + s \cdot \vec{v}$ mit $s, t \in \mathbb{R}$ und $\vec{u}, \vec{v} \neq \begin{pmatrix} 0 \\ 0 \end{pmatrix}$.
+items:
+  - prompt: |
+      Welche der nachstehend angeführten Aussagen sind unter der Voraussetzung, dass die beiden Geraden zueinander parallel, aber nicht identisch sind, stets zutreffend?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $P = Q$
+      - $P \in h$
+      - $Q \notin g$
+      - $\vec{u} \cdot \vec{v} = 0$
+      - $\vec{u} = a \cdot \vec{v}$ für ein $a \in \mathbb{R} \setminus \{0\}$
+    correct: [3, 5]
+    topic: AG 3.4
+    suggested: [topic]

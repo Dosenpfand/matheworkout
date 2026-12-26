@@ -1,0 +1,15 @@
+title: Zusammenhang zwischen Funktion und Stammfunktionen
+text: Die Funktionen $g$ und $h$ sind unterschiedliche Stammfunktionen einer Polynomfunktion $f$ vom Grad $n \geq 1$.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $g'(x) = h'(x)$
+      - $g(x) + h(x) = c,\ c \in \mathbb{R} \setminus \{0\}$
+      - $\displaystyle\int_0^2 g(x)\,\mathrm{d}x = f(2) - f(0)$
+      - $\displaystyle\int_0^2 f(x)\,\mathrm{d}x = h(2) - h(0)$
+      - $g(x) = c \cdot h(x),\ c \in \mathbb{R} \setminus \{1\}$
+    correct: [1, 4]
+    topic: AN 3.1
+    suggested: [topic]

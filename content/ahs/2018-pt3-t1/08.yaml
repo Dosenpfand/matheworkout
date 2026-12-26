@@ -1,0 +1,12 @@
+title: Kosten und Erlös
+text: |
+  Für ein Produkt sind die Kostenfunktion $K$ mit $K(x) = 2 \cdot x + 4\,000$ und die Erlösfunktion $E$ mit $E(x) = 10 \cdot x$ bekannt, wobei $x$ die Anzahl der produzierten Mengeneinheiten ist und alle produzierten Mengeneinheiten verkauft werden. Kosten und Erlös werden jeweils in Euro angegeben.
+  Der Schnittpunkt der beiden Funktionsgraphen ist $S = (500 \mid 5\,000)$.
+items:
+  - prompt: Interpretieren Sie die Koordinaten 500 und $5\,000$ des Schnittpunkts $S$ im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretation:
+      Bei einer Produktionsmenge von 500 Mengeneinheiten sind die Kosten und der Erlös jeweils € 5.000.
+    topic: FA 1.6
+    suggested: [topic]

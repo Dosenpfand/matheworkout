@@ -1,0 +1,15 @@
+title: Viereck
+text: |
+  Gegeben ist das nachstehende Viereck $ABCD$ mit den Seitenlängen $a$, $b$, $c$ und $d$.
+
+  ![Viereck ABCD in einem Raster. Die Seite a = AB verläuft waagrecht und ist 5 Kästchen lang. Die Seite b = BC verläuft von B aus 3 Kästchen senkrecht nach oben, die Seite d = AD von A aus 5 Kästchen senkrecht nach oben. Die Seite c verbindet C mit D. Bei A und B sind rechte Winkel eingezeichnet.](fig:viereck)
+figures:
+  viereck: {page: 10, box: [205, 160, 420, 368]}
+  loesung: {from: LO, page: 7, box: [205, 160, 420, 368]}
+items:
+  - prompt: Zeichnen Sie in der obigen Abbildung einen Winkel $\varphi$ ein, für den $\sin(\varphi) = \dfrac{d - b}{c}$ gilt!
+    type: self_assessed
+    solution: |
+      ![Dasselbe Viereck, ergänzt um eine waagrechte Strecke von C zur Seite d, die dort einen rechten Winkel bildet. Der Winkel φ liegt bei C zwischen dieser Strecke und der Seite c.](fig:loesung)
+    topic: AG 4.1
+    suggested: [topic]

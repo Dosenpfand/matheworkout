@@ -1,0 +1,15 @@
+title: Beziehung zwischen Vektoren
+text: |
+  Gegeben sind zwei Vektoren $\vec{a} = \begin{pmatrix} 13 \\ 5 \end{pmatrix}$ und $\vec{b} = \begin{pmatrix} 10 \cdot m \\ n \end{pmatrix}$ mit $m, n \in \mathbb{R} \setminus \{0\}$.
+items:
+  - prompt: |
+      Die Vektoren $\vec{a}$ und $\vec{b}$ sollen aufeinander normal stehen. Geben Sie für diesen Fall $n$ in Abhängigkeit von $m$ an!
+
+      $n =$ ?
+    type: self_assessed
+    solution: |
+      $n = -26 \cdot m$
+
+      *Äquivalente Ausdrücke sind als richtig zu werten.*
+    topic: AG 3.5
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Wert eines bestimmten Integrals
+text: |
+  Nachstehend ist der Graph einer Funktion $f\colon \mathbb{R} \to \mathbb{R}$ dargestellt. Zusätzlich sind zwei Flächen gekennzeichnet.
+  Die Fläche $A_1$ wird vom Graphen der Funktion $f$ und von der $x$-Achse im Intervall $[0;\ 4]$ begrenzt und hat einen Flächeninhalt von $\dfrac{16}{3}$ Flächeneinheiten.
+  Die Fläche $A_2$ wird vom Graphen der Funktion $f$ und von der $x$-Achse im Intervall $[4;\ 6]$ begrenzt und hat einen Flächeninhalt von $\dfrac{7}{3}$ Flächeneinheiten.
+
+  ![Der Graph von f hat seinen tiefsten Punkt bei (0|−2), schneidet die x-Achse bei 4 und verläuft durch den Punkt (6|2,5). Grau markiert sind die Fläche A₁ unterhalb der x-Achse zwischen 0 und 4 und die Fläche A₂ oberhalb der x-Achse zwischen 4 und 6.](fig:graph)
+figures:
+  graph: {page: 22, box: [182, 252, 440, 454]}
+items:
+  - prompt: Geben Sie den Wert des bestimmten Integrals $\displaystyle\int_0^6 f(x)\,\mathrm{d}x$ an!
+    type: number
+    sentence: $\displaystyle\int_0^6 f(x)\,\mathrm{d}x =$ __1__
+    correct: [-3]
+    topic: AN 4.3
+    suggested: [topic]

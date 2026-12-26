@@ -1,0 +1,18 @@
+title: Winkelfunktionen
+text: |
+  In der unten stehenden Abbildung sind die Graphen der Funktionen $f$ und $g$ mit den Funktionsgleichungen $f(x) = \sin(x)$ und $g(x) = \cos(x)$ dargestellt.
+
+  Für die in der Abbildung eingezeichneten Stellen $a$ und $b$ gilt: $\cos(a) = \sin(b)$.
+
+  ![Graphen von f und g für x von knapp unter 0 bis etwas über 2π. Auf der x-Achse sind zwischen 0 und 2π die Stellen a und b markiert. Die Stelle a liegt zwischen der ersten positiven Nullstelle von g und der ersten positiven Nullstelle von f, eine gepunktete Linie führt von dort hinunter zum Graphen von g. Die Stelle b liegt zwischen der ersten positiven Nullstelle von f und der zweiten positiven Nullstelle von g, eine gepunktete Linie führt von dort hinunter zum Graphen von f. Beide Linien enden auf gleicher Höhe knapp über −1.](fig:graphen)
+figures:
+  graphen: {page: 16, box: [98, 210, 522, 392]}
+items:
+  - prompt: Bestimmen Sie $k \in \mathbb{R}$ so, dass $b - a = k \cdot \pi$ gilt!
+    type: number
+    sentence: $k =$ __1__
+    correct: [0.5]
+    solution: |
+      $k = \dfrac{1}{2}$
+    topic: FA 6.5
+    suggested: [topic]

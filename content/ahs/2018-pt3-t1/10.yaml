@@ -1,0 +1,24 @@
+title: Polynomfunktionen dritten Grades
+text: Eine Polynomfunktion dritten Grades ändert an höchstens zwei Stellen ihr Monotonieverhalten.
+figures:
+  koordinatensystem: {page: 14, box: [165, 238, 455, 530]}
+  loesung-1: {from: LO, page: 11, box: [180, 193, 440, 446]}
+  loesung-2: {from: LO, page: 11, box: [180, 466, 440, 722]}
+items:
+  - prompt: |
+      Skizzieren Sie im nachstehenden Koordinatensystem den Graphen einer Polynomfunktion dritten Grades $f$, die an den Stellen $x = -3$ und $x = 1$ ihr Monotonieverhalten ändert!
+
+      ![Leeres Koordinatensystem mit Raster. Die waagrechte Achse (x) und die senkrechte Achse (f(x)) sind jeweils von −5 bis 5 beschriftet.](fig:koordinatensystem)
+    type: self_assessed
+    solution: |
+      Mögliche Graphen:
+
+      ![Der Graph kommt von links unten, hat einen Hochpunkt an der Stelle −3 bei etwa 4,5 und einen Tiefpunkt an der Stelle 1 bei etwa −0,8 und verläuft dann nach rechts oben.](fig:loesung-1)
+
+      *oder:*
+
+      ![Der Graph kommt von links oben, hat einen Tiefpunkt an der Stelle −3 bei etwa −1,5 und einen Hochpunkt an der Stelle 1 bei etwa 3,8 und verläuft dann nach rechts unten.](fig:loesung-2)
+
+      *Die Extremstellen bei $x = -3$ und $x = 1$ müssen klar als solche erkennbar sein.*
+    topic: FA 4.4
+    suggested: [topic]

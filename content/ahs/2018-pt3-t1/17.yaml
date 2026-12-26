@@ -1,0 +1,24 @@
+title: Untersumme und Obersumme
+text: In den nachstehenden Abbildungen sind jeweils der Graph einer Funktion $f$ sowie eine Untersumme $U$ (= Summe der Flächeninhalte der dunkel markierten, gleich breiten Rechtecke) und eine Obersumme $O$ (= Summe der Flächeninhalte der dunkel und hell markierten, gleich breiten Rechtecke) im Intervall $[-a;\ a]$ dargestellt.
+figures:
+  graph-1: {page: 21, box: [107, 333, 246, 435]}
+  graph-2: {page: 21, box: [107, 438, 246, 541]}
+  graph-3: {page: 21, box: [107, 544, 246, 647]}
+  graph-4: {page: 21, box: [327, 333, 465, 435]}
+  graph-5: {page: 21, box: [327, 438, 465, 541]}
+items:
+  - prompt: |
+      Für zwei Funktionen, deren Graph nachstehend abgebildet ist, gilt bei konstanter Rechteckbreite im Intervall $[-a;\ a]$ die Beziehung $\displaystyle\int_{-a}^{a} f(x)\,\mathrm{d}x = \dfrac{O + U}{2}$.
+
+      Kreuzen Sie die beiden Abbildungen an, bei denen die gegebene Beziehung erfüllt ist!
+    type: choice
+    pick: 2
+    options:
+      - "![Graph von f mit je sechs Rechtecken für Unter- und Obersumme von −a bis a. Der Graph kommt steil von links unten, verläuft bei der senkrechten Achse fast waagrecht und steigt dann steil nach rechts oben.](fig:graph-1)"
+      - "![Graph von f mit je sechs Rechtecken für Unter- und Obersumme von −a bis a. Der Graph beginnt links knapp über der x-Achse und steigt nach rechts immer steiler an.](fig:graph-2)"
+      - "![Graph von f mit je sechs Rechtecken für Unter- und Obersumme von −a bis a. Der Graph ist eine steigende Gerade, die die x-Achse links von −a schneidet.](fig:graph-3)"
+      - "![Graph von f mit je sechs Rechtecken für Unter- und Obersumme von −a bis a. Der Graph ist eine nach oben offene Parabel mit dem Scheitel im Ursprung.](fig:graph-4)"
+      - "![Graph von f mit je sechs Rechtecken für Unter- und Obersumme von −a bis a. Der Graph beginnt bei −a auf der x-Achse, steigt zuerst steil und wird nach rechts immer flacher.](fig:graph-5)"
+    correct: [1, 3]
+    topic: AN 4.1
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Gleichungssystem
+text: |
+  Gegeben ist ein Gleichungssystem aus zwei linearen Gleichungen in den Variablen $x, y \in \mathbb{R}$.
+
+  I: $a \cdot x + y = -2$ mit $a \in \mathbb{R}$
+  II: $3 \cdot x + b \cdot y = 6$ mit $b \in \mathbb{R}$
+items:
+  - prompt: Bestimmen Sie die Koeffizienten $a$ und $b$ so, dass das Gleichungssystem unendlich viele Lösungen hat!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [-1, -3]
+    topic: AG 2.5
+    suggested: [topic]

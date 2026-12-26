@@ -1,0 +1,14 @@
+title: Deutung einer Gleichung
+text: Ein mit Helium gefüllter Ballon steigt lotrecht auf. Die jeweilige Höhe des Ballons über einer ebenen Fläche kann durch eine lineare Funktion $h$ in Abhängigkeit von der Zeit $t$ modelliert werden. Die Höhe $h(t)$ wird in Metern, die Zeit $t$ in Sekunden gemessen.
+items:
+  - prompt: Deuten Sie die Gleichung $h(t + 1) - h(t) = 2$ im gegebenen Kontext unter Angabe der richtigen Einheiten!
+    type: self_assessed
+    solution: |
+      Mögliche Deutungen:
+      Pro Sekunde steigt der Ballon um 2 m.
+
+      *oder:*
+
+      Der Ballon steigt mit einer (konstanten) Geschwindigkeit von 2 m/s.
+    topic: FA 2.4
+    suggested: [topic]

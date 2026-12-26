@@ -1,0 +1,18 @@
+title: Computerchips
+text: |
+  Ein Unternehmen stellt Computerchips her. Jeder produzierte Computerchip ist unabhängig von den anderen mit einer Wahrscheinlichkeit von 97 % funktionsfähig.
+  Das Unternehmen produziert an einem bestimmten Tag 500 Computerchips.
+items:
+  - prompt: Berechnen Sie den Erwartungswert und die Standardabweichung für die Anzahl der funktionsfähigen Computerchips, die an diesem bestimmten Tag produziert werden!
+    type: number
+    sentence: |
+      Erwartungswert: __1__
+      Standardabweichung: __2__
+    correct: [485, 3.8..3.82]
+    solution: |
+      Erwartungswert: $500 \cdot 0,97 = 485$
+      Standardabweichung: $\sqrt{500 \cdot 0,97 \cdot 0,03} \approx 3,81$
+
+      *Toleranzintervall für die Standardabweichung: $[3,8;\ 3,82]$*
+    topic: WS 3.2
+    suggested: [topic]

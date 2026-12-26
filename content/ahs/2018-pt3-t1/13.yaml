@@ -1,0 +1,12 @@
+title: Nächtigungen in österreichischen Jugendherbergen
+text: Der Wert $N_{12}$ gibt die Anzahl der Nächtigungen in österreichischen Jugendherbergen im Jahr 2012 an, der Wert $N_{13}$ jene im Jahr 2013.
+items:
+  - prompt: Geben Sie die Bedeutung der Gleichung $\dfrac{N_{13}}{N_{12}} = 1,012$ für die Veränderung der Anzahl der Nächtigungen in österreichischen Jugendherbergen an!
+    type: self_assessed
+    solution: |
+      Mögliche Deutung:
+      Im Jahr 2013 gab es um 1,2 % mehr Nächtigungen in österreichischen Jugendherbergen als im Jahr 2012.
+
+      *Andere korrekte Deutungen sind ebenfalls als richtig zu werten.*
+    topic: AN 1.1
+    suggested: [topic]

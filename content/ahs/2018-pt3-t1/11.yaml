@@ -1,0 +1,14 @@
+title: Dicke einer Bleiplatte
+text: In der Medizintechnik werden Röntgenstrahlen eingesetzt. Durch den Einbau von Bleiplatten in Schutzwänden sollen Personen vor diesen Strahlen geschützt werden. Man geht davon aus, dass pro 1 mm Dicke der Bleiplatte die Strahlungsintensität um 5 % abnimmt.
+items:
+  - prompt: Berechnen Sie die notwendige Dicke $x$ (in mm) einer Bleiplatte, wenn die Strahlungsintensität auf 10 % der ursprünglichen Strahlungsintensität, mit der die Strahlen auf die Bleiplatte auftreffen, gesenkt werden soll!
+    type: number
+    sentence: $x \approx$ __1__ mm
+    correct: [40..46]
+    solution: |
+      Mögliche Vorgehensweise:
+      $0,1 = 0,95^x \Rightarrow x \approx 44,9$ mm
+
+      *Toleranzintervall: [40 mm; 46 mm]*
+    topic: FA 5.2
+    suggested: [topic]
