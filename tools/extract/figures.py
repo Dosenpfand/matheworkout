@@ -27,7 +27,12 @@ SCALE = 72 / VIEW_DPI
 
 
 def trim(booklet: Booklet, source: str, page: int, box: list[int], hide: list):
-    path = next((booklet.work / "text").glob(f"{source}-page-*{page:02}.png"))
+    # poppler pads the number only as far as the document needs
+    path = next(
+        p
+        for p in (booklet.work / "text").glob(f"{source}-page-*.png")
+        if int(p.stem.rpartition("-")[2]) == page
+    )
     image = Image.open(path).convert("L")
     for area in hide:
         image.paste(255, tuple(area))
