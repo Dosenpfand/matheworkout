@@ -1,0 +1,25 @@
+title: Intervallbreite von Konfidenzintervallen
+text: |
+  Vier Konfidenzintervalle ($A$, $B$, $C$ und $D$) für einen unbekannten Anteil werden auf dieselbe Art und Weise ausschließlich unter Verwendung des Stichprobenumfangs $n$, des Konfidenzniveaus $\gamma$ und des relativen Anteils berechnet, wobei der relative Anteil für alle vier Konfidenzintervalle derselbe ist. Die Konfidenzintervalle liegen symmetrisch um den relativen Anteil.
+
+  | Konfidenzintervall | Stichprobenumfang $n$ | Konfidenzniveau $\gamma$ |
+  |:---:|:---:|:---:|
+  | $A$ | 500 | 90 % |
+  | $B$ | 500 | 95 % |
+  | $C$ | $2\,000$ | 90 % |
+  | $D$ | $2\,000$ | 95 % |
+items:
+  - prompt: Vergleichen Sie diese vier Konfidenzintervalle bezüglich ihrer Intervallbreite und geben Sie das Konfidenzintervall mit der kleinsten und jenes mit der größten Intervallbreite an!
+    type: gaps
+    sentence: |
+      Konfidenzintervall mit der kleinsten Intervallbreite: __1__
+      Konfidenzintervall mit der größten Intervallbreite: __2__
+    options:
+      - [$A$, $B$, $C$, $D$]
+      - [$A$, $B$, $C$, $D$]
+    correct: [3, 2]
+    solution: |
+      Konfidenzintervall mit der kleinsten Intervallbreite: $C$
+      Konfidenzintervall mit der größten Intervallbreite: $B$
+    topic: WS 4.1
+    suggested: [topic]

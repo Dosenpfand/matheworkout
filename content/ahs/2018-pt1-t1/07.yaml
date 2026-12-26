@@ -1,0 +1,20 @@
+title: Quadratische Pyramide
+text: |
+  Die Oberfläche einer regelmäßigen quadratischen Pyramide kann als Funktion $O$ in Abhängigkeit von der Länge der Grundkante $a$ und der Höhe der Seitenfläche $h_1$ aufgefasst werden.
+  Es gilt: $O(a, h_1) = a^2 + 2 \cdot a \cdot h_1$, wobei $a \in \mathbb{R}^+$ und $h_1 > \dfrac{a}{2}$.
+items:
+  - prompt: |
+      Gegeben sind sechs Aussagen zur Oberfläche von regelmäßigen quadratischen Pyramiden.
+      Kreuzen Sie die zutreffende Aussage an!
+    type: choice
+    pick: 1
+    options:
+      - Ist $h_1$ konstant, dann ist die Oberfläche direkt proportional zu $a$.
+      - Ist $a$ konstant, dann ist die Oberfläche direkt proportional zu $h_1$.
+      - Für $a = 1$ cm ist die Oberfläche sicher größer als 2 cm².
+      - Für $a = 1$ cm ist die Oberfläche sicher kleiner als 10 cm².
+      - Werden sowohl $a$ als auch $h_1$ verdoppelt, so wird die Oberfläche verdoppelt.
+      - Ist $h_1 = a^2$, dann kann die Oberfläche durch eine Exponentialfunktion in Abhängigkeit von $a$ beschrieben werden.
+    correct: [3]
+    topic: FA 1.8
+    suggested: [topic]

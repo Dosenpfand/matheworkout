@@ -1,0 +1,17 @@
+title: Kräfte
+text: An einem Massenpunkt $M$ greifen drei Kräfte an. Diese sind durch die Vektoren $\vec{a}$, $\vec{b}$ und $\vec{c}$ gegeben.
+figures:
+  kraefte: {page: 8, box: [115, 262, 505, 612]}
+  loesung: {from: LO, page: 5, box: [115, 166, 505, 516]}
+items:
+  - prompt: |
+      Zeichnen Sie in der nachstehenden Abbildung einen Kraftvektor $\vec{d}$ so ein, dass die Summe aller vier Kräfte (in jeder Komponente) gleich null ist!
+
+      ![Raster mit drei Pfeilen, die vom Punkt M ausgehen: Vektor a drei Kästchen nach rechts und eines nach oben, Vektor b zwei nach links und fünf nach oben, Vektor c vier nach links und vier nach unten.](fig:kraefte)
+    type: self_assessed
+    solution: |
+      ![Der Pfeil d zeigt von M aus drei Kästchen nach rechts und zwei nach unten.](fig:loesung)
+
+      *$\vec{d}$ kann auch von einem anderen Ausgangspunkt aus gezeichnet sein.*
+    topic: AG 3.3
+    suggested: [topic]

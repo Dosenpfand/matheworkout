@@ -1,0 +1,12 @@
+title: Abkühlungsprozess
+text: |
+  Eine Flüssigkeit wird abgekühlt. Die Funktion $T$ beschreibt modellhaft den Temperaturverlauf. Dabei gibt $T(t)$ die Temperatur der Flüssigkeit zum Zeitpunkt $t \geq 0$ an ($T(t)$ in °C, $t$ in Minuten).
+  Der Abkühlungsprozess startet zum Zeitpunkt $t = 0$.
+items:
+  - prompt: Interpretieren Sie die Gleichung $T'(20) = -0,97$ im gegebenen Kontext unter Angabe der korrekten Einheiten!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretation:
+      Die momentane Abnahme der Temperatur der Flüssigkeit beträgt 20 Minuten nach dem Start des Abkühlungsprozesses 0,97 °C pro Minute.
+    topic: AN 1.3
+    suggested: [topic]

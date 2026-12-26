@@ -1,0 +1,17 @@
+title: Gummibären
+text: |
+  In einer Packung befinden sich 50 Gummibären. Von diesen sind 20 rot, 16 weiß und 14 grün.
+  Ein Kind entnimmt mit einem Griff drei Gummibären, ohne dabei auf die Farbe zu achten.
+items:
+  - prompt: Geben Sie unter der Voraussetzung, dass jeder Gummibär mit der gleichen Wahrscheinlichkeit entnommen wird, die Wahrscheinlichkeit an, dass mindestens einer der drei entnommenen Gummibären rot ist!
+    type: number
+    sentence: __1__
+    correct: [0.79..0.8]
+    solution: |
+      Mögliche Vorgehensweise:
+      $1 - \dfrac{30}{50} \cdot \dfrac{29}{49} \cdot \dfrac{28}{48} = \dfrac{111}{140} \approx 79,3\ \%$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[0,79;\ 0,80]$ bzw. [79 %; 80 %]*
+    topic: WS 2.3
+    suggested: [topic]

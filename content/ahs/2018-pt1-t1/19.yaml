@@ -1,0 +1,22 @@
+title: Hausübungen und Schularbeit
+text: |
+  In einer Klasse, in der ausschließlich Mädchen sind, waren bis zu einer Schularbeit 15 Hausübungen abzugeben. Bei der Schularbeit waren maximal 48 Punkte zu erreichen.
+
+  Im nachstehenden Punktwolkendiagramm werden für jede der insgesamt 20 Schülerinnen dieser Klasse die Anzahl der abgegebenen Hausübungen und die Anzahl der bei der Schularbeit erreichten Punkte dargestellt.
+
+  ![Punktwolkendiagramm, waagrecht Anzahl der abgegebenen Hausübungen (von 15), senkrecht erreichte Punkte bei der Schularbeit (von 48). Abgelesene Punkte: (2|16), (5|29), (5|31), (6|38), (7|27), (8|22), (8|27), (8|33), (9|32), (9|35), (10|40), (11|35), (12|38), (12|41), (13|38), (13|41), (13|46), (14|35), (15|43) und (15|44).](fig:punktwolke)
+figures:
+  punktwolke: {page: 23, box: [128, 243, 498, 472]}
+items:
+  - prompt: Zwei der nachstehenden fünf Aussagen interpretieren das dargestellte Punktwolkendiagramm korrekt. Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Nur Schülerinnen, die mehr als 10 Hausübungen abgegeben haben, konnten mehr als 35 Punkte bei der Schularbeit erzielen.
+      - Die Schülerin mit der geringsten Punkteanzahl bei der Schularbeit hat die wenigsten Hausübungen abgegeben.
+      - Die Schülerin mit den meisten Punkten bei der Schularbeit hat alle Hausübungen abgegeben.
+      - Schülerinnen mit mindestens 10 abgegebenen Hausübungen haben bei der Schularbeit im Durchschnitt mehr Punkte erzielt als jene mit weniger als 10 abgegebenen Hausübungen.
+      - Aus der Anzahl der bei der Schularbeit erreichten Punkte kann man eindeutig auf die Anzahl der abgegebenen Hausübungen schließen.
+    correct: [2, 4]
+    topic: WS 1.1
+    suggested: [topic]

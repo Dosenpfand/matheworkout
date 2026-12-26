@@ -1,0 +1,19 @@
+title: Lösungsfälle quadratischer Gleichungen
+text: |
+  Gegeben ist eine quadratische Gleichung der Form $r \cdot x^2 + s \cdot x + t = 0$ in der Variablen $x$ mit den Koeffizienten $r, s, t \in \mathbb{R} \setminus \{0\}$.
+
+  Die Anzahl der reellen Lösungen der Gleichung hängt von $r$, $s$ und $t$ ab.
+items:
+  - prompt: Geben Sie die Anzahl der reellen Lösungen der gegebenen Gleichung an, wenn $r$ und $t$ verschiedene Vorzeichen haben, und begründen Sie Ihre Antwort allgemein!
+    type: self_assessed
+    solution: |
+      Wenn $r$ und $t$ verschiedene Vorzeichen haben, dann hat die gegebene Gleichung genau zwei (verschiedene) reelle Lösungen.
+
+      Mögliche Begründung:
+      Lösungen der Gleichung: $x_{1, 2} = \dfrac{-s \pm \sqrt{s^2 - 4 \cdot r \cdot t}}{2 \cdot r}$
+
+      Haben $r$ und $t$ verschiedene Vorzeichen, dann ist $-4 \cdot r \cdot t$ in jedem Fall positiv und es gilt:
+      $s^2 - 4 \cdot r \cdot t > 0$.
+      Daraus ergeben sich zwei verschiedene reelle Lösungen.
+    topic: AG 2.3
+    suggested: [topic]

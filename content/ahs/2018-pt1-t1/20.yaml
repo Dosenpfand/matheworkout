@@ -1,0 +1,26 @@
+title: Spenden
+text: |
+  Für einen guten Zweck spenden 20 Personen Geld, wobei jede Person einen anderen Betrag spendet. Diese 20 Geldbeträge (in Euro) bilden den Datensatz $x_1, x_2, \ldots, x_{20}$. Von diesem Datensatz ermittelt man Minimum, Maximum, arithmetisches Mittel, Median sowie unteres (erstes) und oberes (drittes) Quartil.
+
+  Frau Müller ist eine dieser 20 Personen und spendet 50 Euro.
+items:
+  - prompt: |
+      Jede der vier Fragen in der ersten Tabelle kann unter Kenntnis einer der statistischen Kennzahlen aus der zweiten Tabelle korrekt beantwortet werden.
+
+      Ordnen Sie den vier Fragen jeweils die entsprechende statistische Kennzahl (aus A bis F) zu!
+    type: match
+    rows:
+      - Ist die Spende von Frau Müller eine der fünf größten Spenden?
+      - Ist die Spende von Frau Müller eine der zehn größten Spenden?
+      - Ist die Spende von Frau Müller die kleinste Spende?
+      - Wie viel Euro spenden die 20 Personen insgesamt?
+    options:
+      - Minimum
+      - Maximum
+      - arithmetisches Mittel
+      - Median
+      - unteres Quartil
+      - oberes Quartil
+    correct: [F, D, A, C]
+    topic: WS 1.3
+    suggested: [topic]

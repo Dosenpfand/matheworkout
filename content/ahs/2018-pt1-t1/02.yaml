@@ -1,0 +1,10 @@
+title: Solaranlagen
+text: Eine Gemeinde unterstützt den Neubau von Solaranlagen in $h$ Haushalten mit jeweils $p$ % der Anschaffungskosten, wobei das arithmetische Mittel der Anschaffungskosten für eine Solaranlage für einen Haushalt in dieser Gemeinde $e$ Euro beträgt.
+items:
+  - prompt: Interpretieren Sie den Term $h \cdot e \cdot \dfrac{p}{100}$ im angegebenen Kontext!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretation:
+      Der Term gibt die Gesamtausgaben der Gemeinde zur Unterstützung der Haushalte bei den Anschaffungskosten für neue Solaranlagen an.
+    topic: AG 2.1
+    suggested: [topic]

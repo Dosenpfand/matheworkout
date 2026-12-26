@@ -1,0 +1,17 @@
+title: Massenproduktion
+text: |
+  Bei der Massenproduktion eines bestimmten Produkts werden Packungen zu 100 Stück erzeugt. In einer solchen Packung ist jedes einzelne Stück (unabhängig von den anderen) mit einer Wahrscheinlichkeit von 6 % mangelhaft.
+items:
+  - prompt: Ermitteln Sie, mit welcher Wahrscheinlichkeit in dieser Packung höchstens zwei mangelhafte Stücke zu finden sind!
+    type: number
+    sentence: __1__
+    correct: [0.056..0.057]
+    solution: |
+      Mögliche Vorgehensweise:
+      Die (binomialverteilte) Zufallsvariable $X$ (mit den Parametern $n = 100$ und $p = 0,06$) beschreibt die Anzahl der mangelhaften Stücke in dieser Packung.
+
+      $P(X \leq 2) = P(X = 0) + P(X = 1) + P(X = 2) \approx 0,057$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+    topic: WS 3.2
+    suggested: [topic, range]

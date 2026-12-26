@@ -1,0 +1,25 @@
+title: Polynomfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen einer Polynomfunktion $f$.
+
+  ![Graph von f, von links oben kommend durch die Punkte (−7|0), (−5|−3,5), (−2|−1), (0|0), (2|−0,7), (3,5|−1,4) und (5|0), danach nach rechts oben verlaufend.](fig:graph)
+figures:
+  graph: {page: 14, box: [115, 165, 508, 414]}
+items:
+  - prompt: Begründen Sie, warum es sich bei der dargestellten Funktion nicht um eine Polynomfunktion dritten Grades handeln kann!
+    type: self_assessed
+    solution: |
+      Mögliche Begründungen:
+      Eine Polynomfunktion dritten Grades hat höchstens zwei lokale Extremstellen. (Die dargestellte Funktion $f$ hat aber mindestens drei lokale Extremstellen.)
+
+      *oder:*
+
+      Eine Polynomfunktion dritten Grades hat genau eine Wendestelle. (Die dargestellte Funktion $f$ hat aber mindestens zwei Wendestellen.)
+
+      *oder:*
+
+      Die dargestellte Funktion hat bei $x_1 \approx -7$ und bei $x_2 \approx 5$ jeweils eine Nullstelle und bei $x_3 \approx 0$ eine Nullstelle, die auch lokale Extremstelle ist. Damit kann im dargestellten Intervall die Funktionsgleichung in der Form $f(x) = a \cdot (x - x_1) \cdot (x - x_2) \cdot (x - x_3)^2$ mit $a \in \mathbb{R}^+$ angegeben werden. Der Grad von $f$ wäre somit zumindest vier.
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: FA 4.4
+    suggested: [topic]

@@ -1,0 +1,23 @@
+title: Radfahrer
+text: |
+  Zwei Radfahrer $A$ und $B$ fahren mit Elektrofahrrädern vom gleichen Startpunkt aus mit jeweils konstanter Geschwindigkeit auf einer geradlinigen Straße in dieselbe Richtung.
+
+  In der nachstehenden Abbildung sind die Graphen der Funktionen $s_A$ und $s_B$ dargestellt, die den von den Radfahrern zurückgelegten Weg in Abhängigkeit von der Fahrzeit beschreiben.
+  Die markierten Punkte haben die Koordinaten $(0 \mid 0)$, $(2 \mid 0)$ bzw. $(8 \mid 2\,400)$.
+
+  ![Zeit-Weg-Diagramm, waagrecht t in Minuten von 0 bis 11, senkrecht s in Metern von 0 bis 3600. Der Graph von s_A ist eine Gerade durch (0|0) und (8|2400), der Graph von s_B ist eine Gerade durch (2|0) und (8|2400). Beide verlaufen über t = 8 hinaus weiter.](fig:graphen)
+figures:
+  graphen: {page: 12, box: [150, 243, 470, 458]}
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die der obigen Abbildung entnommen werden können!
+    type: choice
+    pick: 2
+    options:
+      - Der Radfahrer $B$ startet zwei Minuten später als der Radfahrer $A$.
+      - Die Geschwindigkeit des Radfahrers $A$ beträgt 200 Meter pro Minute.
+      - Der Radfahrer $B$ holt den Radfahrer $A$ nach einer Fahrstrecke von 2,4 Kilometern ein.
+      - Acht Minuten nach dem Start von Radfahrer $B$ sind die beiden Radfahrer gleich weit vom Startpunkt entfernt.
+      - Vier Minuten nach der Abfahrt des Radfahrers $A$ sind die beiden Radfahrer 200 Meter voneinander entfernt.
+    correct: [1, 3]
+    topic: FA 2.2
+    suggested: [topic]

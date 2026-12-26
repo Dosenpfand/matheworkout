@@ -1,0 +1,23 @@
+title: Funktionsgraph
+text: |
+  Eine nicht konstante Funktion $f\colon \mathbb{R} \to \mathbb{R}$ hat die folgenden Eigenschaften:
+
+  $f(4) = 2$
+  $f'(4) = 0$
+  $f''(4) = 0$
+  $f'(x) \leq 0$ für alle $x \in \mathbb{R}$
+figures:
+  achsen: {page: 21, box: [100, 302, 520, 724]}
+  loesung: {from: LO, page: 18, box: [100, 164, 520, 592]}
+items:
+  - prompt: |
+      Skizzieren Sie in der nachstehenden Abbildung einen möglichen Graphen einer solchen Funktion $f$!
+
+      ![Leeres Koordinatensystem mit Gitter, x von −6 bis 6, senkrecht f(x) von −6 bis 6.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f fällt von links oben durch (2|3,6) immer flacher werdend bis zum Punkt (4|2), wo er eine waagrechte Tangente hat. Danach fällt er immer steiler werdend weiter und schneidet die x-Achse knapp rechts von x = 6.](fig:loesung)
+
+      *Alle in der Angabe angeführten Eigenschaften müssen erkennbar sein.*
+    topic: AN 3.3
+    suggested: [topic]

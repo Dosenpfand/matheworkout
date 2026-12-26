@@ -1,0 +1,20 @@
+title: Sinusfunktion
+text: |
+  Für $a, b \in \mathbb{R}^+$ sei die Funktion $f\colon \mathbb{R} \to \mathbb{R}$ mit $f(x) = a \cdot \sin(b \cdot x)$ für $x \in \mathbb{R}$ gegeben.
+
+  Die beiden nachstehenden Eigenschaften der Funktion $f$ sind bekannt:
+
+  - Die (kleinste) Periode der Funktion $f$ ist $\pi$.
+  - Die Differenz zwischen dem größten und dem kleinsten Funktionswert von $f$ beträgt 6.
+items:
+  - prompt: Geben Sie $a$ und $b$ an!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [3, 2]
+    solution: |
+      $a = 3$
+      $b = 2$
+    topic: FA 6.3
+    suggested: [topic]

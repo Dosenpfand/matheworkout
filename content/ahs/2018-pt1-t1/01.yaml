@@ -1,0 +1,17 @@
+title: Zusammenhang zweier Variablen
+text: Für $a, b \in \mathbb{R}$ gilt der Zusammenhang $a \cdot b = 1$.
+items:
+  - prompt: |
+      Zwei der fünf nachstehenden Aussagen treffen in jedem Fall zu.
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Wenn $a$ kleiner als null ist, dann ist auch $b$ kleiner als null.
+      - Die Vorzeichen von $a$ und $b$ können unterschiedlich sein.
+      - "Für jedes $n \\in \\mathbb{N}$ gilt: $(a - n) \\cdot (b + n) = 1$."
+      - "Für jedes $n \\in \\mathbb{N} \\setminus \\{0\\}$ gilt: $(a \\cdot n) \\cdot \\left(\\dfrac{b}{n}\\right) = 1$."
+      - "Es gilt: $a \\neq b$."
+    correct: [1, 4]
+    topic: AG 1.2
+    suggested: [topic]

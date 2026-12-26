@@ -1,0 +1,15 @@
+title: Wert eines bestimmten Integrals
+text: |
+  Von einer reellen Funktion $f$ ist der Graph einer Stammfunktion $F$ abgebildet.
+
+  ![Graph von F für x ≥ 0, senkrechte Achse von −1 bis 3, x-Achse ohne Skala. Der Graph beginnt bei (0|3) und fällt bis zum tiefsten Punkt in der Höhe −1, danach steigt er wieder. Eine senkrechte Strecke verbindet die Stelle a auf der x-Achse mit diesem tiefsten Punkt.](fig:stammfunktion)
+figures:
+  stammfunktion: {page: 22, box: [195, 164, 428, 354]}
+items:
+  - prompt: Geben Sie den Wert des bestimmten Integrals $I = \displaystyle\int_0^a f(x)\,\mathrm{d}x$ an!
+    type: number
+    sentence: $I =$ __1__
+    correct: [-4]
+    solution: $I = -4$
+    topic: AN 4.2
+    suggested: [topic]

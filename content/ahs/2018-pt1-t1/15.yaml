@@ -1,0 +1,14 @@
+title: Kredittilgung
+text: |
+  Jemand hat bei einer Bank einen Wohnbaukredit zur Finanzierung einer Eigentumswohnung aufgenommen. Am Ende eines jeden Monats erhöht sich der Schuldenstand aufgrund der Kreditzinsen um 0,4 % und anschließend wird die monatliche Rate von € 450 zurückgezahlt.
+
+  Der Schuldenstand am Ende von $t$ Monaten wird durch $S(t)$ beschrieben.
+items:
+  - prompt: Geben Sie eine Differenzengleichung an, mit deren Hilfe man bei Kenntnis des Schuldenstands am Ende eines Monats den Schuldenstand am Ende des darauffolgenden Monats berechnen kann!
+    type: self_assessed
+    solution: |
+      mögliche Differenzengleichung: $S(t + 1) - S(t) = S(t) \cdot 0,004 - 450$
+
+      *Andere korrekte Gleichungen sind ebenfalls als richtig zu werten.*
+    topic: AN 1.4
+    suggested: [topic]

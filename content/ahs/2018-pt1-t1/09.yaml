@@ -1,0 +1,26 @@
+title: Graphen quadratischer Funktionen
+text: |
+  Die nachstehende Abbildung zeigt die Graphen quadratischer Funktionen $f_1$, $f_2$ und $f_3$ mit den Gleichungen $f_i(x) = a_i \cdot x^2 + b_i$, wobei gilt: $a_i, b_i \in \mathbb{R}$, $i \in \{1, 2, 3\}$.
+
+  ![Koordinatensystem ohne Zahlen an den Achsen, abgelesen in Teilstrichen. Der Graph von f₁ verläuft durch (−3|3,4), (0|1,5) und (3|3,4). Der Graph von f₂ (strichliert) verläuft durch (−1,2|3,4), (0|0,2) und (1,2|3,4). Der Graph von f₃ (strichpunktiert) verläuft durch (−2,9|−3,9), (0|−0,5) und (2,9|−3,9).](fig:graphen)
+figures:
+  graphen: {page: 13, box: [190, 180, 430, 436]}
+items:
+  - prompt: Ordnen Sie die Parameterwerte $a_i$ und $b_i$ jeweils der Größe nach, beginnend mit dem kleinsten!
+    type: gaps
+    sentence: |
+      Parameterwerte $a_i$: __1__ $<$ __2__ $<$ __3__
+      Parameterwerte $b_i$: __4__ $<$ __5__ $<$ __6__
+    options:
+      - [$a_1$, $a_2$, $a_3$]
+      - [$a_1$, $a_2$, $a_3$]
+      - [$a_1$, $a_2$, $a_3$]
+      - [$b_1$, $b_2$, $b_3$]
+      - [$b_1$, $b_2$, $b_3$]
+      - [$b_1$, $b_2$, $b_3$]
+    correct: [3, 1, 2, 3, 2, 1]
+    solution: |
+      $a_3 < a_1 < a_2$
+      $b_3 < b_2 < b_1$
+    topic: FA 3.3
+    suggested: [topic]

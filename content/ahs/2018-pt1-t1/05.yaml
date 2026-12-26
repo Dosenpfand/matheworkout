@@ -1,0 +1,11 @@
+title: Rechter Winkel
+text: Gegeben ist eine Strecke $AB$ im $\mathbb{R}^2$ mit $A = (3 \mid 4)$ und $B = (-2 \mid 1)$.
+items:
+  - prompt: Geben Sie einen möglichen Vektor $\vec{n} \in \mathbb{R}^2$ mit $\vec{n} \neq \begin{pmatrix} 0 \\ 0 \end{pmatrix}$ an, der mit der Strecke $AB$ einen rechten Winkel einschließt!
+    type: self_assessed
+    solution: |
+      möglicher Vektor: $\vec{n} = \begin{pmatrix} 3 \\ -5 \end{pmatrix}$
+
+      *Jeder Vektor $\vec{n} \in \mathbb{R}^2$ mit $\vec{n} \neq \begin{pmatrix} 0 \\ 0 \end{pmatrix}$, für den $\vec{n} \cdot \begin{pmatrix} 5 \\ 3 \end{pmatrix} = 0$ gilt, ist als richtig zu werten.*
+    topic: AG 3.5
+    suggested: [topic]

@@ -1,0 +1,22 @@
+title: Zellkulturen
+text: |
+  Im Rahmen eines biologischen Experiments werden sechs Zellkulturen günstigen und ungünstigen äußeren Bedingungen ausgesetzt, wodurch die Anzahl der Zellen entweder exponentiell zunimmt oder exponentiell abnimmt.
+  Dabei gibt $N_i(t)$ die Anzahl der Zellen in der jeweiligen Zellkultur $t$ Tage nach Beginn des Experiments an ($i = 1, 2, 3, 4, 5, 6$).
+items:
+  - prompt: Ordnen Sie den vier beschriebenen Veränderungen jeweils die zugehörige Funktionsgleichung (aus A bis F) zu!
+    type: match
+    rows:
+      - Die Anzahl der Zellen verdoppelt sich pro Tag.
+      - Die Anzahl der Zellen nimmt pro Tag um 85 % zu.
+      - Die Anzahl der Zellen nimmt pro Tag um 85 % ab.
+      - Die Anzahl der Zellen nimmt pro Tag um die Hälfte ab.
+    options:
+      - $N_1(t) = N_1(0) \cdot 0,15^t$
+      - $N_2(t) = N_2(0) \cdot 0,5^t$
+      - $N_3(t) = N_3(0) \cdot 0,85^t$
+      - $N_4(t) = N_4(0) \cdot 1,5^t$
+      - $N_5(t) = N_5(0) \cdot 1,85^t$
+      - $N_6(t) = N_6(0) \cdot 2^t$
+    correct: [F, E, A, B]
+    topic: FA 5.3
+    suggested: [topic]

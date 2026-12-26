@@ -1,0 +1,16 @@
+title: Beziehungen zwischen Funktion, Ableitungs- und Stammfunktion
+text: Es sei $f$ eine Polynomfunktion dritten Grades, $f'$ ihre Ableitungsfunktion und $F$ eine der Stammfunktionen von $f$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Die zweite Ableitungsfunktion der Funktion __1__ ist die Funktion __2__.
+    options:
+      - - $f$
+        - $f'$
+        - $F$
+      - - $f$
+        - $f'$
+        - $F$
+    correct: [3, 2]
+    topic: AN 3.1
+    suggested: [topic]

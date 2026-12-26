@@ -1,0 +1,19 @@
+title: Sinus und Cosinus
+text: |
+  Die nachstehende Abbildung zeigt einen Kreis mit dem Mittelpunkt $O$ und dem Radius 1.
+  Die Punkte $A = (1 \mid 0)$ und $P$ liegen auf der Kreislinie. Der eingezeichnete Winkel $\alpha$ wird vom Schenkel $OA$ zum Schenkel $OP$ gegen den Uhrzeigersinn gemessen.
+
+  ![Einheitskreis im Koordinatensystem. P liegt links oben auf der Kreislinie, ungefähr bei (−0,7|0,7). Der stumpfe Winkel α zwischen OA und OP ist grau markiert.](fig:kreis)
+
+  Ein Punkt $Q$ auf der Kreislinie soll in analoger Weise einen Winkel $\beta$ festlegen, für den folgende Beziehungen gelten:
+  $\sin(\beta) = -\sin(\alpha)$ und $\cos(\beta) = \cos(\alpha)$
+figures:
+  kreis: {page: 10, box: [205, 193, 415, 404]}
+  loesung: {from: LO, page: 7, box: [205, 168, 415, 384]}
+items:
+  - prompt: Zeichnen Sie in der oben stehenden Abbildung den Punkt $Q$ ein!
+    type: self_assessed
+    solution: |
+      ![Q liegt links unten auf der Kreislinie, senkrecht unter P: Q ist der an der x-Achse gespiegelte Punkt P.](fig:loesung)
+    topic: AG 4.2
+    suggested: [topic]

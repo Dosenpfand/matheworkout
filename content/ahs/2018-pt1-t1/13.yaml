@@ -1,0 +1,22 @@
+title: Wertschöpfung
+text: |
+  ![Säulendiagramm „AK-Wertschöpfungsbarometer – Überschuss pro Beschäftigtem 2003 bis 2009“, senkrechte Achse von 0 bis 100. Je Jahr durchschnittliche Wertschöpfung pro Beschäftigtem, durchschnittlicher Personalaufwand pro Beschäftigtem und Überschuss pro Beschäftigtem: 2003: 73 634, 49 416, 24 218; 2004: 76 906, 50 568, 26 338; 2005: 80 464, 52 168, 28 296; 2006: 85 252, 53 834, 31 418; 2007: 92 258, 55 125, 37 133; 2008: 94 282, 57 321, 36 961; 2009: 92 006, 55 063, 36 943.](fig:barometer)
+
+  *Datenquelle: Arbeiterkammer Oberösterreich (Hrsg.): AK Wertschöpfungsbarometer: Trotz Krise: Eigentümer profitierten, April 2011, S. 3. https://media.arbeiterkammer.at/ooe/betriebsraete/PKU_2011_Wertschoepfungsbarometer.pdf [12.09.2017].*
+
+  Der AK-Wertschöpfungsbarometer zeigt die Entwicklung desjenigen Wertes auf, den österreichische Mittel- und Großbetriebe im Durchschnitt an jeder Mitarbeiterin/jedem Mitarbeiter pro Jahr verdienen.
+
+  Konkret ermittelt wird dabei der Überschuss pro Beschäftigtem, also die Differenz zwischen der durchschnittlichen Wertschöpfung pro Beschäftigtem und dem durchschnittlichen Personalaufwand pro Beschäftigtem.
+figures:
+  barometer: {page: 17, box: [50, 150, 566, 431]}
+items:
+  - prompt: Berechnen Sie für das Jahr 2007 den Anteil dieses Überschusses (in Prozent) gemessen an der Pro-Kopf-Wertschöpfung!
+    type: number
+    sentence: __1__ %
+    correct: [40..41]
+    solution: |
+      Anteil des Überschusses im Jahr 2007: $\dfrac{37\,133}{92\,258} \approx 0,4025 = 40,25\ \%$
+
+      *Toleranzintervall: [40 %; 41 %] bzw. $[0,40;\ 0,41]$*
+    topic: AN 1.1
+    suggested: [topic]

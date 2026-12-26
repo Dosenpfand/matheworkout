@@ -1,0 +1,20 @@
+title: Vergleich zweier Wahrscheinlichkeitsverteilungen
+text: |
+  In den nachstehenden Diagrammen sind die Wahrscheinlichkeitsverteilungen zweier Zufallsvariablen $X$ und $Y$ dargestellt. Die Erwartungswerte der Zufallsvariablen werden mit $E(X)$ und $E(Y)$, die Standardabweichungen mit $\sigma(X)$ und $\sigma(Y)$ bezeichnet.
+
+  ![Zwei Säulendiagramme, waagrecht k von 0 bis 9. Links P(X = k): 0,05 für k = 2; 0,10 für k = 3; 0,20 für k = 4; 0,30 für k = 5; 0,20 für k = 6; 0,10 für k = 7; 0,05 für k = 8. Rechts P(Y = k): 0,10 für k = 2; 0,20 für k = 3; 0,15 für k = 4; 0,10 für k = 5; 0,15 für k = 6; 0,20 für k = 7; 0,10 für k = 8.](fig:verteilungen)
+figures:
+  verteilungen: {page: 26, box: [64, 201, 560, 388]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $E(X) = E(Y)$
+      - $\sigma(X) > \sigma(Y)$
+      - $P(X \leq 3) < P(Y \leq 3)$
+      - $P(3 \leq X \leq 7) = P(3 \leq Y \leq 7)$
+      - $P(X \leq 5) = 0,3$
+    correct: [1, 3]
+    topic: WS 3.1
+    suggested: [topic]
