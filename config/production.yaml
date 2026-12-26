@@ -58,6 +58,8 @@ server:
       folder:
         uri: "/static"
         path: "assets/static"
+      # Browsers ask whether a file has changed, so a deploy never mixes a new page with old styles.
+      cache_control: "no-cache"
       fallback: "assets/static/404.html"
     # Any other unknown address
     fallback:
