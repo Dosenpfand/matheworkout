@@ -1,0 +1,23 @@
+title: Integral einer Funktion $f$
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Polynomfunktion $f$. Alle Nullstellen sind ganzzahlig. Die Fläche, die vom Graphen der Funktion $f$ und der $x$-Achse begrenzt wird, ist schraffiert dargestellt. $A$ bezeichnet die Summe der beiden schraffierten Flächeninhalte.
+
+  ![Graph von f, x von −3 bis 3, senkrecht f(x) von −3 bis 3. Der Graph kommt von links oben und verläuft durch (−2|0), (−1|−3), (0|−2), (1|0), (1,5|0,4) und (2|0), danach verläuft er nach rechts unten. Schraffiert sind das Flächenstück zwischen x = −2 und x = 1 unterhalb der x-Achse und das Flächenstück zwischen x = 1 und x = 2 oberhalb der x-Achse.](fig:graph)
+figures:
+  graph: {page: 22, box: [175, 204, 460, 522]}
+items:
+  - prompt: |
+      Geben Sie einen korrekten Ausdruck für $A$ mithilfe der Integralschreibweise an!
+
+      $A =$ ?
+    type: self_assessed
+    solution: |
+      $A = \displaystyle\int_1^2 f(x)\,\mathrm{d}x - \int_{-2}^1 f(x)\,\mathrm{d}x$
+
+      *oder:*
+
+      $A = \displaystyle\int_{-2}^2 |f(x)|\,\mathrm{d}x$
+
+      *Äquivalente Darstellungen sowie Schreibweisen wie $\displaystyle\int_1^2 f\,\mathrm{d}x - \int_{-2}^1 f\,\mathrm{d}x$ und Schreibweisen ohne „$\mathrm{d}x$“ (wie etwa $\displaystyle\int_1^2 f - \int_{-2}^1 f$) sind ebenfalls als richtig zu werten.*
+    topic: AN 4.3
+    suggested: [topic]

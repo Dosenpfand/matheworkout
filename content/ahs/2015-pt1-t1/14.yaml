@@ -1,0 +1,16 @@
+title: Mittlere Änderungsrate der Temperatur
+text: |
+  Ein bestimmter Temperaturverlauf wird modellhaft durch eine Funktion $T$ beschrieben.
+  Die Funktion $T\colon [0;\ 60] \to \mathbb{R}$ ordnet jedem Zeitpunkt $t$ eine Temperatur $T(t)$ zu. Dabei wird $t$ in Minuten und $T(t)$ in Grad Celsius angegeben.
+items:
+  - prompt: |
+      Stellen Sie die mittlere Änderungsrate $D$ der Temperatur im Zeitintervall $[20;\ 30]$ durch einen Term dar!
+
+      $D =$ ? °C/min
+    type: self_assessed
+    solution: |
+      $D = \dfrac{T(30) - T(20)}{10}$ °C/min
+
+      *Äquivalente Ausdrücke sind ebenfalls als richtig zu werten. Die Angabe des Terms nur in allgemeiner Form wie z. B. $\dfrac{T(b) - T(a)}{b - a}$ genügt nicht.*
+    topic: AN 1.3
+    suggested: [topic]

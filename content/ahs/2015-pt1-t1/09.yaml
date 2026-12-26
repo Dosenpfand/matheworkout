@@ -1,0 +1,24 @@
+title: Den Graphen einer Polynomfunktion skizzieren
+text: |
+  Eine Polynomfunktion $f$ hat folgende Eigenschaften:
+
+  - Die Funktion ist für $x \leq 0$ streng monoton steigend.
+  - Die Funktion ist im Intervall $[0;\ 3]$ streng monoton fallend.
+  - Die Funktion ist für $x \geq 3$ streng monoton steigend.
+  - Der Punkt $P = (0 \mid 1)$ ist ein lokales Maximum (Hochpunkt).
+  - Die Stelle 3 ist eine Nullstelle.
+figures:
+  achsen: {page: 13, box: [168, 345, 458, 628]}
+  loesung: {from: LO, page: 10, box: [168, 166, 452, 454]}
+items:
+  - prompt: |
+      Erstellen Sie anhand der gegebenen Eigenschaften eine Skizze eines möglichen Funktionsgraphen von $f$ im Intervall $[-2;\ 4]$!
+
+      ![Leeres Koordinatensystem mit Gitter, x von −4 bis 4, senkrecht f(x) von −4 bis 4.](fig:achsen)
+    type: self_assessed
+    solution: |
+      ![Der Graph von f beginnt bei etwa (−2|−0,9), steigt über die Nullstelle bei etwa −1,5 bis zum Hochpunkt P = (0|1), fällt bis zum Tiefpunkt N = (3|0), der auf der x-Achse liegt, und steigt danach bis etwa (4|0,4).](fig:loesung)
+
+      *Alle in der Angabe angeführten Eigenschaften der Polynomfunktion $f$ müssen erkennbar sein.*
+    topic: FA 1.5
+    suggested: [topic]

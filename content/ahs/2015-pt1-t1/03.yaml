@@ -1,0 +1,8 @@
+title: Gehälter
+text: Die Gehälter der 8 Mitarbeiter/innen eines Kleinunternehmens sind im Vektor $G = \begin{pmatrix} G_1 \\ G_2 \\ \vdots \\ G_8 \end{pmatrix}$ dargestellt.
+items:
+  - prompt: Geben Sie an, was der Ausdruck (das Skalarprodukt) $G \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \end{pmatrix}$ in diesem Kontext bedeutet!
+    type: self_assessed
+    solution: Der Ausdruck gibt die Summe der Gehälter der 8 Mitarbeiter/innen des Kleinunternehmens an.
+    topic: AG 3.1
+    suggested: [topic]

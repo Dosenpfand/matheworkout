@@ -1,0 +1,21 @@
+title: Zusammenhang zwischen Funktion und Ableitungsfunktion
+text: |
+  In der folgenden Abbildung ist der Graph einer Polynomfunktion $f$ dargestellt:
+
+  ![Graph von f, x von −3 bis 3, senkrecht f(x) von −3 bis 4. Der Graph kommt von links oben und verläuft durch (−2|0), (−1,2|−3,1), (−1|−3), (0|0), (1|3), (1,2|3,1) und (2|0), danach verläuft er nach rechts unten.](fig:graph)
+figures:
+  graph: {page: 20, box: [185, 168, 430, 464]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: "Die erste Ableitung der Funktion $f$ ist __1__, und daraus folgt: __2__."
+    options:
+      - - im Intervall $[-1;\ 1]$ negativ
+        - im Intervall $[-1;\ 1]$ gleich null
+        - im Intervall $[-1;\ 1]$ positiv
+      - - $f$ hat im Intervall $[-1;\ 1]$ eine Nullstelle
+        - $f$ ist im Intervall $[-1;\ 1]$ streng monoton steigend
+        - $f$ hat im Intervall $[-1;\ 1]$ eine Wendestelle
+    correct: [3, 2]
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,16 @@
+title: Preisänderungen
+text: Ein Fernsehgerät wurde im Jahr 2012 zum Preis $P_0$ verkauft, das gleiche Gerät wurde im Jahr 2014 zum Preis $P_2$ verkauft.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Der Term __1__ gibt die absolute Preisänderung von 2012 auf 2014 an, der Term __2__ die relative Preisänderung von 2012 auf 2014.
+    options:
+      - - $\dfrac{P_0}{P_2}$
+        - $P_2 - P_0$
+        - $\dfrac{P_2 - P_0}{2}$
+      - - $\dfrac{P_2}{P_0}$
+        - $\dfrac{P_0 - P_2}{2}$
+        - $\dfrac{P_2 - P_0}{P_0}$
+    correct: [2, 3]
+    topic: AN 1.1
+    suggested: [topic]

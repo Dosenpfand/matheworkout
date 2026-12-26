@@ -1,0 +1,26 @@
+title: Volumen eines Drehkegels
+text: Das Volumen $V$ eines Drehkegels hängt vom Radius $r$ und der Höhe $h$ ab. Es wird durch die Formel $V = \dfrac{1}{3} \cdot r^2 \cdot \pi \cdot h$ beschrieben.
+figures:
+  graph-1: {page: 11, box: [62, 299, 227, 461]}
+  graph-2: {page: 11, box: [322, 299, 487, 460]}
+  graph-3: {page: 11, box: [62, 464, 227, 626]}
+  graph-4: {page: 11, box: [322, 465, 487, 626]}
+  graph-5: {page: 11, box: [62, 630, 227, 791]}
+  graph-6: {page: 11, box: [322, 631, 487, 791]}
+items:
+  - prompt: |
+      Eine der nachstehenden Abbildungen stellt die Abhängigkeit des Volumens eines Drehkegels vom Radius bei konstanter Höhe dar.
+
+      Kreuzen Sie die entsprechende Abbildung an!
+    type: choice
+    pick: 1
+    options:
+      - "![Graph von V, waagrecht r, senkrecht V(r), abgelesen in Kästchen. Der Graph verläuft durch (0|6,3), (1|5,3), (2|2,3) und (2,5|0).](fig:graph-1)"
+      - "![Graph von V, waagrecht r, senkrecht V(r), abgelesen in Kästchen. Der Graph verläuft durch (0|0), (1|1), (2|4,1) und (2,5|6,7).](fig:graph-2)"
+      - "![Graph von V, waagrecht r, senkrecht V(r), abgelesen in Kästchen. Der Graph verläuft durch (0|0), (1|1), (3|3,1) und (6,5|6,7).](fig:graph-3)"
+      - "![Graph von V, waagrecht r, senkrecht V(r), abgelesen in Kästchen. Der Graph verläuft durch (0|0), (1|1,7), (4|3,6) und (6,7|4,6).](fig:graph-4)"
+      - "![Graph von V, waagrecht r, senkrecht V(r), abgelesen in Kästchen. Der Graph verläuft durch (0,5|6,7), (1|3), (2|1,6), (3|1) und (6,7|0,5).](fig:graph-5)"
+      - "![Graph von V, waagrecht r, senkrecht V(r), abgelesen in Kästchen. Der Graph verläuft durch (0|1), (1|3,1) und (1,7|6,7).](fig:graph-6)"
+    correct: [2]
+    topic: FA 1.2
+    suggested: [topic]

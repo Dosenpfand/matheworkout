@@ -1,0 +1,14 @@
+title: Parameterdarstellung einer Geraden
+text: Die zwei Punkte $A = (-1 \mid -6 \mid 2)$ und $B = (5 \mid -3 \mid -3)$ liegen auf einer Geraden $g$ in $\mathbb{R}^3$.
+items:
+  - prompt: |
+      Geben Sie eine Parameterdarstellung dieser Geraden $g$ unter Verwendung der konkreten Koordinaten der Punkte $A$ und $B$ an!
+
+      $g\colon X =$ ?
+    type: self_assessed
+    solution: |
+      $g\colon X = \begin{pmatrix} -1 \\ -6 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 6 \\ 3 \\ -5 \end{pmatrix}$ mit $t \in \mathbb{R}$
+
+      *$t \in \mathbb{R}$ muss nicht angegeben werden. Äquivalente Parameterdarstellungen der Geraden $g$ sind ebenfalls als richtig zu werten. Die Angabe der Parameterdarstellung nur in allgemeiner Form wie z. B. $g\colon X = A + t \cdot \overrightarrow{AB}$ genügt nicht.*
+    topic: AG 3.4
+    suggested: [topic]

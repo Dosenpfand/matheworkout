@@ -1,0 +1,13 @@
+title: Technetium
+text: Für eine medizinische Untersuchung wird das radioaktive Isotop ${}^{99m}_{\phantom{0}43}\text{Tc}$ (Technetium) künstlich hergestellt. Dieses Isotop hat eine Halbwertszeit von 6,01 Stunden.
+items:
+  - prompt: Geben Sie an, wie lange es dauert, bis von einer bestimmten Ausgangsmenge Technetiums nur noch ein Viertel vorhanden ist!
+    type: number
+    sentence: Es dauert __1__ Stunden.
+    correct: [11.55..12.06]
+    solution: |
+      Es dauert 12,02 Stunden.
+
+      *Toleranzintervall: $[11,55;\ 12,06]$*
+    topic: FA 5.5
+    suggested: [topic]

@@ -1,0 +1,15 @@
+title: Produktionskosten
+text: "Ein Betrieb gibt für die Abschätzung der Gesamtkosten $K(x)$ für $x$ produzierte Stück einer Ware folgende Gleichung an: $K(x) = 25x + 12\\,000$."
+items:
+  - prompt: Interpretieren Sie die beiden Zahlenwerte 25 und $12\,000$ in diesem Kontext!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretationen:
+
+      25 … der Kostenzuwachs für die Produktion eines weiteren Stücks
+      25 … zusätzliche (variable) Kosten, die pro Stück für die Produktion anfallen
+
+      $12\,000$ … Fixkosten
+      $12\,000$ … jene Kosten, die unabhängig von der produzierten Stückzahl anfallen
+    topic: FA 2.3
+    suggested: [topic]

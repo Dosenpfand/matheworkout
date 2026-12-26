@@ -1,0 +1,28 @@
+title: Nettojahreseinkommen
+text: |
+  Im Jahre 2012 gab es in Österreich unter den etwas mehr als 4 Millionen unselbstständig Erwerbstätigen (ohne Lehrlinge) 40 % Arbeiterinnen und Arbeiter, 47 % Angestellte, 8 % Vertragsbedienstete und 5 % Beamtinnen und Beamte (Prozentzahlen gerundet).
+
+  Die folgende Tabelle zeigt deren durchschnittliches Nettojahreseinkommen (arithmetisches Mittel).
+
+  | | arithmetisches Mittel der Nettojahreseinkommen 2012 (in Euro) |
+  |:---|:---:|
+  | Arbeiterinnen und Arbeiter | $14\,062$ |
+  | Angestellte | $24\,141$ |
+  | Vertragsbedienstete | $22\,853$ |
+  | Beamtinnen und Beamte | $35\,708$ |
+
+  *Datenquelle: Statistik Austria (Hrsg.) (2014). Statistisches Jahrbuch Österreichs 2015. Wien: Verlag Österreich. S. 246.*
+items:
+  - prompt: Ermitteln Sie das durchschnittliche Nettojahreseinkommen (arithmetisches Mittel) aller in Österreich unselbstständig Erwerbstätigen (ohne Lehrlinge)!
+    type: number
+    sentence: € __1__
+    correct: [20580..20590]
+    solution: |
+      $14\,062 \cdot 0,4 + 24\,141 \cdot 0,47 + 22\,853 \cdot 0,08 + 35\,708 \cdot 0,05 = 20\,584,71$
+
+      Das durchschnittliche Nettojahreseinkommen beträgt € 20.584,71.
+
+      *Toleranzintervall: $[20\,580;\ 20\,590]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: WS 1.3
+    suggested: [topic]

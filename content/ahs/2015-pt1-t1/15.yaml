@@ -1,0 +1,16 @@
+title: Kredit
+text: |
+  Ein langfristiger Kredit soll mit folgenden Bedingungen getilgt werden: Der offene Betrag wird am Ende eines jeden Jahres mit 5 % verzinst, danach wird jeweils eine Jahresrate von € 20.000 zurückgezahlt.
+items:
+  - prompt: |
+      $y_2$ stellt die Restschuld nach Bezahlung der zweiten Rate zwei Jahre nach Kreditaufnahme dar, $y_3$ die Restschuld nach Bezahlung der dritten Rate ein Jahr später.
+      Stellen Sie $y_3$ in Abhängigkeit von $y_2$ dar!
+
+      $y_3 =$ ?
+    type: self_assessed
+    solution: |
+      $y_3 = 1,05 \cdot y_2 - 20\,000$
+
+      *Äquivalente Gleichungen sind ebenfalls als richtig zu werten.*
+    topic: AN 1.4
+    suggested: [topic]

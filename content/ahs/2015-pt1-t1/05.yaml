@@ -1,0 +1,10 @@
+title: Vektoren
+text: Gegeben sind zwei Vektoren $\vec{a} = \begin{pmatrix} 2 \\ 3 \end{pmatrix}$ und $\vec{b} = \begin{pmatrix} b_1 \\ -4 \end{pmatrix}$.
+items:
+  - prompt: Bestimmen Sie die unbekannte Koordinate $b_1$ so, dass die beiden Vektoren $\vec{a}$ und $\vec{b}$ normal aufeinander stehen!
+    type: number
+    sentence: $b_1 =$ __1__
+    correct: [6]
+    solution: $b_1 = 6$
+    topic: AG 3.5
+    suggested: [topic]

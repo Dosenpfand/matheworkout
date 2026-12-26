@@ -1,0 +1,21 @@
+title: Sehwinkel
+text: |
+  Der Sehwinkel ist derjenige Winkel, unter dem ein Objekt von einem Beobachter wahrgenommen wird. Die nachstehende Abbildung verdeutlicht den Zusammenhang zwischen dem Sehwinkel $\alpha$, der Entfernung $r$ und der realen („wahren“) Ausdehnung $g$ eines Objekts in zwei Dimensionen.
+
+  ![Links das Auge des Beobachters, rechts das Objekt als senkrecht stehendes Rechteck mit der Höhe g. Vom Auge gehen zwei Sehstrahlen zum oberen und zum unteren Ende der dem Auge zugewandten Seite des Objekts; sie schließen den Winkel α ein. Eine waagrechte Strecke der Länge r führt vom Auge zu dieser Seite und trifft sie im rechten Winkel. Der Winkel zwischen dieser Strecke und dem oberen Sehstrahl ist mit α/2 beschriftet.](fig:sehwinkel)
+
+  *Quelle: http://upload.wikimedia.org/wikipedia/commons/d/d3/ScheinbareGroesse.png [22.01.2015] (adaptiert)*
+figures:
+  sehwinkel: {page: 10, box: [148, 203, 485, 440]}
+items:
+  - prompt: |
+      Geben Sie eine Formel an, mit der die reale Ausdehnung $g$ dieses Objekts mithilfe von $\alpha$ und $r$ berechnet werden kann!
+
+      $g =$ ?
+    type: self_assessed
+    solution: |
+      $g = 2 \cdot r \cdot \tan\left(\dfrac{\alpha}{2}\right)$ mit $\alpha \in (0;\ 180°)$ bzw. $\alpha \in (0;\ \pi)$
+
+      *Der Definitionsbereich von $\alpha$ muss nicht angegeben werden. Äquivalente Ausdrücke sind ebenfalls als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]

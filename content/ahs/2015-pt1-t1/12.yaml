@@ -1,0 +1,28 @@
+title: Sinusfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen einer Funktion $f$ mit $f(x) = a \cdot \sin(b \cdot x)$ mit $a, b \in \mathbb{R}$.
+
+  ![Wellenlinie, x-Achse beschriftet mit 0, π/2, π, 3π/2 und 2π, senkrechte Achse von −1,5 bis 1,5. Der Graph von f verläuft durch (0|0), (π/2|−0,5), (π|0), (3π/2|0,5) und (2π|0). Dazwischen schneidet er die x-Achse noch bei etwa 1,05, 2,1, 4,2 und 5,2. Rechts von 0 verläuft er zuerst oberhalb der x-Achse. Alle Hochpunkte liegen in der Höhe 0,5, alle Tiefpunkte in der Höhe −0,5.](fig:graph)
+figures:
+  graph: {page: 16, box: [50, 182, 566, 422]}
+items:
+  - prompt: Geben Sie die für den abgebildeten Graphen passenden Parameterwerte von $f$ an!
+    type: number
+    sentence: |
+      Für $b > 0$ gilt:
+      $a =$ __1__
+      $b =$ __2__
+    correct: [0.48..0.52, 2.9..3.1]
+    solution: |
+      $a = 0,5$
+      $b = 3$
+
+      *oder (ohne die Einschränkung $b > 0$):*
+
+      $a = -0,5$
+      $b = -3$
+
+      *Toleranzintervall für $a$: $[0,48;\ 0,52]$ bzw. $[-0,52;\ -0,48]$*
+      *Toleranzintervall für $b$: $[2,9;\ 3,1]$ bzw. $[-3,1;\ -2,9]$*
+    topic: FA 6.3
+    suggested: [topic]

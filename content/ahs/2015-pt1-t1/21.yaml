@@ -1,0 +1,15 @@
+title: Mehrere Wahrscheinlichkeiten
+text: In einer Unterrichtsstunde sind 15 Schülerinnen und 10 Schüler anwesend. Die Lehrperson wählt für Überprüfungen nacheinander zufällig drei verschiedene Personen aus dieser Schulklasse aus. Jeder Prüfling wird nur einmal befragt.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Wahrscheinlichkeit, dass die Lehrperson drei Schülerinnen auswählt, kann mittels $\dfrac{15}{25} \cdot \dfrac{14}{25} \cdot \dfrac{13}{25}$ berechnet werden.
+      - Die Wahrscheinlichkeit, dass die Lehrperson als erste Person einen Schüler auswählt, ist $\dfrac{10}{25}$.
+      - Die Wahrscheinlichkeit, dass die Lehrperson bei der Wahl von drei Prüflingen als zweite Person eine Schülerin auswählt, ist $\dfrac{24}{25}$.
+      - Die Wahrscheinlichkeit, dass die Lehrperson drei Schüler auswählt, kann mittels $\dfrac{10}{25} \cdot \dfrac{9}{24} \cdot \dfrac{8}{23}$ berechnet werden.
+      - Die Wahrscheinlichkeit, dass sich unter den von der Lehrperson ausgewählten Personen genau zwei Schülerinnen befinden, kann mittels $\dfrac{15}{25} \cdot \dfrac{14}{24} \cdot \dfrac{23}{23}$ berechnet werden.
+    correct: [2, 4]
+    topic: WS 2.3
+    suggested: [topic]

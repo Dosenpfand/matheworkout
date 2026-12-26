@@ -1,0 +1,11 @@
+title: Elfmeterschießen
+text: In einer Fußballmannschaft stehen elf Spieler als Elfmeterschützen zur Verfügung.
+items:
+  - prompt: Deuten Sie den Ausdruck $\dbinom{11}{5}$ im gegebenen Kontext!
+    type: self_assessed
+    solution: |
+      $\dbinom{11}{5}$ gibt die Anzahl der Möglichkeiten an, von den elf Spielern fünf Schützen für das Elfmeterschießen – unabhängig von der Reihenfolge ihres Antretens – auszuwählen.
+
+      *Die Unabhängigkeit der Reihenfolge des Antretens muss nicht angeführt werden.*
+    topic: WS 2.4
+    suggested: [topic]

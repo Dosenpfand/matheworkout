@@ -1,0 +1,11 @@
+title: Taschengeld
+text: Tim hat $x$ Wochen lang wöchentlich € 8, $y$ Wochen lang wöchentlich € 10 und $z$ Wochen lang wöchentlich € 12 Taschengeld erhalten.
+items:
+  - prompt: Geben Sie in Worten an, was in diesem Zusammenhang durch den Term $\dfrac{8x + 10y + 12z}{x + y + z}$ dargestellt wird!
+    type: self_assessed
+    solution: |
+      Der Term stellt die Höhe des durchschnittlichen wöchentlichen Taschengeldes in Euro dar.
+
+      *Die Begriffe „wöchentlich“ und „in Euro“ müssen nicht vorkommen.*
+    topic: AG 2.1
+    suggested: [topic]

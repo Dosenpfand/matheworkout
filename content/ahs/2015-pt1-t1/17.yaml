@@ -1,0 +1,22 @@
+title: Graph einer Ableitungsfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Ableitungsfunktion $f'$ mit $f'(x) = \dfrac{1}{4} \cdot x^2 - \dfrac{1}{2} \cdot x - 2$ einer Polynomfunktion $f$.
+
+  ![Graph von f′, eine nach oben offene Parabel, x von −4 bis 5, senkrecht f′(x) von −4 bis 4. Der Graph verläuft durch (−4|4), (−2|0), (0|−2), (1|−2,25), (2|−2), (4|0) und (5|1,75).](fig:graph)
+figures:
+  graph: {page: 21, box: [150, 194, 470, 458]}
+items:
+  - prompt: |
+      Welche der folgenden Aussagen über die Funktion $f$ sind richtig?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Funktion $f$ hat im Intervall $[-4;\ 5]$ zwei lokale Extremstellen.
+      - Die Funktion $f$ ist im Intervall $[1;\ 2]$ monoton steigend.
+      - Die Funktion $f$ ist im Intervall $[-4;\ -2]$ monoton fallend.
+      - Die Funktion $f$ ist im Intervall $[-4;\ 0]$ linksgekrümmt (d. h. $f''(x) > 0$ für alle $x \in [-4;\ 0]$).
+      - Die Funktion $f$ hat an der Stelle $x = 1$ eine Wendestelle.
+    correct: [1, 5]
+    topic: AN 3.3
+    suggested: [topic]

@@ -1,0 +1,21 @@
+title: Fahrenheit und Celsius
+text: |
+  Während man in Europa die Temperatur in Grad Celsius (°C) angibt, verwendet man in den USA die Einheit Grad Fahrenheit (°F). Zwischen der Temperatur $T_\text{F}$ in °F und der Temperatur $T_\text{C}$ in °C besteht ein linearer Zusammenhang.
+
+  Für die Umrechnung von °F in °C gelten folgende Regeln:
+
+  - 32 °F entsprechen 0 °C.
+  - Eine Temperaturzunahme um 1 °F entspricht einer Zunahme der Temperatur um $\dfrac{5}{9}$ °C.
+items:
+  - prompt: Geben Sie eine Gleichung an, die den Zusammenhang zwischen der Temperatur $T_\text{F}$ (°F, Grad Fahrenheit) und der Temperatur $T_\text{C}$ (°C, Grad Celsius) beschreibt!
+    type: self_assessed
+    solution: |
+      $T_\text{C} = (T_\text{F} - 32) \cdot \dfrac{5}{9}$
+
+      *oder:*
+
+      $T_\text{F} = \dfrac{9}{5} \cdot T_\text{C} + 32$
+
+      *Äquivalente Gleichungen sind ebenfalls als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]

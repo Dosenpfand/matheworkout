@@ -1,0 +1,24 @@
+title: Lorenz-Kurve
+text: |
+  Die in der unten stehenden Abbildung dargestellte Lorenz-Kurve kann als Graph einer Funktion $f$ verstanden werden, die gewissen Bevölkerungsanteilen deren jeweiligen Anteil am Gesamteinkommen zuordnet.
+
+  Dieser Lorenz-Kurve kann man z. B. entnehmen, dass die einkommensschwächsten 80 % der Bevölkerung über ca. 43 % des Gesamteinkommens verfügen. Das bedeutet zugleich, dass die einkommensstärksten 20 % der Bevölkerung über ca. 57 % des Gesamteinkommens verfügen.
+
+  ![Lorenz-Kurve f, waagrecht der Bevölkerungsanteil in % von 0 bis 100, senkrecht der Anteil am Gesamteinkommen in % von 0 bis 100. Die Kurve verläuft ungefähr durch (0|0), (10|1), (20|3), (30|6), (40|10), (50|16), (60|22), (70|31), (80|43), (90|60) und (100|100).](fig:lorenz-kurve)
+
+  *Quelle: http://www.lai.fu-berlin.de/e-learning/projekte/vwl_basiswissen/Umverteilung/Gini_Koeffizient/index.html [21.01.2015] (adaptiert)*
+figures:
+  lorenz-kurve: {page: 12, box: [170, 262, 452, 536]}
+items:
+  - prompt: Kreuzen Sie die beiden für die oben dargestellte Lorenz-Kurve zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die einkommensstärksten 10 % der Bevölkerung verfügen über ca. 60 % des Gesamteinkommens.
+      - Die einkommensstärksten 40 % der Bevölkerung verfügen über ca. 90 % des Gesamteinkommens.
+      - Die einkommensschwächsten 40 % der Bevölkerung verfügen über ca. 10 % des Gesamteinkommens.
+      - Die einkommensschwächsten 60 % der Bevölkerung verfügen über ca. 90 % des Gesamteinkommens.
+      - Die einkommensschwächsten 90 % der Bevölkerung verfügen über ca. 60 % des Gesamteinkommens.
+    correct: [3, 5]
+    topic: FA 1.4
+    suggested: [topic]

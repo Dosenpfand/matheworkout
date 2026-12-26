@@ -1,0 +1,20 @@
+title: Internetplattform
+text: |
+  Die Nutzung einer bestimmten Internetplattform durch Jugendliche wird für Mädchen und Burschen getrennt untersucht. Dabei wird erfasst, wie oft die befragten Jugendlichen diese Plattform pro Woche besuchen. Die nachstehenden Kastenschaubilder (Boxplots) zeigen das Ergebnis der Untersuchung.
+
+  ![Zwei Kastenschaubilder, Besuche pro Woche, Skala von 0 bis 40. Burschen: Der Kasten reicht von 8 bis 25, der senkrechte Strich im Kasten liegt bei 14, die Linien links und rechts des Kastens enden bei 0 und 32. Mädchen: Der Kasten reicht von 4 bis 20, der senkrechte Strich im Kasten liegt bei 12, die Linien links und rechts des Kastens enden bei 0 und 32.](fig:boxplots)
+figures:
+  boxplots: {page: 23, box: [122, 214, 492, 348]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Der Median der Anzahl von Besuchen pro Woche ist bei den Burschen etwas höher als bei den Mädchen.
+      - Die Spannweite der wöchentlichen Nutzung der Plattform ist bei den Burschen größer als bei den Mädchen.
+      - Aus der Grafik kann man ablesen, dass genauso viele Mädchen wie Burschen die Plattform wöchentlich besuchen.
+      - Der Anteil der Burschen, die mehr als 20-mal pro Woche die Plattform nützen, ist zumindest gleich groß oder größer als jener der Mädchen.
+      - Ca. 80 % der Mädchen und ca. 75 % der Burschen nützen die Plattform genau 25-mal pro Woche.
+    correct: [1, 4]
+    topic: WS 1.1
+    suggested: [topic]

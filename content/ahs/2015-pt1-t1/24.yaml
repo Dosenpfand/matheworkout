@@ -1,0 +1,13 @@
+title: Tennisspiel
+text: Stefan und Helmut spielen im Training 5 Sätze Tennis. Stefan hat eine konstante Gewinnwahrscheinlichkeit von 60 % für jeden gespielten Satz.
+items:
+  - prompt: |
+      Es wird folgender Wert berechnet:
+
+      $\dbinom{5}{3} \cdot 0,4^3 \cdot 0,6^2 = 0,2304$
+
+      Geben Sie an, was dieser Wert im Zusammenhang mit der Angabe aussagt!
+    type: self_assessed
+    solution: Dieser Wert gibt die Wahrscheinlichkeit an, mit der Helmut 3 von 5 Sätzen im Training gewinnt.
+    topic: WS 3.2
+    suggested: [topic]
