@@ -1,0 +1,103 @@
+title: Studienabschlüsse
+figures:
+  venn: {page: 14, box: [245, 243, 398, 396]}
+  venn-leer: {page: 14, box: [245, 566, 398, 720]}
+  loesung-venn: {from: LO, page: 12, box: [245, 300, 402, 452]}
+  frauenanteil: {page: 16, box: [112, 138, 525, 550]}
+items:
+  - id: a1
+    text: |
+      Mehrere Personen wurden befragt, warum sie ihr Studium nicht abgeschlossen haben.
+      Zur Auswahl standen folgende 3 Gründe: „Zeitprobleme“, „private Gründe“ und „fachliche Defizite“. Mehrfachnennungen waren möglich.
+
+      Die Ergebnisse der Befragung von 76 Personen sind im nachstehenden Venn-Diagramm dargestellt.
+
+      ![Venn-Diagramm aus drei einander überlappenden Kreisen Z (oben), F (links unten) und P (rechts unten). Eingetragen sind: nur in Z 15, nur in F 13, nur in P 20, in Z und F ohne P 7, in Z und P ohne F 2, in F und P ohne Z 10, in allen drei Kreisen 9.](fig:venn)
+
+      $Z$ … Menge aller Personen, die Zeitprobleme angegeben haben
+      $P$ … Menge aller Personen, die private Gründe angegeben haben
+      $F$ … Menge aller Personen, die fachliche Defizite angegeben haben
+    prompt: Beschreiben Sie die Menge $(F \cap Z) \backslash P$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: $(F \cap Z) \backslash P$ beschreibt die Menge aller Personen, die sowohl Zeitprobleme als auch fachliche Defizite, jedoch keine privaten Probleme als Gründe für das Nichtabschließen des Studiums angeführt haben.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a2
+    prompt: Ermitteln Sie, wie viele Personen genau 1 der 3 Gründe angegeben haben.
+    type: number
+    sentence: __1__ Personen
+    correct: [48]
+    solution: |
+      $13 + 15 + 20 = 48$
+
+      48 Personen haben genau 1 der 3 Gründe angegeben.
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: a3
+    prompt: |
+      Kennzeichnen Sie im nachstehenden Venn-Diagramm die Menge derjenigen Personen, die sowohl Zeitprobleme als auch private Gründe als auch fachliche Defizite angegeben haben.
+
+      ![Venn-Diagramm aus drei einander überlappenden Kreisen Z (oben), F (links unten) und P (rechts unten), ohne Zahlen.](fig:venn-leer)
+    type: self_assessed
+    solution: "![Markiert ist der Bereich in der Mitte, in dem alle drei Kreise einander überlappen.](fig:loesung-venn)"
+    topic: B_P_1.1
+    suggested: [topic]
+  - id: b1
+    text: |
+      Folgende Tabelle gibt die jeweilige Anzahl der Studienabschlüsse an öffentlichen Universitäten in Österreich in den Jahren 2007 bis 2014 an:
+
+      | Jahr | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | Anzahl der Studienabschlüsse an öffentlichen Universitäten | 22 121 | 23 910 | 27 232 | 27 926 | 31 115 | 34 460 | 37 312 | 34 300 |
+
+      *Datenquelle: Statistik Austria (Hrsg.): Bildung in Zahlen 2014/15. Tabellenband. Wien: Statistik Austria 2016, S. 320.*
+
+      Jemand vermutet, dass sich die Anzahl der Studienabschlüsse in Abhängigkeit von der Zeit $t$ näherungsweise durch eine lineare Funktion beschreiben lässt.
+    prompt: Ermitteln Sie mithilfe der Regressionsrechnung eine Gleichung der zugehörigen linearen Funktion $f$. Wählen Sie $t = 0$ für das Jahr 2007.
+    type: self_assessed
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $f(t) = 2\,109 \cdot t + 22\,416 \quad$ *(Koeffizienten gerundet)*
+
+      $t$ … Zeit ab 2007 in Jahren
+      $f(t)$ … Anzahl der Studienabschlüsse zur Zeit $t$
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b2
+    prompt: Beurteilen Sie mithilfe des Korrelationskoeffizienten, ob die Regressionsfunktion ein geeignetes Modell darstellt, um die Entwicklung der Anzahl der Studienabschlüsse zu beschreiben.
+    type: self_assessed
+    solution: Der Korrelationskoeffizient $r = 0,957...$ liegt nahe bei 1 und lässt daher einen starken positiven linearen Zusammenhang vermuten.
+    topic: B_P_5.1
+    suggested: [topic]
+  - id: b3
+    prompt: Ermitteln Sie, mit wie vielen Studienabschlüssen gemäß diesem Modell im Jahr 2020 zu rechnen ist.
+    type: number
+    sentence: __1__ Studienabschlüsse
+    correct: [49800..49850]
+    solution: |
+      $f(13) = 49\,830,2...$
+
+      Gemäß diesem Modell ist im Jahr 2020 mit rund 49 830 Studienabschlüssen zu rechnen.
+    topic: B_P_5.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Folgendes Diagramm zeigt den Frauenanteil bei den Studienabschlüssen an öffentlichen Universitäten in Österreich für zwei verschiedene Studienjahre:
+
+      ![Balkendiagramm „Studienabschlüsse an öffentlichen Universitäten nach Fachrichtungen 2003/04 und 2013/14“ mit dem Frauenanteil in Prozent, jeweils zuerst 2003/04, dann 2013/14. Insgesamt: 51,8 und 56,5. Veterinärmedizin: 75,3 und 83,2. Geisteswissenschaften: 73,9 und 76,2. Individuelles Studium: 19,7 und 67,8. Naturwissenschaften: 66,3 und 63,6. Bildende und angewandte Kunst: 58,6 und 62,6. Musik: 61,1 und 59,9. Rechtswissenschaften: 49,3 und 55,5. Medizin: 56,7 und 52,5. Sozial- und Wirtschaftswissenschaften: 45,6 und 52,4. Bodenkultur: 40,7 und 51,6. Theologie: 37,5 und 50,2. Darstellende Kunst: 65,0 und 45,3. Technik: 17,8 und 26,0. Montanistik: 15,8 und 22,6.](fig:frauenanteil)
+
+      *Quelle: https://www.statistik.at/web_de/statistiken/menschen_und_gesellschaft/soziales/gender-statistik/bildung/index.html [14.02.2017] (adaptiert).*
+    prompt: Lesen Sie aus dem obigen Diagramm ab, in welchen Fachrichtungen der Frauenanteil im Studienjahr 2013/14 geringer als im Studienjahr 2003/04 war.
+    type: self_assessed
+    solution: In den Fachrichtungen *Naturwissenschaften*, *Musik*, *Medizin* und *Darstellende Kunst* war der Frauenanteil 2013/2014 geringer als 2003/2004.
+    topic: "5.1"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Jemand behauptet:
+      „Im Bereich *individuelles Studium* ist der Frauenanteil in den dargestellten Studienjahren von 19,7 % auf 67,8 % gestiegen. Das heißt, dass 2013/14 viel mehr Frauen als 2003/04 ein *individuelles Studium* abgeschlossen haben.“
+    prompt: Erklären Sie, warum diese Argumentation unzulässig ist.
+    type: self_assessed
+    solution: Ohne zu wissen, wie viele Personen in den beiden Jahren ein *individuelles Studium* insgesamt absolviert haben (Grundwerte), ist ein Rückschluss auf die Anzahl der Frauen nicht möglich.
+    topic: "1.5"
+    suggested: [topic]

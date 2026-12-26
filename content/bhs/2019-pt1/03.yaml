@@ -1,0 +1,75 @@
+title: Glücksspiel
+text: Bei einem Glücksspiel werden aus verschiedenen Gefäßen Kugeln zufällig gezogen.
+figures:
+  baum: {page: 6, box: [112, 436, 535, 636]}
+  loesung-baum: {from: LO, page: 7, box: [115, 202, 535, 397]}
+items:
+  - id: a1
+    text: |
+      Im ersten Gefäß befinden sich insgesamt $a$ Kugeln. 7 dieser Kugeln sind rot, die anderen Kugeln sind weiß.
+
+      Es wird 1 Kugel aus diesem Gefäß gezogen.
+    prompt: |
+      Erstellen Sie mithilfe von $a$ einen Ausdruck zur Berechnung der folgenden Wahrscheinlichkeit:
+
+      $P($„die gezogene Kugel ist weiß“$) =$ ?
+    type: self_assessed
+    solution: $P($„die gezogene Kugel ist weiß“$) = \dfrac{a - 7}{a}$
+    topic: "5.3"
+    suggested: [topic]
+  - id: a2
+    text: Aus diesem Gefäß mit $a$ Kugeln zieht Elena 1 Kugel und legt diese Kugel anschließend in das Gefäß zurück. Dann zieht sie wieder 1 Kugel.
+    prompt: |
+      Vervollständigen Sie das nachstehende Baumdiagramm so, dass es den beschriebenen Sachverhalt wiedergibt.
+
+      ![Zweistufiges Baumdiagramm mit leeren Kästchen an allen sechs Ästen. Erste Stufe: links rot, rechts weiß. Zweite Stufe, jeweils nach beiden Ergebnissen: links rot, rechts weiß.](fig:baum)
+    type: self_assessed
+    solution: "![In beiden Stufen steht an jedem Ast zu rot der Bruch 7/a und an jedem Ast zu weiß der Bruch (a − 7)/a.](fig:loesung-baum)"
+    topic: "5.4"
+    suggested: [topic]
+  - id: a3
+    text: Die Wahrscheinlichkeit, dass Elena 2-mal eine rote Kugel zieht, beträgt 12,25 %.
+    prompt: Berechnen Sie die Anzahl $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [20]
+    solution: $\left(\dfrac{7}{a}\right)^2 = 0,1225 \quad \Rightarrow \quad a = 20$
+    topic: "5.4"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Im zweiten Gefäß befinden sich 6 schwarze und 2 blaue Kugeln.
+
+      Aus diesem Gefäß zieht Susi 1 Kugel und legt diese Kugel anschließend in das Gefäß zurück. Das macht sie insgesamt 5-mal.
+    prompt: Berechnen Sie die Wahrscheinlichkeit, dass Susi dabei genau 3-mal eine schwarze Kugel zieht.
+    type: number
+    sentence: __1__
+    correct: [0.26..0.264]
+    solution: |
+      Binomialverteilung mit $n = 5$, $p = 0,75$:
+      $X$ … Anzahl der gezogenen schwarzen Kugeln
+
+      Berechnung mittels Technologieeinsatz:
+      $P(X = 3) = 0,2636...$
+
+      Die Wahrscheinlichkeit beträgt rund 26,4 %.
+    topic: "5.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Im dritten Gefäß befinden sich 12 Kugeln. 7 dieser Kugeln sind grün, die anderen Kugeln sind gelb.
+
+      Aus diesem Gefäß zieht Moritz 1 Kugel und legt diese Kugel anschließend in das Gefäß zurück. Das macht er insgesamt 3-mal.
+    prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen so, dass eine korrekte Aussage entsteht.
+    type: gaps
+    sentence: Die Wahrscheinlichkeit, dass __1__, ist durch den Ausdruck __2__ gegeben.
+    options:
+      - - alle 3 Kugeln grün sind
+        - mindestens 1 Kugel grün ist
+        - höchstens 1 Kugel grün ist
+      - - $1 - \left(\dfrac{5}{12}\right)^3$
+        - $1 - \left(\dfrac{7}{12}\right)^3$
+        - $\left(\dfrac{5}{12}\right)^3$
+    correct: [2, 1]
+    topic: "5.4"
+    suggested: [topic]

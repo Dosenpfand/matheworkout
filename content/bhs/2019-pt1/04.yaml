@@ -1,0 +1,64 @@
+title: Bahnverkehr in Österreich
+figures:
+  fahrgastzahlen: {page: 8, box: [158, 512, 490, 650]}
+items:
+  - id: a1
+    points: 2
+    text: Eine Bahnfahrt von Wien nach Graz dauert 2 Stunden und 35 Minuten. Die mittlere Reisegeschwindigkeit beträgt dabei rund 81,83 km/h. Im Jahr 2026 soll der Semmering-Basistunnel fertiggestellt werden. Dadurch wird sich die Fahrtstrecke um 13,7 Kilometer und die Fahrtdauer um 50 Minuten verkürzen.
+    prompt: Berechnen Sie die mittlere Reisegeschwindigkeit zwischen Wien und Graz für die verkürzte Fahrt.
+    type: number
+    sentence: __1__ km/h
+    correct: [112.9..113]
+    solution: |
+      Länge der ursprünglichen Fahrtstrecke in km:
+      $81,83 \cdot \left(2 + \dfrac{35}{60}\right) = 211,394...$
+
+      Länge der verkürzten Fahrtstrecke in km:
+      $211,394... - 13,7 = 197,694...$
+
+      mittlere Reisegeschwindigkeit für die verkürzte Fahrt in km/h:
+      $\dfrac{197,694...}{1,75} = 112,968...$
+
+      Die mittlere Reisegeschwindigkeit für die verkürzte Fahrt beträgt rund 112,97 km/h.
+    topic: "2.6"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Die Fahrtstrecke im Semmering-Basistunnel wird 27,3 Kilometer lang sein und eine (als konstant angenommene) Steigung von 0,84 % haben.
+      In der folgenden Berechnung des Höhenunterschieds $\Delta h$ in Metern auf dieser Fahrtstrecke ist genau ein Fehler passiert:
+
+      Steigungswinkel: $\alpha = \arctan(0,0084) = 0,48127...°$
+
+      $\Delta h = \dfrac{27\,300\ \text{m}}{\sin(\alpha)} = 3\,250\,114,6...\ \text{m}$
+    prompt: Stellen Sie die Berechnung und das Ergebnis richtig.
+    type: self_assessed
+    solution: $\Delta h = 27\,300\ \text{m} \cdot \sin(\alpha) = 229,3...\ \text{m}$
+    topic: "2.12"
+    suggested: [topic]
+  - id: c1
+    text: |
+      Im nachstehenden Diagramm sind die Fahrgastzahlen der Österreichischen Bundesbahnen für die Jahre 2010 bis 2014 dargestellt.
+
+      ![Säulendiagramm; waagrecht das Jahr, senkrecht die Anzahl der Fahrgäste in Millionen. Die senkrechte Achse beginnt bei 190 und reicht bis 240. Werte: 2010: 209,8; 2011: 209,3; 2012: 224,1; 2013: 233,2; 2014: 235,1.](fig:fahrgastzahlen)
+
+      *Datenquelle: Agentur für Passagier- und Fahrgastrechte (Hrsg.): Fahrgastrechte-Statistik Bahn 2014, 2016, S. 4. https://www.apf.gv.at/files/1-apf-Homepage/1g-Publikationen/Fahrgastrechtestatistik-2014.pdf [22.11.2018].*
+    prompt: Berechnen Sie die Spannweite der angegebenen Fahrgastzahlen in Millionen.
+    type: number
+    sentence: __1__ Millionen
+    correct: [25.8]
+    solution: |
+      $235,1 - 209,3 = 25,8$
+
+      Die Spannweite beträgt 25,8 Millionen Fahrgäste.
+    topic: "5.2"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Es wird folgende Berechnung durchgeführt:
+
+      $\dfrac{235,1 - 209,8}{209,8} \approx 0,12$
+    prompt: Interpretieren Sie das Ergebnis dieser Berechnung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Im Jahr 2014 war die Anzahl der Fahrgäste um rund 12 % höher als im Jahr 2010.
+    topic: "1.5"
+    suggested: [topic]

@@ -1,0 +1,71 @@
+title: Die Adria-Wien-Pipeline
+text: Österreich muss einen Großteil seines Erdölbedarfs durch Importe von Rohöl decken. Diese Importe werden vorwiegend über die Adria-Wien-Pipeline durchgeführt, die von Triest nach Wien-Schwechat führt.
+figures:
+  gesamtvolumen: {page: 4, box: [165, 158, 480, 420]}
+  durchflussrate: {page: 4, box: [165, 565, 480, 825]}
+  loesung-durchflussrate: {from: LO, page: 4, box: [165, 392, 485, 652]}
+items:
+  - id: a1
+    text: |
+      Die folgende Tabelle gibt die nach Österreich importierten Rohölmengen in den Jahren 2006 bis 2014 an:
+
+      | Jahr | 2006 | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 |
+      |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+      | importierte Rohölmenge in Millionen Tonnen | 7,7 | 7,6 | 7,9 | 7,4 | 6,8 | 7,3 | 7,4 | 7,8 | 7,5 |
+
+      *Quelle: https://www.wko.at/branchen/industrie/mineraloelindustrie/jahresberichte.html [22.11.2018].*
+    prompt: Ermitteln Sie das arithmetische Mittel und die Standardabweichung der importierten Rohölmengen für diesen Zeitraum in Millionen Tonnen.
+    type: number
+    sentence: |
+      arithmetisches Mittel: __1__ Millionen Tonnen
+      Standardabweichung: __2__ Millionen Tonnen
+    correct: [7.48..7.5, 0.3..0.31 or 0.32..0.33]
+    solution: |
+      Ermittlung mittels Technologieeinsatz:
+      $\overline{x} = 7,48...$ Millionen Tonnen
+      $s = 0,30...$ Millionen Tonnen
+
+      *Auch eine Ermittlung der Standardabweichung als* $s_{n-1} = 0,32...$ *ist als richtig zu werten.*
+    topic: "5.2"
+    suggested: [topic, range]
+  - id: b1
+    points: 2
+    text: |
+      Modellhaft betrachtet ist die Pipeline ein Drehzylinder mit dem Durchmesser $d$ und der Höhe $l$.
+
+      Der Innendurchmesser der Pipeline beträgt $d = 457,2$ mm. Die Länge der Pipeline beträgt rund $l = 416$ km.
+
+      In der Erdölindustrie wird für das Volumen von Rohöl häufig die Einheit *Barrel* verwendet.
+      Es gilt: 1 Barrel ≈ 0,159 m³
+    prompt: Berechnen Sie, wie viele Barrel Rohöl die vollständig befüllte Pipeline fasst.
+    type: number
+    sentence: __1__ Barrel
+    correct: [429000..430000]
+    solution: |
+      $\left(\dfrac{0,4572}{2}\right)^2 \cdot \pi \cdot 416\,000 = 68\,296,06...$
+
+      $68\,296,06... : 0,159 = 429\,534,9...$
+
+      Insgesamt fasst die Pipeline rund 429 535 Barrel Rohöl.
+    topic: "2.5"
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Das Gesamtvolumen an Rohöl, das im Zeitintervall $[0; t]$ einen Kontrollpunkt in der Pipeline passiert, kann näherungsweise durch die Funktion $R$ in Abhängigkeit von der Zeit $t$ modelliert werden. Der Graph der Funktion $R$ ist in der nachstehenden Abbildung dargestellt.
+
+      ![Koordinatensystem mit der Zeit t in h von 0 bis über 9 und dem Gesamtvolumen an Rohöl R(t) in m³ von 0 bis über 9 000. Der Graph von R ist eine Gerade; sie beginnt im Punkt (0|0) und verläuft durch den Punkt (5|6 000).](fig:gesamtvolumen)
+    prompt: Erstellen Sie mithilfe des oben dargestellten Graphen eine Gleichung der Funktion $R$.
+    type: self_assessed
+    solution: $R(t) = 1\,200 \cdot t$
+    topic: "3.2"
+    suggested: [topic]
+  - id: c2
+    text: Die Durchflussrate $D(t)$ zum Zeitpunkt $t$ ist die momentane Änderungsrate der Funktion $R$.
+    prompt: |
+      Zeichnen Sie im nachstehenden Koordinatensystem den Graphen der Durchflussrate ein.
+
+      ![Leeres Koordinatensystem mit der Zeit t in h von 0 bis über 9 (Gitterlinien im Abstand von 1) und der Durchflussrate D(t) in m³/h von 0 bis über 1 800 (Gitterlinien im Abstand von 200).](fig:durchflussrate)
+    type: self_assessed
+    solution: "![Eingezeichnet ist eine waagrechte Gerade in der Höhe 1 200.](fig:loesung-durchflussrate)"
+    topic: "4.5"
+    suggested: [topic]

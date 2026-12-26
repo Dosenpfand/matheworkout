@@ -1,0 +1,71 @@
+title: Sonnenaufgang
+figures:
+  skala: {page: 9, box: [155, 482, 485, 542]}
+  sonnenaufgang: {page: 10, box: [130, 140, 515, 356]}
+items:
+  - id: a1
+    text: |
+      Während der Morgendämmerung wird es kontinuierlich heller. Die Beleuchtungsstärke bei klarem Himmel kann an einem bestimmten Ort in Abhängigkeit von der Zeit näherungsweise durch folgende Exponentialfunktion $E$ beschrieben werden:
+
+      $E(t) = 80 \cdot a^t \quad$ mit $\quad -60 \leq t \leq 30$
+
+      $t$ … Zeit in min, wobei $t = 0$ der Zeitpunkt des Sonnenaufgangs ist
+      $E(t)$ … Beleuchtungsstärke zur Zeit $t$ in Lux
+      $a$ … Parameter
+    prompt: Interpretieren Sie die Zahl 80 in der Funktionsgleichung von $E$ im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die Beleuchtungsstärke bei Sonnenaufgang beträgt 80 Lux.
+    topic: "3.5"
+    suggested: [topic]
+  - id: a2
+    text: Die Beleuchtungsstärke verdoppelt sich alle 5 min.
+    prompt: Berechnen Sie den Parameter $a$.
+    type: number
+    sentence: $a =$ __1__
+    correct: [1.14..1.15]
+    solution: $a^5 = 2 \quad \Rightarrow \quad a = \sqrt[5]{2} = 1,148...$
+    topic: "3.5"
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      An einem Wintertag wurde die Beleuchtungsstärke $E$ in Lux am Morgen und zu Mittag gemessen. Die dekadischen Logarithmen (Logarithmen zur Basis 10) der beiden Messergebnisse sind nachstehend dargestellt:
+
+      ![Zahlengerade für lg(E) von –2 bis 6. Zwei Kreuze sind eingezeichnet: lg(E Morgen) bei 1 und lg(E Mittag) bei 4.](fig:skala)
+
+      Marco behauptet, die Beleuchtungsstärke $E$ sei an diesem Tag zu Mittag 4-mal so hoch wie am Morgen gewesen.
+    prompt: Zeigen Sie, dass Marcos Behauptung falsch ist.
+    type: self_assessed
+    solution: |
+      Mit den konkreten Zahlen folgt: $E_{\text{Morgen}} = 10$ Lux, $E_{\text{Mittag}} = 10\,000$ Lux
+      Daher war die Beleuchtungsstärke zu Mittag nicht 4-mal so hoch wie am Morgen.
+
+      *Auch ein allgemeiner Nachweis ist als richtig zu werten.*
+    topic: "2.3"
+    suggested: [topic]
+  - id: c1
+    text: |
+      In der nachstehenden Grafik ist die jeweilige Uhrzeit des Sonnenaufgangs in Wien für die ersten 150 Tage eines Jahres dargestellt.
+
+      ![Punktdiagramm; waagrecht die Zeit seit Jahresbeginn in Tagen von 0 bis 150, senkrecht die Uhrzeit des Sonnenaufgangs in Stunden von 5 bis 9 (die Achse ist zwischen 0 und 5 unterbrochen). Eine senkrechte strichlierte Linie zwischen Tag 86 und Tag 87 ist mit „Zeitumstellung auf Sommerzeit“ beschriftet. Abgelesen etwa: Tag 0: 7,75; Tag 10: 7,7; Tag 20: 7,6; Tag 30: 7,45; Tag 40: 7,2; Tag 50: 6,9; Tag 60: 6,6; Tag 70: 6,25; Tag 80: 5,95; unmittelbar vor der Zeitumstellung 5,75; unmittelbar danach 6,7; Tag 100: 6,25; Tag 110: 5,95; Tag 120: 5,65; Tag 130: 5,4; Tag 140: 5,2; Tag 150: 5.](fig:sonnenaufgang)
+    prompt: Ermitteln Sie mithilfe der obigen Grafik, wie viele Tage nach der Zeitumstellung der Sonnenaufgang erstmals zu einer früheren Uhrzeit als unmittelbar vor der Zeitumstellung stattfindet.
+    type: number
+    sentence: __1__ Tage
+    correct: [26..34]
+    solution: |
+      31 Tage
+      *Toleranzbereich:* [26 Tage; 34 Tage]
+    topic: "3.1"
+    suggested: [topic]
+  - id: c2
+    text: |
+      Im Zeitintervall $[0; 40]$ kann die Uhrzeit des Sonnenaufgangs näherungsweise durch eine quadratische Funktion $f$ modelliert werden.
+
+      $f(t) = a \cdot t^2 + c$
+
+      $t$ … Zeit seit Jahresbeginn in Tagen
+      $f(t)$ … Uhrzeit des Sonnenaufgangs am Tag $t$ in Stunden
+    prompt: Argumentieren Sie anhand der obigen Grafik, dass der Parameter $a$ dabei negativ sein muss.
+    type: self_assessed
+    solution: Die Datenpunkte im Zeitintervall $[0; 40]$ können durch eine nach unten offene (negativ gekrümmte) Parabel angenähert werden. Daher ist der Parameter $a$ der zugehörigen quadratischen Funktion negativ.
+    topic: "3.4"
+    suggested: [topic]

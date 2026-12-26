@@ -1,0 +1,50 @@
+title: Bahnsteige
+figures:
+  foto: {page: 17, box: [316, 142, 564, 368]}
+  betonkonstruktion: {page: 17, box: [300, 376, 563, 614]}
+  holzkonstruktion: {page: 18, box: [195, 135, 444, 326]}
+items:
+  - id: a1
+    text: |
+      Auf dem Bahnhof Linz wird eine Betonkonstruktion zur Überdachung eines Bahnsteigs verwendet.
+
+      ![Foto eines Bahnsteigs. Eine Säule trägt das nach oben gewölbte Bahnsteigdach aus Beton; Säule, Bahnsteigdach und Bahnsteig sind beschriftet.](fig:foto)
+
+      *Bildquelle: BMBWF*
+
+      Die nachstehende Abbildung zeigt eine vereinfachte Darstellung der Betonkonstruktion.
+
+      ![Koordinatensystem mit x in m von –4 bis 3 und f(x) in m von –1 bis 5. Der Graph von f stellt das Bahnsteigdach dar: Er beginnt im Punkt (–4|3) und steigt gekrümmt bis (0|5). Die Säule ist eine senkrechte Strecke vom Bahnsteig auf der x-Achse bis zum Graphen von f; sie steht in der Mitte zwischen x = –3 und x = –2. Die grau markierte Fläche liegt links von der Säule, oben vom Graphen von f und unten von einer waagrechten Strecke in der Höhe 3 begrenzt. Rechts der senkrechten Achse liegt der Boden tiefer, als waagrechte Strecke in der Höhe –1 von x = 0 bis x = 3.](fig:betonkonstruktion)
+    prompt: |
+      Erstellen Sie eine Formel zur Berechnung des Inhalts $A$ der grau markierten Fläche.
+
+      $A =$ ?
+    type: self_assessed
+    solution: $A = \displaystyle\int_{-4}^{-2,5} f(x) \, \mathrm{d}x - 3 \cdot 1,5$
+    topic: "4.8"
+    suggested: [topic]
+  - id: b1
+    text: |
+      In der nachstehenden Skizze ist eine Holzkonstruktion zur Überdachung eines Bahnsteigs dargestellt.
+
+      ![Koordinatensystem mit x in m und y in m, ohne Zahlen. Auf der y-Achse liegen von unten nach oben die Punkte E (im Ursprung), B und A. Von A steigt eine Strecke nach rechts oben über den Punkt C bis zum Punkt D. Eine zweite Strecke verbindet B mit C. Der Punkt F liegt auf der x-Achse senkrecht unter D; die Strecke DF ist strichliert, bei F ist ein rechter Winkel eingezeichnet. Der Bahnsteig ist die Strecke EF; rechts von F liegt der Boden tiefer. Der Winkel α liegt bei A zwischen der nach unten verlaufenden y-Achse und der Strecke AD, der Winkel β bei B zwischen der nach unten verlaufenden y-Achse und der Strecke BC.](fig:holzkonstruktion)
+    prompt: |
+      Erstellen Sie mithilfe von $\overline{AE}$, $\overline{AD}$ und $\alpha$ eine Formel zur Berechnung von $\overline{DF}$.
+
+      $\overline{DF} =$ ?
+    type: self_assessed
+    solution: $\overline{DF} = \overline{AE} + \overline{AD} \cdot \sin(\alpha - 90°)$
+    topic: "2.12"
+    suggested: [topic]
+  - id: b2
+    text: "Es gilt: $A = (0|4)$, $B = (0|2,8)$, $\\alpha = 104°$ und $\\beta = 123°$"
+    prompt: Berechnen Sie die Länge $\overline{BC}$.
+    type: number
+    sentence: $\overline{BC} =$ __1__ m
+    correct: [3.57..3.6]
+    solution: |
+      $\overline{AB} = 1,2$ m
+
+      $\dfrac{1,2}{\sin(19°)} = \dfrac{\overline{BC}}{\sin(104°)} \quad \Rightarrow \quad \overline{BC} = 3,576...\ \text{m} \approx 3,58\ \text{m}$
+    topic: B_P_2.2
+    suggested: [topic, range]

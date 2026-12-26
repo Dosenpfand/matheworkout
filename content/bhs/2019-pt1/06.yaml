@@ -1,0 +1,64 @@
+title: Lauftraining
+text: Anna, Beate und Clara bereiten sich auf einen Laufwettbewerb vor. Dabei verfolgen sie unterschiedliche Trainingspläne.
+items:
+  - id: a1
+    text: |
+      Anna und Beate überlegen sich folgende Trainingspläne:
+
+      | Trainingstag | 1 | 2 | 3 | 4 |
+      |:---|:---:|:---:|:---:|:---:|
+      | Länge der Trainingsstrecke in km: Anna | 1,5 | 1,65 | 1,815 | |
+      | Länge der Trainingsstrecke in km: Beate | 1,5 | 2 | 2,5 | |
+    prompt: Zeigen Sie, dass die Längen der Trainingsstrecken von Anna an den ersten 3 Tagen eine geometrische Folge bilden.
+    type: self_assessed
+    solution: |
+      $\dfrac{1,65}{1,5} = 1,1 \quad \dfrac{1,815}{1,65} = 1,1$
+
+      Es handelt sich um eine geometrische Folge, da die Quotienten aufeinanderfolgender Glieder der Folge gleich sind.
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a2
+    prompt: Stellen Sie für diese Folge ein rekursives Bildungsgesetz auf.
+    type: self_assessed
+    solution: |
+      Anna: $a_1 = 1,5 \quad a_{n+1} = 1,1 \cdot a_n$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a3
+    text: Die Längen der Trainingsstrecken von Beate an den ersten 3 Tagen bilden eine arithmetische Folge.
+    prompt: Stellen Sie für diese Folge ein rekursives Bildungsgesetz auf.
+    type: self_assessed
+    solution: |
+      Beate: $b_1 = 1,5 \quad b_{n+1} = b_n + 0,5$
+    topic: B_P_3.2
+    suggested: [topic]
+  - id: a4
+    prompt: Ergänzen Sie unter Verwendung der jeweiligen Bildungsgesetze die fehlenden Werte in der letzten Spalte der obigen Tabelle.
+    type: number
+    sentence: |
+      Tabellenwert für Anna: __1__
+      Tabellenwert für Beate: __2__
+    correct: [1.99..2, 3]
+    solution: |
+      Tabellenwert für Anna: 1,9965
+      Tabellenwert für Beate: 3
+    topic: B_P_3.2
+    suggested: [topic, range]
+  - id: b1
+    text: |
+      Clara berechnet die Längen ihrer Trainingsstrecken folgendermaßen:
+
+      $c_n = 2,75 + 0,125 \cdot n$
+
+      $n$ … Trainingstag
+      $c_n$ … Länge der Trainingsstrecke am $n$-ten Tag in km
+    prompt: Berechnen Sie, am wievielten Trainingstag Claras Trainingsstrecke eine Länge von 8 km hat.
+    type: number
+    sentence: am __1__. Trainingstag
+    correct: [42]
+    solution: |
+      $8 = 2,75 + 0,125 \cdot n \quad \Rightarrow \quad n = 42$
+
+      Am 42. Trainingstag läuft Clara eine Strecke von 8 km.
+    topic: B_P_3.2
+    suggested: [topic]

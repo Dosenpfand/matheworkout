@@ -1,0 +1,101 @@
+title: Boule
+text: Boule ist eine Sportart, bei der Kugeln geworfen werden. Ziel ist es, mit den eigenen Kugeln möglichst nah an eine Zielkugel zu gelangen.
+figures:
+  flugbahn: {page: 12, box: [158, 232, 482, 376]}
+  luftbild: {page: 13, box: [186, 134, 455, 314]}
+  boxplot: {page: 13, box: [155, 572, 484, 706]}
+items:
+  - id: a1
+    text: |
+      Peter wirft eine Kugel. Die Flugbahn dieser Kugel kann näherungsweise durch den Graphen der Funktion $f$ beschrieben werden (siehe nachstehende Abbildung).
+
+      ![Koordinatensystem mit x in m und f(x) in m, ohne Zahlen. Links von der senkrechten Achse steht eine Person, deren ausgestreckte Hand bis zur Achse reicht. Dort beginnt der Graph von f, ein nach unten offener Bogen, der rechts auf der x-Achse endet. Ein waagrechter Doppelpfeil w reicht von der senkrechten Achse bis zu diesem Endpunkt. Im Endpunkt ist die Tangente an den Graphen eingezeichnet; der grau markierte Winkel α liegt zwischen der Tangente und der x-Achse.](fig:flugbahn)
+
+      $f(x) = -0,0959 \cdot x^2 + 0,767 \cdot x + 1,1$
+
+      $x, f(x)$ … Koordinaten in m
+    prompt: Interpretieren Sie die Bedeutung der Zahl 1,1 in der obigen Funktionsgleichung im gegebenen Sachzusammenhang.
+    type: self_assessed
+    solution: Die Abwurfhöhe beträgt 1,1 m.
+    topic: "3.4"
+    suggested: [topic]
+  - id: a2
+    prompt: Berechnen Sie die Wurfweite $w$.
+    type: number
+    sentence: $w =$ __1__ m
+    correct: [9.2..9.24]
+    solution: |
+      $f(x) = 0$ *oder* $-0,0959 \cdot x^2 + 0,767 \cdot x + 1,1 = 0$
+
+      Berechnung mittels Technologieeinsatz:
+      $(x_1 = -1,241...)$
+      $x_2 = 9,239...$
+
+      Die Wurfweite $w$ beträgt rund 9,24 m.
+    topic: "3.7"
+    suggested: [topic, range]
+  - id: a3
+    text: Peter möchte, dass der Aufprallwinkel $\alpha$ der Kugel im Intervall $[42°; 44°]$ liegt.
+    prompt: Überprüfen Sie mithilfe der Differenzialrechnung, ob der Aufprallwinkel $\alpha$ in diesem Intervall liegt.
+    type: self_assessed
+    solution: |
+      $\alpha = |\arctan(f'(9,239...))| = 45,1...°$
+
+      Der Aufprallwinkel $\alpha$ liegt also nicht im gegebenen Intervall.
+    topic: "4.2"
+    suggested: [topic]
+  - id: b1
+    text: |
+      Für eine genauere Analyse eines Boule-Spiels wird mithilfe einer Drohne ein Luftbild aufgenommen.
+
+      ![Koordinatensystem mit x in cm und y in cm, ohne Zahlen. Drei Kugeln sind als Kreise mit den Mittelpunkten A, B und Z eingezeichnet. A liegt links oben nahe der y-Achse, B rechts etwas tiefer, Z links unten nahe der x-Achse. Die Kreise um A und B sind gleich groß, der Kreis um Z ist kleiner.](fig:luftbild)
+
+      $A = (2|10)$ … Auflagepunkt der ersten Kugel
+      $B = (17|6)$ … Auflagepunkt der zweiten Kugel
+      $Z = (4|1)$ … Auflagepunkt der Zielkugel
+    prompt: Berechnen Sie die Länge der Strecke $BZ$.
+    type: number
+    sentence: $\overline{BZ} =$ __1__ cm
+    correct: [13.9..13.93]
+    solution: |
+      $\overline{BZ} = \sqrt{13^2 + 5^2} = 13,92...$
+
+      Die Länge der Strecke $BZ$ beträgt rund 13,9 cm.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: b2
+    points: 2
+    text: Während des Spiels bewegt sich die erste Kugel entlang der Strecke $AB$ 3 cm in Richtung $B$.
+    prompt: Berechnen Sie die Koordinaten der neuen Position des Auflagepunkts der ersten Kugel.
+    type: number
+    sentence: |
+      $x$-Koordinate: __1__
+      $y$-Koordinate: __2__
+    correct: [4.89..4.9, 9.2..9.23]
+    solution: |
+      Ansatz: $A_{\text{neu}} = A + 3 \cdot \overrightarrow{AB}_0$ *oder* $\overrightarrow{OA}_{\text{neu}} = \overrightarrow{OA} + 3 \cdot \overrightarrow{AB}_0$
+
+      $\overrightarrow{AB} = \begin{pmatrix} 15 \\ -4 \end{pmatrix}$
+
+      $|\overrightarrow{AB}| = \sqrt{15^2 + 4^2} = \sqrt{241}$
+
+      $\overrightarrow{AB}_0 = \dfrac{1}{\sqrt{241}} \cdot \begin{pmatrix} 15 \\ -4 \end{pmatrix}$
+
+      $A_{\text{neu}} = \begin{pmatrix} 2 \\ 10 \end{pmatrix} + \dfrac{3}{\sqrt{241}} \cdot \begin{pmatrix} 15 \\ -4 \end{pmatrix} = \begin{pmatrix} 4,89... \\ 9,22... \end{pmatrix}$
+
+      Der neue Auflagepunkt der ersten Kugel hat gerundet die Koordinaten $(4,9|9,2)$.
+    topic: B_P_2.1
+    suggested: [topic, range]
+  - id: c1
+    text: |
+      Die Zeit, die benötigt wird, um sich vor einem Wurf zu konzentrieren, nennt man Konzentrationszeit.
+      Im nachstehenden Boxplot sind die Konzentrationszeiten von Emma bei mehreren Würfen zusammengefasst.
+
+      ![Boxplot über einer Achse für die Konzentrationszeit in s von 7 bis 21. Minimum etwa 8,2, unteres Quartil 11, Median 12,5, oberes Quartil 15, Maximum etwa 19,7.](fig:boxplot)
+    prompt: Lesen Sie aus dem Boxplot den Interquartilsabstand der Konzentrationszeiten von Emma ab.
+    type: number
+    sentence: "Interquartilsabstand: __1__ s"
+    correct: [4]
+    solution: "Interquartilsabstand: 4 s"
+    topic: "5.2"
+    suggested: [topic]
