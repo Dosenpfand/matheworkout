@@ -1,0 +1,20 @@
+title: Differenzierbare Funktion
+text: |
+  Die nachstehende Abbildung zeigt den Ausschnitt eines Graphen einer Polynomfunktion $f$. Die Tangentensteigung an der Stelle $x = 6$ ist maximal.
+
+  ![Graph von f für x von 0 bis 12, senkrechte Achse von 0 bis 12. Der Graph verläuft ungefähr durch (0|0), (2|0,7), (4|2,6), (6|5), (8|7,4), (10|9,3) und (12|10).](fig:graph)
+figures:
+  graph: {page: 20, box: [130, 178, 505, 510]}
+items:
+  - prompt: Kreuzen Sie die beiden für die gegebene Funktion $f$ zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $f''(6) = 0$
+      - $f''(11) < 0$
+      - $f''(2) < f''(10)$
+      - $f'(6) = 0$
+      - $f'(7) < f'(10)$
+    correct: [1, 2]
+    topic: AN 3.3
+    suggested: [topic]

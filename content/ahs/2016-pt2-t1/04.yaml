@@ -1,0 +1,18 @@
+title: Geradengleichung
+text: "Die Gerade $g$ ist durch eine Parameterdarstellung $g\\colon X = \\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix} + t \\cdot \\begin{pmatrix} 3 \\\\ -5 \\end{pmatrix}$ gegeben."
+items:
+  - prompt: |
+      Geben Sie mögliche Werte der Parameter $a$ und $b$ so an, dass die durch die Gleichung $a \cdot x + b \cdot y = 1$ gegebene Gerade $h$ normal zur Geraden $g$ ist!
+
+      $a =$ ?
+      $b =$ ?
+    type: self_assessed
+    solution: |
+      Mögliche Werte der Parameter:
+
+      $a = 3$
+      $b = -5$
+
+      *Alle Werte der Parameter $a$ und $b$ mit $a = 3t$ und $b = -5t$ mit $t \in \mathbb{R} \setminus \{0\}$ sind als richtig zu werten.*
+    topic: AG 3.5
+    suggested: [topic]

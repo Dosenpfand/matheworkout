@@ -1,0 +1,18 @@
+title: Ableitungsregeln
+text: |
+  Über zwei Polynomfunktionen $f$ und $g$ ist bekannt, dass für alle $x \in \mathbb{R}$ gilt:
+  $g(x) = 3 \cdot f(x) - 2$
+items:
+  - prompt: Welche der nachstehenden Aussagen ist jedenfalls für alle $x \in \mathbb{R}$ wahr? Kreuzen Sie die zutreffende Aussage an!
+    type: choice
+    pick: 1
+    options:
+      - $g'(x) = f'(x)$
+      - $g'(x) = f'(x) - 2$
+      - $g'(x) = 3 \cdot f'(x)$
+      - $g'(x) = 3 \cdot f'(x) - 2$
+      - $g'(x) = 3 \cdot f'(x) - 2 \cdot x$
+      - $g'(x) = -2 \cdot f'(x)$
+    correct: [3]
+    topic: AN 2.1
+    suggested: [topic]

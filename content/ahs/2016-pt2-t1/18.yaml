@@ -1,0 +1,24 @@
+title: Halbierung einer Fläche
+text: Gegeben ist die reelle Funktion $f$ mit $f(x) = x^2$.
+figures:
+  flaeche: {page: 22, box: [165, 238, 455, 540]}
+items:
+  - prompt: |
+      Berechnen Sie die Stelle $b$ so, dass die Fläche zwischen der $x$-Achse und dem Graphen der Funktion $f$ im Intervall $[2;\ 4]$ in zwei gleich große Flächen $A_1$ und $A_2$ geteilt wird (siehe Abbildung)!
+
+      ![Graph von f für x ≥ 0. Die Fläche zwischen dem Graphen und der x-Achse ist von 2 bis 4 grau gefüllt. Eine senkrechte Strecke an der Stelle b, die zwischen 2 und 4 liegt, teilt sie in A₁ (links) und A₂ (rechts).](fig:flaeche)
+    type: number
+    sentence: $b =$ __1__
+    correct: [3.29..3.31]
+    solution: |
+      Mögliche Berechnung:
+
+      $\displaystyle\int_2^b x^2\,\mathrm{d}x = \int_b^4 x^2\,\mathrm{d}x \Rightarrow \dfrac{b^3}{3} - \dfrac{2^3}{3} = \dfrac{4^3}{3} - \dfrac{b^3}{3}$
+
+      $b = \sqrt[3]{36}$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: $[3,29;\ 3,31]$*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AN 4.3
+    suggested: [topic]

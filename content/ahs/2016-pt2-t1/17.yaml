@@ -1,0 +1,15 @@
+title: Integral
+text: Gegeben ist das bestimmte Integral $I = \displaystyle\int_0^a (25 \cdot x^2 + 3)\,\mathrm{d}x$ mit $a \in \mathbb{R}^+$.
+items:
+  - prompt: Kreuzen Sie die beiden Ausdrücke an, die für alle $a > 0$ denselben Wert wie $I$ haben!
+    type: choice
+    pick: 2
+    options:
+      - $25 \cdot \displaystyle\int_0^a x^2\,\mathrm{d}x + \int_0^a 3\,\mathrm{d}x$
+      - $\displaystyle\int_0^a 25\,\mathrm{d}x \cdot \int_0^a x^2\,\mathrm{d}x + \int_0^a 3\,\mathrm{d}x$
+      - $\displaystyle\int_0^a 25 \cdot x^2\,\mathrm{d}x + 3$
+      - $\dfrac{25 \cdot a^3}{3} + 3 \cdot a$
+      - $50 \cdot a$
+    correct: [1, 4]
+    topic: AN 4.2
+    suggested: [topic]

@@ -1,0 +1,26 @@
+title: Vektoren
+text: |
+  In der Ebene werden auf einer Geraden in gleichen Abständen nacheinander die Punkte $A$, $B$, $C$ und $D$ markiert.
+
+  Es gilt also:
+  $\overrightarrow{AB} = \overrightarrow{BC} = \overrightarrow{CD}$
+
+  Die Koordinaten der Punkte $A$ und $C$ sind bekannt.
+
+  $A = (3 \mid 1)$
+  $C = (7 \mid 8)$
+items:
+  - prompt: Berechnen Sie die Koordinaten von $D$!
+    type: number
+    sentence: $D = ($ __1__ $|$ __2__ $)$
+    correct: [9, 11.5]
+    solution: |
+      Mögliche Berechnung:
+
+      $\overrightarrow{AC} = \begin{pmatrix} 4 \\ 7 \end{pmatrix}$
+      $D = C + \dfrac{1}{2} \cdot \overrightarrow{AC} \Rightarrow D = (9 \mid 11,5)$
+
+      *Andere Schreibweisen der Koordinaten sind ebenfalls als richtig zu werten.*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AG 3.3
+    suggested: [topic]

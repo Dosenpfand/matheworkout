@@ -1,0 +1,25 @@
+title: Graphen und Funktionstypen
+text: Im Folgenden sind die Graphen von vier Funktionen dargestellt. Weiters sind sechs Funktionstypen angeführt, wobei die Parameter $a, b \in \mathbb{R}^+$ sind.
+figures:
+  graph-1: {page: 12, box: [109, 243, 312, 381]}
+  graph-2: {page: 12, box: [109, 385, 312, 522]}
+  graph-3: {page: 12, box: [109, 526, 312, 664]}
+  graph-4: {page: 12, box: [109, 668, 312, 806]}
+items:
+  - prompt: Ordnen Sie den vier Graphen jeweils den entsprechenden Funktionstyp (aus A bis F) zu!
+    type: match
+    rows:
+      - "![Der Graph von f ist eine steigende Gerade. Sie schneidet die x-Achse links vom Ursprung und die senkrechte Achse oberhalb des Ursprungs.](fig:graph-1)"
+      - "![Der Graph von f kommt links der senkrechten Achse steil von oben, schneidet die senkrechte Achse oberhalb des Ursprungs und fällt nach rechts immer flacher. Er nähert sich dabei der x-Achse von oben.](fig:graph-2)"
+      - "![Der Graph von f beginnt im Ursprung und liegt nur rechts der senkrechten Achse. Er steigt zuerst sehr steil und wird nach rechts immer flacher.](fig:graph-3)"
+      - "![Der Graph von f besteht aus zwei Ästen, die beide oberhalb der x-Achse liegen und zueinander symmetrisch zur senkrechten Achse sind. Außen liegen sie nahe der x-Achse, zur senkrechten Achse hin verlaufen sie steil nach oben.](fig:graph-4)"
+    options:
+      - $f(x) = a \cdot b^x$
+      - $f(x) = a \cdot x^{\frac{1}{2}}$
+      - $f(x) = a \cdot \dfrac{1}{x^2}$
+      - $f(x) = a \cdot x^2 + b$
+      - $f(x) = a \cdot x^3$
+      - $f(x) = a \cdot x + b$
+    correct: [F, A, B, C]
+    topic: FA 1.9
+    suggested: [topic]

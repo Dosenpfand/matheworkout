@@ -1,0 +1,20 @@
+title: Daten aus einem Diagramm ablesen
+text: |
+  Ein Motorradfahrer fährt dieselbe Strecke (560 km) wie ein Autofahrer. Die beiden Bewegungen werden im nachstehenden Zeit-Weg-Diagramm modellhaft als geradlinig angenommen. Die hervorgehobenen Punkte haben ganzzahlige Koordinaten.
+
+  ![Zeit-Weg-Diagramm, waagrecht Zeit in h von 0 bis 8, senkrecht Weg in km von 0 bis 640. Der Graph für das Auto (strichliert) ist eine Strecke mit den hervorgehobenen Punkten (0|0), (3|240), (5|400) und (7|560). Der Graph für das Motorrad ist eine Strecke mit den hervorgehobenen Punkten (3|0), (5|240) und (7|480), sie endet in der Höhe 560 zwischen 7 und 8.](fig:diagramm)
+figures:
+  diagramm: {page: 11, box: [195, 192, 432, 446]}
+items:
+  - prompt: Kreuzen Sie die beiden Aussagen an, die eine korrekte Interpretation des Diagramms darstellen!
+    type: choice
+    pick: 2
+    options:
+      - Der Motorradfahrer fährt drei Stunden nach der Abfahrt des Autofahrers los.
+      - Das Motorrad hat eine Durchschnittsgeschwindigkeit von 100 km/h.
+      - Wenn der Autofahrer sein Ziel erreicht, ist das Motorrad davon noch 120 km entfernt.
+      - Die Durchschnittsgeschwindigkeit des Autos ist um 40 km/h niedriger als jene des Motorrads.
+      - Die Gesamtfahrzeit des Motorradfahrers ist für diese Strecke größer als jene des Autofahrers.
+    correct: [1, 4]
+    topic: FA 2.2
+    suggested: [topic]

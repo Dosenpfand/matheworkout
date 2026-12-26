@@ -1,0 +1,21 @@
+title: Polynomfunktion vom Grad $n$
+text: |
+  Die nachstehende Abbildung zeigt den Graphen einer Polynomfunktion $f$. Alle charakteristischen Punkte des Graphen (Schnittpunkte mit den Achsen, Extrempunkte, Wendepunkte) sind in dieser Abbildung enthalten.
+
+  ![Graph von f im Koordinatensystem, x von −3 bis 1, senkrecht von −3 bis 3. Der Graph kommt steil von links oben, schneidet die x-Achse zwischen −3 und −2, verläuft durch (−2|−3), steigt dann durch (−1|−1), verläuft bei (0|0) fast waagrecht und steigt danach durch (1|2) steil nach rechts oben.](fig:graph)
+figures:
+  graph: {page: 14, box: [210, 188, 412, 462]}
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Die Polynomfunktion $f$ ist vom Grad __1__, weil $f$ genau __2__ hat.
+    options:
+      - - $n < 3$
+        - $n = 3$
+        - $n > 3$
+      - - eine Extremstelle
+        - zwei Wendestellen
+        - zwei Nullstellen
+    correct: [3, 2]
+    topic: FA 4.4
+    suggested: [topic]

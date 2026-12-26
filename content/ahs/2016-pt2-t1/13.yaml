@@ -1,0 +1,13 @@
+title: Aktienkurs
+text: |
+  Ab dem Zeitpunkt $t = 0$ wird der Kurs einer Aktie (in Euro) beobachtet und dokumentiert. $A(t)$ beschreibt den Kurs der Aktie nach $t$ Tagen.
+items:
+  - prompt: |
+      Es wird folgender Wert berechnet:
+      $\dfrac{A(10) - A(0)}{10} = 2$
+
+      Geben Sie an, was dieser Wert im Hinblick auf die Entwicklung des Aktienkurses aussagt!
+    type: self_assessed
+    solution: Der Kurs der Aktie ist in den (ersten) 10 Tagen um durchschnittlich 2 Euro pro Tag gestiegen.
+    topic: AN 1.3
+    suggested: [topic]

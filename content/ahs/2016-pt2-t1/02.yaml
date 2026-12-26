@@ -1,0 +1,19 @@
+title: Gleichungssystem
+text: |
+  Gegeben ist ein Gleichungssystem aus zwei linearen Gleichungen in den Variablen $x, y \in \mathbb{R}$:
+
+  $\begin{aligned} \text{I:}& & x + 4 \cdot y &= -8 \\ \text{II:}& & a \cdot x + 6 \cdot y &= c \quad \text{mit } a, c \in \mathbb{R} \end{aligned}$
+items:
+  - prompt: Ermitteln Sie diejenigen Werte für $a$ und $c$, für die das Gleichungssystem unendlich viele Lösungen hat!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $c =$ __2__
+    correct: [1.5, -12]
+    solution: |
+      $a = 1,5$
+      $c = -12$
+
+      *Andere korrekte Schreibweisen der Ergebnisse sind ebenfalls als richtig zu werten.*
+    topic: AG 2.5
+    suggested: [topic]

@@ -1,0 +1,23 @@
+title: Aufwölbung des Bodensees
+text: |
+  Aufgrund der Erdkrümmung ist die Oberfläche des Bodensees gewölbt. Wird die Erde modellhaft als Kugel mit dem Radius $R = 6\,370$ km und dem Mittelpunkt $M$ angenommen und aus der Länge der Südost-Nordwest-Ausdehnung des Bodensees der Winkel $\varphi = 0,5846°$ ermittelt, so lässt sich die Aufwölbung des Bodensees näherungsweise berechnen.
+
+  ![Kreissektor mit dem Mittelpunkt M unten, zwei Radien der Länge R und dem Winkel φ zwischen ihnen. Der Kreisbogen oben ist dick gezeichnet und mit „Bodensee“ beschriftet. Eine waagrechte Strecke verbindet die beiden Endpunkte des Bogens. Von M verläuft eine Strecke senkrecht nach oben, die mit dieser waagrechten Strecke einen rechten Winkel bildet und bis zum Bogen reicht. Ihr Abschnitt zwischen der waagrechten Strecke und dem Bogen ist mit „Aufwölbung“ beschriftet.](fig:aufwoelbung)
+figures:
+  aufwoelbung: {page: 9, box: [200, 220, 432, 464]}
+items:
+  - prompt: Berechnen Sie die Aufwölbung des Bodensees (siehe obige Abbildung) in Metern!
+    type: number
+    sentence: "Aufwölbung: __1__ Meter"
+    correct: [82..84]
+    solution: |
+      Mögliche Berechnung:
+
+      $6\,370 - 6\,370 \cdot \cos\left(\dfrac{0,5846}{2}\right) \approx 0,083\ \text{km} \mathrel{\widehat{=}} 83\ \text{m}$
+
+      Aufwölbung: 83 Meter
+
+      *Toleranzintervall: [82 Meter; 84 Meter]*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AG 4.1
+    suggested: [topic]

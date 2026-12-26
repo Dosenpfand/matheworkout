@@ -1,0 +1,19 @@
+title: Bienenbestand
+text: Wegen eines Umweltgifts nimmt der Bienenbestand eines Imkers täglich um einen fixen Prozentsatz ab. Der Imker stellt fest, dass er innerhalb von 14 Tagen einen Bestandsverlust von 50 % erlitten hat.
+items:
+  - prompt: Berechnen Sie den täglichen relativen Bestandsverlust in Prozent!
+    type: number
+    sentence: "täglicher relativer Bestandsverlust: __1__ %"
+    correct: [4.8..4.9]
+    solution: |
+      Mögliche Berechnung:
+
+      $N_0 \cdot 0,5 = N_0 \cdot a^{14}$
+      $0,5 = a^{14} \Rightarrow a \approx 0,9517$
+
+      täglicher relativer Bestandsverlust: 4,83 %
+
+      *Toleranzintervall: [4,8 %; 4,9 %]*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: FA 5.5
+    suggested: [topic]

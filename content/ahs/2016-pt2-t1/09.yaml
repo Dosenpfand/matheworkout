@@ -1,0 +1,18 @@
+title: Funktionsgleichung einer linearen Funktion
+text: |
+  Gegeben ist eine lineare Funktion $f$ mit folgenden Eigenschaften:
+
+  - Wenn das Argument $x$ um 2 zunimmt, dann nimmt der Funktionswert $f(x)$ um 4 ab.
+  - $f(0) = 1$
+items:
+  - prompt: |
+      Geben Sie eine Funktionsgleichung dieser linearen Funktion $f$ an!
+
+      $f(x) =$ ?
+    type: self_assessed
+    solution: |
+      $f(x) = -2 \cdot x + 1$
+
+      *Äquivalente Funktionsgleichungen sind als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]

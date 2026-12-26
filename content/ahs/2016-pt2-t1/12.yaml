@@ -1,0 +1,14 @@
+title: Periodische Funktion
+text: Gegeben ist die periodische Funktion $f$ mit der Funktionsgleichung $f(x) = \sin(x)$.
+items:
+  - prompt: Geben Sie die kleinste Zahl $a > 0$ (Maßzahl für den Winkel in Radiant) so an, dass für alle $x \in \mathbb{R}$ die Gleichung $f(x + a) = f(x)$ gilt!
+    type: number
+    sentence: $a =$ __1__ rad
+    correct: [6.2..6.3]
+    solution: |
+      $a = 2 \cdot \pi$ rad
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [6,2 rad; 6,3 rad]*
+    topic: FA 6.4
+    suggested: [topic]

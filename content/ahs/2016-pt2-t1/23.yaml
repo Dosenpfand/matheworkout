@@ -1,0 +1,15 @@
+title: Parameter einer Binomialverteilung
+text: Ein Zufallsexperiment wird durch eine binomialverteilte Zufallsvariable $X$ beschrieben. Diese hat die Erfolgswahrscheinlichkeit $p = 0,36$ und die Standardabweichung $\sigma = 7,2$.
+items:
+  - prompt: Berechnen Sie den zugehörigen Parameter $n$ (Anzahl der Versuche)!
+    type: number
+    sentence: $n =$ __1__
+    correct: [225]
+    solution: |
+      Mögliche Berechnung:
+      $n \cdot 0,36 \cdot (1 - 0,36) = 7,2^2$
+      $n = 225$
+
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: WS 3.2
+    suggested: [topic]

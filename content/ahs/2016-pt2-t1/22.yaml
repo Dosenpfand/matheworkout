@@ -1,0 +1,21 @@
+title: Zufallsvariable
+text: |
+  Nachstehend sind die sechs Seitenflächen eines fairen Spielwürfels abgebildet. Auf jeder Seitenfläche sind drei Symbole dargestellt. (Ein Würfel ist „fair“, wenn die Wahrscheinlichkeit, nach einem Wurf nach oben zu zeigen, für alle sechs Seitenflächen gleich groß ist.)
+
+  ![Sechs Quadrate mit je drei Symbolen, jeweils von links oben nach rechts unten. Obere Reihe: Stern, Dreieck, Kreis; Kreis, Stern, Kreis; Dreieck, Kreis, Stern. Untere Reihe: Stern, Kreis, Stern; Dreieck, Kreis, Dreieck; Kreis, Stern, Stern.](fig:wuerfel)
+figures:
+  wuerfel: {page: 26, box: [138, 208, 482, 450]}
+items:
+  - prompt: |
+      Bei einem Zufallsversuch wird der Würfel einmal geworfen. Die Zufallsvariable $X$ beschreibt die Anzahl der Sterne auf der nach oben zeigenden Seitenfläche.
+      Geben Sie die Wahrscheinlichkeitsverteilung von $X$ an, d. h. die möglichen Werte von $X$ samt zugehöriger Wahrscheinlichkeiten!
+    type: self_assessed
+    solution: |
+      Die Zufallsvariable $X$ kann die Werte $x_1 = 0$, $x_2 = 1$ und $x_3 = 2$ annehmen.
+
+      Es gilt:
+      $P(X = 0) = \dfrac{1}{6}$, $P(X = 1) = \dfrac{3}{6}$, $P(X = 2) = \dfrac{2}{6}$
+
+      *Andere Schreibweisen der Ergebnisse sind ebenfalls als richtig zu werten. Eine korrekte grafische Darstellung der Wahrscheinlichkeitsverteilung ist ebenfalls als richtig zu werten.*
+    topic: WS 3.1
+    suggested: [topic]

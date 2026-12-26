@@ -1,0 +1,17 @@
+title: Winkel bestimmen
+text: |
+  Für einen Winkel $\alpha \in [0°;\ 360°)$ gilt:
+  $\sin(\alpha) = 0,4$ und $\cos(\alpha) < 0$
+items:
+  - prompt: Berechnen Sie den Winkel $\alpha$!
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [156..157]
+    solution: |
+      $\sin(\alpha) = 0,4 \Rightarrow \alpha_1 \approx 23,6°;\ \alpha_2 \approx 156,4°$
+      $\cos(\alpha_1) > 0;\ \cos(\alpha_2) < 0 \Rightarrow \alpha = \alpha_2 \approx 156,4°$
+
+      *Die Einheit „Grad“ muss nicht angeführt sein. Eine korrekte Angabe der Lösung in einer anderen Einheit ist ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [156°; 157°]*
+    topic: AG 4.2
+    suggested: [topic]

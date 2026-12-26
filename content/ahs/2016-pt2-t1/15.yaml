@@ -1,0 +1,25 @@
+title: Graphen von Ableitungsfunktionen
+text: In den unten stehenden Abbildungen sind jeweils die Graphen der Funktionen $f$, $g$ und $h$ dargestellt.
+figures:
+  graphen-1: {page: 19, box: [61, 267, 234, 449]}
+  graphen-2: {page: 19, box: [61, 453, 234, 635]}
+  graphen-3: {page: 19, box: [61, 639, 234, 821]}
+  graphen-4: {page: 19, box: [319, 267, 493, 449]}
+  graphen-5: {page: 19, box: [319, 453, 493, 635]}
+  graphen-6: {page: 19, box: [319, 639, 493, 821]}
+items:
+  - prompt: |
+      In einer der sechs Abbildungen ist $g$ die erste Ableitung von $f$ und $h$ die zweite Ableitung von $f$.
+      Kreuzen Sie diese Abbildung an!
+    type: choice
+    pick: 1
+    options:
+      - "![Achsen ohne Zahlen, abgelesen in Kästchen. f kommt von links unten und verläuft durch den Hochpunkt (0|3) und den Tiefpunkt (6|−4,2) nach rechts oben. g ist eine nach oben offene Parabel durch (0|0) und (6|0) mit dem Scheitel (3|−1,8). h ist eine Gerade durch (0|1,2) und (3|0).](fig:graphen-1)"
+      - "![Achsen ohne Zahlen, abgelesen in Kästchen. f kommt von links unten und verläuft durch den Hochpunkt (0|3) und den Tiefpunkt (6|−4,2) nach rechts oben. g ist eine nach oben offene Parabel durch (0|0) und (6|0) mit dem Scheitel (3|−1,8). h ist eine Gerade durch (0|−1,2) und (3|0).](fig:graphen-2)"
+      - "![Achsen ohne Zahlen, abgelesen in Kästchen. f kommt von links unten und verläuft durch den Hochpunkt (0|3) und den Tiefpunkt (6|−4,2) nach rechts oben. g ist eine nach unten offene Parabel durch (0|0) und (6|0) mit dem Scheitel (3|1,8). h ist eine Gerade durch (0|1,2) und (3|0).](fig:graphen-3)"
+      - "![Achsen ohne Zahlen, abgelesen in Kästchen. f kommt von links oben und verläuft durch den Tiefpunkt (0|−3) und den Hochpunkt (6|4,2) nach rechts unten. g ist eine nach oben offene Parabel durch (0|0) und (6|0) mit dem Scheitel (3|−1,8). h ist eine Gerade durch (0|1,2) und (3|0).](fig:graphen-4)"
+      - "![Achsen ohne Zahlen, abgelesen in Kästchen. f kommt von links oben und verläuft durch den Tiefpunkt (0|−3) und den Hochpunkt (6|4,2) nach rechts unten. g ist eine nach unten offene Parabel durch (0|0) und (6|0) mit dem Scheitel (3|1,8). h ist eine Gerade durch (0|−1,2) und (3|0).](fig:graphen-5)"
+      - "![Achsen ohne Zahlen, abgelesen in Kästchen. f kommt von links oben und verläuft durch den Tiefpunkt (0|−3) und den Hochpunkt (6|4,2) nach rechts unten. g ist eine nach oben offene Parabel durch (0|0) und (6|0) mit dem Scheitel (3|−1,8). h ist eine Gerade durch (0|−1,2) und (3|0).](fig:graphen-6)"
+    correct: [2]
+    topic: AN 3.2
+    suggested: [topic]

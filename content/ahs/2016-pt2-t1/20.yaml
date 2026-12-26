@@ -1,0 +1,13 @@
+title: Wahrscheinlichkeit für eine Mädchengeburt
+text: Im Jahr 2014 wurden in Österreich $42\,162$ Buben und $39\,560$ Mädchen geboren.
+items:
+  - prompt: Geben Sie anhand dieser Daten einen Schätzwert für die Wahrscheinlichkeit an, dass ein in Österreich geborenes Kind ein Mädchen ist!
+    type: number
+    sentence: __1__
+    correct: [0.48..0.485]
+    solution: |
+      $\dfrac{39\,560}{42\,162 + 39\,560} \approx 0,484$
+
+      *Andere Schreibweisen des Ergebnisses (als Bruch oder in Prozent) sind ebenfalls als richtig zu werten.*
+    topic: WS 2.2
+    suggested: [topic, range]
