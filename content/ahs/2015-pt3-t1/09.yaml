@@ -1,0 +1,14 @@
+title: Heizungstage
+text: Die Anzahl der Heizungstage, für die ein Vorrat an Heizöl in einem Tank reicht, ist indirekt proportional zum durchschnittlichen Tagesverbrauch $x$ (in Litern).
+items:
+  - prompt: |
+      In einem Tank befinden sich $1\,500$ Liter Heizöl. Geben Sie einen Term an, der die Anzahl $d(x)$ der Heizungstage in Abhängigkeit vom durchschnittlichen Tagesverbrauch $x$ bestimmt!
+
+      $d(x) =$ ?
+    type: self_assessed
+    solution: |
+      $d(x) = \dfrac{1\,500}{x}$
+
+      *Äquivalente Terme sind ebenfalls als richtig zu werten.*
+    topic: FA 3.4
+    suggested: [topic]

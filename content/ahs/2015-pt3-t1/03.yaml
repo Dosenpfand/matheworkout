@@ -1,0 +1,20 @@
+title: Gleichungssystem
+text: |
+  Gegeben ist ein Gleichungssystem aus zwei linearen Gleichungen in den Variablen $x, y \in \mathbb{R}$.
+
+  $2x + 3y = 7$
+  $3x + by = c$ mit $b, c \in \mathbb{R}$
+items:
+  - prompt: Ermitteln Sie diejenigen Werte für $b$ und $c$, für die das Gleichungssystem unendlich viele Lösungen hat!
+    type: number
+    sentence: |
+      $b =$ __1__
+      $c =$ __2__
+    correct: [4.5, 10.5]
+    solution: |
+      $b = \dfrac{9}{2}$
+      $c = \dfrac{21}{2}$
+
+      *Andere korrekte Schreibweisen der Ergebnisse sind ebenfalls als richtig zu werten.*
+    topic: AG 2.5
+    suggested: [topic]

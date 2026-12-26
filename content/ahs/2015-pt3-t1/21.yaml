@@ -1,0 +1,18 @@
+title: Augensumme
+text: Zwei unterscheidbare, faire Spielwürfel mit den Augenzahlen 1, 2, 3, 4, 5, 6 werden geworfen und die Augensumme wird ermittelt. (Ein Würfel ist „fair“, wenn die Wahrscheinlichkeit, nach einem Wurf nach oben zu zeigen, für alle sechs Seitenflächen gleich groß ist.)
+items:
+  - prompt: Jemand behauptet, dass die Ereignisse „Augensumme 5“ und „Augensumme 9“ gleichwahrscheinlich sind. Geben Sie an, ob es sich hierbei um eine wahre oder eine falsche Aussage handelt, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Die Aussage ist wahr.
+
+      Mögliche Begründung:
+      Augensumme 5: $(1;\ 4)$, $(2;\ 3)$, $(3;\ 2)$, $(4;\ 1) \Rightarrow$ 4 Möglichkeiten
+      Augensumme 9: $(3;\ 6)$, $(4;\ 5)$, $(5;\ 4)$, $(6;\ 3) \Rightarrow$ 4 Möglichkeiten
+
+      $P($„Augensumme 5“$) = \dfrac{4}{36}$
+      $P($„Augensumme 9“$) = \dfrac{4}{36}$
+
+      *Andere korrekte Begründungen sind ebenfalls als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic]

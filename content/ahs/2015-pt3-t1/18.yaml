@@ -1,0 +1,13 @@
+title: Wasserversorgung
+text: |
+  Wasser fließt durch eine Wasserleitung, wobei $v(t)$ die Geschwindigkeit des Wassers zum Zeitpunkt $t$ ist. Die Geschwindigkeit $v(t)$ wird in m/s, die Zeit $t$ in s gemessen, der Inhalt der Querschnittsfläche $Q$ des Rohres wird in m² gemessen. Im nachstehenden Diagramm ist die Abhängigkeit der Geschwindigkeit $v(t)$ von der Zeit $t$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 100, senkrecht v(t) in m/s von 0 bis 5. Der Graph von v schwankt leicht zwischen etwa 2,5 und 3: ungefähr 2,7 bei t = 0; 2,8 bei t = 10; 2,9 bei t = 20 und t = 30; 2,6 bei t = 40; 2,6 bei t = 50; 2,7 bei t = 60; 2,8 bei t = 70 und t = 80; 2,9 bei t = 90 und t = 100.](fig:geschwindigkeit)
+figures:
+  geschwindigkeit: {page: 22, box: [140, 229, 481, 479]}
+items:
+  - prompt: Geben Sie an, welche Größe durch den Ausdruck $Q \cdot \displaystyle\int_{10}^{40} v(t)\,\mathrm{d}t$ in diesem Zusammenhang berechnet werden kann!
+    type: self_assessed
+    solution: Der Ausdruck gibt die Wassermenge (in m³) an, die vom Zeitpunkt $t = 10$ bis zum Zeitpunkt $t = 40$ durch die Leitung fließt.
+    topic: AN 4.3
+    suggested: [topic]

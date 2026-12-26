@@ -1,0 +1,17 @@
+title: Median und Modus
+text: |
+  Gegeben ist eine ungeordnete Liste von 19 natürlichen Zahlen:
+
+  5, 15, 14, 2, 5, 13, 11, 9, 7, 16, 15, 9, 10, 14, 3, 14, 5, 15, 14
+items:
+  - prompt: Geben Sie den Median und den Modus dieser Liste an!
+    type: number
+    sentence: |
+      Median: __1__
+      Modus: __2__
+    correct: [11, 14]
+    solution: |
+      Median: 11
+      Modus: 14
+    topic: WS 1.3
+    suggested: [topic]

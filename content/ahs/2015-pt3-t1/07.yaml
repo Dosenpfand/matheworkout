@@ -1,0 +1,16 @@
+title: Asymptotisches Verhalten
+text: Gegeben sind fünf Funktionsgleichungen.
+items:
+  - prompt: |
+      Welche dieser Funktionen besitzt/besitzen eine waagrechte Asymptote?
+      Kreuzen Sie die zutreffende(n) Funktionsgleichung(en) an!
+    type: choice
+    options:
+      - $f_1(x) = \dfrac{2}{x}$
+      - $f_2(x) = 2^x$
+      - $f_3(x) = \dfrac{x}{2}$
+      - $f_4(x) = \left(\dfrac{1}{2}\right)^x$
+      - $f_5(x) = x^{\frac{1}{2}}$
+    correct: [1, 2, 4]
+    topic: FA 1.5
+    suggested: [topic]

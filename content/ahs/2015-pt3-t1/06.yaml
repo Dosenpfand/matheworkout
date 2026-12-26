@@ -1,0 +1,21 @@
+title: Standseilbahn Salzburg
+text: |
+  Die *Festungsbahn Salzburg* ist eine Standseilbahn in der Stadt Salzburg mit konstanter Steigung. Die Bahn auf den dortigen Festungsberg ist die älteste in Betrieb befindliche Seilbahn dieser Art in Österreich. Die Standseilbahn legt eine Wegstrecke von 198,5 m zurück und überwindet dabei einen Höhenunterschied von 96,6 m.
+
+  ![Foto der Festungsbahn: Ein heller Wagen fährt auf einer schräg ansteigenden Brücke aus Stahlfachwerk, dahinter stehen die Mauern und Türme der Festung.](fig:bahn)
+
+  *Bildquelle: https://de.wikipedia.org/wiki/Festungsbahn_Salzburg#/media/File:Festungsbahn_salzburg_20100720.jpg [27.05.2015] (Urheber: Herbert Ortner, Lizenz: CC BY 3.0)*
+figures:
+  bahn: {page: 10, box: [137, 224, 483, 483], trim: false}
+items:
+  - prompt: Berechnen Sie den Winkel $\alpha$, unter dem die Gleise der Bahn gegen die Horizontale geneigt sind!
+    type: number
+    sentence: $\alpha =$ __1__ °
+    correct: [29..30]
+    solution: |
+      $\sin(\alpha) = \dfrac{96,6}{198,5} \Rightarrow \alpha \approx 29,12°$
+
+      *Die Einheit „Grad“ muss nicht angeführt sein. Eine korrekte Angabe in einer anderen Einheit ist ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [29°; 30°]*
+    topic: AG 4.1
+    suggested: [topic]

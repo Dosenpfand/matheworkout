@@ -1,0 +1,17 @@
+title: Breite eines Konfidenzintervalls
+text: |
+  Bei einer Meinungsbefragung wurden 500 zufällig ausgewählte Bewohner/innen einer Stadt zu ihrer Meinung bezüglich der Einrichtung einer Fußgängerzone im Stadtzentrum befragt. Es sprachen sich 60 % der Befragten für die Einrichtung einer solchen Fußgängerzone aus, 40 % sprachen sich dagegen aus.
+  Als 95-%-Konfidenzintervall für den Anteil der Bewohner/innen dieser Stadt, die die Einrichtung einer Fußgängerzone im Stadtzentrum befürworten, erhält man mit Normalapproximation das Intervall [55,7 %; 64,3 %].
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Das Konfidenzintervall wäre breiter, wenn man einen größeren Stichprobenumfang gewählt hätte und der relative Anteil der Befürworter/innen gleich groß geblieben wäre.
+      - Das Konfidenzintervall wäre breiter, wenn man ein höheres Konfidenzniveau (eine höhere Sicherheit) gewählt hätte.
+      - Das Konfidenzintervall wäre breiter, wenn man die Befragung in einer größeren Stadt durchgeführt hätte.
+      - Das Konfidenzintervall wäre breiter, wenn der Anteil der Befürworter/innen in der Stichprobe größer gewesen wäre.
+      - Das Konfidenzintervall wäre breiter, wenn der Anteil der Befürworter/innen und der Anteil der Gegner/innen in der Stichprobe gleich groß gewesen wären.
+    correct: [2, 5]
+    topic: WS 4.1
+    suggested: [topic]

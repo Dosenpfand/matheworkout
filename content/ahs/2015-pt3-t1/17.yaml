@@ -1,0 +1,18 @@
+title: Stammfunktion
+text: Gegeben ist eine Funktion $f$ mit der Funktionsgleichung $f(x) = e^{2 \cdot x}$.
+items:
+  - prompt: |
+      Welche von den unten durch ihre Funktionsgleichungen angegebenen Funktionen $F$ ist Stammfunktion von $f$ und verläuft durch den Punkt $P = (0 \mid 1)$?
+      Kreuzen Sie die zutreffende Antwort an!
+    type: choice
+    pick: 1
+    options:
+      - $F(x) = e^{2 \cdot x} + \dfrac{1}{2}$
+      - $F(x) = 2 \cdot e^{2 \cdot x} - 1$
+      - $F(x) = 2 \cdot e^{2 \cdot x}$
+      - $F(x) = \dfrac{e^{2 \cdot x}}{2} + \dfrac{1}{2}$
+      - $F(x) = e^{2 \cdot x}$
+      - $F(x) = \dfrac{e^{2 \cdot x}}{2}$
+    correct: [4]
+    topic: AN 3.1
+    suggested: [topic]

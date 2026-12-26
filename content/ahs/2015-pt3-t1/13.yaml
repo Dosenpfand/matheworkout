@@ -1,0 +1,19 @@
+title: Mittlere Geschwindigkeit
+text: |
+  Die Funktion $h$, deren Graph in der nachstehenden Abbildung dargestellt ist, beschreibt näherungsweise die Höhe $h(t)$ eines senkrecht nach oben geschossenen Körpers in Abhängigkeit von der Zeit $t$ ($t$ in Sekunden, $h(t)$ in Metern).
+
+  ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 10, senkrecht h(t) in m von 0 bis 120. Der Graph von h ist eine nach unten offene Parabel durch die Punkte (0|0), (2|80), (4|120), (5|125), (6|120), (8|80) und (10|0).](fig:hoehe)
+figures:
+  hoehe: {page: 17, box: [68, 207, 549, 462]}
+items:
+  - prompt: Bestimmen Sie anhand des Graphen die mittlere Geschwindigkeit des Körpers in Metern pro Sekunde im Zeitintervall [2 s; 4 s]!
+    type: number
+    sentence: __1__ m/s
+    correct: [19..21]
+    solution: |
+      Die mittlere Geschwindigkeit des Körpers im Zeitintervall [2 s; 4 s] beträgt ca. 20 m/s.
+
+      *Die Einheit muss nicht angeführt sein.*
+      *Toleranzintervall: [19 m/s; 21 m/s]*
+    topic: AN 1.3
+    suggested: [topic]

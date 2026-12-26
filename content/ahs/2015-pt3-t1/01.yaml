@@ -1,0 +1,15 @@
+title: Aussagen über Zahlen
+text: Gegeben sind Aussagen über Zahlen.
+items:
+  - prompt: Welche der im Folgenden angeführten Aussagen gelten? Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Jede reelle Zahl ist eine irrationale Zahl.
+      - Jede reelle Zahl ist eine komplexe Zahl.
+      - Jede rationale Zahl ist eine ganze Zahl.
+      - Jede ganze Zahl ist eine natürliche Zahl.
+      - Jede natürliche Zahl ist eine reelle Zahl.
+    correct: [2, 5]
+    topic: AG 1.1
+    suggested: [topic]

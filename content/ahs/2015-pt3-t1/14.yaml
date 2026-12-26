@@ -1,0 +1,14 @@
+title: Reelle Funktion
+text: Eine reelle Funktion $f$ ist durch die Funktionsgleichung $f(x) = 4x^3 - 2x^2 + 5x - 2$ gegeben.
+items:
+  - prompt: |
+      Geben Sie eine Funktionsgleichung der Ableitungsfunktion $f'$ der Funktion $f$ an!
+
+      $f'(x) =$ ?
+    type: self_assessed
+    solution: |
+      $f'(x) = 12x^2 - 4x + 5$
+
+      *Äquivalente Funktionsgleichungen sind ebenfalls als richtig zu werten.*
+    topic: AN 2.1
+    suggested: [topic]

@@ -1,0 +1,23 @@
+title: Eigenschaften der Ableitungsfunktion einer Polynomfunktion 3. Grades
+text: |
+  Die nachstehende Abbildung zeigt den Graphen einer Polynomfunktion $f$ dritten Grades.
+  Die Koordinaten der hervorgehobenen Punkte des Graphen der Funktion sind ganzzahlig.
+
+  ![Koordinatensystem mit Gitter, x von −3 bis 3, senkrecht f(x) von −1 bis 5. Der Graph von f kommt von links unten, verläuft durch die hervorgehobenen Punkte (−1|0), (0|4), (1|2) und (2|0) und danach nach rechts oben. Die x-Achse wird bei x = 2 nur berührt.](fig:graph)
+figures:
+  graph: {page: 19, box: [187, 185, 431, 420]}
+items:
+  - prompt: |
+      Welche der folgenden Aussagen treffen auf die Ableitungsfunktion $f'$ der Funktion $f$ zu?
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Die Funktionswerte der Funktion $f'$ sind im Intervall $(0;\ 2)$ negativ.
+      - Die Funktion $f'$ ist im Intervall $(-1;\ 0)$ streng monoton steigend.
+      - Die Funktion $f'$ hat an der Stelle $x = 2$ eine Wendestelle.
+      - Die Funktion $f'$ hat an der Stelle $x = 1$ ein lokales Maximum.
+      - Die Funktion $f'$ hat an der Stelle $x = 0$ eine Nullstelle.
+    correct: [1, 5]
+    topic: AN 3.2
+    suggested: [topic]

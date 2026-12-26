@@ -1,0 +1,10 @@
+title: Normalvektoren
+text: Gegeben ist der Vektor $\vec{a} = \begin{pmatrix} 4 \\ 1 \\ 2 \end{pmatrix}$.
+items:
+  - prompt: Bestimmen Sie die Koordinate $z_b$ des Vektors $\vec{b} = \begin{pmatrix} 4 \\ 2 \\ z_b \end{pmatrix}$ so, dass $\vec{a}$ und $\vec{b}$ aufeinander normal stehen!
+    type: number
+    sentence: $z_b =$ __1__
+    correct: [-9]
+    solution: $z_b = -9$
+    topic: AG 3.5
+    suggested: [topic]

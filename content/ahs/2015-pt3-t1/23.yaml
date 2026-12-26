@@ -1,0 +1,18 @@
+title: Erwartungswert
+text: |
+  Die nachstehende Abbildung zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen $X$, die die Werte $k = 1, 2, 3, 4, 5$ annehmen kann.
+
+  ![Säulendiagramm, waagrecht k von 1 bis 5, senkrecht P(X = k) von 0 bis 0,5. Höhe der Säulen: 0,1 für k = 1; 0,3 für k = 2; 0,4 für k = 3; 0,1 für k = 4; 0,1 für k = 5.](fig:verteilung)
+figures:
+  verteilung: {page: 27, box: [138, 194, 477, 462]}
+items:
+  - prompt: Ermitteln Sie den Erwartungswert $E(X)$!
+    type: number
+    sentence: $E(X) =$ __1__
+    correct: [2.65..2.95]
+    solution: |
+      $E(X) = 2,8$
+
+      *Toleranzintervall: $[2,65;\ 2,95]$*
+    topic: WS 3.1
+    suggested: [topic]

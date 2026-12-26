@@ -1,0 +1,17 @@
+title: Eigenschaften von Polynomfunktionen 3. Grades
+text: Eine Polynomfunktion 3. Grades hat allgemein die Form $f(x) = ax^3 + bx^2 + cx + d$ mit $a, b, c, d \in \mathbb{R}$ und $a \neq 0$.
+items:
+  - prompt: |
+      Welche der folgenden Eigenschaften treffen für Polynomfunktionen 3. Grades zu?
+      Kreuzen Sie die beiden zutreffenden Antworten an!
+    type: choice
+    pick: 2
+    options:
+      - Es gibt Polynomfunktionen 3. Grades, die keine lokale Extremstelle haben.
+      - Es gibt Polynomfunktionen 3. Grades, die keine Nullstelle haben.
+      - Es gibt Polynomfunktionen 3. Grades, die mehr als eine Wendestelle haben.
+      - Es gibt Polynomfunktionen 3. Grades, die keine Wendestelle haben.
+      - Es gibt Polynomfunktionen 3. Grades, die genau zwei verschiedene reelle Nullstellen haben.
+    correct: [1, 5]
+    topic: FA 4.4
+    suggested: [topic]

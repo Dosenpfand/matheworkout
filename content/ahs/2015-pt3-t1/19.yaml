@@ -1,0 +1,22 @@
+title: Körpergrößen
+text: |
+  Die Körpergrößen der 450 Schüler/innen einer Schulstufe einer Gemeinde wurden in Zentimetern gemessen und deren Verteilung wurde in einem Kastenschaubild (Boxplot) grafisch dargestellt.
+
+  ![Kastenschaubild, Körpergröße in cm, Skala von 164 bis 186 mit Hilfslinien im Abstand 1. Der Kasten reicht von 164 bis 178, der senkrechte Strich im Kasten liegt bei 170. Rechts des Kastens führt eine Linie bis 185, links des Kastens gibt es keine Linie.](fig:boxplot)
+figures:
+  boxplot: {page: 23, box: [140, 183, 480, 273]}
+items:
+  - prompt: |
+      Zur Interpretation dieses Kastenschaubilds werden verschiedene Aussagen getätigt.
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - 60 % der Schüler/innen sind genau 172 cm groß.
+      - Mindestens eine Schülerin bzw. ein Schüler ist genau 185 cm groß.
+      - Höchstens 50 % der Schüler/innen sind kleiner als 170 cm.
+      - Mindestens 75 % der Schüler/innen sind größer als 178 cm.
+      - Höchstens 50 % der Schüler/innen sind mindestens 164 cm und höchstens 178 cm groß.
+    correct: [2, 3]
+    topic: WS 1.1
+    suggested: [topic]

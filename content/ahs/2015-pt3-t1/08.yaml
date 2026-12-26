@@ -1,0 +1,14 @@
+title: Gleichung einer Funktion
+text: Der Graph der Funktion $f$ ist eine Gerade, die durch die Punkte $P = (2 \mid 8)$ und $Q = (4 \mid 4)$ verläuft.
+items:
+  - prompt: |
+      Geben Sie eine Funktionsgleichung der Funktion $f$ an!
+
+      $f(x) =$ ?
+    type: self_assessed
+    solution: |
+      $f(x) = -2x + 12$
+
+      *Äquivalente Funktionsgleichungen sind ebenfalls als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]

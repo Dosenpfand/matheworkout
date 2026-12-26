@@ -1,0 +1,16 @@
+title: Eigenschaften einer Exponentialfunktion
+text: Gegeben ist die Funktion $f$ mit $f(x) = 50 \cdot 1,97^x$.
+items:
+  - prompt: |
+      Welche der folgenden Aussagen trifft/treffen auf diese Funktion zu?
+      Kreuzen Sie die zutreffende(n) Aussage(n) an!
+    type: choice
+    options:
+      - Der Graph der Funktion $f$ verläuft durch den Punkt $P = (50 \mid 0)$.
+      - Die Funktion $f$ ist im Intervall $[0;\ 5]$ streng monoton steigend.
+      - Wenn man den Wert des Arguments $x$ um 5 vergrößert, wird der Funktionswert 50-mal so groß.
+      - Der Funktionswert $f(x)$ ist positiv für alle $x \in \mathbb{R}$.
+      - Wenn man den Wert des Arguments $x$ um 1 vergrößert, wird der zugehörige Funktionswert um 97 % größer.
+    correct: [2, 4, 5]
+    topic: FA 5.4
+    suggested: [topic]

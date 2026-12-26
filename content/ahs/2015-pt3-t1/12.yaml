@@ -1,0 +1,17 @@
+title: Parameter einer Sinusfunktion
+text: |
+  Die nachstehende Abbildung zeigt den Graphen der Funktion $s$ mit der Gleichung $s(x) = c \cdot \sin(d \cdot x)$ mit $c, d \in \mathbb{R}^+$ im Intervall $[-2\pi;\ 2\pi]$.
+
+  ![Koordinatensystem mit Gitter, x von −2π bis 2π mit Beschriftung alle π/2, senkrecht s(x), s₁(x) von −3 bis 3. Der Graph von s verläuft durch die Punkte (−2π|0), (−π|−1), (0|0), (π|1) und (2π|0).](fig:graph)
+figures:
+  graph: {page: 16, box: [57, 192, 564, 439]}
+  loesung: {from: LO, page: 13, box: [57, 177, 564, 424]}
+items:
+  - prompt: Erstellen Sie im obigen Koordinatensystem eine Skizze eines möglichen Funktionsgraphen der Funktion $s_1$ mit $s_1(x) = 2c \cdot \sin(2d \cdot x)$ im Intervall $[-2\pi;\ 2\pi]$.
+    type: self_assessed
+    solution: |
+      ![Zusätzlich zum Graphen von s ist der Graph von s₁ eingezeichnet. Er hat Nullstellen bei −2π, −π, 0, π und 2π, Hochpunkte bei (−3π/2|2) und (π/2|2) und Tiefpunkte bei (−π/2|−2) und (3π/2|−2).](fig:loesung)
+
+      *Der Verlauf des Graphen der Funktion $s_1$ mit der Funktionsgleichung $s_1(x) = 2 \cdot \sin(x)$ muss erkennbar sein.*
+    topic: FA 6.3
+    suggested: [topic]

@@ -1,0 +1,18 @@
+title: Maturaball-Glücksspiele
+text: |
+  Bei einem Maturaball werden zwei verschiedene Glücksspiele angeboten: ein Glücksrad und eine Tombola, bei der $1\,000$ Lose verkauft werden. Das Glücksrad ist in zehn gleich große Sektoren unterteilt, die alle mit der gleichen Wahrscheinlichkeit auftreten können. Man gewinnt, wenn der Zeiger nach Stillstand des Rades auf das Feld der „1“ oder der „6“ zeigt.
+
+  ![Glücksrad mit zehn gleich großen Sektoren, die im Uhrzeigersinn mit 1, 2, 3, 4, 5, 6, 7, 8, 9 und 0 beschriftet sind. Der Zeiger oben zeigt auf das Feld 1. Ein Pfeil rechts gibt die Drehrichtung im Uhrzeigersinn an.](fig:gluecksrad)
+figures:
+  gluecksrad: {page: 26, box: [202, 221, 416, 418]}
+items:
+  - prompt: "Max hat das Glücksrad einmal gedreht und als Erster ein Los der Tombola gekauft. In beiden Fällen hat er gewonnen. Die Maturazeitung berichtet darüber: „Die Wahrscheinlichkeit für dieses Ereignis beträgt 3 %.“ Berechnen Sie die Anzahl der Gewinn-Lose!"
+    type: number
+    sentence: __1__ Gewinn-Lose
+    correct: [150]
+    solution: |
+      $\dfrac{2}{10} \cdot \dfrac{x}{1\,000} = 0,03 \Rightarrow x = 150$
+
+      Es gibt 150 Gewinnlose.
+    topic: WS 2.3
+    suggested: [topic]
