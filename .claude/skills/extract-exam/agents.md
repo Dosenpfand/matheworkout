@@ -18,6 +18,19 @@ Follow steps 2 to 5 of `SKILL.md`; the exam is rendered in `.work/<key>/`.
 - Work out the answers yourself and compare with the LO.
 - Look at every generated figure as PNG.
 
+- Exams up to 2018-pt3 of the AHS are two booklets, `-t1` and `-t2`: two exams in the
+  format, each numbered from 1. In `-t2`, the Lösungsschlüssel tells the points per
+  item; leave out the marker "A" (Ausgleichspunkt).
+- What checks often found:
+  - A range that accepts a typical wrong answer (wrong base of a percentage) or a
+    number given in the task, or that rejects what follows from a rounded value
+    the LO accepts. Several values: `[4.7..4.8 or 5]`.
+  - A description that decides an answer option ("starts at its lowest value").
+  - Remains of a table border at the edge of a figure, or a clipped figure:
+    `hide` and `trim: false` help.
+  - "linke/rechte Tabelle": tables are stacked on phones, so "erste/zweite".
+  - A table without a header needs an empty header row (`| | | |`).
+
 Report briefly: number of tasks and items, each remaining line of `check.py` with
 its explanation, the result of `content_check`, what was unclear or did not fit.
 
@@ -35,8 +48,8 @@ Change nothing in the repo. For every task:
    type fit, does anything reveal the answer, even invisibly in the source?
 5. Do suggested ranges include the official value with sensible rounding, and
    exclude typical wrong answers?
-6. Is the topic plausible?
+6. Is the topic plausible? How do finished exams classify the same kind of question?
 
 Report only problems, worst first (wrong answer, wrong content, cosmetic): file,
-item, what the PDF shows, what the YAML says, the exact fix. List the tasks
-that were checked completely.
+item, what the PDF shows, what the YAML says, the exact fix. List the ids of the
+items that were checked, per task.
