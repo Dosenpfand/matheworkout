@@ -1,0 +1,18 @@
+title: Prüfung
+text: |
+  Um ein Stipendium für einen Auslandsaufenthalt zu erhalten, mussten Studierende entweder in Spanisch oder in Englisch eine Prüfung ablegen.
+
+  Im nachstehenden Baumdiagramm sind die Anteile der Studierenden, die sich dieser Prüfung in der jeweiligen Sprache unterzogen haben, angeführt. Zudem gibt das Baumdiagramm Auskunft über die Anteile der positiven bzw. negativen Prüfungsergebnisse.
+
+  ![Baumdiagramm mit zwei Stufen. Erste Stufe: Spanisch 0,3, Englisch 0,7. Zweite Stufe nach Spanisch: positiv 0,8, negativ 0,2. Zweite Stufe nach Englisch: positiv 0,9, negativ 0,1.](fig:baumdiagramm)
+figures:
+  baumdiagramm: {page: 25, box: [86, 256, 531, 411]}
+items:
+  - prompt: |
+      Der Prüfungsakt einer/eines angetretenen Studierenden wird zufällig ausgewählt.
+
+      Deuten Sie den Ausdruck $0,7 \cdot 0,9 + (1 - 0,7) \cdot 0,8$ im gegebenen Kontext!
+    type: self_assessed
+    solution: Der Ausdruck beschreibt die Wahrscheinlichkeit, dass der zufällig ausgewählte Prüfungsakt ein positives Prüfungsergebnis aufweist.
+    topic: WS 2.3
+    suggested: [topic]

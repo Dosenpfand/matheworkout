@@ -1,0 +1,21 @@
+title: Stefan-Boltzmann-Gesetz
+text: |
+  Die Leuchtkraft $L$ eines Sterns wird durch folgende Formel beschrieben:
+
+  $L = 4 \cdot \pi \cdot R^2 \cdot T^4 \cdot \sigma$
+
+  Dabei ist $R$ der Sternradius und $T$ die Oberflächentemperatur des Sterns; $\sigma$ ist eine Konstante (die sogenannte Stefan-Boltzmann-Konstante).
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Für verschiedene Sterne mit gleichem, bekanntem Sternradius $R$ ist die Leuchtkraft $L$ eine Funktion __1__; es handelt sich dabei um eine __2__.
+    options:
+      - - des Sternradius $R$
+        - der Oberflächentemperatur $T$
+        - der Konstanten $\sigma$
+      - - lineare Funktion
+        - Potenzfunktion
+        - Exponentialfunktion
+    correct: [2, 2]
+    topic: FA 1.2
+    suggested: [topic]

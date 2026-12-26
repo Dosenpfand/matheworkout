@@ -1,0 +1,16 @@
+title: Änderungsprozess
+text: Durch die Gleichung $N(t) = 1,2 \cdot 0,98^t$ wird ein Änderungsprozess einer Größe $N$ in Abhängigkeit von der Zeit $t$ beschrieben.
+items:
+  - prompt: Welcher der angeführten Änderungsprozesse kann durch die angegebene Gleichung beschrieben werden? Kreuzen Sie den zutreffenden Änderungsprozess an!
+    type: choice
+    pick: 1
+    options:
+      - Von einer radioaktiven Substanz zerfallen pro Zeiteinheit 0,02 % der am jeweiligen Tag vorhandenen Menge.
+      - In ein Speicherbecken fließen pro Zeiteinheit 0,02 m³ Wasser zu.
+      - Vom Wirkstoff eines Medikaments werden pro Zeiteinheit 1,2 mg abgebaut.
+      - Die Einwohnerzahl eines Landes nimmt pro Zeiteinheit um 1,2 % zu.
+      - Der Wert einer Immobilie steigt pro Zeiteinheit um 2 %.
+      - Pro Zeiteinheit nimmt die Temperatur eines Körpers um 2 % ab.
+    correct: [6]
+    topic: FA 5.3
+    suggested: [topic]

@@ -1,0 +1,27 @@
+title: Halbwertszeiten
+text: |
+  Die nachstehenden Abbildungen zeigen die Graphen von Exponentialfunktionen, die jeweils die Abhängigkeit der Menge einer radioaktiven Substanz von der Zeit beschreiben.
+  Dabei gibt $M(t)$ die Menge (in mg) zum Zeitpunkt $t$ (in Tagen) an.
+figures:
+  graph-1: {page: 15, box: [68, 267, 282, 392]}
+  graph-2: {page: 15, box: [68, 397, 282, 522]}
+  graph-3: {page: 15, box: [68, 527, 282, 652]}
+  graph-4: {page: 15, box: [68, 657, 282, 782]}
+items:
+  - prompt: Ordnen Sie den vier Graphen jeweils die entsprechende Halbwertszeit (aus A bis F) zu!
+    type: match
+    rows:
+      - "![Koordinatensystem mit Gitter, waagrecht t in Tagen von 0 bis 10, senkrecht M(t) von 0 bis 8. Der Graph fällt und verläuft ungefähr durch die Punkte (0|8), (2|6), (7|3) und (10|2).](fig:graph-1)"
+      - "![Koordinatensystem mit Gitter, waagrecht t in Tagen von 0 bis 10, senkrecht M(t) von 0 bis 1. Der Graph fällt und verläuft ungefähr durch die Punkte (0|1), (3|0,81), (5|0,71) und (7|0,62).](fig:graph-2)"
+      - "![Koordinatensystem mit Gitter, waagrecht t in Tagen von 0 bis 10, senkrecht M(t) von 0 bis 60. Der Graph fällt und verläuft ungefähr durch die Punkte (0|60), (1|48), (4|24) und (7|12).](fig:graph-3)"
+      - "![Koordinatensystem mit Gitter, waagrecht t in Tagen von 0 bis 10, senkrecht M(t) von 0 bis 200. Der Graph fällt und verläuft ungefähr durch die Punkte (0|200), (4|160), (9|120) und (10|112).](fig:graph-4)"
+    options:
+      - 1 Tag
+      - 2 Tage
+      - 3 Tage
+      - 5 Tage
+      - 10 Tage
+      - mehr als 10 Tage
+    correct: [D, E, C, F]
+    topic: FA 5.5
+    suggested: [topic]

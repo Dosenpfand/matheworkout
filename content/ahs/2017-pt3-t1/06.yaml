@@ -1,0 +1,17 @@
+title: Winkel im Einheitskreis
+text: In der nachstehenden Grafik ist ein Winkel $\alpha$ im Einheitskreis dargestellt.
+figures:
+  kreis: {page: 10, box: [195, 245, 425, 472]}
+  loesung: {from: LO, page: 7, box: [195, 170, 425, 395]}
+items:
+  - prompt: |
+      Zeichnen Sie in der Grafik denjenigen Winkel $\beta$ aus dem Intervall $[0°;\ 360°]$ mit $\beta \neq \alpha$ ein, für den $\cos(\beta) = \cos(\alpha)$ gilt!
+
+      ![Einheitskreis im Koordinatensystem. Der Winkel α wird von der positiven x-Achse gegen den Uhrzeigersinn gemessen. Sein zweiter Schenkel endet links unten auf der Kreislinie, ungefähr bei (−0,8|−0,6).](fig:kreis)
+    type: self_assessed
+    solution: |
+      ![Der zweite Schenkel des Winkels β endet links oben auf der Kreislinie, ungefähr bei (−0,8|0,6), senkrecht über dem Endpunkt des Schenkels von α. Der Winkel β wird ebenfalls von der positiven x-Achse gegen den Uhrzeigersinn gemessen.](fig:loesung)
+
+      *Toleranzintervall: $[140°;\ 146°]$*
+    topic: AG 4.2
+    suggested: [topic]

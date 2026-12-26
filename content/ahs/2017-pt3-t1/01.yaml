@@ -1,0 +1,17 @@
+title: Anzahl der Personen in einem Autobus
+text: |
+  Die Variable $F$ bezeichnet die Anzahl der weiblichen Passagiere in einem Autobus, $M$ bezeichnet die Anzahl der männlichen Passagiere in diesem Autobus. Zusammen mit dem Lenker (männlich) sind doppelt so viele Männer wie Frauen in diesem Autobus. (Der Lenker wird nicht bei den Passagieren mitgezählt.)
+items:
+  - prompt: Kreuzen Sie diejenige Gleichung an, die den Zusammenhang zwischen der Anzahl der Frauen und der Anzahl der Männer in diesem Autobus richtig beschreibt!
+    type: choice
+    pick: 1
+    options:
+      - $2 \cdot (M + 1) = F$
+      - $M + 1 = 2 \cdot F$
+      - $F = 2 \cdot M + 1$
+      - $F + 1 = 2 \cdot M$
+      - $M - 1 = 2 \cdot F$
+      - $2 \cdot F = M$
+    correct: [2]
+    topic: AG 2.1
+    suggested: [topic]

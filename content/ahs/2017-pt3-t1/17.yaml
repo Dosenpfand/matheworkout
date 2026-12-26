@@ -1,0 +1,22 @@
+title: Bestimmtes Integral
+text: |
+  Der Graph einer Funktion $f$ schneidet die $x$-Achse in einem gewissen Bereich an den Stellen $a$, $b$, $c$, $d$ und $e$.
+
+  ![Koordinatensystem mit Gitter, x von 0 bis 14, senkrecht f(x) von −1 bis 4. Der Graph von f ist eine Wellenlinie. Er schneidet die x-Achse bei a = 0, b ≈ 3,1, c ≈ 6,3, d ≈ 9,4 und e ≈ 12,6. Dazwischen liegen ein Hochpunkt bei etwa (1,3|2,7), ein Tiefpunkt bei etwa (4,5|−1,4), ein Hochpunkt bei etwa (7,6|0,7) und ein Tiefpunkt bei etwa (10,8|−0,3).](fig:graph)
+figures:
+  graph: {page: 21, box: [124, 180, 496, 340]}
+items:
+  - prompt: |
+      Welche der nachstehend angeführten bestimmten Integrale haben einen Wert, der größer als 0 ist?
+      Kreuzen Sie die beiden zutreffenden bestimmten Integrale an!
+    type: choice
+    pick: 2
+    options:
+      - $\displaystyle\int_a^c f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_b^c f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_b^d f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_a^b f(x)\,\mathrm{d}x$
+      - $\displaystyle\int_d^e f(x)\,\mathrm{d}x$
+    correct: [1, 4]
+    topic: AN 4.3
+    suggested: [topic]

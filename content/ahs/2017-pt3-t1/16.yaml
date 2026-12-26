@@ -1,0 +1,13 @@
+title: Wendestelle
+text: Eine Polynomfunktion dritten Grades $f$ hat die Ableitungsfunktion $f'$ mit $f'(x) = 12 \cdot x^2 - 4 \cdot x - 8$.
+items:
+  - prompt: Geben Sie an, ob die Funktion $f$ an der Stelle $x = 6$ eine Wendestelle hat, und begründen Sie Ihre Entscheidung!
+    type: self_assessed
+    solution: |
+      Die Funktion $f$ hat an der Stelle $x = 6$ keine Wendestelle.
+
+      Mögliche Begründung:
+      $f''(x) = 24 \cdot x - 4$
+      $f''(6) = 140 \neq 0 \Rightarrow$ Die Funktion $f$ kann an der Stelle $x = 6$ keine Wendestelle haben.
+    topic: AN 3.3
+    suggested: [topic]

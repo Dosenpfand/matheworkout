@@ -1,0 +1,15 @@
+title: Wahrscheinlichkeit
+text: |
+  Die Zufallsvariable $X$ hat den Wertebereich $\{0, 1, \ldots, 9, 10\}$.
+  Gegeben sind die beiden Wahrscheinlichkeiten $P(X = 0) = 0,35$ und $P(X = 1) = 0,38$.
+items:
+  - prompt: Berechnen Sie die Wahrscheinlichkeit $P(X \geq 2)$!
+    type: number
+    sentence: $P(X \geq 2) =$ __1__
+    correct: [0.27]
+    solution: |
+      $P(X \geq 2) = 1 - (P(X = 0) + P(X = 1)) = 0,27$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+    topic: WS 3.1
+    suggested: [topic]

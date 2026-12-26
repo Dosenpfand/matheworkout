@@ -1,0 +1,16 @@
+title: Lösungen einer quadratischen Gleichung
+text: Eine Gleichung, die man auf die Form $a \cdot x^2 + b \cdot x + c = 0$ mit $a, b, c \in \mathbb{R}$ und $a \neq 0$ umformen kann, nennt man quadratische Gleichung in der Variablen $x$ mit den Koeffizienten $a$, $b$, $c$.
+items:
+  - prompt: Ergänzen Sie die Textlücken im folgenden Satz durch Ankreuzen der jeweils richtigen Satzteile so, dass eine korrekte Aussage entsteht!
+    type: gaps
+    sentence: Eine quadratische Gleichung der Form $a \cdot x^2 + b \cdot x + c = 0$ mit __1__ hat in jedem Fall __2__.
+    options:
+      - - $a > 0$ und $c > 0$
+        - $a > 0$ und $c < 0$
+        - $a < 0$ und $c < 0$
+      - - zwei verschiedene reelle Lösungen
+        - genau eine reelle Lösung
+        - keine reelle Lösung
+    correct: [2, 1]
+    topic: AG 2.3
+    suggested: [topic]

@@ -1,0 +1,23 @@
+title: Flächeninhalt
+text: |
+  In der nachstehenden Abbildung sind der Graph einer Polynomfunktion $f$ dritten Grades und der Graph einer ihrer Stammfunktionen $F$ dargestellt.
+
+  ![Koordinatensystem mit Gitter, x von −2 bis 6, senkrecht f(x), F(x) von −1 bis 7. Der Graph von f kommt von links oben, hat den Tiefpunkt (0|0) und einen Hochpunkt bei etwa (2,7|2,7), schneidet die x-Achse bei 4 und fällt dann steil weiter. Der Graph von F kommt von links unten, verläuft bei (0|1) waagrecht, steigt bis zum Hochpunkt (4|7) und fällt danach steil.](fig:graphen)
+figures:
+  graphen: {page: 19, box: [160, 183, 461, 487]}
+items:
+  - prompt: |
+      Der Graph von $f$ und die positive $x$-Achse begrenzen im Intervall $[0;\ 4]$ ein endliches Flächenstück.
+      Ermitteln Sie den Flächeninhalt dieses Flächenstücks!
+    type: number
+    sentence: "Flächeninhalt: __1__ FE"
+    correct: [5.8..6.2]
+    solution: |
+      Mögliche Vorgehensweise:
+      $F(4) - F(0) = 7 - 1 = 6$
+
+      Flächeninhalt dieses Flächenstücks: 6 FE
+
+      *Toleranzintervall: $[5,8;\ 6,2]$*
+    topic: AN 4.3
+    suggested: [topic]

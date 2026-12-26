@@ -1,0 +1,20 @@
+title: Schnittpunkte
+text: |
+  In der nachstehenden Abbildung sind der Graph der Funktion $f$ mit $f(x) = x^2 - 4 \cdot x - 2$ und der Graph der Funktion $g$ mit $g(x) = x - 6$ dargestellt sowie deren Schnittpunkte $A$ und $B$ gekennzeichnet.
+
+  ![Koordinatensystem ohne Zahlen an den Achsen. Der Graph von f ist eine nach oben offene Parabel, der Graph von g eine steigende Gerade. Die beiden Schnittpunkte liegen rechts der senkrechten Achse und unterhalb der x-Achse: A links vom Scheitel der Parabel, B weiter rechts und höher.](fig:graphen)
+figures:
+  graphen: {page: 12, box: [210, 200, 410, 435]}
+items:
+  - prompt: Bestimmen Sie die Koeffizienten $a$ und $b$ der quadratischen Gleichung $x^2 + a \cdot x + b = 0$ so, dass die beiden Lösungen dieser Gleichung die $x$-Koordinaten der Schnittpunkte $A$ und $B$ sind!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [-5, 4]
+    solution: |
+      Mögliche Vorgehensweise:
+      $x^2 - 4 \cdot x - 2 = x - 6$
+      $x^2 - 5 \cdot x + 4 = 0 \Rightarrow a = -5$, $b = 4$
+    topic: FA 1.6
+    suggested: [topic]

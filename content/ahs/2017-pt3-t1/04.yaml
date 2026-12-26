@@ -1,0 +1,21 @@
+title: Orthogonale Vektoren
+text: |
+  Gegeben sind die nachstehend angeführten Vektoren:
+
+  $\vec{a} = \begin{pmatrix} 2 \\ 3 \end{pmatrix}$
+
+  $\vec{b} = \begin{pmatrix} x \\ 0 \end{pmatrix}$, $x \in \mathbb{R}$
+
+  $\vec{c} = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$
+
+  $\vec{d} = \vec{a} - \vec{b}$
+items:
+  - prompt: Berechnen Sie $x$ so, dass die Vektoren $\vec{c}$ und $\vec{d}$ aufeinander normal stehen!
+    type: number
+    sentence: $x =$ __1__
+    correct: [-4]
+    solution: |
+      Mögliche Vorgehensweise:
+      $\vec{d} \cdot \vec{c} = 0 \Rightarrow (2 - x) - 6 = 0 \Rightarrow x = -4$
+    topic: AG 3.5
+    suggested: [topic]

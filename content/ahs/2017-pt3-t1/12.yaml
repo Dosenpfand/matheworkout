@@ -1,0 +1,22 @@
+title: Parameter einer Sinusfunktion
+text: |
+  Gegeben ist der Graph einer Funktion $f$ mit $f(x) = a \cdot \sin(b \cdot x)$ mit $a, b \in \mathbb{R}^+$.
+
+  ![Wellenlinie im Koordinatensystem mit Gitter, waagrecht x von −2π bis 2π mit Teilstrichen im Abstand π/2, senkrecht f(x) von −3 bis 3. Der Graph verläuft steigend durch (0|0). Rechts davon folgen ein Hochpunkt zwischen 0 und π/2, ein Tiefpunkt bei (π|−2), ein Hochpunkt zwischen 3π/2 und 2π und der Punkt (2π|0), den der Graph fallend durchläuft. Links der senkrechten Achse liegen ein Tiefpunkt zwischen −π/2 und 0, ein Hochpunkt bei (−π|2), ein Tiefpunkt zwischen −2π und −3π/2 und der Punkt (−2π|0).](fig:graph)
+figures:
+  graph: {page: 16, box: [100, 170, 520, 400]}
+items:
+  - prompt: Geben Sie die für den abgebildeten Graphen passenden Parameterwerte $a$ und $b$ an!
+    type: number
+    sentence: |
+      $a =$ __1__
+      $b =$ __2__
+    correct: [1.9..2.1, 1.4..1.6]
+    solution: |
+      $a = 2$
+      $b = 1,5$
+
+      *Toleranzintervall für $a$: $[1,9;\ 2,1]$*
+      *Toleranzintervall für $b$: $[1,4;\ 1,6]$*
+    topic: FA 6.3
+    suggested: [topic]

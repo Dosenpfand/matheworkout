@@ -1,0 +1,14 @@
+title: Steigung einer linearen Funktion
+text: Der Graph einer linearen Funktion $f$ verläuft durch die Punkte $A = (a \mid b)$ und $B = (5 \cdot a \mid -3 \cdot b)$ mit $a, b \in \mathbb{R} \setminus \{0\}$.
+items:
+  - prompt: |
+      Bestimmen Sie die Steigung $k$ der linearen Funktion $f$!
+
+      $k =$ ?
+    type: self_assessed
+    solution: |
+      $k = -\dfrac{b}{a}$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+    topic: FA 2.2
+    suggested: [topic]

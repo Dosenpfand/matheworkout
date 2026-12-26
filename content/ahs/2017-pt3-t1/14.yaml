@@ -1,0 +1,18 @@
+title: Ableitung
+text: Gegeben sind sechs Funktionsgleichungen mit einem Parameter $k$, wobei $k \in \mathbb{Z}$ und $k \neq 0$.
+items:
+  - prompt: |
+      Für welche der gegebenen Funktionsgleichungen gilt der Zusammenhang $f'(x) = k \cdot f(x)$ für alle $x \in \mathbb{R}$?
+      Kreuzen Sie die zutreffende Funktionsgleichung an!
+    type: choice
+    pick: 1
+    options:
+      - $f(x) = k$
+      - $f(x) = \dfrac{k}{x}$
+      - $f(x) = k \cdot x$
+      - $f(x) = x^k$
+      - $f(x) = e^{k \cdot x}$
+      - $f(x) = \sin(k \cdot x)$
+    correct: [5]
+    topic: AN 2.1
+    suggested: [topic]

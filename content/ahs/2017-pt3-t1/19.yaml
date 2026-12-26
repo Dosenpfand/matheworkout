@@ -1,0 +1,25 @@
+title: Statistische Darstellungen
+text: |
+  Bei einer meteorologischen Messstelle wurden die Tageshöchsttemperaturen für den Zeitraum von einem Monat in einem sehr heißen Sommer aufgezeichnet. Die Messwerte in Grad Celsius können dem nachstehenden Stängel-Blatt-Diagramm entnommen werden.
+
+  | | |
+  |:---:|:---|
+  | 1 | 9 |
+  | 2 | 2 2 3 3 3 |
+  | 2 | 5 6 6 6 6 7 7 7 7 7 7 7 |
+  | 3 | 1 1 1 2 3 3 3 4 4 4 |
+  | 3 | 8 |
+  | 4 | 0 0 |
+figures:
+  skala: {page: 23, box: [62, 394, 558, 516]}
+  loesung: {from: LO, page: 20, box: [62, 172, 558, 293]}
+items:
+  - prompt: |
+      Stellen Sie die aufgezeichneten Tageshöchsttemperaturen in einem Kastenschaubild (Boxplot) dar!
+
+      ![Leere Vorlage für ein Kastenschaubild: waagrechte Achse „Temperatur in °C“ von 14 bis 41 mit senkrechten Hilfslinien im Abstand 1.](fig:skala)
+    type: self_assessed
+    solution: |
+      ![Kastenschaubild: Der Kasten reicht von 26 bis 33, der senkrechte Strich im Kasten liegt bei 27. Die Linien links und rechts des Kastens enden bei 19 und 40.](fig:loesung)
+    topic: WS 1.2
+    suggested: [topic]

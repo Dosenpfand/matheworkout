@@ -1,0 +1,18 @@
+title: Radioaktiver Zerfall
+text: Der Wert $m(t)$ bezeichnet die nach $t$ Tagen vorhandene Menge eines radioaktiven Stoffes.
+items:
+  - prompt: |
+      Einer der nachstehend angeführten Ausdrücke beschreibt die relative Änderung der Menge des radioaktiven Stoffes innerhalb der ersten drei Tage.
+      Kreuzen Sie den zutreffenden Ausdruck an!
+    type: choice
+    pick: 1
+    options:
+      - $m(3) - m(0)$
+      - $\dfrac{m(3) - m(0)}{3}$
+      - $\dfrac{m(0)}{m(3)}$
+      - $\dfrac{m(3) - m(0)}{m(0)}$
+      - $\dfrac{m(3) - m(0)}{m(0) - m(3)}$
+      - $m'(3)$
+    correct: [4]
+    topic: AN 1.1
+    suggested: [topic]

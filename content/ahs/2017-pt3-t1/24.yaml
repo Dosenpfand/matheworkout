@@ -1,0 +1,26 @@
+title: Sicherheit eines Konfidenzintervalls
+text: |
+  Die Abfüllanlagen eines Betriebes müssen in bestimmten Zeitabständen überprüft und eventuell neu eingestellt werden.
+
+  Nach der Einstellung einer Abfüllanlage sind von $1\,000$ überprüften Packungen 30 nicht ordnungsgemäß befüllt. Für den unbekannten relativen Anteil $p$ der nicht ordnungsgemäß befüllten Packungen wird vom Betrieb das symmetrische Konfidenzintervall $[0,02;\ 0,04]$ angegeben.
+items:
+  - prompt: Ermitteln Sie unter Verwendung einer die Binomialverteilung approximierenden Normalverteilung die Sicherheit dieses Konfidenzintervalls!
+    type: number
+    sentence: __1__
+    correct: [0.93..0.94]
+    solution: |
+      Mögliche Vorgehensweise:
+      $n = 1\,000$, $h = \dfrac{30}{1\,000} = 0,03$
+      Intervallbreite des Konfidenzintervalls = 0,02
+
+      aus $z \cdot \sqrt{\dfrac{h \cdot (1 - h)}{n}} = 0,01$ folgt: $z \approx 1,85$ mit $\phi(1,85) \approx 0,9678$
+
+      $\Rightarrow \gamma = 2 \cdot \phi(1,85) - 1 \approx 0,9356$
+
+      Somit liegt die Sicherheit dieses Konfidenzintervalls bei ca. 93,56 %.
+
+      *Andere Schreibweisen der Lösung sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [93 %; 94 %]*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: WS 4.1
+    suggested: [topic]
