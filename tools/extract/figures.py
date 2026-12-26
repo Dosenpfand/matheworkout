@@ -10,6 +10,7 @@ A figure is `name: {page: 8, box: [x0, y0, x1, y1]}`, in the pixels of the
 ruler on the sheets; `from: LO` takes it from the solutions. The box may be
 generous: it is trimmed to what is drawn. Ink crossing its edge is reported.
 `trim: false` keeps the box as it is, for photos with pale edges.
+`hide: [[x0, y0, x1, y1]]` paints over text that reaches into the box.
 """
 
 import re
@@ -25,9 +26,12 @@ PAD = 4  # pixels; the trimming is only as exact as the 75 dpi image
 SCALE = 72 / VIEW_DPI
 
 
-def trim(booklet: Booklet, source: str, page: int, box: list[int]):
+def trim(booklet: Booklet, source: str, page: int, box: list[int], hide: list):
     path = next((booklet.work / "text").glob(f"{source}-page-*{page:02}.png"))
-    ink = Image.open(path).convert("L").crop(box).point(lambda v: 255 if v < 225 else 0)
+    image = Image.open(path).convert("L")
+    for area in hide:
+        image.paste(255, tuple(area))
+    ink = image.crop(box).point(lambda v: 255 if v < 225 else 0)
     found = ink.getbbox()
     if not found:
         raise ValueError("nothing drawn in this box")
@@ -122,9 +126,10 @@ def overlap_tiles(svg: str, sizes: dict[str, tuple[float, float]]) -> str:
 def crop(booklet: Booklet, task: str, name: str, spec: dict) -> str | None:
     source, page = spec.get("from", "AU"), spec["page"]
     label = f"{booklet.key} {task}-{name}"
+    hide = spec.get("hide", [])
     try:
         if spec.get("trim", True):
-            (x0, y0, x1, y1), cut = trim(booklet, source, page, spec["box"])
+            (x0, y0, x1, y1), cut = trim(booklet, source, page, spec["box"], hide)
         else:
             (x0, y0, x1, y1), cut = spec["box"], []
     except ValueError as e:
@@ -144,7 +149,13 @@ def crop(booklet: Booklet, task: str, name: str, spec: dict) -> str | None:
         "-paperw", width, "-paperh", height,
         booklet.pdf(source), out,
     )  # fmt: skip
-    out.write_text(close_seams(out.read_text()))
+    white = "".join(
+        f'<rect x="{hx0 * SCALE - left:g}" y="{hy0 * SCALE - top:g}"'
+        f' width="{(hx1 - hx0) * SCALE:g}" height="{(hy1 - hy0) * SCALE:g}" fill="white"/>\n'
+        for hx0, hy0, hx1, hy1 in hide
+    )
+    svg = close_seams(out.read_text())
+    out.write_text(svg.replace("</svg>", f"{white}</svg>"))
     return f"{label}: cut off at the {', '.join(cut)}?" if cut else None
 
 
