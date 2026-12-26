@@ -1,0 +1,57 @@
+title: Schiefer Turm von Pisa
+text: |
+  Der Schiefe Turm von Pisa zählt zu den bekanntesten Gebäuden der Welt.
+  Historisch nicht verbürgt sind Galileo Galileis (1564–1642) Fallversuche aus verschiedenen Höhen des Schiefen Turms von Pisa. Tatsache ist jedoch, dass Galilei die Gesetze des freien Falls erforscht hat. Die Fallzeit eines Körpers aus der Höhe $h_0$ ist bei Vernachlässigung des Luftwiderstandes (im Vakuum) unabhängig von seiner Form und seiner Masse.
+  Modellhaft kann die Höhe des fallenden Körpers in Abhängigkeit von der Zeit näherungsweise durch die Funktion $h$ mit der Gleichung $h(t) = h_0 - 5t^2$ beschrieben werden. Die Höhe $h(t)$ wird in Metern und die Zeit $t$ in Sekunden gemessen.
+figures:
+  graph: {page: 8, box: [192, 461, 428, 737]}
+items:
+  - id: a1
+    text: Ein Körper fällt im Vakuum aus einer Höhe $h_0 = 45$ m.
+    prompt: Berechnen Sie seine Geschwindigkeit in m/s zum Zeitpunkt $t_1$ des Aufpralls!
+    type: number
+    sentence: __1__ m/s
+    correct: [30 or -30]
+    solution: |
+      Zeit-Weg-Funktion $h(t) = 45 - 5t^2$
+      $0 = 45 - 5t^2$
+      $t_1 = 3$
+      Geschwindigkeitsfunktion $v(t) = h'(t) = -10t$
+      $v(3) = h'(3) = -30$
+      Der Betrag der Geschwindigkeit zum Zeitpunkt des Aufpralls beträgt 30 m/s.
+
+      *Die Einheit „m/s“ muss nicht angeführt sein; auch –30 m/s ist als korrekt zu werten.*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AN 1.3
+    suggested: [topic]
+  - id: a2
+    prompt: Begründen Sie, warum der Betrag der Geschwindigkeit dieses Körpers im Intervall $[0;\ t_1]$ monoton steigt!
+    type: self_assessed
+    solution: |
+      Die Geschwindigkeitsfunktion ist eine lineare Funktion, die im Intervall [0 s; 3 s] von $v(0) = h'(0) = 0$ ausgehend monoton fallend ist – daher wird der Betrag der Geschwindigkeit immer größer.
+
+      *oder:*
+
+      Die Bewegung ist gleichmäßig beschleunigt – das heißt, der Betrag der Geschwindigkeit ist monoton wachsend.
+    topic: AN 3.3
+    suggested: [topic]
+  - id: b1
+    text: In der unten stehenden Abbildung ist der Graph der Funktion $h$ für $h_0 = 45$ m dargestellt.
+    prompt: |
+      Bestimmen Sie die Steigung der Sekante $s$ durch die Punkte $A = (0 \mid 45)$ und $B = (3 \mid 0)$ und deuten Sie diesen Wert im Hinblick auf die Bewegung des Körpers!
+
+      ![Koordinatensystem mit Gitter, waagrecht t in s von 0 bis 8, senkrecht h(t) in m von 0 bis 55. Der Graph von h fällt vom Punkt A = (0|45) immer steiler werdend durch den Punkt P, der bei t = 1,5 in einer Höhe von etwa 34 liegt, bis zum Punkt B = (3|0). Die Sekante s verbindet A und B geradlinig, die Tangente t berührt den Graphen in P.](fig:graph)
+    type: self_assessed
+    solution: |
+      Die Steigung der Sekante beträgt –15.
+      Das bedeutet, dass der Betrag der Durchschnittsgeschwindigkeit bei der Bewegung des Körpers im Zeitraum von 0 Sekunden bis 3 Sekunden 15 m/s beträgt.
+    topic: AN 1.3
+    suggested: [topic]
+  - id: b2
+    prompt: Die Tangente $t$ im Punkt $P = (1,5 \mid h(1,5))$ ist parallel zur Sekante $s$. Interpretieren Sie diese Tatsache im Hinblick auf die Bewegung des Körpers!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretation:
+      Der Betrag der Momentangeschwindigkeit ist zum Zeitpunkt $t = 1,5$ gleich groß wie die Durchschnittsgeschwindigkeit des Körpers im Intervall [0 s; 3 s].
+    topic: AN 1.3
+    suggested: [topic]

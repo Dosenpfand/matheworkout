@@ -1,0 +1,77 @@
+title: Design-Center Linz
+text: |
+  Das Design-Center ist eines der modernen Wahrzeichen der Stadt Linz. Erbaut wurde es von Juli 1991 bis Ende Oktober 1993. Im Jänner 1994 wurde es als Veranstaltungs- und Messezentrum in Betrieb genommen.
+  Die Träger der Konstruktion lassen sich in guter Näherung durch Parabelbögen beschreiben. Die Spannweite der Bögen beträgt ungefähr 72 m, die maximale Höhe der Bögen liegt bei ca. 13 m. Die Grundfläche des Design-Centers ist ein Rechteck mit 200 m Länge und 72 m Breite.
+
+  ![Luftbild des Design-Centers: eine lange Halle mit rechteckigem Grundriss, deren Glasdach sich bogenförmig von einer Längsseite zur anderen spannt.](fig:luftbild)
+
+  *Bildquelle: http://www.linz.at/images/dc_druck.jpg [09.09.2015]*
+figures:
+  luftbild: {page: 6, box: [381, 140, 560, 342], trim: false}
+  front: {page: 6, box: [152, 416, 461, 551]}
+items:
+  - id: a1
+    text: |
+      Zur Modellierung der parabelförmigen Träger wurde, wie in der folgenden Grafik dargestellt, ein Koordinatensystem durch die Frontansicht des Design-Centers gelegt:
+
+      ![Frontansicht des Design-Centers mit Koordinatensystem ohne Skala. Die x-Achse verläuft entlang des Bodens, die senkrechte Achse durch die Mitte des Gebäudes. Der Graph von f ist eine nach unten offene Parabel entlang des Daches mit dem Scheitel auf der senkrechten Achse; sie schneidet die x-Achse links und rechts am Rand des Gebäudes.](fig:front)
+    prompt: Geben Sie eine Gleichung der Polynomfunktion zweiten Grades $f$ an, welche diese Parabel beschreibt!
+    type: self_assessed
+    solution: |
+      $f(x) = -\dfrac{13}{1\,296} \cdot x^2 + 13$
+
+      *oder:*
+
+      $f(x) \approx -0,01 \cdot x^2 + 13$
+
+      *Äquivalente Funktionsgleichungen sind ebenfalls als richtig zu werten.*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: FA 4.3
+    suggested: [topic]
+  - id: a2
+    prompt: Geben Sie an, was durch $200 \cdot 2 \cdot \displaystyle\int_0^{36} f(x)\,\mathrm{d}x$ in Bezug auf das Design-Center berechnet wird!
+    type: self_assessed
+    solution: Durch den angegebenen Term wird das (umbaute) Volumen des Design-Centers berechnet.
+    topic: AN 4.3
+    suggested: [topic]
+  - id: b1
+    text: |
+      Die Baukosten für das Design-Center betrugen zur Zeit der Baufertigstellung (1993) umgerechnet ca. € 66 Mio.
+      Der Baukostenindex ist ein Maß für die Entwicklung derjenigen Kosten, die Bauunternehmern bei der Ausführung von Bauleistungen durch Veränderungen der Kostengrundlagen (Material und Arbeit) entstehen. Er gibt z. B. an, wie stark die Kosten für Hochbauten pro Jahr steigen.
+    prompt: Berechnen Sie unter der Annahme, dass der Baukostenindex für Österreich 3,5 % pro Jahr beträgt, die Höhe der Baukosten für das Design-Center, wenn es erst 10 Jahre später gebaut worden wäre!
+    type: number
+    sentence: € __1__ Mio.
+    correct: [93..94]
+    solution: |
+      2003 würden die Baukosten für das Design-Center ca. € 93,1 Mio. betragen.
+
+      *Toleranzintervall: [€ 93 Mio.; € 94 Mio.]*
+    topic: FA 5.2
+    suggested: [topic]
+  - id: b2
+    text: |
+      Die nachstehende Tabelle gibt Auskunft über die Entwicklung des Baukostenindex der Gesamtbaukosten für den Wohnhaus- und Siedlungsbau im Zeitraum von fünf aufeinanderfolgenden Jahren.
+
+      | Jahr | Baukostenindex |
+      |:---:|:---:|
+      | 2010 | +3,2 % |
+      | 2011 | +2,3 % |
+      | 2012 | +2,1 % |
+      | 2013 | +1,9 % |
+      | 2014 | +1,1 % |
+
+      *Quelle: http://www.statistik.at/web_de/statistiken/wirtschaft/preise/baukostenindex/index.html [30.10.2015]*
+
+      Jemand interessiert sich für den durchschnittlichen Baukostenindex in diesen fünf Jahren. Zur Abschätzung führt er die folgende Rechnung aus:
+
+      $\dfrac{3,2 + 2,3 + 2,1 + 1,9 + 1,1}{5} = 2,12$
+    prompt: Die Vorgehensweise ist für die Berechnung des durchschnittlichen Baukostenindex allerdings nicht ganz korrekt. Geben Sie an, wie diese Berechnung korrekt zu erfolgen hätte!
+    type: self_assessed
+    solution: |
+      Korrekte Vorgehensweise:
+      $K \cdot 1,032 \cdot 1,023 \cdot 1,021 \cdot 1,019 \cdot 1,011 = K \cdot a^5 \Rightarrow$
+      $a = \sqrt[5]{1,032 \cdot 1,023 \cdot 1,021 \cdot 1,019 \cdot 1,011} \Rightarrow a \approx 1,02118$
+
+      *Die numerische Berechnung des Wertes muss nicht erfolgen.*
+    topic: AN 1.1
+    suggested: [topic]
