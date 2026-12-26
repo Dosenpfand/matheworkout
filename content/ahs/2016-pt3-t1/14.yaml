@@ -1,0 +1,20 @@
+title: Änderungsraten einer Polynomfunktion
+text: |
+  Gegeben ist der Graph einer Polynomfunktion $f$.
+
+  ![Graph von f im Koordinatensystem mit Gitter, x von −4 bis 11, senkrecht f(x) von −3 bis 6. Der Graph verläuft der Reihe nach durch die Punkte (−3|0), (−2|5,8), (−1,2|6,8), (0|5), (1|2,6), (2|0,7), (3|0), (4|0,7), (5|2,2), (6|3,7), (6,5|4), (7|3,6) und (8|0). Links von −3 und rechts von 8 liegt er unterhalb der x-Achse.](fig:graph)
+figures:
+  graph: {page: 18, box: [115, 172, 505, 436]}
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - Der Differenzialquotient an der Stelle $x = 6$ ist größer als der Differenzialquotient an der Stelle $x = -3$.
+      - Der Differenzialquotient an der Stelle $x = 1$ ist negativ.
+      - Der Differenzenquotient im Intervall $[-3;\ 0]$ ist 1.
+      - Die mittlere Änderungsrate ist in keinem Intervall gleich 0.
+      - Der Differenzenquotient im Intervall $[3;\ 6]$ ist positiv.
+    correct: [2, 5]
+    topic: AN 1.3
+    suggested: [topic]

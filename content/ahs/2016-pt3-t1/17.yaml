@@ -1,0 +1,21 @@
+title: Flächeninhalt
+text: |
+  Abgebildet ist ein Ausschnitt des Graphen der Polynomfunktion $f$ mit $f(x) = -\dfrac{x^3}{8} + 2 \cdot x$.
+  Die Fläche zwischen dem Graphen der Funktion $f$ und der $x$-Achse im Intervall $[-2;\ 2]$ ist grau markiert.
+
+  ![Graph von f, von links oben kommend durch die Punkte (−4|0), (−2|−3), (0|0), (2|3) und (4|0), danach nach rechts unten verlaufend. Grau markiert sind zwei Flächenstücke: zwischen −2 und 0 unterhalb der x-Achse und zwischen 0 und 2 oberhalb der x-Achse.](fig:graph)
+figures:
+  graph: {page: 21, box: [150, 200, 475, 522]}
+items:
+  - prompt: Berechnen Sie den Inhalt der grau markierten Fläche!
+    type: number
+    sentence: __1__
+    correct: [7]
+    solution: |
+      Mögliche Berechnung:
+      $2 \cdot \displaystyle\int_0^2 f(x)\,\mathrm{d}x = 7$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AN 4.3
+    suggested: [topic]

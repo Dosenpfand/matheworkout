@@ -1,0 +1,11 @@
+title: Mehrwertsteuer für Hörbücher
+text: Seit 2015 werden in Deutschland bestimmte Hörbücher statt mit 19 % Mehrwertsteuer (MWSt.) mit dem ermäßigten Mehrwertsteuersatz von 7 % belegt.
+items:
+  - prompt: Stellen Sie eine Formel auf, mit deren Hilfe für ein Hörbuch, das ursprünglich inklusive 19 % MWSt. € $x$ kostete, der ermäßigte Preis € $y$ inklusive 7 % MWSt. berechnet werden kann!
+    type: self_assessed
+    solution: |
+      $y = \dfrac{x}{1,19} \cdot 1,07$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 2.1
+    suggested: [topic]

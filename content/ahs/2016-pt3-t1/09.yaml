@@ -1,0 +1,16 @@
+title: Elektrischer Widerstand
+text: Der elektrische Widerstand $R$ eines zylinderförmigen Leiters mit dem Radius $r$ und der Länge $l$ kann mithilfe der Formel $R = \rho \cdot \dfrac{l}{r^2 \cdot \pi}$ berechnet werden. Der spezifische Widerstand $\rho$ ist eine vom Material und von der Temperatur des Leiters abhängige Größe.
+items:
+  - prompt: |
+      Nachstehend werden Zusammenhänge angeführt, die aus der Formel für den elektrischen Widerstand hergeleitet werden können.
+      Welche der nachstehend angeführten Gleichungen bestimmt/bestimmen eine lineare Funktion? Kreuzen Sie die zutreffende(n) Gleichung(en) an!
+    type: choice
+    options:
+      - $R(l) = \rho \cdot \dfrac{l}{r^2 \cdot \pi}$ mit $\rho, r$ konstant
+      - $l(R) = \dfrac{R}{\rho} \cdot r^2 \cdot \pi$ mit $\rho, r$ konstant
+      - $R(\rho) = \rho \cdot \dfrac{l}{r^2 \cdot \pi}$ mit $l, r$ konstant
+      - $R(r) = \rho \cdot \dfrac{l}{r^2 \cdot \pi}$ mit $\rho, l$ konstant
+      - $l(r) = \dfrac{R}{\rho} \cdot r^2 \cdot \pi$ mit $R, \rho$ konstant
+    correct: [1, 2, 3]
+    topic: FA 1.2
+    suggested: [topic]

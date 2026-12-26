@@ -1,0 +1,20 @@
+title: Schnittpunkt
+text: |
+  Die Funktion $E$ gibt den Erlös $E(x)$ und die Funktion $K$ die Kosten $K(x)$ jeweils in Euro bezogen auf die Produktionsmenge $x$ an. Die Produktionsmenge $x$ wird in Mengeneinheiten (ME) angegeben.
+  Im folgenden Koordinatensystem sind die Graphen beider Funktionen dargestellt:
+
+  ![Koordinatensystem ohne Skalen, waagrecht x in ME, senkrecht E(x), K(x) in Euro. Der Graph von E ist eine steigende Gerade durch den Ursprung. Der Graph von K ist eine flacher steigende Gerade, die die senkrechte Achse oberhalb des Ursprungs schneidet. Die beiden Geraden schneiden einander im Punkt S.](fig:graphen)
+figures:
+  graphen: {page: 11, box: [165, 191, 455, 417]}
+items:
+  - prompt: Interpretieren Sie die beiden Koordinaten des Schnittpunkts $S$ der beiden Funktionsgraphen im gegebenen Zusammenhang!
+    type: self_assessed
+    solution: |
+      Mögliche Interpretationen:
+      Die erste Koordinate des Schnittpunkts gibt diejenige Produktionsmenge an, bei der kostendeckend produziert wird (d. h., bei der Erlös und Kosten gleich hoch sind), die zweite Koordinate gibt dabei den zugehörigen Erlös bzw. die zugehörigen Kosten an.
+
+      *oder:*
+
+      Die erste Koordinate des Schnittpunkts gibt diejenige Produktionsmenge an, bei der weder Gewinn noch Verlust gemacht wird, die zweite Koordinate gibt dabei den zugehörigen Erlös bzw. die zugehörigen Kosten an.
+    topic: FA 1.6
+    suggested: [topic]

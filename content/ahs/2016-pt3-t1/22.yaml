@@ -1,0 +1,15 @@
+title: Weiche und harte Eier
+text: Beim Frühstücksbuffet eines Hotels befinden sich in einem Körbchen zehn äußerlich nicht unterscheidbare Eier. Bei der Vorbereitung wurde versehentlich ein hart gekochtes Ei zu neun weich gekochten Eiern gelegt.
+items:
+  - prompt: |
+      Eine Dame entnimmt aus dem noch vollen Körbchen ein Ei, das sie zufällig auswählt.
+      Geben Sie die Wahrscheinlichkeit an, dass der nächste Gast bei zufälliger Wahl eines Eies das harte Ei entnimmt!
+    type: number
+    sentence: __1__
+    correct: [0.1]
+    solution: |
+      $\dfrac{1}{10}$
+
+      *Andere Schreibweisen des Ergebnisses (in Prozent oder Dezimalschreibweise) sind ebenfalls als richtig zu werten.*
+    topic: WS 2.3
+    suggested: [topic]

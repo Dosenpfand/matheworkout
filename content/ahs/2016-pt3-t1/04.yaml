@@ -1,0 +1,31 @@
+title: Trapez
+text: |
+  Von einem Trapez $ABCD$ sind die Koordinaten der Eckpunkte gegeben:
+
+  $A = (2 \mid -6)$
+  $B = (10 \mid -2)$
+  $C = (9 \mid 2)$
+  $D = (3 \mid y)$
+
+  Die Seiten $a = AB$ und $c = CD$ sind zueinander parallel.
+
+  ![Skizze eines Trapezes ohne Koordinatensystem: unten die waagrechte Seite a von A nach B, rechts die Seite b von B nach C, oben die kürzere, zu a parallele Seite c zwischen C und D, links die Seite d zwischen D und A.](fig:trapez)
+figures:
+  trapez: {page: 8, box: [200, 290, 425, 425]}
+items:
+  - prompt: Geben Sie den Wert der Koordinate $y$ des Punkts $D$ an!
+    type: number
+    sentence: $y =$ __1__
+    correct: [-1]
+    solution: |
+      Mögliche Berechnung:
+      $\overrightarrow{AB} \parallel \overrightarrow{CD} \Rightarrow \overrightarrow{AB} = t \cdot \overrightarrow{CD} \Leftrightarrow \begin{pmatrix} 8 \\ 4 \end{pmatrix} = t \cdot \begin{pmatrix} -6 \\ y - 2 \end{pmatrix}$
+      $8 = -6 \cdot t \Rightarrow t = -\dfrac{4}{3}$
+
+      somit:
+
+      $4 = -\dfrac{4}{3} \cdot (y - 2) \Rightarrow y = -1$
+
+      *Die Aufgabe ist auch dann als richtig gelöst zu werten, wenn bei korrektem Ansatz das Ergebnis aufgrund eines Rechenfehlers nicht richtig ist.*
+    topic: AG 3.3
+    suggested: [topic]

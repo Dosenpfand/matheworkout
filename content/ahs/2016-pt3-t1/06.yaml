@@ -1,0 +1,20 @@
+title: Rhombus (Raute)
+text: |
+  In einem Rhombus mit der Seite $a$ halbieren die Diagonalen $e = AC$ und $f = BD$ einander. Die Diagonale $e$ halbiert den Winkel $\alpha = \measuredangle DAB$ und die Diagonale $f$ halbiert den Winkel $\beta = \measuredangle ABC$.
+
+  ![Rhombus ABCD mit der waagrechten Seite a von A nach B, D liegt rechts oberhalb von A, C rechts oberhalb von B. Die Diagonalen e von A nach C und f von B nach D sind eingezeichnet, an ihrem Schnittpunkt ist ein rechter Winkel markiert. Bei A ist der spitze Innenwinkel α, bei B der stumpfe Innenwinkel β grau markiert.](fig:rhombus)
+figures:
+  rhombus: {page: 10, box: [140, 180, 475, 360]}
+items:
+  - prompt: |
+      Gegeben sind die Seitenlänge $a$ und der Winkel $\beta$.
+      Geben Sie eine Formel an, mit der $f$ mithilfe von $a$ und $\beta$ berechnet werden kann!
+
+      $f =$ ?
+    type: self_assessed
+    solution: |
+      $f = 2 \cdot a \cdot \cos\left(\dfrac{\beta}{2}\right)$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 4.1
+    suggested: [topic]

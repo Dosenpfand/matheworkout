@@ -1,0 +1,15 @@
+title: Ableitungs- und Stammfunktion
+text: Es sei $f$ eine Polynomfunktion und $F$ eine ihrer Stammfunktionen.
+items:
+  - prompt: Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - "Eine Funktion $F$ heißt Stammfunktion der Funktion $f$, wenn gilt: $f(x) = F(x) + c$ ($c \\in \\mathbb{R}$)."
+      - "Eine Funktion $f'$ heißt Ableitungsfunktion von $f$, wenn gilt: $\\displaystyle\\int f(x)\\,\\mathrm{d}x = f'(x)$."
+      - Wenn die Funktion $f$ an der Stelle $x_0$ definiert ist, gibt $f'(x_0)$ die Steigung der Tangente an den Graphen von $f$ an dieser Stelle an.
+      - Die Funktion $f$ hat unendlich viele Stammfunktionen, die sich nur durch eine additive Konstante unterscheiden.
+      - Wenn man die Stammfunktion $F$ einmal integriert, dann erhält man die Funktion $f$.
+    correct: [3, 4]
+    topic: AN 3.1
+    suggested: [topic]

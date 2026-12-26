@@ -1,0 +1,26 @@
+title: Teilungspunkt
+text: |
+  Die gegebene Strecke $AB$:
+
+  ![Waagrechte Strecke mit den Endpunkten A (links) und B (rechts).](fig:strecke)
+
+  wird innen durch den Punkt $T$ im Verhältnis $3 : 2$ geteilt.
+figures:
+  strecke: {page: 7, box: [190, 143, 312, 170], hide: [[188, 140, 197, 158], [304, 140, 314, 172]]}
+items:
+  - prompt: |
+      Stellen Sie eine Formel für die Berechnung des Punkts $T$ auf!
+
+      $T =$ ?
+    type: self_assessed
+    solution: |
+      Mögliche Formeln:
+      $T = A + \dfrac{3}{5} \cdot \overrightarrow{AB}$
+
+      *oder:*
+
+      $T = \dfrac{2}{5} \cdot A + \dfrac{3}{5} \cdot B$
+
+      *Äquivalente Formeln sind als richtig zu werten.*
+    topic: AG 3.3
+    suggested: [topic]

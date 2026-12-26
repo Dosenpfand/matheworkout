@@ -1,0 +1,18 @@
+title: Blutgruppe
+text: |
+  In Europa beträgt die Wahrscheinlichkeit, mit Blutgruppe B geboren zu werden, ca. 0,14. Für eine Untersuchung wurden $n$ in Europa geborene Personen zufällig ausgewählt. Die Zufallsvariable $X$ beschreibt die Anzahl der Personen mit Blutgruppe B. Die Verteilung von $X$ kann durch eine Normalverteilung approximiert werden, deren Dichtefunktion in der nachstehenden Abbildung dargestellt ist.
+
+  ![Glockenförmiger Graph der Dichtefunktion φ, waagrecht x, beschriftet von 32 bis 80 in Viererschritten, senkrecht φ(x) von 0 bis 0,06. Der Graph verläuft durch die Punkte (40|0,004), (44|0,013), (48|0,03), (52|0,049), (56|0,058), (60|0,049), (64|0,03), (68|0,013) und (72|0,004).](fig:dichte)
+figures:
+  dichte: {page: 28, box: [105, 228, 530, 432]}
+items:
+  - prompt: Schätzen Sie anhand der obigen Abbildung den Stichprobenumfang $n$ dieser Untersuchung!
+    type: number
+    sentence: $n \approx$ __1__
+    correct: [385..415]
+    solution: |
+      $n \approx 400$
+
+      *Toleranzintervall: $[385;\ 415]$*
+    topic: WS 3.4
+    suggested: [topic]

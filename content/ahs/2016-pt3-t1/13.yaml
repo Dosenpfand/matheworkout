@@ -1,0 +1,18 @@
+title: Fertilität
+text: |
+  Auf der Website der Statistik Austria findet man unter dem Begriff *Fertilität* (Fruchtbarkeit) folgende Information:
+
+  „Die Gesamtfertilitätsrate lag 2014 bei 1,46 Kindern je Frau, d. h., dass bei zukünftiger Konstanz der altersspezifischen Fertilitätsraten eine heute 15-jährige Frau in Österreich bis zu ihrem 50. Geburtstag statistisch gesehen 1,46 Kinder zur Welt bringen wird. Dieser Mittelwert liegt damit deutlich unter dem „Bestanderhaltungsniveau“ von etwa 2 Kindern pro Frau.“
+
+  *Quelle: http://www.statistik.at/web_de/statistiken/menschen_und_gesellschaft/bevoelkerung/demographische_indikatoren/index.html [23.02.2016].*
+items:
+  - prompt: Berechnen Sie, um welchen Prozentsatz die für das Jahr 2014 gültige Gesamtfertilitätsrate von 1,46 Kindern je Frau ansteigen müsste, um das „Bestanderhaltungsniveau“ zu erreichen!
+    type: number
+    sentence: "prozentuelle Zunahme: __1__ %"
+    correct: [36..37]
+    solution: |
+      prozentuelle Zunahme: $\approx 36,99\ \%$
+
+      *Toleranzintervall: [36 %; 37 %]*
+    topic: AN 1.1
+    suggested: [topic]

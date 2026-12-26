@@ -1,0 +1,19 @@
+title: Zufallsexperiment
+text: |
+  Bei einem Zufallsexperiment, das 25-mal wiederholt wird, gibt es die Ausgänge „günstig“ und „ungünstig“. Die Zufallsvariable $X$ beschreibt, wie oft dabei das Ergebnis „günstig“ eingetreten ist.
+  $X$ ist binomialverteilt mit dem Erwartungswert 10.
+items:
+  - prompt: |
+      Zwei der nachstehenden Aussagen lassen sich aus diesen Informationen ableiten.
+      Kreuzen Sie die beiden zutreffenden Aussagen an!
+    type: choice
+    pick: 2
+    options:
+      - $P(X = 25) = 10$
+      - Wenn man das Zufallsexperiment 25-mal durchführt, werden mit Sicherheit genau 10 Ergebnisse „günstig“ sein.
+      - Die Wahrscheinlichkeit, dass ein einzelnes Zufallsexperiment „günstig“ ausgeht, ist 40 %.
+      - Wenn man das Zufallsexperiment 50-mal durchführt, dann ist der Erwartungswert für die Anzahl der „günstigen“ Ergebnisse 20.
+      - $P(X > 10) > P(X > 8)$
+    correct: [3, 4]
+    topic: WS 3.2
+    suggested: [topic]

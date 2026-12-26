@@ -1,0 +1,10 @@
+title: Quadratische Gleichung
+text: Gegeben ist die Gleichung $a \cdot x^2 + 10 \cdot x + 25 = 0$ mit $a \in \mathbb{R}$, $a \neq 0$.
+items:
+  - prompt: Bestimmen Sie jene(n) Wert(e) von $a$, für welche(n) die Gleichung genau eine reelle Lösung hat!
+    type: number
+    sentence: $a =$ __1__
+    correct: [1]
+    solution: $a = 1$
+    topic: AG 2.3
+    suggested: [topic]

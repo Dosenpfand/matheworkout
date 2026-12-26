@@ -1,0 +1,12 @@
+title: Tachograph
+text: |
+  Mithilfe eines Tachographen kann die Geschwindigkeit eines Fahrzeugs in Abhängigkeit von der Zeit aufgezeichnet werden. Es sei $v(t)$ die Geschwindigkeit zum Zeitpunkt $t$.
+  Die Zeit wird in Stunden (h) angegeben, die Geschwindigkeit in Kilometern pro Stunde (km/h).
+
+  Ein Fahrzeug startet zum Zeitpunkt $t = 0$.
+items:
+  - prompt: Geben Sie die Bedeutung der Gleichung $\displaystyle\int_0^{0,5} v(t)\,\mathrm{d}t = 40$ unter Verwendung der korrekten Einheiten im gegebenen Kontext an!
+    type: self_assessed
+    solution: Diese Gleichung sagt aus, dass das Fahrzeug in der ersten halben Stunde (bzw. im Zeitintervall [0 h; 0,5 h]) 40 km zurückgelegt hat.
+    topic: AN 4.3
+    suggested: [topic]

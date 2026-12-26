@@ -1,0 +1,23 @@
+title: Eigenschaften der zweiten Ableitung
+text: Gegeben sind die Graphen von fünf reellen Funktionen.
+figures:
+  a: {page: 20, box: [183, 249, 370, 362]}
+  b: {page: 20, box: [183, 365, 370, 477]}
+  c: {page: 20, box: [183, 480, 370, 592]}
+  d: {page: 20, box: [183, 594, 370, 707]}
+  e: {page: 20, box: [183, 710, 370, 822]}
+items:
+  - prompt: |
+      Für welche der angegebenen Funktionen gilt $f''(x) > 0$ im Intervall $[-1;\ 1]$?
+      Kreuzen Sie die beiden zutreffenden Graphen an!
+    type: choice
+    pick: 2
+    options:
+      - "![Graph von f durch die Punkte (−2|0), (−1,1|1,5), (0|0), (1,1|−1,5) und (2|0).](fig:a)"
+      - "![Graph von f durch die Punkte (−1,7|2,8), (−1|1,3), (0|0,5), (1|1,3) und (1,7|2,8).](fig:b)"
+      - "![Graph von f durch die Punkte (−3,4|−1,7), (−2|−0,7), (−1|−0,5), (0|−0,7), (1|−1,3) und (1,9|−2,2).](fig:c)"
+      - "![Graph von f durch die Punkte (−3|1,2), (−1|1,2), (0|1,2), (1|1,2) und (3|1,2).](fig:d)"
+      - "![Graph von f durch die Punkte (−1,5|2,9), (−1|2), (0|1), (1|0,5), (2|0,25) und (3|0,1).](fig:e)"
+    correct: [2, 5]
+    topic: AN 3.3
+    suggested: [topic]

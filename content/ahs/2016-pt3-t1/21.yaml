@@ -1,0 +1,18 @@
+title: Online-Glücksspiel
+text: Ein Mann spielt über einen längeren Zeitraum regelmäßig dasselbe Online-Glücksspiel mit konstanter Gewinnwahrscheinlichkeit. Von 768 Spielen gewinnt er 162.
+items:
+  - prompt: |
+      Mit welcher ungefähren Wahrscheinlichkeit wird er das nächste Spiel gewinnen?
+      Kreuzen Sie den zutreffenden Schätzwert für diese Wahrscheinlichkeit an!
+    type: choice
+    pick: 1
+    options:
+      - 0,162 %
+      - 4,74 %
+      - 16,2 %
+      - 21,1 %
+      - 7,68 %
+      - 76,6 %
+    correct: [4]
+    topic: WS 2.2
+    suggested: [topic]

@@ -1,0 +1,8 @@
+title: Münzwurf
+text: Bei einem Zufallsversuch wird eine Münze, die auf einer Seite eine Zahl und auf der anderen Seite ein Wappen zeigt, zweimal geworfen.
+items:
+  - prompt: Geben Sie alle möglichen Ausfälle (Ausgänge) dieses Zufallsversuchs an! *Wappen* kann dabei mit $W$, *Zahl* mit $Z$ abgekürzt werden.
+    type: self_assessed
+    solution: "mögliche Ausfälle (Ausgänge): $\\{(W, W), (W, Z), (Z, W), (Z, Z)\\}$"
+    topic: WS 2.1
+    suggested: [topic]

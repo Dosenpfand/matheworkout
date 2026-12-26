@@ -1,0 +1,13 @@
+title: Wachstum einer Population
+text: Die Größe einer Population wird in Abhängigkeit von der Zeit mithilfe der Funktion $N$ mit $N(t) = N_0 \cdot e^{0,1188 \cdot t}$ beschrieben, wobei die Zeit $t$ in Stunden angegeben wird. Dabei bezeichnet $N_0$ die Größe der Population zum Zeitpunkt $t = 0$ und $N(t)$ die Größe der Population zum Zeitpunkt $t \geq 0$.
+items:
+  - prompt: Bestimmen Sie denjenigen Prozentsatz $p$, um den die Population pro Stunde wächst!
+    type: number
+    sentence: $p \approx$ __1__ %
+    correct: [12..13]
+    solution: |
+      $p \approx 12,6\ \%$
+
+      *Toleranzintervall: [12 %; 13 %]*
+    topic: FA 5.3
+    suggested: [topic]

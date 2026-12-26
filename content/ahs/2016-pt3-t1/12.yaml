@@ -1,0 +1,14 @@
+title: Winkelfunktionen
+text: Gegeben sind die Funktionen $f$ und $g$ mit $f(x) = -\sin(x)$ bzw. $g(x) = \cos(x)$.
+items:
+  - prompt: Geben Sie an, um welchen Wert $b \in [0;\ 2\pi]$ der Graph von $f$ verschoben werden muss, um den Graphen von $g$ zu erhalten, sodass $-\sin(x + b) = \cos(x)$ gilt!
+    type: number
+    sentence: $b =$ __1__
+    correct: [4.7..4.8]
+    solution: |
+      $b = \dfrac{3 \cdot \pi}{2}$
+
+      *Andere Schreibweisen des Ergebnisses sind ebenfalls als richtig zu werten.*
+      *Toleranzintervall: [4,7 rad; 4,8 rad]*
+    topic: FA 6.5
+    suggested: [topic]

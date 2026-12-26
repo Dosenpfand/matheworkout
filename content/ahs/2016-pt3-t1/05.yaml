@@ -1,0 +1,17 @@
+title: Parallele Gerade
+text: |
+  Gegeben ist die Gerade $g\colon X = \begin{pmatrix} 1 \\ -2 \end{pmatrix} + s \cdot \begin{pmatrix} 2 \\ 3 \end{pmatrix}$.
+
+  Die Gerade $h$ verläuft parallel zu $g$ durch den Koordinatenursprung.
+items:
+  - prompt: |
+      Geben Sie die Gleichung der Geraden $h$ in der Form $a \cdot x + b \cdot y = c$ mit $a, b, c \in \mathbb{R}$ an!
+
+      $h\colon$ ?
+    type: self_assessed
+    solution: |
+      $h\colon 3 \cdot x - 2 \cdot y = 0$
+
+      *Äquivalente Gleichungen sind als richtig zu werten.*
+    topic: AG 3.4
+    suggested: [topic]
