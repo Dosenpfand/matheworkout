@@ -1,5 +1,6 @@
 //! What every page needs besides its own data: the signed-in user and a
 //! one-time message.
+use chrono::Datelike;
 use loco_rs::{auth::session::Session, prelude::*};
 use serde_json::{json, Value};
 
@@ -50,7 +51,7 @@ pub fn flash(session: Session, level: &str, text: &str) -> Result<Session> {
     session.insert(FLASH_KEY, &json!({ "level": level, "text": text }))
 }
 
-/// Renders `template` with `data` plus `user` and `flash`, and uses up the flash.
+/// Renders `template` with `data` plus `user`, `flash` and `season`, and uses up the flash.
 ///
 /// # Errors
 /// When the template fails to render.
@@ -63,6 +64,7 @@ pub fn page(
 ) -> Result<Response> {
     data["user"] = user.map_or(Value::Null, user_json);
     data["flash"] = session.get(FLASH_KEY).unwrap_or(Value::Null);
+    data["season"] = json!(season(today()));
     let body = format::render().view(v, template, data)?;
     Ok((session.remove(FLASH_KEY), body).into_response())
 }
@@ -79,6 +81,16 @@ pub fn today() -> Date {
     // The server runs in UTC; around midnight an hour or two make no difference
     // for a suggested date.
     chrono::Utc::now().date_naive()
+}
+
+/// The decoration of the site: `pride` in June, `winter` from 15 December to 15 January.
+#[must_use]
+pub fn season(date: Date) -> Option<&'static str> {
+    match (date.month(), date.day()) {
+        (6, _) => Some("pride"),
+        (12, 15..) | (1, ..=15) => Some("winter"),
+        _ => None,
+    }
 }
 
 /// Rows for `assignments/list.html`.
@@ -106,4 +118,24 @@ pub fn assignment_rows(assignments: &[assignments::Listed]) -> Value {
 #[must_use]
 pub fn encode(text: &str) -> String {
     percent_encoding::utf8_percent_encode(text, percent_encoding::NON_ALPHANUMERIC).to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn seasons_start_and_end_on_their_days() {
+        let on = |month, day| season(Date::from_ymd_opt(2027, month, day).unwrap());
+        assert_eq!(on(5, 31), None);
+        assert_eq!(on(6, 1), Some("pride"));
+        assert_eq!(on(6, 30), Some("pride"));
+        assert_eq!(on(7, 1), None);
+        assert_eq!(on(12, 14), None);
+        assert_eq!(on(12, 15), Some("winter"));
+        assert_eq!(on(12, 31), Some("winter"));
+        assert_eq!(on(1, 1), Some("winter"));
+        assert_eq!(on(1, 15), Some("winter"));
+        assert_eq!(on(1, 16), None);
+    }
 }

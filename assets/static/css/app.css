@@ -60,6 +60,8 @@ a { text-underline-offset: .15em; text-decoration-thickness: .06em; }
 .site-footer a { color: var(--bs-secondary-color); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 
+.logo { display: block; width: min(100%, 17rem); height: auto; margin: 0 auto 1.75rem; }
+
 /* A white sheet on the grey ground */
 .panel { background: #fff; border: 1px solid var(--bs-border-color); border-radius: .75rem; padding: clamp(1rem, 3vw, 1.75rem); }
 .panel > :last-child { margin-bottom: 0; }
@@ -363,6 +365,24 @@ div.reading-width { max-width: 48.5rem; }
 .duel-round summary { cursor: pointer; }
 .duel-marks { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .4rem; }
 @media (max-width: 575.98px) { .duel-player .avatar { display: none; } }
+
+/* Seasons, see `season` in layout.rs */
+@media screen {
+  [data-season=pride] .site-header { border-bottom: 0; }
+  [data-season=pride] :is(.site-header, .site-footer)::before { content: ""; position: absolute; inset: auto 0 0; height: .3rem; background: linear-gradient(90deg, #e50000 0 16.67%, #ff8d00 0 33.33%, #ffee00 0 50%, #028121 0 66.67%, #004cff 0 83.33%, #770088 0); }
+  [data-season=pride] .site-footer { position: relative; }
+
+  /* Snow lies on the lower edge of the header. */
+  [data-season=winter] .site-header { z-index: 2; border-bottom-color: transparent; }
+  [data-season=winter] .site-header::after { content: ""; position: absolute; inset: 100% 0 auto; height: 14px; margin-top: -1px; background: url("/static/img/snow-edge.svg") repeat-x; pointer-events: none; }
+  /* It falls only where nobody is solving tasks. The layer is one tile taller than its place and moves down by one tile. */
+  [data-season=winter] .hero { position: relative; overflow: clip; }
+  [data-season=winter] .hero > .container { position: relative; }
+  [data-season=winter] .hero::before, [data-season=winter] body:has(main.form-width)::before { content: ""; position: absolute; inset: -320px 0 0; background: url("/static/img/snow.svg"); pointer-events: none; animation: snowfall 24s linear infinite; }
+  [data-season=winter] body:has(main.form-width)::before { position: fixed; z-index: -1; }
+}
+@keyframes snowfall { to { transform: translateY(320px); } }
+@media (prefers-reduced-motion: reduce) { [data-season=winter] :is(.hero, body)::before { animation: none !important; } }
 
 .print-name { display: none; }
 .print-task { margin-bottom: 3rem; }

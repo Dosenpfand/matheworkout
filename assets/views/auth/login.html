@@ -3,6 +3,7 @@
 {% block width %}container form-width{% endblock width %}
 {% block content %}
 <div class="panel">
+<img class="logo" src="/static/logo{% if season %}-{{ season }}{% endif %}.svg" alt="">
 <h1 class="mb-4">Anmelden</h1>
 {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
 <form class="auth-form" method="post" action="/login">
