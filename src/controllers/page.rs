@@ -4,7 +4,7 @@ use loco_rs::{
 };
 use serde_json::{json, Value};
 
-use super::class_exams;
+use super::{class_exams, duels};
 use crate::{
     models::{
         answers, assignments, exams,
@@ -123,6 +123,7 @@ async fn index(
         data["ahs"] = count("ahs");
         data["bhs"] = count("bhs");
         data["achievements"] = json!(shown);
+        data["duel"] = duels::example();
         data["more_achievements"] = more.iter().map(|a| a.name).collect();
         return page(&v, session, None, "home/index.html", data);
     };

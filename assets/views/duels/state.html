@@ -3,7 +3,7 @@
 {# So that a tab in the background tells what happened. #}
 {% if fragment %}<title>{% if duel.phase == "ready" and duel.challenger %}{{ other.name }} ist da!{% elif duel.phase == "countdown" %}Es geht los!{% elif duel.phase == "question" %}Frage {{ duel.round.position }}{% else %}Duell{% endif %} – matheworkout</title>{% endif %}
 <div id="duel" class="duel">
-{% include "duels/players.html" %}
+{% if duel.phase != "finished" %}{% include "duels/players.html" %}{% endif %}
 {% if duel.phase == "invited" %}
 <section class="panel">
   <h1 class="h2">Schick diesen Link weiter</h1>
@@ -45,24 +45,32 @@
   {% endif %}
 </article>
 {% elif duel.phase == "finished" %}
-<section class="panel text-center" tabindex="-1" data-result="{% if duel.ending == "won" %}correct{% else %}done{% endif %}">
+<section class="board duel-result" tabindex="-1" data-result="{% if duel.ending == "won" %}correct{% else %}done{% endif %}">
   <h1>{% if duel.ending == "won" %}Gewonnen!{% elif duel.ending == "lost" %}{{ other.name }} hat gewonnen.{% else %}Unentschieden!{% endif %}</h1>
-  <p class="mb-0">{% if duel.gave_up is not none %}{% if duel.gave_up %}Du hast aufgegeben.{% else %}{{ other.name }} hat aufgegeben.{% endif %}{% else %}{{ me.points }} : {{ other.points }} Punkte{% endif %}</p>
+  {% if duel.gave_up is not none %}<p>{% if duel.gave_up %}Du hast aufgegeben.{% else %}{{ other.name }} hat aufgegeben.{% endif %}</p>{% endif %}
+  {% include "duels/score.html" %}
 </section>
-{% for round in duel.rounds %}{% set question = round.question %}{% set solution = round.solution %}{% set given = round.given %}{% set name = "q" ~ round.position %}
-<details class="panel duel-round">
-  <summary><span class="fw-semibold">{{ round.position }}. {{ round.title }}</span>
-    <span class="duel-marks"><span><span class="status {% if round.mine.correct %}is-right" aria-label="richtig">✓{% else %}is-wrong" aria-label="falsch">✕{% endif %}</span> Du {{ round.mine.points }}</span><span><span class="status {% if round.theirs.correct %}is-right" aria-label="richtig">✓{% else %}is-wrong" aria-label="falsch">✕{% endif %}</span> {{ other.name }} {{ round.theirs.points }}</span></span></summary>
-  <div class="exam-text mt-3">
-    {% include "duels/question.html" %}
-    {% include "items/fields.html" %}
-    {% if solution.text %}<div class="solution"><strong>Lösung</strong>{{ solution.text | safe }}</div>{% endif %}
-    <p class="mt-3"><a href="{{ round.url }}">Aufgabe öffnen</a> <span class="text-body-secondary">{{ round.exam }}</span></p>
-  </div>
-</details>
-{% endfor %}
+{% include "duels/players.html" %}
+{% if duel.rounds | length > 0 %}
+<section class="panel duel-rounds">
+  <h2>Frage für Frage</h2>
+  <div class="duel-compare duel-names" aria-hidden="true"><span>Du</span><span>{{ other.name }}</span></div>
+  {% for round in duel.rounds %}{% set question = round.question %}{% set solution = round.solution %}{% set given = round.given %}{% set name = "q" ~ round.position %}
+  <details>
+    <summary><span class="duel-round-title">{{ round.position }}. {{ round.title }}</span>
+      {% include "duels/compare.html" %}</summary>
+    <div class="exam-text">
+      {% include "duels/question.html" %}
+      {% include "items/fields.html" %}
+      {% if solution.text %}<div class="solution"><strong>Lösung</strong>{{ solution.text | safe }}</div>{% endif %}
+      <p class="mt-3"><a href="{{ round.url }}">Aufgabe öffnen</a> <span class="text-body-secondary">{{ round.exam }}</span></p>
+    </div>
+  </details>
+  {% endfor %}
+</section>
+{% endif %}
 {% endif %}
 {% if duel.phase != "finished" %}
 <form class="mt-4 text-end" method="post" action="/duels/{{ duel.id }}/give-up" data-confirm="{% if duel.phase == "invited" or duel.phase == "ready" %}Das Duell absagen?{% else %}Aufgeben? Dann gewinnt {{ other.name }}.{% endif %}"><button class="btn btn-outline-danger btn-sm">{% if duel.phase == "invited" or duel.phase == "ready" %}Absagen{% else %}Aufgeben{% endif %}</button></form>
-{% else %}<p class="mt-4"><a href="/duels">Alle Duelle</a></p>{% endif %}
+{% endif %}
 </div>

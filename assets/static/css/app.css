@@ -362,8 +362,48 @@ div.reading-width { max-width: 48.5rem; }
 .duel [data-result] + h1 { margin-top: 1.25rem; }
 .duel-countdown { font-size: 6rem; font-weight: 700; line-height: 1.1; color: var(--brand); font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { [data-share].btn-primary { order: -1; flex: 1 0 100%; padding-block: .7rem; } }
-.duel-round summary { cursor: pointer; }
-.duel-marks { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .4rem; }
+
+/* The result of a duel: the score in chalk, then every question. */
+.duel-result { container-type: inline-size; padding: clamp(1.25rem, 4vw, 2.25rem) clamp(.75rem, 3vw, 2rem); border: .7rem solid #b98d5b; border-radius: .9rem; text-align: center; }
+.duel-result h1 { margin: 0; font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.75rem); }
+.duel-result h1 + p { margin: .25rem 0 0; }
+.duel-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 2rem; }
+.duel-side { display: grid; justify-items: center; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.duel-side .avatar { width: 5.5rem; height: 5.5rem; margin-bottom: .75rem; font-size: 1.9rem; }
+.duel-side.is-winner .avatar { box-shadow: 0 0 0 .2rem #1d4a3a, 0 0 0 .45rem #ffd25e; }
+.duel-side > span:last-child { font-size: .95rem; color: #c9d8cf; }
+.duel-total { margin: 0; font: 700 clamp(3.5rem, 13cqi, 5.25rem)/1 Caveat, cursive; white-space: nowrap; }
+.duel-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-block: 1.25rem; }
+.duel-next > p { flex: 1 0 100%; margin: 0; text-align: center; font-weight: 600; }
+.duel-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.duel-names { font-size: .9rem; font-weight: 600; color: var(--brand); }
+.duel-names > :last-child { text-align: right; color: #24457e; }
+.duel-half { display: flex; align-items: center; gap: .5rem; }
+.duel-half.is-other { flex-direction: row-reverse; }
+.duel-gained { flex: 0 0 2rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Both bars grow from the middle. */
+.duel-bar { flex: 1; display: flex; justify-content: flex-end; height: .75rem; border-radius: 1rem 0 0 1rem; overflow: hidden; background: #e3eae6; }
+.duel-bar i { background: var(--brand); border-radius: inherit; }
+.is-other .duel-bar { justify-content: flex-start; border-radius: 0 1rem 1rem 0; }
+.is-other .duel-bar i { background: #24457e; }
+.duel-rounds :is(details, .duel-round) { border-top: 1px solid var(--bs-border-color); }
+.duel-rounds .duel-names + details { margin-top: .5rem; }
+.duel-rounds summary { padding-block: .85rem; cursor: pointer; list-style: none; }
+.duel-rounds summary::-webkit-details-marker { display: none; }
+.duel-rounds summary:hover .duel-round-title { color: var(--brand); }
+.duel-round-title { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; font-weight: 600; }
+.duel-round-title::after { content: "›"; align-self: flex-start; line-height: 1.2; font-size: 1.3em; color: var(--bs-secondary-color); rotate: 90deg; }
+.duel-rounds [open] .duel-round-title::after { rotate: -90deg; }
+.duel-round { padding-block: .85rem; }
+.duel-round .duel-round-title::after { content: none; }
+.duel-rounds .duel-round:last-child { padding-bottom: 0; }
+.duel-rounds details > .exam-text { padding: .5rem 0 1.5rem; }
+.duel-rounds details:last-child:not([open]) summary { padding-bottom: 0; }
+@container (max-width: 32rem) {
+  .duel-score { grid-template-columns: 1fr 1fr; align-items: start; gap: 1rem .5rem; margin-top: 1.5rem; }
+  .duel-total { grid-area: 2 / 1 / auto / -1; }
+  .duel-side .avatar { width: 4.5rem; height: 4.5rem; font-size: 1.6rem; }
+}
 @media (max-width: 575.98px) { .duel-player .avatar { display: none; } }
 
 /* Seasons, see `season` in layout.rs */

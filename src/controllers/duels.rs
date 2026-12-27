@@ -218,6 +218,8 @@ async fn round_json(
         json!({
             "correct": answer.is_some_and(|a| a.correct),
             "points": answer.map_or(0, |a| a.points),
+            // Of the most there is for one question, in percent
+            "share": answer.map_or(0, |a| i64::from(a.points) * 100 / duels::MAX_POINTS),
         })
     };
     let mut data = json!({
@@ -374,6 +376,8 @@ async fn state(
                 }
             }
             data["rounds"] = json!(rounds);
+            data["correct"] =
+                json!({ "mine": game.correct_of(user.id), "theirs": game.correct_of(other) });
             data["ending"] = json!(ending_name(game.ending(user.id)));
             data["gave_up"] = json!(duel.gave_up_id.map(|id| id == user.id));
             data["rematch"] = json!(next.map(|n| json!({
@@ -521,6 +525,32 @@ async fn rematch(
         next.accept(&ctx.db, &user).await?;
     }
     format::redirect(&path(&next))
+}
+
+/// A made-up result for the start page, in the shape of [`state`].
+#[must_use]
+pub fn example() -> Value {
+    let rounds = [
+        ("Exponentialfunktion", 140, 125),
+        ("Boxplot", 125, 0),
+        ("Vektoren", 120, 135),
+    ];
+    let result = |points: i64| json!({ "correct": points > 0, "points": points, "share": points * 100 / duels::MAX_POINTS });
+    json!({
+        "ending": "won",
+        "questions": rounds.len(),
+        "correct": { "mine": 3, "theirs": 2 },
+        "players": {
+            "me": { "name": "Lena", "avatar": { "initials": "L" }, "points": 385 },
+            "other": { "name": "Jakob", "avatar": { "initials": "J" }, "points": 260 },
+        },
+        "rounds": (1..).zip(rounds).map(|(position, (title, mine, theirs))| json!({
+            "position": position,
+            "title": title,
+            "mine": result(mine),
+            "theirs": result(theirs),
+        })).collect::<Vec<_>>(),
+    })
 }
 
 pub fn routes() -> Routes {

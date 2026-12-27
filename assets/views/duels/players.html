@@ -1,7 +1,12 @@
 {# The two players and what depends on the other one. It asks for news every second; the
-   answer is empty, a new version of this, or of everything. #}
+   answer is empty, a new version of this, or of everything. At the end only the way on is left. #}
 {% set me = duel.players.me %}{% set other = duel.players.other %}
-<div id="duel-players" class="panel duel-players"{% if duel.polls %} hx-get="/duels/{{ duel.id }}/news?seen={{ duel.seen }}" hx-trigger="every 1s, news" hx-target="#duel" hx-swap="outerHTML show:window:top" data-poll{% endif %}>
+<div id="duel-players" class="{% if duel.phase == "finished" %}duel-next{% else %}panel duel-players{% endif %}"{% if duel.polls %} hx-get="/duels/{{ duel.id }}/news?seen={{ duel.seen }}" hx-trigger="every 1s, news" hx-target="#duel" hx-swap="outerHTML show:window:top" data-poll{% endif %}>
+  {% if duel.phase == "finished" %}
+  {% if duel.rematch and duel.rematch.mine %}<a class="btn btn-primary btn-lg" href="{{ duel.rematch.url }}">Zur Revanche</a>
+  {% elif duel.polls or duel.rematch %}{% if duel.rematch %}<p role="status">{{ other.name }} will eine Revanche!</p>{% endif %}<form method="post" action="/duels/{{ duel.id }}/rematch"><button class="btn btn-primary btn-lg">{% if duel.rematch %}Annehmen{% else %}Revanche{% endif %}</button></form>{% endif %}
+  <a class="btn btn-outline-secondary btn-lg" href="/duels">Alle Duelle</a>
+  {% else %}
   <div class="duel-player">{% set person = me.avatar %}{% include "avatar.html" %}<div><strong>{{ me.name }}</strong> (du){% if duel.phase == "question" %}<span class="duel-status">{% if me.answered %}hat geantwortet{% else %}überlegt …{% endif %}</span>{% endif %}</div><span class="duel-points">{{ me.points }}</span></div>
   <div class="duel-player is-other">{% if other %}<span class="duel-points">{{ other.points }}</span><div><strong>{{ other.name }}</strong>{% if duel.phase == "question" %}<span class="duel-status">{% if other.answered %}hat geantwortet{% else %}überlegt …{% endif %}</span>{% elif duel.phase == "ready" %}<span class="duel-status">{% if other.present %}ist da{% else %}ist gerade nicht da{% endif %}</span>{% endif %}</div>{% set person = other.avatar %}{% include "avatar.html" %}{% else %}<span class="text-body-secondary">wartet auf jemanden …</span>{% endif %}</div>
   {% if duel.phase == "ready" %}
@@ -9,8 +14,6 @@
     <form method="post" action="/duels/{{ duel.id }}/start"><button class="btn btn-primary btn-lg"{% if not other.present %} disabled{% endif %}>Los geht’s!</button></form>
     {% if not other.present %}<p class="mt-2 mb-0">{{ other.name }} hat die Seite gerade nicht offen.</p>{% endif %}
     {% else %}<p class="mb-0" role="status">{% if other.present %}{{ other.name }} startet das Duell gleich.{% else %}Sag {{ other.name }} Bescheid: Es geht los, sobald ihr beide da seid.{% endif %}</p>{% endif %}</div>
-  {% elif duel.phase == "finished" and (duel.polls or duel.rematch) %}
-  <div class="duel-action">{% if duel.rematch and duel.rematch.mine %}<a class="btn btn-primary" href="{{ duel.rematch.url }}">Zur Revanche</a>
-    {% else %}{% if duel.rematch %}<p class="mb-2" role="status">{{ other.name }} will eine Revanche!</p>{% endif %}<form method="post" action="/duels/{{ duel.id }}/rematch"><button class="btn btn-primary">{% if duel.rematch %}Annehmen{% else %}Revanche{% endif %}</button></form>{% endif %}</div>
+  {% endif %}
   {% endif %}
 </div>

@@ -1,0 +1,7 @@
+{# Who has how many points, also for the example on the start page. #}
+{% set me = duel.players.me %}{% set other = duel.players.other %}
+<div class="duel-score">
+  <div class="duel-side{% if duel.ending == "won" %} is-winner{% endif %}">{% set person = me.avatar %}{% include "avatar.html" %}<strong>{{ me.name }} (du)</strong><span>{{ duel.correct.mine }} von {{ duel.questions }} richtig</span></div>
+  <p class="duel-total"><span class="visually-hidden">Punkte: </span>{{ me.points }} : {{ other.points }}</p>
+  <div class="duel-side{% if duel.ending == "lost" %} is-winner{% endif %}">{% set person = other.avatar %}{% include "avatar.html" %}<strong>{{ other.name }}</strong><span>{{ duel.correct.theirs }} von {{ duel.questions }} richtig</span></div>
+</div>

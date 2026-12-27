@@ -32,6 +32,7 @@ const PRESENT_SECONDS: i64 = 6;
 const POINTS: i64 = 100;
 /// On top for an answer in no time, less the longer it takes
 const SPEED_POINTS: i64 = 50;
+pub const MAX_POINTS: i64 = POINTS + SPEED_POINTS;
 
 const MAX_FIELDS: usize = 20;
 const MAX_FIELD_LENGTH: usize = 200;
@@ -576,6 +577,15 @@ impl Game {
             Phase::Invited | Phase::Ready | Phase::Finished => return None,
         };
         Some((until.to_utc() - Utc::now()).num_milliseconds().max(0))
+    }
+
+    /// How many questions someone has answered correctly.
+    #[must_use]
+    pub fn correct_of(&self, user_id: i64) -> usize {
+        self.rounds
+            .iter()
+            .filter(|r| r.answer_of(user_id).is_some_and(|a| a.correct))
+            .count()
     }
 
     #[must_use]

@@ -120,18 +120,15 @@
         <p>Je schneller du richtig antwortest, desto mehr Punkte bekommst du.</p>
       </div>
       <figure class="col-lg-6 mb-0">
-        <div class="panel sample">
-          <strong class="panel-title d-block">Beispiel: Duell mit 3 Fragen</strong>
-          <div class="duel-players p-0 mb-3">
-            <div class="duel-player"><span class="avatar" aria-hidden="true">L</span><strong>Lena</strong><span class="duel-points">385</span></div>
-            <div class="duel-player is-other"><span class="duel-points">260</span><strong>Jakob</strong><span class="avatar" aria-hidden="true">J</span></div>
-          </div>
-          <ol class="list-unstyled rows-plain mb-0">
-            {% for title in ["Exponentialfunktion", "Boxplot", "Vektoren"] %}{% set wrong = loop.index == 2 %}<li>
-              <span class="fw-semibold">{{ loop.index }}. {{ title }}</span>
-              <span class="duel-marks"><span><span class="status is-right" aria-hidden="true">✓</span> Lena {% if loop.index == 1 %}140{% elif wrong %}125{% else %}120{% endif %}</span><span>{% if wrong %}<span class="status is-wrong" aria-hidden="true">✕</span> Jakob 0{% else %}<span class="status is-right" aria-hidden="true">✓</span> Jakob {% if loop.index == 1 %}125{% else %}135{% endif %}{% endif %}</span></span>
-            </li>{% endfor %}
-          </ol>
+        <div class="board duel-result">
+          <strong class="h2">Gewonnen!</strong>
+          {% include "duels/score.html" %}
+        </div>
+        <div class="panel duel-rounds mt-3">
+          <strong class="panel-title d-block">Beispiel: Duell mit {{ duel.questions }} Fragen</strong>
+          {% set other = duel.players.other %}{% for round in duel.rounds %}
+          <div class="duel-round"><span class="duel-round-title">{{ round.position }}. {{ round.title }}</span>
+            {% include "duels/compare.html" %}</div>{% endfor %}
         </div>
       </figure>
     </div>

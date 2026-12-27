@@ -1,0 +1,5 @@
+{# What both got for a `round`. #}
+<span class="duel-compare">
+  <span class="duel-half"><span class="visually-hidden">Du:</span><span class="status {% if round.mine.correct %}is-right" role="img" aria-label="richtig">✓{% else %}is-wrong" role="img" aria-label="falsch">✕{% endif %}</span><span class="duel-gained">{{ round.mine.points }}</span><span class="duel-bar"><i style="width:{{ round.mine.share }}%"></i></span></span>
+  <span class="duel-half is-other"><span class="visually-hidden">{{ other.name }}:</span><span class="status {% if round.theirs.correct %}is-right" role="img" aria-label="richtig">✓{% else %}is-wrong" role="img" aria-label="falsch">✕{% endif %}</span><span class="duel-gained">{{ round.theirs.points }}</span><span class="duel-bar"><i style="width:{{ round.theirs.share }}%"></i></span></span>
+</span>
