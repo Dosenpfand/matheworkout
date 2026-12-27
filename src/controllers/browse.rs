@@ -180,7 +180,7 @@ async fn answered(
     let data = json!({
         "heading": heading,
         "note": matches!(scope, Scope::Repeat).then_some(
-            "Bis zu 10 Fragen am Tag. Falsch beantwortete kommen nach 2 Tagen wieder, danach in immer größeren Abständen: nach 7, 30 und 90 Tagen."
+            "Falsch beantwortete Fragen kommen nach 2 Tagen wieder, richtig beantwortete in Abständen bis zu 90 Tagen. Höchstens 10 am Tag."
         ),
         "tasks": task_list(&listed),
         "query": query,

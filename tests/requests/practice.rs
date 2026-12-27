@@ -450,7 +450,7 @@ async fn the_daily_set_stays_the_same_all_day() {
         let before = repeats(&ctx, &user).await;
         assert_eq!(before, (15..=24).map(|n| (n, None)).collect::<Vec<_>>());
         let home = request.get("/").await.text();
-        assert!(home.contains("10 Fragen von früher") && home.contains("ahs-2026-pt1-15?set=repeat"));
+        assert!(home.contains("10 Fragen zum Wiederholen") && home.contains("ahs-2026-pt1-15?set=repeat"));
 
         answer(&request, "ahs-2026-pt1-20/answer?set=repeat", &[("1", "0,2448")]).await;
         let after = repeats(&ctx, &user).await;

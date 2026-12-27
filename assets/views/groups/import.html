@@ -22,7 +22,7 @@
 </div>
 {% if unused | length > 0 %}<section class="panel">
 <h2>Noch nie angemeldet</h2>
-<p>Diese Konten hast du importiert, aber noch niemand hat sich damit angemeldet. Hast du dich vertippt, lösche das Konto und importiere es neu.</p>
+<p>E-Mail-Adresse falsch? Konto löschen und neu importieren.</p>
 <ul class="list-group">{% for s in unused %}<li class="list-group-item d-flex justify-content-between align-items-center gap-3"><span>{{ s.name }}<br><span class="small text-body-secondary text-break">{{ s.email }}</span></span><form method="post" action="/students/{{ s.id }}/delete" data-confirm="Das Konto von {{ s.name }} endgültig löschen?"><button class="btn btn-outline-danger btn-sm text-nowrap">Konto löschen</button></form></li>{% endfor %}</ul>
 </section>{% endif %}
 {% endblock content %}

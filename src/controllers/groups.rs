@@ -339,7 +339,7 @@ async fn import_student(
     };
     let student = create.await.map_err(|err| match err {
         ModelError::EntityAlreadyExists => {
-            "hat schon ein Konto. Schick ihr oder ihm stattdessen den Beitrittslink der Klasse."
+            "hat schon ein Konto. Schick der Person stattdessen den Beitrittslink der Klasse."
                 .to_string()
         }
         err => {

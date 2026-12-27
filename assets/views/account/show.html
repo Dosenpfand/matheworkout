@@ -17,7 +17,7 @@
   <div class="d-flex flex-wrap align-items-center gap-4">
     <span class="avatar-large">{% set person = user.avatar %}{% include "avatar.html" %}</span>
     <div class="flex-grow-1">
-      <p>Stell dir dein Bild selbst zusammen: Gesicht, Haare, Brille und mehr. Außer dir sehen es deine Lehrer:innen und Mitschüler:innen, deine Gegner:innen in Duellen und die Betreiber dieser Seite.</p>
+      <p>Sichtbar für Lehrer:innen und Mitschüler:innen deiner Klassen, deine Gegner:innen in Duellen und die Betreiber dieser Seite.</p>
       <a class="btn btn-primary" href="/account/avatar">Bild {% if user.avatar.url %}ändern{% else %}erstellen{% endif %}</a>
       {% if user.avatar.url %}<form class="mt-2" method="post" action="/account/avatar/delete" data-confirm="Dein Profilbild löschen?"><button class="btn btn-outline-danger">Bild löschen</button></form>{% endif %}
     </div>
@@ -44,7 +44,7 @@
 </section>
 <section class="panel">
   <h2>Löschen</h2>
-  <p>Die Statistik umfasst alle deine Antworten, Durchgänge im Matura-Modus, Duelle und Errungenschaften. Duelle verschwinden auch für die andere Person.</p>
+  <p>Löscht alle Antworten, Durchgänge im Matura-Modus, Duelle und Errungenschaften. Duelle verschwinden auch für die Gegner:innen.</p>
   <form class="mb-4" method="post" action="/account/statistics/delete" data-confirm="Alle Antworten, Durchgänge im Matura-Modus, Duelle und Errungenschaften endgültig löschen?"><button class="btn btn-outline-danger">Statistik löschen</button></form>
   <p>Mit dem Konto werden alle deine Daten gelöscht{% if user.can_teach %}, auch deine Klassen und Hausübungen{% endif %}. Das lässt sich nicht rückgängig machen.</p>
   <form class="auth-form" method="post" action="/account/delete" data-confirm="Dein Konto endgültig löschen?">

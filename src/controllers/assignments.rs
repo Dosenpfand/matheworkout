@@ -585,7 +585,7 @@ async fn share_form(
 ) -> Result<Response> {
     let assignment = assignments::Model::find_by_token(&ctx.db, &token).await?;
     if assignment.user_id == user.id {
-        let text = "Das ist deine eigene Hausübung. Schick diesen Link an eine Kollegin oder einen Kollegen.";
+        let text = "Das ist deine eigene Hausübung. Schick diesen Link an deine Kolleg:innen.";
         let session = flash(session, "info", text)?;
         let to = format!("/assignments/{}/edit", assignment.id);
         return Ok((session, format::redirect(&to)?).into_response());

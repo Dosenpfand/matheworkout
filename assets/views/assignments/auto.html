@@ -4,7 +4,7 @@
 {% block content %}
 <a class="breadcrumb-link" href="/assignments">Hausübungen</a>
 <h1>Hausübung automatisch erstellen</h1>
-<p>Du legst fest, worum es geht, und bekommst zufällige Fragen aus möglichst vielen der Themen. Danach kannst du einzelne austauschen.</p>
+<p>Zufällige Fragen aus den gewählten Themen. Einzelne kannst du danach austauschen.</p>
 {% if problem %}<p class="alert alert-danger" role="alert">{{ problem }}</p>{% endif %}
 <form method="post" action="/assignments/auto">
 <section class="panel"><h2>Hausübung</h2><div class="auth-form">{% include "assignments/form.html" %}</div></section>

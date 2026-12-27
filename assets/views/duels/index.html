@@ -3,7 +3,7 @@
 {% block width %}container reading-width{% endblock width %}
 {% block content %}
 <h1>Duell</h1>
-<p>Fordere jemanden heraus: Ihr bekommt zur selben Zeit dieselben Fragen. Wer richtig antwortet, bekommt 100 Punkte, und je schneller, desto mehr kommen dazu.</p>
+<p>Ihr bekommt gleichzeitig dieselben Fragen. Eine richtige Antwort bringt 100 Punkte plus Bonus für Schnelligkeit.</p>
 {% if open | length > 0 %}
 <section class="panel">
   <h2>Offene Duelle</h2>
@@ -20,7 +20,7 @@
       <label class="form-label col-sm-6">Fragen <select class="form-select" name="questions">{% for n in questions %}<option{% if n == 5 %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
       <label class="form-label col-sm-6">Zeit pro Frage <select class="form-select" name="seconds">{% for m in minutes %}<option value="{{ m * 60 }}"{% if m == 2 %} selected{% endif %}>{% if m == 1 %}1 Minute{% else %}{{ m }} Minuten{% endif %}</option>{% endfor %}</select></label>
     </div>
-    <p>Danach bekommst du einen Link, den du verschicken kannst. Die Fragen kommen zufällig aus allen {{ user.school_type | upper }}-Themen. Haltet Papier und Taschenrechner bereit.</p>
+    <p>Zufällige Fragen aus allen {{ user.school_type | upper }}-Themen. Haltet Papier und Taschenrechner bereit.</p>
     <button class="btn btn-primary btn-lg">Duell erstellen</button>
   </form>
 </section>

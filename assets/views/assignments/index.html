@@ -8,5 +8,5 @@
 {% if received | length > 0 %}<h2 class="h4 mt-4">Aus Klassen, in denen du Mitglied bist</h2>{% endif %}
 {% endif %}
 {% if received | length > 0 %}{% set rows = received %}{% set student = true %}<div class="panel">{% include "assignments/list.html" %}</div>
-{% elif not user.can_teach %}<p>Hier erscheinen die Hausübungen deiner Klasse. Für den Beitritt brauchst du den Link von deiner Lehrerin oder deinem Lehrer.</p>{% endif %}
+{% elif not user.can_teach %}<p>Hier erscheinen die Hausübungen deiner Klasse. Für den Beitritt brauchst du den Link von deiner Lehrer:in.</p>{% endif %}
 {% endblock content %}

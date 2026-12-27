@@ -36,7 +36,7 @@
 {% if repeat.total > 0 %}
 <section class="panel d-flex flex-wrap justify-content-between align-items-center gap-3">
   <div class="flex-grow-1"><h2 class="panel-title mb-1">Heute wiederholen</h2>
-    {% if repeat.next %}{% if repeat.done > 0 %}{{ repeat.done }} von {{ repeat.total }} geschafft{% elif repeat.total == 1 %}Eine Frage von früher, damit sie sitzt{% else %}{{ repeat.total }} Fragen von früher, damit sie sitzen{% endif %}{% else %}Alles geschafft für heute!{% endif %}
+    {% if repeat.next %}{% if repeat.done > 0 %}{{ repeat.done }} von {{ repeat.total }} geschafft{% elif repeat.total == 1 %}Eine Frage zum Wiederholen{% else %}{{ repeat.total }} Fragen zum Wiederholen{% endif %}{% else %}Alles geschafft für heute!{% endif %}
     <progress class="set-progress mt-2" value="{{ repeat.done }}" max="{{ repeat.total }}" aria-hidden="true"></progress></div>
   <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" href="/answered/repeat">Alle ansehen</a>{% if repeat.next %}<a class="btn btn-primary" href="{{ repeat.next }}">{% if repeat.done > 0 %}Weitermachen{% else %}Los geht's{% endif %}</a>{% endif %}</div>
 </section>

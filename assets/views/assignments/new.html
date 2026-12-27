@@ -9,8 +9,8 @@
     {% include "assignments/form.html" %}
     <button class="btn btn-primary mt-2">Erstellen</button>
   </form>
-  <p class="mt-3">Fragen aus den Prüfungen und Themen aus weren anschließend ausgewählt. Alernativ kannst du <a
-      href="/assignments/auto{% if form.group %}?group={{ form.group }}{% endif %}">Hausübungen automatisch
+  <p class="mt-3">Die Fragen wählst du danach aus. Alternativ kannst du <a
+      href="/assignments/auto{% if form.group %}?group={{ form.group }}{% endif %}">die Hausübung automatisch
       zusammenstellen</a>.</p>
 </div>
 {% endblock content %}

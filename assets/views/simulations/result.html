@@ -13,7 +13,7 @@
       </div>
       {% if parts | length > 0 %}<p class="mt-4 mb-1">Teil 1: {{ parts[0].points }} von {{ parts[0].max }} Punkten, Teil 2: {{ parts[1].points }} von {{ parts[1].max }} Punkten</p>{% endif %}
       {% if score.dropped %}<p class="mb-1">Von den Aufgaben 26 bis 28 zählen die besseren zwei. Aufgabe {{ score.dropped }} ist deshalb nicht dabei.</p>{% endif %}
-      <p class="small text-body-secondary mt-3 mb-0">Teilpunkte rechnen wir nicht, bei der echten Matura kannst du dafür noch etwas bekommen.{% if not grade %} Hier fehlen Fragen dieser Prüfung, deshalb gibt es keine Note.{% endif %}</p>
+      <p class="small text-body-secondary mt-3 mb-0">Teilpunkte sind nicht berücksichtigt. Bei der echten Matura kannst du dafür mehr Punkte bekommen.{% if not grade %} Hier fehlen Fragen dieser Prüfung, deshalb gibt es keine Note.{% endif %}</p>
     </div>
     {% if grade %}<div class="col-lg-5"><table class="table table-sm mb-0"><caption class="visually-hidden">Beurteilungsschlüssel</caption><tbody>{% for k in key %}<tr{% if k.own %} class="own-grade"{% endif %}><td>{{ k.name }}</td><td class="text-end">{{ k.from }} bis {{ k.to }} Punkte</td></tr>{% endfor %}</tbody></table></div>{% endif %}
   </div>
