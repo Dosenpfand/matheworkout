@@ -1,6 +1,7 @@
 //! The user's own data: change, export, delete.
-use axum::{extract::Multipart, http::header};
-use base64::prelude::{Engine, BASE64_STANDARD};
+use std::collections::BTreeMap;
+
+use axum::http::header;
 use loco_rs::{
     auth::{
         session::{CurrentUser, Session},
@@ -12,6 +13,7 @@ use serde::Deserialize;
 use serde_json::json;
 
 use crate::{
+    avatar::Look,
     models::{
         answers, avatars, duels, learning_groups, reports, simulations,
         user_achievements::{self, ACHIEVEMENTS},
@@ -139,35 +141,32 @@ async fn change_password(
     back(session, "success", "Dein Passwort ist geändert.")
 }
 
-/// The file, or nothing when the upload breaks off, usually because it is too large.
-async fn read_file(mut form: Multipart) -> Option<Vec<u8>> {
-    while let Some(field) = form.next_field().await.ok()? {
-        if field.name() == Some("file") {
-            return Some(field.bytes().await.ok()?.to_vec());
-        }
-    }
-    None
-}
-
+/// The editor. Every change asks for it again with the choices so far.
 #[debug_handler]
-async fn upload_avatar(
+async fn edit_avatar(
+    ViewEngine(v): ViewEngine<TeraView>,
     CurrentUser(user): CurrentUser<users::Model>,
     session: Session,
     State(ctx): State<AppContext>,
-    form: Multipart,
+    Query(chosen): Query<BTreeMap<String, String>>,
 ) -> Result<Response> {
-    let Some(file) = read_file(form).await else {
-        let text = "Das Bild konnte nicht hochgeladen werden. Es darf höchstens 10 MB groß sein.";
-        return back(session, "danger", text);
+    let look = if chosen.is_empty() {
+        avatars::Model::look_of(&ctx.db, &user).await?
+    } else {
+        Look::new(&chosen)
     };
-    let image = tokio::task::spawn_blocking(move || avatars::shrink(&file))
-        .await
-        .map_err(Error::wrap)?;
-    let Some(image) = image else {
-        let text = "Dieses Bild können wir nicht lesen. Nimm bitte ein JPEG, PNG oder WebP.";
-        return back(session, "danger", text);
-    };
-    avatars::Model::store(&ctx.db, user, image).await?;
+    let data = json!({ "picture": look.svg(), "parts": look.options() });
+    page(&v, session, Some(&user), "account/avatar.html", data)
+}
+
+#[debug_handler]
+async fn save_avatar(
+    CurrentUser(user): CurrentUser<users::Model>,
+    session: Session,
+    State(ctx): State<AppContext>,
+    Form(chosen): Form<BTreeMap<String, String>>,
+) -> Result<Response> {
+    avatars::Model::store(&ctx.db, user, &Look::new(&chosen)).await?;
     back(session, "success", "Dein Profilbild ist gespeichert.")
 }
 
@@ -191,11 +190,11 @@ async fn show_avatar(
         .await?
         .ok_or(Error::NotFound)?;
     let headers = [
-        (header::CONTENT_TYPE, "image/jpeg"),
+        (header::CONTENT_TYPE, "image/svg+xml"),
         (header::X_CONTENT_TYPE_OPTIONS, "nosniff"),
         (header::CACHE_CONTROL, "private, max-age=604800"),
     ];
-    Ok((headers, avatar.image).into_response())
+    Ok((headers, avatar.look().svg()).into_response())
 }
 
 /// Everything stored about the user, as a file.
@@ -253,7 +252,7 @@ async fn export(
     }
     let avatar = avatars::Model::find_visible(&ctx.db, &user, user.id)
         .await?
-        .map(|a| format!("data:image/jpeg;base64,{}", BASE64_STANDARD.encode(a.image)));
+        .map(|a| a.look);
     let data = json!({
         "avatar": avatar,
         "first_name": user.first_name,
@@ -322,7 +321,8 @@ pub fn routes() -> Routes {
         .add("/account", get(show))
         .add("/account", post(update))
         .add("/account/goal", post(set_goal))
-        .add("/account/avatar", post(upload_avatar))
+        .add("/account/avatar", get(edit_avatar))
+        .add("/account/avatar", post(save_avatar))
         .add("/account/avatar/delete", post(delete_avatar))
         .add("/avatars/{id}", get(show_avatar))
         .add("/account/password", post(change_password))

@@ -1,4 +1,5 @@
 pub mod app;
+pub mod avatar;
 pub mod captcha;
 pub mod content;
 pub mod controllers;

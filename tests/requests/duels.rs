@@ -188,6 +188,26 @@ async fn two_students_play_a_duel() {
 }
 
 #[tokio::test]
+async fn opponents_see_each_others_pictures() {
+    with_app(|request, ctx| async move {
+        let (ada, bob, base) = accepted(&request, &ctx).await;
+        let stranger = register_user(&ctx, "eve@example.com", "student").await;
+        for (user, other) in [(&ada, &bob), (&bob, &ada)] {
+            sign_in(&request, user).await;
+            post(&request, "/account/avatar", &[("hair", "bob")]).await;
+            let path = format!("/avatars/{}", user.id);
+            sign_in(&request, other).await;
+            assert!(visit(&request, &base).await.contains(&path));
+            visit(&request, &path).await;
+            sign_in(&request, &stranger).await;
+            let status = request.get(&path).await.status_code();
+            assert_eq!(status, StatusCode::NOT_FOUND);
+        }
+    })
+    .await;
+}
+
+#[tokio::test]
 async fn an_invitation_is_for_one() {
     with_app(|request, ctx| async move {
         let (ada, _, base) = accepted(&request, &ctx).await;

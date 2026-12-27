@@ -5,7 +5,7 @@
 <div class="panel">
 <h1 class="mb-4">{{ challenger }} fordert dich heraus!</h1>
 <p>Ihr bekommt zur selben Zeit dieselben {{ questions }} Fragen aus der {{ school | upper }}-Matura, mit {% if minutes == 1 %}1 Minute{% else %}{{ minutes }} Minuten{% endif %} Zeit pro Frage. Wer richtig und schnell antwortet, bekommt mehr Punkte.</p>
-<p>Leg Papier und Taschenrechner bereit. {{ challenger }} sieht deinen Vornamen und deine Ergebnisse in diesem Duell.</p>
+<p>Leg Papier und Taschenrechner bereit. {{ challenger }} sieht deinen Vornamen, dein Profilbild und deine Ergebnisse in diesem Duell.</p>
 <form method="post"><button class="btn btn-primary btn-lg">Annehmen</button> <a class="btn btn-link btn-lg" href="/">Nein, danke</a></form>
 </div>
 {% endblock content %}

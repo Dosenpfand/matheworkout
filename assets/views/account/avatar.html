@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Profilbild – matheworkout{% endblock title %}
+{% block content %}
+<a class="breadcrumb-link" href="/account">Mein Konto</a>
+<h1>Profilbild</h1>
+{# Every change fetches the form anew, so that all choices show the picture so far. #}
+<form id="avatar-editor" class="avatar-editor" method="post" action="/account/avatar" autocomplete="off" hx-get="/account/avatar" hx-trigger="change" hx-select="#avatar-editor" hx-swap="outerHTML" hx-sync="this:replace">
+  <div class="panel avatar-preview">
+    <div role="img" aria-label="Dein Bild">{{ picture | safe }}</div>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <button class="btn btn-primary">Speichern</button>
+      <button class="btn btn-outline-secondary" type="button" data-shuffle>Zufällig</button>
+    </div>
+  </div>
+  <div class="panel">
+    {% for part in parts %}<fieldset class="avatar-part">
+      <legend>{{ part.label }}</legend>
+      <div class="avatar-choices">{% for choice in part.choices %}
+        <label class="avatar-choice" title="{{ choice.label }}"><input type="radio" id="avatar-{{ part.name }}-{{ choice.value }}" name="{{ part.name }}" value="{{ choice.value }}" aria-label="{{ choice.label }}"{% if choice.chosen %} checked{% endif %}>{% if choice.color %}<span class="swatch" style="background: {{ choice.color }}"></span>{% else %}{{ choice.svg | safe }}{% endif %}</label>{% endfor %}
+      </div>
+    </fieldset>{% endfor %}
+  </div>
+</form>
+{% endblock content %}

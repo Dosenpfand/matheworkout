@@ -70,15 +70,16 @@ document.addEventListener("click", (event) => {
     });
   } else if (target.matches("[data-select]")) {
     target.select();
+  } else if (target.matches("[data-shuffle]")) {
+    for (const part of target.form.querySelectorAll("fieldset")) {
+      const choices = part.querySelectorAll("input");
+      choices[Math.floor(Math.random() * choices.length)].checked = true;
+    }
+    target.form.dispatchEvent(new Event("change"));
   }
 });
 
 document.addEventListener("change", ({ target }) => {
-  const maxMb = Number(target.dataset.maxMb);
-  if (maxMb && target.files[0]?.size > maxMb * 1e6) {
-    alert(`Diese Datei ist zu groß. Möglich sind ${maxMb} MB.`);
-    target.value = "";
-  }
   if (target.matches("[data-check-all]")) {
     for (const box of target.form.querySelectorAll("[name=item]:enabled")) box.checked = target.checked;
   } else if (target.id === "assignment") {

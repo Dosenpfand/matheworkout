@@ -10,9 +10,10 @@ pub struct Model {
     pub updated_at: DateTimeWithTimeZone,
     #[sea_orm(primary_key)]
     pub id: i64,
-    pub image: Vec<u8>,
     #[sea_orm(unique)]
     pub user_id: i64,
+    #[sea_orm(column_type = "JsonBinary")]
+    pub look: Json,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

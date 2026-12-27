@@ -155,7 +155,7 @@ async fn invitation(
         Ok(found) => found,
         Err(response) => return Ok(response),
     };
-    let challenger = first_name(&ctx, duel.user_id).await?;
+    let challenger = find_user(&ctx, duel.user_id).await?.first_name;
     let data = json!({
         "challenger": challenger,
         "questions": duel.questions,
@@ -186,9 +186,9 @@ async fn accept(
 // ---------------------------------------------------------------------------
 // The duel itself
 
-async fn first_name(ctx: &AppContext, user_id: i64) -> Result<String> {
+async fn find_user(ctx: &AppContext, user_id: i64) -> Result<users::Model> {
     let user = users::Entity::find_by_id(user_id).one(&ctx.db).await?;
-    Ok(user.ok_or(Error::NotFound)?.first_name)
+    user.ok_or(Error::NotFound)
 }
 
 /// An answer that was not complete, to show the form again.
@@ -291,12 +291,13 @@ async fn players_json(ctx: &AppContext, game: &Game, me: &users::Model) -> Resul
         };
         game.points_of(id) - i64::from(open)
     };
-    let player = |id: i64, name: &str| {
+    let player = |user: &users::Model| {
+        let id = user.id;
         json!({
             "id": id,
-            "name": name,
-            // Pictures are only for teachers.
-            "avatar": avatar(id, name, "", None),
+            "name": user.first_name,
+            // Opponents only get to know the first name.
+            "avatar": avatar(id, &user.first_name, "", user.avatar_at),
             "points": points(id),
             "present": id == me.id || duel.is_present(id),
             "answered": match phase {
@@ -306,10 +307,10 @@ async fn players_json(ctx: &AppContext, game: &Game, me: &users::Model) -> Resul
         })
     };
     let other = match duel.other_id(me.id) {
-        Some(id) => player(id, &first_name(ctx, id).await?),
+        Some(id) => player(&find_user(ctx, id).await?),
         None => Value::Null,
     };
-    Ok(json!({ "me": player(me.id, &me.first_name), "other": other }))
+    Ok(json!({ "me": player(me), "other": other }))
 }
 
 /// Everything the templates need.

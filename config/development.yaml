@@ -30,10 +30,6 @@ server:
     # set X-Forwarded-For; without it only the limit per e-mail address applies.
     remote_ip:
       enable: true
-    # Photos from phones, for the profile picture
-    limit_payload:
-      enable: true
-      body_limit: 10mb
     static:
       enable: true
       must_exist: true

@@ -11,6 +11,7 @@ mod m20261227_000002_reports;
 mod m20261227_000003_class_exams;
 mod m20261227_000004_confirmed_reports;
 mod m20261228_000001_duels;
+mod m20261228_000002_drawn_avatars;
 
 pub struct Migrator;
 
@@ -28,6 +29,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261227_000003_class_exams::Migration),
             Box::new(m20261227_000004_confirmed_reports::Migration),
             Box::new(m20261228_000001_duels::Migration),
+            Box::new(m20261228_000002_drawn_avatars::Migration),
             // inject-above (do not remove this comment)
         ]
     }

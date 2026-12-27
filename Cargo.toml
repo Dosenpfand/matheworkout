@@ -42,8 +42,6 @@ serde_yaml_ng = "0.10"
 csv = "1.4.0"
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "form", "rustls"] }
 percent-encoding = "2.3.2"
-image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
-base64 = "0.22"
 
 [[bin]]
 name = "matheworkout-cli"
@@ -65,10 +63,4 @@ debug = false
 [profile.dev.package.argon2]
 opt-level = 3
 [profile.dev.package.blake2]
-opt-level = 3
-
-# Reading photos takes many times longer without optimisation.
-[profile.dev.package.image]
-opt-level = 3
-[profile.dev.package.zune-jpeg]
 opt-level = 3

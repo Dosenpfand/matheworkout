@@ -10,7 +10,7 @@
 <div class="table-responsive"><table class="table align-middle">
   <thead><tr><th scope="col">Name</th><th scope="col">E-Mail-Adresse</th><th scope="col">Schultyp</th><th scope="col">Antworten</th><th scope="col">Rolle</th></tr></thead>
   <tbody>{% for u in users %}<tr>
-    <td>{{ u.last_name }} {{ u.first_name }}</td><td>{{ u.email }}{% if not u.verified %} <span class="badge text-bg-light">nicht bestätigt</span>{% endif %}{% if u.has_avatar %}<form class="d-flex align-items-center gap-2 mt-1" method="post" action="/admin/users/{{ u.id }}/avatar/delete" data-confirm="Das Profilbild von {{ u.email }} löschen?"><img class="avatar" src="/avatars/{{ u.id }}" alt="Profilbild"><button class="btn btn-outline-danger btn-sm">Bild löschen</button></form>{% endif %}</td><td>{{ u.school_type | upper }}</td><td>{{ u.answers }}</td>
+    <td>{{ u.last_name }} {{ u.first_name }}</td><td>{{ u.email }}{% if not u.verified %} <span class="badge text-bg-light">nicht bestätigt</span>{% endif %}</td><td>{{ u.school_type | upper }}</td><td>{{ u.answers }}</td>
     <td>{% if u.id == own_id %}Admin (du){% else %}<form class="d-flex gap-2" method="post" action="/admin/users/{{ u.id }}/role"><select class="form-select form-select-sm w-auto" name="role" aria-label="Rolle von {{ u.email }}">{% for role in [["student", "Schüler:in"], ["teacher", "Lehrer:in"], ["admin", "Admin"]] %}<option value="{{ role[0] }}"{% if role[0] == u.role %} selected{% endif %}>{{ role[1] }}</option>{% endfor %}</select><button class="btn btn-outline-secondary btn-sm">Ändern</button></form>{% endif %}</td>
   </tr>{% endfor %}</tbody>
 </table></div>

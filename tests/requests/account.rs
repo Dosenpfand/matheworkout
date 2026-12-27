@@ -1,6 +1,7 @@
 use axum::http::StatusCode;
 use loco_rs::{app::AppContext, TestServer};
 use matheworkout::{
+    avatar::Look,
     models::{answers, avatars, items, learning_groups, users},
     tasks::content_import::import,
 };
@@ -214,20 +215,8 @@ async fn students_set_a_date_and_a_weekly_goal() {
     .await;
 }
 
-async fn upload_avatar(request: &TestServer, file: &[u8]) {
-    let head = "--XX\r\nContent-Disposition: form-data; name=\"file\"; filename=\"ich.png\"\r\n\
-        Content-Type: image/png\r\n\r\n";
-    let body = [head.as_bytes(), file, b"\r\n--XX--\r\n"].concat();
-    let res = request
-        .post("/account/avatar")
-        .bytes(body.into())
-        .content_type("multipart/form-data; boundary=XX")
-        .await;
-    assert!(res.status_code().is_redirection(), "{}", res.text());
-}
-
 #[tokio::test]
-async fn pictures_are_only_for_the_user_and_their_teachers() {
+async fn pictures_are_only_for_people_the_user_knows() {
     with_app(|request, ctx| async move {
         let student = setup(&request, &ctx, "student").await;
         let teacher = register_user(&ctx, "teacher@example.com", "teacher").await;
@@ -235,6 +224,8 @@ async fn pictures_are_only_for_the_user_and_their_teachers() {
         let admin = register_user(&ctx, "admin@example.com", "teacher").await;
         let admin = admin.into_active_model();
         admin.change_role(&ctx.db, "admin").await.unwrap();
+        let classmate = register_user(&ctx, "classmate@example.com", "student").await;
+        let stranger = register_user(&ctx, "stranger@example.com", "student").await;
         for (owner, joins) in [(&teacher, true), (&other, false)] {
             let group = learning_groups::Model::create(&ctx.db, owner, "7A")
                 .await
@@ -242,41 +233,51 @@ async fn pictures_are_only_for_the_user_and_their_teachers() {
             if joins {
                 group.add_member(&ctx.db, student.id).await.unwrap();
             }
+            let member = if joins { &classmate } else { &stranger };
+            group.add_member(&ctx.db, member.id).await.unwrap();
         }
         let path = format!("/avatars/{}", student.id);
 
-        upload_avatar(&request, b"kein Bild").await;
-        assert!(visit(&request, "/account").await.contains("nicht lesen"));
+        assert!(!visit(&request, "/account").await.contains(&path));
+        // Choosing alone does not save.
+        let editor = visit(&request, "/account/avatar?hair=bob&glasses=round").await;
+        for chosen in ["hair-bob", "glasses-round", "beard-none"] {
+            let radio = editor
+                .split("<input")
+                .find(|i| i.contains(&format!("avatar-{chosen}\"")));
+            assert!(radio.unwrap().contains(" checked"), "{chosen}");
+        }
         assert_eq!(
             request.get(&path).await.status_code(),
             StatusCode::NOT_FOUND
         );
 
-        let logo = std::fs::read("assets/static/apple-touch-icon.png").unwrap();
         // Twice: the second one replaces the first.
-        for _ in 0..2 {
-            upload_avatar(&request, &logo).await;
+        for hair in ["afro", "bob"] {
+            post(&request, "/account/avatar", &[("hair", hair)]).await;
         }
         assert!(visit(&request, "/account").await.contains(&path));
         let res = request.get(&path).await;
-        assert_eq!(res.header("content-type"), "image/jpeg");
-        assert!(res.as_bytes().starts_with(&[0xff, 0xd8]));
+        assert_eq!(res.header("content-type"), "image/svg+xml");
+        let bob = [("hair".to_string(), "bob".to_string())];
+        assert_eq!(res.text(), Look::new(&bob.into()).svg());
         assert!(visit(&request, "/account/export")
             .await
-            .contains("data:image/jpeg;base64,"));
+            .contains("\"hair\": \"bob\""));
 
-        for (email, sees) in [("teacher", true), ("other", false), ("admin", true)] {
+        for (email, sees) in [
+            ("teacher", true),
+            ("other", false),
+            ("admin", true),
+            ("classmate", true),
+            ("stranger", false),
+        ] {
             sign_in(&request, &format!("{email}@example.com"), "sehr-geheim-1").await;
             let status = request.get(&path).await.status_code();
             assert_eq!(status == StatusCode::OK, sees, "{email}: {status}");
         }
-        assert!(visit(&request, "/admin/users").await.contains(&path));
-        post(
-            &request,
-            &format!("/admin/users/{}/avatar/delete", student.id),
-            &[],
-        )
-        .await;
+        sign_in(&request, "ada@example.com", "sehr-geheim-1").await;
+        post(&request, "/account/avatar/delete", &[]).await;
         assert_eq!(
             request.get(&path).await.status_code(),
             StatusCode::NOT_FOUND
@@ -284,8 +285,7 @@ async fn pictures_are_only_for_the_user_and_their_teachers() {
         assert!(reload(&ctx, &student).await.unwrap().avatar_at.is_none());
 
         // Deleting the account also deletes the picture.
-        sign_in(&request, "ada@example.com", "sehr-geheim-1").await;
-        upload_avatar(&request, &logo).await;
+        post(&request, "/account/avatar", &[("hair", "bob")]).await;
         assert_eq!(avatars::Entity::find().count(&ctx.db).await.unwrap(), 1);
         post(&request, "/account/delete", &[("current", "sehr-geheim-1")]).await;
         assert_eq!(avatars::Entity::find().count(&ctx.db).await.unwrap(), 0);
