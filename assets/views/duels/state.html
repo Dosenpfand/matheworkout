@@ -8,7 +8,7 @@
 <section class="panel">
   <h1 class="h2">Schick diesen Link weiter</h1>
   <p>Wer ihn zuerst öffnet und annimmt, spielt gegen dich. Der Link gilt 24 Stunden.</p>
-  <div class="d-flex flex-wrap gap-2 mb-3"><input class="form-control share-link" readonly value="{{ duel.url }}" aria-label="Einladungslink" data-select><button class="btn btn-primary" type="button" data-copy>Link kopieren</button><button class="btn btn-outline-primary" type="button" data-share="{{ duel.url }}" hidden>Teilen</button></div>
+  <div class="d-flex flex-wrap gap-2 mb-3"><input class="form-control share-link" readonly value="{{ duel.url }}" aria-label="Einladungslink" data-select><button class="btn btn-primary" type="button" data-copy>Link kopieren</button><button class="btn btn-outline-primary" type="button" data-share="{{ duel.url }}" data-share-text="Ich fordere dich zum Mathe-Duell!" hidden>Teilen</button></div>
   <p class="text-body-secondary">{{ duel.questions }} Fragen, {% if duel.minutes == 1 %}1 Minute{% else %}{{ duel.minutes }} Minuten{% endif %} pro Frage. Lass diese Seite offen: Sobald jemand annimmt, geht es hier weiter.</p>
 </section>
 {% elif duel.phase == "ready" %}

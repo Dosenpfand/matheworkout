@@ -219,7 +219,9 @@ document.addEventListener("htmx:afterSettle", () => {
   showCountdowns();
 });
 document.addEventListener("click", ({ target }) => {
-  if (target.matches("[data-share]")) navigator.share({ text: "Ich fordere dich zum Mathe-Duell heraus!", url: target.dataset.share }).catch(() => {});
+  if (!target.matches("[data-share]")) return;
+  // The link is part of the text: some apps drop the text when they get a separate `url`.
+  navigator.share({ text: `${target.dataset.shareText}\n${target.dataset.share}` }).catch(() => {});
 });
 
 document.addEventListener("submit", (event) => {

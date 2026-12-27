@@ -44,9 +44,9 @@
   <h2>Teilen</h2>
   <h3 class="h6">Mit Kolleg:innen</h3>
   <p>Wer den Link öffnet und auf matheworkout als Lehrer:in angemeldet ist, sieht die Fragen und kann eine eigene Kopie übernehmen. Deine Klasse und die Ergebnisse bleiben bei dir.</p>
-  <div class="d-flex flex-wrap gap-2 mb-4"><input class="form-control share-link" readonly value="{{ share_url }}" aria-label="Link für Kolleg:innen" data-select><button class="btn btn-primary" type="button" data-copy>Link kopieren</button><a class="btn btn-outline-secondary" href="{{ share_mail }}">Per E-Mail senden</a></div>
+  <div class="d-flex flex-wrap gap-2 mb-4"><input class="form-control share-link" readonly value="{{ share_url }}" aria-label="Link für Kolleg:innen" data-select><button class="btn btn-primary" type="button" data-copy>Link kopieren</button><button class="btn btn-outline-primary" type="button" data-share="{{ share_url }}" data-share-text="Hier ist meine Hausübung „{{ form.name }}“ auf matheworkout.at zum Kopieren:" hidden>Teilen</button><a class="btn btn-outline-secondary" href="{{ share_mail }}">Per E-Mail senden</a></div>
   <h3 class="h6">Mit den Schüler:innen der Klasse</h3>
-  <div class="d-flex flex-wrap gap-2"><input class="form-control share-link" readonly value="{{ student_url }}" aria-label="Link für Schüler:innen" data-select><button class="btn btn-outline-secondary" type="button" data-copy>Link kopieren</button></div>
+  <div class="d-flex flex-wrap gap-2"><input class="form-control share-link" readonly value="{{ student_url }}" aria-label="Link für Schüler:innen" data-select><button class="btn btn-outline-secondary" type="button" data-copy>Link kopieren</button><button class="btn btn-outline-primary" type="button" data-share="{{ student_url }}" data-share-text="Hier ist eure Mathe-Hausübung „{{ form.name }}“:" hidden>Teilen</button></div>
 </section>
 
 <section class="panel">

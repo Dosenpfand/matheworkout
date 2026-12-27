@@ -3,7 +3,10 @@
 {% block content %}
 <a class="breadcrumb-link" href="/groups">Klassen</a>
 <h1>{{ group.name }}</h1>
-<section class="panel"><label class="form-label w-100">Beitrittslink für Schüler:innen <input class="form-control" readonly value="{{ join_url }}" data-select></label></section>
+<section class="panel">
+  <label class="form-label" for="join-url">Beitrittslink für Schüler:innen</label>
+  <div class="d-flex flex-wrap gap-2"><input class="form-control share-link" id="join-url" readonly value="{{ join_url }}" data-select><button class="btn btn-primary" type="button" data-copy>Link kopieren</button><button class="btn btn-outline-primary" type="button" data-share="{{ join_url }}" data-share-text="Tritt meiner Klasse „{{ group.name }}“ auf matheworkout.at bei:" hidden>Teilen</button></div>
+</section>
 
 <section class="panel">
   <div class="d-flex justify-content-between align-items-start"><h2 class="panel-title">Hausübungen</h2><div class="d-flex flex-wrap justify-content-end gap-2"><a class="btn btn-outline-primary btn-sm" href="/assignments/auto?group={{ group.id }}">Automatisch erstellen</a><a class="btn btn-outline-primary btn-sm" href="/assignments/new?group={{ group.id }}">Neue Hausübung</a></div></div>

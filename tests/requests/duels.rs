@@ -41,7 +41,9 @@ async fn accepted(request: &TestServer, ctx: &AppContext) -> (users::Model, user
     let duel = newest(ctx).await;
     let base = format!("/duels/{}", duel.id);
     let invitation = format!("/duels/invitation/{}", duel.token);
-    assert!(visit(request, &base).await.contains(&invitation));
+    let page = visit(request, &base).await;
+    assert!(page.contains(&invitation));
+    assert!(page.contains("data-share-text=\"Ich fordere dich zum Mathe-Duell!\""));
     assert!(request
         .get(&invitation)
         .await

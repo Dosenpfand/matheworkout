@@ -94,6 +94,12 @@ async fn students_join_practise_and_are_evaluated() {
         sign_in_as(&request, &teacher).await;
         let page = visit(&request, &format!("/assignments/{id}/edit")).await;
         assert!(page.contains("1 von 1"));
+        assert!(page.contains("data-share-text=\"Hier ist eure Mathe-Hausübung „Übung“:\""));
+        assert!(page.contains("data-share-text=\"Hier ist meine Hausübung „Übung“ auf"));
+        let group_page = format!("/groups/{}", group(&ctx).await.id);
+        assert!(visit(&request, &group_page)
+            .await
+            .contains("data-share-text=\"Tritt meiner Klasse „7A“"));
         let csv = visit(&request, &format!("/assignments/{id}/results.csv")).await;
         assert!(csv.contains("Lovelace Ada;RICHTIG"), "{csv}");
     })
