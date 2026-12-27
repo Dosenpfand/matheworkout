@@ -12,7 +12,6 @@ pub fn evaluate(input: &str) -> Option<f64> {
         .replace('²', "^2")
         .replace('³', "^3")
         .chars()
-        .filter(|c| !c.is_whitespace())
         .map(|c| match c {
             ',' => '.',
             '−' | '–' => '-',
@@ -21,6 +20,7 @@ pub fn evaluate(input: &str) -> Option<f64> {
             other => other,
         })
         .collect();
+    let chars = without_spaces(&chars)?;
     if chars.len() > MAX_LENGTH {
         return None;
     }
@@ -52,6 +52,21 @@ fn without_thousands_points(input: &str) -> String {
         rest = after;
     }
     result + rest
+}
+
+/// Between digits, a space may only group them: `12 680`. Nothing for `2 1/2`,
+/// which would become 21/2.
+fn without_spaces(chars: &[char]) -> Option<Vec<char>> {
+    let mut result: Vec<char> = Vec::new();
+    for word in chars.split(|c| c.is_whitespace()).filter(|w| !w.is_empty()) {
+        let digits = word.iter().take_while(|c| c.is_ascii_digit()).count();
+        let follows_digit = result.last().is_some_and(char::is_ascii_digit);
+        if follows_digit && digits > 0 && digits != 3 {
+            return None;
+        }
+        result.extend(word);
+    }
+    Some(result)
 }
 
 struct Parser {
@@ -196,6 +211,8 @@ mod tests {
             ("50%", 0.5),
             ("46 %", 0.46),
             ("12 680", 12680.0),
+            ("1 234 567,5 + 1", 1_234_568.5),
+            ("3 , 5", 3.5),
             ("44/95", 0.463_157_894_736_842_1),
             ("1 / 3", 0.333_333_333_333_333_3),
             ("2^3", 8.0),
@@ -241,7 +258,8 @@ mod tests {
         }
         for input in [
             "", "abc", "2+", "(2", "2)", "1/0", "ln(0)", "ln(-1)", "1,2,3", "2pi", "sin", "()",
-            "*3", "1..2", "2(3)", "sin 1", "e e", "%", ".", "3;4",
+            "2 1/2", "1 000 00", "3 4", "10² 5", "*3", "1..2", "2(3)", "sin 1", "e e", "%", ".",
+            "3;4",
         ] {
             assert_eq!(evaluate(input), None, "{input}");
         }

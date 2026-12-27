@@ -155,8 +155,8 @@ impl Model {
             .ok_or_else(|| ModelError::EntityNotFound)
     }
 
-    /// Takes a question off the site, or puts it back. Unlike `active`, which
-    /// follows `content/`, this survives the next import.
+    /// Takes a question off the site, or puts it back. This survives the
+    /// next import. The database derives `active` from it and `in_content`.
     ///
     /// # Errors
     /// When there is no such question or the update fails.
@@ -167,7 +167,6 @@ impl Model {
             .ok_or_else(|| ModelError::EntityNotFound)?;
         let mut item = item.into_active_model();
         item.hidden = ActiveValue::set(hidden);
-        item.active = ActiveValue::set(!hidden);
         Ok(item.update(db).await?)
     }
 

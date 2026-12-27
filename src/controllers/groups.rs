@@ -380,28 +380,31 @@ async fn import(
     if rows.is_empty() {
         return fail("In der Datei stehen keine Schüler:innen.");
     }
-    let teacher = user.id.to_string();
-    let today = attempts::Model::count(&ctx.db, attempts::IMPORT, &teacher).await?;
-    if today.saturating_add(rows.len()) > MAX_IMPORTS_PER_DAY {
-        return fail(&format!(
-            "Innerhalb von 24 Stunden sind {MAX_IMPORTS_PER_DAY} Schüler:innen möglich. Bisher waren es {today}, in der Datei stehen {}.",
-            rows.len()
-        ));
-    }
+    // They survive deleting the student, so that the limit on mails holds.
+    let reserved =
+        attempts::Model::reserve_imports(&ctx.db, &user, rows.len(), MAX_IMPORTS_PER_DAY).await?;
+    let reserved = match reserved {
+        Ok(reserved) => reserved,
+        Err(today) => {
+            return fail(&format!(
+                "Innerhalb von 24 Stunden sind {MAX_IMPORTS_PER_DAY} Schüler:innen möglich. Bisher waren es {today}, in der Datei stehen {}.",
+                rows.len()
+            ))
+        }
+    };
     let mut imported = 0;
     let mut problems = Vec::new();
-    for row in &rows {
+    for (row, attempt) in rows.iter().zip(reserved) {
         match import_student(&ctx, &user, row).await {
-            Ok(()) => {
-                imported += 1;
-                // Survives deleting the student, so that the limit on mails holds.
-                attempts::Model::add(&ctx.db, attempts::IMPORT, &teacher).await?;
+            Ok(()) => imported += 1,
+            Err(problem) => {
+                attempt.delete(&ctx.db).await?;
+                problems.push(json!({
+                    "name": format!("{} {}", row.first_name, row.last_name),
+                    "email": row.email,
+                    "problem": problem,
+                }));
             }
-            Err(problem) => problems.push(json!({
-                "name": format!("{} {}", row.first_name, row.last_name),
-                "email": row.email,
-                "problem": problem,
-            })),
         }
     }
     let data = json!({

@@ -249,6 +249,29 @@ async fn an_invitation_is_for_one() {
 }
 
 #[tokio::test]
+async fn an_accepted_duel_does_not_expire_with_its_invitation() {
+    with_app(|request, ctx| async move {
+        let (_, _, base) = accepted(&request, &ctx).await;
+        let old = "UPDATE duels SET created_at = now() - interval '25 hours'";
+        ctx.db.execute_unprepared(old).await.unwrap();
+        // Creating one cleans up.
+        let eve = register_user(&ctx, "eve@example.com", "student").await;
+        duels::Model::create(&ctx.db, &eve, 3, 60).await.unwrap();
+        assert!(visit(&request, "/duels").await.contains(&base));
+        visit(&request, &base).await;
+
+        // The opponent never came back.
+        let gone = "UPDATE duels SET opponent_seen_at = now() - interval '25 hours'";
+        ctx.db.execute_unprepared(gone).await.unwrap();
+        assert!(!visit(&request, "/duels").await.contains(&base));
+        duels::Model::create(&ctx.db, &eve, 3, 60).await.unwrap();
+        let status = request.get(&base).await.status_code();
+        assert_eq!(status, StatusCode::NOT_FOUND);
+    })
+    .await;
+}
+
+#[tokio::test]
 async fn every_question_can_be_shown() {
     with_app(|request, ctx| async move {
         let (ada, _, base) = accepted(&request, &ctx).await;

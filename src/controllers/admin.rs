@@ -159,8 +159,10 @@ async fn hide_question(
     let item = items::Model::set_hidden(&ctx.db, id, params.hidden).await?;
     let state = if params.hidden {
         "ausgeblendet"
-    } else {
+    } else if item.active {
         "wieder sichtbar"
+    } else {
+        "nicht mehr ausgeblendet, fehlt aber in den aktuellen Inhalten"
     };
     let session = flash(session, "success", &format!("{} ist {state}.", item.key))?;
     Ok((session, format::redirect("/admin/questions")?).into_response())

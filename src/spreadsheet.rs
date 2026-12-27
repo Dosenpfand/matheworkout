@@ -1,16 +1,40 @@
 //! CSV files as Excel in German reads and writes them.
+use std::borrow::Cow;
+
+use encoding_rs::{MACINTOSH, WINDOWS_1252};
+
 use crate::models::users::ImportRow;
 
 const COLUMNS: [&str; 4] = ["Vorname", "Nachname", "E-Mail-Adresse", "Klasse"];
 
-/// Excel saves UTF-8 or, by default, Windows-1252. The latter is read as
-/// Latin-1, which differs only in signs that do not occur in names.
-fn decode(bytes: &[u8]) -> String {
+/// Excel saves UTF-8 or, as plain "CSV", the old encoding of the system:
+/// Windows-1252, or Mac Roman on a Mac. Nothing in the file says which one, and
+/// `ä` of one is `Š` of the other. Nothing when it fits neither.
+fn decode(bytes: &[u8]) -> Option<Cow<'_, str>> {
     let bytes = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes);
-    std::str::from_utf8(bytes).map_or_else(
-        |_| bytes.iter().map(|b| char::from(*b)).collect(),
-        str::to_string,
-    )
+    if let Ok(text) = std::str::from_utf8(bytes) {
+        return Some(text.into());
+    }
+    [WINDOWS_1252, MACINTOSH]
+        .into_iter()
+        .map(|encoding| encoding.decode_without_bom_handling(bytes).0)
+        .find(|text| is_plausible(text))
+}
+
+/// Whether the special characters are letters that make sense where they are.
+/// In the wrong encoding `Müller` has a sign in it, and `Jäger` is `JŠger`.
+fn is_plausible(text: &str) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    let is = |at: Option<usize>, test: fn(char) -> bool| {
+        at.and_then(|at| chars.get(at)).is_some_and(|c| test(*c))
+    };
+    chars.iter().enumerate().all(|(at, c)| {
+        let is_letter = c.is_alphabetic() && *c != 'Ÿ';
+        let is_misplaced = c.is_uppercase()
+            && is(at.checked_sub(1), char::is_alphabetic)
+            && is(at.checked_add(1), char::is_lowercase);
+        c.is_ascii() || (is_letter && !is_misplaced) || "’‘´–\u{a0}".contains(*c)
+    })
 }
 
 /// Reads the students of an uploaded file.
@@ -21,7 +45,9 @@ pub fn read_students(bytes: &[u8]) -> Result<Vec<ImportRow>, String> {
     if bytes.starts_with(b"PK") || bytes.starts_with(b"\xd0\xcf") {
         return Err("Das ist eine Excel-Datei. Bitte speichere sie in Excel mit „Speichern unter“ als CSV-Datei.".into());
     }
-    let text = decode(bytes);
+    let text = decode(bytes).ok_or(
+        "Die Umlaute in der Datei sind nicht lesbar. Bitte speichere sie in Excel als „CSV UTF-8“.",
+    )?;
     let header = text.lines().next().unwrap_or_default();
     let delimiter = if header.contains(';') { b';' } else { b',' };
     let mut reader = csv::ReaderBuilder::new()
@@ -97,9 +123,40 @@ mod tests {
             "Vorname;Nachname;E-Mail-Adresse;Klasse\r\nZoë;Müller; zoe@schule.at ;7A\r\n;;;\r\n";
         assert_eq!(names(text.as_bytes()), expected);
         assert_eq!(names(format!("\u{feff}{text}").as_bytes()), expected);
-        let latin1: Vec<u8> = text.chars().map(|c| c as u8).collect();
-        assert_eq!(names(&latin1), expected);
         assert_eq!(names(text.replace(';', ",").as_bytes()), expected);
+    }
+
+    /// Plain "CSV", as Excel saves it on Windows and on a Mac.
+    #[test]
+    fn reads_umlauts_in_old_encodings() {
+        let read = |encoding: &'static encoding_rs::Encoding, name: &str| {
+            let text =
+                format!("Vorname;Nachname;E-Mail-Adresse;Klasse\r\n{name};a@schule.at;7A\r\n");
+            let (bytes, _, lossy) = encoding.encode(&text);
+            assert!(!lossy, "{name}");
+            names(&bytes)
+        };
+        let german = [
+            "Jörg;Müller",
+            "Änne;Jäger",
+            "Özlem;Öllinger",
+            "Übeyde;Weiß",
+            "GÜNTHER;GRÖSSL",
+            "Käthe;Groß-Übelhör",
+            "René;Strauß",
+        ];
+        for name in german {
+            let expected = [format!("{} a@schule.at 7A", name.replace(';', " "))];
+            assert_eq!(read(WINDOWS_1252, name), expected);
+            assert_eq!(read(MACINTOSH, name), expected);
+        }
+        for name in ["Žana;Šuša", "Dušan;Köžer", "Seán;O’Brien"] {
+            let expected = [format!("{} a@schule.at 7A", name.replace(';', " "))];
+            assert_eq!(read(WINDOWS_1252, name), expected);
+        }
+        // `Müller` as "CSV (MS-DOS)"
+        let dos = b"Vorname;Nachname;E-Mail-Adresse;Klasse\nA;M\x81ller;a@schule.at;7A\n";
+        assert!(read_students(dos).unwrap_err().contains("CSV UTF-8"));
     }
 
     #[test]

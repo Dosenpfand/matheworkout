@@ -120,6 +120,8 @@ impl ExamFacts {
 
 impl Facts {
     fn earned(&self) -> Vec<&'static str> {
+        // Without a right answer in the class, everyone in it is first.
+        let ranked = self.correct > 0;
         [
             ("beginner", self.correct >= 1),
             ("intermediate", self.correct >= 10),
@@ -127,8 +129,8 @@ impl Facts {
             ("bad-luck", self.wrong_streak >= 5),
             ("board", self.last_correct && self.open_in_exam == 0),
             ("brain", self.last_correct && self.open_in_school == 0),
-            ("first", self.best_position == 1),
-            ("third", (1..=3).contains(&self.best_position)),
+            ("first", ranked && self.best_position == 1),
+            ("third", ranked && (1..=3).contains(&self.best_position)),
             ("night-owl", self.at_night >= 10),
             (
                 "nth-root",
@@ -310,6 +312,11 @@ mod tests {
     #[test]
     fn a_wrong_answer_earns_nothing() {
         assert!(facts().earned().is_empty());
+        let first_of_all = Facts {
+            best_position: 1,
+            ..facts()
+        };
+        assert!(first_of_all.earned().is_empty());
     }
 
     #[test]
@@ -322,8 +329,8 @@ mod tests {
             ("bad-luck", Facts { wrong_streak: 5, ..facts() }),
             ("board", Facts { last_correct: true, open_in_exam: 0, ..facts() }),
             ("brain", Facts { last_correct: true, open_in_school: 0, ..facts() }),
-            ("first", Facts { best_position: 1, ..facts() }),
-            ("third", Facts { best_position: 3, ..facts() }),
+            ("first", Facts { correct: 1, best_position: 1, ..facts() }),
+            ("third", Facts { correct: 1, best_position: 3, ..facts() }),
             ("night-owl", Facts { at_night: 10, ..facts() }),
             ("nth-root", Facts { last_correct: true, item_correct_by_all: 1, ..facts() }),
             ("infinity-rat", Facts { item_correct: 10, ..facts() }),

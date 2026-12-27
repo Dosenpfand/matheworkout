@@ -224,7 +224,7 @@ async fn there_is_one_at_a_time_and_it_is_private() {
 
         // Without a time limit, and without a grade when a question is missing.
         ctx.db
-            .execute_unprepared("UPDATE items SET active = false WHERE key = 'ahs-2026-pt1-01'")
+            .execute_unprepared("UPDATE items SET hidden = true WHERE key = 'ahs-2026-pt1-01'")
             .await
             .unwrap();
         post(&request, "/simulations", &[("exam", EXAM)]).await;

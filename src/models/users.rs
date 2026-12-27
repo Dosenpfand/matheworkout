@@ -318,7 +318,8 @@ impl Model {
         select(db, sql, values).await
     }
 
-    /// Forgets all answers, exams in Matura mode, duels and achievements.
+    /// Forgets all answers, exams in Matura mode, duels and achievements. The
+    /// exams of a class stay: there is only one attempt.
     ///
     /// # Errors
     /// When a query fails.
@@ -330,6 +331,7 @@ impl Model {
             .await?;
         simulations::Entity::delete_many()
             .filter(simulations::Column::UserId.eq(self.id))
+            .filter(simulations::Column::ClassExamId.is_null())
             .exec(&txn)
             .await?;
         // For the other one they are gone as well.

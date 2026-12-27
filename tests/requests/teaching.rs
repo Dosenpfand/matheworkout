@@ -405,6 +405,41 @@ async fn teachers_import_students_who_choose_a_password() {
 }
 
 #[tokio::test]
+async fn uploads_at_the_same_time_share_the_limit() {
+    with_app(|_request, ctx| async move {
+        let teacher = register_user(&ctx, "teacher@example.com", "teacher").await;
+        // On the one connection of a test they would wait for each other anyway.
+        let reserve = || async {
+            let db = loco_rs::db::connect(&ctx.config.database).await.unwrap();
+            let reserved = attempts::Model::reserve_imports(&db, &teacher, 30, 50).await;
+            db.close().await.unwrap();
+            reserved.unwrap().is_ok()
+        };
+        let granted = tokio::join!(reserve(), reserve(), reserve());
+        let granted = [granted.0, granted.1, granted.2];
+        assert_eq!(granted.iter().filter(|ok| **ok).count(), 1);
+        assert_eq!(attempts::Entity::find().count(&ctx.db).await.unwrap(), 30);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn names_are_escaped_in_mails() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx).await;
+        let sql = "UPDATE users SET email_verified_at = now(), last_name = '<a href=x>Klick</a>'";
+        ctx.db.execute_unprepared(sql).await.unwrap();
+        let file = "Vorname;Nachname;E-Mail-Adresse;Klasse\n<b>Z</b>;Neu;zoe@example.com;8B\n";
+        upload(&request, file.to_string()).await;
+        let mails = ctx.mailer.as_ref().unwrap().deliveries().messages;
+        let (_, html) = mails[0].split_once("text/html").expect("an HTML part");
+        assert!(html.contains("&lt;a href") && html.contains("&lt;b&gt;Z"));
+        assert!(!html.contains("<a href=3Dx") && !html.contains("<b>"));
+    })
+    .await;
+}
+
+#[tokio::test]
 async fn class_rank_awards_achievements() {
     with_app(|request, ctx| async move {
         setup(&request, &ctx).await;

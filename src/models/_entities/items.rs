@@ -16,10 +16,11 @@ pub struct Model {
     pub kind: String,
     #[sea_orm(column_type = "JsonBinary")]
     pub content: Json,
-    pub active: bool,
     pub task_id: i64,
     pub topic_id: i64,
     pub hidden: bool,
+    pub in_content: bool,
+    pub active: bool,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

@@ -23,7 +23,8 @@ const COUNTDOWN_SECONDS: i64 = 5;
 const REVIEW_SECONDS: i64 = 10;
 /// For what is on its way when the time is up
 const GRACE_SECONDS: i64 = 3;
-/// An invitation nobody accepts is gone after this time.
+/// An invitation nobody accepts is gone after this time, and so is an accepted
+/// one when the opponent does not come back for as long.
 pub const INVITATION_HOURS: i64 = 24;
 /// Browsers ask for news every second.
 const PRESENT_SECONDS: i64 = 6;
@@ -36,6 +37,13 @@ const MAX_FIELDS: usize = 20;
 const MAX_FIELD_LENGTH: usize = 200;
 
 impl ActiveModelBehavior for ActiveModel {}
+
+/// Whether a duel that has not started waits for too long. Accepting sets
+/// `opponent_seen_at`.
+fn is_expired() -> Expr {
+    let oldest = Utc::now() - Duration::hours(INVITATION_HOURS);
+    Expr::cust_with_values("coalesce(opponent_seen_at, created_at) < $1", [oldest])
+}
 
 /// A question with the answers so far.
 #[derive(Debug)]
@@ -171,7 +179,7 @@ impl Model {
         // Nobody can accept or start these any more.
         Entity::delete_many()
             .filter(Column::StartedAt.is_null())
-            .filter(Column::CreatedAt.lt(Utc::now() - Duration::hours(INVITATION_HOURS)))
+            .filter(is_expired())
             .exec(db)
             .await?;
         Ok(ActiveModel {
@@ -211,13 +219,12 @@ impl Model {
     /// # Errors
     /// When there is none or the query fails.
     pub async fn find_by_token(db: &DatabaseConnection, token: &str) -> ModelResult<Self> {
-        let oldest = Utc::now() - Duration::hours(INVITATION_HOURS);
         Entity::find()
             .filter(Column::Token.eq(token))
             .filter(
                 Condition::any()
                     .add(Column::StartedAt.is_not_null())
-                    .add(Column::CreatedAt.gt(oldest)),
+                    .add(sea_orm::ExprTrait::not(is_expired())),
             )
             .one(db)
             .await?
@@ -256,7 +263,8 @@ impl Model {
             LEFT JOIN duel_rounds r ON r.duel_id = d.id
             LEFT JOIN duel_answers a ON a.duel_round_id = r.id
             WHERE (d.user_id = $1 OR d.opponent_id = $1)
-                AND (d.started_at IS NOT NULL OR d.created_at > now() - $2 * interval '1 hour')
+                AND (d.started_at IS NOT NULL
+                    OR coalesce(d.opponent_seen_at, d.created_at) > now() - $2 * interval '1 hour')
             GROUP BY d.id, u.id ORDER BY d.id DESC";
         select(db, sql, [user_id.into(), INVITATION_HOURS.into()]).await
     }

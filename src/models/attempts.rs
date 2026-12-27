@@ -1,8 +1,10 @@
 //! Counts what may happen only so often, such as signing in with a wrong password.
 use chrono::{Duration, Utc};
 use loco_rs::prelude::*;
+use sea_orm::QuerySelect;
 
 pub use super::_entities::attempts::{ActiveModel, Column, Entity, Model};
+use super::users;
 
 impl ActiveModelBehavior for ActiveModel {}
 
@@ -54,7 +56,7 @@ fn shorten(key: &str) -> String {
 impl Model {
     /// # Errors
     /// When a query fails.
-    pub async fn add(db: &DatabaseConnection, kind: Kind, key: &str) -> ModelResult<Self> {
+    pub async fn add(db: &impl ConnectionTrait, kind: Kind, key: &str) -> ModelResult<Self> {
         // Nothing is kept longer than the longest limit needs.
         Entity::delete_many()
             .filter(Column::CreatedAt.lt(Utc::now() - Duration::minutes(IMPORT.minutes)))
@@ -70,7 +72,7 @@ impl Model {
 
     /// # Errors
     /// When the query fails.
-    pub async fn count(db: &DatabaseConnection, kind: Kind, key: &str) -> ModelResult<usize> {
+    pub async fn count(db: &impl ConnectionTrait, kind: Kind, key: &str) -> ModelResult<usize> {
         let count = Entity::find()
             .filter(Column::Kind.eq(kind.name))
             .filter(Column::Key.eq(shorten(key)))
@@ -78,6 +80,36 @@ impl Model {
             .count(db)
             .await?;
         Ok(usize::try_from(count).unwrap_or(usize::MAX))
+    }
+
+    /// Counts `wanted` imports of a teacher before they happen, so that uploads
+    /// at the same time cannot exceed `max` together. Without room for all of
+    /// them it counts none and returns how many there were before.
+    ///
+    /// # Errors
+    /// When a query fails.
+    pub async fn reserve_imports(
+        db: &DatabaseConnection,
+        teacher: &users::Model,
+        wanted: usize,
+        max: usize,
+    ) -> ModelResult<Result<Vec<Self>, usize>> {
+        let txn = db.begin().await?;
+        users::Entity::find_by_id(teacher.id)
+            .lock_exclusive()
+            .one(&txn)
+            .await?;
+        let key = teacher.id.to_string();
+        let before = Self::count(&txn, IMPORT, &key).await?;
+        if before.saturating_add(wanted) > max {
+            return Ok(Err(before));
+        }
+        let mut reserved = Vec::with_capacity(wanted);
+        for _ in 0..wanted {
+            reserved.push(Self::add(&txn, IMPORT, &key).await?);
+        }
+        txn.commit().await?;
+        Ok(Ok(reserved))
     }
 
     /// # Errors

@@ -95,6 +95,7 @@ async fn a_class_takes_an_exam() {
         let here = format!("/simulations/{}", own.id);
         assert!(!visit(&request, &here).await.contains("Abbrechen"));
         post(&request, &format!("{here}/delete"), &[]).await;
+        post(&request, "/account/statistics/delete", &[]).await;
         assert_eq!(simulations::Entity::find().count(&ctx.db).await.unwrap(), 1);
 
         sign_in(&request, &teacher).await;

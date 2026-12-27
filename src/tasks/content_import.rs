@@ -79,8 +79,8 @@ pub async fn import(db: &DatabaseConnection, approved_only: bool) -> Result<Repo
     }
     report.deactivated = execute(
         &txn,
-        "UPDATE items SET active = false, updated_at = now()
-        WHERE active AND NOT (key = ANY(string_to_array($1, ',')))",
+        "UPDATE items SET in_content = false, updated_at = now()
+        WHERE in_content AND NOT (key = ANY(string_to_array($1, ',')))",
         [keep.join(",").into()],
     )
     .await?;
@@ -179,14 +179,14 @@ async fn import_exam(
         for (position, item) in (1..).zip(&task.items) {
             report.items += execute(
                 txn,
-                "INSERT INTO items (key, position, kind, content, active, task_id, topic_id)
-                SELECT $1, $2, $3, $4, true, t.id, p.id FROM tasks t, topics p
+                "INSERT INTO items (key, position, kind, content, task_id, topic_id)
+                SELECT $1, $2, $3, $4, t.id, p.id FROM tasks t, topics p
                 WHERE t.key = $5 AND p.school = $6 AND p.code = $7
                 ON CONFLICT (key) DO UPDATE
                 SET position = excluded.position, kind = excluded.kind, content = excluded.content,
-                    active = NOT items.hidden, topic_id = excluded.topic_id, updated_at = now()
-                WHERE (items.position, items.kind, items.content, items.active, items.topic_id)
-                    IS DISTINCT FROM (excluded.position, excluded.kind, excluded.content, NOT items.hidden, excluded.topic_id)",
+                    in_content = true, topic_id = excluded.topic_id, updated_at = now()
+                WHERE (items.position, items.kind, items.content, items.in_content, items.topic_id)
+                    IS DISTINCT FROM (excluded.position, excluded.kind, excluded.content, true, excluded.topic_id)",
                 [
                     item_key(item).into(),
                     Value::from(position),

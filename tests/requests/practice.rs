@@ -8,7 +8,7 @@ use matheworkout::{
     },
     tasks::content_import::{import, Report},
 };
-use sea_orm::{ConnectionTrait, EntityTrait, PaginatorTrait};
+use sea_orm::{ColumnTrait, ConnectionTrait, EntityTrait, PaginatorTrait, QueryFilter};
 
 use super::{register_user, with_app};
 
@@ -69,6 +69,17 @@ async fn import_is_repeatable_and_keeps_answers() {
         let page = request.get("/tasks/ahs-2026-pt1-20").await.text();
         assert!(!page.contains("id=\"gone\""));
         assert_eq!(count(&ctx).await, 1);
+        // Hiding it and showing it again does not bring it back.
+        let gone = items::Entity::find()
+            .filter(items::Column::Key.eq("gone"))
+            .one(&ctx.db)
+            .await
+            .unwrap()
+            .unwrap();
+        for hidden in [true, false] {
+            let item = items::Model::set_hidden(&ctx.db, gone.id, hidden).await;
+            assert!(!item.unwrap().active);
+        }
     })
     .await;
 }
