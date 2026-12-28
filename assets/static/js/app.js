@@ -238,7 +238,7 @@ let installPrompt;
 function offerInstall(selector) {
   const offer = document.querySelector("[data-install]");
   if (!offer) return false;
-  // The start page has only a small link, which cannot be dismissed.
+  // The start page has only a small button, which cannot be dismissed.
   if (offer.querySelector("[data-install-dismiss]") && localStorage.getItem(INSTALL_DISMISSED) !== null) return false;
   for (const el of offer.querySelectorAll(selector)) el.hidden = false;
   offer.hidden = false;

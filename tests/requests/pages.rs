@@ -35,7 +35,7 @@ async fn start_page_and_dashboard_can_offer_the_installation() {
     with_app(|request, ctx| async move {
         // Hidden until the browser says that it is possible.
         let home = visit(&request, "/").await;
-        assert!(home.contains(r#"<div class="install-link" data-install hidden>"#));
+        assert!(home.contains(r#"<div class="install-button" data-install hidden>"#));
 
         register_user(&ctx, "ada@example.com", "student").await;
         let login = [("email", "ada@example.com"), ("password", "sehr-geheim-1")];

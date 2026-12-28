@@ -75,11 +75,9 @@ body:has(main.form-width) { background: linear-gradient(var(--grid) 1px, transpa
 .hero figcaption { width: fit-content; padding: .1rem .6rem; background: #fff; border-radius: var(--bs-border-radius-sm); }
 .book-label .lead { text-wrap: balance; }
 .book-label { padding: clamp(1.5rem, 4vw, 2.25rem); background: #fff; border: 2px solid var(--brand); border-radius: 1rem; outline: 1px solid var(--brand); outline-offset: -.6rem; }
-/* Quieter than the buttons to register and sign in above it. */
-.install-link { margin-top: 1rem; font-size: .95rem; color: var(--bs-secondary-color); }
-.install-link .btn { padding: 0; font-size: inherit; font-weight: 400; color: inherit; }
-.install-link summary { width: fit-content; }
-.install-link :is(.btn, summary):hover { color: var(--brand); }
+/* Smaller than the buttons to register and sign in above it. */
+.install-button { margin-top: 1rem; font-size: .95rem; color: var(--bs-secondary-color); }
+.install-button [open] summary { margin-bottom: .5rem; }
 .book-lines { margin: 1.75rem 0 0; }
 .book-lines div { display: flex; align-items: baseline; gap: .75rem; border-bottom: 1px solid #9db3a8; }
 .book-lines div + div { margin-top: .5rem; }

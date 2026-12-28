@@ -13,9 +13,9 @@
           <div class="d-flex flex-wrap gap-2"><a class="btn btn-primary btn-lg" href="/register">Registrieren</a> <a
               class="btn btn-outline-secondary btn-lg" href="/login">Anmelden</a></div>
           {# Shown by app.js where the site can be installed and is not yet. #}
-          <div class="install-link" data-install hidden>
-            <button class="btn btn-link" type="button" data-install-prompt hidden>Als App installieren</button>
-            <details data-install-manual hidden><summary>Als App installieren</summary>{% include "home/install_steps.html" %}</details>
+          <div class="install-button" data-install hidden>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-install-prompt hidden>Als App installieren</button>
+            <details data-install-manual hidden><summary class="btn btn-outline-secondary btn-sm">Als App installieren</summary>{% include "home/install_steps.html" %}</details>
           </div>
           <dl class="book-lines">
             <div><dt>AHS</dt><dd>{{ ahs.tasks }} Aufgaben mit {{ ahs.questions }} Fragen</dd></div>
