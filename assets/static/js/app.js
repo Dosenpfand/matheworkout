@@ -229,3 +229,49 @@ document.addEventListener("submit", (event) => {
   const question = event.target.dataset.confirm;
   if (question && !confirm(question)) event.preventDefault();
 });
+
+// Offers to install the site as an app. Chrome, Edge and so on say when that is possible
+// and bring their own dialog; on iPhones and iPads, and in
+// Firefox on Android, one has to do it by hand.
+const INSTALL_DISMISSED = "install-dismissed";
+let installPrompt;
+function offerInstall(selector) {
+  const offer = document.querySelector("[data-install]");
+  if (!offer) return false;
+  // The start page has only a small link, which cannot be dismissed.
+  if (offer.querySelector("[data-install-dismiss]") && localStorage.getItem(INSTALL_DISMISSED) !== null) return false;
+  for (const el of offer.querySelectorAll(selector)) el.hidden = false;
+  offer.hidden = false;
+  return true;
+}
+function hideInstall() {
+  const offer = document.querySelector("[data-install]");
+  if (offer) offer.hidden = true;
+}
+addEventListener("beforeinstallprompt", (event) => {
+  if (!offerInstall("[data-install-prompt]")) return;
+  // Instead of the browser's own banner.
+  event.preventDefault();
+  installPrompt = event;
+});
+addEventListener("appinstalled", hideInstall);
+document.addEventListener("DOMContentLoaded", () => {
+  // Only Apple has `standalone`; it is true when opened from the home screen.
+  if (navigator.standalone === false && navigator.maxTouchPoints > 1) {
+    offerInstall("[data-install-manual], [data-install-ios]");
+  } else if (/Android.*Firefox\//.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches) {
+    offerInstall("[data-install-manual], [data-install-firefox]");
+  }
+});
+document.addEventListener("click", async ({ target }) => {
+  if (target.matches("[data-install-dismiss]")) {
+    localStorage.setItem(INSTALL_DISMISSED, "yes");
+    hideInstall();
+  } else if (target.matches("button[data-install-prompt]") && installPrompt) {
+    // Works only once per event.
+    const prompt = installPrompt;
+    installPrompt = undefined;
+    hideInstall();
+    await prompt.prompt();
+  }
+});

@@ -11,6 +11,15 @@
   <a class="panel action" href="/topics"><strong>Themen</strong>Gezielt ein Gebiet üben</a>
   <a class="panel action" href="/duels"><strong>Duell</strong>Gleichzeitig gegen jemanden antreten</a>
 </div>
+{# Shown by app.js where the site can be installed and is not yet. #}
+<div class="mb-4" data-install hidden>
+  <section class="panel d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div><h2 class="panel-title mb-1">matheworkout als App</h2>
+      <span data-install-prompt hidden>Installiere matheworkout auf deinem Gerät und öffne es direkt, ohne Browser.</span>
+      {% include "home/install_steps.html" %}</div>
+    <div class="d-flex flex-wrap gap-2"><button class="btn btn-outline-secondary" type="button" data-install-dismiss>Nicht mehr anzeigen</button><button class="btn btn-primary" type="button" data-install-prompt hidden>Installieren</button></div>
+  </section>
+</div>
 {% set has_goal = goal.days_left is not none or goal.weekly %}
 {% if has_goal or not user.can_teach %}
 <section class="panel goal"><h2 class="visually-hidden">Dein Ziel</h2>
