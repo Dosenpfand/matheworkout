@@ -22,7 +22,7 @@ footer: Erwin Premstaller & Markus Gasser
 ## matheworkout.at
 * Üben von Mathematik-Grundkompetenzaufgaben
 * Für Lehrende und Lernende
-* Frei verfügbar
+* Kostenlos für Schüler:innen
 * Ohne Datensammlung und Benutzertracking
 * Keine Werbung
 ---
