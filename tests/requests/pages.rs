@@ -1,0 +1,31 @@
+use axum::http::StatusCode;
+use serde_json::Value;
+
+use super::with_app;
+
+#[tokio::test]
+async fn site_can_be_installed() {
+    with_app(|request, _ctx| async move {
+        let home = request.get("/").await.text();
+        assert!(home.contains(r#"<link rel="manifest" href="/static/manifest.webmanifest">"#));
+
+        let res = request.get("/static/manifest.webmanifest").await;
+        assert_eq!(res.status_code(), StatusCode::OK);
+        assert_eq!(res.header("content-type"), "application/manifest+json");
+        let manifest: Value = serde_json::from_str(&res.text()).unwrap();
+        assert!(manifest["name"].is_string());
+        assert_eq!(manifest["start_url"], "/");
+        assert_eq!(manifest["scope"], "/");
+        assert_eq!(manifest["display"], "standalone");
+
+        let icons = manifest["icons"].as_array().unwrap();
+        assert!(icons.iter().any(|icon| icon["purpose"] == "maskable"));
+        for icon in icons {
+            let src = icon["src"].as_str().unwrap();
+            let res = request.get(&format!("/static/{src}")).await;
+            assert_eq!(res.status_code(), StatusCode::OK, "{src}");
+            assert_eq!(res.header("content-type"), "image/png", "{src}");
+        }
+    })
+    .await;
+}

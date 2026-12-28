@@ -2,6 +2,7 @@ mod account;
 mod auth;
 mod class_exams;
 mod duels;
+mod pages;
 mod practice;
 mod reports;
 mod review;
