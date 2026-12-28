@@ -29,3 +29,13 @@ async fn site_can_be_installed() {
     })
     .await;
 }
+
+#[tokio::test]
+async fn example_duel_shows_avatars() {
+    with_app(|request, _ctx| async move {
+        let home = request.get("/").await.text();
+        let pictures = home.matches(r#"<img class="avatar" src="data:image/svg"#);
+        assert_eq!(pictures.count(), 2);
+    })
+    .await;
+}

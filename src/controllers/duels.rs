@@ -12,6 +12,7 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 
 use crate::{
+    avatar::Look,
     content::Renderer,
     grading::{Given, Submission},
     models::{
@@ -19,7 +20,7 @@ use crate::{
         exams, tasks, users,
     },
     settings::Settings,
-    views::layout::{avatar, date, flash, page},
+    views::layout::{avatar, date, encode, flash, page},
 };
 
 /// Results stay open for long; nobody asks for a rematch after this time.
@@ -527,6 +528,13 @@ async fn rematch(
     format::redirect(&path(&next))
 }
 
+/// Data for `avatar.html` with a picture that belongs to no user.
+fn example_avatar<const N: usize>(parts: [(&str, &str); N]) -> Value {
+    let chosen = parts.map(|(part, value)| (part.to_string(), value.to_string()));
+    let svg = Look::new(&chosen.into()).svg();
+    json!({ "url": format!("data:image/svg+xml,{}", encode(&svg)) })
+}
+
 /// A made-up result for the start page, in the shape of [`state`].
 #[must_use]
 pub fn example() -> Value {
@@ -536,13 +544,30 @@ pub fn example() -> Value {
         ("Vektoren", 120, 135),
     ];
     let result = |points: i64| json!({ "correct": points > 0, "points": points, "share": points * 100 / duels::MAX_POINTS });
+    let lena = example_avatar([
+        ("face", "laugh"),
+        ("hair", "ponytail"),
+        ("hair_color", "ginger"),
+        ("glasses", "round"),
+        ("shirt", "pi"),
+        ("background", "lemon"),
+    ]);
+    let jakob = example_avatar([
+        ("skin", "tan"),
+        ("face", "sceptical"),
+        ("hair", "curly"),
+        ("hair_color", "dark"),
+        ("shirt", "hoodie"),
+        ("shirt_color", "green"),
+        ("background", "sky"),
+    ]);
     json!({
         "ending": "won",
         "questions": rounds.len(),
         "correct": { "mine": 3, "theirs": 2 },
         "players": {
-            "me": { "name": "Lena", "avatar": { "initials": "L" }, "points": 385 },
-            "other": { "name": "Jakob", "avatar": { "initials": "J" }, "points": 260 },
+            "me": { "name": "Lena", "avatar": lena, "points": 385 },
+            "other": { "name": "Jakob", "avatar": jakob, "points": 260 },
         },
         "rounds": (1..).zip(rounds).map(|(position, (title, mine, theirs))| json!({
             "position": position,
