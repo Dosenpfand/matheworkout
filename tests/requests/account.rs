@@ -4,6 +4,7 @@ use matheworkout::{
     avatar::Look,
     models::{answers, avatars, items, learning_groups, users},
     tasks::content_import::import,
+    views::layout::{season, today},
 };
 use sea_orm::{ActiveModelTrait, EntityTrait, IntoActiveModel, PaginatorTrait};
 
@@ -264,6 +265,27 @@ async fn pictures_are_only_for_people_the_user_knows() {
         assert!(visit(&request, "/account/export")
             .await
             .contains("\"hair\": \"bob\""));
+
+        // Headwear of another season cannot be picked, but stays once it is saved.
+        let headwear = match season(today()) {
+            Some("pride") => "santa",
+            _ => "rainbow_beanie",
+        };
+        let look = |hair: &str| {
+            let chosen = [("hair", hair), ("headwear", headwear)];
+            Look::new(&chosen.map(|(k, v)| (k.to_string(), v.to_string())).into())
+        };
+        let wear = [("hair", "bob"), ("headwear", headwear)];
+        post(&request, "/account/avatar", &wear).await;
+        assert_eq!(request.get(&path).await.text(), res.text());
+        let user = reload(&ctx, &student).await.unwrap();
+        avatars::Model::store(&ctx.db, user, &look("afro"))
+            .await
+            .unwrap();
+        let editor = visit(&request, "/account/avatar").await;
+        assert!(editor.contains(&format!("avatar-headwear-{headwear}\"")));
+        post(&request, "/account/avatar", &wear).await;
+        assert_eq!(request.get(&path).await.text(), look("bob").svg());
 
         for (email, sees) in [
             ("teacher", true),

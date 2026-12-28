@@ -23,6 +23,8 @@ struct Choice {
     art: &'static str,
     /// What lies behind the head.
     back: &'static str,
+    /// The [`season`](crate::views::layout::season) in which it can be picked; always if `None`.
+    season: Option<&'static str>,
 }
 
 const fn choice(value: &'static str, label: &'static str, art: &'static str) -> Choice {
@@ -40,6 +42,14 @@ const fn layered(
         label,
         art,
         back,
+        season: None,
+    }
+}
+
+const fn seasonal(season: &'static str, choice: Choice) -> Choice {
+    Choice {
+        season: Some(season),
+        ..choice
     }
 }
 
@@ -311,6 +321,38 @@ const PARTS: &[Part] = &[
                 "Krone",
                 r##"<path d="M62 64l-8-38 25 17 21-27 21 27 25-17-8 38c-22-7-54-7-76 0z"/><g fill="#fff" fill-opacity=".75"><circle cx="100" cy="50" r="5"/><circle cx="78" cy="53" r="3.5"/><circle cx="122" cy="53" r="3.5"/></g>"##,
             ),
+            seasonal(
+                "winter",
+                choice(
+                    "santa",
+                    "Weihnachtsmütze",
+                    r##"<path fill="#c4302b" d="M54 70C52 38 74 20 104 20c30 0 52 18 58 54l-14 2c-3-12-7-19-13-24 5 6 9 12 11 18z"/><path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="3" stroke-linecap="round" d="M135 52c-6-6-13-10-21-12"/><g fill="#fff"><circle cx="156" cy="82" r="11"/><rect x="48" y="60" width="104" height="19" rx="9.5"/></g><path fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2.5" stroke-linecap="round" d="M62 72q5 3 10 0M94 73q6 3 12 0M126 72q5 3 10 0M151 87q5 3 10 0"/>"##,
+                ),
+            ),
+            seasonal(
+                "winter",
+                choice(
+                    "winter_beanie",
+                    "Winterhaube",
+                    r##"<circle fill="#fff" cx="100" cy="20" r="13"/><path fill="none" stroke="#000" stroke-opacity=".15" stroke-width="2" stroke-linecap="round" d="M94 16l3 4M104 13l-1 5M106 23l-4-2M96 26l2-3"/><path d="M54 70C50 38 74 25 100 25s50 13 46 45z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M59 47l8-6 8 6 8-6 9 6 8-6 8 6 9-6 8 6 8-6 8 6"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M76 50v8M72.5 52l7 4M79.5 52l-7 4M100 50v8M96.5 52l7 4M103.5 52l-7 4M124 50v8M120.5 52l7 4M127.5 52l-7 4"/><rect fill="#fff" x="50" y="60" width="100" height="18" rx="8"/><path stroke="#000" stroke-opacity=".12" stroke-width="2.5" stroke-linecap="round" d="M62 64v10M74 64v10M87 64v10M100 64v10M113 64v10M126 64v10M138 64v10"/>"##,
+                ),
+            ),
+            seasonal(
+                "pride",
+                choice(
+                    "rainbow_beanie",
+                    "Regenbogenhaube",
+                    r##"<circle fill="#fff" cx="100" cy="21" r="11"/><path fill="#e50000" d="M54 70C50 38 74 25 100 25S150 38 146 70z"/><path fill="#ff8d00" d="M60.9 70C57.5 42.8 77.9 31.8 100 31.8S142.5 42.8 139.1 70z"/><path fill="#ffee00" d="M67.8 70C65 47.6 81.8 38.5 100 38.5S135 47.6 132.2 70z"/><path fill="#028121" d="M74.7 70C72.5 52.4 85.7 45.2 100 45.2S127.5 52.4 125.3 70z"/><path fill="#004cff" d="M81.6 70C80 57.2 89.6 52 100 52S120 57.2 118.4 70z"/><path fill="#770088" d="M88.5 70C87.5 62 93.5 58.8 100 58.8S112.5 62 111.5 70z"/><rect fill="#770088" x="50" y="60" width="100" height="18" rx="8"/><rect fill="#fff" fill-opacity=".3" x="50" y="60" width="100" height="18" rx="8"/>"##,
+                ),
+            ),
+            seasonal(
+                "pride",
+                choice(
+                    "rainbow_headband",
+                    "Regenbogen-Schweißband",
+                    r##"<path fill="#e50000" d="M57 82L61 65C86 57 114 57 139 65L143 82c-26-8-60-8-86 0z"/><path fill="#ff8d00" d="M57 82L60.3 67.8C85.3 59.8 114.7 59.8 139.7 67.8L143 82c-26-8-60-8-86 0z"/><path fill="#ffee00" d="M57 82L59.7 70.7C84.7 62.7 115.3 62.7 140.3 70.7L143 82c-26-8-60-8-86 0z"/><path fill="#028121" d="M57 82L59 73.5C84 65.5 116 65.5 141 73.5L143 82c-26-8-60-8-86 0z"/><path fill="#004cff" d="M57 82L58.3 76.3C83.3 68.3 116.7 68.3 141.7 76.3L143 82c-26-8-60-8-86 0z"/><path fill="#770088" d="M57 82L57.7 79.2C82.7 71.2 117.3 71.2 142.3 79.2L143 82c-26-8-60-8-86 0z"/>"##,
+                ),
+            ),
         ],
     },
     Part {
@@ -402,7 +444,13 @@ const CLOTH: &[Choice] = &[
 const HEAD: &str = r##"<path d="M84 122h32v31l14 6-30 32-30-32 14-6z"/><path fill="#000" fill-opacity=".15" d="M84 134c8 8 24 8 32 0v6c-8 9-24 9-32 0z"/><circle cx="59" cy="96" r="9"/><circle cx="141" cy="96" r="9"/><path d="M58 88c0-28 18-42 42-42s42 14 42 42c0 32-18 52-42 52S58 120 58 88z"/><path fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2.5" stroke-linecap="round" d="M100 95q-6 11 1 11"/>"##;
 
 /// These sit on the hair; the others press it down.
-const ON_TOP_OF_HAIR: [&str; 4] = ["none", "headband", "headphones", "crown"];
+const ON_TOP_OF_HAIR: [&str; 5] = [
+    "none",
+    "headband",
+    "rainbow_headband",
+    "headphones",
+    "crown",
+];
 
 /// The chosen value of every part. Unknown ones never get in, see [`Look::new`].
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -436,6 +484,28 @@ impl Look {
                 .map(|part| (part.name.to_string(), pick(part)))
                 .collect(),
         )
+    }
+
+    /// What a user picks in the editor. Choices of another season become the default
+    /// ones, unless the `saved` picture has them already.
+    #[must_use]
+    pub fn pick(chosen: &BTreeMap<String, String>, season: Option<&str>, saved: &Self) -> Self {
+        let mut look = Self::new(chosen);
+        for part in PARTS {
+            let choice = part
+                .choices
+                .iter()
+                .find(|c| c.value == look.value(part.name));
+            if !choice.is_some_and(|c| saved.may_pick(part, c, season)) {
+                look = look.with(part.name, part.default);
+            }
+        }
+        look
+    }
+
+    /// Whether the user with this saved picture can pick the choice.
+    fn may_pick(&self, part: &Part, choice: &Choice, season: Option<&str>) -> bool {
+        choice.season.is_none() || choice.season == season || self.value(part.name) == choice.value
     }
 
     fn with(&self, part: &str, value: &str) -> Self {
@@ -500,11 +570,16 @@ impl Look {
     }
 
     /// Everything there is to choose from, for the editor. Every choice comes with
-    /// its colour or with the picture as it would look with it.
+    /// its colour or with the picture as it would look with it. `season` and `saved`
+    /// are those of [`Look::pick`].
     #[must_use]
-    pub fn options(&self) -> Value {
+    pub fn options(&self, season: Option<&str>, saved: &Self) -> Value {
         let parts = PARTS.iter().map(|part| {
-            let choices = part.choices.iter().map(|c| {
+            let offered = part
+                .choices
+                .iter()
+                .filter(|c| saved.may_pick(part, c, season));
+            let choices = offered.map(|c| {
                 let mut look = self.with(part.name, c.value);
                 if part.name == "hair" {
                     // Would hide what there is to choose.
@@ -572,6 +647,33 @@ mod tests {
         assert_eq!(look, Look::default().with("hair", "bob"));
         let saved = serde_json::to_value(&look).unwrap();
         assert_eq!(serde_json::from_value::<Look>(saved).unwrap(), look);
+    }
+
+    #[test]
+    fn seasonal_choices_stay_after_their_season() {
+        let plain = Look::default();
+        for (season, other, headwear) in [
+            ("winter", "pride", "santa"),
+            ("winter", "pride", "winter_beanie"),
+            ("pride", "winter", "rainbow_beanie"),
+            ("pride", "winter", "rainbow_headband"),
+        ] {
+            let look = plain.with("headwear", headwear);
+            let offers = |season, saved: &Look| {
+                let value = format!("\"{headwear}\"");
+                saved.options(season, saved).to_string().contains(&value)
+            };
+            assert_eq!(Look::pick(&look.0, Some(season), &plain), look);
+            assert!(offers(Some(season), &plain));
+            for later in [None, Some(other)] {
+                assert_eq!(Look::pick(&look.0, later, &plain), plain, "{headwear}");
+                assert!(!offers(later, &plain), "{headwear}");
+                // Changing something else keeps it.
+                let changed = look.with("hair", "bob");
+                assert_eq!(Look::pick(&changed.0, later, &look), changed);
+                assert!(offers(later, &look), "{headwear}");
+            }
+        }
     }
 
     #[test]

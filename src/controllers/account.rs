@@ -19,7 +19,7 @@ use crate::{
         user_achievements::{self, ACHIEVEMENTS},
         users::{self, ProfileParams, MIN_PASSWORD_LENGTH},
     },
-    views::layout::{flash, page, today},
+    views::layout::{flash, page, season, today},
 };
 
 #[derive(Debug, Deserialize)]
@@ -150,12 +150,14 @@ async fn edit_avatar(
     State(ctx): State<AppContext>,
     Query(chosen): Query<BTreeMap<String, String>>,
 ) -> Result<Response> {
+    let saved = avatars::Model::look_of(&ctx.db, &user).await?;
+    let season = season(today());
     let look = if chosen.is_empty() {
-        avatars::Model::look_of(&ctx.db, &user).await?
+        saved.clone()
     } else {
-        Look::new(&chosen)
+        Look::pick(&chosen, season, &saved)
     };
-    let data = json!({ "picture": look.svg(), "parts": look.options() });
+    let data = json!({ "picture": look.svg(), "parts": look.options(season, &saved) });
     page(&v, session, Some(&user), "account/avatar.html", data)
 }
 
@@ -166,7 +168,9 @@ async fn save_avatar(
     State(ctx): State<AppContext>,
     Form(chosen): Form<BTreeMap<String, String>>,
 ) -> Result<Response> {
-    avatars::Model::store(&ctx.db, user, &Look::new(&chosen)).await?;
+    let saved = avatars::Model::look_of(&ctx.db, &user).await?;
+    let look = Look::pick(&chosen, season(today()), &saved);
+    avatars::Model::store(&ctx.db, user, &look).await?;
     back(session, "success", "Dein Profilbild ist gespeichert.")
 }
 
