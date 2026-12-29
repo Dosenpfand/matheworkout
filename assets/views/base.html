@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1c6b4f">
   <title>{% block title %}matheworkout{% endblock title %}</title>
+  {# What messengers and social networks show for a link, see `views/preview.rs`. #}
+  {% set shared = preview | default(value={}) %}
+  {% set description = shared.description | default(value="Übe mit echten Aufgaben der österreichischen Zentralmatura (AHS und BHS), mit sofortiger Auswertung und Lösungen. Kostenlos für Schüler:innen.") %}
+  <meta name="description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="matheworkout">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:title" content="{{ shared.title | default(value="Übe für die Mathematik-Matura") }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ base_url }}/static/img/{{ shared.image | default(value="share.png") }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ shared.image_alt | default(value="matheworkout: Übe für die Mathematik-Matura") }}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">

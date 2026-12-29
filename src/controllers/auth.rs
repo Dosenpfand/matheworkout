@@ -20,7 +20,10 @@ use crate::{
         users::{self, RegisterParams, MIN_PASSWORD_LENGTH},
     },
     settings::Settings,
-    views::layout::{encode, flash, page},
+    views::{
+        layout::{encode, flash, page},
+        preview,
+    },
 };
 
 #[derive(Debug, Deserialize)]
@@ -89,13 +92,17 @@ async fn login_form(
     MaybeCurrentUser(user): MaybeCurrentUser<users::Model>,
     session: Session,
     Query(query): Query<LoginQuery>,
-    State(_ctx): State<AppContext>,
+    State(ctx): State<AppContext>,
 ) -> Result<Response> {
     if user.is_some() {
         return format::redirect(safe_path(&query.return_to));
     }
     let return_to = safe_path(&query.return_to);
-    let data = json!({ "return_to": return_to, "return_to_encoded": encode(return_to) });
+    let data = json!({
+        "return_to": return_to,
+        "return_to_encoded": encode(return_to),
+        "preview": preview::of_link(&ctx, return_to).await?,
+    });
     page(&v, session, None, "auth/login.html", data)
 }
 

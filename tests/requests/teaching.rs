@@ -207,8 +207,11 @@ async fn sharing_makes_an_independent_copy() {
         )
         .await;
         let other = register_user(&ctx, "other@example.com", "teacher").await;
-        sign_in_as(&request, &other).await;
         let share = format!("/share/{}", original.share_token);
+        post(&request, "/logout", &[]).await;
+        let preview = visit(&request, &format!("/login?return_to={share}")).await;
+        assert!(preview.contains("content=\"Hausübung „Übung“ zum Kopieren\""));
+        sign_in_as(&request, &other).await;
         assert!(visit(&request, &share).await.contains("einer Frage"));
         post(&request, &share, &[]).await;
 

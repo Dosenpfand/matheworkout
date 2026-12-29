@@ -1,6 +1,14 @@
 use async_trait::async_trait;
+use axum::{
+    http::{header::ACCEPT, request::Parts, HeaderValue, Method},
+    response::Response,
+};
 use chrono::{offset::Local, Duration};
-use loco_rs::{auth::session::SessionUser, hash, prelude::*};
+use loco_rs::{
+    auth::session::{signed_out, SessionUser},
+    hash,
+    prelude::*,
+};
 use sea_orm::{Condition, FromQueryResult, QueryOrder, TransactionTrait};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -80,6 +88,24 @@ impl SessionUser for Model {
             Err(ModelError::EntityNotFound) => Ok(None),
             Err(err) => Err(err.into()),
         }
+    }
+
+    /// Messengers that fetch a shared link for its preview accept anything instead of asking for
+    /// HTML. They go to the sign-in page like browsers do; HTMX gets its 401, see `app.js`.
+    async fn on_signed_out(ctx: &AppContext, parts: &Parts) -> Response {
+        let accepts_anything = parts.headers.get(ACCEPT).is_none_or(|accept| {
+            accept.is_empty() || accept.to_str().is_ok_and(|a| a.contains("*/*"))
+        });
+        let is_page = [Method::GET, Method::HEAD].contains(&parts.method)
+            && !parts.headers.contains_key("hx-request");
+        if !(is_page && accepts_anything) {
+            return signed_out(parts, ctx);
+        }
+        let mut parts = parts.clone();
+        parts
+            .headers
+            .insert(ACCEPT, HeaderValue::from_static("text/html"));
+        signed_out(&parts, ctx)
     }
 }
 

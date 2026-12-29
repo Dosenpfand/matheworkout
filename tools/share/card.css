@@ -1,0 +1,7 @@
+/* The look of the start page, see assets/static/css/app.css. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; src: url("../../assets/static/vendor/plex/ibm-plex-sans-latin-wght-normal.woff2"); }
+@font-face { font-family: Caveat; font-weight: 700; src: url("../../assets/static/vendor/caveat/caveat-bold.woff2"); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; display: grid; place-items: center; font-family: "IBM Plex Sans"; color: #17231e; text-align: center; }
+h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
+.red-pen { font-family: Caveat; font-weight: 700; color: #c4302b; position: absolute; }
