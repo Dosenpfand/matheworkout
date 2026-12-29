@@ -159,13 +159,15 @@ async fn check_login(
         .await
         .ok()
         .filter(|user| user.verify_password(&params.password));
-    if user.is_some() {
+    if let Some(user) = user {
         for attempt in added {
             attempt.delete(&ctx.db).await?;
         }
         attempts::Model::clear(&ctx.db, attempts::LOGIN, &email).await?;
+        let user = user.renew_password_hash(&ctx.db, &params.password).await?;
+        return Ok(Some(Ok(user)));
     }
-    Ok(Some(user.ok_or(())))
+    Ok(Some(Err(())))
 }
 
 #[debug_handler]

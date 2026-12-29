@@ -61,6 +61,7 @@ pub const ACHIEVEMENTS: [Achievement; 26] = [
 /// Everything the rules look at, right after an answer was stored.
 #[derive(Debug, Default, FromQueryResult)]
 struct Facts {
+    /// With those on the previous site
     total: i64,
     correct: i64,
     correct_today: i64,
@@ -176,8 +177,8 @@ impl Facts {
             ), here AS (
                 SELECT e.id, e.school FROM tasks t JOIN exams e ON e.id = t.exam_id WHERE t.id = $3
             )
-            SELECT count(*) AS total,
-                count(*) FILTER (WHERE correct) AS correct,
+            SELECT $7 + count(*) AS total,
+                $8 + count(*) FILTER (WHERE correct) AS correct,
                 count(*) FILTER (WHERE correct AND created_at > now() - interval '1 day') AS correct_today,
                 count(*) FILTER (WHERE (created_at AT TIME ZONE 'Europe/Vienna')::time >= '22:00'
                     OR (created_at AT TIME ZONE 'Europe/Vienna')::time < '04:00') AS at_night,
@@ -211,6 +212,8 @@ impl Facts {
             member_for_a_year.into(),
             best_position.into(),
             weeks_in_a_row.into(),
+            i64::from(user.earlier_answers).into(),
+            i64::from(user.earlier_correct).into(),
         ];
         let facts = select::<Self>(txn, sql, values).await?.pop();
         facts.ok_or_else(|| ModelError::EntityNotFound)

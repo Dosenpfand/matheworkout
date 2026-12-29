@@ -45,14 +45,7 @@ impl Model {
         owner: &users::Model,
         name: &str,
     ) -> ModelResult<Self> {
-        Ok(ActiveModel {
-            name: ActiveValue::set(name.trim().to_string()),
-            join_token: ActiveValue::set(hash::random_string(40)),
-            user_id: ActiveValue::set(owner.id),
-            ..Default::default()
-        }
-        .insert(db)
-        .await?)
+        Ok(ActiveModel::new(owner.id, name).insert(db).await?)
     }
 
     /// The teacher's class with this name.
@@ -135,7 +128,7 @@ impl Model {
         let sql = "
             SELECT u.id, u.first_name, u.last_name, u.email, u.avatar_at,
                 coalesce(u.imported_by = $2, false) AND u.password = $3 AS unused,
-                (SELECT count(*) FROM answers WHERE user_id = u.id AND correct) AS correct
+                u.earlier_correct + (SELECT count(*) FROM answers WHERE user_id = u.id AND correct) AS correct
             FROM users u JOIN group_members m ON m.user_id = u.id
             WHERE m.learning_group_id = $1
             ORDER BY u.last_name, u.first_name, u.id";
@@ -192,8 +185,9 @@ impl Model {
         let sql = "
             WITH scores AS (
                 SELECT m.learning_group_id, m.user_id,
-                    (SELECT count(*) FROM answers a WHERE a.user_id = m.user_id AND a.correct) AS correct
-                FROM group_members m
+                    u.earlier_correct
+                        + (SELECT count(*) FROM answers a WHERE a.user_id = u.id AND a.correct) AS correct
+                FROM group_members m JOIN users u ON u.id = m.user_id
                 WHERE m.learning_group_id IN
                     (SELECT learning_group_id FROM group_members WHERE user_id = $1)
             ), ranked AS (
@@ -209,6 +203,17 @@ impl Model {
 }
 
 impl ActiveModel {
+    /// A class with a new link to join.
+    #[must_use]
+    pub fn new(owner_id: i64, name: &str) -> Self {
+        Self {
+            name: ActiveValue::set(name.trim().to_string()),
+            join_token: ActiveValue::set(hash::random_string(40)),
+            user_id: ActiveValue::set(owner_id),
+            ..Default::default()
+        }
+    }
+
     /// # Errors
     /// When the update fails.
     pub async fn rename(mut self, db: &DatabaseConnection, name: &str) -> ModelResult<Model> {

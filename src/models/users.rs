@@ -15,12 +15,13 @@ use uuid::Uuid;
 
 pub use super::_entities::users::{self, ActiveModel, Entity, Model};
 use super::{answers, duels, select, simulations, user_achievements};
+use crate::legacy_password;
 
 pub const RESET_TOKEN_EXPIRATION_MIN: i64 = 60;
 /// Imported students choose their password within this time.
 pub const ACTIVATION_EXPIRATION_MIN: i64 = 7 * 24 * 60;
 /// Not a hash, so nobody can sign in with it.
-pub(super) const NO_PASSWORD: &str = "!";
+pub(crate) const NO_PASSWORD: &str = "!";
 pub const MIN_PASSWORD_LENGTH: usize = 8;
 
 pub const ROLE_STUDENT: &str = "student";
@@ -166,6 +167,26 @@ impl Model {
     #[must_use]
     pub fn verify_password(&self, password: &str) -> bool {
         hash::verify_password(password, &self.password)
+            || legacy_password::verify(password, &self.password)
+    }
+
+    /// Replaces a hash of the previous site, now that the password is known.
+    /// A link to reset it stays valid.
+    ///
+    /// # Errors
+    /// When hashing or the update fails.
+    pub async fn renew_password_hash(
+        self,
+        db: &DatabaseConnection,
+        password: &str,
+    ) -> ModelResult<Self> {
+        if !legacy_password::is_legacy(&self.password) {
+            return Ok(self);
+        }
+        let hashed = hash::hash_password(password).map_err(|e| ModelError::Any(e.into()))?;
+        let mut user = self.into_active_model();
+        user.password = ActiveValue::set(hashed);
+        Ok(user.update(db).await?)
     }
 
     #[must_use]
@@ -330,7 +351,7 @@ impl Model {
         let sql = "
             SELECT id, first_name, last_name, email, role, school_type,
                 email_verified_at IS NOT NULL AS verified,
-                (SELECT count(*) FROM answers WHERE user_id = users.id) AS answers,
+                earlier_answers + (SELECT count(*) FROM answers WHERE user_id = users.id) AS answers,
                 count(*) OVER () AS total
             FROM users
             WHERE strpos(lower(first_name || ' ' || last_name || ' ' || email), lower($1)) > 0
@@ -373,6 +394,10 @@ impl Model {
             .filter(user_achievements::Column::UserId.eq(self.id))
             .exec(&txn)
             .await?;
+        let mut user = self.clone().into_active_model();
+        user.earlier_answers = ActiveValue::set(0);
+        user.earlier_correct = ActiveValue::set(0);
+        user.update(&txn).await?;
         txn.commit().await?;
         Ok(())
     }

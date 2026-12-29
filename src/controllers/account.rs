@@ -366,6 +366,8 @@ async fn export(
             .filter(|a| names.iter().any(|name| name == a.name))
             .collect::<Vec<_>>(),
         "answers": answers,
+        "earlier_answers": user.earlier_answers,
+        "earlier_correct": user.earlier_correct,
         "simulations": simulations,
         "duels": own_duels,
         "reports": reports,

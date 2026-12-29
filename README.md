@@ -46,6 +46,31 @@ Settings are read from the environment, see `config/production.yaml`:
 
 The test site neu.matheworkout.at runs this image, see [home-server](https://github.com/Dosenpfand/home-server).
 
+## Move from the previous site
+
+The Python site had other questions, so only accounts with their passwords, classes, achievements and the
+number of answers are taken over. Assignments are not, and classes get new links to join.
+
+1. Approve the tasks at `/review`; in production, others are missing.
+2. Stop the old site and dump its database.
+3. Start the new site with an empty database, not public yet.
+4. Try it in the running container, then import for real; it is all or nothing, and only once:
+
+   ```sh
+   export LEGACY_DATABASE_URL=postgres://user:password@host:5432/name   # only read, reachable from the container
+   docker exec -e LEGACY_DATABASE_URL <container> matheworkout-cli task legacy_import dry_run:true
+   docker exec -e LEGACY_DATABASE_URL <container> matheworkout-cli task legacy_import
+   ```
+
+   The report names what was left out by its old id. Accounts whose addresses differ only in upper and lower
+   case stop the import; change or deactivate one of them in the old database.
+5. Sign in with an old account, then point the domain to the new site.
+6. Tell teachers about the new links and the assignments.
+7. Delete the old database and the dump after a few weeks.
+
+Rehearse it before: restore a dump to a local Postgres and run `cargo loco task legacy_import dry_run:true`.
+The dump holds personal data, so keep it out of the repo and delete it afterwards.
+
 ## Test
 
 ```sh

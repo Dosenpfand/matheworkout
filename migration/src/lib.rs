@@ -13,6 +13,7 @@ mod m20261227_000004_confirmed_reports;
 mod m20261228_000001_duels;
 mod m20261228_000002_drawn_avatars;
 mod m20261228_000003_items_in_content;
+mod m20261229_000001_earlier_answers;
 
 pub struct Migrator;
 
@@ -32,6 +33,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261228_000001_duels::Migration),
             Box::new(m20261228_000002_drawn_avatars::Migration),
             Box::new(m20261228_000003_items_in_content::Migration),
+            Box::new(m20261229_000001_earlier_answers::Migration),
             // inject-above (do not remove this comment)
         ]
     }

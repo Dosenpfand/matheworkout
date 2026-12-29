@@ -186,13 +186,15 @@ impl Model {
         super::select(db, sql, [user_id.into(), school.into()]).await
     }
 
-    /// How many answers were right and how many there are.
+    /// How many answers were right and how many there are, with those on the
+    /// previous site.
     ///
     /// # Errors
     /// When the query fails.
     pub async fn totals(db: &DatabaseConnection, user_id: i64) -> ModelResult<Totals> {
-        let sql = "SELECT count(*) FILTER (WHERE correct) AS correct, count(*) AS total
-            FROM answers WHERE user_id = $1";
+        let sql = "SELECT u.earlier_correct + count(a.id) FILTER (WHERE a.correct) AS correct,
+                u.earlier_answers + count(a.id) AS total
+            FROM users u LEFT JOIN answers a ON a.user_id = u.id WHERE u.id = $1 GROUP BY u.id";
         let statement = Statement::from_sql_and_values(DbBackend::Postgres, sql, [user_id.into()]);
         let totals = Totals::find_by_statement(statement).one(db).await?;
         Ok(totals.unwrap_or_default())

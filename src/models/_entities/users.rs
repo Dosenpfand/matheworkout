@@ -27,6 +27,8 @@ pub struct Model {
     pub matura_on: Option<Date>,
     pub weekly_goal: Option<i32>,
     pub avatar_at: Option<DateTimeWithTimeZone>,
+    pub earlier_answers: i32,
+    pub earlier_correct: i32,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
