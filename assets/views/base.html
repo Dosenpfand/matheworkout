@@ -24,6 +24,8 @@
   <link rel="icon" href="/static/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <link rel="manifest" href="/static/manifest.webmanifest">
+  {# Not deferred: decides between light and dark before anything is drawn. #}
+  <script src="/static/js/theme.js"></script>
   <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/static/css/app.css">
@@ -74,6 +76,7 @@
     <a href="mailto:info@matheworkout.at">info@matheworkout.at</a>
     <a href="https://github.com/Dosenpfand/matheworkout">Quellcode</a>
     <span class="text-body-secondary">Aufgaben: <a href="https://www.matura.gv.at">matura.gv.at</a></span>
+    <label class="ms-lg-auto" data-theme-choice hidden>Farben <select class="form-select form-select-sm d-inline-block w-auto"><option value="">wie am Gerät</option><option value="light">hell</option><option value="dark">dunkel</option></select></label>
   </div>
 </footer>
 </body>
