@@ -50,7 +50,8 @@ server:
     static:
       enable: true
       must_exist: true
-      precompressed: false
+      # The Dockerfile puts a .gz next to each file; `compression` does not reach these.
+      precompressed: true
       folder:
         uri: "/static"
         path: "assets/static"
@@ -61,6 +62,22 @@ server:
     fallback:
       enable: true
       file: "assets/static/404.html"
+    # The web servers in front do not compress. This is for pages only, not for files.
+    compression:
+      enable: true
+    # The web servers in front add at most Strict-Transport-Security. Scripts come only from
+    # this site and hCaptcha; styles are inline too, for the widths of bars and in HTMX.
+    secure_headers:
+      enable: true
+      preset: empty
+      overrides:
+        Content-Security-Policy: "default-src 'self'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; img-src 'self' data:; connect-src 'self' https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        Permissions-Policy: "camera=(), geolocation=(), microphone=()"
+        # Not `no-referrer`: with it browsers hide the origin that the next middleware checks.
+        Referrer-Policy: strict-origin-when-cross-origin
+        Strict-Transport-Security: "max-age=31536000"
+        X-Content-Type-Options: nosniff
+        X-Frame-Options: DENY
     # Refuses cross-site form posts (Rails' protect_from_forgery).
     forgery_protection:
       enable: true

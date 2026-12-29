@@ -22,6 +22,8 @@ WORKDIR /app
 COPY --from=build /usr/local/bin/matheworkout-cli /usr/local/bin/
 COPY config/production.yaml config/
 COPY assets/static assets/static
+# Browsers get these instead, see `precompressed` in config/production.yaml.
+RUN find assets/static -type f \( -name '*.css' -o -name '*.js' -o -name '*.svg' \) -exec gzip -9 -k {} +
 COPY assets/views assets/views
 COPY assets/word assets/word
 COPY content content
