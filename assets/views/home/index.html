@@ -8,18 +8,30 @@
         <div class="book-label">
           <img class="logo" src="/static/logo{% if season %}-{{ season }}{% endif %}.svg" alt="">
           <h1>Übe für die Mathematik-Matura</h1>
-          <p class="lead my-4">Echte Aufgaben aus {{ ahs.exams }} AHS- und {{ bhs.exams }} BHS-Prüfungen der österreichischen
-            Zentralmatura, mit sofortiger Auswertung und Lösungen. Kostenlos für Schüler:innen, weil Bildung ein Grundrecht ist.</p>
+          <p class="lead my-4">Echte Aufgaben aus {{ ahs.exams }} AHS- und {{ bhs.exams }} BHS-Prüfungen der
+            österreichischen
+            Zentralmatura, mit sofortiger Auswertung und Lösungen. Kostenlos für Schüler:innen, weil Bildung ein
+            Grundrecht ist.</p>
           <div class="d-flex flex-wrap gap-2"><a class="btn btn-primary btn-lg" href="/register">Registrieren</a> <a
               class="btn btn-outline-secondary btn-lg" href="/login">Anmelden</a></div>
           {# Shown by app.js where the site can be installed and is not yet. #}
           <div class="install-button" data-install hidden>
-            <button class="btn btn-outline-secondary btn-sm" type="button" data-install-prompt hidden>Als App installieren</button>
-            <details data-install-manual hidden><summary class="btn btn-outline-secondary btn-sm">Als App installieren</summary>{% include "home/install_steps.html" %}</details>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-install-prompt hidden>Als App
+              installieren</button>
+            <details data-install-manual hidden>
+              <summary class="btn btn-outline-secondary btn-sm">Als App installieren</summary>
+              {% include "home/install_steps.html" %}
+            </details>
           </div>
           <dl class="book-lines">
-            <div><dt>AHS</dt><dd>{{ ahs.tasks }} Aufgaben mit {{ ahs.questions }} Fragen</dd></div>
-            <div><dt>BHS</dt><dd>{{ bhs.tasks }} Aufgaben mit {{ bhs.questions }} Fragen</dd></div>
+            <div>
+              <dt>AHS</dt>
+              <dd>{{ ahs.tasks }} Aufgaben mit {{ ahs.questions }} Fragen</dd>
+            </div>
+            <div>
+              <dt>BHS</dt>
+              <dd>{{ bhs.tasks }} Aufgaben mit {{ bhs.questions }} Fragen</dd>
+            </div>
           </dl>
         </div>
       </div>
