@@ -428,6 +428,35 @@ impl ActiveModel {
         Ok(self.update(db).await?)
     }
 
+    /// Another address, with a new link to confirm it. Links sent to the
+    /// old one stop working, whoever reads mail there must not get in.
+    ///
+    /// # Errors
+    /// `EntityAlreadyExists` when the address is taken, or when the update fails.
+    pub async fn change_email(
+        mut self,
+        db: &DatabaseConnection,
+        email: &str,
+    ) -> ModelResult<Model> {
+        self.email = ActiveValue::set(normalize_email(email));
+        self.email_verified_at = ActiveValue::set(None);
+        self.reset_token = ActiveValue::set(None);
+        self.reset_sent_at = ActiveValue::set(None);
+        self.set_email_verification_sent(db)
+            .await
+            .map_err(|err| match err {
+                ModelError::DbErr(err)
+                    if matches!(
+                        err.sql_err(),
+                        Some(sea_orm::SqlErr::UniqueConstraintViolation(_))
+                    ) =>
+                {
+                    ModelError::EntityAlreadyExists
+                }
+                err => err,
+            })
+    }
+
     /// # Errors
     /// When the update fails.
     pub async fn set_forgot_password_sent(mut self, db: &DatabaseConnection) -> ModelResult<Model> {

@@ -14,8 +14,9 @@ use serde_json::json;
 
 use crate::{
     avatar::Look,
+    mailers::auth::AuthMailer,
     models::{
-        answers, avatars, duels, learning_groups, reports, simulations,
+        answers, attempts, avatars, duels, learning_groups, reports, simulations,
         user_achievements::{self, ACHIEVEMENTS},
         users::{self, ProfileParams, MIN_PASSWORD_LENGTH},
     },
@@ -27,6 +28,12 @@ struct PasswordParams {
     current: String,
     password: String,
     password_confirmation: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct EmailParams {
+    email: String,
+    current: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -42,6 +49,10 @@ struct GoalParams {
 }
 
 const MAX_WEEKLY_GOAL: i32 = 500;
+const MAX_VERIFICATIONS_PER_DAY: usize = 5;
+const TOO_MANY_VERIFICATIONS: &str =
+    "Das waren zu viele E-Mails. Schau bitte auch im Spam-Ordner nach oder probiere es morgen wieder.";
+const ALREADY_VERIFIED: &str = "Deine E-Mail-Adresse ist schon bestätigt.";
 
 fn back(session: Session, level: &str, text: &str) -> Result<Response> {
     let session = flash(session, level, text)?;
@@ -111,6 +122,87 @@ async fn set_goal(
     };
     let session = flash(session, level, text)?;
     Ok((session, format::redirect("/")?).into_response())
+}
+
+/// Counts a mail to confirm the address; false when there were too many. Counts
+/// first and compares afterwards, so that many requests at once do not get around it.
+async fn count_verification(ctx: &AppContext, user: &users::Model) -> Result<bool> {
+    let by = user.id.to_string();
+    let attempt = attempts::Model::add(&ctx.db, attempts::VERIFY, &by).await?;
+    if attempts::Model::count(&ctx.db, attempts::VERIFY, &by).await? <= MAX_VERIFICATIONS_PER_DAY {
+        return Ok(true);
+    }
+    // What was refused must not prolong the wait.
+    attempt.delete(&ctx.db).await?;
+    Ok(false)
+}
+
+fn verification_sent(session: Session, user: &users::Model) -> Result<Response> {
+    let text = format!(
+        "Wir haben einen Bestätigungslink an {} geschickt. Schau bitte auch im Spam-Ordner nach.",
+        user.email
+    );
+    back(session, "success", &text)
+}
+
+#[debug_handler]
+async fn resend_verification(
+    CurrentUser(user): CurrentUser<users::Model>,
+    session: Session,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    if user.email_verified_at.is_some() {
+        return back(session, "info", ALREADY_VERIFIED);
+    }
+    if !count_verification(&ctx, &user).await? {
+        return back(session, "danger", TOO_MANY_VERIFICATIONS);
+    }
+    let user = user
+        .into_active_model()
+        .set_email_verification_sent(&ctx.db)
+        .await?;
+    AuthMailer::send_welcome(&ctx, &user).await?;
+    verification_sent(session, &user)
+}
+
+/// For a typo at the registration: only until the address is confirmed.
+#[debug_handler]
+async fn change_email(
+    CurrentUser(user): CurrentUser<users::Model>,
+    session: Session,
+    State(ctx): State<AppContext>,
+    Form(params): Form<EmailParams>,
+) -> Result<Response> {
+    if user.email_verified_at.is_some() {
+        return back(session, "info", ALREADY_VERIFIED);
+    }
+    if !user.verify_password(&params.current) {
+        return back(session, "danger", "Dein Passwort ist falsch.");
+    }
+    if !validator::ValidateEmail::validate_email(&params.email.trim()) {
+        return back(
+            session,
+            "danger",
+            "Bitte gib eine gültige E-Mail-Adresse an.",
+        );
+    }
+    if !count_verification(&ctx, &user).await? {
+        return back(session, "danger", TOO_MANY_VERIFICATIONS);
+    }
+    let changed = user
+        .into_active_model()
+        .change_email(&ctx.db, &params.email)
+        .await;
+    let user = match changed {
+        Ok(user) => user,
+        Err(ModelError::EntityAlreadyExists) => {
+            let text = "Mit dieser E-Mail-Adresse gibt es bereits ein Konto.";
+            return back(session, "danger", text);
+        }
+        Err(err) => return Err(err.into()),
+    };
+    AuthMailer::send_welcome(&ctx, &user).await?;
+    verification_sent(session, &user)
 }
 
 #[debug_handler]
@@ -329,6 +421,8 @@ pub fn routes() -> Routes {
         .add("/account/avatar", post(save_avatar))
         .add("/account/avatar/delete", post(delete_avatar))
         .add("/avatars/{id}", get(show_avatar))
+        .add("/account/email", post(change_email))
+        .add("/account/email/resend", post(resend_verification))
         .add("/account/password", post(change_password))
         .add("/account/export", get(export))
         .add("/account/statistics/delete", post(delete_statistics))

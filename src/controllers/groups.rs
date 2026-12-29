@@ -371,7 +371,7 @@ async fn import(
     }
     let fail = |text: &str| redirect_with(session.clone(), "danger", text, "/groups/import");
     if user.email_verified_at.is_none() {
-        return fail("Bitte bestätige zuerst deine eigene E-Mail-Adresse.");
+        return fail("Bitte bestätige zuerst deine eigene E-Mail-Adresse. Einen neuen Link bekommst du unter „Mein Konto“.");
     }
     let rows = match spreadsheet::read_students(&file) {
         Ok(rows) => rows,

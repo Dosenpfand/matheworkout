@@ -35,6 +35,11 @@ pub const RESET_IP: Kind = Kind {
     name: "reset-ip",
     minutes: 60,
 };
+/// Mails with a link to confirm the address, by user
+pub const VERIFY: Kind = Kind {
+    name: "verify",
+    minutes: 24 * 60,
+};
 /// By teacher
 pub const IMPORT: Kind = Kind {
     name: "import",

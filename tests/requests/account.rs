@@ -314,3 +314,79 @@ async fn pictures_are_only_for_people_the_user_knows() {
     })
     .await;
 }
+
+#[tokio::test]
+async fn unconfirmed_users_get_a_new_link_and_correct_their_address() {
+    with_app(|request, ctx| async move {
+        register_user(&ctx, "eve@example.com", "student").await;
+        let user = setup(&request, &ctx, "teacher").await;
+        let mails = || ctx.mailer.as_ref().unwrap().deliveries();
+        let change = |email: &'static str, current: &'static str| {
+            let form = [("email", email), ("current", current)];
+            request.post("/account/email").form(&form)
+        };
+        assert!(visit(&request, "/account")
+            .await
+            .contains("/account/email/resend"));
+
+        post(&request, "/account/email/resend", &[]).await;
+        assert_eq!(mails().count, 1);
+        let first = reload(&ctx, &user).await.unwrap();
+        // Whoever has the wrong address may have asked for a new password.
+        let first = first
+            .into_active_model()
+            .set_forgot_password_sent(&ctx.db)
+            .await
+            .unwrap();
+
+        for (email, password, problem) in [
+            ("neu@example.com", "falsch", "Passwort ist falsch"),
+            ("keine-adresse", "sehr-geheim-1", "gültige E-Mail-Adresse"),
+            ("Eve@example.com", "sehr-geheim-1", "bereits ein Konto"),
+        ] {
+            change(email, password).await;
+            assert!(visit(&request, "/account").await.contains(problem));
+        }
+        assert_eq!(mails().count, 1);
+        assert_eq!(reload(&ctx, &user).await.unwrap().email, "ada@example.com");
+
+        change(" Neu@example.com ", "sehr-geheim-1").await;
+        assert_eq!(mails().count, 2);
+        assert!(mails().messages[1].contains("neu@example.com"));
+        let changed = reload(&ctx, &user).await.unwrap();
+        assert_eq!(changed.email, "neu@example.com");
+        assert!(changed.email_verified_at.is_none() && changed.reset_token.is_none());
+
+        let old = first.email_verification_token.unwrap();
+        request.get(&format!("/verify/{old}")).await;
+        let user = reload(&ctx, &user).await.unwrap();
+        assert!(user.email_verified_at.is_none());
+        let new = changed.email_verification_token.unwrap();
+        request.get(&format!("/verify/{new}")).await;
+        let user = reload(&ctx, &user).await.unwrap();
+        assert!(user.email_verified_at.is_some());
+
+        // Afterwards the address is fixed.
+        change("noch@example.com", "sehr-geheim-1").await;
+        post(&request, "/account/email/resend", &[]).await;
+        assert_eq!(mails().count, 2);
+        assert_eq!(reload(&ctx, &user).await.unwrap().email, "neu@example.com");
+        assert!(!visit(&request, "/account")
+            .await
+            .contains("/account/email/resend"));
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn links_to_confirm_the_address_are_limited() {
+    with_app(|request, ctx| async move {
+        setup(&request, &ctx, "student").await;
+        for _ in 0..7 {
+            post(&request, "/account/email/resend", &[]).await;
+        }
+        assert_eq!(ctx.mailer.as_ref().unwrap().deliveries().count, 5);
+        assert!(visit(&request, "/account").await.contains("zu viele"));
+    })
+    .await;
+}
