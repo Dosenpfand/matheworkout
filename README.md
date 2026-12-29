@@ -64,5 +64,6 @@ How to add an exam: [`.claude/skills/extract-exam/SKILL.md`](.claude/skills/extr
 uv run tools/extract/prepare.py ahs-2026-pt1   # unpack and render the PDFs of an exam
 cargo loco start                               # compare and approve at http://localhost:5150/review
 cargo loco task content_check                  # validate all files
+uv run tools/extract/check_formulas.py         # find formulas that KaTeX cannot show
 cargo loco task content_import                 # copy the questions to the database
 ```

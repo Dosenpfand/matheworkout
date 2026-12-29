@@ -2,8 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, loco-rewrite]
   pull_request:
+
+# A newer push makes the run for the one before pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -42,3 +47,46 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: sudo apt-get update && sudo apt-get install -y pandoc librsvg2-bin
       - run: cargo test
+
+  formulas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run tools/extract/check_formulas.py
+
+  # Builds the image and starts it like the test site, with `config/production.yaml`.
+  image:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: loco
+          POSTGRES_PASSWORD: loco
+          POSTGRES_DB: matheworkout
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U loco -d matheworkout"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t matheworkout .
+      - name: Start it
+        run: |
+          docker run -d --name app --network host \
+            -e DEMO=true -e HOST=http://localhost:5150 -e MAILER_HOST=localhost \
+            -e SESSION_SECRET="$(openssl rand -hex 64)" -e DB_CONNECT_TIMEOUT=5000 \
+            -e DATABASE_URL=postgres://loco:loco@localhost:5432/matheworkout \
+            matheworkout
+          curl -fsS --retry 60 --retry-delay 2 --retry-all-errors -o /dev/null http://localhost:5150/_readiness
+          curl -fsS -D headers -o /dev/null http://localhost:5150/
+          grep -i '^content-security-policy:' headers
+          for path in / /static/css/app.css; do
+            curl -fsS -H 'Accept-Encoding: gzip' -D - -o /dev/null "http://localhost:5150$path" | grep -i '^content-encoding: gzip'
+          done
+      - if: failure()
+        run: docker logs app
