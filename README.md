@@ -8,20 +8,35 @@ Built with [Loco](https://loco.rs) (Rust), Postgres, server-rendered Tera templa
 ## Run locally
 
 ```sh
-docker run -d --name matheworkout-pg -p 127.0.0.1:5432:5432 \
-  -e POSTGRES_USER=loco -e POSTGRES_PASSWORD=loco -e POSTGRES_DB=matheworkout_development postgres:18-alpine
-docker run -d --name matheworkout-mail -p 1025:1025 -p 8025:8025 axllent/mailpit
+docker compose up -d --wait            # Postgres and a mail catcher
+cargo loco task content_import         # load the questions
 cargo loco start --server-and-worker   # http://localhost:5150, mail at http://localhost:8025
 ```
 
 The Word export needs [`pandoc`](https://pandoc.org) and `rsvg-convert` (Debian: `pandoc librsvg2-bin`), in production too.
 Its styles come from `tools/word/reference.py`.
 
-Load the questions with `cargo loco task content_import`; run it again after changing `content/`.
+Run `cargo loco task content_import` again after changing `content/`.
 In production it only takes tasks that were approved at `/review`.
+
+For accounts and classes to try things with, run `cargo loco task demo_accounts` while there are no users yet.
 
 Make a registered user the first admin with `cargo loco task make_admin email:a@b.at`;
 admins give roles to others at `/admin/users`.
+
+## Demo
+
+The whole site in containers, without Rust; it can run next to the development server:
+
+```sh
+docker compose -f compose.demo.yaml up -d --build --wait   # http://localhost:5160, mail at http://localhost:8026
+docker compose -f compose.demo.yaml logs app | grep @example.com   # accounts and passwords
+docker compose -f compose.demo.yaml down -v                # stop it and delete its data
+```
+
+The first start creates an admin, a teacher and two classes of students, and prints their random passwords
+once to the log. Rebuilding the container discards the log; "Passwort vergessen" and the mail catcher still help.
+The first build takes some minutes. Change the ports with `DEMO_PORT` and `DEMO_MAIL_PORT`.
 
 ## Deploy
 
@@ -74,7 +89,7 @@ The dump holds personal data, so keep it out of the repo and delete it afterward
 ## Test
 
 ```sh
-docker exec matheworkout-pg createdb -U loco matheworkout_test
+docker compose exec db createdb -U loco matheworkout_test
 cargo test
 cargo clippy --all-targets -- -D warnings
 ```

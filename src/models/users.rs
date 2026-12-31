@@ -201,7 +201,7 @@ impl Model {
 
     /// # Errors
     /// `EntityAlreadyExists` when the address is taken, or when the insert fails.
-    pub async fn register(db: &DatabaseConnection, params: &RegisterParams) -> ModelResult<Self> {
+    pub async fn register(db: &impl ConnectionTrait, params: &RegisterParams) -> ModelResult<Self> {
         let password =
             hash::hash_password(&params.password).map_err(|e| ModelError::Any(e.into()))?;
         // The unique index decides, so two simultaneous sign-ups cannot both win.
@@ -492,7 +492,7 @@ impl ActiveModel {
 
     /// # Errors
     /// When the update fails.
-    pub async fn verified(mut self, db: &DatabaseConnection) -> ModelResult<Model> {
+    pub async fn verified(mut self, db: &impl ConnectionTrait) -> ModelResult<Model> {
         self.email_verified_at = ActiveValue::set(Some(Local::now().into()));
         self.email_verification_token = ActiveValue::Set(None);
         Ok(self.update(db).await?)

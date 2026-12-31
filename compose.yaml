@@ -1,0 +1,29 @@
+# What `cargo loco start` needs, on the ports in config/development.yaml.
+# For the whole site in containers, see compose.demo.yaml.
+name: matheworkout
+
+services:
+  db:
+    image: docker.io/library/postgres:18-alpine
+    environment:
+      POSTGRES_USER: loco
+      POSTGRES_PASSWORD: loco
+      POSTGRES_DB: matheworkout_development
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: while the database is set up, it only listens on the socket.
+      test: pg_isready -h 127.0.0.1 -U loco -d matheworkout_development
+      interval: 2s
+      retries: 30
+
+  mail:
+    image: docker.io/axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  db:

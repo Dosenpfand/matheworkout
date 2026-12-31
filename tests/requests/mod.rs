@@ -1,6 +1,7 @@
 mod account;
 mod auth;
 mod class_exams;
+mod demo_accounts;
 mod duels;
 mod legacy_import;
 mod pages;

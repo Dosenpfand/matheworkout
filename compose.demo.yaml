@@ -1,0 +1,52 @@
+# The whole site as in production, but with DEMO=true. Its ports differ from those
+# of development, so both can run at once. Only for this computer: the secrets are public.
+name: matheworkout-demo
+
+services:
+  app:
+    build: .
+    environment:
+      DEMO: "true"
+      # Prints accounts with random passwords to the log on the first start.
+      DEMO_ACCOUNTS: "true"
+      HOST: http://localhost:${DEMO_PORT:-5160}
+      DATABASE_URL: postgres://loco:loco@db:5432/matheworkout
+      DB_CONNECT_TIMEOUT: 5000
+      SESSION_SECRET: demo-only-session-secret-0123456789abcdef0123456789abcdef0123456789abcdef
+      MAILER_HOST: mail
+      MAILER_PORT: 1025
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-5160}:5150"
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    healthcheck:
+      # Also here, as Podman drops the one in the Dockerfile.
+      test: curl -fsS -o /dev/null http://localhost:5150/_readiness
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  db:
+    image: docker.io/library/postgres:18-alpine
+    environment:
+      POSTGRES_USER: loco
+      POSTGRES_PASSWORD: loco
+      POSTGRES_DB: matheworkout
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: while the database is set up, it only listens on the socket.
+      test: pg_isready -h 127.0.0.1 -U loco -d matheworkout
+      interval: 2s
+      retries: 30
+
+  mail:
+    image: docker.io/axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:${DEMO_MAIL_PORT:-8026}:8025"
+
+volumes:
+  db:

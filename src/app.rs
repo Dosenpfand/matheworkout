@@ -75,6 +75,7 @@ impl Hooks for App {
     fn register_tasks(tasks: &mut Tasks) {
         tasks.register(tasks::content_check::ContentCheck);
         tasks.register(tasks::content_import::ContentImport);
+        tasks.register(tasks::demo_accounts::DemoAccounts);
         tasks.register(tasks::legacy_import::LegacyImport);
         tasks.register(tasks::make_admin::MakeAdmin);
         // tasks-inject (do not remove)
