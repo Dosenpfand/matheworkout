@@ -38,10 +38,14 @@
 <header class="site-header navbar navbar-expand-xl d-print-none">
   <div class="container">
     <a class="navbar-brand" href="/"><img src="/static/wordmark.svg" alt="matheworkout" width="198" height="22"></a>
+    <button class="theme-toggle ms-auto me-2 ms-xl-1 me-xl-0 order-xl-last" type="button" data-theme-toggle aria-label="Dunkle Farben" title="Hell oder dunkel" hidden>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
     {% if user %}
-    <nav class="navbar-nav me-auto gap-xl-1" aria-label="Hauptmenü">
+    <nav class="navbar-nav me-auto" aria-label="Hauptmenü">
       <a class="nav-link" href="/exams">Prüfungen</a>
       <a class="nav-link" href="/simulations">Matura-Modus</a>
       <a class="nav-link" href="/duels">Duell</a>
@@ -54,7 +58,7 @@
     {% else %}<span class="me-auto"></span>{% endif %}
     <div class="d-flex gap-2 align-items-center">
       {% if user %}
-      <a class="nav-link d-flex align-items-center gap-2" href="/account" title="Mein Konto">{% set person = user.avatar %}{% include "avatar.html" %}{{ user.first_name }}</a>
+      <a class="nav-link d-flex align-items-center gap-2" href="/account" title="Mein Konto">{% set person = user.avatar %}{% include "avatar.html" %}<span class="account-name">{{ user.first_name }}</span></a>
       <form method="post" action="/logout"><button class="btn btn-outline-secondary btn-sm">Abmelden</button></form>
       {% else %}
       <a class="btn btn-outline-secondary btn-sm" href="/login">Anmelden</a>
@@ -76,7 +80,6 @@
     <a href="mailto:info@matheworkout.at">info@matheworkout.at</a>
     <a href="https://github.com/Dosenpfand/matheworkout">Quellcode</a>
     <span class="text-body-secondary">Aufgaben: <a href="https://www.matura.gv.at">matura.gv.at</a></span>
-    <label class="ms-lg-auto" data-theme-choice hidden>Farben <select class="form-select form-select-sm d-inline-block w-auto"><option value="">wie am Gerät</option><option value="light">hell</option><option value="dark">dunkel</option></select></label>
   </div>
 </footer>
 </body>

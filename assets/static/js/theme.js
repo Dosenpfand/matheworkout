@@ -1,10 +1,12 @@
-// Light or dark: what was chosen in the footer, otherwise like the device.
+// Light or dark: what was chosen in the header, otherwise like the device.
 const THEME = "theme";
 const deviceIsDark = matchMedia("(prefers-color-scheme: dark)");
 
+const deviceTheme = () => (deviceIsDark.matches ? "dark" : "light");
+const currentTheme = () => localStorage.getItem(THEME) || deviceTheme();
+
 function applyTheme() {
-  const chosen = localStorage.getItem(THEME);
-  document.documentElement.dataset.bsTheme = chosen || (deviceIsDark.matches ? "dark" : "light");
+  document.documentElement.dataset.bsTheme = currentTheme();
 }
 
 applyTheme();
@@ -16,14 +18,18 @@ addEventListener("beforeprint", () => {
 addEventListener("afterprint", applyTheme);
 
 document.addEventListener("DOMContentLoaded", () => {
-  const label = document.querySelector("[data-theme-choice]");
-  if (!label) return;
-  const select = label.querySelector("select");
-  select.value = localStorage.getItem(THEME) ?? "";
-  label.hidden = false;
-  select.addEventListener("change", () => {
-    if (select.value) localStorage.setItem(THEME, select.value);
-    else localStorage.removeItem(THEME);
+  const button = document.querySelector("[data-theme-toggle]");
+  if (!button) return;
+  const showState = () => button.setAttribute("aria-pressed", currentTheme() === "dark");
+  showState();
+  button.hidden = false;
+  deviceIsDark.addEventListener("change", showState);
+  button.addEventListener("click", () => {
+    const wanted = currentTheme() === "dark" ? "light" : "dark";
+    // Back to what the device has: follow it again from now on.
+    if (wanted === deviceTheme()) localStorage.removeItem(THEME);
+    else localStorage.setItem(THEME, wanted);
     applyTheme();
+    showState();
   });
 });
