@@ -6,6 +6,7 @@
 <section class="panel">
   <label class="form-label" for="join-url">Beitrittslink für Schüler:innen</label>
   <div class="d-flex flex-wrap gap-2"><input class="form-control share-link" id="join-url" readonly value="{{ join_url }}" data-select><button class="btn btn-primary" type="button" data-copy>Link kopieren</button><button class="btn btn-outline-primary" type="button" data-share="{{ join_url }}" data-share-text="Tritt meiner Klasse „{{ group.name }}“ auf matheworkout.at bei:" hidden>Teilen</button></div>
+  <form class="mt-2" method="post" action="/groups/{{ group.id }}/renew-link" data-confirm="Einen neuen Link erzeugen? Der alte funktioniert dann nicht mehr. Wer schon in der Klasse ist, bleibt dabei."><button class="btn btn-outline-secondary btn-sm">Neuen Link erzeugen</button></form>
 </section>
 
 <section class="panel">

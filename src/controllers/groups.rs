@@ -160,6 +160,19 @@ async fn rename(
 }
 
 #[debug_handler]
+async fn renew_link(
+    Teacher(user): Teacher,
+    session: Session,
+    Path(id): Path<i64>,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let group = learning_groups::Model::find_owned(&ctx.db, &user, id).await?;
+    group.into_active_model().renew_link(&ctx.db).await?;
+    let text = "Das ist der neue Beitrittslink. Der alte funktioniert nicht mehr.";
+    redirect_with(session, "success", text, &format!("/groups/{id}"))
+}
+
+#[debug_handler]
 async fn delete_group(
     Teacher(user): Teacher,
     session: Session,
@@ -427,6 +440,7 @@ pub fn routes() -> Routes {
         .add("/groups/{id}", get(show))
         .add("/groups/{id}", post(rename))
         .add("/groups/{id}/delete", post(delete_group))
+        .add("/groups/{id}/renew-link", post(renew_link))
         .add("/groups/{id}/leave", post(leave))
         .add(
             "/groups/{id}/members/{member_id}/remove",

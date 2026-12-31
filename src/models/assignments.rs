@@ -345,4 +345,13 @@ impl ActiveModel {
         self.learning_group_id = ActiveValue::set(params.group_id(db, owner).await?);
         Ok(self.update(db).await?)
     }
+
+    /// Replaces the link for colleagues; the old one stops working. Copies stay.
+    ///
+    /// # Errors
+    /// When the update fails.
+    pub async fn renew_link(mut self, db: &DatabaseConnection) -> ModelResult<Model> {
+        self.share_token = ActiveValue::set(hash::random_string(40));
+        Ok(self.update(db).await?)
+    }
 }

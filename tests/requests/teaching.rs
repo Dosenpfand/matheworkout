@@ -174,10 +174,12 @@ async fn teachers_cannot_touch_what_belongs_to_others() {
         for path in [
             format!("/groups/{g_id}"),
             format!("/groups/{g_id}/delete"),
+            format!("/groups/{g_id}/renew-link"),
             format!("/groups/{g_id}/members/1/remove"),
             format!("/assignments/{a_id}"),
             format!("/assignments/{a_id}/delete"),
             format!("/assignments/{a_id}/duplicate"),
+            format!("/assignments/{a_id}/renew-link"),
             format!("/assignments/{a_id}/items/{i_id}/remove"),
             format!("/assignments/{a_id}/items/{i_id}/swap"),
             "/assignments/add".to_string(),
@@ -191,6 +193,41 @@ async fn teachers_cannot_touch_what_belongs_to_others() {
         assert_eq!(group(&ctx).await, g);
         let count = assignment_items::Entity::find().count(&ctx.db).await;
         assert_eq!(count.unwrap(), 1);
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn renewing_a_link_replaces_the_old_one() {
+    with_app(|request, ctx| async move {
+        let (teacher, _) = setup(&request, &ctx).await;
+        let (a, g) = (assignment(&ctx).await, group(&ctx).await);
+        let student = register_user(&ctx, "student@example.com", "student").await;
+        let old_join = format!("/join/{}", g.join_token);
+        sign_in_as(&request, &student).await;
+        post(&request, &old_join, &[]).await;
+
+        sign_in_as(&request, &teacher).await;
+        post(&request, &format!("/groups/{}/renew-link", g.id), &[]).await;
+        post(&request, &format!("/assignments/{}/renew-link", a.id), &[]).await;
+        let new_join = format!("/join/{}", group(&ctx).await.join_token);
+        let new_share = format!("/share/{}", assignment(&ctx).await.share_token);
+        let page = visit(&request, &format!("/groups/{}", g.id)).await;
+        assert!(page.contains(&new_join) && !page.contains(&old_join));
+        let page = visit(&request, &format!("/assignments/{}/edit", a.id)).await;
+        assert!(page.contains(&new_share) && !page.contains(&a.share_token));
+        // Whoever joined before stays.
+        let members = group_members::Entity::find().count(&ctx.db).await;
+        assert_eq!(members.unwrap(), 1);
+
+        let other = register_user(&ctx, "other@example.com", "teacher").await;
+        sign_in_as(&request, &other).await;
+        for path in [old_join, format!("/share/{}", a.share_token)] {
+            let status = request.post(&path).await.status_code();
+            assert_eq!(status, StatusCode::NOT_FOUND, "{path}");
+        }
+        assert!(visit(&request, &new_join).await.contains("7A"));
+        assert!(visit(&request, &new_share).await.contains("einer Frage"));
     })
     .await;
 }

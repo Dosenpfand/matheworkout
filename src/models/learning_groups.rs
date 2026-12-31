@@ -220,4 +220,13 @@ impl ActiveModel {
         self.name = ActiveValue::set(name.trim().to_string());
         Ok(self.update(db).await?)
     }
+
+    /// Replaces the link to join; the old one stops working. Members stay.
+    ///
+    /// # Errors
+    /// When the update fails.
+    pub async fn renew_link(mut self, db: &DatabaseConnection) -> ModelResult<Model> {
+        self.join_token = ActiveValue::set(hash::random_string(40));
+        Ok(self.update(db).await?)
+    }
 }

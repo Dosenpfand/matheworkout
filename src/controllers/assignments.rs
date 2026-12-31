@@ -440,6 +440,21 @@ async fn update(
 }
 
 #[debug_handler]
+async fn renew_link(
+    Teacher(user): Teacher,
+    session: Session,
+    Path(id): Path<i64>,
+    State(ctx): State<AppContext>,
+) -> Result<Response> {
+    let assignment = assignments::Model::find_owned(&ctx.db, &user, id).await?;
+    assignment.into_active_model().renew_link(&ctx.db).await?;
+    let text = "Der Link für Kolleg:innen ist neu. Der alte funktioniert nicht mehr.";
+    let session = flash(session, "success", text)?;
+    let to = format!("/assignments/{id}/edit");
+    Ok((session, format::redirect(&to)?).into_response())
+}
+
+#[debug_handler]
 async fn delete_assignment(
     Teacher(user): Teacher,
     session: Session,
@@ -634,6 +649,7 @@ pub fn routes() -> Routes {
         .add("/assignments/{id}/edit", get(edit))
         .add("/assignments/{id}/delete", post(delete_assignment))
         .add("/assignments/{id}/duplicate", post(duplicate))
+        .add("/assignments/{id}/renew-link", post(renew_link))
         .add("/assignments/{id}/results.csv", get(export))
         .add(
             "/assignments/{id}/items/{item_id}/remove",
